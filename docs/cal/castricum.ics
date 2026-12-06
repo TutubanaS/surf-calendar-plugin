@@ -8,15 +8,15 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:1847ab52d6b0755e@surf-windows
-DTSTAMP:20261206T110000Z
-DTSTART:20261210T090000Z
-DTEND:20261210T110000Z
-SUMMARY:👍 Castricum aan Zee 6.5/10 · 1.2m 8s NW · 5kn WNW
-DESCRIPTION:Best 6.5/10 at 10:00. Forecast confidence: low. 3 wave models s
- ay 1.0 to 2.1 m.\n\nHour (local)  score  waves            wind\nThu 10:00 
-     6.5   1.2m  7.7s  NW    5kn (g20) WNW glassy\nThu 11:00     6.5   1.3m
-   7.7s  NW    5kn (g18) WNW onshore\n\nGenerated 2026-12-06 11:00 UTC from
+UID:87e1738045aba62b@surf-windows
+DTSTAMP:20261206T200000Z
+DTSTART:20261210T120000Z
+DTEND:20261210T140000Z
+SUMMARY:👍 Castricum aan Zee 6.5/10 · 1.5m 6s WNW · 5kn WSW
+DESCRIPTION:Best 6.5/10 at 14:00. Forecast confidence: low. 3 wave models s
+ ay 1.2 to 1.9 m.\n\nHour (local)  score  waves            wind\nThu 13:00 
+     5.5   1.6m  5.8s WNW    5kn (g11)  SW glassy\nThu 14:00     6.5   1.5m
+   6.0s WNW    5kn (g12) WSW onshore\n\nGenerated 2026-12-06 20:00 UTC from
   Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-p
  lugin/#spot=castricum
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=castricum
@@ -24,32 +24,20 @@ LOCATION:Castricum aan Zee
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:631273da78487ee0@surf-windows
-DTSTAMP:20261206T110000Z
-DTSTART:20261210T130000Z
-DTEND:20261210T160000Z
-SUMMARY:👍 Castricum aan Zee 7/10 · 1.9m 6s WNW · 5kn N
-DESCRIPTION:Best 7/10 at 15:00. Forecast confidence: low. 3 wave models say
-  1.7 to 3.1 m.\n\nHour (local)  score  waves            wind\nThu 14:00   
-   5.5   1.7m  5.7s WNW    5kn (g13)  NW glassy\nThu 15:00       7   1.9m  
- 6.0s WNW    5kn (g15)   N glassy\nThu 16:00       7   2.1m  6.3s WNW    7k
- n (g16) NNE cross\n\nGenerated 2026-12-06 11:00 UTC from Open-Meteo.\n\nFu
- ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=castri
- cum
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=castricum
-LOCATION:Castricum aan Zee
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:7c10f0bca5de7bf2@surf-windows
-DTSTAMP:20261206T110000Z
-DTSTART:20261211T130000Z
-DTEND:20261211T150000Z
-SUMMARY:🤏 Castricum aan Zee 5.5/10 · 1.6m 7s NNW · 11kn N
-DESCRIPTION:Best 5.5/10 at 14:00. Forecast confidence: low. 3 wave models s
- ay 1.3 to 1.6 m.\n\nHour (local)  score  waves            wind\nFri 14:00 
-     5.5   1.6m  7.2s NNW   11kn (g25)   N cross\nFri 15:00     5.5   1.5m 
-  7.5s NNW    9kn (g24)   N cross\n\nGenerated 2026-12-06 11:00 UTC from Op
+UID:d00198693b3d6f84@surf-windows
+DTSTAMP:20261206T200000Z
+DTSTART:20261211T080000Z
+DTEND:20261211T160000Z
+SUMMARY:🤏 Castricum aan Zee 5.5/10 · 2.3m 8s NNW · 12kn NNW
+DESCRIPTION:Best 5.5/10 at 15:00. Forecast confidence: low. 3 wave models s
+ ay 1.2 to 2.4 m.\n\nHour (local)  score  waves            wind\nFri 09:00 
+       5   2.3m  8.2s NNW   13kn (g25)  NW onshore\nFri 10:00       5   2.3
+ m  8.4s NNW   14kn (g26) NNW onshore\nFri 11:00       5   2.4m  8.4s NNW  
+  14kn (g27) NNW onshore\nFri 12:00       5   2.4m  8.4s NNW   14kn (g27) N
+ NW onshore\nFri 13:00       5   2.4m  8.4s NNW   13kn (g27) NNW onshore\nF
+ ri 14:00       5   2.4m  8.4s NNW   12kn (g27) NNW onshore\nFri 15:00     
+ 5.5   2.3m  8.4s NNW   12kn (g26) NNW onshore\nFri 16:00     5.5   2.3m  8
+ .4s NNW   11kn (g25) NNW onshore\n\nGenerated 2026-12-06 20:00 UTC from Op
  en-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plug
  in/#spot=castricum
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=castricum
@@ -58,21 +46,21 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:5401d588b7e67b8b@surf-windows
-DTSTAMP:20261206T110000Z
+DTSTAMP:20261206T200000Z
 DTSTART:20261212T080000Z
 DTEND:20261212T160000Z
-SUMMARY:👍 Castricum aan Zee 7/10 · 0.8m 10s NW · 5kn N
-DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low. 3 wave models say
-  0.7 to 0.9 m.\n\nHour (local)  score  waves            wind\nSat 09:00   
-     7   0.8m 10.2s  NW    5kn (g13)   N glassy\nSat 10:00       7   0.8m 1
- 0.2s  NW    5kn (g13)   N cross\nSat 11:00       7   0.8m 10.2s  NW    5kn
-  (g12)   N cross\nSat 12:00       7   0.8m 10.2s  NW    5kn (g12)   N cros
- s\nSat 13:00       7   0.7m 10.2s NNW    5kn (g12)   N cross\nSat 14:00   
-     5   0.7m 10.2s NNW    5kn (g12)   N cross\nSat 15:00       5   0.7m 10
- .2s NNW    5kn (g13) NNE glassy\nSat 16:00       5   0.6m 10.2s NNW    4kn
-  (g13) NNE glassy\n\nGenerated 2026-12-06 11:00 UTC from Open-Meteo.\n\nFu
- ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=castri
- cum
+SUMMARY:🔥 Castricum aan Zee 8.5/10 · 1.1m 10s NNW · 3kn SSE
+DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: low. 3 wave models s
+ ay 0.6 to 1.5 m.\n\nHour (local)  score  waves            wind\nSat 09:00 
+     8.5   1.1m 10.2s NNW    3kn (g5) SSE glassy\nSat 10:00     8.5   1.0m 
+ 10.2s NNW    3kn (g5) SSE glassy\nSat 11:00       8   1.0m 10.2s NNW    2k
+ n (g6)  SE glassy\nSat 12:00       8   0.9m 10.2s NNW    2kn (g6)  SE glas
+ sy\nSat 13:00       8   0.9m 10.2s NNW    2kn (g7)  SE glassy\nSat 14:00  
+      7   0.8m 10.2s NNW    2kn (g7)  SE glassy\nSat 15:00       7   0.8m 1
+ 0.2s NNW    2kn (g7)  SE glassy\nSat 16:00       7   0.8m 10.2s NNW    2kn
+  (g7) SSE glassy\n\nGenerated 2026-12-06 20:00 UTC from Open-Meteo.\n\nFul
+ l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=castric
+ um
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=castricum
 LOCATION:Castricum aan Zee
 TRANSP:TRANSPARENT
