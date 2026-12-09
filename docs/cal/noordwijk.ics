@@ -8,17 +8,34 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:147148110c760616@surf-windows
-DTSTAMP:20261208T180000Z
-DTSTART:20261211T120000Z
-DTEND:20261211T140000Z
-SUMMARY:🤏 Noordwijk aan Zee 5/10 · 2.0m 8s NW · 17kn NW
-DESCRIPTION:Best 5/10 at 13:00. Forecast confidence: medium. 4 wave models 
- say 2.0 to 2.6 m.\n\nHour (local)  score  waves            wind\nFri 13:00
-        5   2.0m  8.1s  NW   17kn (g33)  NW onshore\nFri 14:00       5   2.
- 1m  8.2s  NW   17kn (g33)  NW onshore\n\nGenerated 2026-12-08 18:00 UTC fr
- om Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar
- -plugin/#spot=noordwijk
+UID:ee420ba2705c85b0@surf-windows
+DTSTAMP:20261209T050000Z
+DTSTART:20261212T080000Z
+DTEND:20261212T120000Z
+SUMMARY:🤏 Noordwijk aan Zee 5.5/10 · 1.3m 8s NNW · 8kn NW
+DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low. 3 wave models s
+ ay 1.1 to 1.5 m.\n\nHour (local)  score  waves            wind\nSat 09:00 
+     5.5   1.3m  8.2s NNW    8kn (g15)  NW onshore\nSat 10:00     5.5   1.2
+ m  8.3s NNW    8kn (g14)  NW onshore\nSat 11:00     5.5   1.2m  8.2s  NW  
+   8kn (g16)  NW onshore\nSat 12:00     5.5   1.2m  8.1s  NW    9kn (g19)  
+ NW onshore\n\nGenerated 2026-12-09 05:00 UTC from Open-Meteo.\n\nFull fore
+ cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=noordwijk
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=noordwijk
+LOCATION:Noordwijk aan Zee
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fe9e242b3ddab902@surf-windows
+DTSTAMP:20261209T050000Z
+DTSTART:20261214T080000Z
+DTEND:20261214T100000Z
+SUMMARY:🤏 Noordwijk aan Zee 5.5/10 · 1.1m 6s WNW · 5kn WSW
+DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low. 3 wave models s
+ ay 0.8 to 1.2 m.\n\nHour (local)  score  waves            wind\nMon 09:00 
+     5.5   1.1m  6.1s WNW    5kn (g14) WSW glassy\nMon 10:00     5.5   1.1m
+   6.0s WNW    5kn (g12) WSW glassy\n\nGenerated 2026-12-09 05:00 UTC from 
+ Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-pl
+ ugin/#spot=noordwijk
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=noordwijk
 LOCATION:Noordwijk aan Zee
 TRANSP:TRANSPARENT
