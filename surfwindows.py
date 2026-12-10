@@ -19,7 +19,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -33,16 +33,33 @@ COUNTRIES = {"NL": "Netherlands", "PT": "Portugal", "MA": "Morocco", "TR": "Tür
 MARINE_URL = "https://marine-api.open-meteo.com/v1/marine"
 WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
 # Wave models, finest grid first. One model alone can be far off near the coast, so each hour uses
-# the median height across them. Only some publish a peak period, hence the component fields.
+# the median across them.
 MARINE_MODELS = ["ewam", "gwam", "meteofrance_wave", "ncep_gfswave025", "ecmwf_wam025"]
 ACTIVE_MODELS = MARINE_MODELS      # run() narrows this when config.json names its own "wave_models"
 PAST_DAYS = 0                      # run() sets this from config.json: days before today to fetch as well
-MARINE_VARS = ["wave_height", "wave_direction", "wave_period", "wave_peak_period",
-               "swell_wave_height", "swell_wave_peak_period", "wind_wave_height", "wind_wave_peak_period"]
+# What each model publishes about the wave trains that make up the sea (checked against the API, December 2026).
+# DWD: all swell together and the wind sea, with peak periods. Meteo-France and NOAA: first swell, second
+# swell and wind sea, with one period each. ECMWF: only the whole sea. Open-Meteo counts fields x models
+# against the quota, so each model is asked only for what it has (see fetch_marine).
+_SEA = ["wave_height", "wave_direction"]
+_DWD = _SEA + ["swell_wave_height", "swell_wave_direction", "swell_wave_peak_period",
+               "wind_wave_height", "wind_wave_direction", "wind_wave_peak_period"]
+_PARTS = _SEA + ["swell_wave_height", "swell_wave_direction", "swell_wave_period",
+                 "secondary_swell_wave_height", "secondary_swell_wave_direction", "secondary_swell_wave_period",
+                 "wind_wave_height", "wind_wave_direction", "wind_wave_period"]
+MODEL_VARS = {"ewam": _DWD, "gwam": _DWD, "meteofrance_wave": _PARTS, "ncep_gfswave025": _PARTS,
+              "ecmwf_wam025": _SEA + ["wave_peak_period"]}
+DEFAULT_VARS = sorted(set(_DWD + _PARTS + ["wave_period", "wave_peak_period"]))    # a model named in config.json only
+TRAINS = ["swell_wave", "secondary_swell_wave", "wind_wave"]
+# The rules are written for peak periods. NOAA's "period" of a train is its peak period (0.97 to 1.03 of
+# DWD's); Meteo-France's is a mean period, 10 to 30 % shorter. This factor brings it back.
+MEAN_PERIOD_MODELS = {"meteofrance_wave"}
+MEAN_TO_PEAK = 1.18
 
 # Scoring thresholds per kind of coast. "size" and "period" are step tables: (upper limit, points).
-# Heights are what reaches the break: model height at sea times the spot's "exposure" and swell_reach().
-# The page reads flat/best/too_big/chop_t/swell_t from here to label its charts.
+# Sizes are what breaks at the beach (see surf_of): height at sea times the spot's "exposure", swell_reach()
+# and sqrt(period / ref_t), so a size reads as "metres at sea of a swell with the reference period".
+# The page reads flat/best/too_big/chop_t/swell_t/ref_t from here to label its charts and score on its own.
 PROFILES = {
     # Short-period wind swell: North Sea, Black Sea, Mediterranean. Tuned on real sessions in the Netherlands.
     "windswell": {
@@ -50,13 +67,15 @@ PROFILES = {
         "period": [(6, 0.0), (7, 1.0), (8, 2.0), (10, 3.0), (INF, 3.5)],
         "flat": 0.5, "mild": 0.7, "best": [1.5, 2.5], "too_big": None,   # 0.5 to 0.7 m is mild surf at Scheveningen, not flat
         "chop_t": 6, "chop_h": 1.2, "swell_t": 8,
+        "ref_t": 8,      # the period of the Dutch sessions the sizes were tuned on
     },
     # Open-ocean groundswell: Portugal, Morocco. A first guess that has not been checked against real sessions.
     "groundswell": {
         "size": [(0.5, 0.0), (0.8, 1.0), (1.2, 2.0), (1.6, 3.0), (2.3, 3.5), (3.0, 1.5), (INF, 0.5)],
         "period": [(7, 0.0), (9, 0.5), (11, 1.5), (13, 2.5), (INF, 3.0)],
-        "flat": 0.5, "best": [1.6, 2.3], "too_big": 3.0,
+        "flat": 0.5, "mild": 0.8, "best": [1.6, 2.3], "too_big": 3.0,   # under 0.8 m it is longboard surf, however clean
         "chop_t": 7, "chop_h": 2.0, "swell_t": 11,   # on an ocean coast, sub-7 s waves under 2 m are junk
+        "ref_t": 12,
     },
 }
 
@@ -153,21 +172,45 @@ def spot_zone(spot: dict):
     return zone(spot.get("tz", "Europe/Amsterdam"))
 
 
+def coast_table(spot: dict) -> list[float] | None:
+    """Share of a swell's height that gets in, for swell from 0, 10, ... 350 degrees, or None.
+
+    Worked out from the shape of the coast by tools/coast.py (coast.json). A swell window set by hand
+    ("good_swell_dir", "swell_from") is local knowledge, such as a point the swell wraps around, and wins.
+    """
+    if "good_swell_dir" in spot or "swell_from" in spot:
+        return None
+    return (spot.get("coast") or {}).get("reach")
+
+
 def swell_from(spot: dict) -> float:
     """Bearing the swell has to come from. Differs from facing_deg at points and bays the swell wraps into."""
+    if "swell_from" not in spot and coast_table(spot):
+        return spot["coast"]["from"]
     return spot.get("swell_from", spot["facing_deg"])
 
 
 def good_arc(spot: dict) -> list[float]:
-    return spot.get("good_swell_dir") or [(swell_from(spot) - 60) % 360, (swell_from(spot) + 60) % 360]
+    """The directions [from, to] (clockwise) the spot works on."""
+    if spot.get("good_swell_dir"):
+        return spot["good_swell_dir"]
+    if coast_table(spot):
+        return spot["coast"]["window"]
+    return [(swell_from(spot) - 60) % 360, (swell_from(spot) + 60) % 360]
 
 
 def swell_reach(spot: dict, wave_dir: float) -> float:
     """Share of the swell that gets in, judged by its direction.
 
-    1 inside the spot's swell window, fading to 0 at 60 degrees outside it: swell that has to bend
-    around a headland arrives smaller, and swell running along the coast barely arrives at all.
+    From the spot's coast table when it has one. Otherwise 1 inside the spot's swell window, fading to 0
+    at 60 degrees outside it: swell that has to bend around a headland arrives smaller, and swell running
+    along the coast barely arrives at all.
     """
+    table = coast_table(spot)
+    if table:
+        pos = (wave_dir % 360) / (360 / len(table))
+        i, part = int(pos), pos - int(pos)
+        return table[i % len(table)] * (1 - part) + table[(i + 1) % len(table)] * part
     arc = good_arc(spot)
     if in_arc(wave_dir, arc):
         return 1.0
@@ -182,6 +225,11 @@ def load_config(root: Path = ROOT) -> dict:
         cfg["spots"] = json.loads((root / "spots.json").read_text(encoding="utf-8"))
     if "resorts" not in cfg and (root / "resorts.json").exists():
         cfg["resorts"] = json.loads((root / "resorts.json").read_text(encoding="utf-8"))
+    if (root / "coast.json").exists():       # what tools/coast.py worked out from the coastline, per spot id
+        coast = json.loads((root / "coast.json").read_text(encoding="utf-8"))
+        for spot in cfg["spots"]:
+            if spot["id"] in coast:
+                spot["coast"] = coast[spot["id"]]
     return cfg
 
 
@@ -201,6 +249,7 @@ class Hour:
     wind_kind: str = ""
     wave_lo: float | None = None   # lowest / highest wave height across the models
     wave_hi: float | None = None
+    surf_h: float | None = None    # size of the surf at the beach (see surf_of); score_hour fills it in when missing
     n_models: int = 1
     weather: int | None = None     # WMO weather code
     temp_c: float | None = None
@@ -208,12 +257,35 @@ class Hour:
     sst: float | None = None       # water temperature at the surface, in Celsius
 
 
+def fetch_marine(spot: dict, days: int) -> dict:
+    """Wave data for a spot from every active model, as one hourly block with every key suffixed "_<model>".
+
+    One request per group of models that publish the same fields: asking every model for every field
+    would cost twice the quota for columns that come back empty.
+    """
+    groups: dict[tuple[str, ...], list[str]] = {}
+    for model in ACTIVE_MODELS:
+        groups.setdefault(tuple(MODEL_VARS.get(model, DEFAULT_VARS)), []).append(model)
+    hourly: dict = {}
+    for names, models in groups.items():
+        part = get_json(MARINE_URL, {
+            "latitude": spot["marine"]["lat"], "longitude": spot["marine"]["lon"],
+            "hourly": ",".join(names), "models": ",".join(models),
+            "forecast_days": days, "past_days": PAST_DAYS, "timezone": "GMT",
+        })["hourly"]
+        times = hourly.setdefault("time", part["time"])
+        row = {t: i for i, t in enumerate(part["time"])}
+        for key, col in part.items():
+            if key == "time":
+                continue
+            # a request that names one model answers without the suffix
+            name = key if any(key.endswith("_" + model) for model in models) else f"{key}_{models[0]}"
+            hourly[name] = col if part["time"] == times else [col[row[t]] if t in row else None for t in times]
+    return {"hourly": hourly}
+
+
 def fetch_spot(spot: dict, days: int) -> list[Hour]:
-    marine = get_json(MARINE_URL, {
-        "latitude": spot["marine"]["lat"], "longitude": spot["marine"]["lon"],
-        "hourly": ",".join(MARINE_VARS), "models": ",".join(ACTIVE_MODELS),
-        "forecast_days": days, "past_days": PAST_DAYS, "timezone": "GMT",
-    })
+    marine = fetch_marine(spot, days)
     weather = get_json(WEATHER_URL, {
         "latitude": spot["beach"]["lat"], "longitude": spot["beach"]["lon"],
         "hourly": "wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code,temperature_2m",
@@ -230,7 +302,7 @@ def fetch_spot(spot: dict, days: int) -> list[Hour]:
         raise
     except Exception:
         tide = None
-    return merge(marine, weather, tide)
+    return merge(marine, weather, tide, spot)
 
 
 def _model_suffixes(m: dict) -> list[str]:
@@ -242,22 +314,48 @@ def _model_suffixes(m: dict) -> list[str]:
     return sorted(found, key=lambda sfx: order.get(sfx, len(order)))
 
 
-def _peak_period(m: dict, sfx: str, i: int) -> float | None:
-    """Peak period of the dominant waves for one model and hour, or None if the model does not publish one."""
+def trains_of(m: dict, sfx: str, i: int) -> list[tuple[float, float, float]]:
+    """The wave trains one model sees at one hour: (height in m, direction they come from, peak period in s).
+
+    A sea is rarely one thing: a long swell from far away, a second one, and the wind sea the local wind is
+    raising. They break differently and reach a beach differently, so they are kept apart. A model that
+    publishes no trains gives the whole sea as one.
+    """
     def get(key):
         col = m.get(key + sfx)
         return col[i] if col else None
-    peak = get("wave_peak_period")
-    if peak is not None:
-        return peak
-    swell_h, swell_t = get("swell_wave_height"), get("swell_wave_peak_period")
-    wind_h, wind_t = get("wind_wave_height"), get("wind_wave_peak_period")
-    if swell_t is not None and (wind_t is None or (swell_h or 0) >= (wind_h or 0)):
-        return swell_t
-    return wind_t
+    to_peak = MEAN_TO_PEAK if sfx.lstrip("_") in MEAN_PERIOD_MODELS else 1.0
+    sea_dir = get("wave_direction")
+    out = []
+    for part in TRAINS:
+        h, d = get(part + "_height"), get(part + "_direction")
+        t = get(part + "_peak_period") or (get(part + "_period") or 0) * to_peak
+        if h and h > 0 and t:
+            out.append((h, sea_dir if d is None else d, t))
+    if not out and all(get(part + "_height") is None for part in TRAINS):
+        t = get("wave_peak_period") or get("wave_period")      # the mean period is a last resort: 20-30 % shorter
+        if t:
+            out.append((get("wave_height"), sea_dir, t))
+    return out
 
 
-def merge(marine: dict, weather: dict, tide: dict | None = None) -> list[Hour]:
+def surf_of(trains: list[tuple[float, float, float]], spot: dict | None = None) -> tuple[float, float, float]:
+    """Size of the surf these wave trains make at a spot, plus the period and direction of the train behind most of it.
+
+    Per train: height at sea x the spot's exposure x swell_reach() for its direction x sqrt(period / ref_t).
+    The last factor is the breaker height of Komar and Gaughan (1972), ~ T^0.4 H^0.8, rewritten as "the
+    height at sea that breaks as big at the reference period": long-period swell breaks bigger than its
+    height at sea says, short-period wind sea smaller. Breaker energies add up, hence the 1.6.
+    Without a spot: nothing is sheltered (used to name the dominant train only).
+    """
+    prof = PROFILES[(spot or {}).get("profile", "windswell")]
+    exposure = (spot or {}).get("exposure", 1.0)
+    sizes = [h * exposure * (swell_reach(spot, d) if spot else 1.0) * math.sqrt(t / prof["ref_t"]) for h, d, t in trains]
+    top = max(range(len(trains)), key=sizes.__getitem__)
+    return sum(x ** 1.6 for x in sizes) ** 0.625, trains[top][2], trains[top][1]
+
+
+def merge(marine: dict, weather: dict, tide: dict | None = None, spot: dict | None = None) -> list[Hour]:
     m, w = marine["hourly"], weather["hourly"]
     levels = dict(zip(tide["hourly"]["time"], tide["hourly"].get("sea_level_height_msl") or [])) if tide else {}
     water = dict(zip(tide["hourly"]["time"], tide["hourly"].get("sea_surface_temperature") or [])) if tide else {}
@@ -279,15 +377,17 @@ def merge(marine: dict, weather: dict, tide: dict | None = None) -> list[Hour]:
         if not models:
             continue
         heights = [m["wave_height" + s][i] for s in models]
-        # thresholds in score_hour are for peak period; the mean period (20-30% shorter) is a last resort
-        periods = ([p for p in (_peak_period(m, s, i) for s in models) if p]
-                   or [p for p in (m["wave_period" + s][i] for s in models if m.get("wave_period" + s)) if p])
-        if not periods:
+        # each model's own surf (its trains belong together), then the median of the models
+        surfs = [surf_of(trains, spot) for trains in (trains_of(m, s, i) for s in models) if trains]
+        if not surfs:
             continue
+        period = statistics.median(p for _, p, _ in surfs)
+        # direction from the finest model that agrees with the others on which train makes the surf
+        direction = next((d for _, p, d in surfs if abs(p - period) <= 0.2 * period), surfs[0][2])
         ts = parse_utc(t)
         hours.append(Hour(
-            time=ts, wave_h=round(statistics.median(heights), 2), wave_t=statistics.median(periods),
-            wave_dir=m["wave_direction" + models[0]][i],
+            time=ts, wave_h=round(statistics.median(heights), 2), wave_t=period, wave_dir=direction,
+            surf_h=round(statistics.median(x for x, _, _ in surfs), 2) if spot else None,
             wind_kn=w["wind_speed_10m"][j], wind_dir=w["wind_direction_10m"][j],
             gust_kn=w["wind_gusts_10m"][j] or 0.0,
             daylight=any(a <= ts <= b for a, b in suns),
@@ -306,8 +406,9 @@ def _step(table: list[tuple[float, float]], x: float) -> float:
 def score_hour(hr: Hour, spot: dict) -> float:
     """0..10 for one hour at one spot. Model height at sea alone lies; period, direction and wind matter."""
     prof = PROFILES[spot.get("profile", "windswell")]
-    h = hr.wave_h * spot.get("exposure", 1.0) * swell_reach(spot, hr.wave_dir)   # what reaches the break
-    t = hr.wave_t
+    if hr.surf_h is None:      # an hour that came without its wave trains: the whole sea is one train
+        hr.surf_h = round(surf_of([(hr.wave_h, hr.wave_dir, hr.wave_t)], spot)[0], 2)
+    h, t = hr.surf_h, hr.wave_t                # what breaks at the beach
     pts = _step(prof["size"], h) + _step(prof["period"], t)
 
     # swell direction
@@ -338,8 +439,8 @@ def score_hour(hr: Hour, spot: dict) -> float:
         pts = min(pts, 1.0)                     # nothing reaches the beach
     if t < prof["chop_t"] and h < prof["chop_h"]:
         pts = min(pts, 2.0)                     # short-period small stuff is flat at the beach
-    if ang_diff(hr.wave_dir, swell_from(spot)) > 100:
-        pts = min(pts, 1.0)                     # the waves are travelling away from the beach
+    if not coast_table(spot) and ang_diff(hr.wave_dir, swell_from(spot)) > 100:
+        pts = min(pts, 1.0)                     # the waves are travelling away from the beach (a coast table says so itself)
     if prof.get("mild") and h < prof["mild"]:
         pts = min(pts, 5.0)                     # mild surf: just enough for the calendar, never rated higher
     if prof["too_big"] and h >= prof["too_big"]:
@@ -406,10 +507,10 @@ def find_windows(hours: list[Hour], spot: dict, cfg: dict, now: datetime) -> lis
                    f"{top.wave_h:.1f}m {top.wave_t:.0f}s {compass(top.wave_dir)} · "
                    f"{top.wind_kn:.0f}kn {compass(top.wind_dir)}")
         lines = [f"Best {top.score:g}/10 at {local(top.time):%H:%M}. Forecast confidence: {conf}.{spread}", "",
-                 "Hour (local)  score  waves            wind"]
+                 "Hour (local)  score  at sea           at the beach  wind"]
         for x in run:
             lines.append(f"{local(x.time):%a %H:%M}    {x.score:>4g}   {x.wave_h:.1f}m {x.wave_t:4.1f}s "
-                         f"{compass(x.wave_dir):>3}   {x.wind_kn:2.0f}kn (g{x.gust_kn:.0f}) "
+                         f"{compass(x.wave_dir):>3}   {x.surf_h:.1f}m          {x.wind_kn:2.0f}kn (g{x.gust_kn:.0f}) "
                          f"{compass(x.wind_dir):>3} {x.wind_kind}")
         lines.append("")
         if spot.get("webcam"):
@@ -456,6 +557,25 @@ def ics_fold(line: str) -> str:
 
 def ics_dt(iso: str) -> str:
     return datetime.fromisoformat(iso).astimezone(UTC).strftime("%Y%m%dT%H%M%SZ")
+
+
+def cal_scores(cfg: dict) -> list[float]:
+    """The scores a calendar can be subscribed from: `min_score`, then the stricter `calendar_scores`."""
+    return [cfg["min_score"]] + sorted({n for n in cfg.get("calendar_scores", []) if n > cfg["min_score"]})
+
+
+def write_strict_feeds(cal: Path, item: dict, hours: list, find, cfg: dict, now: datetime, name: str, site: str) -> None:
+    """docs/cal/<score>/<id>.ics: the same calendar with only the stretches that score <score> or more.
+
+    A window of 5 and up can hold a shorter one of 7 and up, so each feed has its own events and UIDs."""
+    horizon = (now + timedelta(days=cfg.get("calendar_days", cfg["forecast_days"]))).isoformat()
+    for n in cal_scores(cfg)[1:]:
+        ws = [replace(w, uid=f"from{n:g}-{w.uid}") for w in find(hours, item, dict(cfg, min_score=n), now)
+              if w.start < horizon and w.end > now.isoformat()]
+        (cal / f"{n:g}").mkdir(parents=True, exist_ok=True)
+        (cal / f"{n:g}" / f"{item['id']}.ics").write_text(
+            to_ics(ws, now, f"{name} ({n:g}/10 and up)", item.get("tz", "Europe/Amsterdam"), site),
+            encoding="utf-8", newline="")
 
 
 def to_ics(windows: list[Window], now: datetime, name: str = "Fish Forecast",
@@ -546,9 +666,12 @@ def to_data(cfg: dict, spot_hours: dict[str, tuple[dict, list[Hour]]],
             "mlat": spot["marine"]["lat"], "mlon": spot["marine"]["lon"],
             "good": good_arc(spot), "blocked": spot.get("blocked_swell_dir"),
             "profile": spot.get("profile", "windswell"), "exposure": spot.get("exposure", 1),
+            "rt": coast_table(spot),                         # reach by direction, when it comes from the coastline
             "webcam": spot.get("webcam"), "notes": spot.get("notes"),
+            "cam": spot.get("cam"),                          # a player that may be shown inside the page
             "t0": int(t0.timestamp()), "t": None if offsets == list(range(len(hours))) else offsets,
             "score": [h.score for h in hours],
+            "sf": [h.surf_h for h in hours],                 # size of the surf at the beach
             "wh": [round(h.wave_h, 2) for h in hours], "wt": [round(h.wave_t, 1) for h in hours],
             "wd": [round(h.wave_dir) for h in hours],
             "ws": [round(h.wind_kn, 1) for h in hours],      # one decimal: the page's own scoring has thresholds at whole knots
@@ -579,11 +702,14 @@ def to_data(cfg: dict, spot_hours: dict[str, tuple[dict, list[Hour]]],
         "generated": int(now.timestamp()), "min_score": cfg["min_score"], "forecast_days": cfg["forecast_days"],
         "min_window_hours": cfg["min_window_hours"], "past_days": cfg.get("past_days", 0),
         "defaults": cfg.get("calendar_spots") or [], "feed_base": cfg.get("feed_base", ""),
+        "cal_scores": cal_scores(cfg),
         "countries": COUNTRIES,
         # the whole scoring table goes to the page: it scores a single wave model itself when the reader picks one
-        "profiles": {name: {**{k: p.get(k) for k in ("flat", "mild", "best", "too_big", "chop_t", "chop_h", "swell_t")},
+        "profiles": {name: {**{k: p.get(k) for k in ("flat", "mild", "best", "too_big", "chop_t", "chop_h", "swell_t", "ref_t")},
                             **{k: [[None if lim == INF else lim, pts] for lim, pts in p[k]] for k in ("size", "period")}}
                      for name, p in PROFILES.items()},
+        # how to read a model's wave trains, for the same reason (see trains_of)
+        "trains": {"mean_models": sorted(MEAN_PERIOD_MODELS), "to_peak": MEAN_TO_PEAK},
         "spots": spots,
     }
     return "window.SURF=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
@@ -813,7 +939,7 @@ def to_ski_data(cfg: dict, resort_hours: dict[str, tuple[dict, list[SkiHour]]], 
         d = {
             "id": rid, "name": r["name"], "country": r["country"], "region": r.get("region", ""), "tz": r["tz"],
             "lat": r["lat"], "lon": r["lon"], "base": r["base"], "top": r["top"], "elev": r["elev"],
-            "notes": r.get("notes"), "webcam": r.get("webcam"),
+            "notes": r.get("notes"), "webcam": r.get("webcam"), "cam": r.get("cam"),
             "t0": int(t0.timestamp()), "t": None if offsets == list(range(len(hours))) else offsets,
             "score": [h.score for h in hours],
             "sf": [round(x, 1) for x in snow], "rn": [round(x, 1) for x in rain],
@@ -841,6 +967,7 @@ def to_ski_data(cfg: dict, resort_hours: dict[str, tuple[dict, list[SkiHour]]], 
         "generated": int(now.timestamp()), "min_score": cfg["min_score"], "forecast_days": cfg["forecast_days"],
         "min_window_hours": cfg["min_window_hours"], "past_days": cfg.get("past_days", 0),
         "defaults": [], "feed_base": cfg.get("feed_base", ""), "countries": SKI_COUNTRIES,
+        "cal_scores": cal_scores(cfg),
         "lifts": list(LIFTS), "rules": rules, "spots": out,
     }
     return "window.SKI=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
@@ -884,6 +1011,7 @@ def run_ski(cfg: dict, now: datetime, fetch=fetch_resort, out_dir: Path = ROOT) 
         near = [w for w in by_resort[rid] if w.start < horizon and w.end > now.isoformat()]
         (cal / f"{rid}.ics").write_text(to_ics(near, now, f"Ski: {r['name']}", r["tz"], site),
                                         encoding="utf-8", newline="")
+        write_strict_feeds(cal, r, resort_hours[rid][1], find_ski_windows, cfg, now, f"Ski: {r['name']}", site)
     path = out_dir / "docs" / "ski.js"
     path.write_text(to_ski_data(cfg, resort_hours, by_resort, now, _read_previous(path, "window.SKI=")),
                     encoding="utf-8")
@@ -983,10 +1111,15 @@ def run(cfg: dict, now: datetime, fetch=fetch_spot, out_dir: Path = ROOT) -> lis
         (cal / f"{sid}.ics").write_text(
             to_ics(feed, now, f"Surf: {spot['name']}", spot.get("tz", "Europe/Amsterdam"), site),
             encoding="utf-8", newline="")
+        write_strict_feeds(cal, spot, spot_hours[sid][1], find_windows, cfg, now, f"Surf: {spot['name']}", site)
     known = {s["id"] for s in spots} | {r["id"] for r in cfg.get("resorts", []) if r.get("enabled", True)}
-    for stale in cal.glob("*.ics"):
-        if stale.stem not in known:
+    offered = {f"{n:g}" for n in cal_scores(cfg)[1:]}
+    for stale in list(cal.glob("*.ics")) + list(cal.glob("*/*.ics")):
+        if stale.stem not in known or (stale.parent != cal and stale.parent.name not in offered):
             stale.unlink()
+    for folder in cal.iterdir():
+        if folder.is_dir() and not any(folder.iterdir()):
+            folder.rmdir()
     (out_dir / "FORECAST.md").write_text(
         to_markdown({sid: v for sid, v in spot_hours.items() if sid in cal_ids}, windows, now, len(spot_hours))
         + "\n", encoding="utf-8")

@@ -4,6 +4,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import pytest  # noqa: E402
+
 import surfwindows as sw  # noqa: E402
 
 UTC = timezone.utc
@@ -87,6 +89,12 @@ def test_spots_file_is_valid():
             assert -90 <= s[k]["lat"] <= 90 and -180 <= s[k]["lon"] <= 180, s["id"]
         assert 0 <= s["facing_deg"] < 360 and 0 < s.get("exposure", 1) <= 2, s["id"]
         assert s["name"] and s["tz"].count("/") == 1, s["id"]
+        assert s.get("webcam", "https://").startswith("https://"), s["id"]
+        if "cam" in s:                         # a player the page can show itself; the webcam link stays next to it
+            assert s["cam"].startswith("https://") and "webcam" in s, s["id"]
+        if "coast" in s:                       # from coast.json: reach for swell from 0, 10, ... 350 degrees
+            assert len(s["coast"]["reach"]) == 36 and all(0 <= v <= 1 for v in s["coast"]["reach"]), s["id"]
+            assert len(s["coast"]["window"]) == 2 and 0 <= s["coast"]["from"] < 360, s["id"]
     assert set(CFG["calendar_spots"]) <= set(ids)
 
 
@@ -130,6 +138,7 @@ def test_end_to_end(tmp_path):
     data = read_data(tmp_path)
     spot = data["spots"][0]
     assert spot["id"] == "scheveningen" and data["defaults"] == CFG["calendar_spots"]
+    assert spot["cam"] == SCHEV["cam"] and spot["cam"].startswith("https://www.youtube-nocookie.com/embed/")
     n = 24 * CFG["hourly_days"] + 8 * (CFG["forecast_days"] - CFG["hourly_days"])     # hourly, then 3-hourly
     assert len(spot["score"]) == len(spot["wh"]) == len(spot["kind"]) == len(spot["day"]) == len(spot["t"]) == n
     assert len(spot["windows"]) == 1 and spot["windows"][0]["best"] == w.best
@@ -143,6 +152,56 @@ def test_end_to_end(tmp_path):
     assert starts == ["2026-11-24", "2026-11-26"]
     assert (tmp_path / "FORECAST.md").exists()
     assert events(tmp_path / "docs" / "cal" / "scheveningen.ics") == 2     # its own feed keeps the history too
+
+
+def test_stricter_calendar_feeds(tmp_path):
+    # the subscribe pop-up offers "only from 7/10" and so on: one more feed per spot and score, in docs/cal/<score>/
+    now = datetime(2026, 11, 23, 4, tzinfo=UTC)
+
+    def fetch(spot, days):                      # tomorrow: clean until 11:00 (9/10), then a cross wind (6.5/10)
+        hours = fake_fetch_factory(now.replace(hour=0))(spot, days)
+        for h in hours:
+            if h.time.day == 24 and h.time.hour >= 11:
+                h.wind_kn, h.wind_dir, h.gust_kn = 10, 210, 13
+        return hours
+
+    cfg = dict(CFG, spots=[SCHEV, SPOTS["zandvoort"]], calendar_spots=["scheveningen"], calendar_scores=[6, 7, 10])
+    sw.run(cfg, now, fetch=fetch, out_dir=tmp_path)
+    cal = tmp_path / "docs" / "cal"
+    feeds = {n: (cal / n / "scheveningen.ics").read_bytes().decode().replace("\r\n ", "") for n in ("6", "7", "10")}
+    plain = (cal / "scheveningen.ics").read_bytes().decode().replace("\r\n ", "")
+    assert "DTSTART:20261124T070000Z" in plain and "DTEND:20261124T160000Z" in plain
+    assert "DTSTART:20261124T070000Z" in feeds["6"] and "DTEND:20261124T160000Z" in feeds["6"]
+    assert "DTSTART:20261124T070000Z" in feeds["7"] and "DTEND:20261124T110000Z" in feeds["7"]     # only the clean hours
+    assert feeds["10"].startswith("BEGIN:VCALENDAR") and feeds["10"].count("BEGIN:VEVENT") == 0      # valid and empty
+    assert "7/10 and up" in feeds["7"]                                                               # the calendar's name says so
+    uid = lambda text: [l for l in text.split("\r\n") if l.startswith("UID:")]
+    assert len(uid(feeds["7"])) == 1 and uid(feeds["7"]) != uid(plain) and uid(feeds["7"]) != uid(feeds["6"])
+    assert (cal / "7" / "zandvoort.ics").exists()
+    assert read_data(tmp_path)["cal_scores"] == [5, 6, 7, 10]
+
+    # a spot that is taken out loses its stricter feeds too, and so does a score that is no longer offered
+    sw.run(dict(cfg, spots=[SCHEV], calendar_scores=[7]), now, fetch=fetch, out_dir=tmp_path)
+    assert (cal / "7" / "scheveningen.ics").exists() and not (cal / "7" / "zandvoort.ics").exists()
+    assert not (cal / "6").exists() and not (cal / "10").exists()
+
+
+def test_data_file_carries_the_surf_and_the_coast(tmp_path):
+    now = datetime(2026, 11, 23, 4, tzinfo=UTC)
+    sheltered = dict(SPOTS["zandvoort"], coast={"reach": [0.5] * 36, "window": [240, 330], "from": 285})
+    cfg = dict(CFG, spots=[SCHEV, sheltered], calendar_spots=["scheveningen"])
+    wins = sw.run(cfg, now, fetch=fake_fetch_factory(now.replace(hour=0)), out_dir=tmp_path)
+    data = read_data(tmp_path)
+    schev, zand = data["spots"]
+    assert len(schev["sf"]) == len(schev["score"]) and max(schev["sf"]) == 1.4      # 1.4 m at 8 s, wide open: all of it
+    assert "rt" not in schev                                    # its swell window is set by hand
+    assert zand["rt"] == [0.5] * 36 and zand["good"] == [240, 330] and zand["from"] == 285
+    assert max(zand["sf"]) == 0.7                               # half of it gets in
+    assert data["profiles"]["windswell"]["ref_t"] == 8 and data["profiles"]["groundswell"]["ref_t"] == 12
+    assert data["trains"] == {"mean_models": ["meteofrance_wave"], "to_peak": 1.18}     # the page reads wave trains itself
+    # the calendar says both: what is at sea and what breaks at the beach
+    text = wins[0].description
+    assert "at sea" in text and "at the beach" in text and "1.4m  8.0s  NW   1.4m" in text
 
 
 def test_main_feed_has_only_the_calendar_spots(tmp_path):
@@ -233,6 +292,187 @@ def test_merge_uses_median_of_models():
     assert a.weather is None and a.tide is None      # weather and tide are optional
 
 
+# --------------------------------------------------------------------------- the coast
+
+def test_reach_table_is_interpolated_and_wraps():
+    table = [0.8] + [0.5] * 34 + [0.4]                   # from 0 degrees: 0.8 ... from 350 degrees: 0.4
+    spot = {"facing_deg": 270, "coast": {"reach": table, "window": [330, 30], "from": 0}}
+    assert sw.swell_reach(spot, 355) == pytest.approx(0.6)
+    assert sw.swell_reach(spot, 0) == 0.8 and sw.swell_reach(spot, 360) == 0.8 and sw.swell_reach(spot, 350) == 0.4
+    assert sw.good_arc(spot) == [330, 30] and sw.swell_from(spot) == 0
+
+
+def test_real_coast_open_beach_and_sheltered_corner():
+    # from coast.json, i.e. the OpenStreetMap coastline: Zandvoort is a straight open beach
+    assert all(sw.swell_reach(SPOTS["zandvoort"], d) >= 0.9 for d in range(250, 330, 10))
+    assert sw.swell_reach(SPOTS["zandvoort"], 110) <= 0.15                 # from the dunes: nothing
+    # a north-west swell runs straight into Guincho; Sao Torpes sits in the lee of the cape at Sines
+    # and gets a smaller, wrapped version of it; Carcavelos' own table is overruled by its hand-set window
+    assert sw.swell_reach(SPOTS["guincho"], 310) >= 0.85
+    assert 0.2 <= sw.swell_reach(SPOTS["sao-torpes"], 310) <= 0.5
+    assert sw.coast_table(SPOTS["carcavelos"]) is None
+
+
+def test_hand_set_window_wins_over_the_coast():
+    spot = {"facing_deg": 300, "good_swell_dir": [260, 20], "coast": {"reach": [0.1] * 36, "window": [0, 10], "from": 5}}
+    assert sw.coast_table(spot) is None
+    assert sw.swell_reach(spot, 300) == 1 and sw.good_arc(spot) == [260, 20] and sw.swell_from(spot) == 300
+    wrap = {"facing_deg": 170, "swell_from": 220, "coast": {"reach": [0.1] * 36, "window": [0, 10], "from": 5}}
+    assert sw.coast_table(wrap) is None and sw.good_arc(wrap) == [160, 280] and sw.swell_reach(wrap, 220) == 1
+
+
+def test_spot_without_coast_entry_falls_back():
+    spot = {"facing_deg": 270}                           # a spot added before tools/coast.py was run again
+    assert sw.coast_table(spot) is None
+    assert sw.good_arc(spot) == [210, 330] and sw.swell_from(spot) == 270
+    assert sw.swell_reach(spot, 270) == 1 and sw.swell_reach(spot, 90) == 0
+
+
+def test_sheltered_corner_works_on_a_big_swell():
+    # with a coast table there is no "travelling away" veto: the table says how little arrives,
+    # and a big swell passing by still sends something into a sheltered corner
+    spot = {"facing_deg": 180, "profile": "groundswell",
+            "coast": {"reach": [0.3] * 36, "window": [150, 210], "from": 180}}
+    assert sw.score_hour(hr(5.0, 14, 320, 3, 0), spot) >= 5      # 5 m passing by: a third of it gets in
+    assert sw.score_hour(hr(1.5, 14, 320, 3, 0), spot) <= 1      # an ordinary swell: flat in here
+
+
+# --------------------------------------------------------------------------- wave trains
+
+def cols(model, **fields):
+    """An Open-Meteo hourly block for one model and one hour: cols("gwam", wave_height=1.2) -> {"wave_height_gwam": [1.2]}."""
+    return {f"{k}_{model}": [v] for k, v in fields.items()}
+
+
+WEATHER_1H = {"hourly": {"time": ["2026-11-24T10:00"], "wind_speed_10m": [5], "wind_direction_10m": [110],
+                         "wind_gusts_10m": [8]},
+              "daily": {"sunrise": ["2026-11-24T07:20"], "sunset": ["2026-11-24T15:40"]}}
+
+
+def test_trains_of_reads_each_models_fields():
+    gfs = cols("ncep_gfswave025", wave_height=1.4, wave_direction=290,
+               swell_wave_height=1.3, swell_wave_direction=285, swell_wave_period=14.6,
+               secondary_swell_wave_height=0.5, secondary_swell_wave_direction=337, secondary_swell_wave_period=6.4,
+               wind_wave_height=0.0, wind_wave_direction=0, wind_wave_period=None)
+    assert sw.trains_of(gfs, "_ncep_gfswave025", 0) == [(1.3, 285, 14.6), (0.5, 337, 6.4)]
+    # Meteo-France gives the mean period of each train, about a fifth shorter than the peak period the rules use
+    mf = cols("meteofrance_wave", wave_height=1.0, wave_direction=300,
+              swell_wave_height=1.0, swell_wave_direction=300, swell_wave_period=10.0)
+    assert sw.trains_of(mf, "_meteofrance_wave", 0) == [(1.0, 300, pytest.approx(11.8))]
+    # ECMWF publishes only the whole sea: one train
+    ecmwf = cols("ecmwf_wam025", wave_height=1.4, wave_direction=296, wave_peak_period=15.2)
+    assert sw.trains_of(ecmwf, "_ecmwf_wam025", 0) == [(1.4, 296, 15.2)]
+    # a train without a direction of its own takes the direction of the whole sea
+    dwd = cols("gwam", wave_height=0.7, wave_direction=310, swell_wave_height=0.6, swell_wave_peak_period=7.0)
+    assert sw.trains_of(dwd, "_gwam", 0) == [(0.6, 310, 7.0)]
+    # all trains empty and no period for the whole sea: nothing to go on
+    empty = cols("ncep_gfswave025", wave_height=2.1, wave_direction=270, swell_wave_height=0.0,
+                 swell_wave_direction=0, wind_wave_height=0.0, wind_wave_direction=0)
+    assert sw.trains_of(empty, "_ncep_gfswave025", 0) == []
+
+
+def test_surf_of_adds_trains_and_names_the_dominant_one():
+    spot = SPOTS["ribeira-dilhas"]
+    swell, chop = (1.2, 300, 13), (1.5, 0, 5)
+    alone = sw.surf_of([swell], spot)[0]
+    size, period, direction = sw.surf_of([swell, chop], spot)
+    assert (period, direction) == (13, 300)              # the swell makes the surf, although the chop is higher at sea
+    assert alone < size < alone + 0.5                    # the chop adds a little, it does not add its full height
+
+
+def test_long_period_swell_breaks_bigger():
+    # the same height at sea breaks bigger with a longer period (Komar and Gaughan: breaker height ~ T^0.4 H^0.8)
+    spot = SPOTS["ribeira-dilhas"]
+    long, short = sw.surf_of([(1.0, 300, 16)], spot)[0], sw.surf_of([(1.0, 300, 8)], spot)[0]
+    assert long / short == pytest.approx(2 ** 0.5, rel=0.01)
+    assert sw.surf_of([(1.0, 300, 12)], spot)[0] == pytest.approx(sw.swell_reach(spot, 300), rel=0.01)   # 12 s is this coast's reference
+
+
+def test_wind_sea_no_longer_hides_the_swell():
+    # Portugal in summer: a clean 13 s swell with a higher 5 s wind sea running down the coast from the north.
+    # Judged as one sea this was "1.9 m of 5 s chop" and vetoed; the swell is what breaks on the reef.
+    spot = SPOTS["ribeira-dilhas"]
+    marine = {"hourly": {"time": ["2026-11-24T10:00"], **cols(
+        "gwam", wave_height=1.9, wave_direction=340, swell_wave_height=1.2, swell_wave_direction=300,
+        swell_wave_peak_period=13.0, wind_wave_height=1.5, wind_wave_direction=0, wind_wave_peak_period=5.0)}}
+    (hour,) = sw.merge(marine, WEATHER_1H, spot=spot)
+    assert (hour.wave_h, hour.wave_t, hour.wave_dir) == (1.9, 13.0, 300)
+    assert 1.2 < hour.surf_h < 1.9
+    assert sw.score_hour(hour, spot) >= 6
+
+
+def test_model_with_empty_trains_does_not_flatten_the_hour():
+    # GFS-Wave in the North Sea: a total height, but every train zero. The other models carry the hour.
+    marine = {"hourly": {"time": ["2026-11-24T10:00"],
+                         **cols("gwam", wave_height=1.5, wave_direction=280, swell_wave_height=0.0, swell_wave_direction=0,
+                                swell_wave_peak_period=None, wind_wave_height=1.5, wind_wave_direction=280,
+                                wind_wave_peak_period=6.5),
+                         **cols("ncep_gfswave025", wave_height=1.7, wave_direction=275, swell_wave_height=0.0,
+                                swell_wave_direction=0, swell_wave_period=None, wind_wave_height=0.0,
+                                wind_wave_direction=0, wind_wave_period=None)}}
+    (hour,) = sw.merge(marine, WEATHER_1H, spot=SCHEV)
+    assert (hour.n_models, hour.wave_h, hour.wave_t, hour.wave_dir) == (2, 1.6, 6.5, 280)
+    assert hour.surf_h == pytest.approx(1.5 * (6.5 / 8) ** 0.5, abs=0.01)
+
+
+def test_fetch_marine_groups_models(monkeypatch):
+    calls = []
+
+    def fake(url, params, waits=None):
+        models, names = params["models"].split(","), params["hourly"].split(",")
+        calls.append((models, names))
+        times = ["2026-11-24T10:00"] if "ewam" in models else ["2026-11-24T09:00", "2026-11-24T10:00"]
+        hourly = {"time": times}
+        for v in names:
+            for model in models:
+                hourly[v if len(models) == 1 else f"{v}_{model}"] = [9.0] * (len(times) - 1) + [1.0]
+        return {"hourly": hourly}
+
+    monkeypatch.setattr(sw, "get_json", fake)
+    monkeypatch.setattr(sw, "ACTIVE_MODELS", sw.MARINE_MODELS)
+    m = sw.fetch_marine(SCHEV, 3)["hourly"]
+    # one request per group of models that publish the same fields: asking every model for every field costs twice the quota
+    assert [c[0] for c in calls] == [["ewam", "gwam"], ["meteofrance_wave", "ncep_gfswave025"], ["ecmwf_wam025"]]
+    assert sum(len(models) * len(names) for models, names in calls) == 41
+    assert m["time"] == ["2026-11-24T10:00"]
+    assert m["wave_peak_period_ecmwf_wam025"] == [1.0] and "wave_peak_period" not in m     # suffixed, lined up by time
+    assert m["secondary_swell_wave_height_ncep_gfswave025"] == [1.0]
+    assert "secondary_swell_wave_height_ewam" not in m
+
+
+def test_score_uses_the_surf_at_the_beach():
+    passing_by = hr(2.0, 8, 310, 6, 110)
+    passing_by.surf_h = 0.3                              # 2 m at sea, but hardly any of it gets in
+    assert sw.score_hour(passing_by, SCHEV) <= 1
+    arriving = hr(0.5, 8, 310, 6, 110)
+    arriving.surf_h = 1.3
+    assert sw.score_hour(arriving, SCHEV) >= 8
+
+
+def test_small_long_period_swell_counts():
+    # 0.9 m at 17 s is a fun day on an Atlantic reef; 0.9 m at 9 s is barely worth the paddle
+    spot = SPOTS["ribeira-dilhas"]
+    long, short = sw.score_hour(hr(0.9, 17, 300, 5, 110), spot), sw.score_hour(hr(0.9, 9, 300, 5, 110), spot)
+    assert long >= short + 2
+
+
+def test_small_clean_ocean_surf_is_mild_not_good():
+    # knee to waist high on an ocean coast is worth a longboard session, however clean and well spaced it is:
+    # just enough for the calendar, never "good". The same rule as mild surf at Scheveningen.
+    spot = SPOTS["ribeira-dilhas"]
+    assert sw.score_hour(hr(0.7, 12, 300, 3, 110), spot) == CFG["min_score"]
+    assert sw.score_hour(hr(1.3, 12, 300, 3, 110), spot) >= 7
+
+
+def test_score_fills_in_the_surf_size_of_a_plain_hour():
+    hour = hr(1.3, 8, 310, 6, 110)
+    sw.score_hour(hour, SCHEV)
+    assert hour.surf_h == 1.3                            # 8 s is this coast's reference period; 310 is wide open
+    weak = hr(1.3, 5, 310, 6, 110)
+    sw.score_hour(weak, SCHEV)
+    assert weak.surf_h == pytest.approx(1.3 * (5 / 8) ** 0.5, abs=0.01)
+
+
 # --------------------------------------------------------------------------- ski and snowboard
 
 RESORTS = {r["id"]: r for r in CFG["resorts"]}
@@ -299,6 +539,9 @@ def test_resorts_file_is_valid():
         assert r["country"] in sw.SKI_COUNTRIES and r["tz"].count("/") == 1, r["id"]
         assert r["base"] < r["elev"] < r["top"] or r["base"] < r["top"] <= 900, r["id"]
         assert 35 < r["lat"] < 55 and -10 < r["lon"] < 45, r["id"]
+        assert r.get("webcam", "https://").startswith("https://"), r["id"]
+        if "cam" in r:                         # the same rule as for surf spots: a player next to the link to its own page
+            assert r["cam"].startswith("https://") and "webcam" in r, r["id"]
 
 
 def fake_ski_factory(start):
@@ -316,7 +559,8 @@ def fake_ski_factory(start):
 
 def test_ski_end_to_end(tmp_path):
     now = datetime(2026, 12, 9, 4, tzinfo=UTC)
-    cfg = dict(CFG, spots=[SCHEV], resorts=[RESORTS["uludag"], RESORTS["st-anton"]])
+    anton = dict(RESORTS["st-anton"], webcam="https://example.org/webcams", cam="https://example.org/player")
+    cfg = dict(CFG, spots=[SCHEV], resorts=[RESORTS["uludag"], anton], calendar_scores=[7, 10])
     by = sw.run_ski(cfg, now, fetch=fake_ski_factory(now.replace(hour=0)), out_dir=tmp_path)
     assert [len(by[r]) for r in ("uludag", "st-anton")] == [1, 1]
     w = by["st-anton"][0]
@@ -327,11 +571,14 @@ def test_ski_end_to_end(tmp_path):
     data = json.loads(text[len("window.SKI="):].rstrip().rstrip(";"))
     assert [s["id"] for s in data["spots"]] == ["uludag", "st-anton"] and set(data["countries"]) == set(sw.SKI_COUNTRIES)
     s = data["spots"][1]
+    assert s["cam"] == "https://example.org/player" and s["webcam"].endswith("/webcams") and data["spots"][0].get("cam") is None
     assert len(s["score"]) == len(s["sf"]) == len(s["kind"]) == len(s["day"]) and s["windows"][0]["cond"].startswith("20 cm")
 
     # the surf run leaves the ski feeds alone; a resort that fails keeps its feed and its place on the page
     sw.run(cfg, now, fetch=fake_fetch_factory(now.replace(hour=0)), out_dir=tmp_path)
     assert (cal / "st-anton.ics").exists() and (cal / "uludag.ics").exists()
+    assert events(cal / "7" / "st-anton.ics") == 1 and events(cal / "10" / "st-anton.ics") == 0      # stricter ski feeds
+    assert json.loads(text[len("window.SKI="):].rstrip().rstrip(";"))["cal_scores"] == [5, 7, 10]
 
     def flaky(resort, days):
         if resort["id"] == "uludag":

@@ -9,12 +9,21 @@ Finds surfable windows at wave-surfing spots, and good days at ski resorts, for 
 
 👉 **[Current forecast](https://tutubanas.github.io/surf-calendar-plugin/)** (needs GitHub Pages on `main` / `docs`) · [plain table](FORECAST.md)
 
+## What to take, and the camera lines
+
+The arrow on a day's card turns it over to **What to take**: a board, wetsuit and wax for the surf of that day, or skis, snowboard, goggle lens and layers for the mountain. Every option is scored on the hours you would be out: how big the waves break, how far apart they come and how hard they push, how much of the wind blows from the sea, along the beach or from the land, and how cold the water, the air and the wind make it feel together. The best one is on the card, and a tap on it lists all of them from best to worst, each with what is wrong with it that day. The forecast's score is not part of it; on a day the forecast calls poor the panel is simply headed "If you go anyway".
+
+The rules are plain numbers in [`docs/design/gear.js`](docs/design/gear.js): rules of thumb for an average surfer or skier, reasoned out rather than measured, so change them where your own days say otherwise. The lines the camera shows on a day that is not today are in [`docs/design/jokes.js`](docs/design/jokes.js). [`docs/design/index.html`](docs/design/index.html) has sliders to try any day against the rules, and shows every tile and every line on one page; `node tests/gear_check.mjs` checks that known days still get sensible answers.
+
+Live cameras are only shown in the page where their owner offers a player for embedding, with a link to the camera's own site everywhere else.
+
 ## Subscribe
 
-Every spot and every ski resort has its own feed, so you only get the ones you want. On the forecast page open a spot and press **Subscribe to calendar** next to its name: its feed appears right there, with buttons for Google Calendar, Apple or Outlook, and Copy link. The feed address is:
+Every spot and every ski resort has its own feed, so you only get the ones you want. On the forecast page open a spot and press **Subscribe to calendar** next to its name. A pop-up asks from which score you want events (5 and up is every window the page shows; 6, 7 or 8 and up gives fewer, better ones) and has buttons for Google Calendar, Apple or Outlook, and Copy link. The feed addresses are:
 
 ```
-https://tutubanas.github.io/surf-calendar-plugin/cal/<spot-id>.ics
+https://tutubanas.github.io/surf-calendar-plugin/cal/<spot-id>.ics        every window (5 and up)
+https://tutubanas.github.io/surf-calendar-plugin/cal/7/<spot-id>.ics      only stretches scoring 7 or more (also 6 and 8; `calendar_scores` in config.json)
 ```
 
 There is also one combined feed with only the spots listed under `calendar_spots` in `config.json` (Scheveningen and Wijk aan Zee by default):
@@ -29,17 +38,26 @@ Google re-reads subscribed feeds on its own schedule (usually every 8–24 h), s
 
 ## How it scores (0–10)
 
-Model height at sea on its own is misleading, so the score also uses period, swell direction and wind at the beach. There are two sets of thresholds (`PROFILES` in `surfwindows.py`):
+The height of the sea a few kilometres out says little about the surf, so the score is built on **what breaks at the beach**:
+
+1. **Wave trains, not one sea.** Each wave model is asked for the swell, a second swell and the wind sea separately (ECMWF only publishes the whole sea). A 1.2 m swell at 13 s with 1.5 m of 5 s wind chop running past is scored as that swell, not as "1.9 m of chop".
+2. **How much gets in.** Each train is multiplied by the spot's `exposure` and by its *reach* for the direction the train comes from. Reach comes from `coast.json`: for every spot, `tools/coast.py` looks out from just off the beach along the OpenStreetMap coastline (breakwaters included) and notes which bearings are open water. Land closer than 8 km blocks a bearing, land beyond 25 km is left to the wave models, and a swell spreads and bends about 35° to either side. An open straight coast lets in everything straight on, 90 % at 60° and 71 % from along the coast; a beach behind a headland gets less from that side.
+3. **Period.** A train counts as `height × √(period / reference period)`: long-period swell breaks bigger than its height at sea, short-period chop smaller (the Komar–Gaughan breaker height, written so that sizes stay "metres at sea at the reference period": 8 s on wind-swell coasts, 12 s on the ocean).
+4. The trains are added up per model (the biggest one names the period and the direction) and the **median of the models** is the size at the beach. The page shows it next to the height at sea.
+
+That size, the period, the swell direction and the wind at the beach then go through one of two sets of thresholds (`PROFILES` in `surfwindows.py`):
 
 | Factor | Wind swell (Netherlands, Türkiye) | Groundswell (Portugal, Morocco) |
 |---|---|---|
-| Size | <0.5 m flat · 0.5–0.7 m mild (capped at 5, the lowest score that makes a calendar window) · 1–1.5 m decent · 1.5–2.5 m best | <0.5 m nothing · 1.6–2.3 m best · 3 m+ too big |
+| Size at the beach | <0.5 m flat · 0.5–0.7 m mild (capped at 5, the lowest score that makes a calendar window) · 1–1.5 m decent · 1.5–2.5 m best | <0.5 m nothing · 0.5–0.8 m mild (capped at 5) · 1.6–2.3 m best · 3 m+ too big |
 | Period | peak period: <6 s worthless · 7 s+ needed · 8–10 s+ good | <7 s chop · 11 s+ needed · 13 s+ good |
-| Swell dir | within 60° of where the spot's swell comes from is good, and outside that the swell counts as smaller the further it is off; spots can list blocked directions (SW at Scheveningen, behind the harbour jetty) | same |
+| Swell dir | +1 inside the directions the spot works on; spots can list blocked directions (SW at Scheveningen, behind the harbour jetty) | same |
 | Wind | offshore or <5 kn glassy is best · cross-shore is so-so · strong onshore kills it | same |
-| Vetoes | <0.5 m, or <6 s and <1.2 m → capped at 1–2 (flat at the beach) · waves heading away from the beach → flat | <0.5 m, or <7 s and <2 m → capped · 3 m+ → capped at 3 |
+| Vetoes | <0.5 m, or <6 s and <1.2 m → capped at 1–2 (flat at the beach) | <0.5 m, or <7 s and <2 m → capped · 3 m+ → capped at 3 |
 
-The wind-swell numbers come from real sessions in the Netherlands. The groundswell numbers are a first guess and have not been checked against real sessions yet. A spot can set `exposure` (how much of the swell at sea reaches the break: under 1 for sheltered bays, over 1 for swell magnets) and `swell_from` (when the swell wraps in from a different side than the beach faces).
+The wind-swell numbers come from real sessions in the Netherlands. The groundswell numbers are a first guess and have not been checked against real sessions yet.
+
+A spot can still say more than the coastline knows: `swell_from` or `good_swell_dir` (a point or bay the swell wraps into; these win over `coast.json`, and such a spot uses "within 60° is full, fading to nothing at 120°" plus a veto for waves heading away), `blocked_swell_dir`, and `exposure` (under 1 for a spot that gets less than its neighbours, over 1 for a swell magnet). After adding or moving a spot, run `python tools/coast.py <spot-id>`; a spot without an entry falls back to "the way it faces ± 60°".
 
 A **window** is 2+ consecutive daylight hours scoring ≥ `min_score` (default 5). The page shows windows for all 14 days; calendars only get those starting within `calendar_days` (7), because beyond a week only two or three coarse models are left. Events are labelled 🔥 ≥8, 👍 ≥6.5, 🤏 otherwise, and the description lists every hour plus a confidence note (forecasts beyond about 3 days are rough, and confidence drops when the wave models disagree).
 
@@ -63,8 +81,11 @@ By default every number is the blend (median) of five wave models. On the page, 
 ## Run locally
 
 ```bash
-python surfwindows.py   # stdlib only; fetches every spot, takes a few minutes
+python surfwindows.py            # stdlib only; fetches every spot, takes a few minutes
 pytest -q
+node tests/page_parity.mjs       # the page's own scoring, held to surfwindows.py
+node tests/gear_check.mjs        # the hand-edited recommendations in docs/design/
+python tools/coast.py [spot-id]  # after adding or moving spots: rebuilds coast.json from OpenStreetMap
 ```
 
 Open `docs/index.html` in a browser to see the page; it reads `docs/data.js` from the last run.

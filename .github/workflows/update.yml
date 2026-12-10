@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["surfwindows.py", "config.json", "spots.json", "resorts.json", ".github/workflows/update.yml"]
+    paths: ["surfwindows.py", "config.json", "spots.json", "coast.json", "resorts.json", ".github/workflows/update.yml"]
 
 permissions:
   contents: write
@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Test
-        run: pip install -q pytest && pytest -q
+        run: pip install -q pytest && pytest -q && node tests/page_parity.mjs && node tests/gear_check.mjs
       - name: Fetch forecast and build calendar
         run: python surfwindows.py
       - name: Commit

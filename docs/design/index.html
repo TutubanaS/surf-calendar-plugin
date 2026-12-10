@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fish Forecast: every recommendation on one page</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="gear.css">
+<style>
+body{margin:0;font:400 1rem/1.5 Archivo,system-ui,sans-serif;background:#DDE4E3;color:#18343F}
+main{max-width:84rem;margin:0 auto;padding:2rem 1.25rem 5rem}
+h1{font-stretch:112%;font-size:2rem;line-height:1.1;margin:0 0 .4rem}
+h2{font-stretch:112%;font-size:1.5rem;margin:3rem 0 .2rem;padding:.35rem .9rem;border-radius:.6rem;background:#18343F;color:#EAF0EE;display:inline-block}
+h3{font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;margin:1.8rem 0 .6rem;opacity:.7}
+.lead{max-width:70ch;margin:0 0 .6rem;opacity:.85} code{font-size:.875em;background:rgba(24,52,63,.08);padding:.1em .35em;border-radius:.3em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:.7rem}
+.one{display:grid;gap:.3rem;align-content:start}
+.one .gear-x p{-webkit-line-clamp:unset}
+.when{margin:0 0 0 .2rem;font-size:.75rem;line-height:1.4;opacity:.75}
+.when b{font-weight:700}
+.ski{color:#1E2A47}
+/* try a day */
+.try{display:grid;grid-template-columns:17rem 1fr;gap:1.5rem;align-items:start;margin-top:1rem}
+.knobs{display:grid;gap:.55rem;padding:1rem;border-radius:.8rem;background:rgba(255,255,255,.5);position:sticky;top:1rem}
+.knobs label{display:grid;gap:.1rem;font-size:.8125rem}
+.knobs span{display:flex;justify-content:space-between;gap:.5rem}
+.knobs b{font-weight:700;font-variant-numeric:tabular-nums}
+.knobs input{width:100%;margin:0;accent-color:currentColor}
+.card{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.5rem;margin:0 0 1rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1.2rem}
+.cols h4{margin:0 0 .3rem;font-size:1rem;font-stretch:112%}
+.cols .gear-f{min-height:2.4em;margin-bottom:.4rem}
+@media (max-width:52rem){.try{grid-template-columns:1fr}.knobs{position:static;grid-template-columns:1fr 1fr}}
+.jokes{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:.7rem}
+.joke{padding:.75rem .9rem;border-radius:.7rem;background:#18343F;color:#EAF0EE}
+.joke b{display:block;font-stretch:112%} .joke p{margin:.15rem 0 0;font-size:.8125rem;opacity:.75}
+</style>
+<main>
+<h1>Every recommendation on one page</h1>
+<p class="lead">For the hours you would be out, the forecast page works out a few numbers: how big the waves break, how far apart they come, how hard they push,
+the wind from the sea, along the beach and from the land, the water and the air. Every item below says where it is at its best with those numbers and where it stops working.
+The items of a group are ranked on that, the first one is the tile on the day card, and a tap on the tile shows the whole ranking with what is wrong with the others.</p>
+<p class="lead">To change a name, a text, a limit or a drawing, edit <code>docs/design/gear.js</code> (the file explains itself at the top); the camera lines are in <code>docs/design/jokes.js</code>.
+Reload this page to see the result, and run <code>node tests/gear_check.mjs</code> to check that known days still get sensible answers. <a href="../index.html">Back to the forecast</a></p>
+<div id="out"></div>
+</main>
+<script src="gear.js"></script>
+<script src="jokes.js"></script>
+<script src="gear-view.js"></script>
+<script>
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+// the sliders of "try a day": [key, label, min, max, step, start, how to show the value]
+const KNOBS = {
+  surf: [['size', 'Waves at the beach', 0, 5, 0.05, 1.2, v => `${v.toFixed(2)} m, ${GEARVIEW.words('size', v)}`], ['period', 'Time between waves', 3, 20, 0.5, 8, v => v + ' s'],
+    ['speed', 'Wind', 0, 40, 1, 10, v => v + ' kn'], ['angle', 'Wind comes', 0, 180, 5, 0, v => v <= 30 ? 'from the sea' : v < 70 ? 'half from the sea' : v <= 110 ? 'along the beach' : v < 150 ? 'half from the land' : 'from the land'],
+    ['water', 'Water', 0, 30, 0.5, 12, v => v + ' °C'], ['air', 'Air', -5, 40, 1, 12, v => v + ' °C'], ['sun', 'Sky', 0, 1, 0.5, 0, v => ['cloudy', 'some sun', 'sunny'][v * 2]]],
+  ski: [['fresh', 'New snow', 0, 80, 1, 5, v => v + ' cm'], ['depth', 'Snow on the ground', 0, 300, 5, 100, v => v + ' cm'], ['temp', 'Temperature up top', -25, 12, 1, -5, v => v + ' °C'],
+    ['feels', 'Coldest it feels', -40, 10, 1, -10, v => v + ' °C'], ['gust', 'Gusts', 0, 120, 5, 25, v => v + ' km/h'], ['rain', 'Rain', 0, 10, 0.5, 0, v => v + ' mm'],
+    ['bright', 'Light', 0, 100, 5, 60, v => `${v} %, ${GEARVIEW.words('bright', v)}`]]
+};
+const day = {surf: {}, ski: {}};
+Object.keys(KNOBS).forEach(sport => KNOBS[sport].forEach(k => { day[sport][k[0]] = k[5]; }));
+// the numbers the page would hand to the ranking for that day
+function factsOf(sport) {
+  const d = day[sport];
+  if (sport === 'ski') return Object.assign({}, d);
+  const w = GEARVIEW.windParts(d.speed, d.angle, 0);
+  return {size: d.size, period: d.period, wind: d.speed, onshore: w.onshore, cross: w.cross, offshore: w.offshore, water: d.water, air: d.air, sun: d.sun};
+}
+function result(sport) {
+  const facts = factsOf(sport);
+  return `<h3>The day card</h3><div class="card">${GEARVIEW.html(sport, facts) || ''}</div><h3>Behind every tile</h3><div class="cols">`
+    + GEAR[sport].groups.map(g => `<div><h4>${esc(g.label)}</h4>${GEARVIEW.optionsHTML(sport, g.label, facts)}</div>`).join('') + '</div>';
+}
+let html = '';
+[['surf', 'Surf'], ['ski', 'Ski & snowboard']].forEach(([key, name]) => {
+  html += `<h2>${esc(name)}: try a day</h2><div class="try ${key}"><div class="knobs">`
+    + KNOBS[key].map(k => `<label><span>${esc(k[1])} <b data-val="${key}.${k[0]}"></b></span><input type="range" min="${k[2]}" max="${k[3]}" step="${k[4]}" value="${k[5]}" data-knob="${key}.${k[0]}"></label>`).join('')
+    + `</div><div data-result="${key}"></div></div>`;
+  html += `<h2>${esc(name)}: every item and its rules</h2><div class="${key}">`;
+  GEAR[key].groups.forEach(g => {
+    html += `<h3>${esc(g.label)}${g.optional ? ' (shown only when one of them fits)' : ''}</h3><div class="grid">`
+      + g.items.map(item => `<div class="one">${GEARVIEW.tile(g.label, item)}<p class="when"><b>Rule:</b> ${esc(GEARVIEW.fitText(item))}.</p>`
+        + Object.keys(item.why || {}).map(k => item.why[k].map((t, side) => t ? `<p class="when">${esc(GEAR.facts[k][0])} too ${side ? 'high' : 'low'}: “${esc(t)}”</p>` : '').join('')).join('') + '</div>').join('') + '</div>';
+  });
+  html += '</div>';
+});
+html += '<h2>Camera, on a day that is not today</h2>';
+[['later', 'A day still to come'], ['earlier', 'A day gone by']].forEach(([key, name]) => {
+  html += `<h3>${name}</h3><div class="jokes">` + CAM_JOKES[key].map(j => `<div class="joke"><b>${esc(j[0])}</b><p>${esc([].concat(j[1]).join(' / '))}</p></div>`).join('') + '</div>';
+});
+document.getElementById('out').innerHTML = html;
+function redraw(sport) {
+  KNOBS[sport].forEach(k => { document.querySelector(`[data-val="${sport}.${k[0]}"]`).textContent = k[6](day[sport][k[0]]); });
+  document.querySelector(`[data-result="${sport}"]`).innerHTML = result(sport);
+}
+document.addEventListener('input', e => {
+  const knob = e.target.dataset.knob;
+  if (!knob) return;
+  const [sport, key] = knob.split('.');
+  day[sport][key] = +e.target.value;
+  redraw(sport);
+});
+redraw('surf'); redraw('ski');
+</script>
+</html>

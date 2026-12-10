@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="design/gear.css">
 <style>
 @property --fog{syntax:'<color>';inherits:true;initial-value:#DDE4E3}
 @property --sea{syntax:'<color>';inherits:true;initial-value:#18343F}
@@ -64,12 +65,38 @@ border-radius:.5rem;padding:0 .75rem}
 .search svg{width:1rem;height:1rem;flex:none;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
 .search input{flex:1;min-width:0;border:0;background:none;padding:.6rem 0;outline:none}
 .search input::placeholder{color:var(--muted)}
-.tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.75rem}
-.tabs button{font-size:.875rem;font-weight:600;padding:.3rem .7rem;border-radius:999px;border:1px solid var(--line);
-background:none;color:var(--muted);cursor:pointer}
-.tabs button:hover{color:var(--sea)}
-.tabs button[aria-selected=true]{background:var(--sea);color:var(--foam);border-color:var(--sea)}
-.tabs small{font-weight:500;opacity:.7;margin-left:.35rem;font-size:.75rem}
+/* the open menu hangs over the spot panel, whose animated cards would otherwise paint on top of it */
+.tabs{position:relative;z-index:30;margin-top:.85rem}
+.side:has(.dd.open){position:relative;z-index:30}
+.ddbar{display:grid;grid-template-columns:1fr 1fr;border-radius:.85rem;background:color-mix(in srgb,#fff 72%,transparent);
+box-shadow:0 0 0 1px color-mix(in srgb,var(--sea) 13%,transparent),0 .15rem .5rem rgba(13,38,48,.05)}
+.dd{position:relative;min-width:0}
+.dd+.dd{box-shadow:-1px 0 0 color-mix(in srgb,var(--sea) 13%,transparent)}
+.ddb{display:flex;align-items:center;gap:.4rem;width:100%;padding:.5rem .6rem .55rem .85rem;border:0;border-radius:.85rem 0 0 .85rem;background:none;color:var(--sea);
+font-family:inherit;text-align:left;cursor:pointer;transition:background-color .15s ease}
+.dd+.dd .ddb{border-radius:0 .85rem .85rem 0}
+.ddb:hover,.dd.open .ddb{background:color-mix(in srgb,var(--sea) 7%,transparent)}
+.ddv{flex:1;min-width:0;display:grid;gap:.1rem}
+.ddv small{font-size:.6875rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-l)}
+.ddv b{font-size:.9375rem;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ddb .chev{flex:none;width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.55;transition:transform .2s ease}
+.dd.open .chev{transform:rotate(180deg);opacity:1}
+.ddm{position:absolute;z-index:12;left:0;top:calc(100% + .4rem);width:max-content;min-width:14.5rem;max-width:min(19rem,calc(100vw - 2rem));padding:.35rem;border-radius:.9rem;
+background:#fff;box-shadow:0 1rem 2.5rem rgba(13,38,48,.28),0 0 0 1px rgba(13,38,48,.08);display:grid;gap:.1rem;transform-origin:0 0;animation:dd-in .16s cubic-bezier(.2,.7,.2,1)}
+.ddm.r{left:auto;right:0;transform-origin:100% 0}
+.ddm[hidden]{display:none}
+@keyframes dd-in{from{opacity:0;transform:translateY(-.3rem) scale(.97)}}
+.ddm button{display:flex;align-items:center;gap:.7rem;width:100%;padding:.5rem .6rem;border:0;border-radius:.6rem;background:none;text-align:left;cursor:pointer;color:var(--sea)}
+.ddm button:hover,.ddm button:focus-visible{background:color-mix(in srgb,var(--sea) 8%,transparent);outline:0}
+.ddm button[aria-selected=true]{background:color-mix(in srgb,var(--sea) 12%,transparent)}
+.ddi{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:.55rem;background:var(--sea);color:var(--foam)}
+.ddi svg{width:1rem;height:1rem;fill:currentColor}
+.ddi i{font-style:normal;font-size:.6875rem;font-weight:800;letter-spacing:.04em}
+.ddt{flex:1;min-width:0;display:grid;font-size:.9375rem;font-weight:700;line-height:1.2}
+.ddt small{font-size:.75rem;font-weight:500;color:var(--muted-l);margin-top:.1rem}
+.ddm .tick{flex:none;width:1.1rem;height:1.1rem;fill:none;stroke:var(--sea);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.ddm button[aria-selected=true] .tick{opacity:1}
+@media (prefers-reduced-motion:reduce){.ddm{animation:none}}
 .list{list-style:none;margin:.8rem 0 0;padding:0;border-top:1px solid var(--line)}
 .item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;border-bottom:1px solid var(--line)}
 .item{border-left:3px solid transparent}
@@ -79,6 +106,8 @@ background:none;color:var(--muted);cursor:pointer}
 .pick .pn{font-weight:600}
 .pick .pn small{font-weight:500;color:var(--muted);font-size:.75rem;margin-left:.45rem}
 .pick .pw{color:var(--muted);font-size:.8125rem}
+.lcam{display:inline-block;margin-right:.55rem;vertical-align:.08em;color:var(--ink);opacity:.6} .lcam svg{display:block;width:.95rem;height:.95rem;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lcam.link{color:#C9930E;opacity:1}
 .dot{display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:var(--dot);margin-right:.4rem;vertical-align:.08em}
 .pick:hover .pn{text-decoration:underline;text-underline-offset:.2em}
 .item > b{font-size:1.35rem;line-height:1;padding:0 .2rem}
@@ -107,21 +136,52 @@ font-weight:600;font-size:.875rem;cursor:pointer}
 .detail{background:linear-gradient(var(--sea),var(--deep));color:var(--foam);min-width:0;padding-bottom:4rem;
 --line:color-mix(in srgb,var(--foam) 16%,transparent);--muted:var(--muted-d);--track:color-mix(in srgb,var(--foam) 7%,transparent)}
 .wrap{max-width:58rem;margin:0 auto;padding:0 1.25rem}
-.dh{display:flex;align-items:center;gap:.6rem 1rem;flex-wrap:wrap;padding-top:1.4rem}
-.dh h2{font-weight:800;font-stretch:125%;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.05;letter-spacing:-.01em;margin:0}
+.dh{display:flex;align-items:center;gap:.6rem 1rem;padding-top:1.4rem;height:4.2rem;box-sizing:border-box}
+.dh h2{font-weight:800;font-stretch:125%;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.05;letter-spacing:-.01em;margin:0;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .follow{margin-left:auto;display:inline-flex;gap:.4rem;align-items:center;border:1px solid var(--line);
 background:none;border-radius:999px;padding:.35rem .85rem;font-size:.875rem;font-weight:600;cursor:pointer}
 .follow svg{width:.95rem;height:.95rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 .follow[aria-pressed=true]{background:var(--foam);color:var(--sea);border-color:var(--foam)}
 .follow[aria-pressed=true] svg{fill:currentColor}
-.note{color:var(--muted);font-size:.9375rem;margin:.5rem 0 0;max-width:68ch}
+.note{color:var(--muted);font-size:.9375rem;line-height:1.45;margin:.6rem 0 1.1rem;max-width:68ch;height:2.9em;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .note a{color:var(--foam);white-space:nowrap}
 .say{font-size:clamp(1.35rem,2.2vw,1.75rem);font-weight:700;font-stretch:112%;line-height:1.2;
 margin:1.75rem 0 .4rem;text-wrap:balance}
 .saymore{margin:0;max-width:64ch}
-.where{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.5rem;margin-top:1rem;align-items:start}
+.cam{margin:1rem 0 0;border-radius:.75rem;overflow:hidden;background:var(--deep);border:1px solid var(--line)}
+.camv{aspect-ratio:16/9;background:#000;position:relative}
+.camv>*{animation:show .35s ease}
+.camv iframe{display:block;width:100%;height:100%;border:0}
+/* no player to show: a short card instead of an empty screen */
+.camv.poster{aspect-ratio:auto;display:flex;align-items:center;gap:.9rem;padding:.85rem 1rem;
+background:linear-gradient(100deg,color-mix(in srgb,var(--foam) 9%,var(--sea)),var(--deep) 75%)}
+.camic{flex:none;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:.75rem;background:color-mix(in srgb,var(--foam) 10%,transparent)}
+.camic svg{width:1.35rem;height:1.35rem;fill:none;stroke:var(--foam);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.camtx{flex:1;min-width:0;display:grid;gap:.15rem}
+.camtx .st{font-size:.6875rem;letter-spacing:.07em;text-transform:uppercase}
+.camtx h4{margin:0;font-weight:700;font-stretch:112%;font-size:1.0625rem;line-height:1.25;color:var(--foam)}
+.camtx h4{overflow-wrap:anywhere}
+.camtx p{margin:0;font-size:.8125rem;line-height:1.4;color:var(--muted)}
+.camtx p a{color:var(--foam);white-space:nowrap} .camtx p a svg{width:.7rem;height:.7rem;vertical-align:-.05em}
+.camv.off h4{color:var(--muted)}
+@media (max-width:36rem){.camv.poster{flex-wrap:wrap;row-gap:.65rem} .camv.poster .camtx{flex:1 1 calc(100% - 3.7rem)} .camv.poster .camgo{margin-left:3.65rem}}
+.camgo{flex:none;border:0;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:.45rem;padding:.5rem 1.05rem;border-radius:999px;background:var(--foam);color:var(--sea);
+text-decoration:none;font-weight:700;font-size:.875rem}
+.camgo:hover{background:#fff}
+.cam figcaption{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem .85rem;font-size:.8125rem;color:var(--muted)}
+.cam figcaption a{color:var(--foam)}
+.cam .st{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;color:var(--foam)}
+.cam .st::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--muted)}
+.cam .st.live::before{background:var(--fire);animation:livedot 1.8s ease-in-out infinite}
+.cam .st.site::before{background:none;box-shadow:inset 0 0 0 2px var(--foam)}
+.cam .st.off{color:var(--muted)}
+@keyframes livedot{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.cam .st.live::before,.camv>*{animation:none}}
+.where{margin-top:1.5rem}
+.whead .hd{margin:0 0 .25rem}
+.whead .wtime{margin-bottom:.7rem}
 .map{position:relative;margin:0;border-radius:.75rem;overflow:hidden;height:22rem;background:#AAD3DF}
-.tiles{position:absolute;left:50%;top:50%;width:768px;height:768px}
+.tiles{position:absolute;left:50%;top:50%;width:1280px;height:768px}
 .tiles img{position:absolute;width:256px;height:256px}
 .sketch{position:absolute;inset:0;width:100%;height:100%}
 .sketch text{font:600 12px Archivo,system-ui,sans-serif;fill:#5F7A80;text-anchor:middle}
@@ -148,8 +208,7 @@ transition:transform .65s cubic-bezier(.3,.7,.2,1),opacity .3s ease}
 .attr{position:absolute;bottom:.25rem;right:.3rem;z-index:1;font-size:.6rem;color:var(--sea);background:rgba(255,255,255,.75);padding:0 .3rem;border-radius:3px}
 .attr a{color:inherit}
 /* fixed to the map's height, so the charts below never move while the text changes with the hovered hour */
-.winfo{height:22rem;overflow:hidden}
-.winfo .hd{margin-top:.2rem}
+.winfo{height:12.5rem;overflow:hidden;margin-top:1rem}
 .wtime{margin:0 0 .8rem;color:var(--muted);font-size:.8125rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .winfo dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.5rem .9rem;font-size:.875rem;line-height:1.4}
 .winfo dt{font-weight:700;white-space:nowrap}
@@ -189,7 +248,35 @@ background:linear-gradient(color-mix(in srgb,var(--sea) 0%,transparent),rgba(24,
 transform:rotate(11deg);animation:drop var(--t) linear var(--d) infinite paused}
 .is-rain .rain i{animation-play-state:running}
 @keyframes drop{to{transform:translate(-4.6rem,24rem) rotate(11deg)}}
-.scene .say,.scene .saymore{transition:opacity .18s ease}
+.scene .say,.scene .saymore{transition:opacity .18s ease,transform .45s cubic-bezier(.3,.7,.2,1)}
+/* the arrow on the day card slides the words out and "what to take" in */
+.gearb{position:absolute;z-index:3;right:.5rem;top:50%;margin-top:-1.3rem;display:grid;place-items:center;width:2.6rem;height:2.6rem;padding:0;border:0;background:none;
+color:inherit;cursor:pointer;opacity:.75;transition:opacity .15s ease,transform .15s ease}
+.gearb:hover{opacity:1;transform:translateX(2px)} .gearb:active{transform:translateX(4px)}
+.gearb svg{width:1.6rem;height:1.6rem;display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s ease}
+.gear-on .gearb svg{transform:rotate(180deg)}
+.gearl{display:none} .gearl i{font-style:normal}
+.gearp{position:absolute;z-index:2;left:1.4rem;right:4rem;top:1.2rem;bottom:5.6rem;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;align-content:start;overflow:hidden;
+opacity:0;transform:translateX(3rem);pointer-events:none;transition:opacity .25s ease,transform .45s cubic-bezier(.3,.7,.2,1)}
+.gearp h4{grid-column:1/-1;margin:0 0 .1rem;font-weight:700;font-stretch:112%;font-size:1.25rem;line-height:1.2}
+.gearp h4 small{margin-left:.6rem;font-size:.8125rem;font-weight:600;font-stretch:100%;opacity:.7}
+.ski-scene .gearp{bottom:7.4rem}
+.gear-on .gearp{opacity:1;transform:none;pointer-events:auto}
+.gear-on .say,.gear-on .saymore{opacity:0;transform:translateX(-3rem);pointer-events:none}
+.scene.swap .gearp{opacity:0}
+/* phone: the four tiles fill the card (a tap opens the details), and the arrow becomes a pill that says what it does */
+@media (max-width:36rem){.gearp{left:1rem;right:1rem;top:.9rem;bottom:3.6rem;gap:.4rem;grid-template-rows:auto;grid-auto-rows:minmax(0,1fr)} .gearp h4{font-size:1.05rem}
+ .gearp .gear-t{display:grid;grid-template-columns:auto 1fr;align-content:center;align-items:center;gap:.3rem .45rem;padding:.45rem .6rem;background:color-mix(in srgb,#fff 68%,transparent)}
+ .gearp .gear-x{display:contents} .gearp .gear-x p{display:none}
+ .gearp .gear-a{width:1.75rem;height:1.75rem;border-radius:.4rem} .gearp .gear-a svg{width:1.55rem;height:1.55rem} .gearp .gear-icon{width:1.1rem!important;height:1.1rem!important}
+ .gearp .gear-x b{grid-column:1/-1;font-size:.875rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden} .ski-scene .gearp{bottom:3.6rem}
+ .scene{min-height:17.5rem!important}
+ .gearb{right:.7rem;top:auto;margin-top:0;bottom:.7rem;width:auto;height:2.2rem;padding:0 .45rem 0 .85rem;display:inline-flex;align-items:center;gap:.1rem;border-radius:999px;
+ background:var(--foam);color:var(--sea);opacity:1;font-family:inherit;font-weight:700;font-size:.8125rem;box-shadow:0 2px 10px rgba(0,0,0,.28)}
+ .gearb:hover,.gearb:active{transform:none} .gearb:active{scale:.97}
+ .gearb svg{width:1.05rem;height:1.05rem;stroke-width:2.8}
+ .gearl{display:block} .gearl i+i,.gear-on .gearl i{display:none} .gear-on .gearl i+i{display:inline}
+ .gear-on .gearb{flex-direction:row-reverse;padding:0 .85rem 0 .45rem}}
 .scene.swap .say,.scene.swap .saymore{opacity:0}
 .sw{z-index:1}
 .scene{min-height:19.5rem} .scene .say{margin:0 0 .4rem;position:relative;max-width:22ch;min-height:2.4em}
@@ -261,9 +348,9 @@ background:var(--foam);border-radius:1px;pointer-events:none}
 /* two bars stay in reach while you scroll a spot: its name, then the days */
 .spotbar{position:sticky;top:0;z-index:7;height:0}
 .sb{position:absolute;left:0;right:0;top:0;height:2.6rem;display:flex;align-items:center;gap:.6rem;background:var(--sea);
-opacity:0;visibility:hidden;transform:translateY(-35%);transition:transform .22s ease,opacity .22s ease,visibility .22s}
+visibility:hidden;transform:translateY(-100%);transition:transform .25s cubic-bezier(.3,.7,.2,1),visibility .25s}
 .sb::before,.daybar::before{content:"";position:absolute;top:0;bottom:0;left:-100vw;right:-100vw;background:var(--sea);z-index:-1}
-.spotbar.stuck .sb{opacity:1;visibility:visible;transform:none}
+.spotbar.stuck .sb{visibility:visible;transform:none}
 .sbn{border:0;background:none;color:var(--foam);padding:0;min-width:0;cursor:pointer;font-weight:800;
 font-stretch:112%;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sb b{font-size:1.05rem;white-space:nowrap;margin-right:auto}
@@ -296,7 +383,9 @@ font-weight:500;font-size:.7rem;border-right:1px solid color-mix(in srgb,var(--f
 .wg .sky svg{width:1.05rem;height:1.05rem}
 .daytabs{display:flex;gap:.4rem;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
 .daytabs::-webkit-scrollbar{display:none}
-.daytabs{-webkit-mask-image:linear-gradient(90deg,transparent,#000 1.2rem,#000 calc(100% - 1.2rem),transparent);mask-image:linear-gradient(90deg,transparent,#000 1.2rem,#000 calc(100% - 1.2rem),transparent);padding:0 1.2rem}
+/* more days to the left or right: the row fades out on that side and an arrow sits in the fade */
+.daytabs{--ml:0rem;--mr:0rem;--fade:linear-gradient(90deg,transparent calc(var(--ml)*.4),#000 var(--ml),#000 calc(100% - var(--mr)),transparent calc(100% - var(--mr)*.4));-webkit-mask-image:var(--fade);mask-image:var(--fade)}
+.daybar.can-l .daytabs{--ml:3.4rem} .daybar.can-r .daytabs{--mr:3.4rem}
 .daytab{flex:none;flex-direction:column;align-items:center;gap:.05rem;min-width:3.7rem;padding:.45rem .6rem .5rem}
 .daytab .dw{font-size:.75rem;font-weight:500;color:var(--muted);line-height:1.2}
 .daytab .dd{font-size:1.3rem;font-weight:800;font-stretch:112%;line-height:1.1}
@@ -305,10 +394,14 @@ font-weight:500;font-size:.7rem;border-right:1px solid color-mix(in srgb,var(--f
 .daytab.vis{border-color:var(--muted)}
 .daytab.gone{opacity:.62}
 .daytab.gone.on{opacity:1}
-.daytab.today .dw{color:var(--foam);font-weight:700}
-.daytab.on .dw,.daytab.on small,.daytab.on.today .dw{color:var(--muted-l)}
-.panb{flex:none;width:2.1rem;border:1px solid var(--line);border-radius:.5rem;background:none;cursor:pointer;font-size:1.2rem;line-height:1}
-.panb:hover{border-color:var(--muted)}
+.daytab.today{border-color:var(--fire);box-shadow:inset 0 0 0 1px var(--fire)}
+.daytab.today .dw{color:var(--fire);font-weight:700}
+.daytab.on .dw,.daytab.on small{color:var(--muted-l)}
+.panb{position:absolute;z-index:2;top:.4rem;bottom:.4rem;left:0;width:2.2rem;padding:0;border:0;background:none;color:var(--foam);cursor:pointer;font-size:1.7rem;line-height:1;
+opacity:0;pointer-events:none;transition:opacity .25s ease,transform .15s ease}
+.panb[data-pan="1"]{left:auto;right:0}
+.daybar.can-l .panb[data-pan="-1"],.daybar.can-r .panb[data-pan="1"]{opacity:.9;pointer-events:auto}
+.panb[data-pan="-1"]:hover{transform:translateX(-2px);opacity:1} .panb[data-pan="1"]:hover{transform:translateX(2px);opacity:1}
 .daytab{display:flex;align-items:baseline;gap:.5rem;border:1px solid var(--line);background:none;border-radius:.5rem;
 padding:.4rem .75rem;cursor:pointer;font-weight:600;font-size:.9375rem}
 .daytab b{font-size:1.15rem}
@@ -318,8 +411,15 @@ padding:.4rem .75rem;cursor:pointer;font-weight:600;font-size:.9375rem}
 .charts{position:relative;margin-top:1rem;cursor:grab;touch-action:pan-y;user-select:none}
 .charts.drag{cursor:grabbing}
 .charts.drag .cz{transition:none}
-.cdays{position:relative;height:1.2rem;margin-left:2rem;font-size:.75rem;font-weight:600}
+.cdays{position:relative;height:1.75rem;margin-left:2rem;font-size:.75rem;font-weight:600}
 .cdays span{position:absolute;padding-left:.35rem;white-space:nowrap;color:var(--muted)}
+.cdays .ld{top:0;height:1.5rem;padding:0 1px;box-sizing:border-box;display:block}
+.cdays .ld b{display:grid;place-items:center;height:100%;border-radius:.35rem;background:color-mix(in srgb,var(--foam) 8%,transparent);font-weight:700;overflow:hidden;
+transition:background-color .2s ease}
+.cdays .ld.tdy b{background:none;box-shadow:inset 0 0 0 1.5px var(--fire);color:var(--fire)}
+.cdays .ld.hov b{background:color-mix(in srgb,var(--foam) 20%,transparent)}
+.cdays .ld.tdy.hov b{background:color-mix(in srgb,var(--fire) 18%,transparent)}
+.cdays .lh{top:.2rem}
 .cdays span.on{color:var(--foam)}
 .cp .hd{margin:1.1rem 0 .4rem 2rem}
 .cp .hd{flex-wrap:nowrap}
@@ -337,10 +437,12 @@ transition:left .65s cubic-bezier(.3,.7,.2,1),width .65s cubic-bezier(.3,.7,.2,1
 .cdays{overflow:hidden}
 .csky{position:absolute;left:0;right:0;top:.4rem;height:1rem;pointer-events:none}
 .csky span{position:absolute;top:0;transform:translateX(-50%);line-height:0}
-.csky svg{width:1rem;height:1rem}
+.csky .nowt{top:-.15rem;padding:.12rem .35rem;border-radius:.3rem;background:var(--foam);color:var(--sea);font-size:.625rem;font-weight:700;line-height:1;letter-spacing:.03em}
 .cdays .ld,.cdays .lh{transition:opacity .3s ease;color:var(--foam)}
 .cdays .lh,.zoomed .cdays .ld{opacity:0}
 .zoomed .cdays .lh{opacity:1}
+.cplot .cz>svg{transform:scaleY(var(--zy,1));transform-origin:0 100%;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.gl{position:absolute;left:0;right:0;height:1px;background:var(--foam);opacity:.1;pointer-events:none}
 .yt{position:absolute;right:calc(100% + .4rem);transform:translateY(-50%);font-size:.6875rem;color:var(--muted);line-height:1}
 .cnote{position:absolute;right:.4rem;transform:translateY(-130%);font-size:.6875rem;color:var(--muted);line-height:1;white-space:nowrap}
 .charts .arrows{margin-left:2rem}
@@ -409,10 +511,18 @@ background:color-mix(in srgb,var(--foam) 12%,transparent);color:var(--foam);font
 
 /* ---- a spot's own calendar: its links open under its name, no dialog */
 .x{border:0;background:none;font-size:1.6rem;line-height:1;cursor:pointer;padding:0 .3rem;color:var(--muted)}
-.dha{margin-left:auto;display:flex;flex-wrap:wrap;gap:.45rem}
+.dha{margin-left:auto;display:flex;flex:none;gap:.45rem}
 .dha .follow{margin-left:0}
 .follow[aria-expanded=true]{background:var(--foam);color:var(--sea);border-color:var(--foam)}
-.subrow{margin-top:.75rem;display:grid;gap:.5rem;justify-items:start;animation:show .2s ease}
+.subdlg{width:min(30rem,calc(100vw - 1.5rem));max-height:calc(100vh - 1.5rem);overflow-y:auto;margin:auto;border:0;border-radius:1rem;padding:0 1.4rem 1.4rem;
+background:var(--deep);color:var(--foam);box-shadow:0 1rem 3rem rgba(0,0,0,.45);--muted:var(--muted-d);--line:color-mix(in srgb,var(--foam) 18%,transparent)}
+.subdlg[open]{display:grid;gap:.75rem;justify-items:start;animation:show .2s ease}
+.subdlg::backdrop{background:color-mix(in srgb,var(--deep) 60%,transparent);animation:show .2s ease}
+.sd-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;height:3.4rem;margin-bottom:-.5rem}
+.sd-top strong{font-weight:700;font-stretch:112%;font-size:1.125rem}
+.sd-l{margin:.4rem 0 -.25rem;font-size:.8125rem;font-weight:600}
+.subdlg .seg{display:flex;width:100%}
+.subdlg .seg button{flex:1;padding:.5rem 0;font-size:.875rem}
 .subt{margin:0;font-size:.875rem;color:var(--muted);max-width:66ch}
 .subacts{display:flex;flex-wrap:wrap;gap:.4rem}
 .sbtn{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:none;color:var(--foam);
@@ -421,12 +531,13 @@ padding:.38rem .9rem;font-size:.8125rem;font-weight:600;text-decoration:none;cur
 .sbtn.main{background:var(--foam);color:var(--sea);border-color:var(--foam)}
 .subl{margin:0;font-size:.75rem;color:var(--muted);overflow-wrap:anywhere}
 .subl code{font:inherit;color:var(--foam)}
-.srcbar{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem;margin-top:.8rem;font-size:.875rem}
-.srcbar label{font-weight:700}
+.viewbar{flex-wrap:wrap}
+.srcbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.35rem .6rem;margin-left:auto;font-size:.8125rem}
+.srcbar label{color:var(--muted)}
 .srcbar select{font:inherit;font-size:.875rem;color:var(--foam);background:color-mix(in srgb,var(--foam) 8%,transparent);border:1px solid var(--line);
 border-radius:.4rem;padding:.3rem .5rem;max-width:100%}
 .srcbar option{color:var(--ink);background:#fff}
-.srcnote{color:var(--muted);font-size:.8125rem;flex-basis:100%}
+.srcnote{color:var(--muted);font-size:.8125rem;flex-basis:100%;text-align:right}
 
 /* ---- phones: a menu button, the menu, and a way back up to the search */
 .burger,.sbs{flex:none;place-items:center;width:2.6rem;height:2.6rem;border:0;border-radius:.5rem;background:none;padding:0;cursor:pointer}
@@ -457,16 +568,19 @@ text-align:left;font-weight:600;cursor:pointer}
 
 
 /* ---- surf or ski: one switch, and every colour on the page turns with it */
-.modes{position:relative;display:grid;grid-template-columns:1fr 1fr;margin-top:1.1rem;padding:3px;border-radius:999px;
-background:color-mix(in srgb,var(--sea) 7%,transparent);border:1px solid var(--line)}
-.modes::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--sea);
-transition:transform .5s cubic-bezier(.3,.7,.2,1)}
-body.ski .modes::before{transform:translateX(100%)}
-.modes button{position:relative;display:flex;align-items:center;justify-content:center;gap:.45rem;border:0;background:none;
-padding:.45rem .6rem;border-radius:999px;font-weight:700;font-size:.875rem;cursor:pointer;color:var(--muted);transition:color .4s ease}
-.modes button[aria-selected=true]{color:var(--foam)}
+.modes{display:flex;align-items:center;gap:.25rem;margin-top:1.1rem;padding:.25rem .35rem .25rem 2.45rem;border-radius:999px;background:var(--sea);color:var(--foam)}
+.marr{flex:none;display:grid;place-items:center;width:2.1rem;height:2.1rem;border:0;background:none;opacity:.8;
+color:inherit;cursor:pointer;transition:opacity .15s ease,transform .15s ease}
+.marr:hover{opacity:1;transform:translateX(2px)} .marr:active{transform:translateX(4px)}
+.marr svg{width:1.05rem;height:1.05rem;stroke-width:2.4}
+.mnames{flex:1;min-width:0;display:grid;border:0;background:none;color:inherit;font-family:inherit;cursor:pointer;padding:.3rem 0;overflow:hidden}
+.mnames span{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700;font-stretch:112%;font-size:.9375rem;white-space:nowrap;
+opacity:0;transform:translateX(1.4rem);transition:opacity .3s ease,transform .45s cubic-bezier(.3,.7,.2,1)}
+.mnames span.on{opacity:1;transform:none}
+.mnames span.on~span{transform:translateX(1.4rem)} .mnames span:not(.on):has(~.on){transform:translateX(-1.4rem)}
 .modes svg{width:1.15rem;height:1.15rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .modes svg .cap{fill:currentColor;stroke:none}
+.marr svg{stroke-width:2.4}
 #verdict,#sub,#tabs,#list,#sea,.detail .wrap{transition:opacity .35s ease}
 .switching #verdict,.switching #sub,.switching #tabs,.switching #list,.switching #sea,.switching .detail .wrap{opacity:0;transition-duration:.2s}
 body.ski .map{background:#E9EDF2}
@@ -484,6 +598,9 @@ body.ski .map{background:#E9EDF2}
 .mtn .far{fill:#8C9DBE} .mtn .mid{fill:#51628B} .mtn .near{fill:#263250} .mtn .trees{fill:#1A243B}
 .mtn .snowcap{fill:#F6F8FC} .mtn .l2 .snowcap{fill:#E2E9F5} .mtn .shade{fill:#1D2943;opacity:.2}
 .mtn .cap{transform-box:view-box;transform-origin:0 0;transition:transform 1s cubic-bezier(.3,.7,.2,1)}
+.mtn .pan{animation:pan var(--d) linear infinite}
+@keyframes pan{to{transform:translateX(-1200px)}}
+@media (prefers-reduced-motion:reduce){.mtn .pan{animation:none}}
 .mtn .fogs{opacity:0;transition:opacity .9s ease}
 .is-fog .mtn .fogs{opacity:1} .is-mist .mtn .fogs{opacity:.5}
 .mtn .fog{fill:#F3F5F9;filter:url(#fogblur);animation:mist 10s ease-in-out infinite alternate}
@@ -518,11 +635,12 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
  .sea{margin-top:0}
  .wrap{padding:0 2.5rem}
  .detail{min-height:100vh}
+ /* the plots start where the map, the Table/Charts switch and the table start; the axis numbers hang in the page margin */
+ .cdays,.cplot,.aclip{margin-left:0} .cp .hd{margin-left:0}
  .sbs{display:none}
 }
 @media (max-width:74rem){
- .where{grid-template-columns:minmax(0,1fr)}
- .winfo{height:19rem}
+ .winfo{height:15rem}
 }
 @media (max-width:36rem){
  .row{grid-template-columns:3.4rem 1fr 2.9rem;gap:.6rem;padding:0 .25rem 0 .5rem}
@@ -535,7 +653,6 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
  .hourly{padding:0 .5rem}
  .tplot{height:5.5rem}
  .map{height:19rem}
- .winfo{height:23rem}
  .scene{min-height:21rem}
  .arrows span:nth-child(even){display:none}
  .guide{left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto!important;max-height:75vh}
@@ -543,7 +660,6 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
  .side .sea{display:none}
  .side{padding-bottom:1.25rem}
  .verdict{font-size:1.7rem;margin-top:1.1rem}
- .panb{display:none}
  .daybar{margin:1rem -1.25rem 0;padding:.4rem 0}
  .daytab{min-width:3.4rem;padding:.35rem .5rem .4rem}
  .daytab .dd{font-size:1.15rem}
@@ -551,7 +667,6 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
  .scene .say{padding-right:4.6rem;max-width:none;min-height:3.6em}
  .sun{width:3rem;height:3rem;right:.8rem;top:.8rem}
  .clouds{scale:.58;transform-origin:100% 0}
- .where{gap:1rem}
  .cp .hd small{display:none}
  .cp .hd small.live{display:block}
  .wrap{display:flex;flex-direction:column}
@@ -567,9 +682,10 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
  .sb{opacity:1;visibility:visible;transform:none;transition:none}
  .sb .burger,.sb .sbs{display:none}
  .back{display:grid}
- .daybar{order:1} .scene{order:2} .map{order:3} .winfo{order:4} .viewbar{order:5} .srcbar{order:6} .charts,.wgwrap{order:7} details.hourly{order:8}
- .dh,.subrow{order:9} .note{order:10} footer{order:11}
- .dh{padding-top:1.4rem} .dh h2,.dha [data-fav]{display:none} .dha{margin-left:0}
+ .daybar{order:1} .scene,.cam{order:2} .whead,.map{order:3} .winfo{order:4} .viewbar{order:5} .srcbar{order:6} .charts,.wgwrap{order:7} details.hourly{order:8}
+ .dh{order:9} .note{order:10} footer{order:11}
+ .dh{padding-top:1.4rem;height:auto} .dh h2,.dha [data-fav]{display:none} .dha{margin-left:0}
+ .note{height:auto;display:block;margin-bottom:0}
  .viewbar{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line)}
  .seg{flex:1;display:flex}
  .seg button{flex:1;padding:.5rem 0;font-size:.875rem}
@@ -578,7 +694,7 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
  .follow{padding:.25rem .65rem;font-size:.8125rem}
  .ski-scene{padding-bottom:6.6rem} .mtn{height:6.8rem}
  .note{font-size:.8125rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
- .srcbar{margin-top:.5rem;flex-wrap:nowrap}
+ .srcbar{flex-basis:100%;min-width:0;margin-left:0;flex-wrap:nowrap}
  .srcbar label{white-space:nowrap}
  .srcbar select{flex:1;min-width:0}
  .srcnote{display:none}
@@ -586,13 +702,13 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
  .scene .say{font-size:1.2rem;min-height:0}
  .saymore{font-size:.875rem;line-height:1.45}
  .sw{height:3.4rem}
- .map{height:14.5rem;margin-top:.8rem}
+ .map{height:14.5rem}
+ .whead{margin-top:1rem}
  .daybar{margin-top:0}
  .ex{display:none}
- .winfo{height:13rem}
- .winfo .hd{margin:.4rem 0 .15rem}
- .winfo .hd h3{font-size:1.05rem}
- .wtime{margin-bottom:.45rem}
+ .winfo{height:11.5rem;margin-top:.6rem}
+ .whead .hd h3{font-size:1.05rem}
+ .whead .wtime{margin-bottom:.45rem}
  .winfo dl{gap:.28rem .7rem;font-size:.8125rem;line-height:1.35}
  .charts{margin:.4rem -1.25rem 0}
  .cdays,.cplot,.aclip{margin-left:0}
@@ -623,9 +739,12 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
       <p class="top"><strong>Fish Forecast</strong>
         <button type="button" class="info" data-guide="page" aria-label="How this page works" aria-expanded="false">i</button>
         <span class="upd" id="updated"></span></p>
-      <div class="modes" id="modes" role="tablist" aria-label="Sport" hidden>
-        <button type="button" role="tab" data-mode="surf" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 16c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></svg>Surf</button>
-        <button type="button" role="tab" data-mode="ski" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9.5 7l4 6.5 2.5-3.5L22 20Z"/><path class="cap" d="M7.4 10.7 9.5 7l2.2 3.6-1.2-.6-1 1.1Z"/></svg>Ski &amp; snowboard</button>
+      <div class="modes" id="modes" role="group" aria-label="Sport" hidden>
+        <button type="button" class="mnames" data-modestep="1" aria-live="polite" title="Switch sport">
+          <span data-mode="surf" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 16c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></svg>Surf</span>
+          <span data-mode="ski" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9.5 7l4 6.5 2.5-3.5L22 20Z"/><path class="cap" d="M7.4 10.7 9.5 7l2.2 3.6-1.2-.6-1 1.1Z"/></svg>Ski &amp; snowboard</span>
+        </button>
+        <button type="button" class="marr" data-modestep="1" aria-label="Next sport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
       <h1 class="verdict" id="verdict">Loading the forecast.</h1>
       <p class="sub" id="sub"></p>
@@ -645,6 +764,8 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
 
 <div class="guide" id="guide" role="dialog" aria-label="Guide" hidden></div>
 
+<dialog class="subdlg" id="subdlg" aria-labelledby="sd-t"></dialog>
+
 <dialog class="menu" id="menu" aria-label="Menu">
   <div class="menu-in" tabindex="-1" autofocus>
     <div class="menu-top"><strong>Fish Forecast</strong>
@@ -660,6 +781,9 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
 
 <script src="data.js"></script>
 <script src="ski.js"></script>
+<script src="design/gear.js"></script>
+<script src="design/jokes.js"></script>
+<script src="design/gear-view.js"></script>
 <script>
 (() => {
 'use strict';
@@ -743,6 +867,7 @@ function summarize(s) {      // the spot's best coming hour and next window, fro
   const light = s.hrs.filter(h => h.day), ahead = light.filter(h => h.ms + HOUR > NOW);
   s.best = maxBy(ahead.length ? ahead : light.length ? light : s.hrs, h => h.score);
   s.next = s.wins.filter(w => w.e > NOW).sort((a, b) => a.s - b.s)[0] || null;
+  s.out = null;
 }
 function prepSurf(D) {
 const byId = {};
@@ -765,7 +890,8 @@ D.spots.forEach(s => {
     h.rise = h.tide == null ? null : b && b.tide != null ? b.tide > h.tide : a && a.tide != null ? h.tide > a.tide : null;
     h.e = b ? Math.min(b.ms, h.ms + 3 * HOUR) : h.ms + HOUR;      // where this hour's stretch ends (later days are 3-hourly)
     h.i = i;
-    h.base = {wh: h.wh, wt: h.wt, wd: h.wd, lo: h.lo, hi: h.hi, score: h.score, kind: h.kind, en: h.en};
+    h.sf = s.sf ? s.sf[i] : surfOf([[h.wh, h.wd, h.wt]], s).sf;      // size at the beach; an older data file leaves it to us
+    h.base = {wh: h.wh, wt: h.wt, wd: h.wd, lo: h.lo, hi: h.hi, sf: h.sf, score: h.score, kind: h.kind, en: h.en};
   });
   s.wins = (s.windows || []).map(w => ({s: w.s * 1000, e: w.e * 1000, best: w.best, cond: w.cond, conf: w.conf}));
   s.baseWins = s.wins;
@@ -783,16 +909,49 @@ const inWin = (s, ms) => s.wins.some(w => ms >= w.s && ms < w.e);
 const pushWord = en => en < 2 ? 'almost no push' : en < 6 ? 'weak' : en < 15 ? 'a decent push' : en < 40 ? 'plenty of push' : 'a lot of power';
 const wetsuit = t => t >= 23 ? 'boardshorts' : t >= 20 ? 'a shorty or 2 mm' : t >= 17 ? 'a 3/2 wetsuit' : t >= 14 ? 'a 4/3 wetsuit'
   : t >= 11 ? 'a 5/4 with boots' : 'a 5/4 or 6/5 with boots, gloves and hood';
+// the wetsuit for a set of numbers (water, air, wind, sun) as design/gear.js ranks it; the line above is only for when that file is missing
+const suitFor = f => { const p = window.GEARVIEW && GEARVIEW.pick('surf', f).find(p => p.label === 'Wetsuit'); return p && p.item.say ? p.item.say : wetsuit(f.water); };
 // share of the swell that gets in, by direction: same rule as swell_reach() in surfwindows.py
 function reach(s, dir) {
+  if (s.rt) {                                  // worked out from the shape of the coast (tools/coast.py)
+    const n = s.rt.length, pos = mod(dir) / (360 / n), i = Math.floor(pos), part = pos - i;
+    return s.rt[i % n] * (1 - part) + s.rt[(i + 1) % n] * part;
+  }
   if (inArc(dir, s.good)) return 1;
   const out = Math.min(angDiff(dir, s.good[0]), angDiff(dir, s.good[1]));
   return out >= 60 ? 0 : Math.cos(out * 1.5 * Math.PI / 180);
 }
-function limits(s) {
-  const P = D.profiles[s.profile] || D.profiles.windswell, ex = s.exposure || 1;
-  return {flat: P.flat / ex, best: [P.best[0] / ex, P.best[1] / ex], tooBig: P.too_big ? P.too_big / ex : null,
-          chop: P.chop_t, swell: P.swell_t, ex};
+const TRAINS = ['swell_wave', 'secondary_swell_wave', 'wind_wave'];
+// the wave trains one model sees at one hour, as [height, direction, peak period]: trains_of() in surfwindows.py
+function trainsOf(col, i, model) {
+  const T = D.trains || {}, toPeak = (T.mean_models || []).includes(model) ? T.to_peak : 1;
+  const seaDir = col('wave_direction')[i], out = [];
+  TRAINS.forEach(p => {
+    const h = col(p + '_height')[i], d = col(p + '_direction')[i];
+    const t = col(p + '_peak_period')[i] || (col(p + '_period')[i] || 0) * toPeak;
+    if (h > 0 && t) out.push([h, d == null ? seaDir : d, t]);
+  });
+  if (!out.length && TRAINS.every(p => col(p + '_height')[i] == null)) {      // a model without trains: the whole sea is one
+    const t = col('wave_peak_period')[i] || col('wave_period')[i];
+    if (t) out.push([col('wave_height')[i], seaDir, t]);
+  }
+  return out;
+}
+// the surf those trains make at a spot, and the period and direction of the train behind most of it: surf_of() in surfwindows.py
+function surfOf(trains, s) {
+  const P = D.profiles[s.profile] || D.profiles.windswell;
+  let sum = 0, top = 0, best = -1;
+  trains.forEach((t, i) => {
+    // an older data file has no reference period: then a train counts with its height at sea, as it used to
+    const size = t[0] * (s.exposure || 1) * reach(s, t[1]) * (P.ref_t ? Math.sqrt(t[2] / P.ref_t) : 1);
+    sum += Math.pow(size, 1.6);
+    if (size > best) { best = size; top = i; }
+  });
+  return {sf: Math.round(Math.pow(sum, 0.625) * 100) / 100, wt: trains[top][2], wd: trains[top][1]};
+}
+function limits(s) {      // sizes are what breaks at the beach, like the sf of every hour
+  const P = D.profiles[s.profile] || D.profiles.windswell;
+  return {flat: P.flat, best: P.best, tooBig: P.too_big || null, chop: P.chop_t, swell: P.swell_t};
 }
 function getDays(s) {
   if (s.days) return s.days;
@@ -909,7 +1068,7 @@ const stepPts = (table, x) => { for (const row of table) if (row[0] == null || x
 // the same rules as score_hour() in surfwindows.py, driven by the tables in data.js; change both together
 function scoreHour(h, s) {
   const P = D.profiles[s.profile] || D.profiles.windswell, t = h.wt, w = h.wsx;
-  const hgt = h.wh * (s.exposure || 1) * reach(s, h.wd);          // what reaches the break
+  const hgt = h.sf;                                               // what breaks at the beach
   let pts = stepPts(P.size, hgt) + stepPts(P.period, t), kind;
   if (s.blocked && inArc(h.wd, s.blocked)) pts -= 2;
   else if (inArc(h.wd, s.good)) pts += 1;
@@ -920,7 +1079,7 @@ function scoreHour(h, s) {
   if (w < 5) kind = 'glassy';
   if (hgt < P.flat) pts = Math.min(pts, 1);
   if (t < P.chop_t && hgt < P.chop_h) pts = Math.min(pts, 2);
-  if (angDiff(h.wd, s.from) > 100) pts = Math.min(pts, 1);
+  if (!s.rt && angDiff(h.wd, s.from) > 100) pts = Math.min(pts, 1);      // a coast table says so itself
   if (P.mild && hgt < P.mild) pts = Math.min(pts, 5);
   if (P.too_big && hgt >= P.too_big) pts = Math.min(pts, 3);
   return {score: Math.round(Math.max(0, Math.min(10, pts)) * 10) / 10, kind};
@@ -944,7 +1103,7 @@ function windowsOf(s) {       // runs of good daylight hours, like find_windows(
   close();
   return out;
 }
-function applyValues(s, vals) {      // vals: [height, period, direction] per hour, null where the model has nothing
+function applyValues(s, vals) {      // vals: [height at sea, period, direction, size at the beach] per hour, null where the model has nothing
   let covered = 0;
   s.hrs.forEach((h, i) => {
     const v = vals && vals[i];
@@ -952,6 +1111,7 @@ function applyValues(s, vals) {      // vals: [height, period, direction] per ho
       h.wh = h.lo = h.hi = v[0];
       h.wt = v[1];
       h.wd = v[2];
+      h.sf = v[3];
       const r = scoreHour(h, s);
       h.score = r.score;
       h.kind = r.kind;
@@ -968,20 +1128,20 @@ function applyValues(s, vals) {      // vals: [height, period, direction] per ho
 async function fetchModel(s, model) {
   s.models = s.models || {};
   if (s.models[model]) return s.models[model];
-  const vars = 'wave_height,wave_direction,wave_period,wave_peak_period,swell_wave_height,swell_wave_peak_period,wind_wave_height,wind_wave_peak_period';
+  const vars = 'wave_height,wave_direction,wave_period,wave_peak_period,' + TRAINS.map(p => `${p}_height,${p}_direction,${p}_period`).join(',')
+    + ',swell_wave_peak_period,wind_wave_peak_period';
   const r = await fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${s.mlat}&longitude=${s.mlon}&hourly=${vars}&models=${model}&forecast_days=${D.forecast_days}&past_days=${D.past_days || 0}&timezone=GMT`);
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const H = (await r.json()).hourly, col = k => H[k] || H[k + '_' + model] || [], at = {};
   H.time.forEach((t, i) => { at[Date.parse(t + 'Z')] = i; });
-  const wh = col('wave_height'), wd = col('wave_direction'), pk = col('wave_peak_period'), mean = col('wave_period');
-  const sh = col('swell_wave_height'), sp = col('swell_wave_peak_period'), nh = col('wind_wave_height'), np = col('wind_wave_peak_period');
+  const wh = col('wave_height'), wd = col('wave_direction');
   return (s.models[model] = s.hrs.map(h => {
     const i = at[h.ms];
     if (i == null || !(wh[i] > 0) || wd[i] == null) return null;      // a model that does not cover this sea answers 0
-    let t = pk[i];
-    if (t == null) t = sp[i] != null && (np[i] == null || (sh[i] || 0) >= (nh[i] || 0)) ? sp[i] : np[i];
-    if (!t) t = mean[i];
-    return t ? [Math.round(wh[i] * 100) / 100, Math.round(t * 10) / 10, Math.round(wd[i])] : null;
+    const trains = trainsOf(col, i, model);
+    if (!trains.length) return null;
+    const surf = surfOf(trains, s);
+    return [Math.round(wh[i] * 100) / 100, Math.round(surf.wt * 10) / 10, Math.round(surf.wd), surf.sf];
   }));
 }
 async function ensureSource(s) {
@@ -1019,7 +1179,7 @@ function syncSource() {       // a spot opened while a single model is chosen ge
 function sourceHTML(s) {
   if (!canSource) return '';
   const name = (SOURCES.find(x => x[0] === source) || SOURCES[0])[1].split(',')[0];
-  let note = 'Applies to the open spot and to My spots. The calendars always use the blend.';
+  let note = '';       // the blend needs no words; the guide card says what a single model changes
   if (state.loading) note = `Loading ${name}…`;
   else if (s.srcError) note = s.srcError;
   else if (source !== 'blend' && s.shown === source) {
@@ -1029,7 +1189,7 @@ function sourceHTML(s) {
   }
   return `<div class="srcbar"><label for="src">Wave source</label><select id="src">`
     + SOURCES.map(x => `<option value="${x[0]}"${x[0] === source ? ' selected' : ''}>${esc(x[1])}</option>`).join('')
-    + `</select>${info('source', 'the wave sources')}<span class="srcnote">${esc(note)}</span></div>`;
+    + `</select>${info('source', 'the wave sources')}${note ? `<span class="srcnote">${esc(note)}</span>` : ''}</div>`;
 }
 
 /* ---------- left column */
@@ -1062,22 +1222,80 @@ function renderSummary() {
 }
 function renderTabs() {
   const tabs = [['my', V().my, favs.size]].concat(countries.map(c => [c, countryName(c), D.spots.filter(s => s.country === c).length]));
-  el('tabs').innerHTML = tabs.map(t => `<button type="button" role="tab" data-tab="${t[0]}" aria-selected="${!state.q.trim() && state.tab === t[0]}">${esc(t[1])}<small>${t[2]}</small></button>`).join('');
+  const q = state.q.trim(), here = tabs.find(t => t[0] === state.tab) || tabs[0], tz = cur().tz, now = WHENS.find(w => w[0] === when);
+  const span = which => {              // the dates a choice stands for, at the open spot
+    const d = whenDays(cur(), which);
+    if (!d.length) return 'not in this forecast';
+    const a = dayLabel(d[0].ms, tz), z = dayLabel(d[d.length - 1].ms, tz);
+    return which === 'all' ? 'until ' + z : a === z ? a : a + ' – ' + z;
+  };
+  const tick = '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const dd = (key, title, label, items) => `<div class="dd${ddOpen === key ? ' open' : ''}"><button type="button" class="ddb" data-dd="${key}" aria-haspopup="listbox" aria-expanded="${ddOpen === key}">`
+    + `<span class="ddv"><small>${title}</small><b>${label}</b></span>`
+    + `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm" role="listbox"${ddOpen === key ? '' : ' hidden'}>${items}</div></div>`;
+  el('tabs').innerHTML = '<div class="ddbar">' + dd('where', 'Best at', q ? 'Matching ' + V().many : esc(here[1]), tabs.map(t => `<button type="button" role="option" data-tab="${t[0]}" aria-selected="${!q && state.tab === t[0]}">`
+      + `<span class="ddi">${t[0] === 'my' ? STAR : `<i>${esc(t[0])}</i>`}</span><span class="ddt">${esc(t[1])}<small>${t[2]} ${t[2] === 1 ? V().one : V().many}</small></span>${tick}</button>`).join(''))
+    + dd('when', 'When', now[2], WHENS.map(w => `<button type="button" role="option" data-when="${w[0]}" aria-selected="${when === w[0]}">`
+      + `<span class="ddt">${w[2]}<small>${esc(span(w[0]))}</small></span>${tick}</button>`).join('')) + '</div>';
+  const menu = el('tabs').querySelector('.dd.open .ddm');
+  if (menu) menu.classList.toggle('r', menu.getBoundingClientRect().right > window.innerWidth - 8);
 }
+function toggleDd(key) {
+  ddOpen = ddOpen === key ? null : key;
+  renderTabs();
+  const on = el('tabs').querySelector('.dd.open [aria-selected=true]') || el('tabs').querySelector('.dd.open [role=option]');
+  if (on) on.focus(); else if (key) { const b = el('tabs').querySelector(`[data-dd="${key}"]`); if (b) b.focus(); }
+}
+function setWhen(v) {
+  when = v;
+  ddOpen = null;
+  try { localStorage.setItem(WHEN_KEY, v); } catch (e) { /* not fatal */ }
+  renderTabs();
+  renderList();
+}
+/* ---------- "Best at <these spots> <in this stretch of time>": the two pickers above the list */
+const WHEN_KEY = 'surf-when';
+const WHENS = [['today', 'today', 'Today'], ['weekend', 'this weekend', 'This weekend'], ['all', 'in the next 2 weeks', 'Next 2 weeks']];
+let when = 'all', ddOpen = null;
+try { const v = localStorage.getItem(WHEN_KEY); if (WHENS.some(w => w[0] === v)) when = v; } catch (e) { /* private mode: the whole forecast */ }
+function whenDays(s, which) {          // the days of the spot's own calendar that the chosen stretch covers
+  const days = getDays(s), i = days.findIndex(d => d.key === dayKeys(s.tz).today), ahead = days.slice(Math.max(i, 0));
+  if (which === 'today') return ahead.slice(0, 1);
+  if (which === 'weekend') {
+    const j = ahead.findIndex(d => /^S(at|un)/.test(parts(d.ms, s.tz).wd));
+    return j < 0 ? [] : ahead.slice(j, j + (parts(ahead[j].ms, s.tz).wd === 'Sat' ? 2 : 1));
+  }
+  return ahead;
+}
+function outlook(s) {                  // the best window in that stretch, or failing that its best daylight hour
+  if (s.out && s.out.when === when) return s.out;
+  const days = whenDays(s, when), o = {when, w: null, h: null, score: null, day: null};
+  if (days.length) {
+    const a = days[0].all[0].ms, last = days[days.length - 1].all, b = last[last.length - 1].e || last[last.length - 1].ms + HOUR;
+    o.w = s.wins.filter(w => w.e > NOW && w.s < b && w.e > a).sort((x, y) => y.best - x.best || x.s - y.s)[0] || null;
+    const light = [].concat(...days.map(d => d.dl)), left = light.filter(h => h.ms + HOUR > NOW);
+    o.h = left.length ? maxBy(left, h => h.score) : light.length ? maxBy(light, h => h.score) : null;
+    o.score = o.w ? o.w.best : o.h ? o.h.score : null;
+    const at = o.w ? o.w.s : o.h ? o.h.ms : null;
+    o.day = at == null ? null : (days.find(d => at >= d.all[0].ms && at <= d.all[d.all.length - 1].ms) || days[0]).key;
+  }
+  return (s.out = o);
+}
+const rankNow = s => { const o = outlook(s); return o.w ? 100 + o.w.best : o.score == null ? -1 : o.score; };
 function listSpots() {
   const q = norm(state.q.trim());
   const arr = q ? D.spots.filter(s => s.norm.includes(q))
     : state.tab === 'my' ? mine() : D.spots.filter(s => s.country === state.tab);
-  return arr.slice().sort((a, b) => rank(b) - rank(a) || a.name.localeCompare(b.name));
+  return arr.slice().sort((a, b) => rankNow(b) - rankNow(a) || a.name.localeCompare(b.name));
 }
 const starHTML = (s, fav) => `<button type="button" class="star" data-fav="${s.id}" aria-pressed="${fav}" aria-label="${fav ? 'Remove ' + esc(s.name) + ' from' : 'Add ' + esc(s.name) + ' to'} my spots" title="${fav ? 'In my spots' : 'Add to my spots'}">${STAR}</button>`;
 function itemHTML(s) {
-  const w = s.next, h = s.best, tz = s.tz, score = w ? w.best : h.score;
-  const line = w ? `<span class="pw"><i class="dot"></i>${dayName(w.s, tz)} ${hhmm(w.s, tz)}–${hhmm(w.e, tz)}, ${esc(w.cond.split(',')[0])}</span>`
+  const o = outlook(s), w = o.w, h = o.h, tz = s.tz, score = o.score;
+  const line = !w && !h ? `<span class="pw">No forecast for ${WHENS.find(x => x[0] === when)[1]}</span>` : w ? `<span class="pw"><i class="dot"></i>${dayName(w.s, tz)} ${hhmm(w.s, tz)}–${hhmm(w.e, tz)}, ${esc(w.cond.split(',')[0])}</span>`
     : s.ski ? `<span class="pw">${dayName(h.ms, tz)} ${hhmm(h.ms, tz)}, ${h.fr} cm new, ${SKY_SKI_WORD[h.kind] || ''}</span>`
     : `<span class="pw">${dayName(h.ms, tz)} ${hhmm(h.ms, tz)}, ${m1(h.wh)} m at ${Math.round(h.wt)} s, ${h.kind}</span>`;
   const tag = state.q.trim() || state.tab === 'my' ? `<small>${esc(s.country)}</small>` : '';
-  return `<li class="item${s.id === state.sel ? ' sel' : ''}"><button type="button" class="pick" data-pick="${s.id}"><span class="pn">${esc(s.name)}${tag}</span>${line}</button><b class="num band-${band(score)}">${fmt(score)}</b>${starHTML(s, favs.has(s.id))}</li>`;
+  return `<li class="item${s.id === state.sel ? ' sel' : ''}"><button type="button" class="pick" data-pick="${s.id}"><span class="pn">${esc(s.name)}${tag}</span>${line}</button><b class="num band-${band(score || 0)}">${camMark(s)}${score == null ? '–' : fmt(score)}</b>${starHTML(s, favs.has(s.id))}</li>`;
 }
 function renderList() {
   const arr = listSpots(), q = state.q.trim();
@@ -1172,7 +1390,9 @@ function daySummary(s, d) {
   const best = maxBy(hrs, h => h.score);
   const wh = median(hrs.map(h => h.wh)), wt = median(hrs.map(h => h.wt)), ws = median(hrs.map(h => h.ws));
   const P = D.profiles[s.profile] || D.profiles.windswell;
-  const got = median(hrs.map(h => h.wh * L.ex * reach(s, h.wd)));   // what actually reaches the break
+  const got = median(hrs.map(h => h.sf));                           // what actually breaks at the beach
+  const scale = Math.sqrt((P.ref_t || 8) / 8);                      // an ocean coast's sizes are metres of a 12 s swell: in the same waves as a wind-swell coast they read a fifth smaller
+  const open = median(hrs.map(h => (s.exposure || 1) * reach(s, h.wd)));   // how much of the swell the coast lets in
   const tally = {};
   hrs.forEach(h => { tally[h.kind] = (tally[h.kind] || 0) + 1; });
   const kind = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0];
@@ -1185,8 +1405,9 @@ function daySummary(s, d) {
   else if (best.score >= MIN && got < P.best[0] * 0.5) { tail = 'with mild, small surf'; word = 'mild'; }
   else if (best.score >= MIN) { tail = 'with surfable waves'; word = 'surfable'; }
   else if (wh < L.flat) { tail = 'and flat'; word = 'flat'; why = 'Too small to surf.'; }
-  else if (most(h => angDiff(h.wd, s.from) > 100)) { tail = 'and flat'; word = 'flat'; why = 'The waves are moving away from this beach, so nothing arrives.'; }
-  else if (got < P.flat) { tail = 'and nearly flat'; word = 'nearly flat'; why = 'There are waves out at sea, but they pass this beach by.'; }
+  else if (!s.rt && most(h => angDiff(h.wd, s.from) > 100)) { tail = 'and flat'; word = 'flat'; why = 'The waves are moving away from this beach, so nothing arrives.'; }
+  else if (got < P.flat && open < 0.6) { tail = 'and nearly flat'; word = 'nearly flat'; why = 'There are waves out at sea, but they pass this beach by.'; }
+  else if (got < P.flat) { tail = 'and nearly flat'; word = 'nearly flat'; why = 'The waves out at sea are small and too close together to break properly here.'; }
   else if (P.too_big && got >= P.too_big) { tail = 'and too big'; word = 'too big'; why = 'Too big and out of control.'; }
   else if (kind === 'onshore' && ws >= 18) { tail = 'and blown out'; word = 'blown out'; why = 'Strong wind from the sea is wrecking the waves.'; }
   else if (kind === 'onshore' && ws >= 10) { tail = 'and choppy'; word = 'choppy'; why = 'Wind from the sea makes it bumpy.'; }
@@ -1213,18 +1434,33 @@ function daySummary(s, d) {
   const high = m => m < 0.3 ? 'about ankle high' : m < 0.6 ? 'about knee high' : m < 1 ? 'about waist high' : m < 1.4 ? 'about chest high' : m < 1.9 ? 'about head high' : m < 2.8 ? 'overhead' : 'well overhead';
   const gap = wt < L.chop ? `close together and weak (every ${Math.round(wt)} s)` : wt < P.swell_t ? `with a fair gap between them (${Math.round(wt)} s)`
     : `far apart and powerful (every ${Math.round(wt)} s)`;
-  const waves = got < P.flat && wh >= P.flat ? `Hardly anything reaches the beach, though it is ${m1(wh)} m out at sea.`
-    : `Waves ${high(got)} ${Math.abs(got - wh) > 0.2 * wh ? `at the beach (${m1(wh)} m out at sea)` : `(${m1(wh)} m)`}${word === 'weak' ? '' : ', ' + gap}.`;   // 'weak' already said why
+  const waves = got < P.flat && wh >= P.flat
+    ? (open < 0.6 ? `Hardly anything reaches the beach, though it is ${m1(wh)} m out at sea.`
+      : `Hardly anything breaks at the beach: it is ${m1(wh)} m out at sea, but only ${Math.round(wt)} s apart.`)
+    : `Waves ${high(got * scale)} ${Math.abs(got - wh) > 0.2 * wh ? `at the beach (${m1(wh)} m out at sea)` : `(${m1(wh)} m)`}${word === 'weak' ? '' : ', ' + gap}.`;   // 'weak' already said why
   const wind = ws < 5 ? 'Hardly any wind, so the water is smooth.'
     : kind === 'offshore' ? `Wind from the land (${ws} kn): the good kind, it keeps the waves clean${ws > 20 ? ', but this strong it is hard work' : ''}.`
     : kind === 'cross' ? `Wind along the beach (${ws} kn)${ws < 8 ? ', too light to matter' : ws < 14 ? ', a little bumpy' : ', which roughs the waves up'}.`
     : `Wind from the sea (${ws} kn)${ws < 6 ? ', too light to hurt' : ws < 12 ? ', which makes the waves bumpy' : ', which makes a mess of the waves'}.`;
   const temps = d.dl.map(h => h.tc).filter(t => t != null), seas = d.all.map(h => h.sst).filter(v => v != null);
   const air = temps.length ? Math.max.apply(null, temps) : null, sea = seas.length ? Math.round(median(seas)) : null;
+  // What to take is judged on the hours you would be out: the day's window, else the best hour and the ones beside it.
+  // The wind is split into what blows from the sea, along the beach and from the land (design/gear.js ranks on these).
+  const at = hrs.indexOf(best), inWin = win ? hrs.filter(h => h.ms >= win.s && h.ms < win.e) : [];
+  const out = inWin.length ? inWin : hrs.slice(Math.max(0, at - 1), at + 2), mid = f => median(out.map(f));
+  const airs = out.map(h => h.tc).filter(t => t != null);
+  let gear = null;
+  if (window.GEARVIEW) {
+    const wp = out.map(h => GEARVIEW.windParts(h.ws, h.wdir, s.facing));
+    gear = {size: mid(h => h.sf) * scale, period: mid(h => h.wt), wind: mid(h => h.ws), onshore: median(wp.map(w => w.onshore)), cross: median(wp.map(w => w.cross)),
+            offshore: median(wp.map(w => w.offshore)), water: sea, air: airs.length ? median(airs) : air, sun: /sunny/.test(sky || '') ? 1 : /partly/.test(sky || '') ? 0.5 : 0};
+  }
+  const gearWhen = inWin.length ? `${hhmm(win.s, tz)} to ${hhmm(win.e, tz)}` : `around ${hhmm(best.ms, tz)}`;
   const wear = sea == null ? (air == null ? '' : `Air up to ${air} °C.`)
-    : (air == null ? '' : `Air up to ${air} °C, `) + `${air == null ? 'W' : 'w'}ater ${sea} °C` + (gone ? '.' : `: wear ${wetsuit(sea)}.`);
+    : (air == null ? '' : `Air up to ${air} °C, `) + `${air == null ? 'W' : 'w'}ater ${sea} °C` + (gone ? '.' : `: wear ${suitFor(gear || {water: sea, air})}.`);
   const more = [verdict, waves, wind, wear].filter(Boolean).join(' ');
-  return {head, more, scene: {got, flat: P.flat, wt, sky, chop: kind === 'onshore' && ws >= 10 ? (ws >= 18 ? 2 : 1) : 0}};
+  return {head, more, scene: {got, flat: P.flat, wt, sky, chop: kind === 'onshore' && ws >= 10 ? (ws >= 18 ? 2 : 1) : 0},
+          gear, gearWhen, gearPoor: best.score < MIN};
 }
 // the day as a little seascape: wave size, spacing and chop follow the forecast, the sky follows the weather
 function sceneParts(say) {
@@ -1260,16 +1496,60 @@ const RAIN = (() => {
   }
   return out;
 })();
+// the other side of the day card: what to take, chosen by design/gear.js from the day's numbers
+let gearOpen = false;
+let gearNow = null;                 // the numbers of the day on the card, for the pop-up with all the options
+const gearHTML = say => {
+  if (!window.GEARVIEW || !say.gear) return '';
+  gearNow = {sport: say.ski ? 'ski' : 'surf', facts: say.gear};
+  // on a day the forecast says is not worth it, the advice is for the stubborn
+  return `<h4>${esc(say.gearPoor ? 'If you go anyway' : GEAR[gearNow.sport].title)}<small>${say.gearWhen ? esc(say.gearWhen) : ''}</small></h4>` + GEARVIEW.html(gearNow.sport, say.gear);
+};
+function openGear(label) {          // a tap on a tile: the whole group, and for each other choice what is wrong with it today
+  if (!gearNow) return;
+  subdlg.innerHTML = `<div class="sd-top"><strong id="sd-t">${esc(label)}, from best to worst</strong><button type="button" class="x" data-subclose="1" aria-label="Close">×</button></div>`
+    + GEARVIEW.optionsHTML(gearNow.sport, label, gearNow.facts);
+  if (!subdlg.open) subdlg.showModal();
+  subdlg.scrollTop = 0;
+}
+const gearBits = say => !gearHTML(say) ? '' : `<div class="gearp">${gearHTML(say)}</div>`
+  + '<button type="button" class="gearb" data-gear="1" aria-label="What to take"><span class="gearl"><i>What to take</i><i>Back to the day</i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>';
+function toggleGear() {
+  gearOpen = !gearOpen;
+  const scene = document.querySelector('.scene');
+  if (scene) scene.classList.toggle('gear-on', gearOpen);
+}
 function sceneHTML(say) {
+  return sceneHTML0(say).replace('<div class="scene', '<div class="' + (gearOpen ? 'gear-on ' : '') + 'scene');
+}
+function sceneHTML0(say) {
   if (say.ski) return skiSceneHTML(say);
   const sc = sceneParts(say);
   return `<div class="${sc.cls}"><span class="sk s-sun"></span><span class="sk s-cloud"></span><span class="sk s-rain"></span>`
     + '<span class="sun">' + SUN + '</span><span class="clouds"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></span><span class="rain">' + RAIN + '</span>'
-    + `<p class="say">${esc(say.head)}</p><p class="saymore">${esc(say.more)}</p>`
+    + `<p class="say">${esc(say.head)}</p><p class="saymore">${esc(say.more)}</p>` + gearBits(say)
     + `<svg class="sw" viewBox="0 0 ${sc.W} 120" preserveAspectRatio="none" aria-hidden="true">`
     + sc.layers.map(l => `<g style="--d:${l[1]}s"><path d="${l[0]}" fill="${l[2]}"/></g>`).join('') + '</svg></div>';
 }
 // picking another day: the card stays where it is, only its words, sky and waves change
+function morphScene(scene, say, key) {      // the day card stays and eases into another day, or another spot
+  const sc = sceneParts(say);
+  scene.dataset.key = key;
+  scene.className = sc.cls + (gearOpen ? ' gear-on' : '') + ' swap';      // sky, sun, clouds and rain ease into the new day
+  clearTimeout(scene.timer);
+  scene.timer = setTimeout(() => {                     // the words fade out, change, fade back in
+    scene.querySelector('.say').textContent = say.head;
+    scene.querySelector('.saymore').textContent = say.more;
+    const gp = scene.querySelector('.gearp');
+    if (gp) gp.innerHTML = gearHTML(say);
+    scene.classList.remove('swap');
+  }, 180);
+  if (sc.layers) scene.querySelectorAll('.sw g').forEach((g, n) => {
+    g.querySelector('path').setAttribute('d', sc.layers[n][0]);
+    g.style.setProperty('--d', sc.layers[n][1] + 's');
+  });
+  if (sc.cap) scene.querySelectorAll('.mtn .cap').forEach((r, n) => { r.style.transform = `scaleY(${(sc.cap[n] / 170).toFixed(3)})`; });
+}
 function setDay(key, keepScroll) {
   const s = cur(), root = el('detail'), scene = root.querySelector('.scene'), table = view === 'table';
   const day = getDays(s).find(d => d.key === key);
@@ -1283,19 +1563,8 @@ function setDay(key, keepScroll) {
   if (!scene) return renderDetail();
   closeGuide();
   hideTip();
-  const say = daySummary(s, day), sc = sceneParts(say);
-  scene.className = sc.cls + ' swap';                  // sky, sun, clouds and rain ease into the new day
-  clearTimeout(scene.timer);
-  scene.timer = setTimeout(() => {                     // the words fade out, change, fade back in
-    scene.querySelector('.say').textContent = say.head;
-    scene.querySelector('.saymore').textContent = say.more;
-    scene.classList.remove('swap');
-  }, 180);
-  if (sc.layers) scene.querySelectorAll('.sw g').forEach((g, n) => {
-    g.querySelector('path').setAttribute('d', sc.layers[n][0]);
-    g.style.setProperty('--d', sc.layers[n][1] + 's');
-  });
-  if (sc.cap) scene.querySelectorAll('.mtn .cap').forEach((r, n) => { r.style.transform = `scaleY(${(sc.cap[n] / 170).toFixed(3)})`; });
+  morphScene(scene, daySummary(s, day), s.id + '|' + key);
+  renderCam(s, scene);
   root.querySelectorAll('.daytab').forEach(b => {
     const on = (table || state.zoom) && b.dataset.day === key;
     b.classList.toggle('on', on);
@@ -1306,6 +1575,7 @@ function setDay(key, keepScroll) {
   const charts = root.querySelector('.charts'), hourly = root.querySelector('details.hourly');
   if (charts) {                                        // same charts, only the visible stretch slides and widens
     charts.style.cssText = zoomOf(s, day);
+    rescale();
     charts.classList.toggle('zoomed', state.zoom);
   }
   if (hourly) hourly.outerHTML = hourlyHTML(s, day);
@@ -1343,15 +1613,48 @@ function homeOf(s) {         // where the charts start: the beginning of today, 
   const today = getDays(s).find(d => d.key === dayKeys(s.tz).today);
   return today ? today.all[0].ms : s.hrs[0].ms;
 }
+// The charts fill their height with what is in view, like a price chart: each is drawn once, to the top of the whole
+// forecast, and stretched upwards to the highest value among the days on screen (with some air above it, and never
+// tighter than the chart's own floor). The axis numbers and grid lines are redrawn for that scale.
+function rescale() {
+  const s = cur(), g = s && s.geo, fits = (s && s.fits) || {};
+  if (!g) return;
+  const seen = s.hrs.filter(h => h.e > g.t0 && h.ms < g.t0 + g.span);
+  document.querySelectorAll('.cplot').forEach(pl => {
+    const fit = fits[pl.dataset.k];
+    if (!fit) return;
+    const peak = Math.max.apply(null, seen.map(fit.val).filter(v => v != null).concat(0));
+    const top = Math.min(fit.top, Math.max(fit.floor, peak * 1.2));
+    const step = [0.25, 0.5, 1, 2, 5, 10, 20, 50, 100].find(x => top / x <= 4.5) || 200;
+    pl.style.setProperty('--zy', (fit.top / top).toFixed(4));
+    pl.dataset.top = top;
+    pl.querySelectorAll('.yt,.gl').forEach(e => e.remove());
+    let marks = '';
+    for (let v = step; v < top * 0.95; v += step) marks += `<i class="gl" style="top:${(100 * (1 - v / top)).toFixed(1)}%"></i><span class="yt" style="top:${(100 * (1 - v / top)).toFixed(1)}%">${+v.toFixed(2)}</span>`;
+    pl.insertAdjacentHTML('beforeend', marks);
+  });
+}
 function applyPan(instant) {
   const box = document.querySelector('.charts');
   if (!box) return;
   box.classList.toggle('drag', !!instant);
   box.style.cssText = zoomOf(cur(), curDay());
+  rescale();
   hideTip();
   syncTabs(!instant);
 }
 // the day buttons follow the charts: the day in the middle of the view sits in the middle of the row
+function edgeTabs() {               // which way the day buttons can still be scrolled: fades and arrows follow
+  const row = document.querySelector('.daytabs');
+  if (!row) return;
+  row.parentNode.classList.toggle('can-l', row.scrollLeft > 6);
+  row.parentNode.classList.toggle('can-r', row.scrollLeft + row.clientWidth < row.scrollWidth - 6);
+}
+function stepTabs(dir) {            // the arrows: the charts move along when they show several days, otherwise only the buttons do
+  const row = document.querySelector('.daytabs');
+  if (view !== 'table' && document.querySelector('.charts')) return panBy(dir);
+  if (row) row.scrollBy({left: dir * row.clientWidth * 0.7, behavior: 'smooth'});
+}
 function syncTabs(smoothly) {
   const row = document.querySelector('.daytabs'), s = cur();
   if (!row || !s.geo) return;
@@ -1390,22 +1693,22 @@ function chartKit(s) {
     if (!h.day && from == null) from = h.ms;
     if (from != null && (h.day || i === n - 1)) { back += rect(from, h.day ? h.ms : h.e, P.night, '.62'); from = null; }
   });
+  // every day is a block as wide as the day itself, so each column of the charts has its name right above it.
+  // A day starts at the first hour with a new date (the far days come every third hour, so midnight itself can be missing).
+  const starts = [];
   hrs.forEach((h, k) => {
-    const p = hp(h, tz), x = k ? fx(h.ms) : 0;
-    if (!k || p.h === 0) {
-      if (x > 0) back += `<line x1="${x.toFixed(2)}" x2="${x.toFixed(2)}" y1="0" y2="100" stroke="${P.ink}" stroke-opacity=".2" ${NS}/>`;
-      if (x < W * 0.97) labels += `<span class="ld${nd++ % 2 ? ' alt' : ''}" data-k="${p.key}" style="left:${(x / W * 100).toFixed(3)}%">${p.wd} ${p.d}</span>`;
-    }
+    const p = hp(h, tz);
+    if (!k || p.key !== starts[starts.length - 1].key) starts.push({key: p.key, p, x: k ? fx(Math.max(t0, h.ms - p.h * HOUR)) : 0});
     if (p.h % 3 === 0) labels += `<span class="lh" style="left:${(fx(h.ms) / W * 100).toFixed(3)}%">${pad(p.h)}:00</span>`;
   });
-  // a sun over the middle of every day and a moon over every night
-  let sky = '', start = 0;
-  hrs.forEach((h, i) => {
-    if (i + 1 < n && hrs[i + 1].day === h.day) return;
-    const a = hrs[start].ms, b = h.e;
-    if (b - a >= 3 * HOUR) sky += `<span style="left:${(fx((a + b) / 2) / W * 100).toFixed(3)}%">${h.day ? SUN : MOON}</span>`;
-    start = i + 1;
+  const todayKey = dayKeys(tz).today;
+  starts.forEach((d, i) => {
+    const x = d.x, xe = i + 1 < starts.length ? starts[i + 1].x : W, today = d.key === todayKey;
+    if (x > 0) back += `<line x1="${x.toFixed(2)}" x2="${x.toFixed(2)}" y1="0" y2="100" stroke="${P.ink}" stroke-opacity=".2" ${NS}/>`;
+    if (xe - x > W * 0.012) labels += `<span class="ld${today ? ' tdy' : ''}" data-k="${d.key}" style="left:${(x / W * 100).toFixed(3)}%;width:${((xe - x) / W * 100).toFixed(3)}%"><b>${today ? 'Today' : d.p.wd + ' ' + d.p.d}</b></span>`;
   });
+  // the bright upright line is the present moment: it says so at the top of the first chart
+  const sky = NOW >= t0 && NOW <= tEnd ? `<span class="nowt" style="left:${(fx(NOW) / W * 100).toFixed(3)}%">now</span>` : '';
   if (NOW > t0) back += rect(t0, Math.min(NOW, tEnd), P.night, '.3');       // what is already behind us
   if (NOW >= t0 && NOW <= tEnd) back += `<line x1="${fx(NOW).toFixed(2)}" x2="${fx(NOW).toFixed(2)}" y1="0" y2="100" stroke="${P.ink}" stroke-opacity=".75" ${NS}/>`;
 
@@ -1414,14 +1717,16 @@ function chartKit(s) {
     return smooth([[0, pts[0][1]]].concat(pts, [[W, pts[pts.length - 1][1]]]));
   };
   const dashed = y => `<line x1="0" x2="${W}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${P.ink}" stroke-opacity=".65" stroke-dasharray="4 4" ${NS}/>`;
-  function panel(key, title, unit, rem, top, ticks, draw, bottom) {
+  s.fits = {};
+  function panel(key, title, unit, rem, top, ticks, draw, bottom, fit) {
     const bot = bottom || 0, fy = v => 100 * (1 - (v - bot) / (top - bot));
-    const grid = ticks.map(v => `<line x1="0" x2="${W}" y1="${fy(v).toFixed(1)}" y2="${fy(v).toFixed(1)}" stroke="${P.ink}" stroke-opacity=".1" ${NS}/>`).join('');
+    if (fit) s.fits[key] = {val: fit[0], floor: fit[1], top};       // rescale() fits this chart to the days in view
+    const grid = fit ? '' : ticks.map(v => `<line x1="0" x2="${W}" y1="${fy(v).toFixed(1)}" y2="${fy(v).toFixed(1)}" stroke="${P.ink}" stroke-opacity=".1" ${NS}/>`).join('');
     const d = draw(fy);
     return `<div class="cp"><div class="hd sm"><h4>${title}</h4>${info(key, title.toLowerCase())}<small data-u="${esc(unit)}">${unit}</small></div>`
       + `<div class="cplot" data-k="${key}" data-top="${top}" data-bot="${bot}" style="height:${rem}rem">`
       + `<div class="cclip"><div class="cz"><svg viewBox="0 0 ${W} 100" preserveAspectRatio="none" aria-hidden="true">${back}${grid}${d[0]}</svg>${d[2] || ''}</div><span class="db" hidden></span></div>`
-      + ticks.map(v => `<span class="yt" style="top:${fy(v).toFixed(1)}%">${v}</span>`).join('')
+      + (fit ? '' : ticks.map(v => `<span class="yt" style="top:${fy(v).toFixed(1)}%">${v}</span>`).join(''))
       + '<span class="hl" hidden></span><span class="vt" hidden></span></div>'
       + (d[1] ? `<div class="aclip"><div class="cz">${d[1]}</div></div>` : '') + '</div>';
   }
@@ -1436,20 +1741,20 @@ function chartsHTML(s, day) {
   if (s.ski) return skiChartsHTML(s, day);
   const L = limits(s), {hrs, tz, W, mid, t0, tEnd, fx, hi, rect, labels, sky, curve, dashed, panel} = chartKit(s);
   // wave height: the median line with the spread of the models behind it; orange where a window sits
-  const topH = Math.max(2, Math.ceil(hi(hrs.map(h => h.hi)) * 1.15)), stepH = topH <= 4 ? 1 : 2, ticksH = [];
+  const topH = Math.max(2, Math.ceil(hi(hrs.map(h => Math.max(h.hi, h.sf))) * 1.15)), stepH = topH <= 4 ? 1 : 2, ticksH = [];
   for (let v = stepH; v < topH; v += stepH) ticksH.push(v);
-  const waves = panel('height', 'Wave height', `metres at sea. Orange: a good window. Dashed line: flat below ${m1(L.flat)} m`, 10, topH, ticksH, fy => {
+  const waves = panel('height', 'Wave height', `metres. Filled: breaking at the beach. Line: out at sea. Orange: a good window. Dashed line: flat below ${m1(L.flat)} m`, 10, topH, ticksH, fy => {
     let range = '';
     if (s.band) {
       const up = hrs.map(h => [fx(h.ms + mid), fy(h.hi)]), down = hrs.slice().reverse().map(h => [fx(h.ms + mid), fy(h.lo)]);
       range = `<path d="${smooth(up)}L${down.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L')}Z" fill="#A6D8D2" opacity=".22"/>`;
     }
-    const line = curve(hrs.map(h => h.wh), fy), sea = `${line}L${W} 100L0 100Z`;
+    const line = curve(hrs.map(h => h.wh), fy), sea = `${curve(hrs.map(h => h.sf), fy)}L${W} 100L0 100Z`;
     const clips = s.wins.map(w => rect(Math.max(w.s, t0), Math.min(w.e, tEnd), '#000', '1')).join('');
     return [`<clipPath id="win">${clips}</clipPath><path d="${sea}" fill="#3B727B"/><path d="${sea}" fill="#FF7A2B" clip-path="url(#win)"/>` + range
       + `<path d="${line}" fill="none" stroke="#E8F0EE" stroke-width="2" ${NS}/>` + (L.flat < topH ? dashed(fy(L.flat)) : ''),
       '', `<div class="csky" aria-hidden="true">${sky}</div>`];
-  });
+  }, 0, [h => Math.max(h.hi, h.sf), 1.2]);
 
   // tide: its own small chart, only where the sea level really moves
   let tide = '';
@@ -1488,7 +1793,7 @@ function chartsHTML(s, day) {
   // period
   const topP = Math.max(12, Math.ceil(hi(hrs.map(h => h.wt)) * 1.15));
   const period = panel('period', 'Wave period', `seconds. Dashed line: real swell from ${L.swell} s`, 6.5, topP, topP > 16 ? [5, 10, 15] : [5, 10], fy =>
-    [`<path d="${curve(hrs.map(h => h.wt), fy)}" fill="none" stroke="#E8F0EE" stroke-width="2" ${NS}/>` + dashed(fy(L.swell))]);
+    [`<path d="${curve(hrs.map(h => h.wt), fy)}" fill="none" stroke="#E8F0EE" stroke-width="2" ${NS}/>` + dashed(fy(L.swell))], 0, [h => h.wt, 9]);
 
   // wave energy: height and period folded into one number, the push a wave carries
   const topE = Math.max(10, Math.ceil(hi(hrs.map(h => h.en)) * 1.15 / 5) * 5), stepE = topE <= 20 ? 5 : topE <= 100 ? 20 : 50, ticksE = [];
@@ -1496,7 +1801,7 @@ function chartsHTML(s, day) {
   const energy = panel('energy', 'Wave energy', 'kilowatts per metre of wave', 6.5, topE, ticksE, fy => {
     const l = curve(hrs.map(h => h.en), fy);
     return [`<path d="${l}L${W} 100L0 100Z" fill="#3B727B" opacity=".6"/><path d="${l}" fill="none" stroke="#E8F0EE" stroke-width="2" ${NS}/>`];
-  });
+  }, 0, [h => h.en, 6]);
 
   // wind
   const topW = Math.max(25, Math.ceil(hi(hrs.map(h => Math.max(h.ws, h.wg))) * 1.1));
@@ -1504,7 +1809,7 @@ function chartsHTML(s, day) {
     [`<path d="${curve(hrs.map(h => h.wg), fy)}" fill="none" stroke="#E8F0EE" stroke-opacity=".45" stroke-width="1" ${NS}/>`
       + `<path d="${curve(hrs.map(h => h.ws), fy)}" fill="none" stroke="#E8F0EE" stroke-width="2" ${NS}/>`,
       '<div class="arrows" aria-hidden="true">' + hrs.filter(h => hp(h, tz).h % 2 === 0).map(h =>
-        `<span class="${h.kind === 'onshore' ? 'x' : h.kind === 'cross' ? '' : 'g'}${h.p.h % 6 === 0 ? ' far' : ''}" style="left:${(fx(h.ms + mid) / W * 100).toFixed(3)}%">${arrow(h.wdir, '')}</span>`).join('') + '</div>']);
+        `<span class="${h.kind === 'onshore' ? 'x' : h.kind === 'cross' ? '' : 'g'}${h.p.h % 6 === 0 ? ' far' : ''}" style="left:${(fx(h.ms + mid) / W * 100).toFixed(3)}%">${arrow(h.wdir, '')}</span>`).join('') + '</div>'], 0, [h => Math.max(h.ws, h.wg), 14]);
 
   return chartsWrap(s, day, labels, waves + tide + score + period + energy + wind);
 }
@@ -1519,11 +1824,11 @@ const CLOUD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4
 const PARTLY = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="16" cy="8" r="4.2" fill="#F0C36D"/><path d="M6 19h9a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 6 11.5 3.8 3.8 0 0 0 6 19Z" fill="#C4D2D2"/></svg>';
 const RAINY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14h10a4 4 0 0 0 .5-8A5.5 5.5 0 0 0 7 5.5 4.2 4.2 0 0 0 7 14Z" fill="#9BB3B4"/><path d="M8.5 17l-1 3.2M12.5 17l-1 3.2M16.5 17l-1 3.2" stroke="#7FB8D6" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const skyIcon = c => c == null || c < 0 ? '' : c <= 1 ? SUN : c === 2 ? PARTLY : c >= 51 ? RAINY : CLOUD;
-function viewbarHTML() {
+function viewbarHTML(s) {      // table or charts, and on the right which wave model the numbers come from
   return '<div class="viewbar"><div class="seg" role="group" aria-label="How to show the forecast">'
     + `<button type="button" data-view="table" aria-pressed="${view === 'table'}">Table</button>`
     + `<button type="button" data-view="charts" aria-pressed="${view === 'charts'}">Charts</button></div>`
-    + (view === 'table' ? info('table', 'the table') : '') + '</div>';
+    + (view === 'table' ? info('table', 'the table') : '') + (s.ski ? '' : sourceHTML(s)) + '</div>';
 }
 function tableHTML(s) {
   if (s.ski) return skiTableHTML(s);
@@ -1531,7 +1836,7 @@ function tableHTML(s) {
   const tint = (rgb, a) => ` style="background:rgba(${rgb},${Math.max(0, Math.min(0.85, a)).toFixed(2)})"`;
   const windRgb = {offshore: '95,179,161', glassy: '95,179,161', cross: '155,179,180', onshore: '217,139,115'};
   let cols = '', head = '', hours = '';
-  const r = {score: '', wave: '', per: '', sdir: '', wind: '', gust: '', wdir: '', tide: '', en: '', sky: '', air: ''};
+  const r = {score: '', surf: '', wave: '', per: '', sdir: '', wind: '', gust: '', wdir: '', tide: '', en: '', sky: '', air: ''};
   getDays(s).forEach(d => {
     const p0 = parts(d.ms, tz);
     head += `<th colspan="${d.dl.length}" class="wd0" data-day="${d.key}">${d.key === today ? 'Today' : p0.wd + ' ' + p0.d}</th>`;
@@ -1540,7 +1845,8 @@ function tableHTML(s) {
       cols += `<col data-i="${h.i}"${h.i === state.hour ? ' class="selc"' : ''}>`;
       hours += `<th${at}hh${c}${inWin(s, h.ms) ? ' win' : ''}${NOW >= h.ms && NOW < h.e ? ' nowc' : ''}">${pad(hp(h, tz).h)}</th>`;
       r.score += `<td${at}sc ${band(h.score)}${c}">${fmt(h.score)}</td>`;
-      r.wave += `<td${at}${c}"${tint('95,179,161', h.wh / 2.5 * 0.8)}>${m1(h.wh)}</td>`;
+      r.surf += `<td${at}${c}"${tint('95,179,161', h.sf / 2.5 * 0.8)}>${m1(h.sf)}</td>`;
+      r.wave += `<td${at}dimc${c}">${m1(h.wh)}</td>`;
       r.per += `<td${at}${c}"${tint('99,166,200', (h.wt - 4) / 10 * 0.8)}>${Math.round(h.wt)}</td>`;
       r.sdir += `<td${at}${c}">${arrow(h.wd, '')}</td>`;
       r.wind += `<td${at}${c}"${tint(windRgb[h.kind] || windRgb.cross, 0.2 + h.ws / 25 * 0.6)}>${h.ws}</td>`;
@@ -1555,7 +1861,7 @@ function tableHTML(s) {
   const row = (label, cells) => `<tr><th scope="row" class="rl">${label}</th>${cells}</tr>`;
   return '<div class="wgwrap" tabindex="0" aria-label="Forecast table. Scroll sideways for other days."><table class="wg">'
     + `<colgroup><col>${cols}</colgroup><thead><tr><th class="rl"></th>${head}</tr><tr><th class="rl">Hour</th>${hours}</tr></thead><tbody>`
-    + row('Score', r.score) + row('Wave m', r.wave) + row('Period s', r.per) + row('Swell', r.sdir)
+    + row('Score', r.score) + row('Surf m', r.surf) + row('Sea m', r.wave) + row('Period s', r.per) + row('Swell', r.sdir)
     + row('Wind kn', r.wind) + row('Gust kn', r.gust) + row('Wind', r.wdir)
     + (s.tidal ? row('Tide m', r.tide) : '') + row('Energy', r.en) + row('Sky', r.sky) + row('Air °C', r.air)
     + '</tbody></table></div>';
@@ -1625,28 +1931,31 @@ function renderDetail() {
       + `<span class="dw">${name === 'Today' ? 'Today' : pt.wd}</span><span class="dd">${pt.d}</span><b class="num band-${band(best.score)}">${fmt(best.score)}<small>/10</small></b></button>`;
   }).join('');
   const top = maxBy(day.dl, h => h.score);
-  el('detail').innerHTML = '<div class="wrap">'
-    + `<div class="spotbar"><div class="sb"><button type="button" class="back" data-home="1" aria-label="Back to all ${V().many}">${BACK}</button>`
+  const before = `<div class="spotbar"><div class="sb"><button type="button" class="back" data-home="1" aria-label="Back to all ${V().many}">${BACK}</button>`
     + `<button type="button" class="burger" data-menu="open" aria-label="Menu">${BURGER}</button>`
     + `<button type="button" class="sbn" data-up="1">${esc(s.name)}</button>`
     + `<b class="num band-${band(top.score)}">${fmt(top.score)}<small>/10</small></b>`
     + `<button type="button" class="sbs" data-search="1" aria-label="Search ${V().many}">${LENS}</button>${starHTML(s, fav)}</div></div>`
     + `<div class="dh"><h2>${esc(s.name)}</h2><div class="dha"><button type="button" class="follow" data-fav="${s.id}" aria-pressed="${fav}">${STAR}${fav ? 'In ' + V().my.toLowerCase() : 'Add to ' + V().my.toLowerCase()}</button>`
-    + `<button type="button" class="follow" data-sub="1" aria-expanded="${state.sub === s.id}" aria-controls="subrow">${CAL}Subscribe to calendar</button></div></div>`
-    + subHTML(s)
-    + `<p class="note">${esc(facts)}${s.webcam ? ` <a href="${esc(s.webcam)}" target="_blank" rel="noopener">Check the webcam</a>` : ''}</p>`
-    + (s.ski ? '' : sourceHTML(s))
+    + `<button type="button" class="follow" data-sub="1" aria-haspopup="dialog">${CAL}Subscribe to calendar</button></div></div>`
+    + `<p class="note" title="${esc(facts)}">${esc(facts)}</p>`
     + `<div class="daybar"><button type="button" class="panb" data-pan="-1" aria-label="Earlier days">‹</button>`
     + `<div class="daytabs" role="group" aria-label="Pick a day">${tabs}</div>`
-    + '<button type="button" class="panb" data-pan="1" aria-label="Later days">›</button></div>'
-    + sceneHTML(say) + mapHTML(s)
-    + viewbarHTML() + (view === 'table' ? tableHTML(s) : chartsHTML(s, day) + hourlyHTML(s, day))
+    + '<button type="button" class="panb" data-pan="1" aria-label="Later days">›</button></div>';
+  const after = mapHTML(s)
+    + viewbarHTML(s) + (view === 'table' ? tableHTML(s) : chartsHTML(s, day) + hourlyHTML(s, day))
     + `<footer><p>Times are local to the spot (${esc(tz.split('/').pop().replace(/_/g, ' '))}). Beyond about 3 days the forecast is rough.</p>`
     + (s.ski ? `<p>Forecast data from <a href="https://open-meteo.com">Open-Meteo</a>, for ${s.elev} m, two thirds of the way up the lifts. Snow on the ground is an estimate from the weather model, not the resort's snow report.</p>`
       : '<p>Forecast data from <a href="https://open-meteo.com">Open-Meteo</a>: waves are the median of five wave models, wind and weather come from the best local model.</p>')
-    + '</footer></div>';
+    + '</footer>';
+  placeDetail(s, before, say, after);
   const root = el('detail'), head = root.querySelector('.dh'), wrap = root.querySelector('.wgwrap');
+  fitName(head.querySelector('h2'));
   root.querySelector('.spotbar').classList.toggle('stuck', head.getBoundingClientRect().bottom < 0);
+  const tabsRow = root.querySelector('.daytabs');
+  if (tabsRow) { tabsRow.addEventListener('scroll', edgeTabs, {passive: true}); requestAnimationFrame(edgeTabs); }
+  rescale();
+  requestAnimationFrame(checkStuck);                 // once more when the redrawn page has settled, so the bar never stays hidden by mistake
   if (wrap) {
     wrap.addEventListener('scroll', onTableScroll, {passive: true});
     scrollTableTo(state.day, false);
@@ -1655,16 +1964,117 @@ function renderDetail() {
   updateMap(s, state.hour != null && s.hrs[state.hour] ? s.hrs[state.hour] : mapHour(s, day));
   fitScene();
 }
+/* ---------- the live camera, under the day card
+   Only players that their owners offer for embedding (spot.cam). The player is one element that stays where it
+   is while the rest of the spot is redrawn, so picking a day does not restart the stream. It is taken out as
+   soon as another spot is opened, and it stops when it is scrolled away or the tab is in the background. */
+const camEl = document.createElement('figure');
+camEl.className = 'cam';
+let camSpot = null, camLive = false, camOn = false, camSeen = false, camTimer = 0;
+const CAMICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="2"/><path d="M15.5 10.5l6-3v9l-6-3z"/></svg>';
+const CAMOFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="2"/><path d="M15.5 10.5l6-3v9l-6-3zM3 3l18 18"/></svg>';
+const OUT = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:.9em;height:.9em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M8 16L18 6M10 6h8v8"/></svg>';
+const hasCam = s => !!s.cam && location.protocol !== 'file:';
+const camKind = s => hasCam(s) ? 'play' : s.webcam ? 'link' : null;       // a player, a link in the same frame, or nothing
+// in the list: a camera that plays here, a yellow one that plays on its own site, nothing when there is none
+const camMark = s => { const k = camKind(s); return k ? `<i class="lcam ${k}" title="${k === 'play' ? 'Live camera' : 'Camera on its own site'}">${CAMICON}</i>` : ''; };
+const camSrc = u => /youtube/.test(u) ? u + (u.includes('?') ? '&' : '?') + 'autoplay=1&mute=1&playsinline=1&rel=0' : u;
+// redrawing the panel must not move the page: the named element is back where it was on the screen afterwards
+function keepPlace(sel, draw) {
+  const a = document.querySelector(sel), y = a ? a.getBoundingClientRect().top : null;
+  draw();
+  const b = document.querySelector(sel);
+  if (b && y != null) window.scrollBy(0, b.getBoundingClientRect().top - y);
+}
+function placeDetail(s, before, say, after) {
+  // The day card and the camera block are kept as they are while everything around them is redrawn: the card
+  // eases into the new spot the way it does into another day, and a running stream is not restarted.
+  const root = el('detail'), key = s.id + '|' + state.day;
+  let wrap = root.firstElementChild, scene = wrap && wrap.querySelector(':scope > .scene');
+  if (scene && scene.classList.contains('ski-scene') !== !!s.ski) scene = null;       // the other sport has another card
+  if (scene) {
+    [...wrap.childNodes].forEach(n => { if (n !== scene && n !== camEl) n.remove(); });
+    scene.insertAdjacentHTML('beforebegin', before);
+    wrap.insertAdjacentHTML('beforeend', after);
+    if (scene.dataset.key !== key) morphScene(scene, say, key);
+  } else {
+    root.innerHTML = '<div class="wrap">' + before + sceneHTML(say) + after + '</div>';
+    wrap = root.firstElementChild;
+    scene = wrap.querySelector(':scope > .scene');
+    scene.dataset.key = key;
+  }
+  renderCam(s, scene);
+}
+// Three states in one frame of one size: playing here, playing on the camera's own site, or no camera.
+// A camera films today only: on any other day the frame says so, and offers the way back to today.
+const CAM_LATER = (window.CAM_JOKES || {}).later || [['Footage is only available for today', 'We cannot see the future, as you can imagine.']];
+const CAM_EARLIER = (window.CAM_JOKES || {}).earlier || [['The past stays in the past', 'Nobody kept the tape.']];     // the lines are in design/jokes.js
+function renderCam(s, scene) {
+  const kind = camKind(s), today = dayKeys(s.tz).today, day = state.day || today;
+  const keys = getDays(s).map(d => d.key);                           // day keys are not sortable as text: compare their places
+  const tense = !kind || day === today ? 'now' : keys.indexOf(day) > keys.indexOf(today) ? 'later' : 'earlier', key = s.id + '|' + (tense === 'now' ? tense : day);
+  scene = scene || document.querySelector('#detail .wrap > .scene');
+  if (!scene) return;
+  if (camSpot === key && camEl.firstChild) {                         // nothing changed: a running stream is left alone
+    if (camEl.parentNode !== scene.parentNode) scene.after(camEl);
+    return;
+  }
+  let host = '';
+  try { host = new URL(s.webcam || s.cam).hostname.replace(/^www\./, ''); } catch (e) { /* no address */ }
+  const open = `<a href="${esc(s.webcam || s.cam || '')}" target="_blank" rel="noopener">`;
+  camSpot = key; camLive = kind === 'play' && tense === 'now'; camOn = false;
+  const card = (cls, st, label, title, text, go) => `<div class="camv poster${cls}"><span class="camic">${cls ? CAMOFF : CAMICON}</span>`
+    + `<div class="camtx"><span class="st ${st}">${label}</span><h4>${title}</h4><p>${text}</p></div>${go}</div>`;
+  camEl.className = 'cam';
+  if (tense !== 'now') {
+    const d = getDays(s).find(x => x.key === day), n = d ? parts(d.ms, s.tz).d : 0, lines = tense === 'later' ? CAM_LATER : CAM_EARLIER;
+    const joke = lines[n % lines.length], name = d ? dayName(d.ms, s.tz) : 'That day';
+    const rel = /^(Yesterday|Tomorrow)$/.test(name), low = rel ? name.toLowerCase() : name, raw = Array.isArray(joke[1]) ? joke[1][s.ski ? 1 : 0] : joke[1];
+    const text = raw.replace(/on DAY/g, rel ? low : 'on ' + name).replace(/(^|[.!?] )DAY/g, '$1' + name).replace(/DAY/g, low);
+    camEl.innerHTML = card('', 'off', 'Only today', joke[0], esc(text) + ` ${open}See it now at ${esc(host)} ${OUT}</a>`,
+      `<button type="button" class="camgo" data-day="${today}">Back to today</button>`);
+  } else camEl.innerHTML = kind === 'play'                           // replacing the content ends the previous stream
+    ? `<div class="camv"></div><figcaption><span class="st live">${/panomax|kriegerhorn/.test(s.cam) ? 'Panorama, renewed every few minutes' : 'Live'}</span>${open}Open at ${esc(host)}</a></figcaption>`
+    : kind === 'link'
+      ? card('', 'site', 'On its own site', 'Live on ' + esc(host), 'This camera only plays on its own site.',
+        `<a class="camgo" href="${esc(s.webcam)}" target="_blank" rel="noopener">Watch ${OUT}</a>`)
+      : card(' off', 'off', 'Not available', 'No camera here', `We have not found a live camera for this ${s.ski ? 'resort' : 'beach'}.`, '');
+  if (camEl.parentNode !== scene.parentNode) scene.after(camEl);
+  syncCam();
+}
+function playCam(on) {
+  const s = cur(), box = camEl.firstElementChild;
+  if (!box || on === camOn || !camLive || !camSpot || camSpot.split('|')[0] !== s.id) return;
+  camOn = on;
+  box.innerHTML = on ? `<iframe src="${esc(camSrc(s.cam))}" title="Live camera at ${esc(s.name)}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen scrolling="no" `
+    + 'sandbox="allow-scripts allow-same-origin allow-presentation allow-popups" referrerpolicy="strict-origin-when-cross-origin"></iframe>' : '';
+}
+function syncCam() {
+  clearTimeout(camTimer);
+  if (camSeen && !document.hidden && camEl.isConnected) playCam(true);
+  else camTimer = setTimeout(() => playCam(false), 15000);       // out of sight for 15 s: stop pulling video
+}
+if ('IntersectionObserver' in window) new IntersectionObserver(es => { camSeen = es[es.length - 1].isIntersecting; syncCam(); }, {rootMargin: '150px'}).observe(camEl);
+else camSeen = true;
+document.addEventListener('visibilitychange', syncCam);
+
+function fitName(h) {               // a long name gets smaller letters instead of a second line
+  h.style.fontSize = '';
+  const full = parseFloat(getComputedStyle(h).fontSize);
+  for (let f = full; h.scrollWidth > h.clientWidth && f > full * 0.6; f -= 1) h.style.fontSize = f + 'px';
+}
+let sceneTall = 0, sceneAt = 0;
 function fitScene() {              // the day card keeps one height for every day of this spot: as tall as its longest text needs
   const s = cur(), scene = document.querySelector('.scene');
   if (!scene) return;
   const a = scene.querySelector('.say'), b = scene.querySelector('.saymore'), keep = [a.textContent, b.textContent];
-  let top = 0;
+  if (sceneAt !== window.innerWidth) { sceneAt = window.innerWidth; sceneTall = 0; }
+  let top = sceneTall;
   scene.style.minHeight = '';
   getDays(s).forEach(d => { const say = daySummary(s, d); a.textContent = say.head; b.textContent = say.more; top = Math.max(top, scene.offsetHeight); });
   a.textContent = keep[0];
   b.textContent = keep[1];
-  scene.style.minHeight = top + 'px';
+  scene.style.minHeight = (sceneTall = top) + 'px';
 }
 // reading the charts: a line follows the pointer, a small card shows that hour
 function hourAt(e, box) {
@@ -1690,7 +2100,7 @@ function showTip(e) {
   if (!at) return hideTip();
   const h = at.h, xh = box.querySelector('.xh'), tt = box.querySelector('.tt');
   const read = s.ski ? skiRead(s, h) : {
-    height: [h.wh, m1(h.wh) + ' m', `${m1(h.wh)} m` + (h.hi - h.lo >= 0.2 ? ` (models say ${m1(h.lo)} to ${m1(h.hi)})` : '') + `, from ${compass(h.wd)}` + (inWin(s, h.ms) ? ', in a window' : '')],
+    height: [h.sf, m1(h.sf) + ' m', `${m1(h.sf)} m at the beach, ${m1(h.wh)} m at sea` + (h.hi - h.lo >= 0.2 ? ` (models say ${m1(h.lo)} to ${m1(h.hi)})` : '') + `, from ${compass(h.wd)}` + (inWin(s, h.ms) ? ', in a window' : '')],
     tide: [h.tide || 0, h.tide == null ? '' : `${h.tide > 0 ? '+' : ''}${m1(h.tide)} m`,
       h.tide == null ? 'no data' : `${h.tide > 0 ? '+' : ''}${m1(h.tide)} m` + (h.rise == null ? '' : h.rise ? ', rising' : ', falling')],
     score: [h.day ? h.score : 0, h.day ? fmt(h.score) : 'dark', h.day ? `${fmt(h.score)} out of 10` : 'after dark, no score'],
@@ -1750,6 +2160,15 @@ const WIND_WORDS = {
 const WIND_COL = {offshore: '#5FB3A1', glassy: '#5FB3A1', cross: '#C9D3D3', onshore: '#E8825F'};     // on the dark page
 const MAP_COL = {offshore: '#1E8A6E', glassy: '#1E8A6E', cross: '#5B6B73', onshore: '#D4532A'};      // on the light map
 const KIND_WORD = {offshore: 'offshore', onshore: 'onshore', cross: 'cross-shore', glassy: 'calm'};
+function tilesHTML(base, z, x, y) {      // five tiles by three around the spot: enough for the widest map, with the spot in the middle
+  const tx = Math.floor(x), ty = Math.floor(y), n = Math.pow(2, z);
+  let out = '';
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -2; dx <= 2; dx++) {
+    if (ty + dy < 0 || ty + dy >= n) continue;
+    out += `<img alt="" loading="lazy" src="${base}${z}/${((tx + dx) % n + n) % n}/${ty + dy}.png" style="left:${(dx + 2) * 256}px;top:${(dy + 1) * 256}px">`;
+  }
+  return `<div class="tiles" style="margin-left:${(-(512 + (x - tx) * 256)).toFixed(0)}px;margin-top:${(-(256 + (y - ty) * 256)).toFixed(0)}px">${out}</div>`;
+}
 function mapHTML(s) {
   if (s.lat == null) return '';
   if (s.ski) return skiMapHTML(s);
@@ -1757,10 +2176,7 @@ function mapHTML(s) {
   const x = (s.lon + 180) / 360 * n, y = (1 - Math.asinh(Math.tan(rad)) / Math.PI) / 2 * n, tx = Math.floor(x), ty = Math.floor(y);
   let ground = '';
   if (online) {
-    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-      ground += `<img alt="" loading="lazy" src="https://tile.openstreetmap.org/${z}/${tx + dx}/${ty + dy}.png" style="left:${(dx + 1) * 256}px;top:${(dy + 1) * 256}px">`;
-    }
-    ground = `<div class="tiles" style="margin-left:${(-(256 + (x - tx) * 256)).toFixed(0)}px;margin-top:${(-(256 + (y - ty) * 256)).toFixed(0)}px">${ground}</div>`;
+    ground = tilesHTML('https://tile.openstreetmap.org/', z, x, y);
   } else {            // opened straight from disk the tile server refuses us: sketch the land behind the beach instead
     const at = (deg, r) => [r * Math.sin(deg * Math.PI / 180), -r * Math.cos(deg * Math.PI / 180)];
     const a = at(s.facing + 90, 600), b = at(s.facing - 90, 600), back = at(s.facing + 180, 600), sea = at(s.facing, 118), land = at(s.facing + 180, 118);
@@ -1769,7 +2185,7 @@ function mapHTML(s) {
       + `<text x="${sea[0].toFixed(0)}" y="${(sea[1] + 4).toFixed(0)}">sea</text><text x="${land[0].toFixed(0)}" y="${(land[1] + 4).toFixed(0)}">land</text></svg>`;
   }
   // each arrow is an arm that turns around the spot itself, so it always aims at the pin
-  return `<section class="where"><figure class="map" aria-label="Map of ${esc(s.name)} with wind and swell direction">${ground}`
+  return `<section class="where"><div class="whead"></div><figure class="map" aria-label="Map of ${esc(s.name)} with wind and swell direction">${ground}`
     + '<div class="arm a-swell"><span class="shaft"></span><span class="head"></span></div><div class="arm a-wind"><span class="shaft"></span><span class="head"></span></div><span class="pin"></span>'
     + '<div class="tag t-swell"></div><div class="tag t-wind"></div><span class="north" aria-hidden="true">N</span>'
     + (online ? '<small class="attr">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</small>' : '')
@@ -1779,6 +2195,10 @@ function mapHTML(s) {
 function mapHour(s, day) {
   const ahead = day.all.filter(h => h.e > NOW);
   return day.key === dayKeys(s.tz).today && ahead.length ? ahead[0] : maxBy(day.dl, h => h.score);
+}
+function liftHead(box) {           // the title and the hour sit above the map, the rows below it
+  const head = box.parentNode.querySelector('.whead');
+  if (head) head.replaceChildren(box.querySelector('.hd'), box.querySelector('.wtime'));
 }
 function updateMap(s, h, instant) {
   const map = document.querySelector('.map'), box = document.querySelector('.winfo');
@@ -1840,7 +2260,10 @@ function updateMap(s, h, instant) {
 
   const light = WIND_COL[h.kind] || WIND_COL.cross;
   const out = inArc(h.wd, s.good) ? 0 : Math.min(angDiff(h.wd, s.good[0]), angDiff(h.wd, s.good[1]));
+  const lets = reach(s, h.wd);
   const swell = s.blocked && inArc(h.wd, s.blocked) ? 'This beach is sheltered from that direction, so little of it gets in.'
+    : s.rt ? (lets >= 0.85 ? 'This beach is open to that direction.' : lets >= 0.5 ? 'That is off to the side for this beach, so only part of it gets in.'
+      : 'The coast shelters this beach from that direction, so little of it gets in.')
     : angDiff(h.wd, s.from) > 100 ? 'Those waves are travelling away from this beach: nothing arrives.'
     : out === 0 ? `That is inside the directions this beach works on (${compass(s.good[0])} round to ${compass(s.good[1])}).`
     : out < 60 ? 'That is a bit off to the side for this beach, so only part of it gets in.'
@@ -1848,11 +2271,12 @@ function updateMap(s, h, instant) {
   box.innerHTML = `<div class="hd"><h3>Wind and swell</h3>${info('wind', 'wind and swell')}</div>`
     + `<p class="wtime">${dayLabel(h.ms, s.tz)}, ${hhmm(h.ms, s.tz)}${h.day ? '' : ', after dark'}<span class="ex">. Point at the charts below to see another hour.</span></p>`
     + `<dl><dt><i style="background:${light}"></i>Wind</dt><dd>${h.ws} kn from the ${compass(h.wdir)}, ${KIND_WORD[h.kind] || 'cross-shore'}, gusts ${h.wg} kn.<span class="ex"> ${WIND_WORDS[h.kind] || WIND_WORDS.cross}</span></dd>`
-    + `<dt><i style="background:#fff"></i>Swell</dt><dd>${m1(h.wh)} m high, ${Math.round(h.wt)} s apart, from the ${compass(h.wd)}.<span class="ex"> ${swell}</span></dd>`
+    + `<dt><i style="background:#fff"></i>Swell</dt><dd>${m1(h.wh)} m at sea, ${Math.round(h.wt)} s apart, from the ${compass(h.wd)}: about ${m1(h.sf)} m at the beach.<span class="ex"> ${swell}</span></dd>`
     + `<dt><i style="background:#A6D8D2"></i>Energy</dt><dd>${Math.round(h.en)} kW per metre of wave: ${pushWord(h.en)}.</dd>`
-    + (h.sst != null ? `<dt><i style="background:#63A6C8"></i>Water</dt><dd>${Math.round(h.sst)} °C, roughly ${wetsuit(h.sst)}.</dd>` : '')
+    + (h.sst != null ? `<dt><i style="background:#63A6C8"></i>Water</dt><dd>${Math.round(h.sst)} °C, roughly ${suitFor({water: h.sst, air: h.tc, wind: h.ws})}.</dd>` : '')
     + (s.tidal && h.tide != null ? `<dt><i style="background:#3B727B"></i>Tide</dt><dd>${h.tide > 0 ? '+' : ''}${m1(h.tide)} m` + (h.rise == null ? '' : h.rise ? ' and rising' : ' and falling') + '.</dd>' : '')
     + `<dt><i class="band-bg ${band(h.score)}"></i>Score</dt><dd>${h.day ? fmt(h.score) + ' out of 10 for this hour.' : 'No score after dark.'}</dd></dl>`;
+  liftHead(box);
 }
 
 /* ---------- guides: the i buttons */
@@ -1908,17 +2332,20 @@ const GUIDES = {
   height: s => {
     const L = limits(s);
     return {
-      title: 'Wave height', tag: 'How big the waves are a few kilometres out to sea.', anim: animHeight(),
+      title: 'Wave height', tag: 'How big the waves are: out at sea, and where they break.', anim: animHeight(),
       read: [
-        'The wave turns orange where a calendar window sits: that is when to go.',
-        'The white line is the forecast: the middle of five wave models.',
-        'The pale shape behind it is not a second forecast. It is the range between the lowest and the highest of those models. Where it is thin the models agree; where it is wide they disagree and the forecast is less certain.',
+        'The filled shape is what breaks at the beach. It turns orange where a calendar window sits: that is when to go.',
+        'The white line is the height a few kilometres out to sea: the middle of five wave models.',
+        'The pale shape around that line is not a second forecast. It is the range between the lowest and the highest of those models. Where it is thin the models agree; where it is wide they disagree and the forecast is less certain.',
         'Point at an hour to read that range as numbers, for example "models say 2.6 to 3.2".',
         `Below the dashed line (${m1(L.flat)} m) this spot is flat. Its best size is ${m1(L.best[0])} to ${m1(L.best[1])} m.`
           + (L.tooBig ? ` Above ${m1(L.tooBig)} m it is out of control.` : ''),
       ],
-      tips: ['Never read height on its own. A metre of short-period chop is flat at the beach; a metre of long-period swell is not.'],
-      watch: 'This is the height at sea. What breaks on the sand is smaller and depends on the banks.',
+      tips: [
+        'The beach gets less than the sea where the coast is in the way: a headland, an island or a harbour wall shelters it from some directions.',
+        'Long-period swell breaks bigger than it looks out at sea, short-period wind chop smaller. A swell and the wind chop on top of it are counted apart.',
+      ],
+      watch: 'The size at the beach is worked out from the coastline and the wave period. Sandbanks and tide are not in it.',
     };
   },
   tide: () => ({
@@ -1944,7 +2371,7 @@ const GUIDES = {
     read: [
       'One column is one hour. Nights are left out. Scroll sideways for other days, or tap a day above.',
       'Score is the 0 to 10 rating: grey is flat, green rideable, pale green good, orange means go. An orange line under the hour marks a calendar window.',
-      'Wave, period and energy get stronger in colour the bigger they are. Wind is green when offshore or calm, grey when cross-shore, coral when onshore.',
+      'Surf is what breaks at the beach; Sea is the height a few kilometres out. Surf, period and energy get stronger in colour the bigger they are. Wind is green when offshore or calm, grey when cross-shore, coral when onshore.',
       'Tap a column to put that hour on the map and in the wind and swell notes.',
     ],
     tips: ['Look for a column where the score, the period and a green wind line up.'],
@@ -1969,7 +2396,7 @@ const GUIDES = {
         `Under ${L.chop} s it is wind chop. From the dashed line up (${L.swell} s) it is real swell.`,
       ],
       tips: ['When the period climbs while the wind drops, that is the session to aim for.'],
-      watch: 'Models fold swell and wind chop into one number, so a small clean swell can hide under a bigger chop.',
+      watch: 'It is the period of whichever makes most of the surf here, the swell or the wind chop. When the two are about as big, the number jumps between them.',
     };
   },
   wind: () => ({
@@ -2015,22 +2442,41 @@ function openGuide(btn) {
 
 /* ---------- a spot's own calendar */
 const BASE = D.feed_base || new URL('.', location.href).href;
-const feedUrl = id => BASE + 'cal/' + id + '.ics';
+// one feed per spot holds every window; docs/cal/<score>/ holds the same spot with only the stretches from that score up
+const calScores = () => (D.cal_scores && D.cal_scores.length ? D.cal_scores : [MIN]);
+const feedUrl = (id, n) => BASE + 'cal/' + (n > calScores()[0] ? n + '/' : '') + id + '.ics';
 const webcal = url => url.replace(/^https?:/, 'webcal:');   // Google's add-by-link only takes webcal or http here: an https address gets "Unable to add"
 const CAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+const CALMIN_KEY = 'surf-cal-from';
+const subdlg = el('subdlg');
+function calMin() {
+  let v = null;
+  try { v = +localStorage.getItem(CALMIN_KEY); } catch (e) { /* private mode: every window */ }
+  return calScores().includes(v) ? v : calScores()[0];
+}
 function subHTML(s) {
-  const url = feedUrl(s.id), open = state.sub === s.id;
-  return `<div class="subrow" id="subrow"${open ? '' : ' hidden'}>`
-    + `<p class="subt">Every good ${s.ski ? 'stretch on the lifts' : 'window'} at ${esc(s.name)} in the coming week becomes an event, and it keeps itself up to date.</p>`
+  const scores = calScores(), n = calMin(), url = feedUrl(s.id, n), what = s.ski ? 'stretch on the lifts' : 'window';
+  const few = n >= 8 ? ' Only the best days: expect few events.' : n === scores[0] ? ` That is every ${what} this page shows.` : '';
+  return `<div class="sd-top"><strong id="sd-t">Subscribe to calendar</strong><button type="button" class="x" data-subclose="1" aria-label="Close">×</button></div>`
+    + `<p class="subt">Every good ${what} at ${esc(s.name)} in the coming week becomes an event in your calendar, and it keeps itself up to date.</p>`
+    + (scores.length > 1 ? `<p class="sd-l" id="sd-l">Show it in my calendar from a score of</p><div class="seg" role="group" aria-labelledby="sd-l">`
+      + scores.map(v => `<button type="button" data-calmin="${v}" aria-pressed="${v === n}">${v} and up</button>`).join('') + '</div>'
+      + `<p class="subt">Events are stretches of ${D.min_window_hours || 2} hours or more that score ${n}/10 or higher.${few}</p>` : '')
     + `<div class="subacts"><a class="sbtn main" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal(url))}">Google Calendar</a>`
     + `<a class="sbtn" href="${esc(webcal(url))}">Apple or Outlook</a><button type="button" class="sbtn" data-copy="${esc(url)}">Copy link</button></div>`
-    + `<p class="subl"><code>${esc(url)}</code><br>If Google says it cannot add it: copy the link, then in Google Calendar go to Other calendars, +, From URL.</p></div>`;
+    + `<p class="subl"><code>${esc(url)}</code><br>If Google says it cannot add it: copy the link, then in Google Calendar go to Other calendars, +, From URL.`
+    + (scores.length > 1 ? ' To change the score later, remove the calendar and subscribe again.' : '') + '</p>';
 }
-function toggleSub(force) {
-  const s = cur(), open = force != null ? force : state.sub !== s.id, row = el('subrow'), btn = document.querySelector('.dh [data-sub]');
-  state.sub = open ? s.id : null;
-  if (row) row.hidden = !open;
-  if (btn) btn.setAttribute('aria-expanded', open);
+function openSub() {
+  closeGuide();
+  subdlg.innerHTML = subHTML(cur());
+  if (!subdlg.open) subdlg.showModal();
+}
+function setCalMin(v) {
+  try { localStorage.setItem(CALMIN_KEY, v); } catch (e) { /* not fatal */ }
+  subdlg.innerHTML = subHTML(cur());
+  const on = subdlg.querySelector('[data-calmin][aria-pressed=true]');
+  if (on) on.focus();
 }
 function copy(text, btn) {
   const done = () => { const old = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = old; }, 1500); };
@@ -2079,7 +2525,7 @@ function renderModes() {
   const box = el('modes');
   if (!box) return;
   box.hidden = !worlds.ski;
-  box.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-selected', b.dataset.mode === MODE));
+  box.querySelectorAll('[data-mode]').forEach(b => { b.classList.toggle('on', b.dataset.mode === MODE); b.setAttribute('aria-hidden', b.dataset.mode !== MODE); });
   el('q').placeholder = `Search ${D.spots.length} ${V().many}`;
   document.querySelectorAll('.sbs').forEach(b => b.setAttribute('aria-label', `Search ${V().many}`));
 }
@@ -2093,7 +2539,7 @@ function switchMode(m) {
   try { localStorage.setItem(MODE_KEY, m); } catch (e) { /* not fatal */ }
   body.classList.add('switching');
   body.classList.toggle('ski', m === 'ski');
-  el('modes').querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-selected', b.dataset.mode === m));
+  el('modes').querySelectorAll('[data-mode]').forEach(b => { b.classList.toggle('on', b.dataset.mode === m); b.setAttribute('aria-hidden', b.dataset.mode !== m); });
   clearTimeout(switchMode.t);
   switchMode.t = setTimeout(() => {
     enterWorld(m);
@@ -2143,14 +2589,14 @@ function skiDaySummary(s, d) {
   const t = median(hrs.map(h => h.tc)), feels = Math.min.apply(null, hrs.map(h => h.ta));
   const fls = hrs.map(h => h.fl).filter(v => v != null), fl = fls.length ? median(fls) : null;
   const win = s.wins.find(w => d.dl.some(h => h.ms >= w.s && h.ms < w.e));
-  const sky = skiSkyOfDay(d.dl);
+  const sky = skiSkyOfDay(d.dl), ccs = hrs.map(h => h.cc).filter(v => v != null), cloud = ccs.length ? median(ccs) : 60;
 
   let tail, word, why;
   if (best.score >= 8) { tail = fresh >= 10 ? 'with fresh powder' : 'with great skiing'; word = 'great'; }
   else if (best.score >= 6.5) { tail = fresh >= 10 ? 'with fresh snow' : 'with good skiing'; word = 'good'; }
   else if (best.score >= MIN) { tail = 'with decent skiing'; word = 'decent'; }
   else if (rain >= 1) { tail = 'and wet on the slopes'; word = 'wet'; why = 'Rain on the snow: heavy and wet, and icy once it freezes again.'; }
-  else if (gust >= 70) { tail = 'and stormy'; word = 'stormy'; why = `Gusts up to ${gust} km/h: the upper lifts will probably stop.`; }
+  else if (gust >= 70) { tail = /stormy/.test(sky) ? 'with wild wind' : 'and stormy'; word = 'stormy'; why = `Gusts up to ${gust} km/h: the upper lifts will probably stop.`; }
   else if (most(h => h.kind === 'thin')) { tail = 'with hardly any snow'; word = 'thin'; why = 'The weather model sees almost no snow up here. Only runs on machine-made snow will be open, if any.'; }
   else if (most(h => h.kind === 'fog')) { tail = 'and flat light'; word = 'foggy'; why = 'Fog most of the day: you cannot see the bumps.'; }
   else if (ws >= 30) { tail = 'and windy'; word = 'windy'; why = 'Windy: cold on the lifts, and the top ones may close.'; }
@@ -2179,6 +2625,7 @@ function skiDaySummary(s, d) {
   const cold = `${minus(t)} °C at ${s.elev} m, about ${minus(low)} °C at the bottom` + (feels <= -18 ? `; it feels like ${minus(feels)} °C` : '') + '.';
   const wet = during + rain >= 1 && fl != null ? (fl - 300 > s.base ? ` Rain below about ${Math.round((fl - 300) / 100) * 100} m.` : ' Snow all the way down.') : '';
   return {head, more: [verdict, snow, air, cold + wet].join(' '), ski: true,
+          gear: {fresh, depth, temp: t, feels, gust, rain, bright: /foggy/.test(sky) || during >= 3 ? Math.min(20, 100 - cloud) : 100 - cloud}, gearWhen: 'lift hours', gearPoor: best.score < MIN,
           scene: {sky, depth, fresh, windy: ws >= 25 || gust >= 55, rain: rain >= 1, snowing: during >= 1 && !gone}};
 }
 
@@ -2195,16 +2642,16 @@ const SNOWFALL = (() => {
 })();
 // the ranges as points: a path for the mountain, and a shadow down the right-hand face of every peak
 const FAR_PTS = [[0, 112], [60, 84], [120, 98], [190, 46], [235, 70], [300, 30], [350, 58], [405, 44], [470, 8], [540, 60], [600, 48], [655, 80],
-  [720, 36], [780, 62], [850, 22], [910, 66], [980, 50], [1040, 82], [1110, 40], [1160, 64], [1200, 56]];
+  [720, 36], [780, 62], [850, 22], [910, 66], [980, 50], [1040, 82], [1110, 40], [1160, 86], [1200, 112]];      // each range ends at the height it starts at: it is drawn twice and slides past
 const MID_PTS = [[0, 138], [80, 104], [150, 120], [240, 66], [320, 112], [400, 92], [470, 124], [560, 58], [650, 110], [730, 90], [810, 126],
-  [900, 72], [990, 116], [1070, 96], [1140, 124], [1200, 100]];
+  [900, 72], [990, 116], [1070, 96], [1140, 118], [1200, 138]];
 const range = pts => 'M' + pts.map(p => p.join(' ')).join('L') + 'L1200 170L0 170Z';
 const shade = pts => pts.map((p, i) => {
   const a = pts[i - 1], b = pts[i + 1];
   return a && b && p[1] < a[1] && p[1] < b[1] ? `M${p[0]} ${p[1]}L${b[0]} ${b[1]}L${(p[0] + (b[0] - p[0]) * 0.3).toFixed(0)} 170Z` : '';
 }).join('');
 const FAR = range(FAR_PTS), MID = range(MID_PTS), FAR_SHADE = shade(FAR_PTS), MID_SHADE = shade(MID_PTS);
-const NEAR = 'M0 152C120 138 220 146 330 150S560 136 700 146S960 156 1200 140L1200 170L0 170Z';
+const NEAR = 'M0 152C120 138 220 146 330 150S560 136 700 146S960 156 1200 152L1200 170L0 170Z';
 const TREES = (() => {
   let out = '', seed = 5;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -2227,18 +2674,20 @@ function skiSceneParts(say) {
 }
 function skiSceneHTML(say) {
   const sc = skiSceneParts(say), caps = sc.cap.map(y => `transform:scaleY(${(y / 170).toFixed(3)})`);
+  // like the waves, the ranges never stand still: each is drawn twice side by side and slides past, the near one fastest
+  const pan = (n, secs, inner) => `<g class="layer l${n}"><g class="pan" style="--d:${secs}s"><g>${inner}</g><g transform="translate(1199.5)">${inner}</g></g></g>`;
   return `<div class="${sc.cls}"><span class="sk s-sun"></span><span class="sk s-cloud"></span><span class="sk s-rain"></span><span class="sk s-fog"></span>`
     + '<span class="sun">' + SUN + '</span><span class="clouds"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></span>'
-    + `<p class="say">${esc(say.head)}</p><p class="saymore">${esc(say.more)}</p>`
+    + `<p class="say">${esc(say.head)}</p><p class="saymore">${esc(say.more)}</p>` + gearBits(say)
     + '<svg class="mtn" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>'
     + '<filter id="fogblur" x="-10%" y="-150%" width="120%" height="400%"><feGaussianBlur stdDeviation="9"/></filter>'
     + `<clipPath id="cap1"><rect class="cap" width="1200" height="170" style="${caps[0]}"/></clipPath>`
     + `<clipPath id="cap2"><rect class="cap" width="1200" height="170" style="${caps[1]}"/></clipPath>`
     + `<clipPath id="farclip"><path d="${FAR}"/></clipPath><clipPath id="midclip"><path d="${MID}"/></clipPath></defs>`
-    + `<g class="layer l1"><path d="${FAR}" class="far"/><path d="${FAR}" class="snowcap" clip-path="url(#cap1)"/><path d="${FAR_SHADE}" class="shade" clip-path="url(#farclip)"/></g>`
+    + pan(1, 150, `<path d="${FAR}" class="far"/><path d="${FAR}" class="snowcap" clip-path="url(#cap1)"/><path d="${FAR_SHADE}" class="shade" clip-path="url(#farclip)"/>`)
     + '<g class="fogs"><rect class="fog f1" x="-300" y="70" width="1800" height="46"/><rect class="fog f2" x="-300" y="104" width="1800" height="40"/></g>'
-    + `<g class="layer l2"><path d="${MID}" class="mid"/><path d="${MID}" class="snowcap" clip-path="url(#cap2)"/><path d="${MID_SHADE}" class="shade" clip-path="url(#midclip)"/></g>`
-    + `<g class="layer l3"><path d="${NEAR}" class="near"/><path d="${TREES}" class="trees"/></g></svg>`
+    + pan(2, 90, `<path d="${MID}" class="mid"/><path d="${MID}" class="snowcap" clip-path="url(#cap2)"/><path d="${MID_SHADE}" class="shade" clip-path="url(#midclip)"/>`)
+    + pan(3, 48, `<path d="${NEAR}" class="near"/><path d="${TREES}" class="trees"/>`) + '</svg>'
     + '<span class="snow">' + SNOWFALL + '</span><span class="rain">' + RAIN + '</span></div>';
 }
 
@@ -2379,14 +2828,11 @@ function skiMapHTML(s) {
   const x = (s.lon + 180) / 360 * n, y = (1 - Math.asinh(Math.tan(rad)) / Math.PI) / 2 * n, tx = Math.floor(x), ty = Math.floor(y);
   let ground = '';
   if (online) {
-    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-      ground += `<img alt="" loading="lazy" src="https://tile.opentopomap.org/${z}/${tx + dx}/${ty + dy}.png" style="left:${(dx + 1) * 256}px;top:${(dy + 1) * 256}px">`;
-    }
-    ground = `<div class="tiles" style="margin-left:${(-(256 + (x - tx) * 256)).toFixed(0)}px;margin-top:${(-(256 + (y - ty) * 256)).toFixed(0)}px">${ground}</div>`;
+    ground = tilesHTML('https://tile.opentopomap.org/', z, x, y);
   } else {
     ground = `<svg class="sketch" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="${FAR}" transform="translate(-450 120) scale(1)" fill="#C9D2E2"/><text x="150" y="70">mountains</text></svg>`;
   }
-  return `<section class="where"><figure class="map" aria-label="Map of ${esc(s.name)} with the wind direction">${ground}`
+  return `<section class="where"><div class="whead"></div><figure class="map" aria-label="Map of ${esc(s.name)} with the wind direction">${ground}`
     + '<div class="arm a-wind"><span class="shaft"></span><span class="head"></span></div><span class="pin"></span>'
     + '<div class="tag t-wind"></div><span class="north" aria-hidden="true">N</span>'
     + (online ? '<small class="attr">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM | <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)</small>' : '')
@@ -2425,6 +2871,7 @@ function updateSkiMap(s, h, map, box, fresh) {
     + `<dt><i style="background:#9DB8E8"></i>Cold</dt><dd>${minus(h.tc)} °C at ${s.elev} m, feels like ${minus(h.ta)} °C.</dd>`
     + (fl ? `<dt><i style="background:#7F90B2"></i>0 °C</dt><dd>At ${h.fl} m, ${fl}.</dd>` : '')
     + `<dt><i class="band-bg ${band(h.score)}"></i>Score</dt><dd>${h.day ? fmt(h.score) + ' out of 10 for this hour.' : 'Lifts closed: no score.'}</dd></dl>`;
+  liftHead(box);
 }
 
 /* the small chart in the left column: new snow per day */
@@ -2584,11 +3031,10 @@ function select(id, jump) {
   const open = jump && narrow.matches && !atSpot;
   if (open) { homeY = window.scrollY; screen(true); }
   state.sel = id;
-  state.day = null;
+  state.day = when === 'all' ? null : outlook(byId[id]).day;
   state.zoom = false;
   state.pan = null;
   state.hour = null;
-  state.sub = null;
   setHash(open);
   renderList();
   renderSea();
@@ -2606,7 +3052,7 @@ function toggleFav(id) {
   renderDetail();
 }
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-guide],[data-pick],[data-fav],[data-day],[data-tab],[data-copy],[data-pan],[data-view],[data-up],[data-menu],[data-go],[data-search],[data-mode],[data-sub],[data-home]');
+  const t = e.target.closest('[data-guide],[data-pick],[data-fav],[data-day],[data-tab],[data-copy],[data-pan],[data-view],[data-up],[data-menu],[data-go],[data-search],[data-mode],[data-sub],[data-home],[data-calmin],[data-subclose],[data-dd],[data-when],[data-modestep],[data-gear],[data-geargroup]');
   const cell = !t && e.target.closest('.wg [data-i]');
   if (cell) { closeGuide(); pickHour(+cell.dataset.i); return; }
   if (!t) {
@@ -2620,16 +3066,23 @@ document.addEventListener('click', e => {
   if (t.dataset.home) return goHome();
   if (t.dataset.guide) return openGuide(t);
   closeGuide();
-  if (t.dataset.mode) switchMode(t.dataset.mode);
+  if (t.dataset.gear) return toggleGear();
+  if (t.dataset.geargroup) return openGear(t.dataset.geargroup);
+  if (t.dataset.modestep) { const all = Object.keys(worlds); switchMode(all[(all.indexOf(MODE) + +t.dataset.modestep + all.length) % all.length]); }
+  else if (t.dataset.mode) switchMode(t.dataset.mode);
   else if (t.dataset.pick) select(t.dataset.pick, true);
   else if (t.dataset.fav) toggleFav(t.dataset.fav);
   else if (t.dataset.day) setDay(t.dataset.day);
-  else if (t.dataset.pan) panBy(+t.dataset.pan);
-  else if (t.dataset.view) { view = t.dataset.view; try { localStorage.setItem(VIEW_KEY, view); } catch (err) { /* not fatal */ } state.zoom = false; renderDetail(); }
+  else if (t.dataset.pan) stepTabs(+t.dataset.pan);
+  else if (t.dataset.view) { view = t.dataset.view; try { localStorage.setItem(VIEW_KEY, view); } catch (err) { /* not fatal */ } state.zoom = false; keepPlace('.viewbar', renderDetail); }
   else if (t.dataset.up) el('detail').scrollIntoView({behavior: 'smooth'});
-  else if (t.dataset.sub) toggleSub();
+  else if (t.dataset.sub) openSub();
+  else if (t.dataset.calmin) setCalMin(+t.dataset.calmin);
+  else if (t.dataset.subclose) subdlg.close();
   else if (t.dataset.search) toSearch();
-  else if (t.dataset.tab) { state.tab = t.dataset.tab; state.q = ''; el('q').value = ''; state.expanded = false; renderTabs(); renderList(); }
+  else if (t.dataset.dd) toggleDd(t.dataset.dd);
+  else if (t.dataset.when) setWhen(t.dataset.when);
+  else if (t.dataset.tab) { ddOpen = null; state.tab = t.dataset.tab; state.q = ''; el('q').value = ''; state.expanded = false; renderTabs(); renderList(); }
   else if (t.dataset.copy) copy(t.dataset.copy, t);
 });
 el('detail').addEventListener('pointermove', showTip);
@@ -2670,7 +3123,9 @@ document.addEventListener('change', e => { if (e.target.id === 'src') setSource(
 el('q').addEventListener('input', e => { state.q = e.target.value; renderTabs(); renderList(); });
 el('more').addEventListener('click', () => { state.expanded = true; renderList(); });
 menu.addEventListener('click', e => { if (e.target === menu) menu.close(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeGuide(); });
+subdlg.addEventListener('click', e => { if (e.target === subdlg) subdlg.close(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeGuide(); if (ddOpen) toggleDd(ddOpen); } });
+document.addEventListener('click', e => { if (ddOpen && !e.target.closest('.dd')) { ddOpen = null; renderTabs(); } });
 window.addEventListener('scroll', closeGuide, true);
 let lastWidth = window.innerWidth;
 window.addEventListener('resize', () => { if (window.innerWidth !== lastWidth) { lastWidth = window.innerWidth; closeGuide(); fitScene(); } });
@@ -2699,7 +3154,7 @@ if (hash.selfcheck && canSource && MODE === 'surf') {      // #selfcheck=1: does
   }));
   document.title = `selfcheck: ${off} of ${n} hours differ, ${big} by more than 1, worst ${worst.toFixed(1)}${eg}`;
 }
-if (hash.subscribe) toggleSub(true);
+if (hash.subscribe) openSub();
 if (hash.menu) openMenu();
 if (hash.pan) { state.pan = cur().hrs[0].ms + +hash.pan * DAY; applyPan(true); }
 if (hash.day) { const d = getDays(cur())[+hash.day]; if (d) setDay(d.key); }
