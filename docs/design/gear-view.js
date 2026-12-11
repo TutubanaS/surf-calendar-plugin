@@ -63,16 +63,25 @@ window.GEARVIEW = (() => {
     return out.join(' · ');
   }
   const grade = (r, n, top) => n === 0 ? (shaky(r) ? 'The least bad today' : "Today's pick") : r.score >= Math.min(0.8, top) && r.score >= 0.8 ? 'Just as good' : r.score >= 0.5 ? 'Would also do' : r.score >= 0.2 ? 'A stretch' : 'Not today';
-  // the pop-up: the whole group from best to worst, each with a bar and, below the pick, what is wrong with it today
-  function optionsHTML(sport, label, raw) {
+  // The whole group from best to worst, as data: what each row is called today, its text (the pick keeps its own,
+  // with what holds it back when it is not a full fit; the others say why they lost) and its score. When the pick
+  // is "leave it at home", nothing below it is offered as a second choice: every other row reads "Not today".
+  function options(sport, label, raw) {
     const g = groups(sport).find(x => x.label === label), facts = prep(raw);
-    if (!g) return '';
-    const list = rank(g, facts).filter((r, n) => !r.level || n === 0), top = list.length ? list[0].score : 0;
-    return `<p class="gear-f">${esc(factsLine(g, facts))}</p><div class="gear-o">` + list.map((r, n) => {
-      // the pick keeps its own text, with what holds it back when it is not a full fit; the others say why they lost
+    if (!g) return null;
+    const list = rank(g, facts).filter((r, n) => !r.level || n === 0), top = list.length ? list[0].score : 0, home = !!(list[0] && list[0].level);
+    return {label, facts: factsLine(g, facts), rows: list.map((r, n) => {
       const text = n === 0 && !shaky(r) ? r.item.text + (r.costs.length && r.score < 0.8 ? ' ' + whyNot(r, facts) : '') : r.score >= 0.8 && !r.costs.length ? r.item.text : whyNot(r, facts);
+      return {grade: n > 0 && home ? 'Not today' : grade(r, n, top), name: r.item.name, text, art: r.item.art, score: r.score, on: n === 0, off: n > 0 && (home || r.score < 0.2)};
+    })};
+  }
+  // the pop-up: that list, each row with a bar
+  function optionsHTML(sport, label, raw) {
+    const o = options(sport, label, raw);
+    if (!o) return '';
+    return `<p class="gear-f">${esc(o.facts)}</p><div class="gear-o">` + o.rows.map(r => {
       const bar = r.score == null ? '' : `<i class="gear-m" aria-hidden="true"><i style="width:${Math.round(r.score * 100)}%"></i></i>`;
-      return tile(grade(r, n, top), {name: r.item.name, text, art: r.item.art}).replace('class="gear-t"', `class="gear-t${n === 0 ? ' on' : r.score < 0.2 ? ' off' : ''}"`).replace('</p></div></div>', `</p>${bar}</div></div>`);
+      return tile(r.grade, r).replace('class="gear-t"', `class="gear-t${r.on ? ' on' : r.off ? ' off' : ''}"`).replace('</p></div></div>', `</p>${bar}</div></div>`);
     }).join('') + '</div>';
   }
   // the wind as the beach feels it: what blows from the sea, along the beach and from the land (same units as the speed)
@@ -120,6 +129,9 @@ window.GEARVIEW = (() => {
     return `<svg viewBox="0 0 24 24" class="gear-icon" aria-hidden="true"><path d="${ICONS[a.icon] || ICONS.smile}"/></svg>`;
   }
   const tile = (label, item) => `<div class="gear-t"><span class="gear-a">${art(item.art)}</span><div class="gear-x"><small>${esc(label)}</small><b>${esc(item.name)}</b><p>${esc(item.text)}</p></div></div>`;
-  const html = (sport, facts) => pick(sport, facts).map(p => (shaky(p.row) ? tile(p.label + ', at a stretch', {name: p.item.name, text: whyNot(p.row, p.facts), art: p.item.art}) : tile(p.label, p.item)).replace('<div class="gear-t">', `<button type="button" class="gear-t" data-geargroup="${esc(p.label)}">`).replace(/<\/div>$/, '</button>')).join('');
-  return {pick, art, tile, html, prep, rank, rate, member, groups, fitText, factsLine, whyNot, optionsHTML, windParts, words};
+  // the tiles on the card, as data: the best of every group, said to be "at a stretch" when it only half fits
+  const tiles = (sport, raw) => pick(sport, raw).map(p => shaky(p.row) ? {group: p.label, label: p.label + ', at a stretch', name: p.item.name, text: whyNot(p.row, p.facts), art: p.item.art}
+    : {group: p.label, label: p.label, name: p.item.name, text: p.item.text, art: p.item.art});
+  const html = (sport, facts) => tiles(sport, facts).map(t => tile(t.label, t).replace('<div class="gear-t">', `<button type="button" class="gear-t" data-geargroup="${esc(t.group)}">`).replace(/<\/div>$/, '</button>')).join('');
+  return {pick, tiles, options, art, tile, html, prep, rank, rate, member, groups, fitText, factsLine, whyNot, optionsHTML, windParts, words};
 })();

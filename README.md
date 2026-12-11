@@ -4,7 +4,7 @@ Finds surfable windows at wave-surfing spots, and good days at ski resorts, for 
 
 - **Spots:** 117 in the Netherlands, Portugal, Morocco and Türkiye (edit `spots.json`). Coordinates and beach orientation are approximate; fix a spot there if it looks off.
 - **Data:** [Open-Meteo](https://open-meteo.com) Marine API (waves, tide, water temperature) and Forecast API (wind, weather, sunrise/sunset). Free, no API key needed. Wave height is the median of five wave models (DWD EWAM and GWAM, Météo-France, NOAA GFS-Wave, ECMWF), because a single model can be far off this close to the coast.
-- **Ski resorts:** 46 in Türkiye, Austria, Switzerland, France, Italy and Germany (edit `resorts.json`). The page has a **Surf / Ski & snowboard** switch at the top.
+- **Ski resorts:** 63 in Türkiye, Austria, Switzerland, France, Italy, Germany, Romania and Bulgaria (edit `resorts.json`). The page has a **Surf / Ski & snowboard** switch at the top.
 - **Output:** `docs/index.html` + `docs/data.js` (forecast page), `docs/ski.js` (the ski side of the page), `docs/cal/<id>.ics` (one calendar per spot and per resort), `docs/surf.ics` (one calendar for your own spots), `FORECAST.md` (plain table for your own spots), `data/windows.json` (history of what was forecast for them)
 
 👉 **[Current forecast](https://tutubanas.github.io/surf-calendar-plugin/)** (needs GitHub Pages on `main` / `docs`) · [plain table](FORECAST.md)
@@ -77,6 +77,14 @@ The page also shows the last 3 days (`past_days`), scored with the current rules
 ## Wave source
 
 By default every number is the blend (median) of five wave models. On the page, **Wave source** lets a reader switch the open spot and their own spots to a single model, fetched live from Open-Meteo: GFS-Wave (the model behind Windguru's standard wave forecast), EWAM, GWAM, ECMWF WAM or Météo-France MFWAM. The calendars always use what the bot computed. To make the bot itself follow one model, add `"wave_models": ["ncep_gfswave025"]` to `config.json`.
+
+## iPhone app
+
+`ios/` holds Fish Forecast as a native iPhone app (SwiftUI, iOS 26 or newer). It shows the same forecast as the page, surf and ski: the headline for your own spots, lists ranked for today, this weekend or the next two weeks, the day in words, what to take (the same ranking as the page, with the next best a swipe away), the live camera where the owner offers a player, the map with wind and swell, the table and the charts, and calendar subscriptions from a score of your choice.
+
+It reads `docs/data.js`, `docs/ski.js` and the gear rules in `docs/design/` straight from this repository, so it is as fresh as the last bot run, and it keeps the last copy for when you are offline. A camera starts only when you tap it, and plays in its owner's own player.
+
+Open `ios/FishForecast.xcodeproj` in Xcode 26 or newer, pick a simulator or your connected iPhone, and press Run. For a real device, choose your team under Signing & Capabilities first, or put `DEVELOPMENT_TEAM = <your team id>` in `ios/Config/Local.xcconfig`. A fork should also change the owner in `ios/FishForecast/Data/ForecastService.swift`, or the app keeps reading this repository's forecast.
 
 ## Run locally
 

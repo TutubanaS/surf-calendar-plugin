@@ -1,0 +1,293 @@
+import SwiftUI
+
+/// Every daylight (or lift) hour as one column, the way a Windguru table reads.
+/// Scrolls sideways through the days; the row labels stay put.
+struct ForecastTable: View {
+    let place: Place
+    let minScore: Double
+    let now: Date
+    let selectedHour: Int
+    let jump: DayJump
+    @Binding var leadingDay: Int?
+    let pick: (Int) -> Void
+
+    @Environment(\.palette) private var palette
+    @ScaledMetric(relativeTo: .caption) private var rowHeight: CGFloat = 30
+    @ScaledMetric(relativeTo: .caption) private var columnWidth: CGFloat = 38
+    @ScaledMetric(relativeTo: .caption) private var labelWidth: CGFloat = 74
+    @ScaledMetric(relativeTo: .caption) private var headerHeight: CGFloat = 28
+
+    var body: some View {
+        let rows = TableRows.rows(for: place, minScore: minScore)
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal) {
+                LazyHStack(alignment: .top, spacing: 0) {
+                    ForEach(place.days) { day in
+                        dayColumns(day, rows: rows)
+                            .id(day.id)
+                    }
+                }
+                .scrollTargetLayout()
+            }
+            .scrollPosition(id: $leadingDay, anchor: .leading)
+            .contentMargins(.leading, labelWidth, for: .scrollContent)
+            .contentMargins(.trailing, 16, for: .scrollContent)
+            .scrollIndicators(.hidden)
+            .follows(jump, from: leadingDay, with: proxy)
+        }
+        .frame(height: headerHeight + rowHeight * CGFloat(rows.count + 1))
+        .overlay(alignment: .topLeading) { labels(rows) }
+        .accessibilityLabel("Forecast table. Scroll sideways for other days.")
+    }
+
+    private func labels(_ rows: [TableRows.Row]) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Color.clear.frame(height: headerHeight)
+            label("Hour")
+            ForEach(rows) { row in
+                label(row.label)
+            }
+        }
+        .frame(width: labelWidth, alignment: .leading)
+        .background(palette.rail)
+        .overlay(alignment: .trailing) { palette.line.frame(width: 1) }
+        .accessibilityHidden(true)
+    }
+
+    private func label(_ text: String) -> some View {
+        Text(text)
+            .font(.caption)
+            .foregroundStyle(palette.muted)
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .padding(.leading, 16)
+            .frame(height: rowHeight)
+    }
+
+    private func dayColumns(_ day: ForecastDay, rows: [TableRows.Row]) -> some View {
+        let clock = place.clock
+        let first = place.hours[day.all.lowerBound].time
+        let title = day.id == clock.dayNumber(now) ? "Today" : clock.dayLabel(first)
+        return VStack(alignment: .leading, spacing: 0) {
+            Text(title)
+                .font(.caption.weight(.bold))
+                .foregroundStyle(palette.ink)
+                .lineLimit(1)
+                .fixedSize()
+                .padding(.leading, 7)
+                .frame(height: headerHeight)
+            HStack(spacing: 0) {
+                ForEach(day.light, id: \.self) { index in
+                    HourColumn(place: place, index: index, rows: rows, now: now, selected: index == selectedHour,
+                               width: columnWidth, rowHeight: rowHeight, pick: pick)
+                }
+            }
+        }
+        .frame(minWidth: columnWidth * 2, alignment: .leading)
+        .overlay(alignment: .leading) { palette.ink.opacity(0.35).frame(width: 2) }
+    }
+}
+
+/// One hour of the table: its label, then one cell per row.
+private struct HourColumn: View {
+    let place: Place
+    let index: Int
+    let rows: [TableRows.Row]
+    let now: Date
+    let selected: Bool
+    let width: CGFloat
+    let rowHeight: CGFloat
+    let pick: (Int) -> Void
+    @Environment(\.palette) private var palette
+
+    var body: some View {
+        let hour = place.hours[index]
+        let isNow = now >= hour.time && now < hour.end
+        let gone = hour.end <= now
+        Button {
+            pick(index)
+        } label: {
+            VStack(spacing: 0) {
+                Text(verbatim: hour.localHour < 10 ? "0\(hour.localHour)" : "\(hour.localHour)")
+                    .font(.caption.weight(isNow ? .bold : .medium).monospacedDigit())
+                    .foregroundStyle(isNow ? palette.ground : place.inWindow(hour.time) ? palette.ink : palette.muted)
+                    .frame(width: width, height: rowHeight)
+                    .background(isNow ? palette.ink : .clear)
+                    .overlay(alignment: .bottom) {
+                        if place.inWindow(hour.time) { palette.fireFill.frame(height: 3) }
+                    }
+                ForEach(rows) { row in
+                    cell(row.cell(index))
+                        .frame(width: width, height: rowHeight)
+                        .overlay(alignment: .bottom) { palette.line.opacity(0.45).frame(height: 0.5) }
+                }
+            }
+            .opacity(gone && !selected ? 0.5 : 1)
+            .background(selected ? palette.ink.opacity(0.1) : .clear)
+            .overlay {
+                if selected { Rectangle().strokeBorder(palette.ink, lineWidth: 1.5) }
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(spoken(hour))
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    @ViewBuilder
+    private func cell(_ cell: TableRows.Cell) -> some View {
+        ZStack {
+            if let band = cell.band {
+                palette.fill(band)
+            } else if let tint = cell.tint {
+                tint
+            }
+            switch cell.content {
+            case .text(let text):
+                Text(verbatim: text)
+                    .font(.figure(.caption, weight: cell.dim ? .medium : .semibold))
+                    .foregroundStyle(cell.band.map { $0 == .flat ? palette.muted : palette.onFill } ?? (cell.dim ? palette.muted : palette.ink))
+            case .arrow(let bearing):
+                DirectionArrow()
+                    .fill(palette.ink)
+                    .frame(width: 13, height: 13)
+                    .travelling(from: bearing)
+            case .glyph(let glyph):
+                Image(systemName: glyph.symbol)
+                    .symbolRenderingMode(.multicolor)
+                    .font(.footnote)
+            case .none:
+                EmptyView()
+            }
+        }
+    }
+
+    private func spoken(_ hour: HourCore) -> String {
+        let clock = place.clock
+        var parts = ["\(clock.dayName(hour.time, now: now)) \(clock.hhmm(hour.time))", "score \(Num.short(hour.score))"]
+        switch place.kind {
+        case .surf(let info):
+            let h = info.hours[index]
+            parts.append("surf \(Num.one(h.surf)) metres every \(Num.int(h.period)) seconds")
+            parts.append("wind \(h.wind) knots \(h.kind.word)")
+        case .ski(let info):
+            let h = info.hours[index]
+            parts.append("\(h.fresh) centimetres of new snow")
+            parts.append("\(Num.int(h.temp)) degrees, wind \(h.wind) kilometres per hour")
+        }
+        return parts.joined(separator: ", ")
+    }
+}
+
+/// What the table's rows are on each side, and what each cell shows.
+enum TableRows {
+    struct Cell {
+        enum Content {
+            case text(String)
+            case arrow(Double)
+            case glyph(SkyGlyph)
+            case none
+        }
+
+        var content: Content
+        /// A wash behind the number that grows with it.
+        var tint: Color?
+        var dim = false
+        /// Set for score cells: the fill of the band.
+        var band: Band?
+    }
+
+    struct Row: Identifiable {
+        let label: String
+        let cell: (Int) -> Cell
+        var id: String { label }
+    }
+
+    private static func wash(light: UInt32, dark: UInt32, _ strength: Double) -> Color? {
+        let alpha = max(0, min(0.85, strength))
+        return alpha < 0.02 ? nil : Color(light: light, dark: dark, lightOpacity: alpha, darkOpacity: alpha)
+    }
+
+    static func rows(for place: Place, minScore: Double) -> [Row] {
+        let core = place.hours
+        let score = Row(label: "Score") { i in
+            Cell(content: .text(Num.short(core[i].score)), band: Band(score: core[i].score, minScore: minScore))
+        }
+        switch place.kind {
+        case .surf(let info):
+            let sea = info.hours
+            var rows = [
+                score,
+                Row(label: "Surf m") { i in
+                    Cell(content: .text(Num.one(sea[i].surf)), tint: wash(light: 0x5FB3A1, dark: 0x5FB3A1, sea[i].surf / 2.5 * 0.8))
+                },
+                Row(label: "Sea m") { i in Cell(content: .text(Num.one(sea[i].height)), dim: true) },
+                Row(label: "Period s") { i in
+                    Cell(content: .text("\(Num.int(sea[i].period))"), tint: wash(light: 0x63A6C8, dark: 0x63A6C8, (sea[i].period - 4) / 10 * 0.8))
+                },
+                Row(label: "Swell") { i in Cell(content: .arrow(sea[i].swellDir)) },
+                Row(label: "Wind kn") { i in
+                    let strength = 0.2 + Double(sea[i].wind) / 25 * 0.6
+                    let tint: Color? = switch sea[i].kind {
+                    case .offshore, .glassy: wash(light: 0x5FB3A1, dark: 0x5FB3A1, strength)
+                    case .cross: wash(light: 0x9BB3B4, dark: 0x9BB3B4, strength)
+                    case .onshore: wash(light: 0xD98B73, dark: 0xD98B73, strength)
+                    }
+                    return Cell(content: .text("\(sea[i].wind)"), tint: tint)
+                },
+                Row(label: "Gust kn") { i in Cell(content: .text("\(sea[i].gust)"), dim: true) },
+                Row(label: "Wind") { i in Cell(content: .arrow(sea[i].windDir)) },
+            ]
+            if info.tidal {
+                rows.append(Row(label: "Tide m") { i in
+                    guard let tide = sea[i].tide else { return Cell(content: .none) }
+                    let turn = sea[i].rising.map { $0 ? "↑" : "↓" } ?? ""
+                    return Cell(content: .text(Num.one(tide) + turn), dim: true)
+                })
+            }
+            rows += [
+                Row(label: "Energy") { i in
+                    Cell(content: .text("\(Num.int(sea[i].energy))"), tint: wash(light: 0x6FBFB4, dark: 0xA6D8D2, sea[i].energy / 40 * 0.7))
+                },
+                Row(label: "Sky") { i in Cell(content: SkyGlyph(weatherCode: sea[i].weather).map { .glyph($0) } ?? .none) },
+                Row(label: "Air °C") { i in Cell(content: sea[i].air.map { .text(Num.short($0)) } ?? .none, dim: true) },
+            ]
+            return rows
+        case .ski(let info):
+            let snow = info.hours
+            return [
+                score,
+                Row(label: "Snow cm") { i in
+                    Cell(content: snow[i].snow >= 0.05 ? .text(Num.one(snow[i].snow)) : .none,
+                         tint: wash(light: 0x79A6E3, dark: 0xDCE8FF, snow[i].snow / 3 * 0.8))
+                },
+                Row(label: "24 h cm") { i in
+                    Cell(content: snow[i].fresh > 0 ? .text("\(snow[i].fresh)") : .none,
+                         tint: wash(light: 0x79A6E3, dark: 0xDCE8FF, Double(snow[i].fresh) / 30 * 0.8))
+                },
+                Row(label: "Base cm") { i in Cell(content: snow[i].depth.map { .text("\($0)") } ?? .none, dim: true) },
+                Row(label: "Sky") { i in Cell(content: SkyGlyph(ski: snow[i], core: core[i]).map { .glyph($0) } ?? .none) },
+                Row(label: "Temp °C") { i in
+                    Cell(content: .text(Num.minus(snow[i].temp)),
+                         tint: snow[i].temp >= 2 ? wash(light: 0xE58872, dark: 0xE58872, 0.15 + snow[i].temp / 12 * 0.5) : nil)
+                },
+                Row(label: "Feels") { i in Cell(content: .text(Num.minus(snow[i].feels)), dim: true) },
+                Row(label: "Wind km/h") { i in
+                    let strength = 0.2 + Double(snow[i].wind) / 50 * 0.55
+                    let tint: Color? = switch SkiWindLevel(kmh: snow[i].wind) {
+                    case .strong: wash(light: 0xE58872, dark: 0xE58872, strength)
+                    case .light: wash(light: 0x79A6E3, dark: 0x79A6E3, strength)
+                    case .breezy: wash(light: 0xA1AECB, dark: 0xA1AECB, strength)
+                    }
+                    return Cell(content: .text("\(snow[i].wind)"), tint: tint)
+                },
+                Row(label: "Gusts") { i in Cell(content: .text("\(snow[i].gust)"), dim: true) },
+                Row(label: "Wind") { i in Cell(content: .arrow(snow[i].windDir)) },
+                Row(label: "0 °C at m") { i in
+                    Cell(content: snow[i].freezing.map { .text("\(Num.int(Double($0) / 100) * 100)") } ?? .none, dim: true)
+                },
+            ]
+        }
+    }
+}

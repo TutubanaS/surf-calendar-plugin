@@ -1,0 +1,6 @@
+// Settings shared by every build of Fish Forecast.
+//
+// Signing: put your Apple developer team in Config/Local.xcconfig, which git ignores:
+//     DEVELOPMENT_TEAM = ABCDE12345
+// or pick the team in Xcode under Signing & Capabilities. The simulator needs neither.
+#include? "Local.xcconfig"

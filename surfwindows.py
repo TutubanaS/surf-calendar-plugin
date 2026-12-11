@@ -717,7 +717,8 @@ def to_data(cfg: dict, spot_hours: dict[str, tuple[dict, list[Hour]]],
 
 # --------------------------------------------------------------------------- ski and snowboard
 
-SKI_COUNTRIES = {"TR": "Türkiye", "AT": "Austria", "CH": "Switzerland", "FR": "France", "IT": "Italy", "DE": "Germany"}
+SKI_COUNTRIES = {"TR": "Türkiye", "AT": "Austria", "CH": "Switzerland", "FR": "France", "IT": "Italy", "DE": "Germany",
+                 "RO": "Romania", "BG": "Bulgaria"}
 SKI_VARS = ["temperature_2m", "apparent_temperature", "precipitation", "weather_code", "cloud_cover", "visibility",
             "wind_speed_10m", "wind_gusts_10m", "wind_direction_10m", "snow_depth", "freezing_level_height"]
 LIFTS = (9, 16)          # local hours the lifts usually run, 09:00 to 16:00; a resort can set its own "lifts"
