@@ -1,94 +1,189 @@
 import SwiftUI
 
-/// The days of the forecast as one glass strip under the title: each with its best score.
+/// The days of the forecast as one glass strip under the title, each with its best score. It works like a
+/// wheel: the chosen day is the one in the middle, the days slide under it, and every day that passes ticks.
 /// It stays at the top while the forecast scrolls beneath it.
+///
+/// Where the strip is scrolled to is the `DayTrack`'s number times the width of a day, so the strip and the
+/// charts move as one piece whichever of them the finger is on.
 struct DayBar: View {
     let place: Place
     let minScore: Double
     let now: Date
+    /// The chosen day.
     let selected: Int
-    /// The day the table or the charts are showing first, when that is another day.
-    let inView: Int?
-    let pick: (ForecastDay) -> Void
+    let track: DayTrack
+    /// A day was tapped.
+    let tap: (ForecastDay) -> Void
+    /// Another day came to the middle under the finger. `rested` is true once the strip has stopped on it.
+    let pass: (ForecastDay, _ rested: Bool) -> Void
 
     @Environment(\.palette) private var palette
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .caption2) private var chipWidth: CGFloat = 60
 
     var body: some View {
-        ScrollViewReader { proxy in
-            ScrollView(.horizontal) {
-                HStack(spacing: 2) {
-                    ForEach(place.days) { day in
-                        chip(day)
-                            .id(day.id)
-                    }
-                }
-                .padding(.horizontal, 5)
-                .padding(.vertical, 5)
-            }
-            .scrollIndicators(.hidden)
-            .mask {     // days fade out at the ends of the strip instead of being cut by it
-                LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.07),
-                                       .init(color: .black, location: 0.93), .init(color: .clear, location: 1)],
-                               startPoint: .leading, endPoint: .trailing)
-            }
-            .onAppear { proxy.scrollTo(selected, anchor: .center) }
-            .onChange(of: selected) { centre(selected, proxy) }
-            .onChange(of: inView) {
-                if let inView { centre(inView, proxy) }
-            }
+        // what each day shows is worked out here, when the day or the forecast changes; the wheel below is
+        // asked for its body on every frame it moves and only hands these on
+        let chips = chips
+        GeometryReader { box in
+            DayWheel(chips: chips, step: chipWidth, width: box.size.width, track: track, tint: palette.tint,
+                     tap: { index in if place.days.indices.contains(index) { tap(place.days[index]) } },
+                     pass: { index, rested in if place.days.indices.contains(index) { pass(place.days[index], rested) } })
         }
+        .frame(height: 54)
         .clipShape(.capsule)
         .glassEffect(.regular, in: .capsule)
         .padding(.horizontal, 16)
         .padding(.top, 2)
         .padding(.bottom, 8)
+        .sensoryFeedback(.selection, trigger: selected)
     }
 
-    private func centre(_ day: Int, _ proxy: ScrollViewProxy) {
-        if reduceMotion {
-            proxy.scrollTo(day, anchor: .center)
-        } else {
-            withAnimation(.snappy(duration: 0.3)) { proxy.scrollTo(day, anchor: .center) }
+    private var chips: [DayChip.Model] {
+        let clock = place.clock, hours = place.hours
+        let today = clock.dayNumber(now)
+        return place.days.enumerated().map { index, day in
+            let first = hours[day.all.lowerBound].time
+            let isToday = day.id == today
+            let best = hours[place.bestHour(of: day)].score
+            return DayChip.Model(index: index, offset: day.id - today, title: isToday ? "Today" : clock.dayLabel(first),
+                                 isToday: isToday, best: best, minScore: minScore, on: day.id == selected,
+                                 gone: hours[day.all.upperBound - 1].time < now && !isToday,
+                                 spoken: "\(clock.dayName(first, now: now)), best score \(Num.short(best)) out of 10")
         }
     }
+}
 
-    private func chip(_ day: ForecastDay) -> some View {
-        let clock = place.clock, hours = place.hours
-        let first = hours[day.all.lowerBound].time
-        let today = clock.dayNumber(now)
-        let isToday = day.id == today
-        let best = hours[place.bestHour(of: day)].score
-        let on = day.id == selected
-        let gone = hours[day.all.upperBound - 1].time < now && !isToday
-        return Button {
-            pick(day)
-        } label: {
-            VStack(spacing: 1) {
-                Text(isToday ? "Today" : clock.dayLabel(first))
-                    .font(.caption2.weight(isToday || on ? .bold : .medium))
-                    .foregroundStyle(on ? palette.ground : isToday ? palette.ink : palette.muted)
-                Text(verbatim: Num.short(best))
-                    .font(.figure(.callout))
-                    .foregroundStyle(on ? palette.ground : palette.band(Band(score: best, minScore: minScore)))
-            }
-            .lineLimit(1)
-            .fixedSize()
-            .frame(minWidth: 46)
-            .padding(.horizontal, 6)
-            .padding(.vertical, 6)
-            .background {
-                if on {
-                    Capsule().fill(palette.ink)
-                } else if day.id == inView {
-                    Capsule().strokeBorder(palette.muted.opacity(0.6), lineWidth: 1)
+/// The strip itself: a row of days that scrolls sideways under a lens. It owns where it is scrolled to, so
+/// moving it redraws nothing but itself, and it starts at the track's place from its very first frame.
+private struct DayWheel: View {
+    let chips: [DayChip.Model]
+    /// The width of a day.
+    let step: CGFloat
+    let width: CGFloat
+    let track: DayTrack
+    let tint: Color
+    let tap: (Int) -> Void
+    let pass: (Int, Bool) -> Void
+
+    @State private var position: ScrollPosition
+
+    init(chips: [DayChip.Model], step: CGFloat, width: CGFloat, track: DayTrack, tint: Color,
+         tap: @escaping (Int) -> Void, pass: @escaping (Int, Bool) -> Void) {
+        self.chips = chips
+        self.step = step
+        self.width = width
+        self.track = track
+        self.tint = tint
+        self.tap = tap
+        self.pass = pass
+        _position = State(initialValue: ScrollPosition(x: track.progress * step))
+    }
+
+    var body: some View {
+        // room on both sides, so the first and the last day can come to the middle too
+        let margin = max(0, (width - step) / 2)
+        ScrollView(.horizontal) {
+            HStack(spacing: 0) {
+                ForEach(chips) { chip in
+                    DayChip(model: chip, width: step, tap: tap)
+                        .equatable()
                 }
             }
-            .opacity(gone && !on ? 0.62 : 1)
-            .contentShape(.capsule)
+            .padding(.horizontal, margin)
+        }
+        .scrollPosition($position)
+        .scrollTargetBehavior(DayStops(row: .strip, lead: track.lead, step: step))
+        .scrollIndicators(.hidden)
+        .background {
+            // the lens the days pass under: glass on the glass of the strip
+            Color.clear
+                .frame(width: step + 10)
+                .padding(.vertical, 4)
+                .glassEffect(.regular.tint(tint.opacity(0.22)), in: .capsule)
+        }
+        .mask {     // days fade out at the ends of the strip instead of being cut by it
+            LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.09),
+                                   .init(color: .black, location: 0.91), .init(color: .clear, location: 1)],
+                           startPoint: .leading, endPoint: .trailing)
+        }
+        .onScrollPhaseChange { _, phase in
+            if let index = track.phase(.strip, phase) { pass(index, true) }
+        }
+        .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.x } action: { _, x in
+            Trace.log("strip x=\(Trace.n(x)) p=\(Trace.p(x / step))")
+            if let index = track.moved(.strip, to: x / step) { pass(index, false) }
+        }
+        .onAppear { attach() }
+        .onChange(of: step) { attach() }
+        .onDisappear { track.detach(.strip) }
+    }
+
+    /// The strip takes its place from the track: a day is one step.
+    private func attach() {
+        let step = step
+        track.attach(.strip) { position.scrollTo(x: $0 * step) }
+    }
+}
+
+/// One day of the strip. It is drawn again only when what it shows has changed, not while the strip moves:
+/// growing under the lens is done to the drawing it already has.
+private struct DayChip: View, Equatable {
+    struct Model: Identifiable, Equatable {
+        /// Its place in the row of days.
+        let index: Int
+        /// Days from today, for finding it in a test.
+        let offset: Int
+        let title: String
+        let isToday: Bool
+        let best: Double
+        let minScore: Double
+        let on: Bool
+        let gone: Bool
+        let spoken: String
+
+        var id: Int { index }
+    }
+
+    let model: Model
+    let width: CGFloat
+    let tap: (Int) -> Void
+    @Environment(\.palette) private var palette
+
+    nonisolated static func == (a: DayChip, b: DayChip) -> Bool {
+        a.model == b.model && a.width == b.width
+    }
+
+    var body: some View {
+        Button {
+            tap(model.index)        // a tap is a decision: the strip, the table and the charts set off at once
+        } label: {
+            VStack(spacing: 1) {
+                Text(model.title)
+                    .font(.caption2.weight(model.isToday ? .bold : .medium))
+                    .foregroundStyle(palette.ink)
+                Text(verbatim: Num.short(model.best))
+                    .font(.figure(.callout))
+                    .foregroundStyle(palette.band(Band(score: model.best, minScore: model.minScore)))
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .frame(width: width, height: 54)
+            .opacity(model.gone && !model.on ? 0.62 : 1)
+            // a day grows as it comes under the lens and shrinks as it leaves: no step, so nothing jumps
+            .visualEffect { content, proxy in
+                let middle = proxy.bounds(of: .scrollView)?.midX ?? 0
+                let away = abs(proxy.frame(in: .scrollView).midX - middle)
+                let near = max(0, 1 - away / (proxy.size.width * 1.2))
+                return content
+                    .scaleEffect(0.86 + 0.3 * near)
+                    .opacity(0.55 + 0.45 * near)
+            }
+            .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("\(clock.dayName(first, now: now)), best score \(Num.short(best)) out of 10")
-        .accessibilityAddTraits(on ? .isSelected : [])
+        .accessibilityIdentifier("day\(model.offset)")
+        .accessibilityLabel(model.spoken)
+        .accessibilityAddTraits(model.on ? .isSelected : [])
     }
 }

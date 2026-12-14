@@ -1,45 +1,40 @@
 import SwiftUI
 
-/// What is behind the score, over the whole forecast: one small chart per thing, all on the same
-/// time axis and scrolling sideways together. Drawn a day at a time, so only the days in view cost anything.
+/// What is behind the score, one day at a time: one small chart per thing, all on the same time axis.
+/// Each day is a page as wide as the screen; a swipe, or a day picked on the strip, slides to the next.
+///
+/// Where the pages are scrolled to is the `DayTrack`'s number times the width of a page: the same number the
+/// strip of days is placed from, so the two move as one piece.
 struct ForecastCharts: View {
     let place: Place
     let data: Dataset
     let now: Date
     let selectedHour: Int
-    let jump: DayJump
-    @Binding var leadingDay: Int?
+    let track: DayTrack
+    /// Whether the charts are drawn yet: until then they are their own height of empty room (see `PlaceDetail`).
+    var live = true
+    /// Another day came to the middle under the finger. `rested` is true once the charts have stopped on it.
+    let pass: (ForecastDay, _ rested: Bool) -> Void
     let pick: (Int) -> Void
     let info: (Guide.Key) -> Void
 
     @Environment(\.palette) private var palette
     @ScaledMetric(relativeTo: .subheadline) private var titleHeight: CGFloat = 46
 
-    /// Points per hour: a little over four days fit across a phone.
-    private let hourWidth: CGFloat = 3.6
-
     var body: some View {
+        // one scale for every day: a page that rescaled to its own day made the curves and the axis numbers
+        // jump while sliding from one day to the next
         let model = ChartModel(place: place, data: data)
         let layout = ChartLayout(panels: model.panels, titleHeight: titleHeight)
-        ScrollViewReader { proxy in
-            ScrollView(.horizontal) {
-                LazyHStack(alignment: .top, spacing: 0) {
-                    ForEach(place.days) { day in
-                        DaySlice(place: place, model: model, layout: layout, day: day, now: now,
-                                 selectedHour: selectedHour, hourWidth: hourWidth, palette: palette, pick: pick)
-                            .id(day.id)
-                    }
-                }
-                .scrollTargetLayout()
+        GeometryReader { box in
+            if live, box.size.width > 0 {
+                ChartPager(place: place, model: model, layout: layout, now: now, selectedHour: selectedHour,
+                           width: box.size.width, palette: palette, track: track, pass: pass, pick: pick)
             }
-            .scrollPosition(id: $leadingDay, anchor: .leading)
-            .contentMargins(.horizontal, 16, for: .scrollContent)
-            .scrollIndicators(.hidden)
-            .follows(jump, from: leadingDay, with: proxy)
         }
         .frame(height: layout.height)
-        .overlay(alignment: .topLeading) { ticks(model, layout) }
-        .overlay(alignment: .topLeading) { titles(model, layout) }
+        .overlay(alignment: .topLeading) { if live { ticks(model, layout) } }
+        .overlay(alignment: .topLeading) { if live { titles(model, layout) } }
     }
 
     /// The names of the charts, with the value of the picked hour. They stay put while the charts scroll.
@@ -162,9 +157,17 @@ struct ChartModel {
     let nights: [(start: Date, end: Date)]
     /// The calendar line of the score chart.
     let minScore: Double
+    /// The place and the forecast these charts are of: the same stamp, the same charts.
+    let stamp: String
 
-    init(place: Place, data: Dataset) {
+    static func stamp(_ place: Place, _ data: Dataset, _ span: Range<Int>) -> String {
+        "\(place.id) \(data.generated.timeIntervalSince1970) \(span.lowerBound) \(span.upperBound)"
+    }
+
+    /// `span` is the day the charts are scaled to; without it, the whole forecast.
+    init(place: Place, data: Dataset, span: Range<Int>? = nil) {
         let core = place.hours
+        let span = span ?? core.indices
         var nights: [(Date, Date)] = []
         var from: Date?
         for (i, hour) in core.enumerated() {
@@ -176,6 +179,7 @@ struct ChartModel {
         }
         self.nights = nights
         self.minScore = data.minScore
+        stamp = Self.stamp(place, data, span)
 
         let minScore = Num.short(data.minScore)
         let scoreText: (Int) -> String = { core[$0].isDay ? Num.short(core[$0].score) : "–" }
@@ -186,10 +190,10 @@ struct ChartModel {
         switch place.kind {
         case .surf(let info):
             let sea = info.hours
-            let topHeight = max(2, ((sea.map { max($0.high, $0.surf) }.max() ?? 0) * 1.15).rounded(.up))
-            let topPeriod = max(12, ((sea.map(\.period).max() ?? 0) * 1.15).rounded(.up))
-            let topEnergy = max(10, ((sea.map(\.energy).max() ?? 0) * 1.15 / 5).rounded(.up) * 5)
-            let topWind = max(25, (Double(sea.map { max($0.wind, $0.gust) }.max() ?? 0) * 1.1).rounded(.up))
+            let topHeight = max(2, ((sea[span].map { max($0.high, $0.surf) }.max() ?? 0) * 1.15).rounded(.up))
+            let topPeriod = max(12, ((sea[span].map(\.period).max() ?? 0) * 1.15).rounded(.up))
+            let topEnergy = max(10, ((sea[span].map(\.energy).max() ?? 0) * 1.15 / 5).rounded(.up) * 5)
+            let topWind = max(25, (Double(sea[span].map { max($0.wind, $0.gust) }.max() ?? 0) * 1.1).rounded(.up))
             var panels = [
                 ChartPanel(kind: .height, key: .height, title: "Wave height",
                            note: "Metres. Filled: at the beach. Line: at sea. Dashed: flat below \(Num.one(info.profile.flat))", height: 132,
@@ -221,15 +225,15 @@ struct ChartModel {
         case .ski(let info):
             let snow = info.hours
             let rates = core.indices.map { DaySummary.snowRate(snow[$0], core[$0]) }
-            let topSnow = max(2, ((rates.max() ?? 0) * 1.2).rounded(.up))
+            let topSnow = max(2, ((rates[span].max() ?? 0) * 1.2).rounded(.up))
             let depths = snow.map { Double($0.depth ?? 0) }
-            let topDepth = max(50, ((depths.max() ?? 0) * 1.15 / 50).rounded(.up) * 50)
-            let temps = snow.map(\.temp) + snow.map { Double($0.feels) }
+            let topDepth = max(50, ((depths[span].max() ?? 0) * 1.15 / 50).rounded(.up) * 50)
+            let temps = snow[span].map(\.temp) + snow[span].map { Double($0.feels) }
             let topTemp = max(5, (((temps.max() ?? 0) + 2) / 5).rounded(.up) * 5)
             let lowTemp = min(-5, (((temps.min() ?? 0) - 2) / 5).rounded(.down) * 5)
-            let topWind = max(40, (Double(snow.map { max($0.wind, $0.gust) }.max() ?? 0) * 1.1 / 10).rounded(.up) * 10)
+            let topWind = max(40, (Double(snow[span].map { max($0.wind, $0.gust) }.max() ?? 0) * 1.1 / 10).rounded(.up) * 10)
             let levels = snow.map { Double($0.freezing ?? 0) }
-            let topLevel = max(Double(info.top) + 500, ((levels.max() ?? 0) / 500).rounded(.up) * 500 + 500)
+            let topLevel = max(Double(info.top) + 500, ((levels[span].max() ?? 0) / 500).rounded(.up) * 500 + 500)
             self.panels = [
                 ChartPanel(kind: .snow, key: .snow, title: "New snow", note: "Centimetres per hour. Pink: a good stretch", height: 104,
                            top: topSnow, ticks: topSnow <= 3 ? [1, 2].filter { $0 < topSnow } : [(topSnow / 2).rounded()],
@@ -255,29 +259,122 @@ struct ChartModel {
     }
 }
 
-// MARK: - one day of the charts
+// MARK: - the pages
 
-private struct DaySlice: View {
+/// The pages of the charts, one day each, scrolling sideways. It owns where it is scrolled to, so moving it
+/// redraws nothing but itself (the titles and the axis numbers laid over it stay as they are), and it starts
+/// at the track's place from its very first frame.
+private struct ChartPager: View {
     let place: Place
     let model: ChartModel
     let layout: ChartLayout
-    let day: ForecastDay
     let now: Date
     let selectedHour: Int
-    let hourWidth: CGFloat
+    let width: CGFloat
+    let palette: Palette
+    let track: DayTrack
+    let pass: (ForecastDay, Bool) -> Void
+    let pick: (Int) -> Void
+
+    @State private var position: ScrollPosition
+    /// The page in the middle. Only it and its two neighbours are drawn: the others are empty pages of the same size.
+    @State private var near: Int
+
+    init(place: Place, model: ChartModel, layout: ChartLayout, now: Date, selectedHour: Int, width: CGFloat, palette: Palette,
+         track: DayTrack, pass: @escaping (ForecastDay, Bool) -> Void, pick: @escaping (Int) -> Void) {
+        self.place = place
+        self.model = model
+        self.layout = layout
+        self.now = now
+        self.selectedHour = selectedHour
+        self.width = width
+        self.palette = palette
+        self.track = track
+        self.pass = pass
+        self.pick = pick
+        _position = State(initialValue: ScrollPosition(x: track.progress * width))
+        _near = State(initialValue: track.middle)
+    }
+
+    var body: some View {
+        let days = place.days
+        ScrollView(.horizontal) {
+            HStack(alignment: .top, spacing: 0) {
+                ForEach(days.indices, id: \.self) { index in
+                    if abs(index - near) <= 1 {
+                        let day = days[index]
+                        DaySlice(place: place, model: model, stamp: model.stamp, layout: layout, day: day, now: now,
+                                 selectedHour: day.all.contains(selectedHour) ? selectedHour : nil,
+                                 pageWidth: width, palette: palette, pick: pick)
+                            .equatable()
+                    } else {
+                        Color.clear.frame(width: width, height: layout.height)
+                    }
+                }
+            }
+        }
+        .scrollPosition($position)
+        .scrollTargetBehavior(DayStops(row: .charts, lead: track.lead, step: width, single: true))
+        .scrollIndicators(.hidden)
+        .onScrollPhaseChange { _, phase in
+            if let index = track.phase(.charts, phase), days.indices.contains(index) { pass(days[index], true) }
+        }
+        .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.x } action: { _, x in
+            Trace.log("charts x=\(Trace.n(x)) p=\(Trace.p(x / width))")
+            let page = Int((x / width).rounded())
+            if page != near { near = page }
+            if let index = track.moved(.charts, to: x / width), days.indices.contains(index) { pass(days[index], false) }
+        }
+        .onAppear { attach() }
+        .onChange(of: width) { attach() }
+        .onDisappear { track.detach(.charts) }
+    }
+
+    /// The charts take their place from the track: a day is one page. The pages around the new place are drawn
+    /// in the same step, so a fast move never shows an empty one.
+    private func attach() {
+        let width = width
+        track.attach(.charts) { at in
+            position.scrollTo(x: at * width)
+            let page = Int(at.rounded())
+            if page != near { near = page }
+        }
+    }
+}
+
+// MARK: - one day of the charts
+
+private struct DaySlice: View, Equatable {
+    let place: Place
+    let model: ChartModel
+    /// The place and the forecast the model is of.
+    let stamp: String
+    let layout: ChartLayout
+    let day: ForecastDay
+    let now: Date
+    /// The picked hour, when it is one of this day's.
+    let selectedHour: Int?
+    /// The day fills the screen from midnight to midnight.
+    let pageWidth: CGFloat
     let palette: Palette
     let pick: (Int) -> Void
+
+    /// A page is drawn again only when something it shows has changed: not for an hour picked on another day.
+    nonisolated static func == (a: DaySlice, b: DaySlice) -> Bool {
+        a.day == b.day && a.selectedHour == b.selectedHour && a.pageWidth == b.pageWidth && a.now == b.now
+            && a.stamp == b.stamp && a.layout.height == b.layout.height && a.palette.world == b.palette.world
+    }
 
     var body: some View {
         let clock = place.clock
         let start = clock.start(ofDay: day.id), end = clock.start(ofDay: day.id + 1)
-        let width = CGFloat(end.timeIntervalSince(start) / 3_600) * hourWidth
+        let width = pageWidth, hourWidth = pageWidth / CGFloat(max(1, end.timeIntervalSince(start) / 3_600))
         Canvas { context, size in
             var pen = ChartPen(context: context, place: place, palette: palette, start: start, hourWidth: hourWidth,
                                width: size.width, indices: day.all, now: now, minScore: model.minScore)
             pen.header(day: day, height: size.height)
             for (n, panel) in model.panels.enumerated() {
-                pen.draw(panel, in: layout.plot(n), nights: model.nights, selected: selectedHour)
+                pen.draw(panel, in: layout.plot(n), nights: model.nights, selected: selectedHour ?? -1)
             }
             pen.hourAxis(y: size.height - ChartLayout.hourAxis)
         }
@@ -291,6 +388,7 @@ private struct DaySlice: View {
             if let hit { pick(hit) }
         }
         .accessibilityElement(children: .ignore)
+        .accessibilityIdentifier("charts\(day.id - clock.dayNumber(now))")
         .accessibilityLabel("Charts for \(clock.dayName(place.hours[day.all.lowerBound].time, now: now))")
         .accessibilityHint("The forecast table shows the same hours as numbers.")
     }
@@ -332,7 +430,7 @@ private struct ChartPen {
     }
 
     mutating func hourAxis(y: CGFloat) {
-        for hour in [6, 12, 18] {
+        for hour in stride(from: 3, through: 21, by: 3) {
             let at = CGFloat(hour) * hourWidth
             let label = context.resolve(Text(verbatim: hour < 10 ? "0\(hour)" : "\(hour)")
                 .font(.caption2.weight(.medium).monospacedDigit()).foregroundStyle(palette.muted))
@@ -532,9 +630,9 @@ private struct ChartPen {
         }
     }
 
-    /// Where the wind blows to, every six hours, coloured by what it does to the day.
+    /// Where the wind blows to, every three hours, coloured by what it does to the day.
     private mutating func arrows(_ panel: ChartPanel, y: CGFloat) {
-        for i in indices where core[i].localHour % 6 == 0 {
+        for i in indices where core[i].localHour % 3 == 0 {
             let bearing: Double, color: Color
             switch place.kind {
             case .surf(let info):

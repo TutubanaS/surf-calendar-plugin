@@ -84,23 +84,22 @@ enum SkyGlyph: Sendable {
     }
 }
 
-/// "Show this day": what a tap on a day sends to the table and the charts. The count makes
-/// every tap a new request, also on the day that is already showing.
+/// "Show this day": what the strip of days sends to the table. The count makes every request a new one,
+/// also for the day that is already showing.
 struct DayJump: Equatable {
     var day: Int
     var count = 0
 }
 
 extension View {
-    /// Makes a sideways row of days start at the day in view and move when a day is asked for.
-    /// The row reports where it is through its position; it is moved through the reader, which
-    /// also works for days a lazy row has not built yet.
-    func follows(_ jump: DayJump, from shown: Int?, with proxy: ScrollViewProxy) -> some View {
+    /// Makes the table start at the chosen day and move when a day is asked for. It is moved through the
+    /// reader, which also works for days a lazy row has not built yet. The table does not report where it is
+    /// scrolled to: it shows several days at once, and looking along it is not choosing a day.
+    func follows(_ jump: DayJump, from shown: Int, with proxy: ScrollViewProxy) -> some View {
         self
             .onAppear {
-                let start = shown ?? jump.day
-                proxy.scrollTo(start, anchor: .leading)
-                Task { @MainActor in proxy.scrollTo(start, anchor: .leading) }     // once more when the row has been laid out
+                proxy.scrollTo(shown, anchor: .leading)
+                Task { @MainActor in proxy.scrollTo(shown, anchor: .leading) }     // once more when the row has been laid out
             }
             .onChange(of: jump) {
                 withAnimation(.snappy(duration: 0.35)) { proxy.scrollTo(jump.day, anchor: .leading) }

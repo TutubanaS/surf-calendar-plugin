@@ -9,7 +9,7 @@ enum ForecastSource {
     /// The folder the files are read from: `docs/` of the repository. A Debug build started with
     /// `-source http://localhost:8765/` reads a local preview instead (serve `docs/` from the working tree).
     static let base: URL = {
-        #if DEBUG
+        #if DEBUG || TRACE
         if let custom = UserDefaults.standard.string(forKey: "source"), let url = URL(string: custom) { return url }
         #endif
         return URL(string: "https://raw.githubusercontent.com/\(owner)/\(repository)/\(branch)/docs/")!
@@ -71,14 +71,16 @@ actor ForecastService {
     @concurrent
     nonisolated func cached(_ world: World) async -> Dataset? {
         guard let script = try? Data(contentsOf: path(RepoFile(world)), options: .mappedIfSafe) else { return nil }
-        return try? Payload.decode(world, script: script)
+        return try? Trace.time("decode \(world.rawValue) bytes=\(script.count)") { try Payload.decode(world, script: script) }
     }
 
     /// Asks GitHub for a data file. Returns nil when it has not changed since the copy on disk.
     func fetch(_ world: World, haveCopy: Bool) async throws -> Dataset? {
         var dataset: Dataset?
         // only a file that reads replaces the copy
-        let changed = try await download(RepoFile(world), haveCopy: haveCopy) { dataset = try Payload.decode(world, script: $0) }
+        let changed = try await download(RepoFile(world), haveCopy: haveCopy) { script in
+            dataset = try Trace.time("decode \(world.rawValue) bytes=\(script.count)") { try Payload.decode(world, script: script) }
+        }
         return changed ? dataset : nil
     }
 

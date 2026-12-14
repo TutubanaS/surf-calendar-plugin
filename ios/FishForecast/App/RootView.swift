@@ -23,7 +23,7 @@ struct RootView: View {
         .tabBarMinimizeBehavior(.onScrollDown)
         .tint(Palette.of(router.lastWorld).tint)
         .task {
-            #if DEBUG
+            #if DEBUG || TRACE
             // `-link fishforecast://spot/<id>?…` as a launch argument opens a screen without the system's
             // "Open in Fish Forecast?" question: for screenshots and tests
             if let link = UserDefaults.standard.string(forKey: "link"), let url = URL(string: link) {

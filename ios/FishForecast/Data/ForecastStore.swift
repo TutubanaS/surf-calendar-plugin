@@ -30,17 +30,32 @@ final class ForecastStore {
     }
     /// The page's "what to take" rules and camera lines, once they have been read.
     private(set) var gear: GearEngine?
+    /// What the reader owns: boards, wetsuits, skis, snowboards. Kept on the phone.
+    private(set) var owned: [OwnedGear] = [] {
+        didSet {
+            rides.removeAll()
+            if let data = try? JSONEncoder().encode(owned) { defaults.set(data, forKey: Self.ownedKey) }
+        }
+    }
 
     private let service = ForecastService()
     private let defaults = UserDefaults.standard
     private static let whenKey = "when"
+    private static let ownedKey = "inventory"
+    @ObservationIgnored private var rides: [String: OwnedGear?] = [:]
     private var designSignature: [Int] = []
     private var lastCheck: Date?
     private var started = false
     private var refreshing = false
+    /// Worked out once per place and forecast, and asked for on every redraw of a place's screen.
+    @ObservationIgnored private var said: [String: [DaySay]] = [:]
+    @ObservationIgnored private var roomed: [String: [FactRoom]] = [:]
 
     init() {
         when = UserDefaults.standard.string(forKey: Self.whenKey).flatMap(When.init(rawValue:)) ?? .all
+        if let data = UserDefaults.standard.data(forKey: Self.ownedKey), let saved = try? JSONDecoder().decode([OwnedGear].self, from: data) {
+            owned = saved
+        }
     }
 
     // MARK: reading
@@ -82,6 +97,92 @@ final class ForecastStore {
         DaySummary.make(place, day: day, now: now, minScore: datasets[place.world]?.minScore ?? 5, suit: suit)
     }
 
+    /// Every day of a place in words, in the order of its days. The day card shows one of them and keeps
+    /// room for the longest, so it does not change height from day to day.
+    func daySays(_ place: Place) -> [DaySay] {
+        let key = "\(stamp(place)) \(now.timeIntervalSince1970)"
+        if let known = said[key] { return known }
+        let days = Trace.time("daySays \(place.id)") { place.days.map { daySay(place, day: $0) } }
+        if said.count > 24 { said.removeAll() }         // a few screens back and forth, not every place ever opened
+        said[key] = days
+        return days
+    }
+
+    /// The lines of the notes beside the map at a place, with the longest each gets in any hour.
+    func factsRoom(_ place: Place) -> [FactRoom] {
+        let key = stamp(place)
+        if let known = roomed[key] { return known }
+        let lines = Trace.time("factsRoom \(place.id)") { HourFacts.room(place, suit: suit) }
+        if roomed.count > 24 { roomed.removeAll() }
+        roomed[key] = lines
+        return lines
+    }
+
+    /// A place in one forecast, read with one set of gear rules.
+    private func stamp(_ place: Place) -> String {
+        let forecast = datasets[place.world]?.generated.timeIntervalSince1970 ?? 0
+        return "\(place.world.rawValue) \(place.id) \(forecast) \(gear.map { ObjectIdentifier($0).hashValue } ?? 0)"
+    }
+
+    // MARK: the reader's own gear
+
+    func own(_ gear: OwnedGear) { owned.append(gear) }
+
+    func disown(_ id: UUID) { owned.removeAll { $0.id == id } }
+
+    func owned(_ world: World, group: String? = nil) -> [OwnedGear] {
+        owned.filter { $0.world == world && (group == nil || $0.group == group) }
+    }
+
+    /// The reader's things of one group and how each fits a day, the best first.
+    func ownFits(_ world: World, group: String, say: DaySay) -> [OwnFit] {
+        let mine = owned(world, group: group)
+        guard !mine.isEmpty, let gear else { return [] }
+        return Inventory.fits(mine, in: gear.ranking(world, group: group, say.gear))
+    }
+
+    /// What of the reader's own is made for the day a list row is about: asked only for a place with a window
+    /// coming, because a board that fits a day not worth going is no advice. Nil when nothing of theirs is.
+    func ownRide(_ place: Place) -> OwnedGear? {
+        guard !owned.isEmpty, gear != nil, let window = summary(place)?.window,
+              let day = place.day(place.clock.dayNumber(window.start)) else { return nil }
+        let key = "\(stamp(place)) \(day.id) \(now.timeIntervalSince1970)"
+        if let known = rides[key] { return known }
+        let say = daySay(place, day: day)
+        var best: OwnFit?
+        if !say.gearPoor {
+            for group in Inventory.rides(place.world) {
+                for fit in ownFits(place.world, group: group, say: say) where fit.ideal && fit.score > (best?.score ?? -1) { best = fit }
+            }
+        }
+        if rides.count > 600 { rides.removeAll() }
+        rides[key] = .some(best?.gear)
+        return best?.gear
+    }
+
+    /// The next day in the forecast, at the reader's own places, that is worth going and that one of their
+    /// things is made for; without such a day, the next one it would do on (`ideal` is false then).
+    func nextDay(for thing: OwnedGear) -> (place: Place, day: ForecastDay, ideal: Bool)? {
+        if let made = nextDay(for: thing, ideal: true) { return (made.place, made.day, true) }
+        return nextDay(for: thing, ideal: false).map { ($0.place, $0.day, false) }
+    }
+
+    private func nextDay(for thing: OwnedGear, ideal: Bool) -> (place: Place, day: ForecastDay)? {
+        guard let gear else { return nil }
+        var found: (place: Place, day: ForecastDay, score: Double)?
+        for place in mine(thing.world) {
+            let says = daySays(place), today = place.clock.dayNumber(now)
+            for (index, day) in place.days.enumerated() where day.id >= today && says.indices.contains(index) && !says[index].gearPoor {
+                if let found, day.id > found.day.id { break }        // later than the day another place already has
+                let fit = Inventory.fits([thing], in: gear.ranking(thing.world, group: thing.group, says[index].gear)).first
+                guard let fit, ideal ? fit.ideal : fit.good else { continue }
+                if found.map({ day.id < $0.day.id || fit.score > $0.score }) ?? true { found = (place, day, fit.score) }
+                break                                                // this place's first day that suits
+            }
+        }
+        return found.map { ($0.place, $0.day) }
+    }
+
     // MARK: favourites
 
     private func favouritesKey(_ world: World) -> String { "favourites.\(world.rawValue)" }
@@ -109,12 +210,18 @@ final class ForecastStore {
     func start() async {
         guard !started else { return }
         started = true
-        async let surf = service.cached(.surf)
-        async let ski = service.cached(.ski)
-        for data in [await surf, await ski] {
-            if let data { adopt(data) }
+        // the two forecasts are read off the main actor, side by side; meanwhile the gear rules are read
+        // here, and each side is shown as soon as it has been read, without waiting for the other
+        let reading = Task { [service] in
+            await withTaskGroup(of: Dataset?.self) { group in
+                for world in World.allCases { group.addTask { await service.cached(world) } }
+                for await data in group {
+                    if let data { self.adopt(data) }
+                }
+            }
         }
         await loadDesign(fetch: false)
+        await reading.value
         await refresh()
     }
 
@@ -169,15 +276,23 @@ final class ForecastStore {
     /// a connection, and they take over when the repository's copy cannot rank (an older `gear-view.js`).
     private func loadDesign(fetch: Bool) async {
         var texts: [RepoFile: String] = [:]
-        for file in [RepoFile.gear, .gearView, .jokes] {
-            let fetched = fetch ? (try? await service.text(file)) ?? nil : nil
-            if let text = fetched { texts[file] = text } else if let copy = await service.cachedText(file) { texts[file] = copy }
+        await withTaskGroup(of: (RepoFile, String?).self) { group in       // the three files are asked for together
+            for file in [RepoFile.gear, .gearView, .jokes] {
+                group.addTask { [service] in
+                    let fetched = fetch ? (try? await service.text(file)) ?? nil : nil
+                    if let fetched { return (file, fetched) }
+                    return (file, await service.cachedText(file))
+                }
+            }
+            for await (file, text) in group { texts[file] = text }
         }
         let signature = [texts[.gear] ?? "", texts[.gearView] ?? "", texts[.jokes] ?? ""].map(\.hashValue)
         guard gear == nil || signature != designSignature else { return }       // nothing changed: keep the engine that is running
         designSignature = signature
-        var engine = texts[.gear].flatMap { rules in
-            texts[.gearView].flatMap { view in GearEngine(gear: rules, view: view, jokes: texts[.jokes]) }
+        var engine = Trace.time("gear engine") {
+            texts[.gear].flatMap { rules in
+                texts[.gearView].flatMap { view in GearEngine(gear: rules, view: view, jokes: texts[.jokes]) }
+            }
         }
         if engine?.ranks != true, let own = Self.builtIn(), own.ranks || engine == nil { engine = own }
         if let engine { gear = engine }
@@ -192,6 +307,7 @@ final class ForecastStore {
     }
 
     private func adopt(_ data: Dataset) {
+        Trace.log("adopt \(data.world.rawValue)")
         datasets[data.world] = data
         phases[data.world] = .ready
         loadFavourites(data)
@@ -205,10 +321,12 @@ final class ForecastStore {
 
     private func summarize(_ world: World) {
         guard let data = datasets[world] else { return }
-        var out: [String: PlaceSummary] = [:]
-        out.reserveCapacity(data.places.count)
-        for place in data.places { out[place.id] = Overview.summarize(place, in: when, now: now) }
-        summaries[world] = out
+        Trace.time("summarize \(world.rawValue) places=\(data.places.count)") {
+            var out: [String: PlaceSummary] = [:]
+            out.reserveCapacity(data.places.count)
+            for place in data.places { out[place.id] = Overview.summarize(place, in: when, now: now) }
+            summaries[world] = out
+        }
     }
 
     private static func describe(_ error: Error) -> String {

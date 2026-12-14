@@ -3,11 +3,15 @@ import SwiftUI
 /// The notes under the map: what the wind, the swell and the rest are doing in the picked hour.
 struct FactsView: View {
     let report: HourReport
+    /// Every line these notes can show at the place, with the longest each gets (`HourFacts.room`). With
+    /// it the notes keep one height whatever the hour says, so what is below them never moves.
+    var room: [FactRoom] = []
     let minScore: Double
     let info: (Guide.Key) -> Void
     @Environment(\.palette) private var palette
 
     var body: some View {
+        let rows = room.isEmpty ? report.facts.map { FactRoom(label: $0.label, longest: []) } : room
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .center, spacing: 0) {
                 VStack(alignment: .leading, spacing: 2) {
@@ -20,11 +24,15 @@ struct FactsView: View {
                         .foregroundStyle(palette.muted)
                         .contentTransition(.numericText())
                 }
+                .lineLimit(1)
                 InfoButton(key: .wind, about: "wind and swell", action: info)
                 Spacer(minLength: 0)
             }
             Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 14, verticalSpacing: 9) {
-                ForEach(report.facts) { fact in
+                ForEach(rows) { row in
+                    // an hour without a reading for this line still shows the line
+                    let fact = report.facts.first { $0.label == row.label }
+                        ?? Fact(tone: .noScore, label: row.label, text: "No reading for this hour.", note: "")
                     GridRow {
                         HStack(alignment: .firstTextBaseline, spacing: 8) {
                             Circle()
@@ -35,15 +43,26 @@ struct FactsView: View {
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(palette.ink)
                         }
-                        line(fact)
-                            .font(.subheadline)
-                            .foregroundStyle(palette.ink)
-                            .fixedSize(horizontal: false, vertical: true)
+                        ZStack(alignment: .topLeading) {
+                            ForEach(row.longest.indices, id: \.self) { index in       // room for the longest this line gets
+                                line(row.longest[index])
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .hidden()
+                                    .accessibilityHidden(true)
+                            }
+                            line(fact)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .font(.subheadline)
+                        .foregroundStyle(palette.ink)
                     }
                     .accessibilityElement(children: .combine)
                 }
             }
         }
+        // exactly as wide as the room given: a line that wraps a hair wider than that must not widen the
+        // whole screen by a pixel, which is what moved everything sideways from one day to the next
+        .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
     }
 
     /// The numbers, then the explanation in a quieter voice.

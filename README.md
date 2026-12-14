@@ -80,7 +80,7 @@ By default every number is the blend (median) of five wave models. On the page, 
 
 ## iPhone app
 
-`ios/` holds Fish Forecast as a native iPhone app (SwiftUI, iOS 26 or newer). It shows the same forecast as the page, surf and ski: the headline for your own spots, lists ranked for today, this weekend or the next two weeks, the day in words, what to take (the same ranking as the page, with the next best a swipe away), the live camera where the owner offers a player, the map with wind and swell, the table and the charts, and calendar subscriptions from a score of your choice.
+`ios/` holds Fish Forecast as a native iPhone app (SwiftUI, iOS 26 or newer). It shows the same forecast as the page, surf and ski: the headline for your own spots, lists ranked for today, this weekend or the next two weeks, the day in words, what to take (the same ranking as the page, with the next best a swipe away), the live camera where the owner offers a player, the map with wind and swell, the table and the charts, and calendar subscriptions from a score of your choice. The days are a wheel under the title: turn it, swipe the charts or swipe the screen, and everything goes to that day together. Under "My gear" you can list the boards, wetsuits, skis and snowboards you own: the app then says which of yours to take, and marks the days at your spots that are made for one of them.
 
 It reads `docs/data.js`, `docs/ski.js` and the gear rules in `docs/design/` straight from this repository, so it is as fresh as the last bot run, and it keeps the last copy for when you are offline. A camera starts only when you tap it, and plays in its owner's own player.
 

@@ -35,14 +35,22 @@ private struct PlaceDetail: View {
     @AppStorage("calendarFrom") private var calendarFrom = 0.0
     @State private var selectedDay: Int?
     @State private var pickedHour: Int?
-    /// The day the table or the charts are showing first, as they report it.
-    @State private var leadingDay: Int?
-    /// The day they were last asked to show.
+    /// Where the strip of days and the charts are scrolled to, as one number they are both placed from.
+    @State private var track: DayTrack
+    /// The day the table was last asked to show.
     @State private var jump: DayJump
     @State private var guide: Guide?
     @State private var copied = false
     /// Whether the live camera is playing.
     @State private var cameraOn = false
+    /// Whether the "what to take" screen is up.
+    @State private var showsGear = false
+    /// Whether the parts below the first screenful are on screen yet: the map, and the table or the charts.
+    /// They are the expensive ones to make, and nobody sees them while the place slides in. Made with the
+    /// rest, they held the slide back by a few tenths of a second; they are made a moment after it has begun,
+    /// in the room they will take, so nothing moves when they arrive.
+    @State private var settled = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// `day` is the day a list row was about, when the list was ranked for today or the weekend.
     init(place: Place, data: Dataset, now: Date, day: Int? = nil) {
@@ -51,6 +59,7 @@ private struct PlaceDetail: View {
         let first = day.flatMap { place.day($0) } ?? place.currentDay(now: now) ?? place.days[0]
         _selectedDay = State(initialValue: day == nil ? nil : first.id)
         _jump = State(initialValue: DayJump(day: first.id))
+        _track = State(initialValue: DayTrack(count: place.days.count, index: place.days.firstIndex(of: first) ?? 0))
     }
 
     private var now: Date { store.now }
@@ -67,47 +76,67 @@ private struct PlaceDetail: View {
 
     var body: some View {
         let day = day, hour = hour
-        let say = store.daySay(place, day: day)
+        let index = place.days.firstIndex(of: day) ?? 0
+        let says = store.daySays(place)
+        let say = says.indices.contains(index) ? says[index] : store.daySay(place, day: day)
         ScrollViewReader { proxy in
             ScrollView {
+                // Everything above the forecast keeps one height whatever the day says, so the table and the
+                // charts stay where they are while the day changes. Only the camera differs, between today
+                // and any other day, and it waits with that until it is in view.
                 VStack(alignment: .leading, spacing: 26) {
-                    SceneCard(say: say)
+                    SceneCard(say: say, room: says)
+                        .gesture(swipe)
                         .padding(.horizontal, 16)
+                        .traced("scene")
 
                     CameraCard(place: place, day: day, now: now, site: URL(string: data.feedBase),
                                later: store.gear?.later ?? GearEngine.spareLater,
                                earlier: store.gear?.earlier ?? GearEngine.spareEarlier, playing: $cameraOn) {
-                        if let today = place.day(place.clock.dayNumber(now)) { pick(today) }
+                        if let today = place.day(place.clock.dayNumber(now)) { go(to: today) }
                     }
+                    .gesture(swipe)
                     .padding(.horizontal, 16)
+                    .traced("camera")
                     .id("camera")
 
                     if let engine = store.gear {
-                        GearSection(world: place.world, say: say, engine: engine)
+                        GearButton(world: place.world, say: say, engine: engine, owned: store.owned(place.world)) { showsGear = true }
                             .equatable()
+                            .gesture(swipe)
+                            .padding(.horizontal, 16)
+                            .traced("gear")
                             .id("gear")
                     }
 
                     VStack(alignment: .leading, spacing: 18) {
-                        WindMap(place: place, hour: hour)
-                        FactsView(report: HourFacts.report(place, hour: hour, suit: store.suit), minScore: data.minScore, info: show)
+                        WindMap(place: place, hour: hour, live: settled)
+                        FactsView(report: HourFacts.report(place, hour: hour, suit: store.suit), room: store.factsRoom(place),
+                                  minScore: data.minScore, info: show)
                     }
+                    .gesture(swipe)
                     .padding(.horizontal, 16)
+                    .traced("map")
                     .id("map")
 
-                    timeline(hour: hour)
+                    timeline(day: day, hour: hour)
+                        .traced("timeline")
                         .id("timeline")
 
                     notes
+                        .gesture(swipe)
                         .padding(.horizontal, 16)
                         .id("notes")
                 }
                 .padding(.top, 6)
                 .padding(.bottom, 28)
+                .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)     // as wide as the screen, whatever is in it
+                .coordinateSpace(.named(Trace.space))
             }
+            .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y } action: { _, y in Trace.log("page y=\(Trace.n(y))") }
             .safeAreaBar(edge: .top) {
-                DayBar(place: place, minScore: data.minScore, now: now, selected: day.id,
-                       inView: leadingDay == day.id ? nil : leadingDay, pick: pick)
+                DayBar(place: place, minScore: data.minScore, now: now, selected: day.id, track: track,
+                       tap: { go(to: $0) }, pass: passed)
             }
             .onAppear { apply(router.launch, proxy) }
             .onChange(of: router.launch) { apply(router.launch, proxy) }
@@ -119,17 +148,60 @@ private struct PlaceDetail: View {
         .sheet(item: $guide) { guide in
             GuideSheet(guide: guide).environment(\.palette, palette)
         }
-        .sensoryFeedback(.selection, trigger: selectedDay)
+        .sheet(isPresented: $showsGear) {
+            if let engine = store.gear {
+                GearSheet(place: place, say: store.daySay(place, day: self.day), engine: engine)
+                    .environment(\.palette, palette)
+            }
+        }
         .sensoryFeedback(.selection, trigger: pickedHour)
         .onChange(of: data.generated) { pickedHour = nil }      // hours are counted from the start of one forecast
+        .onChange(of: place.days.map(\.id)) {
+            // a newer forecast has other days: the rows are put back on the chosen one, without a move
+            track.reset(count: place.days.count, index: place.days.firstIndex(of: self.day) ?? 0)
+        }
+        .onChange(of: day.id) {
+            Trace.log("day \(day.id - place.clock.dayNumber(now))")
+            // a day chosen by something that is not a row (an hour of the table, midnight): the rows go there
+            if track.middle != index { track.go(to: index, animated: !reduceMotion) }
+        }
+        .onDisappear { track.stop() }
+        .task {
+            try? await Task.sleep(for: .milliseconds(80))      // the first frame is out and the slide has begun
+            settled = true
+        }
     }
 
     // MARK: picking
 
-    private func pick(_ picked: ForecastDay) {
-        selectedDay = picked.id
-        pickedHour = nil
+    /// A sideways drag on the screen, away from the strip and the charts, turns the days too.
+    private var swipe: DaySwipe {
+        DaySwipe(track: track) { index, rested in
+            if place.days.indices.contains(index) { passed(place.days[index], rested: rested) }
+        }
+    }
+
+    /// A day that was tapped, or asked for by a link or by the camera's way back to today. The strip, the
+    /// charts and the table all set off for it at once.
+    private func go(to picked: ForecastDay) {
+        Trace.log("go \(picked.id - place.clock.dayNumber(now))")
+        choose(picked)
+        track.go(to: place.days.firstIndex(of: picked) ?? 0, animated: !reduceMotion)
         jump = DayJump(day: picked.id, count: jump.count + 1)
+    }
+
+    /// Another day came to the middle of the strip under a finger, on the strip or on the charts. The rows are
+    /// already there; the rest of the screen follows. The table waits until the strip has come to rest.
+    private func passed(_ picked: ForecastDay, rested: Bool) {
+        Trace.log("passed \(picked.id - place.clock.dayNumber(now)) rested=\(rested)")
+        choose(picked)
+        if rested, jump.day != picked.id { jump = DayJump(day: picked.id, count: jump.count + 1) }
+    }
+
+    private func choose(_ picked: ForecastDay) {
+        guard picked.id != day.id else { return }
+        pickedHour = nil
+        selectedDay = picked.id
     }
 
     /// An hour tapped in the table or the charts goes on the map, and its day into the card.
@@ -149,16 +221,17 @@ private struct PlaceDetail: View {
         if let view = launch.view, view == "table" || view == "charts" { viewMode = view }
         if let key = launch.guide { show(key) }
         if launch.play == true { cameraOn = true }
+        if launch.section == "suggested" { showsGear = true }
         Task {      // once the screen has settled, like a tap would find it
             try? await Task.sleep(for: .milliseconds(350))
-            if let offset = launch.day, let wanted = place.day(place.clock.dayNumber(now) + offset) { pick(wanted) }
+            if let offset = launch.day, let wanted = place.day(place.clock.dayNumber(now) + offset) { go(to: wanted) }
             if let section = launch.section { proxy.scrollTo(section, anchor: .top) }
         }
     }
 
     // MARK: the hours
 
-    private func timeline(hour: Int) -> some View {
+    private func timeline(day: ForecastDay, hour: Int) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 4) {
                 Picker("Show the forecast as", selection: $viewMode) {
@@ -173,11 +246,11 @@ private struct PlaceDetail: View {
             .padding(.trailing, 4)
 
             if viewMode == "charts" {
-                ForecastCharts(place: place, data: data, now: now, selectedHour: hour, jump: jump, leadingDay: $leadingDay,
-                               pick: pick(hour:), info: show)
+                ForecastCharts(place: place, data: data, now: now, selectedHour: hour, track: track, live: settled,
+                               pass: passed, pick: pick(hour:), info: show)
             } else {
-                ForecastTable(place: place, minScore: data.minScore, now: now, selectedHour: hour, jump: jump,
-                              leadingDay: $leadingDay, pick: pick(hour:))
+                ForecastTable(place: place, stamp: data.generated, minScore: data.minScore, now: now, selectedHour: hour, shown: day.id, jump: jump,
+                              live: settled, pick: pick(hour:))
             }
         }
     }
@@ -229,6 +302,8 @@ private struct PlaceDetail: View {
             }
             .font(.footnote)
             .foregroundStyle(palette.muted)
+
+            FeedbackCard(place: place, data: data, day: day, hour: hour)
         }
     }
 

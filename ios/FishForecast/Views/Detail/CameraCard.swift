@@ -19,39 +19,67 @@ struct CameraCard: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
     @State private var away: Task<Void, Never>?
+    /// Whether the card is drawn as today's. It follows the chosen day only while the card is in view: its two
+    /// forms differ in height, and changing that above the part of the screen being read (the charts, say)
+    /// would move everything under the reader's eyes. Out of view it waits, and changes when it is seen again.
+    @State private var drawnToday: Bool?
+    @State private var inView = true
 
     var body: some View {
         let kind = CameraKind(place)
-        let isToday = day.id == place.clock.dayNumber(now)
+        let today = place.clock.dayNumber(now)
+        let realToday = day.id == today
+        let isToday = drawnToday ?? realToday
+        // every line the short card can show on another day: it keeps room for the longest, so it is one height on all of them
+        let lines = kind == .none ? [] : Array(Set(place.days.filter { $0.id != today }.map {
+            PosterLine(title: CameraWords.joke(place, day: $0, now: now, later: later, earlier: earlier).title,
+                       hint: CameraWords.comeBack(place, day: $0, now: now).short)
+        }))
         Group {
             if kind == .none {
-                poster(CameraWords.missing(place.world), symbol: "video.slash.fill", dimmed: true) { EmptyView() }
+                let card = CameraWords.missing(place.world)
+                poster(card, hint: CameraWords.Hint(long: card.text, short: card.text), symbol: "video.slash.fill", dimmed: true)
             } else if !isToday {
-                let card = CameraWords.otherDay(place, day: day, now: now, later: later, earlier: earlier)
-                poster(card, symbol: "video.fill", link: page(kind).map { ("See it now at \(kind.host)", $0) }) {
-                    Button("Back to today", action: backToToday)
-                        .buttonStyle(.bordered)
-                        .buttonBorderShape(.capsule)
+                // a camera films today only: the card says so, and a tap anywhere on it brings the days back to today
+                Button(action: backToToday) {
+                    poster(CameraWords.otherDay(place, day: day, now: now, later: later, earlier: earlier),
+                           hint: CameraWords.comeBack(place, day: day, now: now), symbol: "video.fill", room: lines,
+                           mark: "arrow.uturn.backward")
                 }
+                .buttonStyle(.plain)
+                .accessibilityHint("Goes back to today, when the camera is live")
             } else if case .play(let player, let page) = kind {
                 live(player: player, page: page, host: kind.host)
             } else if case .link(let page) = kind {
-                poster(CameraWords.onItsOwnSite(host: kind.host), symbol: "video.fill") {
-                    Button {
-                        openURL(page)
-                    } label: {
-                        Label("Watch", systemImage: "arrow.up.right")
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .buttonBorderShape(.capsule)
+                // one card that is the button, like the way back to today: the same room as on other days, so
+                // with no picture to show, today's card is no taller than theirs
+                Button {
+                    openURL(page)
+                } label: {
+                    poster(CameraWords.onItsOwnSite(host: kind.host), hint: CameraWords.ownSite(place.world), symbol: "video.fill",
+                           room: lines, mark: "arrow.up.right")
                 }
+                .buttonStyle(.plain)
+                .accessibilityHint("Opens the camera on its own site")
             }
         }
-        .onChange(of: isToday) { if !isToday { playing = false } }
-        .onChange(of: place.id) { playing = false }
+        .transition(.opacity)
+        .onChange(of: realToday, initial: true) {
+            if !realToday { playing = false }
+            if drawnToday == nil || !inView {
+                if drawnToday == nil { drawnToday = realToday }
+            } else {
+                withAnimation(.smooth(duration: 0.45)) { drawnToday = realToday }      // grows or shrinks in place, and what is below moves with it
+            }
+        }
+        .onChange(of: place.id) { playing = false; drawnToday = realToday }
         .onChange(of: scenePhase) { if scenePhase != .active { playing = false } }
         .onDisappear { playing = false }
-        .onScrollVisibilityChange(threshold: 0.1) { visible in
+        .onScrollVisibilityChange(threshold: 0.01) { visible in
+            inView = visible
+            if visible, drawnToday != realToday {
+                withAnimation(.smooth(duration: 0.45)) { drawnToday = realToday }
+            }
             away?.cancel()
             guard playing, !visible else { return }
             away = Task {                      // out of sight for 15 s: stop pulling video
@@ -61,19 +89,12 @@ struct CameraCard: View {
         }
     }
 
-    private func page(_ kind: CameraKind) -> URL? {
-        switch kind {
-        case .play(_, let page), .link(let page): page
-        case .none: nil
-        }
-    }
-
     // MARK: playing here
 
     private func live(player: URL, page: URL, host: String) -> some View {
         let panorama = player.absoluteString.contains("panomax") || player.absoluteString.contains("kriegerhorn")
         return VStack(alignment: .leading, spacing: 8) {
-            ZStack {
+            Widescreen {
                 if playing {
                     CameraPlayer(source: player, title: "Live camera at \(place.name)", site: site)
                 } else {
@@ -102,7 +123,6 @@ struct CameraCard: View {
                     .accessibilityLabel(panorama ? "Show the panorama of \(place.name)" : "Watch the live camera at \(place.name)")
                 }
             }
-            .aspectRatio(16 / 9, contentMode: .fit)
             .clipShape(.rect(cornerRadius: 26, style: .continuous))
 
             HStack(spacing: 8) {
@@ -123,43 +143,85 @@ struct CameraCard: View {
 
     // MARK: a card instead of a picture
 
-    private func poster<Action: View>(_ card: CameraWords.Card, symbol: String, dimmed: Bool = false,
-                                      link: (String, URL)? = nil, @ViewBuilder action: () -> Action) -> some View {
-        HStack(alignment: .top, spacing: 14) {
+    /// An icon, what the card is about in three lines, and a mark for what a tap does. The words are a title
+    /// and a plain line under it, in the longest form that fits: a title of one line gets two lines under it,
+    /// a title of two lines gets one, so the card is always full and always the same height.
+    private func poster(_ card: CameraWords.Card, hint: CameraWords.Hint, symbol: String, dimmed: Bool = false,
+                        room: [PosterLine] = [], mark: String? = nil) -> some View {
+        HStack(spacing: 14) {
             Image(systemName: symbol)
                 .font(.body.weight(.semibold))
                 .foregroundStyle(dimmed ? palette.muted : palette.ink)
                 .frame(width: 44, height: 44)
                 .background(palette.ink.opacity(0.08), in: .circle)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(card.status)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(palette.muted)
-                Text(card.title)
-                    .font(.headline)
-                    .foregroundStyle(palette.ink)
-                Text(card.text)
-                    .font(.subheadline)
-                    .foregroundStyle(palette.muted)
-                    .fixedSize(horizontal: false, vertical: true)
-                if let link {
-                    Link(destination: link.1) {
-                        Label(link.0, systemImage: "arrow.up.right")
-                            .labelStyle(.titleAndIcon)
-                            .font(.subheadline.weight(.semibold))
+                // room for three lines, and for every line the card can get at this place
+                ZStack(alignment: .topLeading) {
+                    words("A\nA", "A")
+                    words(card.title, hint.short)
+                    ForEach(room, id: \.self) { line in
+                        words(line.title, line.hint)
                     }
-                    .padding(.top, 2)
                 }
-                action()
-                    .font(.subheadline.weight(.semibold))
-                    .padding(.top, 6)
+                .hidden()
+                .accessibilityHidden(true)
+                .overlay(alignment: .topLeading) {
+                    ViewThatFits(in: .vertical) {
+                        words(card.title, hint.long)
+                        words(card.title, hint.short)
+                    }
+                }
             }
-            Spacer(minLength: 0)
+            if let mark {
+                Image(systemName: mark)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(palette.muted)
+                    .accessibilityHidden(true)
+            }
         }
         .padding(16)
         .background(palette.surface, in: .rect(cornerRadius: 26, style: .continuous))
-        .accessibilityElement(children: .contain)
+        .contentShape(.rect(cornerRadius: 26, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+
+    private func words(_ title: String, _ hint: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title)
+                .font(.headline)
+                .foregroundStyle(palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(hint)
+                .font(.subheadline)
+                .foregroundStyle(palette.muted)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// A title and the short line under it: what the short card keeps room for.
+private struct PosterLine: Hashable {
+    let title: String
+    let hint: String
+}
+
+/// A box as wide as it is given and nine sixteenths as tall, in whole points. A height with a fraction lands
+/// on one pixel or the next depending on where the card sits on screen, and everything below it shifts by that.
+private struct Widescreen: Layout {
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 320
+        return CGSize(width: width, height: (width * 9 / 16).rounded())
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for view in subviews {
+            view.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
+        }
     }
 }
 

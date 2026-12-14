@@ -5,36 +5,40 @@ import SwiftUI
 /// the weather, and the sentence says the same in words. Drawn like the page's day card.
 struct SceneCard: View {
     let say: DaySay
+    /// Every day of the place in words. The card is as tall as the longest of them needs, so it keeps its
+    /// height from day to day and what is below it never moves.
+    var room: [DaySay] = []
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var onScreen = true
     @State private var tween = SceneTween()
+    /// Whether the scene is still easing into the day just picked.
+    @State private var easing = true
+    @State private var settle: Task<Void, Never>?
 
     var body: some View {
         let look = SceneLook(say.scene)
-        VStack(alignment: .leading, spacing: 8) {
-            Text(say.head)
-                .font(.display(.title3))
-                .lineSpacing(1)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
-            Text(say.more)
-                .font(.subheadline)
-                .lineSpacing(2)
-                .fixedSize(horizontal: false, vertical: true)
+        ZStack(alignment: .topLeading) {
+            ForEach(room.indices, id: \.self) { index in
+                words(room[index])
+                    .hidden()
+                    .accessibilityHidden(true)
+            }
+            words(say)
+                .contentTransition(.opacity)
+                .animation(.easeInOut(duration: 0.28), value: say.head)
         }
         .foregroundStyle(look.ink)
-        .contentTransition(.opacity)
-        .animation(.easeInOut(duration: 0.28), value: say.head)
         .padding(.horizontal, 20)
-        .padding(.top, look.showsSun || look.showsClouds ? Heavens.height : 20)     // the words start under the sun and the clouds
-        .animation(.spring(duration: 0.5, bounce: 0.1), value: look.showsSun || look.showsClouds)
+        .padding(.top, Heavens.height)      // the words start under the sun and the clouds, also on a day without either
         .padding(.bottom, look.isSki ? 150 : 104)
         .frame(maxWidth: .infinity, minHeight: 310, alignment: .topLeading)
         .background {
             ZStack(alignment: .topTrailing) {
                 SkyBackdrop(look: look)
                 Heavens(look: look)
-                TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion || !onScreen)) { timeline in
+                // a mountain without snow, rain or mist does not move once it has eased into the day: no need
+                // to draw the same picture thirty times a second
+                TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion || !onScreen || (look.isStill && !easing))) { timeline in
                     let time = timeline.date.timeIntervalSinceReferenceDate
                     Canvas { context, size in
                         let now = tween.value(at: time)
@@ -51,6 +55,29 @@ struct SceneCard: View {
         .onScrollVisibilityChange(threshold: 0.05) { onScreen = $0 }
         .onChange(of: look, initial: true) { _, new in
             tween.aim(at: SceneValues(new), now: Date.timeIntervalSinceReferenceDate, instantly: reduceMotion)
+            easing = true
+            settle?.cancel()
+            settle = Task {       // a little after the ease has run out, so its last picture is the day itself
+                try? await Task.sleep(for: .seconds(SceneTween.duration + 0.15))
+                if !Task.isCancelled { easing = false }
+            }
+        }
+    }
+}
+
+extension SceneCard {
+    /// The day in words: the verdict, then what is behind it.
+    private func words(_ say: DaySay) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(say.head)
+                .font(.display(.title3))
+                .lineSpacing(1)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            Text(say.more)
+                .font(.subheadline)
+                .lineSpacing(2)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 }
@@ -107,6 +134,9 @@ struct SceneLook: Equatable {
             capMid = 70 + cover * 50
         }
     }
+
+    /// Nothing in the drawing moves by itself: a mountain with no snow or rain falling and no mist drifting.
+    var isStill: Bool { isSki && !snow && !rain && fog == 0 }
 
     /// Text sits on a pale sky in both appearances, so it keeps the dark of its side.
     var ink: Color { Color(hex: isSki ? 0x1D2943 : 0x18343F) }
@@ -235,10 +265,10 @@ struct SceneTween {
     private var to = SceneValues()
     private var started = 0.0
     private var settled = false
-    private let duration = 0.7
+    static let duration = 0.7
 
     func value(at time: Double) -> SceneValues {
-        let t = max(0, min(1, (time - started) / duration))
+        let t = max(0, min(1, (time - started) / Self.duration))
         return from.mixed(with: to, 1 - pow(1 - t, 3))
     }
 
@@ -321,15 +351,18 @@ enum SceneDrawing {
 
         let band: CGFloat = 84, unit = band / 120, top = size.height - band
         let count = max(2, v.waves * min(1, Double(size.width) / 760))     // counted for a wide panel; a phone card fits half
+        // The drift is a steady roll of its own, the same on every day. Tied to the number of waves or to
+        // their speed, it raced whenever those changed with the day: a small change times a long-running clock.
+        let clock = time.truncatingRemainder(dividingBy: 3_600)
         func wave(base: Double, amp: Double, phase: Double, seconds: Double) -> Path {
-            let travel = time / seconds                 // one card width every `seconds`
+            let roll = clock / seconds * 2 * .pi
             var path = Path()
             var x: CGFloat = 0
             while x <= size.width + 3 {
-                let t = (Double(x / size.width) + travel) * 2 * .pi
-                var y = base - amp * sin(t * count + phase)
+                let t = Double(x / size.width) * 2 * .pi
+                var y = base - amp * sin(t * count + roll + phase)
                 if v.chop > 0.01 {      // small uneven bumps riding on the swell
-                    y -= amp * v.chop * (0.1 * sin(t * count * 4.3 + phase * 3) + 0.06 * sin(t * count * 7.1 + 1.7))
+                    y -= amp * v.chop * (0.1 * sin(t * count * 4.3 + roll * 2 + phase * 3) + 0.06 * sin(t * count * 7.1 + roll * 3 + 1.7))
                 }
                 let point = CGPoint(x: x, y: top + CGFloat(y) * unit)
                 if x == 0 { path.move(to: point) } else { path.addLine(to: point) }
@@ -340,8 +373,8 @@ enum SceneDrawing {
             path.closeSubpath()
             return path
         }
-        context.fill(wave(base: 62, amp: v.amp * 0.7, phase: 1.3, seconds: v.cross * 1.6), with: .color(Color(hex: 0x3B727B)))
-        context.fill(wave(base: 78, amp: v.amp, phase: 0, seconds: v.cross), with: .color(Color(hex: 0x18343F)))
+        context.fill(wave(base: 62, amp: v.amp * 0.7, phase: 1.3, seconds: 7.5), with: .color(Color(hex: 0x3B727B)))
+        context.fill(wave(base: 78, amp: v.amp, phase: 0, seconds: 4.5), with: .color(Color(hex: 0x18343F)))
     }
 
     // MARK: the mountains

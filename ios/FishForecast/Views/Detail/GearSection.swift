@@ -1,76 +1,195 @@
 import SwiftUI
 
-/// "What to take": for every group (board, wetsuit, wax… or skis, snowboard, goggles, layers) the day's
-/// pick, and beside it, a swipe away each, the rest of the group from best to worst with what is wrong
-/// with it today. The ranking is the page's own, run by `GearEngine`.
-struct GearSection: View, Equatable {
+/// "What to take" in full: pick a group (board, wetsuit, wax… or skis, snowboard, goggles, layers) and read
+/// it from best to worst, each item with what it is called today, why, and how well it fits. The ranking is
+/// the page's own, run by `GearEngine`.
+struct GearSection: View {
     let world: World
     let say: DaySay
     let engine: GearEngine
+    /// Opens the reader's own gear, where there is a way to.
+    var edit: (() -> Void)?
+
+    @Environment(ForecastStore.self) private var store
+    @Environment(\.palette) private var palette
+    @State private var group: String?
+
+    var body: some View {
+        let tiles = engine.tiles(world, say.gear)
+        let chosen = tiles.first { $0.group == group } ?? tiles.first
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 2) {
+                // on a day the forecast says is not worth it, the advice is for the stubborn
+                Text(say.gearPoor ? "If you go anyway" : engine.title(world))
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(palette.ink)
+                    .accessibilityAddTraits(.isHeader)
+                Text("For \(say.gearWhen), from best to worst.")
+                    .font(.subheadline)
+                    .foregroundStyle(palette.muted)
+            }
+            if tiles.count > 1 {
+                Picker("Group", selection: Binding(get: { chosen?.group ?? "" }, set: { group = $0 })) {
+                    ForEach(tiles) { tile in
+                        Text(tile.group).tag(tile.group)
+                    }
+                }
+                .pickerStyle(.segmented)
+            }
+            if let chosen {
+                if let ranking = engine.ranking(world, group: chosen.group, say.gear), !ranking.rows.isEmpty {
+                    if !ranking.facts.isEmpty {
+                        Text(ranking.facts)
+                            .font(.footnote)
+                            .foregroundStyle(palette.muted)
+                    }
+                    let mine = Inventory.groups(world).contains(chosen.group) ? Inventory.fits(store.owned(world, group: chosen.group), in: ranking) : []
+                    if Inventory.groups(world).contains(chosen.group) {
+                        own(mine, group: chosen.group)
+                    }
+                    ForEach(Array(ranking.rows.enumerated()), id: \.element.id) { place, row in
+                        GearCard(place: place + 1, of: ranking.rows.count, grade: row.grade, name: row.name, text: row.text,
+                                 art: row.art, score: row.score, picked: row.on, out: row.off,
+                                 yours: mine.filter { $0.gear.kind == row.name }.map(\.gear.name))
+                    }
+                } else {
+                    GearCard(place: 1, of: 1, grade: chosen.label, name: chosen.name, text: chosen.text, art: chosen.art,
+                             score: nil, picked: true, out: false)
+                }
+            }
+        }
+        .padding(.horizontal, 16)
+    }
+
+    /// Which of the reader's own to take from this group, or the way to tell the app what they own.
+    @ViewBuilder
+    private func own(_ mine: [OwnFit], group: String) -> some View {
+        let good = mine.filter(\.good)
+        let words = mine.isEmpty ? "Tell the app which \(Inventory.title(group).lowercased()) you own"
+            : good.isEmpty ? "Nothing of yours suits this day."
+            : (good[0].ideal ? "Take your \(good[0].gear.name)." : "Your \(good[0].gear.name) would do.")
+                + (good.count > 1 ? " So would your \(good.dropFirst().map(\.gear.name).joined(separator: " and your "))." : "")
+        Button {
+            edit?()
+        } label: {
+            HStack(spacing: 8) {
+                Image(systemName: mine.isEmpty ? "plus.circle.fill" : good.isEmpty ? "xmark.circle" : "checkmark.circle.fill")
+                    .foregroundStyle(good.isEmpty && !mine.isEmpty ? palette.muted : palette.tint)
+                Text(words)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(palette.ink)
+                    .multilineTextAlignment(.leading)
+                Spacer(minLength: 4)
+                if edit != nil {
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(palette.muted)
+                }
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .background(palette.surface, in: .rect(cornerRadius: 18, style: .continuous))
+            .contentShape(.rect(cornerRadius: 18, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .disabled(edit == nil)
+        .accessibilityHint(edit == nil ? "" : "Opens your own gear")
+    }
+}
+
+/// The way in to "What to take": one row under the camera that names the day's picks and opens the
+/// whole ranking on a screen of its own.
+struct GearButton: View, Equatable {
+    let world: World
+    let say: DaySay
+    let engine: GearEngine
+    /// What the reader owns on this side: a pick that one of theirs covers is named as theirs.
+    var owned: [OwnedGear] = []
+    let open: () -> Void
 
     @Environment(\.palette) private var palette
 
-    nonisolated static func == (a: GearSection, b: GearSection) -> Bool {
-        a.world == b.world && a.say.gear == b.say.gear && a.say.gearWhen == b.say.gearWhen && a.say.gearPoor == b.say.gearPoor
-            && a.engine === b.engine
+    nonisolated static func == (a: GearButton, b: GearButton) -> Bool {
+        a.world == b.world && a.say.gear == b.say.gear && a.say.gearPoor == b.say.gearPoor && a.engine === b.engine && a.owned == b.owned
+    }
+
+    /// The pick of a group, or the reader's own thing of that group when one of theirs suits the day.
+    private func name(_ tile: GearTile) -> String {
+        let mine = owned.filter { $0.group == tile.group }
+        guard !mine.isEmpty, !say.gearPoor,
+              let fit = Inventory.fits(mine, in: engine.ranking(world, group: tile.group, say.gear)).first, fit.good else { return tile.name }
+        return "your \(fit.gear.name)"
     }
 
     var body: some View {
         let tiles = engine.tiles(world, say.gear)
         if !tiles.isEmpty {
-            VStack(alignment: .leading, spacing: 12) {
-                VStack(alignment: .leading, spacing: 2) {
-                    // on a day the forecast says is not worth it, the advice is for the stubborn
-                    Text(say.gearPoor ? "If you go anyway" : engine.title(world))
-                        .font(.title3.weight(.bold))
+            Button(action: open) {
+                HStack(spacing: 14) {
+                    Image(systemName: world == .ski ? "skis.fill" : "surfboard.fill")
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(palette.ink)
-                        .accessibilityAddTraits(.isHeader)
-                    Text("For \(say.gearWhen). Swipe a row for the next best.")
-                        .font(.subheadline)
+                        .frame(width: 44, height: 44)
+                        .background(palette.ink.opacity(0.08), in: .circle)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Show what to take")
+                            .font(.headline)
+                            .foregroundStyle(palette.ink)
+                        Text(tiles.prefix(3).map(name).joined(separator: " · "))
+                            .font(.subheadline)
+                            .foregroundStyle(palette.muted)
+                            .lineLimit(2, reservesSpace: true)       // one line or two, the button keeps its height
+                            .multilineTextAlignment(.leading)
+                    }
+                    Spacer(minLength: 8)
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(palette.muted)
                 }
-                .padding(.horizontal, 16)
-
-                ForEach(tiles) { tile in
-                    GearRow(tile: tile, ranking: engine.ranking(world, group: tile.group, say.gear))
-                }
+                .padding(16)
+                .background(palette.surface, in: .rect(cornerRadius: 26, style: .continuous))
+                .contentShape(.rect(cornerRadius: 26, style: .continuous))
             }
+            .buttonStyle(.plain)
+            .accessibilityHint("Opens the suggested gear, ranked")
         }
     }
 }
 
-/// One group: its pick first, then the others in order, side by side.
-private struct GearRow: View {
-    let tile: GearTile
-    let ranking: GearRanking?
+/// "What to take" on its own screen.
+struct GearSheet: View {
+    let place: Place
+    let say: DaySay
+    let engine: GearEngine
+
     @Environment(\.palette) private var palette
+    @Environment(\.dismiss) private var dismiss
+    @State private var showsOwn = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(tile.group)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(palette.ink)
-                .padding(.horizontal, 16)
-            ScrollView(.horizontal) {
-                HStack(alignment: .top, spacing: 10) {
-                    if let ranking, !ranking.rows.isEmpty {
-                        ForEach(Array(ranking.rows.enumerated()), id: \.element.id) { place, row in
-                            GearCard(place: place + 1, of: ranking.rows.count, grade: row.grade, name: row.name, text: row.text,
-                                     art: row.art, score: row.score, picked: row.on, out: row.off)
-                        }
-                    } else {
-                        GearCard(place: 1, of: 1, grade: tile.label, name: tile.name, text: tile.text, art: tile.art,
-                                 score: nil, picked: true, out: false)
-                    }
-                }
-                .scrollTargetLayout()
+        NavigationStack {
+            ScrollView {
+                GearSection(world: place.world, say: say, engine: engine) { showsOwn = true }
+                    .padding(.top, 8)
+                    .padding(.bottom, 32)
             }
-            .scrollTargetBehavior(.viewAligned)
-            .contentMargins(.horizontal, 16, for: .scrollContent)
-            .scrollIndicators(.hidden)
+            .sheet(isPresented: $showsOwn) {
+                InventoryView(world: place.world).environment(\.palette, palette)
+            }
+            .background(palette.ground.ignoresSafeArea())
+            .navigationTitle(place.name)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("My gear", systemImage: place.world == .ski ? "skis.fill" : "surfboard.fill") { showsOwn = true }
+                }
+            }
         }
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(tile.group)
+        .tint(palette.tint)
+        .presentationDragIndicator(.visible)
     }
 }
 
@@ -85,6 +204,8 @@ private struct GearCard: View {
     let score: Double?
     let picked: Bool
     let out: Bool
+    /// The reader's own things of this kind, by their names.
+    var yours: [String] = []
     @Environment(\.palette) private var palette
 
     var body: some View {
@@ -108,12 +229,16 @@ private struct GearCard: View {
                 Text(name)
                     .font(.headline)
                     .foregroundStyle(out ? palette.muted : palette.ink)
+                if !yours.isEmpty {
+                    Label("Yours: \(yours.joined(separator: ", "))", systemImage: "person.fill")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(out ? palette.muted : palette.tint)
+                }
                 Text(text)
                     .font(.footnote)
                     .foregroundStyle(palette.muted)
-                    .lineLimit(3)
                     .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 4)
+                    .padding(.bottom, 4)
                 if let score {
                     FitBar(score: score, lit: !out)
                         .accessibilityLabel("Fits the day \(Int((score * 100).rounded())) percent")
@@ -122,8 +247,7 @@ private struct GearCard: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
-        .containerRelativeFrame(.horizontal) { width, _ in of > 1 ? width * 0.82 : width }
-        .frame(minHeight: 108, alignment: .top)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
         .background(palette.surface, in: .rect(cornerRadius: 22, style: .continuous))
         .overlay {
             if picked {

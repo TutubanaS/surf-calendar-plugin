@@ -54,13 +54,17 @@ enum Num {
     /// One decimal, without a trailing ".0": 6.5, 7.
     static func short(_ x: Double) -> String {
         let v = round(x * 10) / 10
-        return v == v.rounded() ? String(Int(v)) : String(format: "%.1f", v)
+        return v == v.rounded() ? String(Int(v)) : one(x)
     }
 
     /// Always one decimal: 1.0.
     static func one(_ x: Double) -> String {
-        let v = round(x * 10) / 10
-        return String(format: "%.1f", v == 0 ? 0 : v)
+        let tenths = round(x * 10)
+        // whole tenths as digits: every cell of the table and every line of the notes comes through here, and
+        // a format string costs many times what this does. Numbers too large for that keep the old way.
+        guard abs(tenths) < 1e15 else { return String(format: "%.1f", tenths / 10) }
+        let whole = Int(abs(tenths))
+        return "\(tenths < 0 ? "-" : "")\(whole / 10).\(whole % 10)"
     }
 
     /// A whole number with a real minus sign: −6.

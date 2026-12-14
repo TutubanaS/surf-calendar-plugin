@@ -381,3 +381,82 @@ struct Clock {
         #expect(PlaceClock.civil(day).month == 3 && PlaceClock.civil(day).day == 29)
     }
 }
+
+/// Speed-ups must not change an answer: each shortcut against the plain way it replaces.
+struct ShortcutTests {
+    /// `PlaceClock` keeps one offset for the stretch around now in which the clocks do not change. Whatever
+    /// the moment, inside that stretch or years away from it, it must say what the zone itself says.
+    @Test func clockAgreesWithTheZone() {
+        for name in ["Europe/Amsterdam", "Europe/Istanbul", "Africa/Casablanca", "Europe/Lisbon", "America/Los_Angeles", "Australia/Sydney"] {
+            let zone = TimeZone(identifier: name)!, clock = PlaceClock(identifier: name)
+            var date = Date().addingTimeInterval(-400 * 86_400)
+            let end = Date().addingTimeInterval(400 * 86_400)
+            while date < end {
+                #expect(clock.secondsFromGMT(date) == zone.secondsFromGMT(for: date), "\(name) at \(date)")
+                let local = Int(date.timeIntervalSince1970.rounded(.down)) + zone.secondsFromGMT(for: date)
+                #expect(clock.hour(date) == ((local % 86_400) + 86_400) % 86_400 / 3_600)
+                date = date.addingTimeInterval(3_600 * 7 + 1_800)
+            }
+        }
+    }
+
+    /// One decimal as digits must read exactly like the format string it replaced.
+    @Test func numbersReadTheSame() {
+        var x = -30.0
+        while x < 130 {
+            let v = Num.round(x * 10) / 10
+            #expect(Num.one(x) == String(format: "%.1f", v == 0 ? 0 : v), "\(x)")
+            #expect(Num.short(x) == (v == v.rounded() ? String(Int(v)) : String(format: "%.1f", v)), "\(x)")
+            x += 0.013
+        }
+        for x in [0.0, -0.0, 0.04, -0.04, -0.05, 0.05, 9.95, -9.95, 99.949, 1e9, .nan, .infinity] {
+            let v = Num.round(x * 10) / 10
+            #expect(Num.one(x) == String(format: "%.1f", v == 0 ? 0 : v), "\(x)")
+        }
+    }
+}
+
+@MainActor
+@Suite("The reader's own gear")
+struct OwnGear {
+    private func board(_ kind: String, _ name: String) -> OwnedGear {
+        OwnedGear(world: .surf, group: "Board", kind: kind, name: name)
+    }
+
+    /// The rules list what can be owned, without the item that stands for taking nothing.
+    @Test func listsTheKindsOfBoard() throws {
+        let kinds = try Fixtures.engine().kinds(.surf, group: "Board").map(\.name)
+        #expect(kinds.contains("Fish") && kinds.contains("Longboard"))
+        #expect(!kinds.contains("Leave the board at home"))
+        #expect(try Fixtures.engine().kinds(.ski, group: "Skis").count >= 3)
+    }
+
+    /// On a day with a pick, the reader's board of that kind is the one to take, and the fit is the ranking's own.
+    @Test func namesTheBoardThatSuits() throws {
+        let engine = try Fixtures.engine()
+        let day: [String: Double] = ["size": 1.4, "period": 6, "wind": 15, "onshore": 14, "cross": 5, "offshore": 0, "water": 9, "air": 6, "sun": 0]
+        let ranking = try #require(engine.ranking(.surf, group: "Board", day))
+        let pick = try #require(ranking.rows.first { $0.on })
+        let last = try #require(ranking.rows.last)
+        let fits = Inventory.fits([board(last.name, "The wrong one"), board(pick.name, "The right one")], in: ranking)
+        #expect(fits.first?.gear.name == "The right one" && fits.first?.good == true && fits.first?.picked == true)
+        #expect(fits.count == 2)
+        #expect(fits.last?.score == (last.score ?? 0))
+        // a wetsuit is not ranked among the boards
+        #expect(Inventory.fits([OwnedGear(world: .surf, group: "Wetsuit", kind: "4/3 wetsuit", name: "Mine")], in: ranking).isEmpty)
+    }
+
+    /// When the advice is to leave the board at home, nothing of the reader's is worth taking.
+    @Test func offersNothingOnADayToStayOut() throws {
+        let engine = try Fixtures.engine()
+        let ranking = try #require(engine.ranking(.surf, group: "Board", Gear().blownOut))
+        #expect(ranking.rows.first?.name == "Leave the board at home")
+        let all = engine.kinds(.surf, group: "Board").map { board($0.name, $0.name) }
+        #expect(Inventory.fits(all, in: ranking).allSatisfy { !$0.good })
+    }
+
+    @Test func survivesBeingSaved() throws {
+        let mine = [board("Fish", "Twin fish 5'8"), OwnedGear(world: .ski, group: "Skis", kind: "Powder skis", name: "Fat ones")]
+        #expect(try JSONDecoder().decode([OwnedGear].self, from: JSONEncoder().encode(mine)) == mine)
+    }
+}

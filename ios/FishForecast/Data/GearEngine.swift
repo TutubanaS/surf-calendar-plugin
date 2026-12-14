@@ -43,6 +43,15 @@ struct GearTile: Decodable, Sendable, Identifiable, Equatable {
     var id: String { group }
 }
 
+/// A kind of thing a group ranks: "Fish", with what the rules say about it and its drawing.
+struct GearKind: Decodable, Sendable, Identifiable, Equatable {
+    let name: String
+    let text: String
+    let art: GearArt
+
+    var id: String { name }
+}
+
 /// A whole group from best to worst.
 struct GearRanking: Decodable, Sendable, Equatable {
     struct Row: Decodable, Sendable, Identifiable, Equatable {
@@ -105,6 +114,11 @@ final class GearEngine {
       tiles: function (sport, facts) { return JSON.stringify(GEARVIEW.tiles(sport, facts)); },
       options: function (sport, label, facts) { return JSON.stringify(GEARVIEW.options(sport, label, facts)); },
       title: function (sport) { return (GEAR[sport] || {}).title || 'What to take'; },
+      kinds: function (sport, label) {
+        var group = ((GEAR[sport] || {}).groups || []).find(function (g) { return g.label === label; });
+        var items = group ? group.items.filter(function (i) { return i.fit; }) : [];
+        return JSON.stringify(items.map(function (i) { return {name: i.name, text: i.text || '', art: i.art || {}}; }));
+      },
       jokes: function () { return JSON.stringify(window.CAM_JOKES || null); }
     };
     """
@@ -161,10 +175,34 @@ final class GearEngine {
         return try? JSONDecoder().decode(type, from: Data(text.utf8))
     }
 
+    // The scripts only compute: the same numbers always give the same answer. Each answer is kept, because a
+    // place's screen asks for the wetsuit of every hour of the forecast, and a day that is looked at twice
+    // asks for its picks twice. A new copy of the scripts is a new engine, with nothing kept.
+    private var suits: [String: String?] = [:]
+    private var picks: [String: [GearTile]] = [:]
+    private var rankings: [String: GearRanking?] = [:]
+
+    private func key(_ name: String, _ facts: [String: Double]) -> String {
+        var key = name
+        for fact in facts.sorted(by: { $0.key < $1.key }) { key += "|\(fact.key)=\(fact.value)" }
+        return key
+    }
+
     /// The wetsuit for a set of numbers (water, air, wind, sun), in the words the day's sentence uses.
     func suit(_ facts: [String: Double]) -> String? {
-        guard let value = bridge.invokeMethod("suit", withArguments: [facts]), value.isString else { return nil }
-        return value.toString()
+        let key = key("", facts)
+        if let known = suits[key] { return known }
+        var answer: String?
+        if let value = bridge.invokeMethod("suit", withArguments: [facts]), value.isString { answer = value.toString() }
+        if suits.count > 4_000 { suits.removeAll(keepingCapacity: true) }
+        suits[key] = answer
+        return answer
+    }
+
+    /// The kinds of thing a group ranks, as `gear.js` lists them: what a reader can say they own. The item
+    /// that stands for taking nothing ("Leave the board at home") is not a kind.
+    func kinds(_ world: World, group: String) -> [GearKind] {
+        decode([GearKind].self, bridge.invokeMethod("kinds", withArguments: [sport(world), group])) ?? []
     }
 
     func title(_ world: World) -> String {
@@ -174,12 +212,22 @@ final class GearEngine {
     /// The best of every group for a day's numbers.
     func tiles(_ world: World, _ facts: [String: Double]) -> [GearTile] {
         guard ranks else { return [] }
-        return decode([GearTile].self, bridge.invokeMethod("tiles", withArguments: [sport(world), facts])) ?? []
+        let key = key(sport(world), facts)
+        if let known = picks[key] { return known }
+        let answer = decode([GearTile].self, bridge.invokeMethod("tiles", withArguments: [sport(world), facts])) ?? []
+        if picks.count > 500 { picks.removeAll(keepingCapacity: true) }
+        picks[key] = answer
+        return answer
     }
 
     /// One group from best to worst.
     func ranking(_ world: World, group: String, _ facts: [String: Double]) -> GearRanking? {
         guard ranks else { return nil }
-        return decode(GearRanking.self, bridge.invokeMethod("options", withArguments: [sport(world), group, facts]))
+        let key = key("\(sport(world))|\(group)", facts)
+        if let known = rankings[key] { return known }
+        let answer = decode(GearRanking.self, bridge.invokeMethod("options", withArguments: [sport(world), group, facts]))
+        if rankings.count > 500 { rankings.removeAll(keepingCapacity: true) }
+        rankings[key] = answer
+        return answer
     }
 }

@@ -6,6 +6,9 @@ import SwiftUI
 struct WindMap: View {
     let place: Place
     let hour: Int
+    /// Whether the map itself is on screen yet. Making one takes the main thread a few tenths of a second,
+    /// and it sits below the first screenful: a place opens without it, and it is made a moment later.
+    var live = true
     @Environment(\.palette) private var palette
 
     var body: some View {
@@ -13,11 +16,17 @@ struct WindMap: View {
             let center = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
             // about what the page shows: 17 km across for a beach, half that for a resort
             let across: CLLocationDistance = place.world == .ski ? 9_000 : 17_000
-            Map(initialPosition: .region(MKCoordinateRegion(center: center, latitudinalMeters: across * 0.66, longitudinalMeters: across)),
-                interactionModes: [])
-                .mapStyle(.standard(elevation: place.world == .ski ? .realistic : .flat, pointsOfInterest: .excludingAll))
-                .mapControlVisibility(.hidden)
-                .allowsHitTesting(false)
+            Group {
+                if live {
+                    Map(initialPosition: .region(MKCoordinateRegion(center: center, latitudinalMeters: across * 0.66, longitudinalMeters: across)),
+                        interactionModes: [])
+                        .mapStyle(.standard(elevation: place.world == .ski ? .realistic : .flat, pointsOfInterest: .excludingAll))
+                        .mapControlVisibility(.hidden)
+                        .allowsHitTesting(false)
+                } else {
+                    palette.surface        // the map's place until the map is made
+                }
+            }
                 .overlay { ArrowOverlay(arrows: arrows, palette: palette) }
                 .overlay(alignment: .topLeading) { north }
                 .frame(height: 260)
@@ -83,42 +92,24 @@ private struct ArrowOverlay: View {
 
     var body: some View {
         GeometryReader { proxy in
-            let size = proxy.size, short = min(size.width, size.height)
-            let layout = MapLayout.place(arrows, sizes: tagSizes, in: size)
-            ZStack(alignment: .topLeading) {
-                ForEach(arrows) { arrow in
-                    ArrowArm(length: arrow.reach * short, head: arrow.dashed ? 11 : 14)
-                        .stroke(arrow.color, style: StrokeStyle(lineWidth: arrow.dashed ? 3 : 4, lineCap: .butt, dash: arrow.dashed ? [7, 4] : []))
-                        .overlay {
-                            ArrowHead(size: arrow.dashed ? 11 : 14).fill(arrow.color)
-                        }
-                        .rotationEffect(.degrees(turned[arrow.id] ?? layout.bearings[arrow.id] ?? arrow.bearing))
-                        .opacity(arrow.visible ? 1 : 0)
-                }
-                Circle()
-                    .fill(palette.fireFill)
-                    .stroke(.white, lineWidth: 3)
-                    .frame(width: 16, height: 16)
-                    .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
-                    .position(x: size.width / 2, y: size.height / 2)
-                ForEach(arrows) { arrow in
-                    tag(arrow)
-                        .onGeometryChange(for: CGSize.self) { $0.size } action: { tagSizes[arrow.id] = $0 }
-                        .offset(layout.origins[arrow.id] ?? .zero)
-                        .opacity(arrow.visible && tagSizes[arrow.id] != nil ? 1 : 0)
-                }
+            let size = proxy.size
+            let aim = MapLayout.place(arrows, sizes: tagSizes, in: size).bearings
+            let first = arrows.first.map { turned[$0.id] ?? aim[$0.id] ?? $0.bearing } ?? 0
+            let second = arrows.dropFirst().first.map { turned[$0.id] ?? aim[$0.id] ?? $0.bearing } ?? 0
+            // one drawing for the arrows and their labels: while an arrow turns, its label rides on its tail
+            ArrowScene(first: first, second: second, arrows: arrows, sizes: tagSizes, size: size, pin: palette.fireFill, tag: tag) { id, measured in
+                tagSizes[id] = measured
             }
             .frame(width: size.width, height: size.height, alignment: .topLeading)
-            .onChange(of: layout.bearings, initial: true) { _, bearings in
-                let first = turned.isEmpty
+            .onChange(of: aim, initial: true) { _, bearings in
+                let start = turned.isEmpty
                 var next = turned
                 for (id, bearing) in bearings {
                     let before = next[id] ?? bearing
                     next[id] = before + ((bearing - before + 540).truncatingRemainder(dividingBy: 360) - 180)
                 }
-                if first { turned = next } else { withAnimation(.spring(duration: 0.55, bounce: 0.12)) { turned = next } }
+                if start { turned = next } else { withAnimation(.spring(duration: 0.55, bounce: 0.1)) { turned = next } }
             }
-            .animation(.spring(duration: 0.55, bounce: 0.12), value: layout.origins)
         }
     }
 
@@ -138,6 +129,55 @@ private struct ArrowOverlay: View {
         .padding(.vertical, 6)
         .background(palette.surface.opacity(0.96), in: .capsule)
         .shadow(color: .black.opacity(0.18), radius: 3, y: 1)
+    }
+}
+
+/// The arrows at the angles they are drawn at this instant, each with its label where that angle puts it.
+/// The angles are what animates, so the labels follow the arrows round instead of sliding straight across.
+private struct ArrowScene<Tag: View>: View, @preconcurrency Animatable {
+    var first: Double
+    var second: Double
+    let arrows: [MapArrow]
+    let sizes: [String: CGSize]
+    let size: CGSize
+    let pin: Color
+    let tag: (MapArrow) -> Tag
+    let measured: (String, CGSize) -> Void
+
+    var animatableData: AnimatablePair<Double, Double> {
+        get { AnimatablePair(first, second) }
+        set { first = newValue.first; second = newValue.second }
+    }
+
+    var body: some View {
+        let short = min(size.width, size.height)
+        var drawn: [String: Double] = [:]
+        if let a = arrows.first { drawn[a.id] = first }
+        if let b = arrows.dropFirst().first { drawn[b.id] = second }
+        let layout = MapLayout.place(arrows, sizes: sizes, in: size, drawn: drawn)
+        return ZStack(alignment: .topLeading) {
+            ForEach(arrows) { arrow in
+                ArrowArm(length: arrow.reach * short, head: arrow.dashed ? 11 : 14)
+                    .stroke(arrow.color, style: StrokeStyle(lineWidth: arrow.dashed ? 3 : 4, lineCap: .butt, dash: arrow.dashed ? [7, 4] : []))
+                    .overlay {
+                        ArrowHead(size: arrow.dashed ? 11 : 14).fill(arrow.color)
+                    }
+                    .rotationEffect(.degrees(drawn[arrow.id] ?? arrow.bearing))
+                    .opacity(arrow.visible ? 1 : 0)
+            }
+            Circle()
+                .fill(pin)
+                .stroke(.white, lineWidth: 3)
+                .frame(width: 16, height: 16)
+                .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
+                .position(x: size.width / 2, y: size.height / 2)
+            ForEach(arrows) { arrow in
+                tag(arrow)
+                    .onGeometryChange(for: CGSize.self) { $0.size } action: { measured(arrow.id, $0) }
+                    .offset(layout.origins[arrow.id] ?? .zero)
+                    .opacity(arrow.visible && sizes[arrow.id] != nil ? 1 : 0)
+            }
+        }
     }
 }
 
@@ -175,7 +215,8 @@ enum MapLayout {
         var origins: [String: CGSize] = [:]
     }
 
-    static func place(_ arrows: [MapArrow], sizes: [String: CGSize], in size: CGSize) -> Result {
+    /// `drawn` gives the angles the arrows are at right now, while they turn towards their bearings.
+    static func place(_ arrows: [MapArrow], sizes: [String: CGSize], in size: CGSize, drawn: [String: Double]? = nil) -> Result {
         var result = Result()
         let shown = arrows.filter(\.visible)
         let width = size.width, height = size.height, short = min(width, height)
@@ -200,7 +241,7 @@ enum MapLayout {
 
         var frames: [(id: String, rect: CGRect)] = []
         for arrow in shown {
-            guard let tag = sizes[arrow.id], let bearing = bearings[arrow.id] else { continue }
+            guard let tag = sizes[arrow.id], let bearing = drawn?[arrow.id] ?? bearings[arrow.id] else { continue }
             let t = bearing * .pi / 180, sinT = sin(t), cosT = cos(t)
             let w = tag.width, h = tag.height
             let full = arrow.reach * short

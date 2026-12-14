@@ -42,7 +42,43 @@ struct HourReport: Sendable, Equatable {
     let facts: [Fact]
 }
 
+/// The room one line of the notes needs at a place: its label, and the longest things it says in any hour.
+struct FactRoom: Sendable, Identifiable, Equatable {
+    let label: String
+    let longest: [Fact]
+
+    var id: String { label }
+}
+
 enum HourFacts {
+    /// The lines in the order they are shown, on each side.
+    private static let order = ["Wind", "Swell", "Energy", "Water", "Tide", "Score"]
+    private static let skiOrder = ["Snow", "Sky", "Wind", "Cold", "0 °C", "Score"]
+
+    /// Every line the notes can show at a place, each with the longest texts it gets in any hour of the
+    /// forecast. The notes are laid out with room for these, so they keep one height from hour to hour.
+    static func room(_ place: Place, suit: (([String: Double]) -> String?)? = nil) -> [FactRoom] {
+        // per line, the four longest texts, longest first: the longest wraps to the most lines, and the
+        // runners-up are there for a wrap that falls badly
+        var longest: [String: [(fact: Fact, length: Int)]] = [:]
+        for index in place.hours.indices {
+            for fact in report(place, hour: index, suit: suit).facts {
+                var kept = longest[fact.label] ?? []
+                let length = fact.text.count + fact.note.count
+                if kept.count == 4, length <= kept[3].length { continue }
+                if kept.contains(where: { $0.fact == fact }) { continue }
+                let at = kept.firstIndex { $0.length < length } ?? kept.count     // after the ones as long: first come stays first
+                kept.insert((fact, length), at: at)
+                if kept.count > 4 { kept.removeLast() }
+                longest[fact.label] = kept
+            }
+        }
+        let order = place.world == .ski ? skiOrder : order
+        return longest.keys
+            .sorted { (order.firstIndex(of: $0) ?? order.count, $0) < (order.firstIndex(of: $1) ?? order.count, $1) }
+            .map { label in FactRoom(label: label, longest: (longest[label] ?? []).map(\.fact)) }
+    }
+
     static let windWords: [WindKind: String] = [
         .offshore: "It blows from the land out to sea. That is the good one: it holds the waves up and keeps their faces clean.",
         .onshore: "It blows from the sea onto the beach. That is the bad one: it pushes the waves over and makes them bumpy.",

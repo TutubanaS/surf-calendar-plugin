@@ -4,11 +4,17 @@ import SwiftUI
 /// Scrolls sideways through the days; the row labels stay put.
 struct ForecastTable: View {
     let place: Place
+    /// When the forecast was made: with the place, what the numbers in the table are.
+    let stamp: Date
     let minScore: Double
     let now: Date
     let selectedHour: Int
+    /// The chosen day: where the table starts.
+    let shown: Int
+    /// The day last asked for by a tap on the strip of days, or by the strip coming to rest.
     let jump: DayJump
-    @Binding var leadingDay: Int?
+    /// Whether the table is drawn yet: until then it is its own height of empty room (see `PlaceDetail`).
+    var live = true
     let pick: (Int) -> Void
 
     @Environment(\.palette) private var palette
@@ -19,6 +25,14 @@ struct ForecastTable: View {
 
     var body: some View {
         let rows = TableRows.rows(for: place, minScore: minScore)
+        if live {
+            table(rows)
+        } else {
+            Color.clear.frame(height: headerHeight + rowHeight * CGFloat(rows.count + 1))
+        }
+    }
+
+    private func table(_ rows: [TableRows.Row]) -> some View {
         ScrollViewReader { proxy in
             ScrollView(.horizontal) {
                 LazyHStack(alignment: .top, spacing: 0) {
@@ -29,11 +43,10 @@ struct ForecastTable: View {
                 }
                 .scrollTargetLayout()
             }
-            .scrollPosition(id: $leadingDay, anchor: .leading)
             .contentMargins(.leading, labelWidth, for: .scrollContent)
             .contentMargins(.trailing, 16, for: .scrollContent)
             .scrollIndicators(.hidden)
-            .follows(jump, from: leadingDay, with: proxy)
+            .follows(jump, from: shown, with: proxy)
         }
         .frame(height: headerHeight + rowHeight * CGFloat(rows.count + 1))
         .overlay(alignment: .topLeading) { labels(rows) }
@@ -78,8 +91,9 @@ struct ForecastTable: View {
                 .frame(height: headerHeight)
             HStack(spacing: 0) {
                 ForEach(day.light, id: \.self) { index in
-                    HourColumn(place: place, index: index, rows: rows, now: now, selected: index == selectedHour,
-                               width: columnWidth, rowHeight: rowHeight, pick: pick)
+                    HourColumn(place: place, stamp: stamp, minScore: minScore, index: index, rows: rows, now: now,
+                               selected: index == selectedHour, width: columnWidth, rowHeight: rowHeight, pick: pick)
+                        .equatable()
                 }
             }
         }
@@ -88,9 +102,12 @@ struct ForecastTable: View {
     }
 }
 
-/// One hour of the table: its label, then one cell per row.
-private struct HourColumn: View {
+/// One hour of the table: its label, then one cell per row. The screen around the table is redrawn for
+/// every day and hour that is picked; a column only is when its own numbers, size or mark have changed.
+private struct HourColumn: View, Equatable {
     let place: Place
+    let stamp: Date
+    let minScore: Double
     let index: Int
     let rows: [TableRows.Row]
     let now: Date
@@ -99,6 +116,12 @@ private struct HourColumn: View {
     let rowHeight: CGFloat
     let pick: (Int) -> Void
     @Environment(\.palette) private var palette
+
+    /// The rows follow from the place, the forecast and the calendar score, so those stand for them.
+    nonisolated static func == (a: HourColumn, b: HourColumn) -> Bool {
+        a.index == b.index && a.selected == b.selected && a.now == b.now && a.width == b.width && a.rowHeight == b.rowHeight
+            && a.minScore == b.minScore && a.stamp == b.stamp && a.place.id == b.place.id && a.place.world == b.place.world
+    }
 
     var body: some View {
         let hour = place.hours[index]
@@ -253,6 +276,12 @@ enum TableRows {
                 Row(label: "Sky") { i in Cell(content: SkyGlyph(weatherCode: sea[i].weather).map { .glyph($0) } ?? .none) },
                 Row(label: "Air °C") { i in Cell(content: sea[i].air.map { .text(Num.short($0)) } ?? .none, dim: true) },
             ]
+            if sea.contains(where: { $0.sea != nil }) {
+                rows.append(Row(label: "Water °C") { i in
+                    Cell(content: sea[i].sea.map { .text("\(Num.int($0))") } ?? .none,
+                         tint: sea[i].sea.flatMap { wash(light: 0x63A6C8, dark: 0x63A6C8, ($0 - 8) / 16 * 0.6) })
+                })
+            }
             return rows
         case .ski(let info):
             let snow = info.hours

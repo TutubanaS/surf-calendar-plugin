@@ -6,11 +6,34 @@ import Foundation
 /// an hour or a weekday, and this is far cheaper than a formatter. The wording follows the page.
 struct PlaceClock: Sendable, Hashable {
     let zone: TimeZone
+    /// The zone's offset from UTC, in seconds, for every moment from `steadyFrom` up to `steadyUntil`: the
+    /// stretch around now in which the clocks do not change. A forecast has thousands of hours and every one
+    /// asks for its local hour and day; asking the zone each time was a good part of reading a forecast.
+    private let offset: Int
+    private let steadyFrom: TimeInterval
+    private let steadyUntil: TimeInterval
 
-    init(zone: TimeZone) { self.zone = zone }
+    init(zone: TimeZone) {
+        self.zone = zone
+        let now = Date()
+        let from = now.addingTimeInterval(-40 * 86_400), until = now.addingTimeInterval(60 * 86_400)
+        offset = zone.secondsFromGMT(for: from)
+        steadyFrom = from.timeIntervalSince1970
+        // up to the next change of the clocks, if one falls inside the stretch
+        steadyUntil = min(zone.nextDaylightSavingTimeTransition(after: from) ?? until, until).timeIntervalSince1970
+    }
 
     init(identifier: String) {
-        self.zone = TimeZone(identifier: identifier) ?? .gmt
+        self.init(zone: TimeZone(identifier: identifier) ?? .gmt)
+    }
+
+    static func == (a: PlaceClock, b: PlaceClock) -> Bool { a.zone == b.zone }
+    func hash(into hasher: inout Hasher) { hasher.combine(zone) }
+
+    /// Seconds ahead of UTC at a moment: from the steady stretch when the moment is in it, else from the zone.
+    func secondsFromGMT(_ date: Date) -> Int {
+        let time = date.timeIntervalSince1970
+        return time >= steadyFrom && time < steadyUntil ? offset : zone.secondsFromGMT(for: date)
     }
 
     static let device = PlaceClock(zone: .current)
@@ -24,7 +47,7 @@ struct PlaceClock: Sendable, Hashable {
     // MARK: numbers
 
     private func localSeconds(_ date: Date) -> Int {
-        Int(date.timeIntervalSince1970.rounded(.down)) + zone.secondsFromGMT(for: date)
+        Int(date.timeIntervalSince1970.rounded(.down)) + secondsFromGMT(date)
     }
 
     /// Days since 1970 in this zone: two times on the same local day share it.
@@ -43,9 +66,9 @@ struct PlaceClock: Sendable, Hashable {
     /// The moment a local day starts.
     func start(ofDay day: Int) -> Date {
         let guess = Date(timeIntervalSince1970: TimeInterval(day * 86_400))
-        let first = guess.addingTimeInterval(-TimeInterval(zone.secondsFromGMT(for: guess)))
+        let first = guess.addingTimeInterval(-TimeInterval(secondsFromGMT(guess)))
         // around a clock change the offset at the guess is not the offset at midnight
-        return guess.addingTimeInterval(-TimeInterval(zone.secondsFromGMT(for: first)))
+        return guess.addingTimeInterval(-TimeInterval(secondsFromGMT(first)))
     }
 
     // MARK: words

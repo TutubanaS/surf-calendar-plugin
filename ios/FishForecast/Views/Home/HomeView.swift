@@ -5,38 +5,59 @@ struct HomeView: View {
     let world: World
     @Binding var path: [PlaceLink]
 
+    var body: some View {
+        let palette = Palette.of(world)
+        NavigationStack(path: $path) {
+            // The list is a view of its own that does not hold the path. Opening a place, coming back and
+            // switching tabs all change the path, and would otherwise run the whole list again each time.
+            HomeList(world: world) { path.append($0) }
+                .equatable()
+        }
+        .environment(\.palette, palette)
+        .tint(palette.tint)
+    }
+}
+
+/// The headline, the pickers and the places of one side.
+private struct HomeList: View, Equatable {
+    let world: World
+    /// Opens a place from the headline card.
+    let open: (PlaceLink) -> Void
+
     @Environment(ForecastStore.self) private var store
     @AppStorage private var savedScope: String
     @State private var guide: Guide?
+    @State private var showsOwn = false
 
-    init(world: World, path: Binding<[PlaceLink]>) {
+    init(world: World, open: @escaping (PlaceLink) -> Void) {
         self.world = world
-        _path = path
+        self.open = open
         _savedScope = AppStorage(wrappedValue: "", "scope.\(world.rawValue)")
     }
+
+    nonisolated static func == (a: HomeList, b: HomeList) -> Bool { a.world == b.world }
 
     private var palette: Palette { .of(world) }
 
     var body: some View {
-        NavigationStack(path: $path) {
-            Group {
-                if let data = store.dataset(world) {
-                    forecast(data)
-                } else if case .failed(let message) = store.phase(world) {
-                    failure(message)
-                } else {
-                    loading
-                }
-            }
-            .background(palette.ground.ignoresSafeArea())
-            .navigationTitle(world == .surf ? "Surf" : "Ski & snowboard")
-            .navigationDestination(for: PlaceLink.self) { PlaceScreen(link: $0) }
-            .sheet(item: $guide) { guide in
-                GuideSheet(guide: guide).environment(\.palette, palette)
+        Group {
+            if let data = store.dataset(world) {
+                forecast(data)
+            } else if case .failed(let message) = store.phase(world) {
+                failure(message)
+            } else {
+                loading
             }
         }
-        .environment(\.palette, palette)
-        .tint(palette.tint)
+        .background(palette.ground.ignoresSafeArea())
+        .navigationTitle(world == .surf ? "Surf" : "Ski & snowboard")
+        .navigationDestination(for: PlaceLink.self) { PlaceScreen(link: $0) }
+        .sheet(item: $guide) { guide in
+            GuideSheet(guide: guide).environment(\.palette, palette)
+        }
+        .sheet(isPresented: $showsOwn) {
+            InventoryView(world: world).environment(\.palette, palette)
+        }
     }
 
     // MARK: the forecast
@@ -57,7 +78,7 @@ struct HomeView: View {
             Section {
                 if let headline {
                     HeroCard(headline: headline, place: headline.target.flatMap(store.place), data: data, now: store.now) {
-                        if let target = headline.target { path.append(PlaceLink(target)) }
+                        if let target = headline.target { open(PlaceLink(target)) }
                     }
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
@@ -104,6 +125,9 @@ struct HomeView: View {
                     guide = Guides.guide(.page, place: nil, data: data)
                 }
             }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("My gear", systemImage: world == .ski ? "skis.fill" : "surfboard.fill") { showsOwn = true }
+            }
         }
     }
 
@@ -113,12 +137,15 @@ struct HomeView: View {
         // a list for today or the weekend opens the day its line is about
         return NavigationLink(value: PlaceLink(place.ref, day: store.when == .all ? nil : summary?.day)) {
             PlaceRow(place: place, summary: summary, minScore: store.dataset(world)?.minScore ?? 5,
-                     showsCountry: showsCountry, starred: starred && !showsCountry)
+                     showsCountry: showsCountry, starred: starred && !showsCountry, own: store.ownRide(place)?.name)
         }
         .listRowBackground(palette.surface)
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-            Button {
-                withAnimation { store.toggleFavourite(place.ref) }
+            // In "My spots" the swipe takes the row away: as a destructive action the list itself slides it
+            // out and closes the gap. An animation of our own on top of that made the row jump.
+            Button(role: showsCountry && starred ? .destructive : nil) {
+                if showsCountry { savedScope = "my" }      // stay on this list, also when its last row goes
+                store.toggleFavourite(place.ref)
             } label: {
                 Label(starred ? "Remove" : "Star", systemImage: starred ? "star.slash.fill" : "star.fill")
             }
@@ -195,12 +222,24 @@ private struct ScopeBar: View {
         .scrollClipDisabled()
     }
 
+    /// The flag of a two-letter country code: its letters as regional indicator symbols.
+    static func flag(_ code: String) -> String? {
+        let letters = code.uppercased().unicodeScalars
+        guard letters.count == 2, letters.allSatisfy({ ("A"..."Z").contains(Character($0)) }) else { return nil }
+        return String(String.UnicodeScalarView(letters.compactMap { UnicodeScalar(0x1F1E6 + $0.value - 65) }))
+    }
+
     private func chip(_ code: String, _ name: String, _ count: Int) -> some View {
         let on = code == selection
         return Button {
             pick(code)
         } label: {
             HStack(spacing: 6) {
+                if code != "my", let flag = Self.flag(code) {
+                    Text(verbatim: flag)
+                        .font(.subheadline)
+                        .accessibilityHidden(true)
+                }
                 Text(name)
                     .font(.subheadline.weight(.semibold))
                 Text(verbatim: "\(count)")
@@ -254,6 +293,8 @@ struct PlaceRow: View {
     var showsCountry = false
     var starred = false
     var showsWorld = false
+    /// One of the reader's own boards, skis or snowboards that suits the day the row is about.
+    var own: String?
     @Environment(\.palette) private var palette
 
     var body: some View {
@@ -299,6 +340,16 @@ struct PlaceRow: View {
                         .font(.footnote)
                         .foregroundStyle(palette.muted)
                     }
+                }
+                if let own {
+                    HStack(spacing: 4) {       // not a Label: a list gives a label's icon a column of its own
+                        Image(systemName: place.world == .ski ? "skis.fill" : "surfboard.fill")
+                            .accessibilityHidden(true)
+                        Text("A day for your \(own)")
+                            .lineLimit(1)
+                    }
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(palette.tint)
                 }
             }
             .layoutPriority(1)          // the words get the room first; the gap takes what is left

@@ -48,8 +48,7 @@ enum CameraWords {
     static func otherDay(_ place: Place, day: ForecastDay, now: Date, later: [CameraJoke], earlier: [CameraJoke]) -> Card {
         let clock = place.clock
         let first = place.hours[day.all.lowerBound].time
-        let lines = day.id > clock.dayNumber(now) ? later : earlier
-        let joke = lines[PlaceClock.civil(day.id).day % max(lines.count, 1)]
+        let joke = joke(place, day: day, now: now, later: later, earlier: earlier)
         let name = clock.dayName(first, now: now)
         let relative = name == "Yesterday" || name == "Tomorrow"
         let low = relative ? name.lowercased() : name
@@ -58,6 +57,36 @@ enum CameraWords {
         text = text.replacing(/(^|[.!?] )DAY/) { "\($0.output.1)\(name)" }
         text = text.replacingOccurrences(of: "DAY", with: low)
         return Card(status: "Only today", title: joke.title, text: text)
+    }
+
+    /// The line a day gets: one of the later ones for a day to come, one of the earlier ones for a day gone.
+    static func joke(_ place: Place, day: ForecastDay, now: Date, later: [CameraJoke], earlier: [CameraJoke]) -> CameraJoke {
+        let lines = day.id > place.clock.dayNumber(now) ? later : earlier
+        return lines[PlaceClock.civil(day.id).day % max(lines.count, 1)]
+    }
+
+    /// What the app's short card says under its title, in a long form (two lines on a phone) and a short one
+    /// (one line): the card shows the longest that fits, so it is always full and never a different height.
+    struct Hint: Equatable {
+        let long: String
+        let short: String
+    }
+
+    /// Under the line of a day that is not today: said plainly, when the camera is worth looking at again.
+    static func comeBack(_ place: Place, day: ForecastDay, now: Date) -> Hint {
+        let clock = place.clock
+        let name = clock.dayName(place.hours[day.all.lowerBound].time, now: now)
+        let relative = name == "Yesterday" || name == "Tomorrow"
+        if day.id > clock.dayNumber(now) {
+            let when = relative ? name.lowercased() : "on \(name)"
+            return Hint(long: "Look at it again \(when), when that day is live.", short: "Look at it again \(when).")
+        }
+        return Hint(long: "\(name) is over: the camera only shows today.", short: "It only shows today.")
+    }
+
+    /// Under the title of a camera that only plays on its own site.
+    static func ownSite(_ world: World) -> Hint {
+        Hint(long: "This camera only plays on its own site. A tap opens it there.", short: "A tap opens it there.")
     }
 
     static func onItsOwnSite(host: String) -> Card {
