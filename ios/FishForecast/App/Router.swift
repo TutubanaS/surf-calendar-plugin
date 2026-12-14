@@ -17,6 +17,8 @@ struct DetailLaunch: Equatable, Sendable {
     var guide: Guide.Key?
     /// Start the live camera.
     var play: Bool?
+    /// Play the sum behind the score of the day's best hour.
+    var story: Bool?
 }
 
 /// Which tab is in front and what each tab has open.
@@ -29,6 +31,8 @@ final class Router {
     var searchPath: [PlaceLink] = []
     /// The side whose colours the search tab borrows: the one last looked at.
     private(set) var lastWorld: World = .surf
+    /// The tour of the app is asked for again, from the guide of a home screen.
+    var showsTour = false
     /// What is typed in the search tab.
     var searchQuery = ""
     /// Waiting for the spot screen that a link opened.
@@ -85,6 +89,7 @@ final class Router {
                 case "section": launch.section = item.value
                 case "guide": launch.guide = item.value.flatMap(Guide.Key.init(rawValue:))
                 case "play": launch.play = item.value == "1"
+                case "story": launch.story = item.value == "1"
                 default: break
                 }
             }

@@ -27,6 +27,8 @@ enum RepoFile: String, Sendable, CaseIterable {
     case gearView = "design/gear-view.js"
     /// What the camera frame says on a day that is not today.
     case jokes = "design/jokes.js"
+    /// What the repository asks of the app itself: the oldest version it still serves.
+    case app = "app.json"
 
     init(_ world: World) { self = world == .surf ? .surf : .ski }
 

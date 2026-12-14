@@ -1,8 +1,8 @@
 import SwiftUI
 
 /// The opening, when the app is started afresh: a small scene on the website's pale grey. On the surf side
-/// the sun, drifting clouds, two gulls, three layers of sea and someone riding the front wave; on the ski side
-/// the range, falling snow and someone carving down a slope. Then the view goes down: the sky leaves upwards,
+/// the sun, drifting clouds, two gulls, three layers of sea and on the ski side
+/// the range, a white slope with firs and falling snow. Then the view goes down: the sky leaves upwards,
 /// each layer at its own pace, the surface comes up the screen, and the app is simply there under it, uncovered
 /// as the water (or the snow) passes. Nothing fades in. Coming back to an app that was only put away shows none of it.
 struct IntroView: View {
@@ -115,12 +115,12 @@ private struct IntroScene {
         let drift = CGFloat(t) * 14
         cloud(&sky, x: w * 0.08 + drift, y: h * 0.115 + lift(0.3), width: 96, opacity: 0.95)
         cloud(&sky, x: w * 0.52 + drift * 0.6, y: h * 0.075 + lift(0.22), width: 62, opacity: 0.75)
-        cloud(&sky, x: w * 0.62 - drift * 0.8, y: h * 0.47 + lift(0.5), width: 124, opacity: 0.9)
-        cloud(&sky, x: -20 + drift * 1.3, y: h * 0.56 + lift(0.6), width: 78, opacity: 0.7)
+        cloud(&sky, x: w * 0.62 - drift * 0.8, y: h * 0.57 + lift(0.5), width: 124, opacity: 0.9)
+        cloud(&sky, x: -20 + drift * 1.3, y: h * 0.64 + lift(0.6), width: 78, opacity: 0.7)
     }
 
     private func gulls(_ sky: inout GraphicsContext) {
-        for (n, start) in [(0, CGPoint(x: 0.16, y: 0.42)), (1, CGPoint(x: 0.27, y: 0.455)), (2, CGPoint(x: 0.07, y: 0.47))] {
+        for (n, start) in [(0, CGPoint(x: 0.16, y: 0.24)), (1, CGPoint(x: 0.27, y: 0.275)), (2, CGPoint(x: 0.07, y: 0.29))] {
             let flap = sin(t * 7 + Double(n) * 1.3)
             let at = CGPoint(x: w * start.x + CGFloat(t) * 34, y: h * start.y - CGFloat(t) * 9 + CGFloat(sin(t * 2 + Double(n))) * 4 + lift(0.55))
             let span: CGFloat = 13 - CGFloat(n) * 2, dip = CGFloat(3 + 4 * flap)
@@ -134,7 +134,7 @@ private struct IntroScene {
 
     private func title(_ sky: inout GraphicsContext) {
         let shown = IntroView.ease(t / 0.45)
-        let y = h * 0.275 + 16 * CGFloat(1 - shown) + lift(0.75)
+        let y = h * 0.42 + 16 * CGFloat(1 - shown) + lift(0.75)
         var words = sky
         words.opacity = shown
         // the fish of the icon, over the name
@@ -144,9 +144,6 @@ private struct IntroScene {
                                           width: fish.width * 3.4 / 32, height: fish.height * 3.4 / 32)), with: .color(fog))
         let name = words.resolve(Text("Fish Forecast").font(.display(.largeTitle)).foregroundStyle(ink))
         words.draw(name, at: CGPoint(x: w / 2, y: y + 14), anchor: .center)
-        let line = words.resolve(Text(ski ? "The days worth the lift pass" : "The hours worth paddling out")
-            .font(.subheadline.weight(.medium)).foregroundStyle(ink.opacity(0.62)))
-        words.draw(line, at: CGPoint(x: w / 2, y: y + 46), anchor: .center)
     }
 
     // MARK: the sea
@@ -179,19 +176,7 @@ private struct IntroScene {
         // sun on the water, behind everything
         layer(base: 44, amp: 9, length: 210, speed: 0.9, phase: 0.4, color: Color(hex: 0x8FBDC0), foam: 0)
         layer(base: 70, amp: 13, length: 260, speed: -1.25, phase: 2.0, color: Color(hex: 0x3B727B), foam: 0.25)
-        // the rider, on the front wave: in from the left, then holding their line
-        let ride = IntroView.ease(t / 1.5)
-        let x = w * (-0.12 + 0.74 * CGFloat(ride)) + CGFloat(sin(t * 1.7)) * 6
-        func front(_ at: CGFloat) -> CGFloat { top + swell(at, base: 104, amp: 20, length: 330, speed: 1.6, phase: 0) }
-        let slope = atan2(front(x + 6) - front(x - 6), 12)
         layer(base: 104, amp: 20, length: 330, speed: 1.6, phase: 0, color: deep, foam: 0.55)
-        // spray behind the board
-        for n in 0..<7 {
-            let back = CGFloat(n) * 7 + 14, life = (t * 3 + Double(n) * 0.37).truncatingRemainder(dividingBy: 1)
-            let at = CGPoint(x: x - back, y: front(x - back) - 3 - CGFloat(life) * 14)
-            context.fill(Path(ellipseIn: CGRect(x: at.x - 2, y: at.y - 2, width: 4, height: 4)), with: .color(.white.opacity(0.8 * (1 - life))))
-        }
-        rider(at: CGPoint(x: x, y: front(x) - 1), angle: slope, board: Color(hex: 0xFF8E37), length: 46, lean: -0.1)
     }
 
     private func bubbles(top: CGFloat) {
@@ -240,23 +225,6 @@ private struct IntroScene {
             fir.closeSubpath()
             context.fill(fir, with: .color(Color(hex: 0x1A243B)))
         }
-        // the rider carves down it: a track behind, powder flying, the board on the snow
-        let ride = IntroView.ease(t / 1.6)
-        let at = w * (0.16 + 0.56 * CGFloat(ride))
-        func carve(_ x: CGFloat) -> CGFloat { slope(x) + 14 + CGFloat(sin(Double(x) / 26)) * 7 }
-        var track = Path()
-        track.move(to: CGPoint(x: w * 0.16, y: carve(w * 0.16)))
-        var along = w * 0.16
-        while along <= at { track.addLine(to: CGPoint(x: along, y: carve(along))); along += 4 }
-        context.stroke(track, with: .color(Color(hex: 0x9DB3D6, opacity: 0.9)), style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
-        for n in 0..<9 {
-            let life = (t * 2.6 + Double(n) * 0.31).truncatingRemainder(dividingBy: 1)
-            let back = CGFloat(n) * 5 + 10
-            let puff = CGPoint(x: at - back, y: carve(at - back) - 4 - CGFloat(life) * 18)
-            let r = 2 + CGFloat(life) * 4
-            context.fill(Path(ellipseIn: CGRect(x: puff.x - r, y: puff.y - r, width: r * 2, height: r * 2)), with: .color(.white.opacity(0.9 * (1 - life))))
-        }
-        rider(at: CGPoint(x: at, y: carve(at)), angle: atan2(carve(at + 6) - carve(at - 6), 12), board: Color(hex: 0xFF6B8B), length: 34, lean: 0.12)
         // the foot of the hill, where the solid part begins
         context.fill(Path(CGRect(x: 0, y: top + band - 16, width: w, height: 16)),
                      with: .linearGradient(Gradient(colors: [Color(hex: 0xC9D6EA).opacity(0), deep]),
@@ -274,30 +242,6 @@ private struct IntroScene {
         }
     }
 
-    // MARK: the rider
-
-    /// Someone on a board: bent knees, a body leaning into it, arms out for balance.
-    private mutating func rider(at point: CGPoint, angle: CGFloat, board: Color, length: CGFloat, lean: CGFloat) {
-        var figure = context
-        figure.translateBy(x: point.x, y: point.y)
-        figure.rotate(by: .radians(Double(angle)))
-        let half = length / 2
-        // the board, nose lifted a little
-        var plank = Path()
-        plank.move(to: CGPoint(x: -half, y: -1))
-        plank.addQuadCurve(to: CGPoint(x: half, y: -5), control: CGPoint(x: half * 0.6, y: 1))
-        figure.stroke(plank, with: .color(board), style: StrokeStyle(lineWidth: 5, lineCap: .round))
-        figure.rotate(by: .radians(Double(lean)))
-        let limb = StrokeStyle(lineWidth: 4.5, lineCap: .round, lineJoin: .round)
-        let dark = Color(hex: ski ? 0x17213A : 0x12303A)
-        figure.stroke(Path { $0.move(to: CGPoint(x: -7, y: -4)); $0.addLine(to: CGPoint(x: -1, y: -13)); $0.addLine(to: CGPoint(x: 1, y: -18)) }, with: .color(dark), style: limb)
-        figure.stroke(Path { $0.move(to: CGPoint(x: 8, y: -5)); $0.addLine(to: CGPoint(x: 6, y: -13)); $0.addLine(to: CGPoint(x: 1, y: -18)) }, with: .color(dark), style: limb)
-        figure.stroke(Path { $0.move(to: CGPoint(x: 1, y: -18)); $0.addLine(to: CGPoint(x: 4, y: -31)) }, with: .color(dark), style: StrokeStyle(lineWidth: 6.5, lineCap: .round))
-        let sway = CGFloat(sin(t * 3)) * 2
-        figure.stroke(Path { $0.move(to: CGPoint(x: 4, y: -29)); $0.addLine(to: CGPoint(x: -8, y: -25 + sway)) }, with: .color(dark), style: StrokeStyle(lineWidth: 3.5, lineCap: .round))
-        figure.stroke(Path { $0.move(to: CGPoint(x: 4, y: -29)); $0.addLine(to: CGPoint(x: 16, y: -27 - sway)) }, with: .color(dark), style: StrokeStyle(lineWidth: 3.5, lineCap: .round))
-        figure.fill(Path(ellipseIn: CGRect(x: 0.5, y: -41, width: 9, height: 9)), with: .color(dark))
-    }
 }
 
 extension SystemRandomNumberGenerator {

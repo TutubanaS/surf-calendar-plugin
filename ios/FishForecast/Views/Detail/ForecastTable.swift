@@ -16,7 +16,8 @@ struct ForecastTable: View {
     /// Whether the table is drawn yet: until then it is its own height of empty room (see `PlaceDetail`).
     var live = true
     /// The day at the table's leading edge, while a hand moves the table: looking along it chooses the day.
-    var leading: ((ForecastDay) -> Void)?
+    /// `rested` is true once the hand is off and the table has stopped.
+    var leading: ((ForecastDay, _ rested: Bool) -> Void)?
     let pick: (Int) -> Void
 
     @Environment(\.palette) private var palette
@@ -51,7 +52,7 @@ struct ForecastTable: View {
                             } action: { across in
                                 guard across else { return }
                                 atEdge = day.id
-                                if byHand { leading?(day) }
+                                if byHand { leading?(day, false) }
                             }
                     }
                 }
@@ -63,7 +64,7 @@ struct ForecastTable: View {
             .onScrollPhaseChange { old, new in
                 // moved by a hand, not by a tap on the strip of days (that one is "animating")
                 byHand = new == .tracking || new == .interacting || new == .decelerating
-                if new == .idle, old != .animating, let day = atEdge.flatMap({ place.day($0) }) { leading?(day) }
+                if new == .idle, old != .animating, let day = atEdge.flatMap({ place.day($0) }) { leading?(day, true) }
             }
             .follows(jump, from: shown, with: proxy)
         }
@@ -165,7 +166,8 @@ private struct HourColumn: View, Equatable {
                 }
             }
             .opacity(gone && !selected ? 0.5 : 1)
-            .background(selected ? palette.ink.opacity(0.1) : .clear)
+            // an hour without daylight (or with the lifts closed) is a shade darker: shown, not scored
+            .background(selected ? palette.ink.opacity(0.1) : hour.isDay ? .clear : palette.chartNight)
             .overlay {
                 if selected { Rectangle().strokeBorder(palette.ink, lineWidth: 1.5) }
             }
@@ -188,7 +190,7 @@ private struct HourColumn: View, Equatable {
             switch cell.content {
             case .text(let text):
                 Text(verbatim: text)
-                    .font(.figure(.caption, weight: cell.dim ? .medium : .semibold))
+                    .font(.figure(.caption, weight: cell.weight ?? (cell.dim ? .medium : .semibold)))
                     .foregroundStyle(cell.band.map { $0 == .flat ? palette.muted : palette.onFill } ?? (cell.dim ? palette.muted : palette.ink))
             case .arrow(let bearing):
                 DirectionArrow()
@@ -238,6 +240,8 @@ enum TableRows {
         var dim = false
         /// Set for score cells: the fill of the band.
         var band: Band?
+        /// Set for score cells: the better the score, the heavier its number.
+        var weight: Font.Weight?
     }
 
     struct Row: Identifiable {
@@ -264,7 +268,7 @@ enum TableRows {
         let core = place.hours
         let score = Row(label: "Score") { i in
             // an hour in the dark (or with the lifts closed) is shown but not scored
-            core[i].isDay ? Cell(content: .text(Num.short(core[i].score)), band: Band(score: core[i].score, minScore: minScore))
+            core[i].isDay ? Cell(content: .text(Num.short(core[i].score)), band: Band(score: core[i].score, minScore: minScore), weight: .score(core[i].score))
                 : Cell(content: .text("–"), dim: true)
         }
         switch place.kind {

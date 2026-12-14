@@ -1,17 +1,20 @@
 import SwiftUI
 
-/// The first time the app is opened it asks what to show: which side, which places, and how far ahead the
-/// headline should look. Everything asked here can be changed later where it lives in the app.
+/// The tour of the app: on the first day, and again from the `i` of a home screen. It says what the app does
+/// (the score and its colours first, what is on a place's screen last) and asks, one thing a screen, how it
+/// should look, which side, which places, how far ahead the card looks and which place it is about.
+/// Everything asked here can be changed later where it lives in the app.
 struct OnboardingView: View {
     let done: () -> Void
 
     @Environment(ForecastStore.self) private var store
     @Environment(Router.self) private var router
     /// (`-onboardingStep 1` as a launch argument opens on a later step, for a screenshot.)
-    @State private var step = min(3, max(0, UserDefaults.standard.integer(forKey: "onboardingStep")))
+    @State private var step = min(6, max(0, UserDefaults.standard.integer(forKey: "onboardingStep")))
     /// The sides the reader rides.
     @State private var sides: Set<World> = [.surf]
     @State private var search = ""
+    @AppStorage("theme") private var theme = "system"
     /// Choosing which one place the card is always about.
     @State private var choosing = false
     /// The countries picked, each as "side code".
@@ -21,17 +24,20 @@ struct OnboardingView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("Step \(step + 1) of 4")
+            Text("\(step + 1) of 7")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(palette.muted)
                 .padding(.horizontal, 24)
                 .padding(.top, 24)
             Group {
                 switch step {
-                case 0: ride
-                case 1: places
-                case 2: ahead
-                default: about
+                case 0: welcome
+                case 1: look
+                case 2: ride
+                case 3: places
+                case 4: ahead
+                case 5: about
+                default: inside
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -43,8 +49,8 @@ struct OnboardingView: View {
                     arrow("chevron.left", "Back") { withAnimation(.snappy(duration: 0.25)) { step -= 1 } }
                 }
                 Spacer()
-                arrow(step == 3 ? "checkmark" : "arrow.right", step == 3 ? "Show me the forecast" : "Next") {
-                    if step < 3 {
+                arrow(step == 6 ? "checkmark" : "arrow.right", step == 6 ? "Show me the forecast" : "Next") {
+                    if step < 6 {
                         withAnimation(.snappy(duration: 0.25)) { step += 1 }
                     } else {
                         // "the best there is" is the answer shown as chosen: it is the answer unless another was tapped
@@ -60,6 +66,7 @@ struct OnboardingView: View {
         .background(palette.ground.ignoresSafeArea())
         .tint(palette.tint)
         .environment(\.palette, palette)
+        .onAppear { sides = [router.lastWorld] }
     }
 
     private func arrow(_ symbol: String, _ label: String, action: @escaping () -> Void) -> some View {
@@ -90,11 +97,105 @@ struct OnboardingView: View {
         .padding(.bottom, 18)
     }
 
+    // MARK: what the app is
+
+    /// One thing the app does, with a picture word for it.
+    private func point(_ symbol: String, _ name: String, _ more: String, tint: Color? = nil) -> some View {
+        HStack(alignment: .top, spacing: 14) {
+            Image(systemName: symbol)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(tint ?? palette.ink)
+                .frame(width: 40, height: 40)
+                .background((tint ?? palette.ink).opacity(0.1), in: .circle)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(name).font(.headline).foregroundStyle(palette.ink)
+                Text(more).font(.subheadline).foregroundStyle(palette.muted).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// A score as the app shows it, with what it means.
+    private func sample(_ score: Double, _ word: String) -> some View {
+        VStack(spacing: 2) {
+            Text(verbatim: Num.short(score))
+                .font(.figure(.largeTitle, weight: .score(score)))
+                .foregroundStyle(palette.band(Band(score: score, minScore: 5)))
+            Text(word)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(palette.muted)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 14)
+        .background(palette.surface, in: .rect(cornerRadius: 20, style: .continuous))
+    }
+
+    private var welcome: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                title("Know when it is worth the trip.", "Fish Forecast reads the forecast for surf spots and ski resorts hour by hour, and gives every hour a score from 0 to 10.")
+                HStack(spacing: 10) {
+                    sample(3, "Another day")
+                    sample(6.5, "Good")
+                    sample(8.5, "The best")
+                }
+                .padding(.horizontal, 24)
+                .padding(.bottom, 22)
+                VStack(spacing: 18) {
+                    point("sparkles", "Orange is the best there is", "A score of 8 or more. Wherever you see orange, it is worth a look.", tint: palette.band(.fire))
+                    point("clock.badge.checkmark", "Good hours in a row are a window", "Windows are what the app looks for at your places, and what it can put in your calendar.")
+                    point("arrow.triangle.2.circlepath", "Fresh every three hours", "From five wave models and the best local weather model, for every place.")
+                }
+                .padding(.horizontal, 24)
+            }
+        }
+        .scrollBounceBehavior(.basedOnSize)
+    }
+
+    // MARK: what is on a place's screen
+
+    private var inside: some View {
+        let ski = sides == [.ski]
+        return ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                title("Open a place and the whole day is there.", "From top to bottom:")
+                VStack(spacing: 16) {
+                    point("calendar.day.timeline.left", "The days, as a wheel", "Turn it, swipe the charts or swipe the screen itself: everything goes to that day together.")
+                    point("text.quote", "The day in words", "What it will be like, in a sentence you can act on.")
+                    point("video.fill", "The live camera", "Where its owner offers one, it plays right there.")
+                    point(ski ? "skis.fill" : "surfboard.fill", "What to take", ski ? "Skis or board, goggles and layers for the day. List your own under My gear and it names them."
+                          : "Board, wetsuit and wax for the day. List your own under My gear and it names them.")
+                    point("wind", ski ? "On the mountain" : "Wind and swell", "On a map, with a dot for each: green is good, blue-grey so-so, red not today.", tint: Signal.good)
+                    point("tablecells", "Hour by hour", "As a table or as charts. Hold a finger on a chart to move along the hours.")
+                    point("calendar.badge.plus", "In your calendar", "A place's windows as events that keep themselves up to date.")
+                    point("hand.tap.fill", "Hold a finger down", "On the card at the top, on a place or on one of your lists: there is more under it.")
+                }
+                .padding(.horizontal, 24)
+                .padding(.bottom, 8)
+            }
+        }
+        .scrollBounceBehavior(.basedOnSize)
+    }
+
+    // MARK: how it looks
+
+    private var look: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            title("How should it look?", "You can change it any time from the button at the top of a home screen.")
+            VStack(spacing: 12) {
+                option("Light", "The pale page, day and night", "sun.max.fill", on: theme == "light") { theme = "light" }
+                option("Dark", "The deep sea, day and night", "moon.fill", on: theme == "dark") { theme = "dark" }
+                option("Like my phone", "Light or dark with the phone's own setting", "circle.lefthalf.filled", on: theme == "system") { theme = "system" }
+            }
+            .padding(.horizontal, 24)
+        }
+    }
+
     // MARK: which side
 
     private var ride: some View {
         VStack(alignment: .leading, spacing: 0) {
-            title("What do you ride?", "The app opens on that side. The other one stays a tap away.")
+            title("What do you ride?", "The app has two sides, each on its own tab: surf spots and ski resorts. It opens on yours.")
             VStack(spacing: 12) {
                 choice("Waves", "Surf spots, with the hours worth paddling out", "water.waves", [.surf])
                 choice("Snow", "Ski resorts, with the days worth the lift pass", "mountain.2.fill", [.ski])
@@ -147,7 +248,7 @@ struct OnboardingView: View {
         }
         .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
         return VStack(alignment: .leading, spacing: 0) {
-            title("Which are yours?", "Pick the countries you go to, then star your places there.")
+            title("Which are yours?", "Starred places become your own list: the card at the top and the first list are about them. Pick the countries you go to, then star your places there.")
             if worlds.allSatisfy({ store.dataset($0) == nil }) {
                 ProgressView("Reading the forecast")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -258,7 +359,7 @@ struct OnboardingView: View {
         func set(_ value: String) { for world in worlds { store.setLead(value, for: world) } }
         return ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                title("Which place should that card be about?", "You can change it later from the card itself.")
+                title("Which place should that card be about?", "It names the next time worth going, with a small drawing of the days ahead. Hold a finger on it to change this later.")
                 VStack(spacing: 12) {
                     option("The best there is", "The best window at your places in that time", "trophy.fill", on: !choosing && (lead == "best" || lead == "soonest")) {
                         choosing = false

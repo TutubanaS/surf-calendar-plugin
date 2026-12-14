@@ -22,6 +22,11 @@ struct PlaceScreen: View {
     }
 }
 
+/// An hour whose score is to be explained.
+private struct StoryHour: Identifiable {
+    let id: Int
+}
+
 private struct PlaceDetail: View {
     let place: Place
     let data: Dataset
@@ -37,6 +42,10 @@ private struct PlaceDetail: View {
     @State private var pickedHour: Int?
     /// Where the strip of days and the charts are scrolled to, as one number they are both placed from.
     @State private var track: DayTrack
+    /// The day in the middle of the strip while the days are moving. The chosen day (`selectedDay`), and with
+    /// it everything under the day card, follows when they come to rest: redrawing the screen in the middle
+    /// of a swipe made the swipe stumble.
+    @State private var marker: DayMarker
     /// The day the table was last asked to show.
     @State private var jump: DayJump
     @State private var guide: Guide?
@@ -45,6 +54,10 @@ private struct PlaceDetail: View {
     @State private var cameraOn = false
     /// Whether the "what to take" screen is up.
     @State private var showsGear = false
+    /// Whether the sum behind the hour's score is being played.
+    /// The hour whose sum is being played. The hour travels with the sheet itself: set beside a flag, the
+    /// sheet opened on the hour of the time before.
+    @State private var story: StoryHour?
     /// Whether the parts below the first screenful are on screen yet: the map, and the table or the charts.
     /// They are the expensive ones to make, and nobody sees them while the place slides in. Made with the
     /// rest, they held the slide back by a few tenths of a second; they are made a moment after it has begun,
@@ -60,6 +73,7 @@ private struct PlaceDetail: View {
         _selectedDay = State(initialValue: day == nil ? nil : first.id)
         _jump = State(initialValue: DayJump(day: first.id))
         _track = State(initialValue: DayTrack(count: place.days.count, index: place.days.firstIndex(of: first) ?? 0))
+        _marker = State(initialValue: DayMarker(place.days.firstIndex(of: first) ?? 0))
     }
 
     private var now: Date { store.now }
@@ -85,10 +99,26 @@ private struct PlaceDetail: View {
                 // charts stay where they are while the day changes. Only the camera differs, between today
                 // and any other day, and it waits with that until it is in view.
                 VStack(alignment: .leading, spacing: 26) {
-                    SceneCard(say: say, room: says, track: track)
+                    SceneCard(say: say, room: says, track: track, marker: marker,
+                              scores: place.days.map { place.hours[place.bestHour(of: $0)].score }, minScore: data.minScore) {
+                        // the sum behind the best hour of the day on the card; where there is none to tell, the card about scores
+                        let shown = place.days.indices.contains(marker.index) ? place.days[marker.index] : day
+                        let best = place.bestHour(of: shown)
+                        if sum(at: best) != nil {
+                            story = StoryHour(id: best)
+                        } else {
+                            show(.score)
+                        }
+                    }
                         .gesture(swipe)
                         .padding(.horizontal, 16)
                         .traced("scene")
+
+                    // words about this place from the repository (`docs/app.json`): the same on every day
+                    ForEach(store.notes(for: place)) { note in
+                        NoteCard(note: note)
+                            .padding(.horizontal, 16)
+                    }
 
                     CameraCard(place: place, day: day, now: now, site: URL(string: data.feedBase),
                                later: store.gear?.later ?? GearEngine.spareLater,
@@ -112,11 +142,22 @@ private struct PlaceDetail: View {
                     VStack(alignment: .leading, spacing: 18) {
                         WindMap(place: place, hour: hour, live: settled)
                         FactsView(report: HourFacts.report(place, hour: hour, suit: store.suit), room: store.factsRoom(place),
-                                  minScore: data.minScore, info: show)
+                                  minScore: data.minScore, info: show,
+                                  // a tap on the line with this hour's score plays the sum of this very hour
+                                  explain: sum(at: hour) == nil ? nil : { story = StoryHour(id: hour) })
                     }
                     .gesture(swipe)
                     .padding(.horizontal, 16)
                     .traced("map")
+                    .sheet(item: $story) { asked in
+                        let hour = place.hours.indices.contains(asked.id) ? asked.id : hour
+                        if let story = sum(at: hour) {
+                            ScoreStoryView(story: story, place: place,
+                                           when: "\(place.clock.dayName(place.hours[hour].time, now: now, lower: true)) at \(place.clock.hhmm(place.hours[hour].time))",
+                                           minScore: data.minScore)
+                                .environment(\.palette, palette)
+                        }
+                    }
                     .id("map")
 
                     timeline(day: day, hour: hour)
@@ -135,7 +176,7 @@ private struct PlaceDetail: View {
             }
             .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y } action: { _, y in Trace.log("page y=\(Trace.n(y))") }
             .safeAreaBar(edge: .top) {
-                DayBar(place: place, minScore: data.minScore, now: now, selected: day.id, track: track,
+                DayBar(place: place, minScore: data.minScore, now: now, marker: marker, track: track,
                        tap: { go(to: $0) }, pass: passed)
             }
             .onAppear { apply(router.launch, proxy) }
@@ -156,13 +197,25 @@ private struct PlaceDetail: View {
         }
         .sensoryFeedback(.selection, trigger: pickedHour)
         .onChange(of: data.generated) { pickedHour = nil }      // hours are counted from the start of one forecast
-        .onChange(of: place.days.map(\.id)) {
-            // a newer forecast has other days: the rows are put back on the chosen one, without a move
-            track.reset(count: place.days.count, index: place.days.firstIndex(of: self.day) ?? 0)
+        .onChange(of: place.days.map(\.id), initial: true) { old, new in
+            if old != new {
+                // a newer forecast has other days: the rows are put back on the chosen one, without a move
+                track.reset(count: place.days.count, index: place.days.firstIndex(of: self.day) ?? 0)
+                marker.index = place.days.firstIndex(of: self.day) ?? 0
+            }
+            // when the days come to rest, the screen turns to the day they rest on
+            let days = place.days
+            track.rested = { index in
+                guard !track.held, days.indices.contains(index) else { return }
+                let quiet = track.quiet
+                track.quiet = false
+                commit(days[index], moveTable: !quiet)
+            }
         }
         .onChange(of: day.id) {
             Trace.log("day \(day.id - place.clock.dayNumber(now))")
             // a day chosen by something that is not a row (an hour of the table, midnight): the rows go there
+            marker.index = index
             if track.middle != index { track.go(to: index, animated: !reduceMotion) }
         }
         .onDisappear { track.stop() }
@@ -182,20 +235,37 @@ private struct PlaceDetail: View {
     }
 
     /// A day that was tapped, or asked for by a link or by the camera's way back to today. The strip, the
-    /// charts and the table all set off for it at once.
+    /// charts and the table all set off for it at once; the rest of the screen turns to it when they arrive.
     private func go(to picked: ForecastDay) {
         Trace.log("go \(picked.id - place.clock.dayNumber(now))")
-        choose(picked)
-        track.go(to: place.days.firstIndex(of: picked) ?? 0, animated: !reduceMotion)
+        let index = place.days.firstIndex(of: picked) ?? 0
+        marker.index = index
         jump = DayJump(day: picked.id, count: jump.count + 1)
+        track.go(to: index, animated: !reduceMotion)
     }
 
-    /// Another day came to the middle of the strip under a finger, on the strip or on the charts. The rows are
-    /// already there; the rest of the screen follows. The table waits until the strip has come to rest.
+    /// Another day came to the middle of the strip under a finger, on the strip, on the charts or on the
+    /// screen. Only the strip and the day card follow at once.
     private func passed(_ picked: ForecastDay, rested: Bool) {
         Trace.log("passed \(picked.id - place.clock.dayNumber(now)) rested=\(rested)")
+        marker.index = place.days.firstIndex(of: picked) ?? marker.index
+    }
+
+    /// The days have come to rest: now the whole screen is about that day.
+    private func commit(_ picked: ForecastDay, moveTable: Bool) {
+        Trace.log("commit \(picked.id - place.clock.dayNumber(now))")
         choose(picked)
-        if rested, jump.day != picked.id { jump = DayJump(day: picked.id, count: jump.count + 1) }
+        if moveTable, jump.day != picked.id { jump = DayJump(day: picked.id, count: jump.count + 1) }
+    }
+
+    /// The table was dragged so that another day lies at its leading edge. The strip turns to it; the
+    /// screen follows once the hand is off the table, and the table stays where the hand left it.
+    private func read(_ picked: ForecastDay, rested: Bool) {
+        let index = place.days.firstIndex(of: picked) ?? 0
+        marker.index = index
+        track.held = !rested
+        track.quiet = true
+        track.go(to: index, animated: !reduceMotion)
     }
 
     private func choose(_ picked: ForecastDay) {
@@ -214,6 +284,16 @@ private struct PlaceDetail: View {
         show(key, note: nil)
     }
 
+    /// The sum behind an hour's score, on either side; nil where there is none to tell (an hour in the dark
+    /// or with the lifts closed, a data file without the tables).
+    private func sum(at hour: Int) -> ScoreStory? {
+        guard place.hours.indices.contains(hour) else { return nil }
+        switch place.kind {
+        case .surf(let info): return ScoreStory.surf(info, hour: info.hours[hour], core: place.hours[hour])
+        case .ski(let info): return ScoreStory.ski(info, hour: info.hours[hour], core: place.hours[hour])
+        }
+    }
+
     /// `note` is the short line a chart used to carry under its title: it is read here now.
     private func show(_ key: Guide.Key, note: String?) {
         var card = Guides.guide(key, place: place, data: data)
@@ -223,13 +303,28 @@ private struct PlaceDetail: View {
             card.read.append(place.world == .ski
                 ? "How a score comes about: it starts from the new snow and the snow on the ground, then the weather, the wind on the lifts and the cold add to it or take from it. Rain or closed lifts keep it low."
                 : "How a score comes about: it starts from the size of the waves at the beach, then the time between waves, the direction of the swell and the wind add to it or take from it. A flat sea, blown-out chop or waves far too big keep it low.")
-            card.read.append("The colour of a score: orange is the best there is, 8 and up. From 6.5 it has the strong colour of this side, from \(from) (where the calendar starts) the calm one, and below that it is grey. Orange never means anything but the best.")
+            // home water or the home mountain, where this place has it
+            let home: (points: Double, why: String?) = {
+                switch place.kind {
+                case .surf(let info): (info.bias, info.biasWhy)
+                case .ski(let info): (info.bias, info.biasWhy)
+                }
+            }()
+            if home.points != 0 {
+                let sign = home.points > 0 ? "+" : "−"
+                card.read.append("\(place.world == .ski ? "Home mountain" : "Home water"): \(sign)\(Num.short(abs(home.points))) on every score here. "
+                                 + (home.why.flatMap { $0.isEmpty ? nil : $0 } ?? "A place is rated against what it gets."))
+            }
+            let best = place.world == .ski ? "pink" : "orange"
+            card.read.append("The colour of a score: \(best) is the best there is, 8 and up. From 6.5 it has the strong colour of this side, from \(from) (where the calendar starts) the calm one, and below that it is grey. \(best.capitalized) never means anything but the best. From 5 up a score is also set heavier with every point.")
         }
         if key == .table {
             card.read.append(place.world == .ski
                 ? "The table runs hour by hour from two hours before the lifts open to two hours after they close: the time you are on the way up or down. Only lift hours have a score."
                 : "The table runs hour by hour from two hours before first light to two hours after dark: the time you are on the way, in the water or packing up. Only daylight hours have a score.")
-            card.read.append("After the first five days the forecast itself is in steps of three hours, so the table is too.")
+            card.read.append(place.world == .ski
+                ? "The columns a shade darker are hours with the lifts closed: there to see what the morning starts from and the evening ends in."
+                : "The columns a shade darker are hours without daylight: there to see what you paddle out into at first light and come in from at dusk.")
         }
         if key == .wind, note == nil {
             card.read.append("The dots: green is good for the day, blue-grey is so-so, red is bad. A faint dot is a number that is neither, like the water or the tide.")
@@ -251,6 +346,10 @@ private struct PlaceDetail: View {
             try? await Task.sleep(for: .milliseconds(350))
             if let offset = launch.day, let wanted = place.day(place.clock.dayNumber(now) + offset) { go(to: wanted) }
             if let section = launch.section { proxy.scrollTo(section, anchor: .top) }
+            if launch.story == true {
+                let best = place.bestHour(of: launch.day.flatMap { place.day(place.clock.dayNumber(now) + $0) } ?? day)
+                if sum(at: best) != nil { story = StoryHour(id: best) }
+            }
         }
     }
 
@@ -275,7 +374,7 @@ private struct PlaceDetail: View {
                                pass: passed, pick: pick(hour:), info: { show($0, note: $1) })
             } else {
                 ForecastTable(place: place, stamp: data.generated, minScore: data.minScore, now: now, selectedHour: hour, shown: day.id, jump: jump,
-                              live: settled, leading: { choose($0) }, pick: pick(hour:))
+                              live: settled, leading: read, pick: pick(hour:))
             }
         }
     }

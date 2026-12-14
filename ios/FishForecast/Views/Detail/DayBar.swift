@@ -10,8 +10,8 @@ struct DayBar: View {
     let place: Place
     let minScore: Double
     let now: Date
-    /// The chosen day.
-    let selected: Int
+    /// The day in the middle right now. Read here, so that a day passing redraws the strip and nothing else.
+    let marker: DayMarker
     let track: DayTrack
     /// A day was tapped.
     let tap: (ForecastDay) -> Void
@@ -20,6 +20,11 @@ struct DayBar: View {
 
     @Environment(\.palette) private var palette
     @ScaledMetric(relativeTo: .caption2) private var chipWidth: CGFloat = 60
+
+    /// The day in the middle, by its id.
+    private var selected: Int {
+        place.days.indices.contains(marker.index) ? place.days[marker.index].id : place.days.first?.id ?? 0
+    }
 
     var body: some View {
         // what each day shows is worked out here, when the day or the forecast changes; the wheel below is
@@ -63,10 +68,10 @@ struct DayBar: View {
         .padding(.horizontal, 16)
         .padding(.top, 2)
         .padding(.bottom, 8)
-        .sensoryFeedback(.selection, trigger: selected)
+        .sensoryFeedback(.selection, trigger: marker.index)       // a tick for every day that passes
     }
 
-    private var selectedIndex: Int { place.days.firstIndex { $0.id == selected } ?? 0 }
+    private var selectedIndex: Int { marker.index }
     private var todayIndex: Int { place.days.firstIndex { $0.id == place.clock.dayNumber(now) } ?? 0 }
 
     private var chips: [DayChip.Model] {
@@ -194,7 +199,7 @@ private struct DayChip: View, Equatable {
                     .font(.caption2.weight(model.isToday ? .bold : .medium))
                     .foregroundStyle(palette.ink)
                 Text(verbatim: Num.short(model.best))
-                    .font(.figure(.callout))
+                    .font(.figure(.callout, weight: .score(model.best)))
                     .foregroundStyle(palette.band(Band(score: model.best, minScore: model.minScore)))
             }
             .lineLimit(1)

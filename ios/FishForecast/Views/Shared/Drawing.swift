@@ -46,7 +46,7 @@ struct ScoreText: View {
 
     var body: some View {
         Text(verbatim: Num.short(score))
-            .font(.figure(style))
+            .font(.figure(style, weight: .score(score)))
             .foregroundStyle(palette.band(Band(score: score, minScore: minScore)))
     }
 }

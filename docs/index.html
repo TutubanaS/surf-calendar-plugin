@@ -1066,6 +1066,14 @@ try {
 { const want = readHash().src; if (canSource && SOURCES.some(x => x[0] === want)) source = want; }     // #src=<model>, for checks and links
 const stepPts = (table, x) => { for (const row of table) if (row[0] == null || x < row[0]) return row[1]; return 0; };
 // the same rules as score_hour() in surfwindows.py, driven by the tables in data.js; change both together
+// Home water, or the home mountain: why this place's scores get the points they get (or none), in the reader's
+// language when the data has it. `bias_why` in spots.json and resorts.json, one sentence per language.
+function homeWhy(s) {
+  const w = s.bias_why;
+  if (!w) return '';
+  const text = typeof w === 'string' ? w : w[(navigator.language || 'en').slice(0, 2)] || w.en || '';
+  return text ? ' ' + text : '';
+}
 function scoreHour(h, s) {
   const P = D.profiles[s.profile] || D.profiles.windswell, t = h.wt, w = h.wsx;
   const hgt = h.sf;                                               // what breaks at the beach
@@ -1077,8 +1085,10 @@ function scoreHour(h, s) {
   else if (rel <= 110) { kind = 'cross'; pts += w < 8 ? 1.5 : w < 14 ? 0 : -2; }
   else { kind = 'onshore'; pts += w < 6 ? 1 : w < 12 ? -1 : w < 18 ? -2.5 : -4; }
   if (w < 5) kind = 'glassy';
+  const B = s.bias || 0;                                          // home water: what this coast is judged by
+  pts += B;
   if (hgt < P.flat) pts = Math.min(pts, 1);
-  if (t < P.chop_t && hgt < P.chop_h) pts = Math.min(pts, 2);
+  if (t < P.chop_t && hgt < P.chop_h) pts = Math.min(pts, 2 + B);
   if (!s.rt && angDiff(h.wd, s.from) > 100) pts = Math.min(pts, 1);      // a coast table says so itself
   if (P.mild && hgt < P.mild) pts = Math.min(pts, 5);
   if (P.too_big && hgt >= P.too_big) pts = Math.min(pts, 3);
@@ -1945,6 +1955,7 @@ function renderDetail() {
   const after = mapHTML(s)
     + viewbarHTML(s) + (view === 'table' ? tableHTML(s) : chartsHTML(s, day) + hourlyHTML(s, day))
     + `<footer><p>Times are local to the spot (${esc(tz.split('/').pop().replace(/_/g, ' '))}). Beyond about 3 days the forecast is rough.</p>`
+    + (homeWhy(s) ? `<p>${esc(homeWhy(s).trim())}</p>` : '')       // why this place's scores get the points they get
     + (s.ski ? `<p>Forecast data from <a href="https://open-meteo.com">Open-Meteo</a>, for ${s.elev} m, two thirds of the way up the lifts. Snow on the ground is an estimate from the weather model, not the resort's snow report.</p>`
       : '<p>Forecast data from <a href="https://open-meteo.com">Open-Meteo</a>: waves are the median of five wave models, wind and weather come from the best local model.</p>')
     + '</footer>';

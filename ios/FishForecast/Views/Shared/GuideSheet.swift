@@ -3,6 +3,8 @@ import SwiftUI
 /// One of the explanations behind an info button, as a sheet.
 struct GuideSheet: View {
     let guide: Guide
+    /// Starts the tour of the app again, where the card is the one about the whole app.
+    var tour: (() -> Void)?
     @Environment(\.palette) private var palette
     @Environment(\.dismiss) private var dismiss
 
@@ -17,6 +19,28 @@ struct GuideSheet: View {
                         Text(guide.tag)
                             .font(.body)
                             .foregroundStyle(palette.muted)
+                    }
+                    if let tour {
+                        Button(action: tour) {
+                            HStack(spacing: 12) {
+                                Image(systemName: "play.circle.fill")
+                                    .font(.title2)
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text("Take me through it").font(.headline)
+                                    Text("The tour from the first day: what the app does, and your choices")
+                                        .font(.footnote)
+                                        .foregroundStyle(palette.muted)
+                                        .multilineTextAlignment(.leading)
+                                }
+                                Spacer(minLength: 8)
+                                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(palette.muted)
+                            }
+                            .foregroundStyle(palette.ink)
+                            .padding(14)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .glassEffect(.regular.tint(palette.tint.opacity(0.22)).interactive(), in: .rect(cornerRadius: 20, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
                     }
                     if !guide.steps.isEmpty {
                         VStack(alignment: .leading, spacing: 14) {

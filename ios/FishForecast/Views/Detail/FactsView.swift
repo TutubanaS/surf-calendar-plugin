@@ -8,6 +8,8 @@ struct FactsView: View {
     var room: [FactRoom] = []
     let minScore: Double
     let info: (Guide.Key) -> Void
+    /// A tap on the line with the score: how this hour's score came about.
+    var explain: (() -> Void)?
     @Environment(\.palette) private var palette
 
     var body: some View {
@@ -53,12 +55,31 @@ struct FactsView: View {
                         .foregroundStyle(palette.ink)
                     }
                     .accessibilityElement(children: .combine)
+                    .modifier(Explains(action: fact.label == "Score" ? explain : nil))
                 }
             }
         }
         // exactly as wide as the room given: a line that wraps a hair wider than that must not widen the
         // whole screen by a pixel, which is what moved everything sideways from one day to the next
         .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// The line with the score answers a tap with the sum behind it; the others are left as they are, so a
+    /// drag across them still turns the days.
+    private struct Explains: ViewModifier {
+        let action: (() -> Void)?
+
+        func body(content: Content) -> some View {
+            if let action {
+                content
+                    .contentShape(.rect)
+                    .onTapGesture(perform: action)
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityHint("Shows how the score comes about")
+            } else {
+                content
+            }
+        }
     }
 
     /// The numbers, then the explanation in a quieter voice.

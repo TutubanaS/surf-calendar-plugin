@@ -129,6 +129,9 @@ struct SurfProfile: Sendable, Hashable {
     /// The period the sizes are written for: 8 s on a wind-swell coast, 12 s on an ocean coast.
     /// Missing in a data file from before sizes were measured at the beach.
     var referencePeriod: Double?
+    /// The steps the score is built from (`PROFILES` in `surfwindows.py`): rows of a limit and its points.
+    var sizeSteps: [[Double?]] = []
+    var periodSteps: [[Double?]] = []
 }
 
 struct SurfInfo: Sendable {
@@ -147,6 +150,9 @@ struct SurfInfo: Sendable {
     /// Whether the data carries the range between the wave models.
     let hasBand: Bool
     let hours: [SurfHour]
+    /// Home water (`bias` in `config.json`): points every score here got for the coast it is, and why.
+    var bias: Double = 0
+    var biasWhy: String?
 
     /// Share of a swell that gets in, by the direction it comes from: `reach()` of the page,
     /// `swell_reach()` of `surfwindows.py`.
@@ -226,6 +232,31 @@ struct SkiInfo: Sendable {
     /// The height the weather is for: two thirds of the way up the lifts.
     let elevation: Int
     let hours: [SkiHour]
+    /// Home mountain (`ski_bias` in `config.json`): points every score here got for the range it is, and why.
+    var bias: Double = 0
+    var biasWhy: String?
+    /// The tables the scores were made with; nil when the data file came without them.
+    var rules: SkiRules?
+}
+
+/// The tables of the ski score: `SKI` in `surfwindows.py`, `rules` in `ski.js`. Steps are "up to this much,
+/// these points", the last without a limit.
+struct SkiRules: Sendable, Equatable {
+    /// Snow on the ground in cm, new snow of the last day in cm, mean wind in km/h.
+    var base: [[Double?]]
+    var fresh: [[Double?]]
+    var wind: [[Double?]]
+    /// Points by sky: clear, partly, overcast, snow, fog.
+    var sky: [String: Double]
+    /// Centimetres on the ground below which the mountain counts as all but bare.
+    var thin = 10.0
+    /// Centimetres of new snow that make a powder day.
+    var powder = 10.0
+    /// Gusts in km/h at which the upper lifts usually stop, and at which most do.
+    var gustHold = 70.0
+    var gustStop = 90.0
+    /// Visibility in metres below which it is fog.
+    var fogBelow = 1_000.0
 }
 
 /// A surf spot or a ski resort with its forecast. Immutable: a refresh builds new ones.

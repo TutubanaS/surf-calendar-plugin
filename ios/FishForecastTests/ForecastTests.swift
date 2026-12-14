@@ -400,6 +400,84 @@ struct ShortcutTests {
         }
     }
 
+    /// The repository can ask for a newer app: versions compare number by number.
+    @Test func knowsAnOlderVersion() throws {
+        let asked = try JSONDecoder().decode(AppRequirement.self, from: Data(#"{"minimum": "1.10", "message": "", "url": ""}"#.utf8))
+        #expect(asked.outdates("1.9") && asked.outdates("1.0") && asked.outdates("0.99"))
+        #expect(!asked.outdates("1.10") && !asked.outdates("1.10.1") && !asked.outdates("2.0"))
+        #expect(!AppRequirement(minimum: nil).outdates("1.0") && !AppRequirement(minimum: "").outdates("1.0"))
+        #expect(AppRequirement(minimum: "1.0.1").outdates("1.0") && !AppRequirement(minimum: "1.0").outdates("1.0"))
+    }
+
+    /// The sum the app plays out for an hour's score is the forecast's own score, for every scored hour of the
+    /// fixture's spots.
+    @Test func theScoreStoryAddsUpToTheScore() throws {
+        var told = 0, agreed = 0
+        for place in try Fixtures.dataset(.surf).places {
+            guard case .surf(let info) = place.kind else { continue }
+            for index in place.hours.indices where place.hours[index].isDay {
+                guard let story = ScoreStory.surf(info, hour: info.hours[index], core: place.hours[index]) else { continue }
+                told += 1
+                if story.agrees { agreed += 1 }
+            }
+        }
+        #expect(told > 100)
+        // not all: one spot of the fixture is an entry carried over from an older run, without its sizes at the
+        // beach. A reading that sits on a limit of the tables is taken a hair under it where that makes the sum
+        // come out (the file rounds; `ScoreStory.settled`): without that, one hour in sixteen disagreed
+        #expect(Double(agreed) >= Double(told) * 0.97, "\(agreed) of \(told) sums agree with the forecast's score")
+    }
+
+    /// The same on the mountain: `score_ski()` retold from the tables in `ski.js`, for every lift hour of the
+    /// fixture's resorts.
+    @Test func theSkiScoreStoryAddsUpToTheScore() throws {
+        var told = 0, agreed = 0
+        for place in try Fixtures.dataset(.ski).places {
+            guard case .ski(let info) = place.kind else { continue }
+            #expect(info.rules != nil, "the ski file's tables are read")
+            for index in place.hours.indices where place.hours[index].isDay {
+                guard let story = ScoreStory.ski(info, hour: info.hours[index], core: place.hours[index]) else { continue }
+                told += 1
+                if story.agrees { agreed += 1 }
+                // a ceiling is only told where it brought the sum down
+                for step in story.steps { if let cap = step.cap, let from = step.from { #expect(from > cap) } }
+            }
+        }
+        #expect(told > 100)
+        #expect(Double(agreed) >= Double(told) * 0.97, "\(agreed) of \(told) sums agree with the forecast's score")
+    }
+
+    /// A ceiling that is told brings the sum down, and says from where: one the sum is already under is left out.
+    @Test func aCeilingIsToldOnlyWhereItHolds() throws {
+        var held = 0
+        for place in try Fixtures.dataset(.surf).places {
+            guard case .surf(let info) = place.kind else { continue }
+            for index in place.hours.indices where place.hours[index].isDay {
+                guard let story = ScoreStory.surf(info, hour: info.hours[index], core: place.hours[index]) else { continue }
+                for step in story.steps {
+                    guard let cap = step.cap else { continue }
+                    held += 1
+                    #expect(step.from.map { $0 > cap } == true)
+                    #expect(step.points == nil)
+                }
+            }
+        }
+        #expect(held > 0)
+    }
+
+    /// Notes come with the same file: for a place or for everyone, and between two days when it says so.
+    @Test func readsTheNotes() throws {
+        let file = #"{"minimum": "1.0", "notes": [{"place": "kartalkaya", "kind": "memory", "title": "In memory", "text": "…"}, {"title": "Hello", "from": "2026-12-01", "until": "2026-12-31"}, {"place": "x"}]}"#
+        let asked = try JSONDecoder().decode(AppRequirement.self, from: Data(file.utf8))
+        let notes = try #require(asked.notes)
+        #expect(notes.count == 3 && notes[0].isMemory && notes[0].place == "kartalkaya" && !notes[1].isMemory)
+        let inside = ISO8601DateFormatter().date(from: "2026-12-14T10:00:00Z")!, after = ISO8601DateFormatter().date(from: "2027-01-02T10:00:00Z")!
+        #expect(notes[0].shows(on: inside) && notes[0].shows(on: after))
+        #expect(notes[1].shows(on: inside) && !notes[1].shows(on: after))
+        #expect(!notes[2].shows(on: inside))        // nothing to say
+        #expect(try JSONDecoder().decode(AppRequirement.self, from: Data(#"{"minimum": "1.0"}"#.utf8)).notes == nil)
+    }
+
     /// One decimal as digits must read exactly like the format string it replaced.
     @Test func numbersReadTheSame() {
         var x = -30.0

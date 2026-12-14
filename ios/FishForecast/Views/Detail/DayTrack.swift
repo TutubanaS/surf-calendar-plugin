@@ -51,6 +51,13 @@ final class DayTrack: NSObject {
     private var anchor: CGFloat = 0
     private var glide: Glide?
     private var speed: CGFloat = 0
+    /// The rows have come to rest on a day. This is the moment for work that would make a moving row
+    /// stumble: redrawing the rest of the screen for the new day waits for it.
+    var rested: ((Int) -> Void)?
+    /// Something that is not a row is still being moved by hand (the table): rest is not yet the end of it.
+    var held = false
+    /// The day was chosen by reading along the table: the table stays where the hand left it.
+    var quiet = false
     /// The speed of the row under the finger, in days a second, and when it last reported.
     private var hand: CGFloat = 0
     private var sampled: CFTimeInterval?
@@ -131,6 +138,7 @@ final class DayTrack: NSObject {
                 go(to: rest)             // held between two days and let go: on to the nearer one
             } else {
                 place(CGFloat(rest), except: row)
+                rested?(rest)
             }
             return rest
         default:
@@ -219,6 +227,7 @@ final class DayTrack: NSObject {
         guard animated, abs(progress - target) > 0.0005 else {
             stop()
             place(target)
+            rested?(Int(target))
             return
         }
         Trace.log("track go \(Int(target)) from=\(String(format: "%.3f", progress))")
@@ -263,6 +272,7 @@ final class DayTrack: NSObject {
         if abs(now.value - glide.target) < 0.0005, abs(now.speed) < 0.02 {
             stop()
             place(glide.target)
+            rested?(Int(glide.target))
         } else {
             speed = now.speed
             place(now.value)
@@ -321,6 +331,17 @@ final class DayTrack: NSObject {
             return (target + (from + lead * t) * fade, (lead - pull * (from + lead * t)) * fade)
         }
     }
+}
+
+/// The day in the middle of the strip right now, while the rows may still be moving. Only what must follow
+/// at once reads it (the strip's own marks and tick, the day card): a view that reads it is redrawn when it
+/// changes, and the screen as a whole is not. The screen's chosen day follows when the rows rest.
+@MainActor
+@Observable
+final class DayMarker {
+    var index: Int
+
+    init(_ index: Int) { self.index = index }
 }
 
 /// Where a row comes to rest when a finger lets it go: on a whole day.

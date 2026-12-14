@@ -31,6 +31,8 @@ private struct HomeList: View, Equatable {
     @State private var naming = false
     @State private var newName = ""
     @State private var editing: PlaceList?
+    @AppStorage("theme") private var theme = "system"
+    @Environment(Router.self) private var router
     /// The reader's lists are trembling, each with a button to delete it; and whether the touch under way is theirs.
     @State private var trembling = false
     @State private var kept = false
@@ -58,8 +60,15 @@ private struct HomeList: View, Equatable {
         .background(palette.ground.ignoresSafeArea())
         .navigationTitle(world == .surf ? "Surf" : "Ski & snowboard")
         .navigationDestination(for: PlaceLink.self) { PlaceScreen(link: $0) }
-        .sheet(item: $guide) { guide in
-            GuideSheet(guide: guide).environment(\.palette, palette)
+        .sheet(item: $guide) { shown in
+            GuideSheet(guide: shown, tour: shown.key == .page ? {
+                guide = nil
+                Task {      // once the card is down: two things cannot be put up at the same time
+                    try? await Task.sleep(for: .milliseconds(450))
+                    router.showsTour = true
+                }
+            } : nil)
+            .environment(\.palette, palette)
         }
     }
 
@@ -99,6 +108,12 @@ private struct HomeList: View, Equatable {
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
+                }
+                ForEach(store.notes(for: nil)) { note in
+                    NoteCard(note: note)
+                        .listRowInsets(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
                 }
             }
 
@@ -176,6 +191,18 @@ private struct HomeList: View, Equatable {
                 Button("How it works", systemImage: "info.circle") {
                     guide = Guides.guide(.page, place: nil, data: data)
                 }
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    Picker("Appearance", selection: $theme) {
+                        Label("Light", systemImage: "sun.max").tag("light")
+                        Label("Dark", systemImage: "moon").tag("dark")
+                        Label("Like my phone", systemImage: "circle.lefthalf.filled").tag("system")
+                    }
+                } label: {
+                    Image(systemName: "circle.lefthalf.filled")
+                }
+                .accessibilityLabel("Appearance")
             }
         }
     }

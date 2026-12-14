@@ -8,6 +8,8 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
     /// Whether the first questions have been answered.
     @AppStorage("onboarded") private var onboarded = false
+    /// "light", "dark", or "system" to follow the phone: asked on the first run, changed from a home screen.
+    @AppStorage("theme") private var theme = "system"
     /// The two seconds of the fish: only for an app started afresh, which is when this view is made.
     @State private var intro = !UserDefaults.standard.bool(forKey: "nointro")
 
@@ -49,14 +51,23 @@ struct RootView: View {
         .onChange(of: store.phase(.ski)) { router.resolve(store: store) }
         .onOpenURL { router.handle($0, store: store) }
         .overlay {
+            // an app too old for the forecast it reads shows the way to the new one, and nothing else
+            if let asked = store.outdated { UpdateWall(requirement: asked) }
+        }
+        .overlay {
             if intro {
                 IntroView(world: router.lastWorld) { intro = false }       // it has left the screen by itself: nothing to fade
             }
         }
-        .fullScreenCover(isPresented: Binding(get: { !onboarded }, set: { onboarded = !$0 })) {
-            OnboardingView { onboarded = true }
+        .fullScreenCover(isPresented: Binding(get: { !onboarded || router.showsTour }, set: { if !$0 { onboarded = true; router.showsTour = false } })) {
+            OnboardingView {
+                onboarded = true
+                router.showsTour = false
+            }
                 .environment(store)
                 .environment(router)
+                .preferredColorScheme(theme == "light" ? .light : theme == "dark" ? .dark : nil)
         }
+        .preferredColorScheme(theme == "light" ? .light : theme == "dark" ? .dark : nil)
     }
 }

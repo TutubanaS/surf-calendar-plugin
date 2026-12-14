@@ -11,6 +11,14 @@ struct SceneCard: View {
     /// Where the days are scrolled to. With it the words slide with the days, a card's width for a day:
     /// the day that is leaving goes out on one side as the next comes in on the other.
     var track: DayTrack?
+    /// The day in the middle right now: the sky and the sea turn to it as it passes, with the words, while
+    /// the rest of the screen waits for the days to come to rest.
+    var marker: DayMarker?
+    /// The best score of every day, in the order of `room`, and the score the calendar starts from.
+    var scores: [Double] = []
+    var minScore = 5.0
+    /// A tap on the score: how it came about.
+    var explain: (() -> Void)?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var onScreen = true
     @State private var tween = SceneTween()
@@ -18,7 +26,11 @@ struct SceneCard: View {
     @State private var easing = true
     @State private var settle: Task<Void, Never>?
 
+    /// Where the words begin: close under the score, and clear of the lowest cloud.
+    static let wordsTop: CGFloat = 64
+
     var body: some View {
+        let say = marker.flatMap { room.indices.contains($0.index) ? room[$0.index] : nil } ?? self.say
         let look = SceneLook(say.scene)
         ZStack(alignment: .topLeading) {
             ForEach(room.indices, id: \.self) { index in
@@ -36,16 +48,40 @@ struct SceneCard: View {
         }
         .foregroundStyle(look.ink)
         .padding(.horizontal, 20)
-        .padding(.top, Heavens.height)      // the words start under the sun and the clouds, also on a day without either
-        .padding(.bottom, look.isSki ? 150 : 104)
-        .frame(maxWidth: .infinity, minHeight: 310, alignment: .topLeading)
+        .padding(.top, SceneCard.wordsTop)      // the words start under the score, the sun and the clouds
+        // Room for the drawing: the words end above the highest crest and the highest peak, on every day and
+        // with the longest text. (Left out once, the card was only as tall as its words and they lay on the sea.)
+        .padding(.bottom, look.isSki ? SceneDrawing.mountainRoom : SceneDrawing.seaRoom)
+        .overlay(alignment: .topLeading) {
+            // The day's best score, where the eye starts. Its colour is chosen for the card's own sky, which is
+            // pale in both appearances: the card's dark ink, and the colour of the best when it is among the
+            // best. (The palette's score colours are made for the screen's ground, and on a dark phone they
+            // are light: on this sky they all but vanished.)
+            if let index = marker?.index, scores.indices.contains(index) {
+                let score = scores[index]
+                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                    Text(verbatim: Num.short(score))
+                        .font(.figure(.largeTitle, weight: .score(score)))
+                        .foregroundStyle(score >= 8 ? look.best : look.ink)
+                        .contentTransition(.numericText(value: score))
+                    Text(verbatim: "/10")
+                        .font(.figure(.title3, weight: .semibold))
+                        .foregroundStyle(look.ink.opacity(0.7))
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 14)
+                .animation(.snappy(duration: 0.3), value: score)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Best score of the day: \(Num.short(score)) out of 10")
+            }
+        }
         .background {
             ZStack(alignment: .topTrailing) {
                 SkyBackdrop(look: look)
                 Heavens(look: look)
                 // a mountain without snow, rain or mist does not move once it has eased into the day: no need
                 // to draw the same picture thirty times a second
-                TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion || !onScreen || (look.isStill && !easing))) { timeline in
+                TimelineView(.animation(minimumInterval: 1.0 / 60, paused: reduceMotion || !onScreen || (look.isStill && !easing))) { timeline in
                     let time = timeline.date.timeIntervalSinceReferenceDate
                     Canvas { context, size in
                         let now = tween.value(at: time)
@@ -59,6 +95,12 @@ struct SceneCard: View {
             }
         }
         .clipShape(.rect(cornerRadius: 26, style: .continuous))
+        .contentShape(.rect(cornerRadius: 26, style: .continuous))
+        .onTapGesture { explain?() }        // anywhere on the card: how the day's score came about
+        .accessibilityAddTraits(explain == nil ? [] : .isButton)
+        .accessibilityHint(explain == nil ? "" : "Shows how the score comes about")
+        .accessibilityElement(children: .contain)       // the card as one thing with its parts inside: tests measure it
+        .accessibilityIdentifier("day-card")
         .onScrollVisibilityChange(threshold: 0.05) { onScreen = $0 }
         .onChange(of: look, initial: true) { _, new in
             tween.aim(at: SceneValues(new), now: Date.timeIntervalSinceReferenceDate, instantly: reduceMotion)
@@ -73,7 +115,7 @@ struct SceneCard: View {
 }
 
 /// The day in words: the verdict, then what is behind it.
-private struct DayWords: View {
+private struct DayWords: View, Equatable {
     let say: DaySay
 
     var body: some View {
@@ -87,6 +129,7 @@ private struct DayWords: View {
                 .font(.subheadline)
                 .lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("day-more")
         }
         .frame(maxWidth: .infinity, alignment: .topLeading)
     }
@@ -116,6 +159,7 @@ private struct SlidingWords: View {
                         let away = CGFloat(index) - at
                         if says.indices.contains(index), abs(away) < 1 {
                             DayWords(say: says[index])
+                                .equatable()        // the words are laid out once; sliding only moves them
                                 .frame(width: box.size.width, alignment: .topLeading)
                                 .offset(x: away * (box.size.width + 40))
                                 .opacity(Double(1 - away * away * 0.6))
@@ -183,6 +227,9 @@ struct SceneLook: Equatable {
 
     /// Nothing in the drawing moves by itself: a mountain with no snow or rain falling and no mist drifting.
     var isStill: Bool { isSki && !snow && !rain && fog == 0 }
+
+    /// The colour of the best scores, dark enough for the pale sky: orange on the surf side, pink on the ski side.
+    var best: Color { Color(hex: isSki ? 0xC12E5A : 0xD4560A) }
 
     /// Text sits on a pale sky in both appearances, so it keeps the dark of its side.
     var ink: Color { Color(hex: isSki ? 0x1D2943 : 0x18343F) }
@@ -329,6 +376,14 @@ struct SceneTween {
 // MARK: - drawing
 
 enum SceneDrawing {
+    /// How high the sea is drawn, and the room the card keeps for it under its words: the highest crest
+    /// (the biggest swell with chop on it) comes to about 64 points.
+    static let seaBand: CGFloat = 84
+    static let seaRoom: CGFloat = 104
+    /// The same for the range: its highest peak comes to about 132 points on a phone.
+    static let mountainBand: CGFloat = 138
+    static let mountainRoom: CGFloat = 158
+
     /// A fixed pseudo-random run, the same one the page uses, so the drops and trees sit where they do there.
     private struct Lehmer {
         var seed: Double
@@ -395,7 +450,7 @@ enum SceneDrawing {
     static func sea(_ context: inout GraphicsContext, _ size: CGSize, _ v: SceneValues, time: Double) {
         rain(&context, size, strength: v.rain, time: time, ink: Color(hex: 0x18343F))     // the drops vanish behind the waves
 
-        let band: CGFloat = 84, unit = band / 120, top = size.height - band
+        let band = seaBand, unit = band / 120, top = size.height - band
         let count = max(2, v.waves * min(1, Double(size.width) / 760))     // counted for a wide panel; a phone card fits half
         // The drift is a steady roll of its own, the same on every day. Tied to the number of waves or to
         // their speed, it raced whenever those changed with the day: a small change times a long-running clock.
@@ -486,7 +541,7 @@ enum SceneDrawing {
 
     static func mountains(_ context: inout GraphicsContext, _ size: CGSize, _ v: SceneValues, time: Double) {
         // the drawing is 1200 by 170; it fills the bottom of the card, centred, cropped at the sides
-        let band: CGFloat = 138
+        let band = mountainBand
         let scale = max(size.width / 1_200, band / 170)
         let fit = CGAffineTransform(translationX: (size.width - 1_200 * scale) / 2, y: size.height - 170 * scale)
             .scaledBy(x: scale, y: scale)

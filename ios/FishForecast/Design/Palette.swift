@@ -217,3 +217,18 @@ extension Font {
         .system(style, design: .default, weight: weight).width(.condensed).monospacedDigit()
     }
 }
+
+extension Font.Weight {
+    /// A score's own weight: from 5 up it grows a step with every point, so the good hours stand out by their
+    /// weight as well as by their colour. Under 5 they are all alike.
+    static func score(_ score: Double) -> Font.Weight {
+        switch score {
+        case ..<5: .regular
+        case ..<6: .medium
+        case ..<7: .semibold
+        case ..<8: .bold
+        case ..<9: .heavy
+        default: .black
+        }
+    }
+}

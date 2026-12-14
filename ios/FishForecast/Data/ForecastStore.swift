@@ -32,6 +32,11 @@ final class ForecastStore {
     var horizon: Int {
         didSet { defaults.set(horizon, forKey: Self.horizonKey) }
     }
+    /// Set when this copy of the app is older than the repository allows (`docs/app.json`): the app then
+    /// shows the way to the new version and nothing else.
+    private(set) var outdated: AppRequirement?
+    /// The notes of `docs/app.json`: words for the readers that need no new version of the app.
+    private(set) var notes: [PlaceNote] = []
     /// The reader's own lists of places.
     private(set) var lists: [PlaceList] = [] {
         didSet { if let data = try? JSONEncoder().encode(lists) { defaults.set(data, forKey: "lists") } }
@@ -112,8 +117,9 @@ final class ForecastStore {
         var about: Place?
         if lead == "nearest" { about = nearest[world].flatMap { data.byID[$0] } }
         if lead.hasPrefix("place:") { about = data.byID[String(lead.dropFirst(6))] }
-        if let about { return Overview.headline(data, mine: [about], now: now, within: within) }
-        return Overview.headline(data, mine: mine(world), now: now, within: within, best: lead != "soonest")
+        if let about { return Overview.headline(data, among: [about], name: about.name, own: true, now: now, within: within) }
+        return Overview.headline(data, among: mine(world), name: "your \(world.many)", own: true, now: now, within: within,
+                                 soonest: lead == "soonest")
     }
 
     func lead(_ world: World) -> String { leads[world] ?? "soonest" }
@@ -307,6 +313,7 @@ final class ForecastStore {
             }
         }
         await loadDesign(fetch: false)
+        await checkVersion(fetch: false)
         await reading.value
         await refresh()
     }
@@ -355,6 +362,26 @@ final class ForecastStore {
         refreshError = failure
         tick()
         await loadDesign(fetch: true)
+        await checkVersion(fetch: true)
+    }
+
+    /// Reads what the repository asks of the app, from the copy on disk or afresh. A file that cannot be had
+    /// or read asks for nothing: only a clear "you are too old" locks the app.
+    private func checkVersion(fetch: Bool) async {
+        let fetched = fetch ? (try? await service.text(.app)) ?? nil : nil
+        let text: String?
+        if let fetched { text = fetched } else { text = await service.cachedText(.app) }
+        guard let text, let asked = try? JSONDecoder().decode(AppRequirement.self, from: Data(text.utf8)) else { return }
+        outdated = asked.outdates(AppRequirement.installed) ? asked : nil
+        notes = asked.notes ?? []
+    }
+
+    /// The notes to show on a place's screen today, or on the home screens when no place is given.
+    func notes(for place: Place?) -> [PlaceNote] {
+        notes.filter { note in
+            let about = note.place ?? ""
+            return (place.map { $0.id == about } ?? about.isEmpty) && note.shows(on: now)
+        }
     }
 
     /// Reads the page's gear rules and camera lines: the copies on disk first, then the repository's.

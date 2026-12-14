@@ -17,6 +17,10 @@ struct HeroCard: View {
     let open: () -> Void
     @Environment(\.palette) private var palette
     @ScaledMetric(relativeTo: .caption2) private var chartHeight: CGFloat = 84
+    /// The face on the card, the one it is fading away from, and how far the fade has come.
+    @State private var shown: Face?
+    @State private var leaving: Face?
+    @State private var mix = 1.0
 
     /// The days the card covers.
     private var days: Int { horizon > 0 && horizon < data.forecastDays ? horizon : data.forecastDays }
@@ -66,62 +70,124 @@ struct HeroCard: View {
         }
     }
 
-    private var card: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: 8) {
-                VStack(alignment: .leading, spacing: 0) {
-                    ForEach(headline.titleLines, id: \.self) { line in
-                        // the hours of a window stay together: no break at the dash
-                        Text(verbatim: line.replacingOccurrences(of: "–", with: "\u{2060}–\u{2060}"))
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-                .font(.display((headline.titleLines.first?.count ?? 0) > 18 ? .title3 : .title2))
-                .foregroundStyle(palette.heroInk)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(headline.title)
-                sub
-                    .font(.subheadline)
-                    .foregroundStyle(palette.heroMuted)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .padding(.horizontal, 20)
-            .padding(.top, 20)
-            .padding(.bottom, place == nil ? 20 : 16)
-            .frame(maxWidth: .infinity, alignment: .leading)
+    /// What the card says and draws at one moment.
+    private struct Face {
+        let key: String
+        let headline: Headline
+        let place: Place?
+        let days: Int
+    }
 
-            if let place {
-                Text(caption(place))
-                    .font(.caption)
-                    .foregroundStyle(palette.heroMuted)
-                    .padding(.horizontal, 20)
-                    .padding(.bottom, 6)
-                MiniForecast(place: place, now: now, until: days < data.forecastDays ? now.addingTimeInterval(Double(days) * 86_400) : nil)
-                    .frame(height: chartHeight)
-                    .id(place.id)
-                    .transition(.opacity)
+    private var face: Face {
+        Face(key: "\(headline.title)|\(headline.lead)|\(headline.trail)|\(place?.id ?? "")|\(days)", headline: headline, place: place, days: days)
+    }
+
+    private var card: some View {
+        // Everything the card says and draws is one face. When it is about another place, the face that was
+        // there fades away over the new one, in the same spot and at the same height. The fade is driven here,
+        // by hand: left to the list the card sits in, a change of its row is not animated at all.
+        let face = face
+        return ZStack(alignment: .topLeading) {
+            content(face)
+                .opacity(leaving == nil ? 1 : mix)
+            if let leaving {
+                content(leaving)
+                    .opacity(1 - mix)
+                    .allowsHitTesting(false)
                     .accessibilityHidden(true)
             }
         }
         .background(LinearGradient(colors: [palette.heroTop, palette.heroBottom], startPoint: .top, endPoint: .bottom))
         .clipShape(.rect(cornerRadius: 26, style: .continuous))
         .contentShape(.rect(cornerRadius: 26, style: .continuous))
-        // another list, another headline: the words and the drawing fade over, and the card eases to its new height
-        .contentTransition(.opacity)
-        .animation(.smooth(duration: 0.35), value: headline)
-        .animation(.smooth(duration: 0.35), value: place?.id)
+        .onChange(of: face.key, initial: true) {
+            if let shown, shown.key != face.key {
+                leaving = shown
+                mix = 0
+                Trace.log("island fade begins")
+                // One frame with the old face in full over the new, and only then the fade. Set and animated
+                // in one go, the old face would be put on screen already faded out, and nothing would move.
+                let turn = face.key
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(20))
+                    guard self.face.key == turn || leaving != nil else { return }
+                    withAnimation(.easeInOut(duration: 0.55)) {
+                        mix = 1
+                    } completion: {
+                        Trace.log("island fade ends")
+                        if mix == 1 { leaving = nil }
+                    }
+                }
+            }
+            shown = face
+        }
     }
 
-    private var sub: Text {
+    private func content(_ face: Face) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ZStack(alignment: .topLeading) {
+                // room for two lines of title and three of text, whatever is said: the card keeps one height
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(verbatim: "A\nA").font(.display(.title2))
+                    Text(verbatim: "A\nA\nA").font(.subheadline)
+                }
+                .hidden()
+                .accessibilityHidden(true)
+                words(face.headline)
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 20)
+            .padding(.bottom, face.place == nil ? 20 : 12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            if let place = face.place {
+                Text(caption(place, days: face.days))
+                    .font(.caption)
+                    .foregroundStyle(palette.heroMuted)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 6)
+                MiniForecast(place: place, now: now, until: face.days < data.forecastDays ? now.addingTimeInterval(Double(face.days) * 86_400) : nil)
+                    .frame(height: chartHeight)
+                    .accessibilityHidden(true)
+            }
+        }
+    }
+
+    /// The headline and the line under it.
+    private func words(_ headline: Headline) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(headline.titleLines, id: \.self) { line in
+                    // the hours of a window stay together: no break at the dash
+                    Text(verbatim: line.replacingOccurrences(of: "–", with: "\u{2060}–\u{2060}"))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                }
+            }
+            .font(.display((headline.titleLines.first?.count ?? 0) > 18 ? .title3 : .title2))
+            .foregroundStyle(palette.heroInk)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(headline.title)
+            sub(headline)
+                .font(.subheadline)
+                .foregroundStyle(palette.heroMuted)
+                .lineLimit(3)
+                .minimumScaleFactor(0.85)
+        }
+    }
+
+    private func sub(_ headline: Headline) -> Text {
         guard let score = headline.score else { return Text(headline.lead) }
         let band = Band(score: score, minScore: data.minScore)
         let points = Text(verbatim: "\(Num.short(score))/10")
-            .font(.figure(.subheadline))
+            .font(.figure(.subheadline, weight: .score(score)))
             .foregroundStyle(palette.heroBand(band))
         return Text("\(Text(verbatim: headline.lead))\(points)\(Text(verbatim: headline.trail))")
     }
 
-    private func caption(_ place: Place) -> String {
+    private func caption(_ place: Place, days: Int) -> String {
         place.world == .ski
             ? "Snow on the ground at \(place.name); + is new snow, in cm"
             : "Waves at \(place.name) over the next \(days) days"

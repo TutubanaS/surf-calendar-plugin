@@ -230,6 +230,20 @@ def load_config(root: Path = ROOT) -> dict:
         for spot in cfg["spots"]:
             if spot["id"] in coast:
                 spot["coast"] = coast[spot["id"]]
+    # Home water. A coast is judged by what it gets, not by another ocean: `bias` in config.json adds points
+    # to every score of a country ("NL") or of one region of it ("NL/Zeeland", which wins); a spot can carry
+    # its own. Zero where nothing is said.
+    bias, why = cfg.get("bias", {}), cfg.get("bias_why", {})
+    for spot in cfg["spots"]:
+        country, region = spot.get("country", ""), f'{spot.get("country", "")}/{spot.get("region", "")}'
+        spot.setdefault("bias", bias.get(region, bias.get(country, 0.0)))
+        spot.setdefault("bias_why", why.get(region, why.get(country, "")))      # one sentence on why, shown with the score
+    # the same for the mountains ("ski_bias"): a small range is not the Alps
+    bias, why = cfg.get("ski_bias", {}), cfg.get("ski_bias_why", {})
+    for resort in cfg.get("resorts", []):
+        country, region = resort.get("country", ""), f'{resort.get("country", "")}/{resort.get("region", "")}'
+        resort.setdefault("bias", bias.get(region, bias.get(country, 0.0)))
+        resort.setdefault("bias_why", why.get(region, why.get(country, "")))
     return cfg
 
 
@@ -399,6 +413,12 @@ def merge(marine: dict, weather: dict, tide: dict | None = None, spot: dict | No
 
 # --------------------------------------------------------------------------- scoring
 
+def near_light(light: list[bool], margin: int = 2) -> list[bool]:
+    """For each hour, whether it is a lit (or lift) hour or within `margin` hours of one."""
+    n = len(light)
+    return [any(light[max(0, i - margin):min(n, i + margin + 1)]) for i in range(n)]
+
+
 def _step(table: list[tuple[float, float]], x: float) -> float:
     return next(points for limit, points in table if x < limit)
 
@@ -434,11 +454,17 @@ def score_hour(hr: Hour, spot: dict) -> float:
     if s < 5:
         hr.wind_kind = "glassy"
 
+    # home water: what this coast is judged by (config.json "bias"). It lifts the ceiling on short-period
+    # surf with it, which is what such a coast mostly gets; a flat sea, mild surf, waves going the other way
+    # and a sea out of control stay where they are.
+    bias = spot.get("bias", 0.0)
+    pts += bias
+
     # hard vetoes
     if h < prof["flat"]:
         pts = min(pts, 1.0)                     # nothing reaches the beach
     if t < prof["chop_t"] and h < prof["chop_h"]:
-        pts = min(pts, 2.0)                     # short-period small stuff is flat at the beach
+        pts = min(pts, 2.0 + bias)              # short-period small stuff is flat at the beach
     if not coast_table(spot) and ang_diff(hr.wave_dir, swell_from(spot)) > 100:
         pts = min(pts, 1.0)                     # the waves are travelling away from the beach (a coast table says so itself)
     if prof.get("mild") and h < prof["mild"]:
@@ -645,15 +671,17 @@ def to_data(cfg: dict, spot_hours: dict[str, tuple[dict, list[Hour]]],
     epoch = lambda iso: int(datetime.fromisoformat(iso).timestamp())  # noqa: E731
     spots = []
     for sid, (spot, all_hours) in spot_hours.items():
-        # every hour for the first days, then one hour per 3-hour block: far-out days are rough anyway.
-        # The block keeps its best daylight hour, so a day's best score on the page matches its windows.
+        # Every hour for the first days. After that, every hour from two hours before first light to two after
+        # dark (the hours someone is on the way, in the water or packing up), and the night as one hour per
+        # 3-hour block. A block keeps its best daylight hour, so a day's best score matches its windows.
         t0 = all_hours[0].time
         today = now.replace(hour=0, minute=0, second=0, microsecond=0)
         fine_from = today - timedelta(days=1)       # yesterday is hourly too; older past days are coarse
         fine_to = today + timedelta(days=cfg.get("hourly_days", cfg["forecast_days"]))
+        near = near_light([h.daylight for h in all_hours])
         blocks: dict = {}
-        for h in all_hours:
-            key = h.time if fine_from <= h.time < fine_to else (h.time.date(), h.time.hour // 3)
+        for i, h in enumerate(all_hours):
+            key = h.time if fine_from <= h.time < fine_to or near[i] else (h.time.date(), h.time.hour // 3)
             best = blocks.get(key)
             if best is None or (h.daylight, h.score) > (best.daylight, best.score):
                 blocks[key] = h
@@ -666,6 +694,8 @@ def to_data(cfg: dict, spot_hours: dict[str, tuple[dict, list[Hour]]],
             "mlat": spot["marine"]["lat"], "mlon": spot["marine"]["lon"],
             "good": good_arc(spot), "blocked": spot.get("blocked_swell_dir"),
             "profile": spot.get("profile", "windswell"), "exposure": spot.get("exposure", 1),
+            "bias": spot.get("bias", 0),                     # home water: points added to every score here
+            "bias_why": spot.get("bias_why") or None,        # and why, in a sentence
             "rt": coast_table(spot),                         # reach by direction, when it comes from the coastline
             "webcam": spot.get("webcam"), "notes": spot.get("notes"),
             "cam": spot.get("cam"),                          # a player that may be shown inside the page
@@ -831,8 +861,9 @@ def sky_of(h: SkiHour) -> str:
     return "clear" if cloud < 30 else "partly" if cloud < 70 else "overcast"
 
 
-def score_ski(h: SkiHour) -> float:
-    """0-10 for one hour on the mountain: snow on the ground, new snow, sky, wind and temperature, then the vetoes."""
+def score_ski(h: SkiHour, resort: dict | None = None) -> float:
+    """0-10 for one hour on the mountain: snow on the ground, new snow, sky, wind and temperature, the points of
+    the home mountain (the resort's `bias`), then the vetoes, which stay where they are for every mountain."""
     sky = sky_of(h)
     thin = h.depth_cm is not None and h.depth_cm < SKI["thin"]
     pts = 1.0 if h.depth_cm is None else _step(SKI["base"], h.depth_cm)
@@ -848,6 +879,7 @@ def score_ski(h: SkiHour) -> float:
         pts += 0.5                              # soft
     elif t >= 8:
         pts -= 1.0                              # slush
+    pts += (resort or {}).get("bias", 0.0)      # home mountain: a small range is judged by what it gets
     if thin:
         pts = min(pts, 3.5)                     # the model sees hardly any snow: only machine-made runs, if that
     if h.rain_mm >= 1.0:
@@ -875,7 +907,7 @@ def ski_conditions(h: SkiHour) -> str:
 
 def find_ski_windows(hours: list[SkiHour], resort: dict, cfg: dict, now: datetime) -> list[Window]:
     for h in hours:
-        h.score = score_ski(h)
+        h.score = score_ski(h, resort)
     runs, cur = [], []
     for h in hours:
         ok = h.lifts and h.score >= cfg["min_score"]
@@ -923,11 +955,12 @@ def to_ski_data(cfg: dict, resort_hours: dict[str, tuple[dict, list[SkiHour]]], 
     fine_from, fine_to = today - timedelta(days=1), today + timedelta(days=cfg.get("hourly_days", cfg["forecast_days"]))
     out = []
     for rid, (r, all_hours) in resort_hours.items():
-        # like the surf data: hourly near today, then the best lift hour of each 3-hour block. Snow and rain are
+        # like the surf data: hourly near today and around the lift hours, the rest as 3-hour blocks. Snow and rain are
         # amounts, so a block carries the sum of its hours
+        near = near_light([h.lifts for h in all_hours])
         blocks: dict = {}
-        for h in all_hours:
-            key = h.time if fine_from <= h.time < fine_to else (h.time.date(), h.time.hour // 3)
+        for i, h in enumerate(all_hours):
+            key = h.time if fine_from <= h.time < fine_to or near[i] else (h.time.date(), h.time.hour // 3)
             blocks.setdefault(key, []).append(h)
         hours, snow, rain = [], [], []
         for key in sorted(blocks, key=lambda k: blocks[k][0].time):
@@ -939,6 +972,7 @@ def to_ski_data(cfg: dict, resort_hours: dict[str, tuple[dict, list[SkiHour]]], 
         offsets = [int((h.time - t0).total_seconds() // 3600) for h in hours]
         d = {
             "id": rid, "name": r["name"], "country": r["country"], "region": r.get("region", ""), "tz": r["tz"],
+            "bias": r.get("bias", 0), "bias_why": r.get("bias_why") or None,     # home mountain, and why
             "lat": r["lat"], "lon": r["lon"], "base": r["base"], "top": r["top"], "elev": r["elev"],
             "notes": r.get("notes"), "webcam": r.get("webcam"), "cam": r.get("cam"),
             "t0": int(t0.timestamp()), "t": None if offsets == list(range(len(hours))) else offsets,

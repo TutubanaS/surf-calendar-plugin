@@ -130,10 +130,14 @@ private struct SurfFile: Decodable {
         let chop_h: Double
         let swell_t: Double
         let ref_t: Double?
+        /// The steps of the score: up to which size or period, how many points. The last has no limit.
+        let size: [[Double?]]?
+        let period: [[Double?]]?
 
         var profile: SurfProfile {
             SurfProfile(flat: flat, mild: mild, bestLow: best.first ?? 1.5, bestHigh: best.last ?? 2.5,
-                        tooBig: too_big, chopPeriod: chop_t, chopHeight: chop_h, swellPeriod: swell_t, referencePeriod: ref_t)
+                        tooBig: too_big, chopPeriod: chop_t, chopHeight: chop_h, swellPeriod: swell_t, referencePeriod: ref_t,
+                        sizeSteps: size ?? [], periodSteps: period ?? [])
         }
     }
 
@@ -152,6 +156,9 @@ private struct SurfFile: Decodable {
         let rt: [Double]?
         let profile: String?
         let exposure: Double?
+        /// Home water: the points this spot's scores got for its coast, and a sentence on why.
+        let bias: Double?
+        let bias_why: Words?
         let webcam: String?
         let cam: String?
         let notes: String?
@@ -226,7 +233,8 @@ private struct SurfFile: Decodable {
             }
             let info = SurfInfo(facing: coast.facing, swellFrom: coast.swellFrom, good: coast.good, blocked: coast.blocked,
                                 reachTable: coast.reachTable, profile: coast.profile, exposure: coast.exposure,
-                                tidal: coast.tidal, hasBand: coast.hasBand, hours: surfHours)
+                                tidal: coast.tidal, hasBand: coast.hasBand, hours: surfHours,
+                                bias: spot.bias ?? 0, biasWhy: spot.bias_why?.text)
             let country = spot.country ?? ""
             return Place(world: .surf, id: spot.id, name: spot.name, country: country,
                          countryName: countries[country] ?? country, region: spot.region ?? "", clock: clock,
@@ -253,7 +261,33 @@ private struct SkiFile: Decodable {
     let feed_base: String?
     let cal_scores: [Double]?
     let countries: [String: String]
+    let rules: Rules?
     let spots: [Resort]
+
+    /// The tables of the ski score, as `to_ski_data()` writes `SKI`.
+    struct Rules: Decodable {
+        let base: [[Double?]]?
+        let fresh: [[Double?]]?
+        let wind: [[Double?]]?
+        let sky: [String: Double]?
+        let thin: Double?
+        let powder: Double?
+        let gust_hold: Double?
+        let gust_stop: Double?
+        let fog_vis: Double?
+
+        /// Nil without the three step tables and the sky: there is no sum to tell then.
+        var rules: SkiRules? {
+            guard let base, let fresh, let wind, let sky, !base.isEmpty, !fresh.isEmpty, !wind.isEmpty, !sky.isEmpty else { return nil }
+            var out = SkiRules(base: base, fresh: fresh, wind: wind, sky: sky)
+            if let thin { out.thin = thin }
+            if let powder { out.powder = powder }
+            if let gust_hold { out.gustHold = gust_hold }
+            if let gust_stop { out.gustStop = gust_stop }
+            if let fog_vis { out.fogBelow = fog_vis }
+            return out
+        }
+    }
 
     struct Resort: Decodable {
         let id: String
@@ -266,6 +300,8 @@ private struct SkiFile: Decodable {
         let base: Double
         let top: Double
         let elev: Double
+        let bias: Double?
+        let bias_why: Words?
         let notes: String?
         let webcam: String?
         let cam: String?
@@ -299,6 +335,7 @@ private struct SkiFile: Decodable {
     }
 
     func dataset() -> Dataset {
+        let rules = rules?.rules
         let places = spots.filter(\.isConsistent).map { resort -> Place in
             let clock = PlaceClock(identifier: resort.tz ?? "Europe/Vienna")
             let hours = Payload.hours(t0: resort.t0, offsets: resort.t, score: resort.score, day: resort.day, clock: clock)
@@ -312,7 +349,8 @@ private struct SkiFile: Decodable {
                         visibility: resort.vis?[i] ?? nil, freezing: (resort.fl?[i] ?? nil).map(Num.int))
             }
             let info = SkiInfo(base: Num.int(resort.base), top: Num.int(resort.top),
-                               elevation: Num.int(resort.elev), hours: skiHours)
+                               elevation: Num.int(resort.elev), hours: skiHours, bias: resort.bias ?? 0, biasWhy: resort.bias_why?.text,
+                               rules: rules)
             let country = resort.country ?? ""
             return Place(world: .ski, id: resort.id, name: resort.name, country: country,
                          countryName: countries[country] ?? country, region: resort.region ?? "", clock: clock,
@@ -324,5 +362,22 @@ private struct SkiFile: Decodable {
                                     minWindowHours: min_window_hours, pastDays: past_days, defaults: defaults,
                                     feedBase: feed_base, calScores: cal_scores, countries: countries)
         return Payload.dataset(.ski, header: header, places: places)
+    }
+}
+
+/// A sentence the data file carries in several languages (`{"en": …, "tr": …}`), or in one, as plain text.
+/// The reader gets it in the first of their languages the file has, else in English.
+struct Words: Decodable {
+    let text: String?
+
+    init(from decoder: Decoder) throws {
+        let box = try decoder.singleValueContainer()
+        if let plain = try? box.decode(String.self) {
+            text = plain
+        } else {
+            let all = (try? box.decode([String: String].self)) ?? [:]
+            let mine = Locale.preferredLanguages.map { String($0.prefix(2)) }
+            text = mine.lazy.compactMap { all[$0] }.first ?? all["en"] ?? all.values.first
+        }
     }
 }

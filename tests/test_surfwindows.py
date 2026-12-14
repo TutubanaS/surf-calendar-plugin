@@ -10,6 +10,9 @@ import surfwindows as sw  # noqa: E402
 
 UTC = timezone.utc
 CFG = sw.load_config()
+HOME = {s["id"]: s["bias"] for s in CFG["spots"]}       # the home-water points of config.json, as loaded
+for _spot in CFG["spots"] + CFG["resorts"]:             # the tests below are about the rules themselves:
+    _spot["bias"] = 0.0                                 # home water and the home mountain are judged in tests of their own
 SPOTS = {s["id"]: s for s in CFG["spots"]}
 SCHEV = SPOTS["scheveningen"]
 
@@ -22,6 +25,49 @@ def hr(h, t, d, wind, wdir, daylight=True, time=None):
 def test_short_period_small_swell_is_flat():
     # the Nov 2026 miss: ~0.8-1 m at 5 s looked fine on the model, was flat
     assert sw.score_hour(hr(0.9, 5, 300, 6, 100), SCHEV) <= 2
+
+
+def test_home_water_lifts_a_coast_without_sending_anyone_to_a_flat_sea():
+    cfg = sw.load_config()
+    spots = {s["id"]: s for s in cfg["spots"]}
+    # a country's points reach its spots, an ocean coast gets none, and every spot says why in a sentence or not at all
+    assert HOME["scheveningen"] == cfg["bias"]["NL"] > 0 and HOME["ribeira-dilhas"] == 0
+    # every spot says why in every language the app speaks, also the ones that get nothing
+    for spot in cfg["spots"] + cfg["resorts"]:
+        assert set(spot["bias_why"]) == {"en", "tr", "nl", "pt", "es", "de", "fr"} and all(spot["bias_why"].values()), spot["id"]
+        assert spot["name"] in spot["bias_why"]["en"]
+    home = spots["scheveningen"]
+    # the Nov 2026 miss again (0.9 m at 5 s, flat at the beach): rated a little higher at home, still far from the calendar
+    plain, lifted = sw.score_hour(hr(0.9, 5, 300, 6, 100), SCHEV), sw.score_hour(hr(0.9, 5, 300, 6, 100), home)
+    assert plain <= 2 and lifted == plain + home["bias"] and lifted < CFG["min_score"]
+    # a flat sea and mild surf stay what they are, whatever the coast
+    assert sw.score_hour(hr(0.45, 8, 310, 4, 110), home) <= 1
+    assert sw.score_hour(hr(0.6, 8, 310, 4, 110), home) == 5
+    # a region can differ from its country, and a spot from its region
+    assert sw.load_config()["spots"][0].get("bias") is not None
+    own = dict(home, bias=-0.5)
+    assert sw.score_hour(hr(1.3, 8, 310, 6, 110), own) == pytest.approx(sw.score_hour(hr(1.3, 8, 310, 6, 110), SCHEV) - 0.5, abs=0.01) \
+        or sw.score_hour(hr(1.3, 8, 310, 6, 110), SCHEV) == 10
+
+
+def test_every_short_period_coast_has_home_water_and_the_ocean_has_none():
+    cfg = sw.load_config()
+    for spot in cfg["spots"]:
+        ocean = spot.get("profile", "windswell") == "groundswell"
+        assert (spot["bias"] == 0) == ocean, spot["id"]
+        assert ocean or spot["bias_why"], spot["id"]        # a coast that is lifted says why
+
+
+def test_a_home_mountain_lifts_a_small_range_and_no_veto():
+    cfg = sw.load_config()
+    resorts = {r["id"]: r for r in cfg["resorts"]}
+    assert resorts["uludag"]["bias"] > 0 and resorts["uludag"]["bias_why"] and resorts["st-anton"]["bias"] == 0
+    plain, home = sw.score_ski(ski()), sw.score_ski(ski(), resorts["uludag"])
+    assert home == pytest.approx(min(10, plain + resorts["uludag"]["bias"]))
+    assert sw.score_ski(ski(), resorts["st-anton"]) == plain
+    # rain, a storm and bare ground are what they are on every mountain
+    assert sw.score_ski(ski(rain=2.0, temp=3), resorts["uludag"]) <= 1.5
+    assert sw.score_ski(ski(depth=5), resorts["uludag"]) <= 3.5
 
 
 def test_half_a_metre_is_mild_surf_not_flat():
@@ -139,8 +185,13 @@ def test_end_to_end(tmp_path):
     spot = data["spots"][0]
     assert spot["id"] == "scheveningen" and data["defaults"] == CFG["calendar_spots"]
     assert spot["cam"] == SCHEV["cam"] and spot["cam"].startswith("https://www.youtube-nocookie.com/embed/")
-    n = 24 * CFG["hourly_days"] + 8 * (CFG["forecast_days"] - CFG["hourly_days"])     # hourly, then 3-hourly
-    assert len(spot["score"]) == len(spot["wh"]) == len(spot["kind"]) == len(spot["day"]) == len(spot["t"]) == n
+    n = len(spot["t"])
+    assert len(spot["score"]) == len(spot["wh"]) == len(spot["kind"]) == len(spot["day"]) == n
+    # hourly at first; later every hour from two before light to two after dark, and the night in 3-hour blocks
+    steps = [b - a for a, b in zip(spot["t"], spot["t"][1:])]
+    assert set(steps) <= {1, 2, 3} and 24 * CFG["hourly_days"] < n < 24 * CFG["forecast_days"]
+    lit = [i for i, c in enumerate(spot["day"]) if c == "1"]
+    assert all(b - a == 1 for i in lit[:-1] for a, b in [(spot["t"][i], spot["t"][i + 1])] if spot["day"][i + 1] == "1")
     assert len(spot["windows"]) == 1 and spot["windows"][0]["best"] == w.best
     assert max(spot["score"]) == w.best          # thinning the far-out days never drops a day's best hour
     assert set(data["profiles"]) == set(sw.PROFILES)
