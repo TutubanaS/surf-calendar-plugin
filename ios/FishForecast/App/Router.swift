@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum AppTab: String, Hashable, Sendable {
-    case surf, ski, search
+    case surf, ski, gear, search
 }
 
 /// How a spot screen should open when a link asks for more than the spot itself.
@@ -39,7 +39,7 @@ final class Router {
     private static let tabKey = "tab"
 
     init() {
-        if let saved = UserDefaults.standard.string(forKey: Self.tabKey), let tab = AppTab(rawValue: saved), tab != .search {
+        if let saved = UserDefaults.standard.string(forKey: Self.tabKey), let tab = AppTab(rawValue: saved), tab == .surf || tab == .ski {
             self.tab = tab
             lastWorld = tab == .ski ? .ski : .surf
         }
@@ -48,7 +48,7 @@ final class Router {
     func tabChanged() {
         if tab == .surf { lastWorld = .surf }
         if tab == .ski { lastWorld = .ski }
-        if tab != .search { UserDefaults.standard.set(tab.rawValue, forKey: Self.tabKey) }
+        if tab == .surf || tab == .ski { UserDefaults.standard.set(tab.rawValue, forKey: Self.tabKey) }      // the app opens on a forecast
     }
 
     func open(_ ref: PlaceRef) {

@@ -85,7 +85,7 @@ private struct PlaceDetail: View {
                 // charts stay where they are while the day changes. Only the camera differs, between today
                 // and any other day, and it waits with that until it is in view.
                 VStack(alignment: .leading, spacing: 26) {
-                    SceneCard(say: say, room: says)
+                    SceneCard(say: say, room: says, track: track)
                         .gesture(swipe)
                         .padding(.horizontal, 16)
                         .traced("scene")
@@ -211,7 +211,32 @@ private struct PlaceDetail: View {
     }
 
     private func show(_ key: Guide.Key) {
-        guide = Guides.guide(key, place: place, data: data)
+        show(key, note: nil)
+    }
+
+    /// `note` is the short line a chart used to carry under its title: it is read here now.
+    private func show(_ key: Guide.Key, note: String?) {
+        var card = Guides.guide(key, place: place, data: data)
+        if let note { card.read.insert(note + ".", at: 0) }
+        if key == .score || key == .table {
+            let from = Num.short(data.minScore)
+            card.read.append(place.world == .ski
+                ? "How a score comes about: it starts from the new snow and the snow on the ground, then the weather, the wind on the lifts and the cold add to it or take from it. Rain or closed lifts keep it low."
+                : "How a score comes about: it starts from the size of the waves at the beach, then the time between waves, the direction of the swell and the wind add to it or take from it. A flat sea, blown-out chop or waves far too big keep it low.")
+            card.read.append("The colour of a score: orange is the best there is, 8 and up. From 6.5 it has the strong colour of this side, from \(from) (where the calendar starts) the calm one, and below that it is grey. Orange never means anything but the best.")
+        }
+        if key == .table {
+            card.read.append(place.world == .ski
+                ? "The table runs hour by hour from two hours before the lifts open to two hours after they close: the time you are on the way up or down. Only lift hours have a score."
+                : "The table runs hour by hour from two hours before first light to two hours after dark: the time you are on the way, in the water or packing up. Only daylight hours have a score.")
+            card.read.append("After the first five days the forecast itself is in steps of three hours, so the table is too.")
+        }
+        if key == .wind, note == nil {
+            card.read.append("The dots: green is good for the day, blue-grey is so-so, red is bad. A faint dot is a number that is neither, like the water or the tide.")
+            card.read.append("The wind's arrow and word have the same colours: green from the land, blue-grey along the beach, red from the sea.")
+            card.read.append("Orange is kept for the best: a score of 8 or more, and a window on the charts.")
+        }
+        guide = card
     }
 
     /// What a link asked for beyond the place itself.
@@ -247,10 +272,10 @@ private struct PlaceDetail: View {
 
             if viewMode == "charts" {
                 ForecastCharts(place: place, data: data, now: now, selectedHour: hour, track: track, live: settled,
-                               pass: passed, pick: pick(hour:), info: show)
+                               pass: passed, pick: pick(hour:), info: { show($0, note: $1) })
             } else {
                 ForecastTable(place: place, stamp: data.generated, minScore: data.minScore, now: now, selectedHour: hour, shown: day.id, jump: jump,
-                              live: settled, pick: pick(hour:))
+                              live: settled, leading: { choose($0) }, pick: pick(hour:))
             }
         }
     }

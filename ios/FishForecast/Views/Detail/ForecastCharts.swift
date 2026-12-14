@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// What is behind the score, one day at a time: one small chart per thing, all on the same time axis.
 /// Each day is a page as wide as the screen; a swipe, or a day picked on the strip, slides to the next.
@@ -16,10 +17,11 @@ struct ForecastCharts: View {
     /// Another day came to the middle under the finger. `rested` is true once the charts have stopped on it.
     let pass: (ForecastDay, _ rested: Bool) -> Void
     let pick: (Int) -> Void
-    let info: (Guide.Key) -> Void
+    /// Opens the card about a chart, with the chart's own small print.
+    let info: (Guide.Key, String?) -> Void
 
     @Environment(\.palette) private var palette
-    @ScaledMetric(relativeTo: .subheadline) private var titleHeight: CGFloat = 46
+    @ScaledMetric(relativeTo: .subheadline) private var titleHeight: CGFloat = 30
 
     var body: some View {
         // one scale for every day: a page that rescaled to its own day made the curves and the axis numbers
@@ -45,7 +47,7 @@ struct ForecastCharts: View {
                 VStack(alignment: .leading, spacing: 1) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Button {
-                            info(panel.key)
+                            info(panel.key, panel.note)
                         } label: {
                             HStack(alignment: .firstTextBaseline, spacing: 5) {
                                 Text(panel.title)
@@ -66,11 +68,6 @@ struct ForecastCharts: View {
                             .lineLimit(1)
                             .contentTransition(.numericText())
                     }
-                    Text(panel.note)
-                        .font(.caption)
-                        .foregroundStyle(palette.muted)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.75)
                 }
                 .padding(.horizontal, 16)
                 .frame(height: titleHeight, alignment: .bottom)
@@ -279,6 +276,8 @@ private struct ChartPager: View {
     @State private var position: ScrollPosition
     /// The page in the middle. Only it and its two neighbours are drawn: the others are empty pages of the same size.
     @State private var near: Int
+    /// A finger is held on a page and moves the hour: the pages stay where they are meanwhile.
+    @State private var scrubbing = false
 
     init(place: Place, model: ChartModel, layout: ChartLayout, now: Date, selectedHour: Int, width: CGFloat, palette: Palette,
          track: DayTrack, pass: @escaping (ForecastDay, Bool) -> Void, pick: @escaping (Int) -> Void) {
@@ -305,7 +304,7 @@ private struct ChartPager: View {
                         let day = days[index]
                         DaySlice(place: place, model: model, stamp: model.stamp, layout: layout, day: day, now: now,
                                  selectedHour: day.all.contains(selectedHour) ? selectedHour : nil,
-                                 pageWidth: width, palette: palette, pick: pick)
+                                 pageWidth: width, palette: palette, pick: pick, scrub: { scrubbing = $0 })
                             .equatable()
                     } else {
                         Color.clear.frame(width: width, height: layout.height)
@@ -314,8 +313,10 @@ private struct ChartPager: View {
             }
         }
         .scrollPosition($position)
+        .scrollDisabled(scrubbing)
         .scrollTargetBehavior(DayStops(row: .charts, lead: track.lead, step: width, single: true))
         .scrollIndicators(.hidden)
+        .simultaneousGesture(DragGesture(minimumDistance: 0).onChanged { _ in track.touched(.charts) })
         .onScrollPhaseChange { _, phase in
             if let index = track.phase(.charts, phase), days.indices.contains(index) { pass(days[index], true) }
         }
@@ -358,6 +359,8 @@ private struct DaySlice: View, Equatable {
     let pageWidth: CGFloat
     let palette: Palette
     let pick: (Int) -> Void
+    /// A finger is held on the page, or has let go.
+    var scrub: (Bool) -> Void = { _ in }
 
     /// A page is drawn again only when something it shows has changed: not for an hour picked on another day.
     nonisolated static func == (a: DaySlice, b: DaySlice) -> Bool {
@@ -377,20 +380,55 @@ private struct DaySlice: View, Equatable {
                 pen.draw(panel, in: layout.plot(n), nights: model.nights, selected: selectedHour ?? -1)
             }
             pen.hourAxis(y: size.height - ChartLayout.hourAxis)
+            if let selectedHour { pen.hourMark(selectedHour) }
         }
         .frame(width: width, height: layout.height)
         .contentShape(.rect)
         .onTapGesture { location in
-            let time = start.addingTimeInterval(Double(location.x / hourWidth) * 3_600)
-            let hours = place.hours
-            let hit = day.all.first { hours[$0].time <= time && time < hours[$0].end }
-                ?? day.all.min { abs(hours[$0].time.timeIntervalSince(time)) < abs(hours[$1].time.timeIntervalSince(time)) }
-            if let hit { pick(hit) }
+            pick(at: location.x, start: start, hourWidth: hourWidth)
         }
+        // a finger held down takes the line along: every hour it passes is read out above the charts
+        .gesture(HoldScrub { x, holding in
+            scrub(holding)
+            if holding { pick(at: x, start: start, hourWidth: hourWidth) }
+        })
         .accessibilityElement(children: .ignore)
         .accessibilityIdentifier("charts\(day.id - clock.dayNumber(now))")
         .accessibilityLabel("Charts for \(clock.dayName(place.hours[day.all.lowerBound].time, now: now))")
         .accessibilityHint("The forecast table shows the same hours as numbers.")
+    }
+}
+
+extension DaySlice {
+    /// The hour under a point of the page becomes the picked one.
+    fileprivate func pick(at x: CGFloat, start: Date, hourWidth: CGFloat) {
+        let time = start.addingTimeInterval(Double(x / hourWidth) * 3_600)
+        let hours = place.hours
+        let hit = day.all.first { hours[$0].time <= time && time < hours[$0].end }
+            ?? day.all.min { abs(hours[$0].time.timeIntervalSince(time)) < abs(hours[$1].time.timeIntervalSince(time)) }
+        if let hit, hit != selectedHour { pick(hit) }
+    }
+}
+
+/// A finger held still for a moment, then moved: UIKit's long press, which leaves a swipe to the pages
+/// (a SwiftUI long press on a page took the swipes for itself, and the charts no longer turned).
+private struct HoldScrub: UIGestureRecognizerRepresentable {
+    /// Where the finger is across the page, and whether it is still down.
+    let moved: (CGFloat, Bool) -> Void
+
+    func makeUIGestureRecognizer(context: Context) -> UILongPressGestureRecognizer {
+        let hold = UILongPressGestureRecognizer()
+        hold.minimumPressDuration = 0.25
+        return hold
+    }
+
+    func handleUIGestureRecognizerAction(_ hold: UILongPressGestureRecognizer, context: Context) {
+        let x = context.converter.localLocation.x
+        switch hold.state {
+        case .began, .changed: moved(x, true)
+        case .ended, .cancelled, .failed: moved(x, false)
+        default: break
+        }
     }
 }
 
@@ -427,6 +465,19 @@ private struct ChartPen {
         context.draw(label, at: CGPoint(x: 6, y: ChartLayout.dayHeader / 2), anchor: .leading)
         context.stroke(Path { $0.move(to: CGPoint(x: 0.5, y: 4)); $0.addLine(to: CGPoint(x: 0.5, y: totalHeight - 4)) },
                        with: .color(palette.ink.opacity(0.22)), lineWidth: 1)
+    }
+
+    /// The picked hour, written at the top of its line: the time the numbers beside the titles are for.
+    mutating func hourMark(_ index: Int) {
+        guard indices.contains(index) else { return }
+        let label = context.resolve(Text(verbatim: place.clock.hhmm(core[index].time))
+            .font(.caption.weight(.bold).monospacedDigit()).foregroundStyle(palette.ground))
+        let size = label.measure(in: CGSize(width: 100, height: 40))
+        let box = CGSize(width: size.width + 14, height: size.height + 4)
+        let x = max(box.width / 2 + 2, min(mid(index), width - box.width / 2 - 2))
+        let rect = CGRect(x: x - box.width / 2, y: (ChartLayout.dayHeader - box.height) / 2, width: box.width, height: box.height)
+        context.fill(Path(roundedRect: rect, cornerRadius: box.height / 2), with: .color(palette.ink))
+        context.draw(label, at: CGPoint(x: rect.midX, y: rect.midY), anchor: .center)
     }
 
     mutating func hourAxis(y: CGFloat) {

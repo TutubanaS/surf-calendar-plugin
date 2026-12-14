@@ -28,6 +28,20 @@ final class ForecastStore {
             for world in World.allCases { summarize(world) }
         }
     }
+    /// How many days ahead the headline card looks; 0 is the whole forecast. The reader's choice.
+    var horizon: Int {
+        didSet { defaults.set(horizon, forKey: Self.horizonKey) }
+    }
+    /// The reader's own lists of places.
+    private(set) var lists: [PlaceList] = [] {
+        didSet { if let data = try? JSONEncoder().encode(lists) { defaults.set(data, forKey: "lists") } }
+    }
+    /// What the headline card of each side is about: "soonest" (the next window at the reader's places),
+    /// "best" (the best one in the time the card looks at), "nearest" (the place nearest to the reader), or
+    /// "place:<id>" (one place of their choice).
+    private(set) var leads: [World: String] = [:]
+    /// The place nearest to the reader on each side, once they have asked for it.
+    private(set) var nearest: [World: String] = [:]
     /// The page's "what to take" rules and camera lines, once they have been read.
     private(set) var gear: GearEngine?
     /// What the reader owns: boards, wetsuits, skis, snowboards. Kept on the phone.
@@ -42,6 +56,8 @@ final class ForecastStore {
     private let defaults = UserDefaults.standard
     private static let whenKey = "when"
     private static let ownedKey = "inventory"
+    private static let horizonKey = "horizon"
+    private let locator = Locator()
     @ObservationIgnored private var rides: [String: OwnedGear?] = [:]
     private var designSignature: [Int] = []
     private var lastCheck: Date?
@@ -53,6 +69,12 @@ final class ForecastStore {
 
     init() {
         when = UserDefaults.standard.string(forKey: Self.whenKey).flatMap(When.init(rawValue:)) ?? .all
+        horizon = UserDefaults.standard.integer(forKey: Self.horizonKey)
+        if let data = UserDefaults.standard.data(forKey: "lists"), let saved = try? JSONDecoder().decode([PlaceList].self, from: data) { lists = saved }
+        for world in World.allCases {
+            leads[world] = UserDefaults.standard.string(forKey: "lead.\(world.rawValue)")
+            nearest[world] = UserDefaults.standard.string(forKey: "nearest.\(world.rawValue)")
+        }
         if let data = UserDefaults.standard.data(forKey: Self.ownedKey), let saved = try? JSONDecoder().decode([OwnedGear].self, from: data) {
             owned = saved
         }
@@ -85,7 +107,40 @@ final class ForecastStore {
 
     func headline(_ world: World) -> Headline? {
         guard let data = datasets[world] else { return nil }
-        return Overview.headline(data, mine: mine(world), now: now)
+        let within = horizon > 0 && horizon < data.forecastDays ? horizon : nil
+        let lead = lead(world)
+        var about: Place?
+        if lead == "nearest" { about = nearest[world].flatMap { data.byID[$0] } }
+        if lead.hasPrefix("place:") { about = data.byID[String(lead.dropFirst(6))] }
+        if let about { return Overview.headline(data, mine: [about], now: now, within: within) }
+        return Overview.headline(data, mine: mine(world), now: now, within: within, best: lead != "soonest")
+    }
+
+    func lead(_ world: World) -> String { leads[world] ?? "soonest" }
+
+    func setLead(_ lead: String, for world: World) {
+        leads[world] = lead
+        defaults.set(lead, forKey: "lead.\(world.rawValue)")
+        if lead == "nearest", nearest[world] == nil { Task { await locate() } }
+    }
+
+    /// Asks where the phone is, once, and keeps the nearest place of each side. False when the reader says no.
+    @discardableResult
+    func locate() async -> Bool {
+        guard let here = await locator.once() else { return false }
+        for world in World.allCases {
+            guard let data = datasets[world] else { continue }
+            func away(_ place: Place) -> Double {
+                guard let latitude = place.latitude, let longitude = place.longitude else { return .infinity }
+                let dy = (latitude - here.coordinate.latitude) * 111, dx = (longitude - here.coordinate.longitude) * 111 * cos(latitude * .pi / 180)
+                return dx * dx + dy * dy
+            }
+            if let place = data.places.min(by: { away($0) < away($1) }) {
+                nearest[world] = place.id
+                defaults.set(place.id, forKey: "nearest.\(world.rawValue)")
+            }
+        }
+        return true
     }
 
     /// The wetsuit for a set of numbers, in words, when the ranking has been read.
@@ -124,11 +179,42 @@ final class ForecastStore {
         return "\(place.world.rawValue) \(place.id) \(forecast) \(gear.map { ObjectIdentifier($0).hashValue } ?? 0)"
     }
 
+    // MARK: the reader's own lists
+
+    func addList(_ name: String, world: World) -> PlaceList {
+        let list = PlaceList(world: world, name: name)
+        lists.append(list)
+        return list
+    }
+
+    func removeList(_ id: UUID) { lists.removeAll { $0.id == id } }
+
+    func rename(_ id: UUID, to name: String) {
+        if let index = lists.firstIndex(where: { $0.id == id }) { lists[index].name = name }
+    }
+
+    func toggle(_ place: String, in id: UUID) {
+        guard let index = lists.firstIndex(where: { $0.id == id }) else { return }
+        if let at = lists[index].places.firstIndex(of: place) { lists[index].places.remove(at: at) } else { lists[index].places.append(place) }
+    }
+
+    /// The headline for the list on screen (`Overview.headline(_:among:…)`).
+    func headline(_ world: World, among places: [Place], name: String, own: Bool) -> Headline? {
+        guard let data = datasets[world] else { return nil }
+        return Overview.headline(data, among: places, name: name, own: own, now: now,
+                                 within: horizon > 0 && horizon < data.forecastDays ? horizon : nil)
+    }
+
     // MARK: the reader's own gear
 
     func own(_ gear: OwnedGear) { owned.append(gear) }
 
     func disown(_ id: UUID) { owned.removeAll { $0.id == id } }
+
+    /// Another name or another kind for something already owned.
+    func change(_ thing: OwnedGear) {
+        if let index = owned.firstIndex(where: { $0.id == thing.id }) { owned[index] = thing }
+    }
 
     func owned(_ world: World, group: String? = nil) -> [OwnedGear] {
         owned.filter { $0.world == world && (group == nil || $0.group == group) }

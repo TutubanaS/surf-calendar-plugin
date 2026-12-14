@@ -6,6 +6,10 @@ struct RootView: View {
     @Environment(ForecastStore.self) private var store
     @Environment(Router.self) private var router
     @Environment(\.scenePhase) private var scenePhase
+    /// Whether the first questions have been answered.
+    @AppStorage("onboarded") private var onboarded = false
+    /// The two seconds of the fish: only for an app started afresh, which is when this view is made.
+    @State private var intro = !UserDefaults.standard.bool(forKey: "nointro")
 
     var body: some View {
         @Bindable var router = router
@@ -15,6 +19,10 @@ struct RootView: View {
             }
             Tab("Ski", systemImage: "mountain.2.fill", value: AppTab.ski) {
                 HomeView(world: .ski, path: $router.skiPath)
+            }
+            Tab("My gear", systemImage: "surfboard.fill", value: AppTab.gear) {
+                InventoryView(worlds: World.allCases, closable: false)
+                    .environment(\.palette, Palette.of(router.lastWorld))
             }
             Tab(value: AppTab.search, role: .search) {
                 SearchView(path: $router.searchPath)
@@ -40,5 +48,15 @@ struct RootView: View {
         .onChange(of: store.phase(.surf)) { router.resolve(store: store) }
         .onChange(of: store.phase(.ski)) { router.resolve(store: store) }
         .onOpenURL { router.handle($0, store: store) }
+        .overlay {
+            if intro {
+                IntroView(world: router.lastWorld) { intro = false }       // it has left the screen by itself: nothing to fade
+            }
+        }
+        .fullScreenCover(isPresented: Binding(get: { !onboarded }, set: { onboarded = !$0 })) {
+            OnboardingView { onboarded = true }
+                .environment(store)
+                .environment(router)
+        }
     }
 }

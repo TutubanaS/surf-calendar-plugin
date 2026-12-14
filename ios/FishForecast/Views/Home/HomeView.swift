@@ -27,7 +27,13 @@ private struct HomeList: View, Equatable {
     @Environment(ForecastStore.self) private var store
     @AppStorage private var savedScope: String
     @State private var guide: Guide?
-    @State private var showsOwn = false
+    /// Naming a new list, and the list whose places are being chosen.
+    @State private var naming = false
+    @State private var newName = ""
+    @State private var editing: PlaceList?
+    /// The reader's lists are trembling, each with a button to delete it; and whether the touch under way is theirs.
+    @State private var trembling = false
+    @State private var kept = false
 
     init(world: World, open: @escaping (PlaceLink) -> Void) {
         self.world = world
@@ -55,16 +61,14 @@ private struct HomeList: View, Equatable {
         .sheet(item: $guide) { guide in
             GuideSheet(guide: guide).environment(\.palette, palette)
         }
-        .sheet(isPresented: $showsOwn) {
-            InventoryView(world: world).environment(\.palette, palette)
-        }
     }
 
     // MARK: the forecast
 
-    /// "my", or a country code. Starts on your own places when you have any.
+    /// "my", a country code, or "list:<id>" for a list of the reader's own. Starts on your own places when you have any.
     private func scope(_ data: Dataset) -> String {
         if savedScope == "my" || data.countries.contains(where: { $0.code == savedScope }) { return savedScope }
+        if store.lists.contains(where: { "list:\($0.id)" == savedScope && $0.world == world }) { return savedScope }
         if !(store.mine(world).isEmpty) { return "my" }
         return data.countries.first?.code ?? "my"
     }
@@ -72,12 +76,24 @@ private struct HomeList: View, Equatable {
     private func forecast(_ data: Dataset) -> some View {
         let scope = scope(data)
         let mine = store.mine(world)
-        let places = store.ranked(scope == "my" ? mine : data.places.filter { $0.country == scope }, in: world)
-        let headline = store.headline(world)
+        let list = store.lists.first { "list:\($0.id)" == scope }
+        let shown = scope == "my" ? mine : list.map { list in data.places.filter { list.places.contains($0.id) } }
+            ?? data.places.filter { $0.country == scope }
+        let places = store.ranked(shown, in: world)
+        // the card at the top is about the list under it; on the reader's own places it can also be about
+        // one place of their choice, the nearest, or simply the next window
+        let lead = store.lead(world)
+        let headline = scope == "my" && lead != "best"
+            ? store.headline(world)
+            : store.headline(world, among: shown,
+                             name: scope == "my" ? "your \(world.many)" : list?.name ?? data.countries.first { $0.code == scope }?.name ?? "this list",
+                             own: scope == "my")
         return List {
             Section {
                 if let headline {
-                    HeroCard(headline: headline, place: headline.target.flatMap(store.place), data: data, now: store.now) {
+                    HeroCard(headline: headline, place: headline.target.flatMap(store.place), data: data, now: store.now,
+                             horizon: store.horizon, setHorizon: { store.horizon = $0 },
+                             lead: store.lead(world), choices: mine, setLead: { store.setLead($0, for: world) }) {
                         if let target = headline.target { open(PlaceLink(target)) }
                     }
                     .listRowInsets(EdgeInsets())
@@ -87,7 +103,17 @@ private struct HomeList: View, Equatable {
             }
 
             Section {
-                if places.isEmpty {
+                if let list {
+                    Button {
+                        editing = list
+                    } label: {
+                        Label(places.isEmpty ? "Add \(world.many) to \(list.name)" : "Add or remove \(world.many)", systemImage: "plus.circle.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(palette.tint)
+                    }
+                    .listRowBackground(palette.surface)
+                }
+                if places.isEmpty, list == nil {
                     Text("No \(world.many) here yet. Star a \(world.one) in another list to follow it.")
                         .font(.subheadline)
                         .foregroundStyle(palette.muted)
@@ -99,7 +125,10 @@ private struct HomeList: View, Equatable {
                 }
             } header: {
                 VStack(alignment: .leading, spacing: 10) {
-                    ScopeBar(world: world, mine: mine.count, countries: data.countries, selection: scope) { picked in
+                    ScopeBar(world: world, mine: mine.count, lists: store.lists.filter { $0.world == world }, countries: data.countries,
+                             selection: scope, add: { newName = ""; naming = true },
+                             remove: { id in withAnimation(.snappy(duration: 0.25)) { store.removeList(id) } },
+                             keep: { kept = true }, trembling: $trembling) { picked in
                         withAnimation(.snappy(duration: 0.25)) { savedScope = picked }
                     }
                     WhenPicker(span: places.first.map { Overview.span($0, in: store.when, now: store.now) })
@@ -119,14 +148,34 @@ private struct HomeList: View, Equatable {
         .contentMargins(.top, 4, for: .scrollContent)
         .scrollContentBackground(.hidden)
         .refreshable { await store.refresh() }
+        // a tap anywhere but on the trembling lists puts them at rest again
+        .simultaneousGesture(TapGesture().onEnded {
+            guard trembling else { return }
+            Task { @MainActor in
+                if kept { kept = false } else { withAnimation(.snappy(duration: 0.2)) { trembling = false } }
+            }
+        }, including: trembling ? .all : .subviews)       // only while they tremble: otherwise it takes the taps meant for the rows
+        .alert("A list of your own", isPresented: $naming) {
+            TextField("Its name", text: $newName)
+            Button("Create") {
+                let name = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard !name.isEmpty else { return }
+                let list = store.addList(name, world: world)
+                savedScope = "list:\(list.id)"
+                editing = list
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Give it a name, then put the \(world.many) you want in it.")
+        }
+        .sheet(item: $editing) { list in
+            ListEditor(id: list.id, world: world).environment(\.palette, palette)
+        }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("How it works", systemImage: "info.circle") {
                     guide = Guides.guide(.page, place: nil, data: data)
                 }
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button("My gear", systemImage: world == .ski ? "skis.fill" : "surfboard.fill") { showsOwn = true }
             }
         }
     }
@@ -151,12 +200,37 @@ private struct HomeList: View, Equatable {
             }
             .tint(palette.tint)
         }
+        // a long press lifts the row, like the card at the top, and offers what can be done with the place
         .contextMenu {
             Button {
                 withAnimation { store.toggleFavourite(place.ref) }
             } label: {
                 Label(starred ? "Remove from \(world.mine.lowercased())" : "Add to \(world.mine.lowercased())",
                       systemImage: starred ? "star.slash" : "star")
+            }
+            let lists = store.lists.filter { $0.world == world }
+            if !lists.isEmpty {
+                Section("Your lists") {
+                    ForEach(lists) { list in
+                        let inside = list.places.contains(place.id)
+                        Button {
+                            withAnimation { store.toggle(place.id, in: list.id) }
+                        } label: {
+                            Label(inside ? "Take out of \(list.name)" : "Put in \(list.name)", systemImage: inside ? "minus.circle" : "plus.circle")
+                        }
+                    }
+                }
+            }
+            Section("The card at the top") {
+                let fixed = store.lead(world) == "place:\(place.id)"
+                Button {
+                    withAnimation { store.setLead(fixed ? "best" : "place:\(place.id)", for: world) }
+                } label: {
+                    Label(fixed ? "Back to the best there is" : "Always about \(place.name)", systemImage: fixed ? "trophy" : "pin")
+                }
+            }
+            if let webcam = place.webcam {
+                Link(destination: webcam) { Label("Open its camera", systemImage: "video") }
             }
         }
     }
@@ -203,15 +277,61 @@ private struct HomeList: View, Equatable {
 private struct ScopeBar: View {
     let world: World
     let mine: Int
+    var lists: [PlaceList] = []
     let countries: [Dataset.Country]
     let selection: String
+    var add: (() -> Void)?
+    var remove: ((UUID) -> Void)?
+    /// Says that the touch under way belongs to the trembling lists: it must not end the trembling.
+    var keep: () -> Void = {}
+    /// A long press on a list of your own sets them trembling, each with a button to throw it away, like the
+    /// apps on the home screen.
+    @Binding var trembling: Bool
     let pick: (String) -> Void
     @Environment(\.palette) private var palette
+    @State private var tilt = false
 
     var body: some View {
         ScrollView(.horizontal) {
             HStack(spacing: 8) {
+                if let add {
+                    Button(action: add) {
+                        Image(systemName: "plus")
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(palette.ink)
+                            .frame(width: 36, height: 36)
+                            .background(palette.surface, in: .circle)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Make a list of your own")
+                }
                 chip("my", world.mine, mine)
+                ForEach(lists) { list in
+                    chip("list:\(list.id)", list.name, list.places.count)
+                        .rotationEffect(.degrees(trembling ? (tilt ? 1.8 : -1.8) : 0))
+                        .overlay(alignment: .topLeading) {
+                            if trembling {
+                                Button {
+                                    keep()
+                                    remove?(list.id)
+                                    if lists.count <= 1 { trembling = false }
+                                } label: {
+                                    Image(systemName: "minus.circle.fill")
+                                        .font(.title3)
+                                        .symbolRenderingMode(.palette)
+                                        .foregroundStyle(.white, Signal.bad)
+                                }
+                                .buttonStyle(.plain)
+                                .offset(x: -8, y: -8)
+                                .accessibilityLabel("Delete the list \(list.name)")
+                                .transition(.scale.combined(with: .opacity))
+                            }
+                        }
+                        .simultaneousGesture(LongPressGesture(minimumDuration: 0.45).onEnded { _ in
+                            keep()
+                            withAnimation(.snappy(duration: 0.2)) { trembling = true }
+                        })
+                }
                 ForEach(countries) { country in
                     chip(country.code, country.name, country.count)
                 }
@@ -220,6 +340,14 @@ private struct ScopeBar: View {
         }
         .scrollIndicators(.hidden)
         .scrollClipDisabled()
+        .sensoryFeedback(.impact(weight: .medium), trigger: trembling) { _, on in on }
+        .onChange(of: trembling) {
+            if trembling {
+                withAnimation(.easeInOut(duration: 0.13).repeatForever(autoreverses: true)) { tilt = true }
+            } else {
+                withAnimation(.snappy(duration: 0.15)) { tilt = false }
+            }
+        }
     }
 
     /// The flag of a two-letter country code: its letters as regional indicator symbols.
@@ -235,7 +363,7 @@ private struct ScopeBar: View {
             pick(code)
         } label: {
             HStack(spacing: 6) {
-                if code != "my", let flag = Self.flag(code) {
+                if code != "my", !code.hasPrefix("list:"), let flag = Self.flag(code) {
                     Text(verbatim: flag)
                         .font(.subheadline)
                         .accessibilityHidden(true)
@@ -374,5 +502,103 @@ struct PlaceRow: View {
         }
         .padding(.vertical, 2)
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// The places of one of the reader's own lists: every place of the side, to tick or untick, with a search;
+/// and the list's name, and the way to throw it away.
+private struct ListEditor: View {
+    let id: UUID
+    let world: World
+
+    @Environment(ForecastStore.self) private var store
+    @Environment(\.palette) private var palette
+    @Environment(\.dismiss) private var dismiss
+    @State private var search = ""
+    @State private var name = ""
+
+    var body: some View {
+        let list = store.lists.first { $0.id == id }
+        let key = Place.fold(search.trimmingCharacters(in: .whitespaces))
+        let all = (store.dataset(world)?.places ?? [])
+            .filter { key.isEmpty || $0.searchKey.contains(key) }
+            .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+        NavigationStack {
+            List {
+                Section("Name") {
+                    TextField("Its name", text: $name)
+                        .onSubmit { rename() }
+                }
+                .listRowBackground(palette.surface)
+                Section("In this list") {
+                    ForEach(all) { place in
+                        let inside = list?.places.contains(place.id) ?? false
+                        Button {
+                            store.toggle(place.id, in: id)
+                        } label: {
+                            HStack {
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text(place.name).font(.body.weight(.semibold)).foregroundStyle(palette.ink)
+                                    Text([place.region, place.countryName].filter { !$0.isEmpty }.joined(separator: ", "))
+                                        .font(.footnote).foregroundStyle(palette.muted)
+                                }
+                                Spacer(minLength: 8)
+                                Image(systemName: inside ? "checkmark.circle.fill" : "circle")
+                                    .foregroundStyle(inside ? palette.tint : palette.muted)
+                            }
+                            .contentShape(.rect)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(inside ? .isSelected : [])
+                    }
+                }
+                .listRowBackground(palette.surface)
+                Section {
+                    Button("Delete this list", role: .destructive) {
+                        store.removeList(id)
+                        dismiss()
+                    }
+                }
+                .listRowBackground(palette.surface)
+            }
+            .scrollContentBackground(.hidden)
+            .background(palette.ground.ignoresSafeArea())
+            .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search a place")
+            .navigationTitle(list?.name ?? "List")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") {
+                        rename()
+                        dismiss()
+                    }
+                }
+            }
+            .onAppear { name = list?.name ?? "" }
+            // the way out is at the thumb, not hidden in a corner: it says what is being saved
+            .safeAreaInset(edge: .bottom) {
+                Button {
+                    rename()
+                    dismiss()
+                } label: {
+                    let count = list?.places.count ?? 0
+                    Text(count == 0 ? "Save the empty list" : "Save the list with \(count) \(count == 1 ? world.one : world.many)")
+                        .font(.headline)
+                        .foregroundStyle(palette.ink)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 54)
+                        .glassEffect(.regular.tint(palette.tint.opacity(0.28)).interactive(), in: .capsule)
+                }
+                .buttonStyle(.plain)
+                .padding(.horizontal, 20)
+                .padding(.bottom, 8)
+            }
+        }
+        .tint(palette.tint)
+    }
+
+    private func rename() {
+        let new = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !new.isEmpty { store.rename(id, to: new) }
     }
 }

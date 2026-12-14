@@ -6,7 +6,7 @@ final class InventoryTests: XCTestCase {
     func testAddABoardAndFindItInWhatToTake() {
         let app = XCUIApplication()
         // a launch argument in place of the saved list: the test starts with nothing owned
-        var arguments = ["-inventory", "none", "-when", "all"]
+        var arguments = ["-onboarded", "YES", "-inventory", "none", "-when", "all"]
         if let source = ProcessInfo.processInfo.environment["FF_SOURCE"] { arguments += ["-source", source] }
         app.launchArguments = arguments
         app.launch()
@@ -23,7 +23,20 @@ final class InventoryTests: XCTestCase {
         app.buttons["Add"].tap()
         XCTAssertTrue(app.staticTexts["Twin fish"].waitForExistence(timeout: 5), "the board that was added is not in the list")
         XCTAssertTrue(app.staticTexts["Fish"].exists, "the board's kind is not shown under its name")
-        app.buttons["Done"].tap()
+
+        // a tap on it changes its kind, and back
+        app.staticTexts["Twin fish"].tap()
+        XCTAssertTrue(app.staticTexts["Groveller"].waitForExistence(timeout: 5), "the board did not open for changing")
+        app.staticTexts["Groveller"].tap()
+        app.buttons["Save"].tap()
+        XCTAssertTrue(app.staticTexts["Groveller"].waitForExistence(timeout: 5), "the board's new kind is not shown")
+        XCTAssertFalse(app.staticTexts["Fish"].exists, "the board still shows its old kind")
+        app.staticTexts["Twin fish"].tap()
+        XCTAssertTrue(app.staticTexts["Fish"].waitForExistence(timeout: 5))
+        app.staticTexts["Fish"].tap()
+        app.buttons["Save"].tap()
+        XCTAssertTrue(app.staticTexts["Twin fish"].waitForExistence(timeout: 5))
+        app.tabBars.buttons["Surf"].tap()
 
         app.staticTexts["Scheveningen"].firstMatch.tap()
         let take = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Show what to take'")).firstMatch

@@ -17,11 +17,18 @@ struct Fact: Sendable, Identifiable, Equatable {
         case noScore
     }
 
+    /// What the line means for the day: the colour of its dot. Good is green, so-so amber, bad red;
+    /// plain is a number that is neither (the water, the tide).
+    enum Verdict: Sendable, Equatable {
+        case good, fair, bad, plain
+    }
+
     let tone: Tone
     let label: String
     let text: String
     /// The explanation after the numbers.
     let note: String
+    var verdict: Verdict = .plain
 
     var id: String { label }
 }
@@ -119,15 +126,22 @@ enum HourFacts {
             swell = "It runs past this beach instead of into it."
         }
 
+        let reaches: Fact.Verdict
+        if let blocked = info.blocked, blocked.contains(h.swellDir) { reaches = .bad }
+        else if info.reachTable != nil { reaches = lets >= 0.85 ? .good : lets >= 0.5 ? .fair : .bad }
+        else if Geo.angDiff(h.swellDir, info.swellFrom) > 100 { reaches = .bad }
+        else { reaches = out == 0 ? .good : out < 60 ? .fair : .bad }
+
         var facts = [
             Fact(tone: .wind(h.kind), label: "Wind",
                  text: "\(h.wind) kn from the \(Geo.compass(h.windDir)), \(h.kind.word), gusts \(h.gust) kn.",
-                 note: windWords[h.kind] ?? ""),
+                 note: windWords[h.kind] ?? "", verdict: h.kind == .onshore ? .bad : h.kind == .cross ? .fair : .good),
             Fact(tone: .swell, label: "Swell",
                  text: "\(Num.one(h.height)) m at sea, \(Num.int(h.period)) s apart, from the \(Geo.compass(h.swellDir)): about \(Num.one(h.surf)) m at the beach.",
-                 note: swell),
+                 note: swell, verdict: reaches),
             Fact(tone: .energy, label: "Energy",
-                 text: "\(Num.int(h.energy)) kW per metre of wave: \(DaySummary.pushWord(h.energy)).", note: ""),
+                 text: "\(Num.int(h.energy)) kW per metre of wave: \(DaySummary.pushWord(h.energy)).", note: "",
+                 verdict: h.energy < 2 ? .bad : h.energy < 6 ? .fair : .good),
         ]
         if let sea = h.sea {
             var numbers: [String: Double] = ["water": sea, "wind": Double(h.wind)]
@@ -164,19 +178,23 @@ enum HourFacts {
             Fact(tone: .snow, label: "Snow",
                  text: (h.fresh >= 1 ? "\(h.fresh) cm new in 24 hours" : "Nothing new in 24 hours") + ground + "."
                     + (snowing ? " Snowing." : ""),
-                 note: ""),
-            Fact(tone: .sky, label: "Sky", text: sky, note: seeing),
+                 note: "", verdict: h.fresh >= 5 ? .good : h.fresh >= 1 ? .fair : .plain),
+            Fact(tone: .sky, label: "Sky", text: sky, note: seeing,
+                 verdict: !seeing.isEmpty ? .bad : h.cloud.map { $0 < 30 ? .good : $0 < 70 ? .fair : .bad } ?? .plain),
             Fact(tone: .skiWind(level), label: "Wind",
-                 text: "\(h.wind) km/h from the \(Geo.compass(h.windDir)), gusts \(h.gust) km/h.", note: lifts),
+                 text: "\(h.wind) km/h from the \(Geo.compass(h.windDir)), gusts \(h.gust) km/h.", note: lifts,
+                 verdict: h.gust >= 70 || level == .strong ? .bad : level == .breezy ? .fair : .good),
             Fact(tone: .cold, label: "Cold",
-                 text: "\(Num.minus(h.temp)) °C at \(info.elevation) m, feels like \(Num.minus(h.feels)) °C.", note: ""),
+                 text: "\(Num.minus(h.temp)) °C at \(info.elevation) m, feels like \(Num.minus(h.feels)) °C.", note: "",
+                 verdict: h.feels <= -18 ? .bad : h.feels <= -10 ? .fair : .good),
         ]
         if let level = h.freezing {
             let where_ = level > info.top ? "above the whole ski area: whatever falls is rain"
                 : level - 300 > info.base
                     ? "inside the ski area: rain low down, snow above about \(Num.int(Double(level - 300) / 100) * 100) m"
                     : "below the lifts: snow all the way down"
-            facts.append(Fact(tone: .freezing, label: "0 °C", text: "At \(level) m, \(where_).", note: ""))
+            facts.append(Fact(tone: .freezing, label: "0 °C", text: "At \(level) m, \(where_).", note: "",
+                              verdict: level > info.top ? .bad : level - 300 > info.base ? .fair : .good))
         }
         facts.append(core.isDay
             ? Fact(tone: .score(core.score), label: "Score", text: "\(Num.short(core.score)) out of 10 for this hour.", note: "")

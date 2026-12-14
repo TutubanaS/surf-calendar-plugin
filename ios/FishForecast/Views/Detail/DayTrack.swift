@@ -12,6 +12,8 @@ import SwiftUI
 final class DayTrack: NSObject {
     enum Row: Hashable {
         case strip, charts
+        /// The words of the day card: they slide sideways with the days, a page a day, and never lead.
+        case words
         /// Not a row: a finger dragged across the screen itself. It leads the way a row does.
         case hand
     }
@@ -21,8 +23,14 @@ final class DayTrack: NSObject {
     final class Lead: @unchecked Sendable {
         fileprivate(set) var row: Row?
         fileprivate(set) var progress: CGFloat = 0
-        /// The day the rule last sent a let-go row to.
+        /// Where each row itself last said it was, whoever moved it.
+        fileprivate(set) var seen: [Row: CGFloat] = [:]
+        /// The day the rows were resting on when the move under way began: a page goes one day from there at most.
+        fileprivate(set) var origin = 0
+        /// The row the rule last saw let go, the day it sent it to, and the speed it had, in days a second.
+        fileprivate(set) var released: Row?
         fileprivate(set) var stop: Int?
+        fileprivate(set) var speed: CGFloat = 0
     }
 
     private(set) var progress: CGFloat {
@@ -37,8 +45,8 @@ final class DayTrack: NSObject {
         set { lead.row = newValue }
     }
     private var movers: [Row: (CGFloat) -> Void] = [:]
-    /// Where each row last said it was, whoever moved it.
-    private var seen: [Row: CGFloat] = [:]
+    /// When a finger was last on each row.
+    private var touches: [Row: CFTimeInterval] = [:]
     /// Where the track was when a drag across the screen began.
     private var anchor: CGFloat = 0
     private var glide: Glide?
@@ -56,6 +64,7 @@ final class DayTrack: NSObject {
         middle = min(max(index, 0), max(0, count - 1))
         progress = CGFloat(middle)
         lead.progress = progress
+        lead.origin = middle
     }
 
     // MARK: rows
@@ -69,8 +78,14 @@ final class DayTrack: NSObject {
 
     func detach(_ row: Row) {
         movers[row] = nil
-        seen[row] = nil
+        lead.seen[row] = nil
+        touches[row] = nil
         if leader == row { leader = nil }
+    }
+
+    /// A finger is on a row. The row's own touch says so at once; its scroll view only once the move is under way.
+    func touched(_ row: Row) {
+        touches[row] = CACurrentMediaTime()
     }
 
     /// A row's scroll view says what it is doing. Returns the day a hand's move comes to rest on.
@@ -80,28 +95,38 @@ final class DayTrack: NSObject {
         case .tracking, .interacting:
             stop()
             if let old = leader, old != row { movers[old]?(bounded(progress)) }      // a second finger: the first row lets go
+            if leader != row {
+                hand = 0
+                sampled = nil
+                lead.origin = nearest(progress)
+            }
             leader = row
             lead.stop = nil
-            hand = 0
-            sampled = nil
+            lead.released = nil
             return nil
         case .decelerating:
             // Let go. The rule has said which day the row is going to; the track takes it there itself, from
             // the speed it has, in a third of a second. Left to coast there, a row takes more than a second
             // over the last few points.
-            guard leader == row, let rest = lead.stop else { return nil }
-            if let last = sampled, CACurrentMediaTime() - last > 0.08 { hand = 0 }      // held still before letting go
-            go(to: rest, speed: hand)
+            // A quick flick is over before the scroll view has said a finger was on it: the row then never
+            // led, but the rule saw it let go, and that is enough to take it from here.
+            guard leader == row || (leader == nil && glide == nil && lead.released == row), let rest = lead.stop else { return nil }
+            var speed = lead.speed
+            if leader == row, let last = sampled { speed = CACurrentMediaTime() - last > 0.08 ? 0 : hand }      // held still before letting go
+            if let at = lead.seen[row] { progress = at }
+            lead.released = nil
+            go(to: rest, speed: speed)
             return rest
         case .idle:
             guard leader == row else {
                 // at rest and led by nobody: a row that is not where the track is, is put there
-                if leader == nil, glide == nil, let at = seen[row], abs(at - bounded(progress)) > 0.01 { movers[row]?(bounded(progress)) }
+                if leader == nil, glide == nil, let at = lead.seen[row], abs(at - bounded(progress)) > 0.01 { movers[row]?(bounded(progress)) }
                 return nil
             }
             leader = nil
             let rest = nearest(progress)
             middle = rest
+            lead.origin = rest
             if abs(progress - CGFloat(rest)) > 0.002 {
                 go(to: rest)             // held between two days and let go: on to the nearer one
             } else {
@@ -116,7 +141,17 @@ final class DayTrack: NSObject {
     /// The leading row reports where it is. Returns the day that has just come to the middle, if another did.
     func moved(_ row: Row, to value: CGFloat) -> Int? {
         guard value.isFinite else { return nil }
-        seen[row] = value
+        lead.seen[row] = value
+        if leader == nil, glide == nil, abs(value - bounded(progress)) > 0.04,
+           let touch = touches[row], CACurrentMediaTime() - touch < 1.5 {
+            // It moved, not because the track moved it, and a finger was just on it. The scroll view says so
+            // itself, but late, and a quick flick is over before it does. The row leads from here. (Without
+            // the finger it is the scroll view settling its own layout, which is not a move to follow.)
+            leader = row
+            lead.stop = nil
+            hand = 0
+            sampled = nil
+        }
         guard leader == row else { return nil }
         return led(row, to: value)
     }
@@ -144,6 +179,7 @@ final class DayTrack: NSObject {
         if let old = leader, old != .hand { movers[old]?(bounded(progress)) }
         leader = .hand
         lead.stop = nil
+        lead.released = nil
         hand = 0
         sampled = nil
         anchor = bounded(progress)
@@ -177,7 +213,9 @@ final class DayTrack: NSObject {
         let target = CGFloat(min(max(index, 0), count - 1))
         leader = nil
         lead.stop = nil
+        lead.released = nil
         middle = Int(target)
+        lead.origin = middle
         guard animated, abs(progress - target) > 0.0005 else {
             stop()
             place(target)
@@ -201,6 +239,7 @@ final class DayTrack: NSObject {
         leader = nil
         self.count = max(1, count)
         middle = min(max(index, 0), self.count - 1)
+        lead.origin = middle
         place(CGFloat(middle))
     }
 
@@ -286,9 +325,10 @@ final class DayTrack: NSObject {
 
 /// Where a row comes to rest when a finger lets it go: on a whole day.
 ///
-/// The rule only speaks while a finger leads the row. SwiftUI also asks it about every place the row is put
-/// at from code, and a rule that always answers "the nearest day" turns a glide into jumps from day to day.
-/// A row the track moves therefore goes exactly where the track says, between two days too.
+/// SwiftUI also asks this rule about every place the row is put at from code, and a rule that always answers
+/// "the nearest day" turns a glide into jumps from day to day. So it only speaks for a row a finger has let
+/// go: one that leads the track, or one that is let go with a speed (a place set from code has none; a flick
+/// can be over before the track knows a finger was on the row at all).
 struct DayStops: ScrollTargetBehavior {
     let row: DayTrack.Row
     let lead: DayTrack.Lead
@@ -298,14 +338,20 @@ struct DayStops: ScrollTargetBehavior {
     var single = false
 
     func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
-        guard step > 0, lead.row == row else { return }
+        let speed = context.velocity.dx             // points a millisecond
+        guard step > 0, lead.row == row || abs(speed) > 0.01 else { return }
         let last = max(0, context.contentSize.width - context.containerSize.width)
+        let at = lead.seen[row] ?? lead.progress
         var stop = (target.rect.origin.x / step).rounded()
-        if single {     // one of the two days on screen when the finger let go
-            let at = lead.progress
-            stop = min(max(stop, at.rounded(.down)), at.rounded(.up))
+        if single {
+            // on to the next page with a flick, however short; without one, the nearer page; and never more
+            // than a page from where the rows were resting
+            if speed > 0.2 { stop = (at + 0.02).rounded(.down) + 1 } else if speed < -0.2 { stop = (at - 0.02).rounded(.up) - 1 } else { stop = at.rounded() }
+            stop = min(max(stop, CGFloat(lead.origin - 1)), CGFloat(lead.origin + 1))
         }
         target.rect.origin.x = min(max(0, stop * step), last)
-        lead.stop = Int(target.rect.origin.x / step + 0.5)
+        lead.stop = Int((target.rect.origin.x / step).rounded())
+        lead.released = row
+        lead.speed = speed * 1_000 / step
     }
 }

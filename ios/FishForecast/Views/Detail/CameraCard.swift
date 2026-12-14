@@ -24,6 +24,8 @@ struct CameraCard: View {
     /// would move everything under the reader's eyes. Out of view it waits, and changes when it is seen again.
     @State private var drawnToday: Bool?
     @State private var inView = true
+    /// The height of a card without a picture; `GearButton` has the same.
+    @ScaledMetric(relativeTo: .body) private var shortCard: CGFloat = 92
 
     var body: some View {
         let kind = CameraKind(place)
@@ -38,7 +40,8 @@ struct CameraCard: View {
         Group {
             if kind == .none {
                 let card = CameraWords.missing(place.world)
-                poster(card, hint: CameraWords.Hint(long: card.text, short: card.text), symbol: "video.slash.fill", dimmed: true)
+                poster(card, hint: CameraWords.Hint(long: card.text, short: "None found for this \(place.world == .ski ? "resort" : "beach") yet."),
+                       symbol: "video.slash.fill", dimmed: true)
             } else if !isToday {
                 // a camera films today only: the card says so, and a tap anywhere on it brings the days back to today
                 Button(action: backToToday) {
@@ -65,7 +68,7 @@ struct CameraCard: View {
         }
         .transition(.opacity)
         .onChange(of: realToday, initial: true) {
-            if !realToday { playing = false }
+            if !realToday { playing = false } else if case .play = kind, inView { playing = true }      // today, and a player to show: it plays without being asked
             if drawnToday == nil || !inView {
                 if drawnToday == nil { drawnToday = realToday }
             } else {
@@ -77,6 +80,7 @@ struct CameraCard: View {
         .onDisappear { playing = false }
         .onScrollVisibilityChange(threshold: 0.01) { visible in
             inView = visible
+            if visible, realToday, case .play = kind { playing = true }
             if visible, drawnToday != realToday {
                 withAnimation(.smooth(duration: 0.45)) { drawnToday = realToday }
             }
@@ -159,23 +163,16 @@ struct CameraCard: View {
                 Text(card.status)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(palette.muted)
-                // room for three lines, and for every line the card can get at this place
-                ZStack(alignment: .topLeading) {
-                    words("A\nA", "A")
-                    words(card.title, hint.short)
-                    ForEach(room, id: \.self) { line in
-                        words(line.title, line.hint)
-                    }
-                }
-                .hidden()
-                .accessibilityHidden(true)
-                .overlay(alignment: .topLeading) {
-                    ViewThatFits(in: .vertical) {
-                        words(card.title, hint.long)
-                        words(card.title, hint.short)
-                    }
-                }
+                Text(card.title)
+                    .font(.headline)
+                    .foregroundStyle(palette.ink)
+                Text(hint.short)
+                    .font(.subheadline)
+                    .foregroundStyle(palette.muted)
             }
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .frame(maxWidth: .infinity, alignment: .leading)
             if let mark {
                 Image(systemName: mark)
                     .font(.subheadline.weight(.semibold))
@@ -183,25 +180,13 @@ struct CameraCard: View {
                     .accessibilityHidden(true)
             }
         }
-        .padding(16)
+        .padding(.horizontal, 16)
+        .frame(height: shortCard)       // the height of the gear button under it: two cards of a kind
         .background(palette.surface, in: .rect(cornerRadius: 26, style: .continuous))
         .contentShape(.rect(cornerRadius: 26, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 
-    private func words(_ title: String, _ hint: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(title)
-                .font(.headline)
-                .foregroundStyle(palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-            Text(hint)
-                .font(.subheadline)
-                .foregroundStyle(palette.muted)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
 }
 
 /// A title and the short line under it: what the short card keeps room for.

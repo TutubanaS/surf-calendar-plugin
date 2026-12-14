@@ -8,6 +8,9 @@ struct SceneCard: View {
     /// Every day of the place in words. The card is as tall as the longest of them needs, so it keeps its
     /// height from day to day and what is below it never moves.
     var room: [DaySay] = []
+    /// Where the days are scrolled to. With it the words slide with the days, a card's width for a day:
+    /// the day that is leaving goes out on one side as the next comes in on the other.
+    var track: DayTrack?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var onScreen = true
     @State private var tween = SceneTween()
@@ -19,13 +22,17 @@ struct SceneCard: View {
         let look = SceneLook(say.scene)
         ZStack(alignment: .topLeading) {
             ForEach(room.indices, id: \.self) { index in
-                words(room[index])
+                DayWords(say: room[index])
                     .hidden()
                     .accessibilityHidden(true)
             }
-            words(say)
-                .contentTransition(.opacity)
-                .animation(.easeInOut(duration: 0.28), value: say.head)
+            if let track, !room.isEmpty, !reduceMotion {
+                SlidingWords(says: room, track: track)
+            } else {
+                DayWords(say: say)
+                    .contentTransition(.opacity)
+                    .animation(.easeInOut(duration: 0.28), value: say.head)
+            }
         }
         .foregroundStyle(look.ink)
         .padding(.horizontal, 20)
@@ -65,9 +72,11 @@ struct SceneCard: View {
     }
 }
 
-extension SceneCard {
-    /// The day in words: the verdict, then what is behind it.
-    private func words(_ say: DaySay) -> some View {
+/// The day in words: the verdict, then what is behind it.
+private struct DayWords: View {
+    let say: DaySay
+
+    var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(say.head)
                 .font(.display(.title3))
@@ -79,6 +88,43 @@ extension SceneCard {
                 .lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)
         }
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+    }
+}
+
+/// The words of the days as pages side by side, placed from the track like the strip and the charts: under
+/// a finger they move with it, and a day that is tapped slides in. Only the one or two days in view are there.
+private struct SlidingWords: View {
+    let says: [DaySay]
+    let track: DayTrack
+    /// The track's number as these words were last put.
+    @State private var at: CGFloat
+
+    init(says: [DaySay], track: DayTrack) {
+        self.says = says
+        self.track = track
+        _at = State(initialValue: track.progress)
+    }
+
+    var body: some View {
+        let low = Int(at.rounded(.down))
+        // a page is the width of the words and the card's margins on both sides: the neighbour waits just outside the card
+        Color.clear
+            .overlay(alignment: .topLeading) {
+                GeometryReader { box in
+                    ForEach([low, low + 1], id: \.self) { index in
+                        let away = CGFloat(index) - at
+                        if says.indices.contains(index), abs(away) < 1 {
+                            DayWords(say: says[index])
+                                .frame(width: box.size.width, alignment: .topLeading)
+                                .offset(x: away * (box.size.width + 40))
+                                .opacity(Double(1 - away * away * 0.6))
+                        }
+                    }
+                }
+            }
+            .onAppear { track.attach(.words) { at = $0 } }
+            .onDisappear { track.detach(.words) }
     }
 }
 

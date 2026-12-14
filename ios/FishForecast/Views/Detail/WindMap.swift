@@ -83,39 +83,85 @@ struct MapArrow: Identifiable, Equatable {
     let visible: Bool
 }
 
+/// Where a label sits, told from its arrow: how far from the middle of the map, and how many degrees round
+/// from the arrow itself. Told this way a label goes round with its arrow when the arrow turns.
+private struct TagPlace: Equatable {
+    /// Degrees clockwise from the arrow's own direction.
+    var offset: Double
+    /// Points from the middle of the map to the middle of the label.
+    var radius: Double
+}
+
 private struct ArrowOverlay: View {
     let arrows: [MapArrow]
     let palette: Palette
     @State private var tagSizes: [String: CGSize] = [:]
     /// The angles as drawn: they keep counting past 360 so an arrow turns the short way round.
     @State private var turned: [String: Double] = [:]
+    /// The labels as drawn.
+    @State private var placed: [String: TagPlace] = [:]
 
     var body: some View {
         GeometryReader { proxy in
             let size = proxy.size
-            let aim = MapLayout.place(arrows, sizes: tagSizes, in: size).bearings
-            let first = arrows.first.map { turned[$0.id] ?? aim[$0.id] ?? $0.bearing } ?? 0
-            let second = arrows.dropFirst().first.map { turned[$0.id] ?? aim[$0.id] ?? $0.bearing } ?? 0
-            // one drawing for the arrows and their labels: while an arrow turns, its label rides on its tail
-            ArrowScene(first: first, second: second, arrows: arrows, sizes: tagSizes, size: size, pin: palette.fireFill, tag: tag) { id, measured in
+            // where everything should end up: the page's own rules, worked out once per hour and not per frame
+            let aim = MapLayout.place(arrows, sizes: tagSizes, in: size)
+            let a = arrows.first, b = arrows.dropFirst().first
+            ArrowScene(first: a.map { turned[$0.id] ?? aim.bearings[$0.id] ?? $0.bearing } ?? 0,
+                       second: b.map { turned[$0.id] ?? aim.bearings[$0.id] ?? $0.bearing } ?? 0,
+                       firstTag: a.flatMap { placed[$0.id] } ?? TagPlace(offset: 0, radius: 0),
+                       secondTag: b.flatMap { placed[$0.id] } ?? TagPlace(offset: 0, radius: 0),
+                       placed: Set(placed.keys), arrows: arrows, sizes: tagSizes, size: size, pin: palette.fireFill, tag: tag) { id, measured in
                 tagSizes[id] = measured
             }
             .frame(width: size.width, height: size.height, alignment: .topLeading)
-            .onChange(of: aim, initial: true) { _, bearings in
-                let start = turned.isEmpty
-                var next = turned
-                for (id, bearing) in bearings {
-                    let before = next[id] ?? bearing
-                    next[id] = before + ((bearing - before + 540).truncatingRemainder(dividingBy: 360) - 180)
-                }
-                if start { turned = next } else { withAnimation(.spring(duration: 0.55, bounce: 0.1)) { turned = next } }
+            .onChange(of: aim, initial: true) { _, aim in
+                move(to: aim, in: size)
             }
         }
     }
 
+    /// The arrows turn to their new bearings the short way round, and each label goes with its arrow: only
+    /// its distance from the middle and its small angle to the arrow change, and those change evenly. Placing
+    /// the label afresh for every angle on the way made it leap, because the rules for a label (past the
+    /// tail or beside it, on which side, clear of the other label and of the edges) each flip at some angle.
+    private func move(to aim: MapLayout.Result, in size: CGSize) {
+        var angles = turned, places = placed
+        var fresh: [String: TagPlace] = [:]
+        for (id, bearing) in aim.bearings {
+            let before = angles[id] ?? bearing
+            angles[id] = before + Self.turn(from: before, to: bearing)
+            guard let origin = aim.origins[id], let tag = tagSizes[id] else { continue }
+            let x = Double(origin.width + tag.width / 2 - size.width / 2), y = Double(origin.height + tag.height / 2 - size.height / 2)
+            let round = Self.turn(from: bearing, to: atan2(x, -y) * 180 / .pi)       // from the arrow round to the label
+            if let old = places[id] {
+                places[id] = TagPlace(offset: old.offset + Self.turn(from: old.offset, to: round), radius: (x * x + y * y).squareRoot())
+            } else {
+                fresh[id] = TagPlace(offset: round, radius: (x * x + y * y).squareRoot())
+            }
+        }
+        // what is seen for the first time is simply there; what was there already moves
+        if turned.isEmpty { turned = angles }
+        if !fresh.isEmpty {
+            var still = Transaction()
+            still.disablesAnimations = true
+            withTransaction(still) { placed.merge(fresh) { _, new in new } }
+            places.merge(fresh) { _, new in new }
+        }
+        guard angles != turned || places != placed else { return }
+        withAnimation(.spring(duration: 0.5, bounce: 0)) {
+            turned = angles
+            placed = places
+        }
+    }
+
+    /// The degrees to turn from one direction to another, the short way round: -180 up to 180.
+    private static func turn(from: Double, to: Double) -> Double {
+        (to - from + 540).truncatingRemainder(dividingBy: 360) - 180
+    }
+
     private func tag(_ arrow: MapArrow) -> some View {
         HStack(spacing: 5) {
-            Circle().fill(arrow.color).frame(width: 8, height: 8)
             Text(arrow.label).foregroundStyle(palette.muted)
             Text(arrow.value).fontWeight(.bold).foregroundStyle(palette.ink)
             if !arrow.word.isEmpty {
@@ -133,10 +179,14 @@ private struct ArrowOverlay: View {
 }
 
 /// The arrows at the angles they are drawn at this instant, each with its label where that angle puts it.
-/// The angles are what animates, so the labels follow the arrows round instead of sliding straight across.
+/// The angles are what animates, and a label is placed from its arrow's angle, so it rides round with it.
 private struct ArrowScene<Tag: View>: View, @preconcurrency Animatable {
     var first: Double
     var second: Double
+    var firstTag: TagPlace
+    var secondTag: TagPlace
+    /// The labels that have a place yet.
+    let placed: Set<String>
     let arrows: [MapArrow]
     let sizes: [String: CGSize]
     let size: CGSize
@@ -144,17 +194,41 @@ private struct ArrowScene<Tag: View>: View, @preconcurrency Animatable {
     let tag: (MapArrow) -> Tag
     let measured: (String, CGSize) -> Void
 
-    var animatableData: AnimatablePair<Double, Double> {
-        get { AnimatablePair(first, second) }
-        set { first = newValue.first; second = newValue.second }
+    typealias Pair = AnimatablePair<Double, Double>
+
+    var animatableData: AnimatablePair<Pair, AnimatablePair<Pair, Pair>> {
+        get {
+            AnimatablePair(Pair(first, second), AnimatablePair(Pair(firstTag.offset, firstTag.radius), Pair(secondTag.offset, secondTag.radius)))
+        }
+        set {
+            first = newValue.first.first
+            second = newValue.first.second
+            firstTag = TagPlace(offset: newValue.second.first.first, radius: newValue.second.first.second)
+            secondTag = TagPlace(offset: newValue.second.second.first, radius: newValue.second.second.second)
+        }
+    }
+
+    /// The corner of a label: out from the middle at its arrow's angle plus its own, and kept inside the map.
+    private func corner(_ arrow: MapArrow, angle: Double, place: TagPlace) -> CGSize {
+        guard let tag = sizes[arrow.id] else { return .zero }
+        let t = (angle + place.offset) * .pi / 180
+        let x = size.width / 2 + place.radius * sin(t) - tag.width / 2
+        let y = size.height / 2 - place.radius * cos(t) - tag.height / 2
+        return CGSize(width: max(6, min(x, size.width - tag.width - 6)), height: max(6, min(y, size.height - tag.height - 6)))
     }
 
     var body: some View {
         let short = min(size.width, size.height)
         var drawn: [String: Double] = [:]
-        if let a = arrows.first { drawn[a.id] = first }
-        if let b = arrows.dropFirst().first { drawn[b.id] = second }
-        let layout = MapLayout.place(arrows, sizes: sizes, in: size, drawn: drawn)
+        var corners: [String: CGSize] = [:]
+        if let a = arrows.first {
+            drawn[a.id] = first
+            corners[a.id] = corner(a, angle: first, place: firstTag)
+        }
+        if let b = arrows.dropFirst().first {
+            drawn[b.id] = second
+            corners[b.id] = corner(b, angle: second, place: secondTag)
+        }
         return ZStack(alignment: .topLeading) {
             ForEach(arrows) { arrow in
                 ArrowArm(length: arrow.reach * short, head: arrow.dashed ? 11 : 14)
@@ -174,8 +248,8 @@ private struct ArrowScene<Tag: View>: View, @preconcurrency Animatable {
             ForEach(arrows) { arrow in
                 tag(arrow)
                     .onGeometryChange(for: CGSize.self) { $0.size } action: { measured(arrow.id, $0) }
-                    .offset(layout.origins[arrow.id] ?? .zero)
-                    .opacity(arrow.visible && sizes[arrow.id] != nil ? 1 : 0)
+                    .offset(corners[arrow.id] ?? .zero)
+                    .opacity(arrow.visible && placed.contains(arrow.id) ? 1 : 0)
             }
         }
     }
@@ -208,15 +282,15 @@ private struct ArrowHead: Shape {
     }
 }
 
-/// Where the arrows point and where their labels go: `updateMap()` of the page.
+/// Where the arrows point and where their labels go. It began as `updateMap()` of the page; on a phone's
+/// small map the labels are also kept out of the middle, where the arrows meet the place.
 enum MapLayout {
     struct Result: Equatable {
         var bearings: [String: Double] = [:]
         var origins: [String: CGSize] = [:]
     }
 
-    /// `drawn` gives the angles the arrows are at right now, while they turn towards their bearings.
-    static func place(_ arrows: [MapArrow], sizes: [String: CGSize], in size: CGSize, drawn: [String: Double]? = nil) -> Result {
+    static func place(_ arrows: [MapArrow], sizes: [String: CGSize], in size: CGSize) -> Result {
         var result = Result()
         let shown = arrows.filter(\.visible)
         let width = size.width, height = size.height, short = min(width, height)
@@ -241,7 +315,7 @@ enum MapLayout {
 
         var frames: [(id: String, rect: CGRect)] = []
         for arrow in shown {
-            guard let tag = sizes[arrow.id], let bearing = drawn?[arrow.id] ?? bearings[arrow.id] else { continue }
+            guard let tag = sizes[arrow.id], let bearing = bearings[arrow.id] else { continue }
             let t = bearing * .pi / 180, sinT = sin(t), cosT = cos(t)
             let w = tag.width, h = tag.height
             let full = arrow.reach * short
@@ -258,6 +332,16 @@ enum MapLayout {
                 let off = (w / 2) * abs(nx) + (h / 2) * abs(ny) + 9
                 cx = full * sinT + nx * off
                 cy = -full * cosT + ny * off
+                // and then as far out along the arrow as the map lets it go. Centred on the tail, a wide label
+                // on a short arrow reaches back over the middle of the map and hides where the arrows meet.
+                let farX = width / 2 - w / 2 - 6, farY = height / 2 - h / 2 - 6
+                var slide = Double.infinity
+                if abs(sinT) > 0.01 { slide = min(slide, ((sinT > 0 ? farX : -farX) - cx) / sinT) }
+                if abs(cosT) > 0.01 { slide = min(slide, ((cosT < 0 ? farY : -farY) - cy) / -cosT) }
+                if slide.isFinite, slide > 0 {
+                    cx += slide * sinT
+                    cy -= slide * cosT
+                }
             }
             frames.append((arrow.id, CGRect(x: width / 2 + cx - w / 2, y: height / 2 + cy - h / 2, width: w, height: h)))
         }
@@ -278,9 +362,52 @@ enum MapLayout {
             }
         }
         for frame in frames {
-            let x = max(6, min(frame.rect.minX, width - frame.rect.width - 6))
-            let y = max(6, min(frame.rect.minY, height - frame.rect.height - 6))
+            var x = max(6, min(frame.rect.minX, width - frame.rect.width - 6))
+            var y = max(6, min(frame.rect.minY, height - frame.rect.height - 6))
+            // the middle stays free: a label that still reaches within 34 points of it moves straight out
+            let rect = CGRect(x: x, y: y, width: frame.rect.width, height: frame.rect.height)
+            let nearX = max(rect.minX, min(width / 2, rect.maxX)), nearY = max(rect.minY, min(height / 2, rect.maxY))
+            let gap = ((nearX - width / 2) * (nearX - width / 2) + (nearY - height / 2) * (nearY - height / 2)).squareRoot()
+            if gap < 34 {
+                let dx = rect.midX - width / 2, dy = rect.midY - height / 2
+                let far = max(1, (dx * dx + dy * dy).squareRoot())
+                x = max(6, min(x + dx / far * (34 - gap), width - rect.width - 6))
+                y = max(6, min(y + dy / far * (34 - gap), height - rect.height - 6))
+            }
             result.origins[frame.id] = CGSize(width: x, height: y)
+        }
+        // Last of all, with both where the edges and the middle let them be: two labels that still touch
+        // are moved apart up and down, and if the map has no room for that, sideways.
+        if frames.count == 2, let a = result.origins[frames[0].id], let b = result.origins[frames[1].id] {
+            var first = CGRect(origin: CGPoint(x: a.width, y: a.height), size: frames[0].rect.size)
+            var second = CGRect(origin: CGPoint(x: b.width, y: b.height), size: frames[1].rect.size)
+            func kept(_ rect: CGRect) -> CGRect {
+                CGRect(x: max(6, min(rect.minX, width - rect.width - 6)), y: max(6, min(rect.minY, height - rect.height - 6)),
+                       width: rect.width, height: rect.height)
+            }
+            for _ in 0..<3 where first.insetBy(dx: -3, dy: -3).intersects(second) {
+                let lap = min(first.maxY, second.maxY) - max(first.minY, second.minY) + 6
+                let up = first.midY <= second.midY ? -1.0 : 1.0
+                first = kept(first.offsetBy(dx: 0, dy: up * lap / 2))
+                second = kept(second.offsetBy(dx: 0, dy: -up * lap / 2))
+                if first.insetBy(dx: -3, dy: -3).intersects(second) {       // against the top or the bottom: the one with room takes all of it
+                    let rest = min(first.maxY, second.maxY) - max(first.minY, second.minY) + 6
+                    let moved = kept(second.offsetBy(dx: 0, dy: -up * rest))
+                    if moved.insetBy(dx: -3, dy: -3).intersects(first) {
+                        first = kept(first.offsetBy(dx: 0, dy: up * rest))
+                    } else {
+                        second = moved
+                    }
+                }
+            }
+            if first.insetBy(dx: -3, dy: -3).intersects(second) {
+                let lap = min(first.maxX, second.maxX) - max(first.minX, second.minX) + 6
+                let left = first.midX <= second.midX ? -1.0 : 1.0
+                first = kept(first.offsetBy(dx: left * lap / 2, dy: 0))
+                second = kept(second.offsetBy(dx: -left * lap / 2, dy: 0))
+            }
+            result.origins[frames[0].id] = CGSize(width: first.minX, height: first.minY)
+            result.origins[frames[1].id] = CGSize(width: second.minX, height: second.minY)
         }
         return result
     }

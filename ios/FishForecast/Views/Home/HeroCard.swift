@@ -7,18 +7,62 @@ struct HeroCard: View {
     let place: Place?
     let data: Dataset
     let now: Date
+    /// How many days ahead the card looks; 0 is the whole forecast.
+    var horizon = 0
+    var setHorizon: ((Int) -> Void)?
+    /// What the card is about ("soonest", "best", "nearest", "place:<id>"), the places it can be about, and the way to change it.
+    var lead = "soonest"
+    var choices: [Place] = []
+    var setLead: ((String) -> Void)?
     let open: () -> Void
     @Environment(\.palette) private var palette
     @ScaledMetric(relativeTo: .caption2) private var chartHeight: CGFloat = 84
 
+    /// The days the card covers.
+    private var days: Int { horizon > 0 && horizon < data.forecastDays ? horizon : data.forecastDays }
+
     var body: some View {
-        if headline.target == nil {
-            card
-        } else {
-            Button(action: open) { card }
-                .buttonStyle(.plain)
-                .accessibilityElement(children: .combine)
-                .accessibilityHint("Opens the forecast")
+        Group {
+            if headline.target == nil {
+                card
+            } else {
+                Button(action: open) { card }
+                    .buttonStyle(.plain)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityHint("Opens the forecast")
+            }
+        }
+        // A long press lifts the card, like an app on the home screen, and offers what it can be about and
+        // how far ahead it looks: the end of a long forecast is the earliest heads-up, not the surest.
+        .contextMenu {
+            if let setHorizon {
+                    Picker("Look ahead", selection: Binding(get: { days }, set: { setHorizon($0 >= data.forecastDays ? 0 : $0) })) {
+                        ForEach([3, 5, 7, data.forecastDays].filter { $0 <= data.forecastDays }, id: \.self) { count in
+                            Text(count >= data.forecastDays ? "The whole forecast (\(count) days)" : "The next \(count) days").tag(count)
+                        }
+                    }
+                    if let setLead {
+                        Picker("About", selection: Binding(get: { lead }, set: setLead)) {
+                            Text("The best in that time").tag("best")
+                            Text("The next window").tag("soonest")
+                            Text("The \(data.world.one) nearest to me").tag("nearest")
+                        }
+                        if !choices.isEmpty {
+                            // one place of the reader's own, chosen from their places
+                            Menu {
+                                ForEach(choices) { place in
+                                    Button {
+                                        setLead("place:\(place.id)")
+                                    } label: {
+                                        if lead == "place:\(place.id)" { Label(place.name, systemImage: "checkmark") } else { Text(place.name) }
+                                    }
+                                }
+                            } label: {
+                                Label("Always a specific \(data.world.one)", systemImage: lead.hasPrefix("place:") ? "checkmark" : "pin")
+                            }
+                        }
+                    }
+            }
         }
     }
 
@@ -52,14 +96,20 @@ struct HeroCard: View {
                     .foregroundStyle(palette.heroMuted)
                     .padding(.horizontal, 20)
                     .padding(.bottom, 6)
-                MiniForecast(place: place, now: now)
+                MiniForecast(place: place, now: now, until: days < data.forecastDays ? now.addingTimeInterval(Double(days) * 86_400) : nil)
                     .frame(height: chartHeight)
+                    .id(place.id)
+                    .transition(.opacity)
                     .accessibilityHidden(true)
             }
         }
         .background(LinearGradient(colors: [palette.heroTop, palette.heroBottom], startPoint: .top, endPoint: .bottom))
         .clipShape(.rect(cornerRadius: 26, style: .continuous))
         .contentShape(.rect(cornerRadius: 26, style: .continuous))
+        // another list, another headline: the words and the drawing fade over, and the card eases to its new height
+        .contentTransition(.opacity)
+        .animation(.smooth(duration: 0.35), value: headline)
+        .animation(.smooth(duration: 0.35), value: place?.id)
     }
 
     private var sub: Text {
@@ -73,8 +123,8 @@ struct HeroCard: View {
 
     private func caption(_ place: Place) -> String {
         place.world == .ski
-            ? "New snow at \(place.name), day by day"
-            : "Waves at \(place.name) over the next \(data.forecastDays) days"
+            ? "Snow on the ground at \(place.name); + is new snow, in cm"
+            : "Waves at \(place.name) over the next \(days) days"
     }
 }
 
@@ -82,6 +132,8 @@ struct HeroCard: View {
 struct MiniForecast: View {
     let place: Place
     let now: Date
+    /// Where the drawing ends, when not at the end of the forecast.
+    var until: Date?
     @Environment(\.palette) private var palette
 
     var body: some View {
@@ -111,6 +163,31 @@ struct MiniForecast: View {
         lastEnd = x + width
     }
 
+    /// A day begins here: a faint dotted line over the drawing, and a firmer tick where the day's name stands.
+    private func dayLine(_ context: inout GraphicsContext, x: CGFloat, from top: CGFloat, size: CGSize, base: CGFloat) {
+        context.stroke(Path { $0.move(to: CGPoint(x: x, y: top)); $0.addLine(to: CGPoint(x: x, y: size.height - base)) },
+                       with: .color(palette.heroInk.opacity(0.16)), style: StrokeStyle(lineWidth: 1, dash: [1.5, 3.5]))
+        context.stroke(Path { $0.move(to: CGPoint(x: x, y: size.height - base)); $0.addLine(to: CGPoint(x: x, y: size.height - base + 5)) },
+                       with: .color(palette.heroInk.opacity(0.35)), lineWidth: 1)
+    }
+
+    /// Now: a line down to the drawing, a dot where it meets it, and the word on a small plate at the top.
+    /// Returns where the plate is, for what is written near it.
+    @discardableResult
+    private func nowMark(_ context: inout GraphicsContext, x: CGFloat, crest: CGFloat, words: String, size: CGSize) -> CGRect {
+        let resolved = resolve(context, words, bold: true)
+        let measured = resolved.measure(in: CGSize(width: 200, height: 100))
+        let plate = CGRect(x: max(4, min(x - measured.width / 2 - 7, size.width - measured.width - 18)), y: 0,
+                           width: measured.width + 14, height: measured.height + 4)
+        context.stroke(Path { $0.move(to: CGPoint(x: x, y: plate.maxY)); $0.addLine(to: CGPoint(x: x, y: crest)) },
+                       with: .color(palette.heroInk.opacity(0.85)), lineWidth: 1.5)
+        context.fill(Path(ellipseIn: CGRect(x: x - 4.5, y: crest - 4.5, width: 9, height: 9)), with: .color(palette.heroBottom))
+        context.fill(Path(ellipseIn: CGRect(x: x - 3, y: crest - 3, width: 6, height: 6)), with: .color(palette.heroInk))
+        context.fill(Path(roundedRect: plate, cornerRadius: plate.height / 2), with: .color(palette.heroInk.opacity(0.18)))
+        context.draw(resolved, at: CGPoint(x: plate.midX, y: plate.midY), anchor: .center)
+        return plate
+    }
+
     /// Draws "now" or "today" at the top, kept inside the card.
     private func topLabel(_ context: inout GraphicsContext, _ text: String, x: CGFloat, size: CGSize) {
         let resolved = resolve(context, text, bold: true)
@@ -120,7 +197,7 @@ struct MiniForecast: View {
 
     /// Wave height over the whole forecast; the crest is lit where a window sits.
     private func sea(_ context: inout GraphicsContext, _ size: CGSize, _ info: SurfInfo) {
-        let hours = place.hours
+        let hours = until.map { end in Array(place.hours.prefix { $0.time <= end }) } ?? place.hours
         guard let first = hours.first, let last = hours.last else { return }
         let t0 = first.time.timeIntervalSince1970
         let span = max(last.time.timeIntervalSince1970 - t0, 3_600)
@@ -140,11 +217,10 @@ struct MiniForecast: View {
         context.fill(area, with: .color(palette.heroFill))
 
         var lastEnd = -CGFloat.infinity
-        for (n, day) in place.days.enumerated() {
+        for (n, day) in place.days.enumerated() where day.all.lowerBound < hours.count {     // the days the drawing reaches
             let start = x(place.clock.start(ofDay: day.id))
             if start > 0 {
-                context.stroke(Path { $0.move(to: CGPoint(x: start, y: pad)); $0.addLine(to: CGPoint(x: start, y: size.height)) },
-                               with: .color(palette.heroInk.opacity(0.14)), lineWidth: 1)
+                dayLine(&context, x: start, from: pad, size: size, base: base)
             }
             if n % 3 == 0 {
                 dayLabel(&context, place.clock.dayLabel(hours[day.all.lowerBound].time), x: max(start, 0) + 6, size: size, lastEnd: &lastEnd)
@@ -161,39 +237,92 @@ struct MiniForecast: View {
 
         if now >= first.time && now <= last.time {
             let at = x(now)
-            context.stroke(Path { $0.move(to: CGPoint(x: at, y: 2)); $0.addLine(to: CGPoint(x: at, y: size.height - base)) },
-                           with: .color(palette.heroInk.opacity(0.8)), lineWidth: 1)
-            topLabel(&context, "now", x: at + 4, size: size)
+            let crest = hours.indices.last { hours[$0].time <= now }.map { points[$0].y } ?? size.height - base
+            nowMark(&context, x: at, crest: crest, words: "now", size: size)
         }
     }
 
-    /// New snow per day; a day with a good stretch on the lifts is lit.
+    /// The snow on the ground over the forecast, like the sea on the surf side: it rises where snow falls,
+    /// each day that brings new snow says how many centimetres, and its crest is lit where a good stretch sits.
     private func snow(_ context: inout GraphicsContext, _ size: CGSize, _ info: SkiInfo) {
-        let days = place.days
-        guard !days.isEmpty else { return }
+        let hours = until.map { end in Array(place.hours.prefix { $0.time <= end }) } ?? place.hours
+        guard let first = hours.first, let last = hours.last else { return }
+        let t0 = first.time.timeIntervalSince1970
+        let span = max(last.time.timeIntervalSince1970 - t0, 3_600)
         let text = labelHeight(context)
         let base = text + 10, pad = text + 4
-        let daily = days.map { day in day.all.reduce(0.0) { $0 + info.hours[$1].snow } }
-        let top = max(10, (daily.max() ?? 0) * 1.2)
-        let width = size.width / CGFloat(days.count)
-        let today = place.clock.dayNumber(now)
 
-        context.fill(Path(CGRect(x: 0, y: size.height - base, width: size.width, height: base)), with: .color(palette.heroFill))
+        // the depth hour by hour; an hour without one keeps the last, and a forecast without any counts what falls
+        var depths: [Double] = []
+        var known = info.hours.first { $0.depth != nil }?.depth.map(Double.init)
+        var fallen = 0.0
+        for index in hours.indices {
+            fallen += info.hours[index].snow
+            if let depth = info.hours[index].depth { known = Double(depth) }
+            depths.append(known ?? fallen)
+        }
+        // room above the snow for the numbers of the days
+        let top = max(30, (depths.max() ?? 0) * 1.5)
+        func x(_ date: Date) -> CGFloat { CGFloat((date.timeIntervalSince1970 - t0) / span) * size.width }
+        func y(_ cm: Double) -> CGFloat { size.height - base - CGFloat(min(cm, top) / top) * (size.height - base - pad) }
+
+        let points = hours.indices.map { CGPoint(x: x(hours[$0].time), y: y(depths[$0])) }
+        var outline = [CGPoint(x: 0, y: points[0].y)] + points
+        outline.append(CGPoint(x: size.width, y: points[points.count - 1].y))
+        var area = Path.smooth(outline)
+        area.addLine(to: CGPoint(x: size.width, y: size.height))
+        area.addLine(to: CGPoint(x: 0, y: size.height))
+        area.closeSubpath()
+        context.fill(area, with: .color(palette.heroFill))
+
         var lastEnd = -CGFloat.infinity
-        for (n, day) in days.enumerated() {
-            let height = CGFloat(daily[n] / top) * (size.height - base - pad)
-            let x = CGFloat(n) * width
-            let first = place.hours[day.all.lowerBound].time, last = place.hours[day.all.upperBound - 1].end
-            let good = place.windows.contains { $0.end > first && $0.start < last }
-            if height > 0.5 {
-                let bar = CGRect(x: x + width * 0.18, y: size.height - base - height, width: width * 0.64, height: height + 3)
-                context.fill(Path(roundedRect: bar, cornerRadius: 3), with: .color(good ? palette.fireFill : palette.heroInk.opacity(0.55)))
-            } else if good {
-                let mark = CGRect(x: x + width * 0.18, y: size.height - base - 3, width: width * 0.64, height: 3)
-                context.fill(Path(mark), with: .color(palette.fireFill))
+        for (n, day) in place.days.enumerated() where day.all.lowerBound < hours.count {
+            let start = x(place.clock.start(ofDay: day.id))
+            if start > 0 {
+                dayLine(&context, x: start, from: pad, size: size, base: base)
             }
-            if day.id == today { topLabel(&context, "today", x: x + 2, size: size) }
-            if n % 3 == 0 { dayLabel(&context, place.clock.dayLabel(first), x: x + 6, size: size, lastEnd: &lastEnd) }
+            if n % 3 == 0 {
+                dayLabel(&context, place.clock.dayLabel(hours[day.all.lowerBound].time), x: max(start, 0) + 6, size: size, lastEnd: &lastEnd)
+            }
+        }
+
+        for window in place.windows {
+            let crest = hours.indices.filter { hours[$0].time >= window.start && hours[$0].time <= window.end }.map { points[$0] }
+            if crest.count > 1 {
+                context.stroke(Path.smooth(crest), with: .color(palette.fireFill),
+                               style: StrokeStyle(lineWidth: 3.5, lineCap: .round, lineJoin: .round))
+            }
+        }
+
+        var nowLabel: CGRect?
+        if now >= first.time && now <= last.time {
+            let at = x(now)
+            // the depth right now gives the drawing its scale
+            let index = hours.indices.last { hours[$0].time <= now }
+            let words = "now, \(Int((index.map { depths[$0] } ?? 0).rounded())) cm"
+            nowLabel = nowMark(&context, x: at, crest: index.map { points[$0].y } ?? size.height - base, words: words, size: size)
+        }
+
+        // What each day adds, above the snow on that day: the biggest falls first, and a number that would
+        // run into one already written is left out.
+        var marks: [(cm: Double, x: CGFloat, y: CGFloat)] = []
+        for day in place.days {
+            let range = day.all.clamped(to: hours.indices)
+            guard !range.isEmpty else { continue }
+            let cm = range.reduce(0.0) { $0 + info.hours[$1].snow }
+            guard cm >= 0.5 else { continue }
+            let crest = range.map { points[$0].y }.min() ?? size.height
+            marks.append((cm, (points[range.lowerBound].x + points[range.upperBound - 1].x) / 2, crest))
+        }
+        var written = nowLabel.map { [$0] } ?? []
+        for mark in marks.sorted(by: { $0.cm > $1.cm }) {
+            let words = resolve(context, "+\(max(1, Int(mark.cm.rounded())))", bold: true)
+            let measured = words.measure(in: CGSize(width: 200, height: 100))
+            let rect = CGRect(x: max(2, min(mark.x - measured.width / 2, size.width - measured.width - 2)),
+                              y: max(2, mark.y - measured.height - 3), width: measured.width, height: measured.height)
+            if written.contains(where: { $0.insetBy(dx: -3, dy: -1).intersects(rect) }) { continue }
+            written.append(rect)
+            context.draw(words, at: rect.origin, anchor: .topLeading)
         }
     }
 }

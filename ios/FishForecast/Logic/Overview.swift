@@ -126,10 +126,12 @@ enum Overview {
     }
 
     /// The best scored hour still ahead in the whole forecast, for the headline's "closest call".
-    static func bestAhead(_ place: Place, now: Date) -> Int {
+    static func bestAhead(_ place: Place, now: Date, until: Date? = nil) -> Int {
         let hours = place.hours
         let light = hours.indices.filter { hours[$0].isDay }
-        let ahead = light.filter { hours[$0].time.addingTimeInterval(3_600) > now }
+        let ahead = light.filter { index in
+            hours[index].time.addingTimeInterval(3_600) > now && (until.map { hours[index].time < $0 } ?? true)
+        }
         let pool = !ahead.isEmpty ? ahead : !light.isEmpty ? light : Array(hours.indices)
         return pool.firstMax { hours[$0].score } ?? 0
     }
@@ -142,8 +144,12 @@ enum Overview {
         }
     }
 
-    static func headline(_ data: Dataset, mine: [Place], now: Date) -> Headline {
+    /// `within` is how many days ahead the reader wants the headline to look, when not the whole forecast:
+    /// the far end of a forecast rarely holds, and a window there is not news yet.
+    /// `best` leads with the best window in that time instead of the next one.
+    static func headline(_ data: Dataset, mine: [Place], now: Date, within: Int? = nil, best: Bool = false) -> Headline {
         let world = data.world
+        let until = within.map { now.addingTimeInterval(Double($0) * 86_400) }
         guard !mine.isEmpty else {
             return Headline(title: "Pick your \(world.many).", titleLines: ["Pick your \(world.many)."],
                             lead: "Star the \(world.many) you \(world.verb). This headline will then tell you when they are worth the trip.",
@@ -151,9 +157,9 @@ enum Overview {
         }
         var coming: [(place: Place, window: ForecastWindow)] = []
         for place in mine {
-            for window in place.windows where window.end > now { coming.append((place, window)) }
+            for window in place.windows where window.end > now && (until.map { window.start < $0 } ?? true) { coming.append((place, window)) }
         }
-        coming.sort { $0.window.start < $1.window.start }
+        coming.sort { best && $0.window.best != $1.window.best ? $0.window.best > $1.window.best : $0.window.start < $1.window.start }
 
         if let first = coming.first {
             let place = first.place, w = first.window, clock = place.clock, more = coming.count - 1
@@ -167,8 +173,8 @@ enum Overview {
                             lead: "Peaks at ", score: w.best, trail: trail, target: place.ref)
         }
 
-        let nothing = "Nothing worth the trip in the next \(data.forecastDays) days."
-        let closest = mine.map { (place: $0, best: bestAhead($0, now: now)) }
+        let nothing = "Nothing worth the trip in the next \(within ?? data.forecastDays) days."
+        let closest = mine.map { (place: $0, best: bestAhead($0, now: now, until: until)) }
         guard let (place, best) = closest.firstMax(by: { $0.place.hours[$0.best].score }) else {
             return Headline(title: nothing, titleLines: [nothing], lead: "", score: nil, trail: "", target: nil)
         }
@@ -185,6 +191,46 @@ enum Overview {
         return Headline(title: nothing, titleLines: [nothing],
                         lead: "Closest call: \(place.name), \(clock.dayName(hour.time, now: now, lower: true)) \(clock.hhmm(hour.time)), ",
                         score: hour.score, trail: " with " + detail, target: place.ref)
+    }
+
+    /// The headline for the list on screen: the best window among its places in the time the card looks at,
+    /// with a word on how good that is. `name` is how the list is spoken of: "your spots", "Portugal", a list's own name.
+    static func headline(_ data: Dataset, among places: [Place], name: String, own: Bool, now: Date, within: Int?) -> Headline {
+        let world = data.world, days = within ?? data.forecastDays
+        let until = within.map { now.addingTimeInterval(Double($0) * 86_400) }
+        let spoken = own ? "at \(name)" : "in \(name)"
+        guard !places.isEmpty else {
+            let words = own ? "Pick your \(world.many)." : "Nothing in \(name) yet."
+            return Headline(title: words, titleLines: [words],
+                            lead: own ? "Star the \(world.many) you \(world.verb). This card will then tell you when they are worth the trip."
+                                : "Add \(world.many) to this list and this card will tell you when they are worth the trip.",
+                            score: nil, trail: "", target: nil)
+        }
+        var coming: [(place: Place, window: ForecastWindow)] = []
+        for place in places {
+            for window in place.windows where window.end > now && (until.map { window.start < $0 } ?? true) { coming.append((place, window)) }
+        }
+        coming.sort { $0.window.best != $1.window.best ? $0.window.best > $1.window.best : $0.window.start < $1.window.start }
+        if let first = coming.first {
+            let place = first.place, w = first.window, clock = place.clock, more = coming.count - 1
+            let word = w.best >= 8 ? "This could be very good." : w.best >= 6.5 ? "A good one." : "A modest one, the pick of a quiet spell."
+            var trail = ". \(word)"
+            if more > 0 {
+                let noun = world == .ski ? "good stretch" + (more > 1 ? "es" : "") : "window" + (more > 1 ? "s" : "")
+                trail += " \(more) more \(noun) there."
+            }
+            let when = "\(clock.dayName(w.start, now: now)) \(clock.hhmm(w.start))–\(clock.hhmm(w.end))"
+            return Headline(title: "\(when) at \(place.name).", titleLines: [when, "at \(place.name)."],
+                            lead: "The best \(spoken): ", score: w.best, trail: trail, target: place.ref)
+        }
+        let quiet = "A quiet \(days) days \(spoken)."
+        guard let (place, best) = places.map({ (place: $0, best: bestAhead($0, now: now, until: until)) }).firstMax(by: { $0.place.hours[$0.best].score }) else {
+            return Headline(title: quiet, titleLines: [quiet], lead: "", score: nil, trail: "", target: nil)
+        }
+        let hour = place.hours[best], clock = place.clock
+        return Headline(title: quiet, titleLines: [quiet],
+                        lead: "The best of it: \(place.name), \(clock.dayName(hour.time, now: now, lower: true)) \(clock.hhmm(hour.time)), ",
+                        score: hour.score, trail: ".", target: place.ref)
     }
 
     /// "Fri 11 Dec, 06:02", in the reader's own time zone.

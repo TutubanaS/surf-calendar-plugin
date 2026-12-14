@@ -15,6 +15,8 @@ struct ForecastTable: View {
     let jump: DayJump
     /// Whether the table is drawn yet: until then it is its own height of empty room (see `PlaceDetail`).
     var live = true
+    /// The day at the table's leading edge, while a hand moves the table: looking along it chooses the day.
+    var leading: ((ForecastDay) -> Void)?
     let pick: (Int) -> Void
 
     @Environment(\.palette) private var palette
@@ -22,6 +24,9 @@ struct ForecastTable: View {
     @ScaledMetric(relativeTo: .caption) private var columnWidth: CGFloat = 38
     @ScaledMetric(relativeTo: .caption) private var labelWidth: CGFloat = 74
     @ScaledMetric(relativeTo: .caption) private var headerHeight: CGFloat = 28
+    /// Whether a hand is moving the table, and the day at its leading edge.
+    @State private var byHand = false
+    @State private var atEdge: Int?
 
     var body: some View {
         let rows = TableRows.rows(for: place, minScore: minScore)
@@ -39,6 +44,15 @@ struct ForecastTable: View {
                     ForEach(place.days) { day in
                         dayColumns(day, rows: rows)
                             .id(day.id)
+                            // the day that lies across the edge of the labels is the one being read
+                            .onGeometryChange(for: Bool.self) { proxy in
+                                let frame = proxy.frame(in: .scrollView), edge = labelWidth + columnWidth / 2
+                                return frame.minX <= edge && frame.maxX > edge
+                            } action: { across in
+                                guard across else { return }
+                                atEdge = day.id
+                                if byHand { leading?(day) }
+                            }
                     }
                 }
                 .scrollTargetLayout()
@@ -46,6 +60,11 @@ struct ForecastTable: View {
             .contentMargins(.leading, labelWidth, for: .scrollContent)
             .contentMargins(.trailing, 16, for: .scrollContent)
             .scrollIndicators(.hidden)
+            .onScrollPhaseChange { old, new in
+                // moved by a hand, not by a tap on the strip of days (that one is "animating")
+                byHand = new == .tracking || new == .interacting || new == .decelerating
+                if new == .idle, old != .animating, let day = atEdge.flatMap({ place.day($0) }) { leading?(day) }
+            }
             .follows(jump, from: shown, with: proxy)
         }
         .frame(height: headerHeight + rowHeight * CGFloat(rows.count + 1))
@@ -90,7 +109,7 @@ struct ForecastTable: View {
                 .padding(.leading, 7)
                 .frame(height: headerHeight)
             HStack(spacing: 0) {
-                ForEach(day.light, id: \.self) { index in
+                ForEach(TableRows.hours(of: day, in: place), id: \.self) { index in
                     HourColumn(place: place, stamp: stamp, minScore: minScore, index: index, rows: rows, now: now,
                                selected: index == selectedHour, width: columnWidth, rowHeight: rowHeight, pick: pick)
                         .equatable()
@@ -232,10 +251,21 @@ enum TableRows {
         return alpha < 0.02 ? nil : Color(light: light, dark: dark, lightOpacity: alpha, darkOpacity: alpha)
     }
 
+    /// The hours of a day the table shows: every hour the forecast has from two hours before first light
+    /// to two hours after the last, the time someone is on the way, in the water or packing up.
+    static func hours(of day: ForecastDay, in place: Place) -> [Int] {
+        let core = place.hours
+        guard let first = day.light.first, let last = day.light.last else { return Array(day.all) }
+        let from = core[first].time.addingTimeInterval(-2 * 3_600), to = core[last].time.addingTimeInterval(2 * 3_600)
+        return day.all.filter { core[$0].time >= from && core[$0].time <= to }
+    }
+
     static func rows(for place: Place, minScore: Double) -> [Row] {
         let core = place.hours
         let score = Row(label: "Score") { i in
-            Cell(content: .text(Num.short(core[i].score)), band: Band(score: core[i].score, minScore: minScore))
+            // an hour in the dark (or with the lifts closed) is shown but not scored
+            core[i].isDay ? Cell(content: .text(Num.short(core[i].score)), band: Band(score: core[i].score, minScore: minScore))
+                : Cell(content: .text("–"), dim: true)
         }
         switch place.kind {
         case .surf(let info):

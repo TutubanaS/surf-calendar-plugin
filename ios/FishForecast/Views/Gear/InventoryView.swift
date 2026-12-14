@@ -4,32 +4,51 @@ import SwiftUI
 /// `docs/design/gear.js` ranks, under a name of the reader's own. "What to take" then says which of theirs to
 /// take, and the list of places marks a day that suits one of them.
 struct InventoryView: View {
-    let world: World
+    /// One side when it is opened from that side's "what to take", both in the tab of its own.
+    let worlds: [World]
+    /// Whether it is a sheet with a way out, or a tab.
+    var closable = true
+
+    init(world: World) { worlds = [world] }
+
+    init(worlds: [World], closable: Bool) {
+        self.worlds = worlds
+        self.closable = closable
+    }
 
     @Environment(ForecastStore.self) private var store
     @Environment(\.palette) private var palette
     @Environment(\.dismiss) private var dismiss
 
+    /// A group of one side: where a new thing goes.
+    private struct Slot: Hashable {
+        let world: World
+        let group: String
+    }
+
     var body: some View {
+        let slots = worlds.flatMap { world in Inventory.groups(world).map { Slot(world: world, group: $0) } }
         NavigationStack {
             List {
-                ForEach(Inventory.groups(world), id: \.self) { group in
-                    let mine = store.owned(world, group: group)
+                ForEach(slots, id: \.self) { slot in
+                    let mine = store.owned(slot.world, group: slot.group)
                     Section {
                         ForEach(mine) { thing in
-                            row(thing)
+                            NavigationLink(value: thing) {      // a tap changes its name or its kind
+                                row(thing)
+                            }
                         }
                         .onDelete { offsets in
                             for index in offsets { store.disown(mine[index].id) }
                         }
-                        NavigationLink(value: group) {
-                            Label("Add \(Inventory.one(group))", systemImage: "plus")
+                        NavigationLink(value: slot) {
+                            Label("Add \(Inventory.one(slot.group))", systemImage: "plus")
                                 .foregroundStyle(palette.tint)
                         }
                     } header: {
-                        Text(Inventory.title(group))
+                        Text(Inventory.title(slot.group))
                     } footer: {
-                        if group == Inventory.groups(world).last {
+                        if slot == slots.last {
                             Text("Kept on this phone. A day that suits one of yours is marked in the lists, and \u{201C}What to take\u{201D} names it.")
                         }
                     }
@@ -39,13 +58,18 @@ struct InventoryView: View {
             .scrollContentBackground(.hidden)
             .background(palette.ground.ignoresSafeArea())
             .navigationTitle("My gear")
-            .navigationBarTitleDisplayMode(.inline)
-            .navigationDestination(for: String.self) { group in
-                AddGearView(world: world, group: group)
+            .navigationBarTitleDisplayMode(closable ? .inline : .large)
+            .navigationDestination(for: Slot.self) { slot in
+                AddGearView(world: slot.world, group: slot.group)
+            }
+            .navigationDestination(for: OwnedGear.self) { thing in
+                AddGearView(world: thing.world, group: thing.group, editing: thing)
             }
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                if closable {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Done") { dismiss() }
+                    }
                 }
             }
         }
@@ -53,7 +77,7 @@ struct InventoryView: View {
     }
 
     private func row(_ thing: OwnedGear) -> some View {
-        let kind = store.gear?.kinds(world, group: thing.group).first { $0.name == thing.kind }
+        let kind = store.gear?.kinds(thing.world, group: thing.group).first { $0.name == thing.kind }
         return HStack(spacing: 12) {
             if let kind {
                 GearArtView(art: kind.art)
@@ -65,12 +89,10 @@ struct InventoryView: View {
                 Text(thing.name)
                     .font(.body.weight(.semibold))
                     .foregroundStyle(palette.ink)
-                if thing.name != thing.kind {
-                    Text(thing.kind)
-                        .font(.footnote)
-                        .foregroundStyle(palette.muted)
-                }
-                if Inventory.rides(world).contains(thing.group) {
+                Text(thing.kind)
+                    .font(.footnote)
+                    .foregroundStyle(palette.muted)
+                if Inventory.rides(thing.world).contains(thing.group) {
                     Text(next(thing))
                         .font(.footnote)
                         .foregroundStyle(palette.muted)
@@ -83,24 +105,34 @@ struct InventoryView: View {
 
     /// The next day worth going that suits it, at one of the reader's own places.
     private func next(_ thing: OwnedGear) -> String {
-        if store.mine(world).isEmpty { return "Star a \(world.one) to see when it suits." }
-        guard let found = store.nextDay(for: thing) else { return "No day for it at your \(world.many) in this forecast." }
+        if store.mine(thing.world).isEmpty { return "Star a \(thing.world.one) to see when it suits." }
+        guard let found = store.nextDay(for: thing) else { return "No day for it at your \(thing.world.many) in this forecast." }
         let first = found.place.hours[found.day.all.lowerBound].time
         let day = found.place.clock.dayName(first, now: store.now, lower: true)
         return found.ideal ? "Next day made for it: \(day) at \(found.place.name)" : "It would do \(day) at \(found.place.name)"
     }
 }
 
-/// Picks a kind from the ones the rules know, and gives it a name.
+/// Picks a kind from the ones the rules know, and gives it a name: for something new, or to change
+/// something already in the list (its kind is what the ranking goes by, so a wrong one must be easy to put right).
 private struct AddGearView: View {
     let world: World
     let group: String
+    let editing: OwnedGear?
 
     @Environment(ForecastStore.self) private var store
     @Environment(\.palette) private var palette
     @Environment(\.dismiss) private var dismiss
     @State private var kind: String?
-    @State private var name = ""
+    @State private var name: String
+
+    init(world: World, group: String, editing: OwnedGear? = nil) {
+        self.world = world
+        self.group = group
+        self.editing = editing
+        _kind = State(initialValue: editing?.kind)
+        _name = State(initialValue: editing.map { $0.name == $0.kind ? "" : $0.name } ?? "")
+    }
 
     var body: some View {
         let kinds = store.gear?.kinds(world, group: group) ?? []
@@ -148,17 +180,33 @@ private struct AddGearView: View {
                 if kinds.isEmpty { Text("The list of kinds has not been read yet. Try again in a moment.") }
             }
             .listRowBackground(palette.surface)
+
+            if let editing {
+                Section {
+                    Button("Remove it from my gear", role: .destructive) {
+                        store.disown(editing.id)
+                        dismiss()
+                    }
+                }
+                .listRowBackground(palette.surface)
+            }
         }
         .scrollContentBackground(.hidden)
         .background(palette.ground.ignoresSafeArea())
-        .navigationTitle("Add \(Inventory.one(group))")
+        .navigationTitle(editing == nil ? "Add \(Inventory.one(group))" : "Change it")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
-                Button("Add") {
+                Button(editing == nil ? "Add" : "Save") {
                     guard let kind else { return }
                     let own = name.trimmingCharacters(in: .whitespacesAndNewlines)
-                    store.own(OwnedGear(world: world, group: group, kind: kind, name: own.isEmpty ? kind : own))
+                    if var thing = editing {
+                        thing.kind = kind
+                        thing.name = own.isEmpty ? kind : own
+                        store.change(thing)
+                    } else {
+                        store.own(OwnedGear(world: world, group: group, kind: kind, name: own.isEmpty ? kind : own))
+                    }
                     dismiss()
                 }
                 .disabled(kind == nil)

@@ -8,8 +8,16 @@ struct OwnedGear: Codable, Identifiable, Hashable, Sendable {
     let world: World
     /// The group of `gear.js` it belongs to: "Board", "Wetsuit", "Skis", "Snowboard".
     let group: String
-    let kind: String
+    var kind: String
     var name: String
+}
+
+/// A list of places the reader made themselves, on one side: a name and the places in it.
+struct PlaceList: Codable, Identifiable, Hashable, Sendable {
+    var id = UUID()
+    let world: World
+    var name: String
+    var places: [String] = []
 }
 
 /// How one owned thing fits a day, by the ranking of its group.

@@ -16,7 +16,7 @@ final class DayMotionTests: XCTestCase {
     @MainActor
     private func open(view: String, trace: String) -> XCUIApplication {
         let app = XCUIApplication()
-        var arguments = ["-link", "fishforecast://spot/\(place)?view=\(view)&section=timeline"]
+        var arguments = ["-onboarded", "YES", "-link", "fishforecast://spot/\(place)?view=\(view)&section=timeline"]
         let environment = ProcessInfo.processInfo.environment
         if let source = environment["FF_SOURCE"] { arguments += ["-source", source] }
         if let file = environment["FF_TRACE"] { arguments += ["-trace", "\(file).\(trace).log"] }
@@ -52,7 +52,7 @@ final class DayMotionTests: XCTestCase {
         let y = (top + 260) / window.frame.height
         let from = window.coordinate(withNormalizedOffset: CGVector(dx: left ? 0.8 : 0.2, dy: y))
         let to = window.coordinate(withNormalizedOffset: CGVector(dx: left ? 0.25 : 0.75, dy: y))
-        from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .fast, thenHoldForDuration: 0)
+        from.press(forDuration: 0.1, thenDragTo: to, withVelocity: .fast, thenHoldForDuration: 0)
     }
 
     @MainActor
@@ -71,6 +71,15 @@ final class DayMotionTests: XCTestCase {
             XCTAssertEqual(page.frame.minX, 0, accuracy: 0.6, "the charts of day \(step) are not in place")
         }
 
+        // away from today the strip keeps a way back to it at its end
+        XCTAssertTrue(app.buttons["backToToday"].exists, "there is no way back to today on the strip")
+        app.buttons["backToToday"].tap()
+        pause(1.6)
+        expectUnderLens(app, 0, "after the way back to today")
+        XCTAssertFalse(app.buttons["backToToday"].exists, "the way back to today is still there on today")
+        app.buttons["day2"].tap()
+        pause(1.6)
+
         // a swipe on the charts is the next day, and the strip of days goes with it
         var shown = 2
         for step in [3, 4, 3] {
@@ -80,6 +89,30 @@ final class DayMotionTests: XCTestCase {
             XCTAssertEqual(forecastTop(app), top, accuracy: 0.6, "the charts moved up or down when swiped to day \(step)")
             expectUnderLens(app, step, "after the charts were swiped to it")
         }
+    }
+
+    /// A short quick flick on the charts, well under half a page, is the next day too: it is the speed that
+    /// says so, not the distance.
+    @MainActor
+    func testAShortFlickOnTheChartsIsTheNextDay() {
+        let app = open(view: "charts", trace: "flick")
+        let top = forecastTop(app)
+        let window = app.windows.firstMatch
+        let y = (top + 260) / window.frame.height
+        func flick(_ from: CGFloat, _ to: CGFloat) {
+            window.coordinate(withNormalizedOffset: CGVector(dx: from, dy: y))
+                .press(forDuration: 0.05, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: to, dy: y)),
+                       withVelocity: .fast, thenHoldForDuration: 0)
+        }
+        flick(0.6, 0.4)
+        pause(1.6)
+        expectUnderLens(app, 1, "after a short flick to the left on the charts")
+        flick(0.6, 0.42)
+        pause(1.6)
+        expectUnderLens(app, 2, "after a second short flick")
+        flick(0.4, 0.6)
+        pause(1.6)
+        expectUnderLens(app, 1, "after a short flick back")
     }
 
     /// A drag along the strip of days turns it like a wheel; the charts go with it and stay where they are.
@@ -107,7 +140,7 @@ final class DayMotionTests: XCTestCase {
     @MainActor
     func testSwipeOnTheScreenChangesTheDay() {
         let app = XCUIApplication()
-        var arguments = ["-link", "fishforecast://spot/\(place)?view=charts"]
+        var arguments = ["-onboarded", "YES", "-link", "fishforecast://spot/\(place)?view=charts"]
         let environment = ProcessInfo.processInfo.environment
         if let source = environment["FF_SOURCE"] { arguments += ["-source", source] }
         if let file = environment["FF_TRACE"] { arguments += ["-trace", "\(file).swipe.log"] }
@@ -148,5 +181,15 @@ final class DayMotionTests: XCTestCase {
             XCTAssertEqual(forecastTop(app), top, accuracy: 0.6, "the table moved up or down when day \(step) was tapped")
             expectUnderLens(app, step, "after a tap on it, with the table up")
         }
+        // dragging the table to the next day chooses that day
+        let window = app.windows.firstMatch
+        let y = (top + 200) / window.frame.height
+        for _ in 0..<4 where app.buttons["day0"].isSelected {       // a day is many hours wide: as many drags as it takes
+            window.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: y))
+                .press(forDuration: 0.1, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: y)), withVelocity: .slow, thenHoldForDuration: 0.2)
+            pause(1.8)
+        }
+        XCTAssertFalse(app.buttons["day0"].isSelected, "the table was dragged on but today is still the chosen day")
+        XCTAssertEqual(forecastTop(app), top, accuracy: 0.6, "the table moved up or down when it was dragged")
     }
 }

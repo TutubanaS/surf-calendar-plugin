@@ -171,21 +171,27 @@ struct Palette: Sendable {
 
 /// Colours that mean the same on both sides.
 enum Signal {
-    /// Wind against the way a beach faces: green is clean, grey so-so, coral bumpy.
+    /// One code everywhere a thing is judged: green is good for the day, blue-grey so-so, red bad.
+    /// Not amber for so-so: orange is kept for the best scores and the windows, and must never mean "meh".
+    static let good = Color(light: 0x1E8A5A, dark: 0x5FC08D)
+    static let fair = Color(light: 0x6B8496, dark: 0xA3B8C6)
+    static let bad = Color(light: 0xCF3B2B, dark: 0xF0705F)
+
+    /// Wind against the way a beach faces: from the land is good (green), along the beach so-so (blue-grey), from the sea bad (red).
     static func wind(_ kind: WindKind) -> Color {
         switch kind {
-        case .offshore, .glassy: Color(light: 0x1E8A6E, dark: 0x5FB3A1)
-        case .cross: Color(light: 0x5B6B73, dark: 0xC9D3D3)
-        case .onshore: Color(light: 0xD4532A, dark: 0xE8825F)
+        case .offshore, .glassy: good
+        case .cross: fair
+        case .onshore: bad
         }
     }
 
-    /// Wind on a mountain: blue is light, grey a breeze, coral strong.
+    /// Wind on a mountain: light is good, a breeze so-so, strong bad.
     static func skiWind(_ level: SkiWindLevel) -> Color {
         switch level {
-        case .light: Color(light: 0x2B58A3, dark: 0x79A6E3)
-        case .breezy: Color(light: 0x5B6681, dark: 0xC9D3E3)
-        case .strong: Color(light: 0xC9472E, dark: 0xE58872)
+        case .light: good
+        case .breezy: fair
+        case .strong: bad
         }
     }
 

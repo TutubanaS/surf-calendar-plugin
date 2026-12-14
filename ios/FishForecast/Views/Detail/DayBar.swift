@@ -31,6 +31,33 @@ struct DayBar: View {
                      pass: { index, rested in if place.days.indices.contains(index) { pass(place.days[index], rested) } })
         }
         .frame(height: 54)
+        .overlay(alignment: todayIndex < selectedIndex ? .leading : .trailing) {
+            // today stays within reach at the end of the strip it lies towards: a tap goes back to it
+            if let today = place.day(place.clock.dayNumber(now)), today.id != selected {
+                Button {
+                    tap(today)
+                } label: {
+                    HStack(spacing: 3) {
+                        if todayIndex < selectedIndex { Image(systemName: "chevron.left") }
+                        Text("Today")
+                        if todayIndex > selectedIndex { Image(systemName: "chevron.right") }
+                    }
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(palette.ink)
+                    .padding(.horizontal, 11)
+                    .frame(height: 34)
+                    .glassEffect(.regular.tint(palette.tint.opacity(0.28)).interactive(), in: .capsule)
+                    .padding(.horizontal, 7)
+                    .frame(height: 54)
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("backToToday")
+                .accessibilityLabel("Back to today")
+                .transition(.opacity.combined(with: .scale(scale: 0.8)))
+            }
+        }
+        .animation(.snappy(duration: 0.25), value: selected == place.clock.dayNumber(now))
         .clipShape(.capsule)
         .glassEffect(.regular, in: .capsule)
         .padding(.horizontal, 16)
@@ -38,6 +65,9 @@ struct DayBar: View {
         .padding(.bottom, 8)
         .sensoryFeedback(.selection, trigger: selected)
     }
+
+    private var selectedIndex: Int { place.days.firstIndex { $0.id == selected } ?? 0 }
+    private var todayIndex: Int { place.days.firstIndex { $0.id == place.clock.dayNumber(now) } ?? 0 }
 
     private var chips: [DayChip.Model] {
         let clock = place.clock, hours = place.hours
@@ -107,6 +137,7 @@ private struct DayWheel: View {
                                    .init(color: .black, location: 0.91), .init(color: .clear, location: 1)],
                            startPoint: .leading, endPoint: .trailing)
         }
+        .simultaneousGesture(DragGesture(minimumDistance: 0).onChanged { _ in track.touched(.strip) })
         .onScrollPhaseChange { _, phase in
             if let index = track.phase(.strip, phase) { pass(index, true) }
         }
@@ -172,8 +203,9 @@ private struct DayChip: View, Equatable {
             .opacity(model.gone && !model.on ? 0.62 : 1)
             // a day grows as it comes under the lens and shrinks as it leaves: no step, so nothing jumps
             .visualEffect { content, proxy in
-                let middle = proxy.bounds(of: .scrollView)?.midX ?? 0
-                let away = abs(proxy.frame(in: .scrollView).midX - middle)
+                // both in the chip's own coordinates: the middle of the strip as seen from here, and the chip's own middle
+                let middle = proxy.bounds(of: .scrollView)?.midX ?? proxy.size.width / 2
+                let away = abs(middle - proxy.size.width / 2)
                 let near = max(0, 1 - away / (proxy.size.width * 1.2))
                 return content
                     .scaleEffect(0.86 + 0.3 * near)

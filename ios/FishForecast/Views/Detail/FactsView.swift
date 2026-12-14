@@ -19,10 +19,6 @@ struct FactsView: View {
                         .font(.title3.weight(.bold))
                         .foregroundStyle(palette.ink)
                         .accessibilityAddTraits(.isHeader)
-                    Text(report.when)
-                        .font(.subheadline)
-                        .foregroundStyle(palette.muted)
-                        .contentTransition(.numericText())
                 }
                 .lineLimit(1)
                 InfoButton(key: .wind, about: "wind and swell", action: info)
@@ -36,7 +32,7 @@ struct FactsView: View {
                     GridRow {
                         HStack(alignment: .firstTextBaseline, spacing: 8) {
                             Circle()
-                                .fill(color(fact.tone))
+                                .fill(color(fact))
                                 .frame(width: 9, height: 9)
                                 .alignmentGuide(.firstTextBaseline) { $0[.bottom] - 1 }
                             Text(fact.label)
@@ -71,20 +67,18 @@ struct FactsView: View {
         return Text("\(Text(verbatim: fact.text)) \(Text(verbatim: fact.note).foregroundStyle(palette.muted))")
     }
 
-    private func color(_ tone: Fact.Tone) -> Color {
-        switch tone {
-        case .wind(let kind): Signal.wind(kind)
-        case .swell: palette.ink
-        case .energy: palette.chartBars
-        case .water: Signal.water
-        case .tide: palette.chartFill
-        case .snow: palette.chartBars
-        case .sky: Signal.sun
-        case .skiWind(let level): Signal.skiWind(level)
-        case .cold: Signal.cold
-        case .freezing: Signal.freezing
-        case .score(let score): palette.fill(Band(score: score, minScore: minScore))
-        case .noScore: palette.flatFill
+    /// The dot of a line: what the line means for the day. A score is judged against the calendar's own.
+    private func color(_ fact: Fact) -> Color {
+        var verdict = fact.verdict
+        if case .score(let score) = fact.tone {
+            if score >= 8 { return palette.band(.fire) }        // the best there is has the colour kept for the best
+            verdict = score >= minScore ? .good : score >= minScore - 2 ? .fair : .bad
+        }
+        switch verdict {
+        case .good: return Signal.good
+        case .fair: return Signal.fair
+        case .bad: return Signal.bad
+        case .plain: return palette.muted.opacity(0.3)
         }
     }
 }

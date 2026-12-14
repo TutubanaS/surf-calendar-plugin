@@ -33,7 +33,7 @@ final class TourTests: XCTestCase {
         let environment = ProcessInfo.processInfo.environment
         guard let file = environment["FF_TRACE"] else { throw XCTSkip("no FF_TRACE: nothing to measure into") }
         let app = XCUIApplication()
-        var arguments = ["-trace", "\(file).open.log", "-when", "all", "-view", "charts"]
+        var arguments = ["-onboarded", "YES", "-trace", "\(file).open.log", "-when", "all", "-view", "charts"]
         if let source = environment["FF_SOURCE"] { arguments += ["-source", source] }
         if let more = environment["FF_ARGS"] { arguments += more.split(separator: " ").map(String.init) }
         app.launchArguments = arguments
@@ -57,7 +57,7 @@ final class TourTests: XCTestCase {
         marks = FileHandle(forWritingAtPath: "\(file).tour.marks")
 
         let app = XCUIApplication()
-        var arguments = ["-trace", "\(file).tour.log", "-when", "all", "-view", "charts"]
+        var arguments = ["-onboarded", "YES", "-trace", "\(file).tour.log", "-when", "all", "-view", "charts"]
         if let source = environment["FF_SOURCE"] { arguments += ["-source", source] }
         app.launchArguments = arguments
         mark("launch")

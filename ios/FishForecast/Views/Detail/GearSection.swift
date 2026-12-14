@@ -108,6 +108,7 @@ struct GearButton: View, Equatable {
     let open: () -> Void
 
     @Environment(\.palette) private var palette
+    @ScaledMetric(relativeTo: .body) private var shortCard: CGFloat = 92
 
     nonisolated static func == (a: GearButton, b: GearButton) -> Bool {
         a.world == b.world && a.say.gear == b.say.gear && a.say.gearPoor == b.say.gearPoor && a.engine === b.engine && a.owned == b.owned
@@ -138,7 +139,8 @@ struct GearButton: View, Equatable {
                         Text(tiles.prefix(3).map(name).joined(separator: " · "))
                             .font(.subheadline)
                             .foregroundStyle(palette.muted)
-                            .lineLimit(2, reservesSpace: true)       // one line or two, the button keeps its height
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.85)
                             .multilineTextAlignment(.leading)
                     }
                     Spacer(minLength: 8)
@@ -146,7 +148,8 @@ struct GearButton: View, Equatable {
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(palette.muted)
                 }
-                .padding(16)
+                .padding(.horizontal, 16)
+                .frame(height: shortCard)       // the height of the camera's card without a picture
                 .background(palette.surface, in: .rect(cornerRadius: 26, style: .continuous))
                 .contentShape(.rect(cornerRadius: 26, style: .continuous))
             }
