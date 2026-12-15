@@ -111,6 +111,11 @@ struct SurfHour: Sendable {
     let tide: Double?
     let rising: Bool?
     let sea: Double?
+    /// Where the hour stands in the tide, as the score takes it (`tl`, `tf` of `data.js`): 0 is low water, 1 high
+    /// water, and whether the water is coming in. Nil where the tide plays no part: a sea that hardly moves, the
+    /// ends of the forecast, a data file from before the tide counted.
+    var tideLevel: Double? = nil
+    var tideRising: Bool? = nil
 
     /// Wave power in kW per metre of wave crest: height squared times period.
     var energy: Double { 0.5 * height * height * period }
@@ -158,6 +163,19 @@ struct SurfInfo: Sendable {
     /// The score those points lift up to and no further (`HOME_UP_TO`): an hour that gets there by itself gets
     /// none. Nil in a data file from before that rule, where they were added to every score.
     var homeUpTo: Double?
+    /// The tide this spot works at, when it names one (`tide_pref`: a band of `SurfRules.Tide.bands`), and the way
+    /// the water has to run as well (`tide_flow`: "rising" or "falling").
+    var tidePref: String? = nil
+    var tideFlow: String? = nil
+    /// The rules that are not about the waves; nil in a data file from before they existed.
+    var rules: SurfRules? = nil
+
+    /// The stretch of the tide this spot likes, from 0 (low water) to 1 (high water), when it names one the
+    /// data file knows.
+    var tideBand: (low: Double, high: Double)? {
+        guard let pref = tidePref, let band = rules?.tide?.bands[pref], band.count == 2 else { return nil }
+        return (band[0], band[1])
+    }
 
     /// Share of a swell that gets in, by the direction it comes from: `reach()` of the page,
     /// `swell_reach()` of `surfwindows.py`.
@@ -174,6 +192,24 @@ struct SurfInfo: Sendable {
     func surf(height: Double, direction: Double, period: Double) -> Double {
         let factor = profile.referencePeriod.map { (period / $0).squareRoot() } ?? 1
         return Num.round(height * exposure * reach(direction) * factor * 100) / 100
+    }
+}
+
+/// The rules of the surf score that are not about the waves: `rules` in `data.js` (`THUNDER`, `THUNDER_CAP` and
+/// `TIDE` in `surfwindows.py`).
+struct SurfRules: Sendable, Equatable {
+    /// The weather codes of a thunderstorm, and the score such an hour stops at.
+    var thunder: Set<Int> = []
+    var thunderCap = 2.0
+    var tide: Tide?
+
+    struct Tide: Sendable, Equatable {
+        /// By name ("low", "low-mid", …): from which share of the tide to which a spot of that kind works.
+        var bands: [String: [Double]]
+        /// Points for an hour inside the band, and for one `fade` or more outside it (nearer, that share of them).
+        var inside = 0.5
+        var outside = -1.5
+        var fade = 0.35
     }
 }
 
@@ -247,6 +283,8 @@ struct SkiInfo: Sendable {
     var homeUpTo: Double?
     /// The tables the scores were made with; nil when the data file came without them.
     var rules: SkiRules?
+    /// The official avalanche bulletin of the resort's region, where there is one.
+    var avalanche: URL? = nil
 }
 
 /// The tables of the ski score: `SKI` in `surfwindows.py`, `rules` in `ski.js`. Steps are "up to this much,
@@ -267,6 +305,10 @@ struct SkiRules: Sendable, Equatable {
     var gustStop = 90.0
     /// Visibility in metres below which it is fog.
     var fogBelow = 1_000.0
+    /// The weather codes of a thunderstorm, and the score such an hour stops at. Empty in a data file from
+    /// before lightning counted.
+    var thunder: Set<Int> = []
+    var thunderCap = 2.0
 }
 
 /// A surf spot or a ski resort with its forecast. Immutable: a refresh builds new ones.
@@ -411,6 +453,9 @@ struct Dataset: Sendable {
     let countries: [Country]
     let places: [Place]
     let byID: [String: Place]
+    /// When the events of the calendar feeds ring, on their day by the place's clock ("06:00"); nil when they
+    /// carry no reminder, and in a data file from before they did.
+    var calendarAlarm: String? = nil
 
     struct Country: Sendable, Hashable, Identifiable {
         let code: String

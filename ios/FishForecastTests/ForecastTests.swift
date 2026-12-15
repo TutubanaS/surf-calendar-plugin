@@ -494,6 +494,146 @@ struct ShortcutTests {
     }
 }
 
+// MARK: - the tide and the thunderstorm in the score
+
+/// Two small data files as the bot writes them (`to_data()` and `to_ski_data()` were run on made-up hours, and
+/// the scores are `score_hour()`'s and `score_ski()`'s own): spots that name the tide they work at, with hours
+/// all round the tide, and hours with a thunderstorm at sea and on the mountain.
+private enum Synthetic {
+    static let surf = #"""
+        window.SURF={"generated":1797314400,"min_score":5.0,"forecast_days":14,"min_window_hours":2,"past_days":0,"defaults":[],"feed_base":"https://example.org/","cal_scores":[5.0],"home_up_to":5.0,"cal_alarm":"06:00","countries":{"NL":"Netherlands","PT":"Portugal","MA":"Morocco","TR":"Türkiye"},
+        "profiles":{"windswell":{"flat":0.5,"mild":0.7,"best":[1.5,2.5],"too_big":null,"chop_t":6,"chop_h":1.2,"swell_t":8,"ref_t":8,"size":[[0.5,0.0],[0.7,0.5],[1.0,1.0],[1.5,2.5],[2.5,3.5],[null,3.0]],"period":[[6,0.0],[7,1.0],[8,2.0],[10,3.0],[null,3.5]]},"groundswell":{"flat":0.5,"mild":0.8,"best":[1.6,2.3],"too_big":3.0,"chop_t":7,"chop_h":2.0,"swell_t":11,"ref_t":12,"size":[[0.5,0.0],[0.8,1.0],[1.2,2.0],[1.6,3.0],[2.3,3.5],[3.0,1.5],[null,0.5]],"period":[[7,0.0],[9,0.5],[11,1.5],[13,2.5],[null,3.0]]}},"trains":{"mean_models":["meteofrance_wave"],"to_peak":1.18},
+        "rules":{"thunder":[95,96,99],"thunder_cap":2.0,"tide":{"bands":{"low":[0.0,0.35],"low-mid":[0.0,0.6],"mid":[0.3,0.7],"mid-high":[0.4,1.0],"high":[0.65,1.0]},"inside":0.5,"outside":-1.5,"fade":0.35,"min_range":0.5}},"spots":[
+        {"id":"lowmid","name":"Lowmid","country":"PT","region":"Test","tz":"Europe/Lisbon","facing":300,"from":300,"lat":39.0,"lon":-9.4,"mlat":39.0,"mlon":-9.5,"good":[240,0],"profile":"groundswell","exposure":1.0,"bias":0.0,"tide_pref":"low-mid","tide_flow":"rising","t0":1797325200,"score":[5.0,7.5,8.0,4.0,3.5,7.6,6.2,5.5,2.0,2.0,2.0,8.0,0.0,6.0],"sf":[0.78,0.91,1.05,1.04,0.82,0.96,0.95,1.1,0.86,0.87,1.0,1.15,0.78,0.91],"wh":[0.9,1.0,1.1,1.2,0.9,1.0,1.1,1.2,0.9,1.0,1.1,1.2,0.9,1.0],"wt":[9,10,11,9,10,11,9,10,11,9,10,11,9,10],"wd":[300,295,290,300,295,290,300,295,290,300,295,290,300,295],"ws":[4,4,4,9,9,4,4,4,16,4,4,4,22,7],"wg":[8,8,8,13,13,8,8,8,20,8,8,8,26,11],"wdir":[120,120,120,300,300,120,120,120,30,120,120,120,300,210],"kind":"gggnngggcgggnc","day":"11111111111111","windows":[],"wc":[1,1,2,3,3,1,1,0,61,95,99,1,96,1],"tc":[14,14,14,14,14,14,14,14,14,14,14,14,14,14],"tide":[-1.0,-0.4,-0.4,0.2,0.22,0.4,0.56,0.9,1.0,-0.6,0.8,null,-0.1,0.04],"tl":[0.0,0.3,0.3,0.6,0.61,0.7,0.78,0.95,1.0,0.2,0.9,null,0.45,0.52],"tf":"rrfrfrfrfrf-rf","sst":[16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0]},
+        {"id":"high","name":"High","country":"PT","region":"Test","tz":"Europe/Lisbon","facing":300,"from":300,"lat":39.0,"lon":-9.4,"mlat":39.0,"mlon":-9.5,"good":[240,0],"profile":"groundswell","exposure":1.0,"bias":0.0,"tide_pref":"high","tide_flow":"falling","t0":1797325200,"score":[4.5,5.5,6.5,3.3,3.3,8.0,7.5,7.0,4.0,2.0,2.0,8.0,0.0,5.4],"sf":[0.78,0.91,1.05,1.04,0.82,0.96,0.95,1.1,0.86,0.87,1.0,1.15,0.78,0.91],"wh":[0.9,1.0,1.1,1.2,0.9,1.0,1.1,1.2,0.9,1.0,1.1,1.2,0.9,1.0],"wt":[9,10,11,9,10,11,9,10,11,9,10,11,9,10],"wd":[300,295,290,300,295,290,300,295,290,300,295,290,300,295],"ws":[4,4,4,9,9,4,4,4,16,4,4,4,22,7],"wg":[8,8,8,13,13,8,8,8,20,8,8,8,26,11],"wdir":[120,120,120,300,300,120,120,120,30,120,120,120,300,210],"kind":"gggnngggcgggnc","day":"11111111111111","windows":[],"wc":[1,1,2,3,3,1,1,0,61,95,99,1,96,1],"tc":[14,14,14,14,14,14,14,14,14,14,14,14,14,14],"tide":[-1.0,-0.4,-0.4,0.2,0.22,0.4,0.56,0.9,1.0,-0.6,0.8,null,-0.1,0.04],"tl":[0.0,0.3,0.3,0.6,0.61,0.7,0.78,0.95,1.0,0.2,0.9,null,0.45,0.52],"tf":"rrfrfrfrfrf-rf","sst":[16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0]},
+        {"id":"mid","name":"Mid","country":"PT","region":"Test","tz":"Europe/Lisbon","facing":300,"from":300,"lat":39.0,"lon":-9.4,"mlat":39.0,"mlon":-9.5,"good":[240,0],"profile":"groundswell","exposure":1.0,"bias":0.0,"tide_pref":"mid","t0":1797325200,"score":[4.7,7.5,8.5,4.0,4.0,8.5,6.7,5.9,2.2,2.0,2.0,8.0,0.0,6.5],"sf":[0.78,0.91,1.05,1.04,0.82,0.96,0.95,1.1,0.86,0.87,1.0,1.15,0.78,0.91],"wh":[0.9,1.0,1.1,1.2,0.9,1.0,1.1,1.2,0.9,1.0,1.1,1.2,0.9,1.0],"wt":[9,10,11,9,10,11,9,10,11,9,10,11,9,10],"wd":[300,295,290,300,295,290,300,295,290,300,295,290,300,295],"ws":[4,4,4,9,9,4,4,4,16,4,4,4,22,7],"wg":[8,8,8,13,13,8,8,8,20,8,8,8,26,11],"wdir":[120,120,120,300,300,120,120,120,30,120,120,120,300,210],"kind":"gggnngggcgggnc","day":"11111111111111","windows":[],"wc":[1,1,2,3,3,1,1,0,61,95,99,1,96,1],"tc":[14,14,14,14,14,14,14,14,14,14,14,14,14,14],"tide":[-1.0,-0.4,-0.4,0.2,0.22,0.4,0.56,0.9,1.0,-0.6,0.8,null,-0.1,0.04],"tl":[0.0,0.3,0.3,0.6,0.61,0.7,0.78,0.95,1.0,0.2,0.9,null,0.45,0.52],"tf":"rrfrfrfrfrf-rf","sst":[16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0]},
+        {"id":"plain","name":"Plain","country":"PT","region":"Test","tz":"Europe/Lisbon","facing":300,"from":300,"lat":39.0,"lon":-9.4,"mlat":39.0,"mlon":-9.5,"good":[240,0],"profile":"groundswell","exposure":1.0,"bias":0.0,"t0":1797325200,"score":[5.0,7.0,8.0,3.5,3.5,8.0,7.0,7.0,3.5,2.0,2.0,8.0,0.0,6.0],"sf":[0.78,0.91,1.05,1.04,0.82,0.96,0.95,1.1,0.86,0.87,1.0,1.15,0.78,0.91],"wh":[0.9,1.0,1.1,1.2,0.9,1.0,1.1,1.2,0.9,1.0,1.1,1.2,0.9,1.0],"wt":[9,10,11,9,10,11,9,10,11,9,10,11,9,10],"wd":[300,295,290,300,295,290,300,295,290,300,295,290,300,295],"ws":[4,4,4,9,9,4,4,4,16,4,4,4,22,7],"wg":[8,8,8,13,13,8,8,8,20,8,8,8,26,11],"wdir":[120,120,120,300,300,120,120,120,30,120,120,120,300,210],"kind":"gggnngggcgggnc","day":"11111111111111","windows":[],"wc":[1,1,2,3,3,1,1,0,61,95,99,1,96,1],"tc":[14,14,14,14,14,14,14,14,14,14,14,14,14,14],"tide":[-1.0,-0.4,-0.4,0.2,0.22,0.4,0.56,0.9,1.0,-0.6,0.8,null,-0.1,0.04],"tl":[0.0,0.3,0.3,0.6,0.61,0.7,0.78,0.95,1.0,0.2,0.9,null,0.45,0.52],"tf":"rrfrfrfrfrf-rf","sst":[16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0]}]};
+        """#
+
+    static let ski = #"""
+        window.SKI={"generated":1797314400,"min_score":5.0,"forecast_days":14,"min_window_hours":2,"past_days":0,"defaults":[],"feed_base":"https://example.org/","countries":{"TR":"Türkiye","AT":"Austria","CH":"Switzerland","FR":"France","IT":"Italy","DE":"Germany","RO":"Romania","BG":"Bulgaria"},"cal_scores":[5.0],"home_up_to":5.0,"cal_alarm":"06:00","lifts":[9,16],
+        "rules":{"base":[[10,0.0],[30,0.5],[60,1.0],[120,1.5],[null,2.0]],"fresh":[[2,0.0],[5,0.5],[10,1.5],[20,2.5],[35,3.5],[null,4.0]],"wind":[[15,1.5],[30,0.75],[45,-1.0],[null,-2.5]],"sky":{"clear":2.0,"partly":1.0,"overcast":0.0,"snow":0.0,"fog":-1.5},"thin":10,"powder":10,"gust_hold":70,"gust_stop":90,"fog_vis":1000,"thunder":[95,96,99],"thunder_cap":2.0},"spots":[
+        {"id":"peak","name":"Peak","country":"AT","region":"Test","tz":"Europe/Vienna","bias":0.0,"lat":47.0,"lon":10.0,"base":1300,"top":2800,"elev":2300,"avalanche":"https://avalanche.report/bulletin/latest","t0":1797321600,"t":[0,1,2,3,4,5,6,7,24,25,26,27,28,29,30,31],"score":[6.0,2.0,4.5,2.0,4.8,2.0,8.5,5.0,5.2,2.0,4.5,2.0,5.5,2.0,7.8,5.0],"sf":[0.0,0.0,0.0,0.0,0.4,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.4,0.0,0.0,0.0],"rn":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"fr":[0,12,3,25,6,0,14,1,0,12,3,25,6,0,14,1],"sd":[80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95],"tc":[-6.0,-5.0,-4.0,-6.0,-5.0,-4.0,-6.0,-5.0,-4.0,-6.0,-5.0,-4.0,-6.0,-5.0,-4.0,-6.0],"ta":[-11,-11,-11,-11,-11,-11,-11,-11,-11,-11,-11,-11,-11,-11,-11,-11],"ws":[8,11,14,17,20,8,11,14,17,20,8,11,14,17,20,8],"wg":[25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25],"wdir":[250,250,250,250,250,250,250,250,250,250,250,250,250,250,250,250],"wc":[1,95,3,96,73,99,0,2,1,95,3,96,73,99,0,2],"cc":[10,95,80,100,100,90,5,50,10,95,80,100,100,90,5,50],"vis":[20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0],"fl":[1500,1500,1500,1500,1500,1500,1500,1500,1500,1500,1500,1500,1500,1500,1500,1500],"kind":"cpopsophcpopsoph","day":"1111111111111111","windows":[]}
+        ]};
+        """#
+
+    static func dataset(_ world: World) throws -> Dataset {
+        try Payload.decode(world, script: Data((world == .ski ? ski : surf).utf8))
+    }
+}
+
+@Suite("Tide and thunderstorm")
+struct TideAndThunder {
+    /// The new fields are read, and a file from before them (the fixtures) reads as it did.
+    @Test func readsTheNewFields() throws {
+        let surf = try Synthetic.dataset(.surf), ski = try Synthetic.dataset(.ski)
+        #expect(surf.calendarAlarm == "06:00" && ski.calendarAlarm == "06:00")
+        let spot = try #require(surf.byID["lowmid"]?.surf)
+        #expect(spot.tidePref == "low-mid" && spot.tideFlow == "rising")
+        #expect(spot.tideBand.map { [$0.low, $0.high] } == [0, 0.6])
+        #expect(spot.rules?.thunder == [95, 96, 99] && spot.rules?.thunderCap == 2)
+        #expect(spot.rules?.tide?.inside == 0.5 && spot.rules?.tide?.outside == -1.5 && spot.rules?.tide?.fade == 0.35)
+        #expect(spot.hours[0].tideLevel == 0 && spot.hours[0].tideRising == true)
+        #expect(spot.hours[2].tideLevel == 0.3 && spot.hours[2].tideRising == false)
+        #expect(spot.hours[11].tideLevel == nil && spot.hours[11].tideRising == nil)      // "-": the tide plays no part
+        let plain = try #require(surf.byID["plain"]?.surf)
+        #expect(plain.tidePref == nil && plain.tideBand == nil)
+        let peak = try #require(ski.byID["peak"]?.ski)
+        #expect(peak.avalanche?.absoluteString == "https://avalanche.report/bulletin/latest")
+        #expect(peak.rules?.thunder == [95, 96, 99] && peak.rules?.thunderCap == 2)
+
+        let old = try Fixtures.dataset(.surf), oldSki = try Fixtures.dataset(.ski)
+        #expect(old.calendarAlarm == nil && oldSki.calendarAlarm == nil)
+        #expect(old.places.allSatisfy { $0.surf?.rules == nil && $0.surf?.tideBand == nil })
+        #expect(oldSki.places.allSatisfy { $0.ski?.avalanche == nil && $0.ski?.rules?.thunder.isEmpty != false })
+    }
+
+    /// A spot whose tide list is short is left out like one with any other short list.
+    @Test func leavesOutASpotWithAShortTideList() throws {
+        let all = try Synthetic.dataset(.surf).places.count
+        #expect(all == 4)
+        var levels = Synthetic.surf
+        levels.replaceSubrange(try #require(levels.range(of: #""tl":[0.0,0.3,"#)), with: #""tl":[0.3,"#)
+        #expect(try Payload.decode(.surf, script: Data(levels.utf8)).places.count == all - 1)
+        var flows = Synthetic.surf
+        flows.replaceSubrange(try #require(flows.range(of: #""tf":"rrf"#)), with: #""tf":"rf"#)
+        #expect(try Payload.decode(.surf, script: Data(flows.utf8)).places.count == all - 1)
+    }
+
+    /// The sum with the tide in it is the forecast's own score, hour for hour, and the tide is told where the
+    /// forecast counted it: after the wind, before anything stops the score.
+    @Test func theTideIsPartOfTheSum() throws {
+        let data = try Synthetic.dataset(.surf)
+        var told = 0, tides = 0, storms = 0
+        for place in data.places {
+            guard case .surf(let info) = place.kind else { continue }
+            for index in place.hours.indices where place.hours[index].isDay {
+                let story = try #require(ScoreStory.surf(info, hour: info.hours[index], core: place.hours[index]))
+                told += 1
+                #expect(story.agrees, "\(place.id) hour \(index): told \(story.total), the forecast \(story.score)")
+                let names = story.steps.map(\.name)
+                if let at = names.firstIndex(of: "Tide") {
+                    tides += 1
+                    #expect(names[at - 1] == "Wind" && story.steps[(at + 1)...].allSatisfy { $0.name == "Home water" || $0.cap != nil })
+                }
+                #expect(names.contains("Tide") == (info.tidePref != nil && info.hours[index].tideLevel != nil))
+                if let storm = story.steps.first(where: { $0.name == "Thunderstorm" }) {
+                    storms += 1
+                    #expect(storm.cap == 2 && story.steps.last == storm && [95, 96, 99].contains(info.hours[index].weather))
+                }
+            }
+        }
+        #expect(told == 56 && tides == 39 && storms > 4)
+
+        // low to mid on a rising tide: in the band and rising, in the band and falling, a little outside, far outside
+        let spot = try #require(data.byID["lowmid"]), info = try #require(spot.surf)
+        func tide(_ index: Int) throws -> ScoreStory.Step {
+            let story = try #require(ScoreStory.surf(info, hour: info.hours[index], core: spot.hours[index]))
+            return try #require(story.steps.first { $0.name == "Tide" })
+        }
+        #expect(try tide(0).points == 0.5 && tide(0).value == "low water")
+        #expect(try tide(1).why == "This spot works best from low to mid tide. And the water is coming in, the way it likes.")
+        #expect(try tide(2).points == 0 && tide(2).value == "mid tide, falling")
+        #expect(try tide(2).why == "This spot works best from low to mid tide. It is at its best with the water coming in; this hour it is going out.")
+        #expect(try tide(4).points == 0)          // 0.01 past the edge: −1.5 × 0.01 / 0.35 rounds to nothing
+        #expect(try tide(5).points == -0.4 && tide(5).value == "mid tide, rising")
+        #expect(try tide(6).points == -0.8 && tide(6).value == "high water, falling")
+        #expect(try tide(7).points == -1.5 && tide(7).why == "Outside the tide this spot likes: low to mid.")
+        // the same hours at a spot that names no tide: nothing about it
+        let plain = try #require(data.byID["plain"]), sea = try #require(plain.surf)
+        #expect(try #require(ScoreStory.surf(sea, hour: sea.hours[0], core: plain.hours[0])).steps.contains { $0.name == "Tide" } == false)
+    }
+
+    /// Lightning stops the score on the mountain too, after every other rule.
+    @Test func aThunderstormStopsTheSkiScore() throws {
+        let peak = try #require(Synthetic.dataset(.ski).byID["peak"]), info = try #require(peak.ski)
+        var storms = 0
+        for index in peak.hours.indices where peak.hours[index].isDay {
+            let story = try #require(ScoreStory.ski(info, hour: info.hours[index], core: peak.hours[index]))
+            #expect(story.agrees, "hour \(index): told \(story.total), the forecast \(story.score)")
+            let storm = story.steps.first { $0.name == "Thunderstorm" }
+            #expect((storm != nil) == [95, 96, 99].contains(info.hours[index].weather))
+            if let storm {
+                storms += 1
+                #expect(storm.cap == 2 && story.steps.last == storm && story.score == 2)
+            }
+        }
+        #expect(storms == 6)
+    }
+
+    /// In English a window is summed up in the bot's own words, as on the page.
+    @Test func aWindowKeepsTheBotsWordsInEnglish() throws {
+        for world in World.allCases {
+            for place in try Fixtures.dataset(world).places {
+                for window in place.windows {
+                    let said = Overview.conditions(place, window)
+                    #expect(said.all == window.cond && window.cond.hasPrefix(said.first))
+                }
+            }
+        }
+    }
+}
+
 @MainActor
 @Suite("The reader's own gear")
 struct OwnGear {
@@ -536,5 +676,152 @@ struct OwnGear {
     @Test func survivesBeingSaved() throws {
         let mine = [board("Fish", "Twin fish 5'8"), OwnedGear(world: .ski, group: "Skis", kind: "Powder skis", name: "Fat ones")]
         #expect(try JSONDecoder().decode([OwnedGear].self, from: JSONEncoder().encode(mine)) == mine)
+    }
+}
+
+// MARK: - the reader's sessions
+
+@MainActor
+@Suite("The reader's sessions")
+struct Sessions {
+    private func session(_ forecast: Double, _ mine: Double, hoursAgo: Double = 1, at place: String = "scheveningen", world: World = .surf, note: String = "") -> Session {
+        let now = Date(timeIntervalSince1970: 1_797_002_505)
+        return Session(world: world, place: place, name: place.capitalized, zone: "Europe/Amsterdam", hour: now.addingTimeInterval(-hoursAgo * 3_600),
+                       forecast: forecast, mine: mine, note: note, logged: now, shown: "1.2 m at the beach, 1.5 m at sea, 7 s from NW; wind 12 kn SW (cross-shore)")
+    }
+
+    /// A session can be logged for the scored hours that have begun, the forecast's past days among them, and
+    /// opens on the hour of the map when that is one of them.
+    @Test func offersTheHoursThatHaveBegun() throws {
+        let now = Date(timeIntervalSince1970: try Page.load().surf.now)
+        let place = try #require(try Fixtures.dataset(.surf).byID["scheveningen"])
+        let days = SessionLog.hours(place, now: now)
+        let begun = days.flatMap(\.hours)
+        #expect(!begun.isEmpty && begun == begun.sorted())
+        #expect(begun.allSatisfy { place.hours[$0].isDay && place.hours[$0].time <= now })
+        #expect(days.count > 1, "the past days of the forecast are not offered")
+        #expect(days.allSatisfy { $0.day.id <= place.clock.dayNumber(now) })
+        #expect(days.allSatisfy { one in one.hours.allSatisfy(one.day.light.contains) })
+        // whatever scored hour has begun is in one of them
+        #expect(begun.count == place.hours.indices.filter { place.hours[$0].isDay && place.hours[$0].time <= now }.count)
+
+        let last = try #require(begun.last), early = try #require(begun.first)
+        #expect(SessionLog.startHour(place, map: early, now: now) == early)
+        // an hour still to come, and an hour in the dark: the last scored hour before it
+        #expect(SessionLog.startHour(place, map: place.hours.count - 1, now: now) == last)
+        let dark = try #require(place.hours.indices.first { $0 > early && !place.hours[$0].isDay })
+        #expect(SessionLog.startHour(place, map: dark, now: now) == begun.last { $0 < dark })
+        // before the forecast's first hour nothing has begun
+        let before = place.hours[0].time.addingTimeInterval(-3_600)
+        #expect(SessionLog.hours(place, now: before).isEmpty && SessionLog.startHour(place, map: 0, now: before) == nil)
+    }
+
+    /// A session carries the forecast's score for its hour and the numbers the app showed, on either side.
+    @Test(arguments: World.allCases)
+    func keepsWhatTheForecastSaid(_ world: World) throws {
+        let now = Date(timeIntervalSince1970: try Page.load().side(world).now)
+        let place = try #require(try Fixtures.dataset(world).places.first { !SessionLog.hours($0, now: now).isEmpty })
+        let hour = try #require(SessionLog.startHour(place, map: place.hours.count - 1, now: now))
+        let kept = SessionLog.session(at: place, hour: hour, mine: 7.3, note: "  Clean\nand fun  ", now: now)
+        #expect(kept.world == world && kept.place == place.id && kept.name == place.name)
+        #expect(kept.hour == place.hours[hour].time && kept.forecast == place.hours[hour].score && kept.logged == now)
+        #expect(kept.mine == 7.5 && kept.note == "Clean and fun")
+        #expect(kept.clock == place.clock)
+        #expect(kept.shown == SessionLog.shown(place, hour: hour))
+        #expect(kept.shown.contains(world == .ski ? " cm new in 24 h, " : " m at the beach, "))
+    }
+
+    @Test func scoresGoInHalves() {
+        #expect(SessionLog.halves(7.3) == 7.5 && SessionLog.halves(7.2) == 7 && SessionLog.halves(6.75) == 7)
+        #expect(SessionLog.halves(-2) == 0 && SessionLog.halves(11) == 10)
+        #expect(SessionLog.line(String(repeating: "x", count: 300)).count == 140)
+        // a word for every score, and the best ones are the only ones called great
+        let words = stride(from: 0.0, through: 10, by: 0.5).map(SessionLog.word)
+        #expect(words.allSatisfy { !$0.isEmpty } && Set(words).count == 7)
+        #expect(SessionLog.word(7.5) == "A good one" && SessionLog.word(8) == "A great one" && SessionLog.word(4.5) == "Almost worth it")
+    }
+
+    /// The line that sums the log up: how far the forecast ran above or below the reader, on average.
+    @Test func sumsUpHowTheForecastDid() throws {
+        #expect(SessionLog.difference([]) == nil && SessionLog.summary([]) == nil)
+        let lower = [session(6.5, 8), session(5, 6.5, hoursAgo: 2), session(7, 7, hoursAgo: 3)]
+        #expect(try #require(SessionLog.difference(lower)) == -1)
+        #expect(SessionLog.summary(lower) == "On 3 sessions the forecast ran 1 lower than you.")
+        let higher = [session(6.5, 5), session(8, 5.5, hoursAgo: 2)]
+        #expect(SessionLog.summary(higher) == "On 2 sessions the forecast ran 2 higher than you.")
+        #expect(SessionLog.summary([session(6.5, 5)]) == "On your one session the forecast ran 1.5 higher than you.")
+        #expect(SessionLog.summary([session(3.2, 5)]) == "On your one session the forecast ran 1.8 lower than you.")
+        // less than a quarter of a point apart is agreement, not "0.2 higher"
+        #expect(SessionLog.summary([session(6.7, 6.5)]) == "On your one session the forecast and you agreed.")
+        #expect(SessionLog.summary([session(6.5, 8), session(8, 6.5, hoursAgo: 2)]) == "On 2 sessions the forecast and you agreed.")
+        #expect(SessionLog.newestFirst(lower.reversed()).map(\.id) == lower.map(\.id))
+    }
+
+    /// The store keeps the log in the defaults it is given, across starts; a test's own, so the app's are left alone.
+    @Test func theStoreKeepsTheLog() throws {
+        let name = "sessions-test-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let store = ForecastStore(defaults: defaults)
+        #expect(store.sessions.isEmpty)
+        let first = session(6.5, 8, note: "Clean"), second = session(4, 2, hoursAgo: 26), skiing = session(7, 7.5, hoursAgo: 3, at: "uludag", world: .ski)
+        store.log(first)
+        store.log(second)
+        store.log(skiing)
+        // one hour at one place is one session: logged again, it takes the earlier one's place
+        let again = session(6.5, 9)
+        store.log(again)
+        #expect(store.sessions.map(\.id) == [again.id, second.id, skiing.id])
+        var changed = second
+        changed.mine = 3
+        changed.note = "Better than it looked"
+        store.change(changed)
+        #expect(store.sessions[1] == changed)
+
+        let restarted = ForecastStore(defaults: defaults)
+        #expect(restarted.sessions == store.sessions)
+        restarted.unlog(again.id)
+        #expect(ForecastStore(defaults: defaults).sessions.map(\.id) == [second.id, skiing.id])
+
+        // the day of a session at its place shows it; another place's day does not
+        let place = try #require(try Fixtures.dataset(.surf).byID["scheveningen"])
+        let day = ForecastDay(id: place.clock.dayNumber(second.hour), all: 0..<1, light: [0])
+        #expect(restarted.sessions(at: place, on: day).map(\.id) == [second.id])
+        #expect(restarted.sessions(at: place, on: ForecastDay(id: day.id + 5, all: 0..<1, light: [0])).isEmpty)
+
+        // `-sessions none`: whatever is not a saved log starts an empty one
+        defaults.set("none", forKey: "sessions")
+        #expect(ForecastStore(defaults: defaults).sessions.isEmpty)
+    }
+
+    /// What goes to the makers: one session in words, or all of them as a table, in English whatever the
+    /// app speaks, and short enough for the link it travels in.
+    @Test func writesTheReports() throws {
+        let one = session(6.5, 9, note: "Clean | glassy")
+        let single = SessionLog.report(one)
+        #expect(single.title == "Session at Scheveningen: forecast 6.5, I say 9")
+        #expect(single.body.contains("**Scheveningen** (`scheveningen`), 2026-12-11 15:21 local. The forecast gave it **6.5**, I give it **9**."))
+        #expect(single.body.contains("Shown: 1.2 m at the beach") && single.body.contains("My note: Clean | glassy"))
+        #expect(single.github != nil && single.mail != nil)
+
+        let log = [session(4.5, 2, hoursAgo: 30), one, session(7, 7.5, hoursAgo: 3, at: "uludag", world: .ski)]
+        let all = SessionLog.report(all: log)
+        #expect(all.sent == 3 && all.report.title == "My sessions beside the forecast: 3 sessions")
+        let rows = all.report.body.split(separator: "\n").filter { $0.hasPrefix("| 2026-") }
+        #expect(rows.count == 3)
+        // the newest first, and a note cannot break the table
+        #expect(rows.first?.hasPrefix("| 2026-12-11 15:21 | Scheveningen (`scheveningen`) | 6.5 | 9 | ") == true)
+        #expect(rows.first?.hasSuffix("| Clean / glassy |") == true)
+        #expect(rows.last?.hasPrefix("| 2026-12-10 10:21 | ") == true)
+        #expect(all.report.body.contains("Surf: over 2 sessions the forecast and I agreed."))
+        #expect(all.report.body.contains("Ski: over 1 session the forecast ran 0.5 lower than me."))
+
+        // a long log: the newest that fit, and a word on the rest
+        let long = (0..<80).map { session(5, 6, hoursAgo: Double($0) * 24, note: "A note of some length about the day") }
+        let cut = SessionLog.report(all: long)
+        #expect(cut.sent > 5 && cut.sent < 80)
+        #expect(cut.report.body.contains("\(80 - cut.sent) earlier sessions did not fit in this link."))
+        #expect(try #require(cut.report.github).absoluteString.count < 8_000)
+        #expect(SessionLog.report(all: long, room: 1).sent == 1)
     }
 }

@@ -115,7 +115,7 @@ enum Overview {
         var whenText = when.nothing, what = ""
         if let window {
             whenText = "\(clock.dayName(window.start, now: now)) \(clock.hhmm(window.start))–\(clock.hhmm(window.end))"
-            what = window.cond.split(separator: ",").first.map(String.init) ?? window.cond
+            what = conditions(place, window).first
         } else if let best {
             let time = hours[best].time
             whenText = "\(clock.dayName(time, now: now)) \(clock.hhmm(time))"
@@ -134,6 +134,31 @@ enum Overview {
         return PlaceSummary(bestIndex: best, window: window, score: score,
                             rank: window.map { 100 + $0.best } ?? score ?? -1,
                             when: whenText, what: what, day: day?.id)
+    }
+
+    /// A window in a few words: all of them for the headline, the first for a list row. In English they are the
+    /// bot's own summary (`cond`: "1.4m 8s NW, 7kn ESE", "20 cm new snow, sunny, -6°C"), which the page shows
+    /// too. A surf summary is numbers, units and compass points, the same in every language. A ski summary has
+    /// English words in it, so in another language it is told again from the window's best hour, the way
+    /// `ski_conditions()` of `surfwindows.py` tells it.
+    static func conditions(_ place: Place, _ window: ForecastWindow) -> (first: String, all: String) {
+        let written = (first: window.cond.split(separator: ",").first.map(String.init) ?? window.cond, all: window.cond)
+        guard Lang.code != "en", case .ski(let info) = place.kind else { return written }
+        let hours = place.hours
+        guard let top = hours.indices.filter({ hours[$0].isDay && window.contains(hours[$0].time) }).firstMax(by: { hours[$0].score }) else {
+            return written
+        }
+        let h = info.hours[top]
+        let snow = h.fresh >= 2 ? tr("\(h.fresh) cm new snow") : h.depth.map { tr("\($0) cm of snow") } ?? tr("no new snow")
+        let sky: String
+        switch ScoreStory.sky(h, fogBelow: info.rules?.fogBelow ?? 1_000) {
+        case "clear": sky = tr("sunny")
+        case "partly": sky = tr("sun and cloud")
+        case "snow": sky = tr("snowing")
+        case "fog": sky = tr("fog")
+        default: sky = tr("grey")
+        }
+        return (snow, tr("\(snow), \(sky), \(Num.minus(h.temp)) °C"))
     }
 
     /// The wind in a word, as the data files have it: "offshore", "cross".
@@ -186,7 +211,8 @@ enum Overview {
 
         if let first = coming.first {
             let place = first.place, w = first.window, clock = place.clock, more = coming.count - 1
-            var trail = tr(" with \(w.cond).")
+            let words = conditions(place, w).all
+            var trail = tr(" with \(words).")
             if more > 0 {
                 switch (world, more > 1) {
                 case (.ski, true): trail += " " + tr("\(more) more good stretches at your resorts.")

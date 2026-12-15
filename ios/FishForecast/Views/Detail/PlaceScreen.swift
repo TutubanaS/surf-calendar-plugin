@@ -120,6 +120,18 @@ private struct PlaceDetail: View {
                             .padding(.horizontal, 16)
                     }
 
+                    // New snow and an avalanche bulletin for the region: read it before leaving the piste. The card is
+                    // there on every day of a forecast that has such a day, in a quieter voice on the others, so
+                    // nothing under it moves when the day changes.
+                    if let bulletin = place.ski?.avalanche {
+                        let powder = place.ski?.rules?.powder ?? 10
+                        if says.contains(where: { ($0.gear["fresh"] ?? 0) >= powder }) {
+                            AvalancheCard(bulletin: bulletin, fresh: (say.gear["fresh"] ?? 0) >= powder)
+                                .padding(.horizontal, 16)
+                                .traced("avalanche")
+                        }
+                    }
+
                     CameraCard(place: place, day: day, now: now, site: URL(string: data.feedBase),
                                later: store.gear?.later ?? GearEngine.spareLater,
                                earlier: store.gear?.earlier ?? GearEngine.spareEarlier, playing: $cameraOn) {
@@ -404,16 +416,19 @@ private struct PlaceDetail: View {
                 .font(.subheadline)
                 .foregroundStyle(palette.ink)
 
-            HStack(spacing: 10) {
-                if let webcam = place.webcam {
-                    Link(destination: webcam) {
-                        Label(tr("Check the webcam"), systemImage: "video")
-                    }
+            // on one line where they fit; the bulletin on a line of its own where they do not
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) {
+                    webcamLink
+                    mapsLink
+                    bulletinLink
                 }
-                if let maps = mapsURL {
-                    Link(destination: maps) {
-                        Label(tr("Open in Maps"), systemImage: "map")
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(spacing: 10) {
+                        webcamLink
+                        mapsLink
                     }
+                    bulletinLink
                 }
             }
             .font(.subheadline.weight(.semibold))
@@ -434,6 +449,31 @@ private struct PlaceDetail: View {
             .foregroundStyle(palette.muted)
 
             FeedbackCard(place: place, data: data, day: day, hour: hour)
+        }
+    }
+
+    @ViewBuilder private var webcamLink: some View {
+        if let webcam = place.webcam {
+            Link(destination: webcam) {
+                Label(tr("Check the webcam"), systemImage: "video")
+            }
+        }
+    }
+
+    @ViewBuilder private var mapsLink: some View {
+        if let maps = mapsURL {
+            Link(destination: maps) {
+                Label(tr("Open in Maps"), systemImage: "map")
+            }
+        }
+    }
+
+    /// The official avalanche bulletin of the resort's region, where the forecast knows one.
+    @ViewBuilder private var bulletinLink: some View {
+        if let bulletin = place.ski?.avalanche {
+            Link(destination: bulletin) {
+                Label(tr("Avalanche bulletin"), systemImage: "mountain.2")
+            }
         }
     }
 
@@ -472,7 +512,12 @@ private struct PlaceDetail: View {
                     .pickerStyle(.menu)
                 }
                 if let feed = data.feedURL(for: place, from: from) {
-                    Section(place.world == .ski ? tr("Good days at \(place.name) that score \(Num.short(from)) or more, as calendar events") : tr("Windows at \(place.name) that score \(Num.short(from)) or more, as calendar events")) {
+                    let what = place.world == .ski ? tr("Good days at \(place.name) that score \(Num.short(from)) or more, as calendar events") : tr("Windows at \(place.name) that score \(Num.short(from)) or more, as calendar events")
+                    // Every event carries a reminder (`calendar_alarm` in `config.json`); the iPhone's calendar drops
+                    // it from a subscription unless told not to. The page's pop-up says the same. It is said here,
+                    // above the buttons: a menu shows words only at the head of a section.
+                    let rings = data.calendarAlarm.map { tr("Each event has a reminder at \($0) on its day. On iPhone it only rings after you switch off \"Remove Alarms\" for this calendar: in Settings, under Apps, Calendar, at the subscribed calendar.") }
+                    Section(rings.map { what + ".\n\n" + $0 } ?? what) {
                         Button(tr("Subscribe in Calendar"), systemImage: "calendar.badge.plus") {
                             if let url = webcal(feed) { openURL(url) }
                         }
@@ -504,5 +549,42 @@ private struct PlaceDetail: View {
         var parts = URLComponents(string: "https://calendar.google.com/calendar/r")
         parts?.queryItems = [URLQueryItem(name: "cid", value: link)]
         return parts?.url
+    }
+}
+
+/// The line about the avalanche bulletin under the day card of a resort: on a day with new snow it asks to read
+/// the bulletin before leaving the piste, on the other days of such a forecast it says so more quietly. Both
+/// texts are laid out, so the card is as high on one day as on the next.
+private struct AvalancheCard: View {
+    let bulletin: URL
+    /// Whether the day on the card has enough new snow to be a powder day.
+    let fresh: Bool
+    @Environment(\.palette) private var palette
+
+    var body: some View {
+        let today = tr("New snow on this day. Before you leave the piste, read the avalanche bulletin.")
+        let other = tr("New snow is in this forecast. On those days, the avalanche bulletin comes before the open slopes.")
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "snowflake")
+                .font(.title3)
+                .foregroundStyle(fresh ? palette.tint : palette.muted)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 4) {
+                ZStack(alignment: .topLeading) {
+                    Text(today).foregroundStyle(palette.ink).opacity(fresh ? 1 : 0).accessibilityHidden(!fresh)
+                    Text(other).foregroundStyle(palette.muted).opacity(fresh ? 0 : 1).accessibilityHidden(fresh)
+                }
+                .font(.subheadline)
+                .fixedSize(horizontal: false, vertical: true)
+                Link(tr("Avalanche bulletin"), destination: bulletin)
+                    .font(.subheadline.weight(.semibold))
+                    .padding(.top, 2)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(palette.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .animation(.easeInOut(duration: 0.25), value: fresh)
     }
 }

@@ -103,6 +103,48 @@ struct ScoreStory: Sendable, Equatable {
         return plain.story
     }
 
+    /// To one decimal the way Python's `round(x, 1)` does it (a half goes to the even tenth), which is how the
+    /// forecast rounds the tide's points.
+    private static func tenth(_ x: Double) -> Double {
+        Double(String(format: "%.1f", locale: Locale(identifier: "en_US_POSIX"), x)) ?? x
+    }
+
+    /// The tide in words.
+    enum Tide {
+        /// Where an hour stands: "low water, rising". At the turn itself the water runs neither way worth naming.
+        static func stands(_ level: Double, rising: Bool) -> String {
+            if level <= 0.05 { return tr("low water") }
+            if level >= 0.95 { return tr("high water") }
+            if level < 0.25 { return rising ? tr("low water, rising") : tr("low water, falling") }
+            if level > 0.75 { return rising ? tr("high water, rising") : tr("high water, falling") }
+            return rising ? tr("mid tide, rising") : tr("mid tide, falling")
+        }
+
+        /// What a spot likes, by the name of its band in the data file.
+        static func likes(_ pref: String) -> String {
+            switch pref {
+            case "low": tr("This spot works best around low water.")
+            case "low-mid": tr("This spot works best from low to mid tide.")
+            case "mid": tr("This spot works best around mid tide.")
+            case "mid-high": tr("This spot works best from mid to high tide.")
+            case "high": tr("This spot works best around high water.")
+            default: tr("This spot works best at a tide of its own.")
+            }
+        }
+
+        /// An hour away from it.
+        static func outside(_ pref: String) -> String {
+            switch pref {
+            case "low": tr("Outside the tide this spot likes: around low water.")
+            case "low-mid": tr("Outside the tide this spot likes: low to mid.")
+            case "mid": tr("Outside the tide this spot likes: around mid tide.")
+            case "mid-high": tr("Outside the tide this spot likes: mid to high.")
+            case "high": tr("Outside the tide this spot likes: around high water.")
+            default: tr("Outside the tide this spot likes.")
+            }
+        }
+    }
+
     /// The points of the step `x` falls in, and the limit that step ends at (nil for the last one).
     private static func step(_ table: [[Double?]], _ x: Double) -> (points: Double, next: Double?, index: Int) {
         for (index, row) in table.enumerated() where row.count == 2 {
@@ -159,6 +201,25 @@ struct ScoreStory: Sendable, Equatable {
             word = s < 6 ? tr("From the sea, but barely there.") : tr("From the sea: it pushes the waves over.")
         }
         sum.add(tr("Wind"), blows.leans ? tr("just under \(h.wind) kn \(Geo.compass(h.windDir))") : "\(h.wind) kn \(Geo.compass(h.windDir))", wind, word)
+        // the tide, at a spot that names the one it works at: `tide_points()`. The level in the file is the very
+        // number the forecast scored with, so it is taken as it stands
+        if let level = h.tideLevel, let rising = h.tideRising, let band = info.tideBand, let table = info.rules?.tide {
+            let away = max(band.low - level, level - band.high)
+            let likes = Tide.likes(info.tidePref ?? "")
+            if away > 0 {
+                sum.add(tr("Tide"), Tide.stands(level, rising: rising), tenth(table.outside * min(1.0, away / table.fade)),
+                        Tide.outside(info.tidePref ?? ""))
+            } else if info.tideFlow == "rising" || info.tideFlow == "falling", rising != (info.tideFlow == "rising") {
+                sum.add(tr("Tide"), Tide.stands(level, rising: rising), 0,
+                        likes + " " + (rising ? tr("It is at its best with the water going out; this hour it is coming in.")
+                                              : tr("It is at its best with the water coming in; this hour it is going out.")))
+            } else {
+                let flows = info.tideFlow == "rising" ? " " + tr("And the water is coming in, the way it likes.")
+                    : info.tideFlow == "falling" ? " " + tr("And the water is going out, the way it likes.") : ""
+                sum.add(tr("Tide"), Tide.stands(level, rising: rising), table.inside, likes + flows)
+            }
+        }
+
         sum.home(tr("Home water"), info.bias, upTo: info.homeUpTo,
                  why: info.biasWhy.flatMap { $0.isEmpty ? nil : $0 } ?? tr("This coast is rated against what it gets, not against another ocean."))
 
@@ -171,6 +232,9 @@ struct ScoreStory: Sendable, Equatable {
         }
         if let mild = p.mild, surf < mild { sum.ceiling(5, tr("Mild"), tr("Small surf is a mellow session: fine for a paddle, short of a day to remember.")) }
         if let big = p.tooBig, surf >= big { sum.ceiling(3, tr("Too big"), tr("From \(Num.one(big)) m it is a day to watch from the beach.")) }
+        if let rules = info.rules, rules.thunder.contains(h.weather) {
+            sum.ceiling(rules.thunderCap, tr("Thunderstorm"), tr("Lightning in the forecast: an hour to watch from the shore."))
+        }
         return (sum.story(score: score), sum.edges)
     }
 
@@ -179,6 +243,11 @@ struct ScoreStory: Sendable, Equatable {
     /// The sky as `sky_of()` reads it. The hour's own kind says it, unless rain, a storm, a thin cover or
     /// powder took its place there: then it is read again from the numbers.
     static func sky(_ h: SkiHour, rules: SkiRules) -> String {
+        sky(h, fogBelow: rules.fogBelow)
+    }
+
+    /// `fogBelow` is the visibility in metres under which it is fog (`fog_vis`).
+    static func sky(_ h: SkiHour, fogBelow: Double) -> String {
         switch h.kind {
         case .clear: return "clear"
         case .partly: return "partly"
@@ -189,7 +258,7 @@ struct ScoreStory: Sendable, Equatable {
         }
         let snowCodes: Set<Int> = [71, 73, 75, 77, 85, 86]
         if h.snow >= 0.3 || (snowCodes.contains(h.weather) && h.rain < 0.2) { return "snow" }
-        if h.weather == 45 || h.weather == 48 || (h.visibility.map { $0 * 1_000 < rules.fogBelow } ?? false) { return "fog" }
+        if h.weather == 45 || h.weather == 48 || (h.visibility.map { $0 * 1_000 < fogBelow } ?? false) { return "fog" }
         let byCode: [Int: Double] = [0: 0, 1: 20, 2: 50]
         let cloud: Double = h.cloud.map { Double($0) } ?? byCode[h.weather] ?? 90
         return cloud < 30 ? "clear" : cloud < 70 ? "partly" : "overcast"
@@ -274,6 +343,9 @@ struct ScoreStory: Sendable, Equatable {
             sum.ceiling(1, tr("Storm"), tr("In gusts of \(h.gust) km/h most lifts stand still."))
         } else if gust >= r.gustHold {
             sum.ceiling(3, tr("Gusts"), tr("In gusts of \(h.gust) km/h the upper lifts usually wait."))
+        }
+        if r.thunder.contains(h.weather) {
+            sum.ceiling(r.thunderCap, tr("Thunderstorm"), tr("Lightning in the forecast: the lifts stop, and the hut is the place to be."))
         }
         return (sum.story(score: score), sum.edges)
     }

@@ -58,6 +58,7 @@ enum Payload {
         let feedBase: String?
         let calScores: [Double]?
         let countries: [String: String]
+        var calAlarm: String? = nil
     }
 
     static func hours(t0: Double, offsets: [Int]?, score: [Double], day: String, clock: PlaceClock) -> [HourCore] {
@@ -97,7 +98,8 @@ enum Payload {
             calendarScores: (header.calScores ?? []).isEmpty ? [header.minScore] : header.calScores ?? [],
             countries: order.map { Dataset.Country(code: $0, name: header.countries[$0] ?? $0, count: seen[$0] ?? 0) },
             places: places,
-            byID: byID)
+            byID: byID,
+            calendarAlarm: header.calAlarm.flatMap { $0.isEmpty ? nil : $0 })
     }
 
     static func arc(_ pair: [Double]?) -> Arc? {
@@ -120,7 +122,36 @@ private struct SurfFile: Decodable {
     let home_up_to: Double?
     let countries: [String: String]
     let profiles: [String: Profile]?
+    let rules: Rules?
+    let cal_alarm: String?
     let spots: [Spot]
+
+    /// The rules that are not about the waves, as `to_data()` writes them.
+    struct Rules: Decodable {
+        let thunder: [Int]?
+        let thunder_cap: Double?
+        let tide: Tide?
+
+        struct Tide: Decodable {
+            let bands: [String: [Double]]?
+            let inside: Double?
+            let outside: Double?
+            let fade: Double?
+        }
+
+        var rules: SurfRules {
+            var out = SurfRules(thunder: Set(thunder ?? []))
+            if let thunder_cap { out.thunderCap = thunder_cap }
+            if let tide, let bands = tide.bands?.filter({ $0.value.count == 2 }), !bands.isEmpty {
+                var table = SurfRules.Tide(bands: bands)
+                if let inside = tide.inside { table.inside = inside }
+                if let outside = tide.outside { table.outside = outside }
+                if let fade = tide.fade, fade > 0 { table.fade = fade }
+                out.tide = table
+            }
+            return out
+        }
+    }
 
     struct Profile: Decodable {
         let flat: Double
@@ -163,6 +194,9 @@ private struct SurfFile: Decodable {
         let webcam: String?
         let cam: String?
         let notes: String?
+        /// The tide the spot works at and the way the water has to run, when it says.
+        let tide_pref: String?
+        let tide_flow: String?
         let t0: Double
         let t: [Int]?
         let score: [Double]
@@ -182,12 +216,15 @@ private struct SurfFile: Decodable {
         let tc: [Double?]?
         let tide: [Double?]?
         let sst: [Double?]?
+        /// Where each hour stands in the tide (0 low water, 1 high water) and which way it runs ("r", "f", "-").
+        let tl: [Double?]?
+        let tf: String?
 
         /// Every per-hour list has to be as long as the scores; a spot where one is not is left out.
         var isConsistent: Bool {
             let n = score.count
             let lists = [wh.count, wt.count, wd.count, ws.count, wg.count, wdir.count, kind.utf8.count, day.utf8.count]
-            let optional = [t?.count, sf?.count, lo?.count, hi?.count, wc?.count, tc?.count, tide?.count, sst?.count]
+            let optional = [t?.count, sf?.count, lo?.count, hi?.count, wc?.count, tc?.count, tide?.count, sst?.count, tl?.count, tf?.utf8.count]
             return n > 0 && lists.allSatisfy { $0 == n } && optional.allSatisfy { $0 == nil || $0 == n }
         }
     }
@@ -199,6 +236,7 @@ private struct SurfFile: Decodable {
             let hours = Payload.hours(t0: spot.t0, offsets: spot.t, score: spot.score, day: spot.day, clock: clock)
             let n = hours.count
             let kinds = Array(spot.kind.utf8)
+            let flows = spot.tf.map { Array($0.utf8) }
             let tides: [Double?] = spot.tide ?? Array(repeating: nil, count: n)
             let levels = tides.compactMap { $0 }
             let from = spot.from ?? spot.facing
@@ -224,18 +262,22 @@ private struct SurfFile: Decodable {
                         rising = tide > before
                     }
                 }
+                // the tide as the score took it: a level only counts with the way the water runs beside it
+                let flow = flows?[i], level = flow == UInt8(ascii: "r") || flow == UInt8(ascii: "f") ? (spot.tl?[i] ?? nil) : nil
                 return SurfHour(surf: spot.sf?[i] ?? coast.surf(height: spot.wh[i], direction: spot.wd[i], period: spot.wt[i]),
                                 height: spot.wh[i], low: spot.lo?[i] ?? spot.wh[i], high: spot.hi?[i] ?? spot.wh[i],
                                 period: spot.wt[i], swellDir: spot.wd[i],
                                 wind: Num.int(spot.ws[i]), windExact: spot.ws[i], gust: Num.int(spot.wg[i]),
                                 windDir: spot.wdir[i], kind: WindKind(code: kinds[i]),
                                 weather: spot.wc?[i] ?? -1, air: spot.tc?[i] ?? nil,
-                                tide: tide, rising: rising, sea: spot.sst?[i] ?? nil)
+                                tide: tide, rising: rising, sea: spot.sst?[i] ?? nil,
+                                tideLevel: level, tideRising: level == nil ? nil : flow == UInt8(ascii: "r"))
             }
             let info = SurfInfo(facing: coast.facing, swellFrom: coast.swellFrom, good: coast.good, blocked: coast.blocked,
                                 reachTable: coast.reachTable, profile: coast.profile, exposure: coast.exposure,
                                 tidal: coast.tidal, hasBand: coast.hasBand, hours: surfHours,
-                                bias: spot.bias ?? 0, biasWords: spot.bias_why?.all ?? [:], homeUpTo: home_up_to)
+                                bias: spot.bias ?? 0, biasWords: spot.bias_why?.all ?? [:], homeUpTo: home_up_to,
+                                tidePref: spot.tide_pref, tideFlow: spot.tide_flow, rules: rules?.rules)
             let country = spot.country ?? ""
             return Place(world: .surf, id: spot.id, name: spot.name, country: country,
                          countryName: countries[country] ?? country, region: spot.region ?? "", clock: clock,
@@ -245,7 +287,7 @@ private struct SurfFile: Decodable {
         }
         let header = Payload.Header(generated: generated, minScore: min_score, forecastDays: forecast_days,
                                     minWindowHours: min_window_hours, pastDays: past_days, defaults: defaults,
-                                    feedBase: feed_base, calScores: cal_scores, countries: countries)
+                                    feedBase: feed_base, calScores: cal_scores, countries: countries, calAlarm: cal_alarm)
         return Payload.dataset(.surf, header: header, places: places)
     }
 }
@@ -264,6 +306,7 @@ private struct SkiFile: Decodable {
     let home_up_to: Double?
     let countries: [String: String]
     let rules: Rules?
+    let cal_alarm: String?
     let spots: [Resort]
 
     /// The tables of the ski score, as `to_ski_data()` writes `SKI`.
@@ -277,6 +320,8 @@ private struct SkiFile: Decodable {
         let gust_hold: Double?
         let gust_stop: Double?
         let fog_vis: Double?
+        let thunder: [Int]?
+        let thunder_cap: Double?
 
         /// Nil without the three step tables and the sky: there is no sum to tell then.
         var rules: SkiRules? {
@@ -287,6 +332,8 @@ private struct SkiFile: Decodable {
             if let gust_hold { out.gustHold = gust_hold }
             if let gust_stop { out.gustStop = gust_stop }
             if let fog_vis { out.fogBelow = fog_vis }
+            if let thunder { out.thunder = Set(thunder) }
+            if let thunder_cap { out.thunderCap = thunder_cap }
             return out
         }
     }
@@ -307,6 +354,7 @@ private struct SkiFile: Decodable {
         let notes: String?
         let webcam: String?
         let cam: String?
+        let avalanche: String?
         let t0: Double
         let t: [Int]?
         let score: [Double]
@@ -352,7 +400,7 @@ private struct SkiFile: Decodable {
             }
             let info = SkiInfo(base: Num.int(resort.base), top: Num.int(resort.top),
                                elevation: Num.int(resort.elev), hours: skiHours, bias: resort.bias ?? 0, biasWords: resort.bias_why?.all ?? [:], homeUpTo: home_up_to,
-                               rules: rules)
+                               rules: rules, avalanche: resort.avalanche.flatMap(URL.init(string:)))
             let country = resort.country ?? ""
             return Place(world: .ski, id: resort.id, name: resort.name, country: country,
                          countryName: countries[country] ?? country, region: resort.region ?? "", clock: clock,
@@ -362,7 +410,7 @@ private struct SkiFile: Decodable {
         }
         let header = Payload.Header(generated: generated, minScore: min_score, forecastDays: forecast_days,
                                     minWindowHours: min_window_hours, pastDays: past_days, defaults: defaults,
-                                    feedBase: feed_base, calScores: cal_scores, countries: countries)
+                                    feedBase: feed_base, calScores: cal_scores, countries: countries, calAlarm: cal_alarm)
         return Payload.dataset(.ski, header: header, places: places)
     }
 }

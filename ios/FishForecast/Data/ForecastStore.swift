@@ -56,11 +56,17 @@ final class ForecastStore {
             if let data = try? JSONEncoder().encode(owned) { defaults.set(data, forKey: Self.ownedKey) }
         }
     }
+    /// The sessions the reader logged: how it really was, beside the score the forecast gave that hour.
+    /// Kept on the phone, like their gear.
+    private(set) var sessions: [Session] = [] {
+        didSet { if let data = try? JSONEncoder().encode(sessions) { defaults.set(data, forKey: Self.sessionsKey) } }
+    }
 
     private let service = ForecastService()
-    private let defaults = UserDefaults.standard
+    private let defaults: UserDefaults
     private static let whenKey = "when"
     private static let ownedKey = "inventory"
+    private static let sessionsKey = "sessions"
     private static let horizonKey = "horizon"
     private let locator = Locator()
     @ObservationIgnored private var rides: [String: OwnedGear?] = [:]
@@ -72,16 +78,21 @@ final class ForecastStore {
     @ObservationIgnored private var said: [String: [DaySay]] = [:]
     @ObservationIgnored private var roomed: [String: [FactRoom]] = [:]
 
-    init() {
-        when = UserDefaults.standard.string(forKey: Self.whenKey).flatMap(When.init(rawValue:)) ?? .all
-        horizon = UserDefaults.standard.integer(forKey: Self.horizonKey)
-        if let data = UserDefaults.standard.data(forKey: "lists"), let saved = try? JSONDecoder().decode([PlaceList].self, from: data) { lists = saved }
+    /// `defaults` is where the reader's choices are kept: the app's own, or a set of a test's own.
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        when = defaults.string(forKey: Self.whenKey).flatMap(When.init(rawValue:)) ?? .all
+        horizon = defaults.integer(forKey: Self.horizonKey)
+        if let data = defaults.data(forKey: "lists"), let saved = try? JSONDecoder().decode([PlaceList].self, from: data) { lists = saved }
         for world in World.allCases {
-            leads[world] = UserDefaults.standard.string(forKey: "lead.\(world.rawValue)")
-            nearest[world] = UserDefaults.standard.string(forKey: "nearest.\(world.rawValue)")
+            leads[world] = defaults.string(forKey: "lead.\(world.rawValue)")
+            nearest[world] = defaults.string(forKey: "nearest.\(world.rawValue)")
         }
-        if let data = UserDefaults.standard.data(forKey: Self.ownedKey), let saved = try? JSONDecoder().decode([OwnedGear].self, from: data) {
+        if let data = defaults.data(forKey: Self.ownedKey), let saved = try? JSONDecoder().decode([OwnedGear].self, from: data) {
             owned = saved
+        }
+        if let data = defaults.data(forKey: Self.sessionsKey), let saved = try? JSONDecoder().decode([Session].self, from: data) {
+            sessions = saved
         }
     }
 
@@ -273,6 +284,30 @@ final class ForecastStore {
             }
         }
         return found.map { ($0.place, $0.day) }
+    }
+
+    // MARK: the reader's sessions
+
+    /// Keeps a session. One hour at one place is one session: logged again, it takes the earlier one's place.
+    func log(_ session: Session) {
+        if let index = sessions.firstIndex(where: { $0.world == session.world && $0.place == session.place && $0.hour == session.hour }) {
+            sessions[index] = session
+        } else {
+            sessions.append(session)
+        }
+    }
+
+    func unlog(_ id: UUID) { sessions.removeAll { $0.id == id } }
+
+    /// Another score or another note for a session already kept.
+    func change(_ session: Session) {
+        if let index = sessions.firstIndex(where: { $0.id == session.id }) { sessions[index] = session }
+    }
+
+    /// The reader's sessions at a place on one of its days, in the order of their hours.
+    func sessions(at place: Place, on day: ForecastDay) -> [Session] {
+        sessions.filter { $0.world == place.world && $0.place == place.id && place.clock.dayNumber($0.hour) == day.id }
+            .sorted { $0.hour < $1.hour }
     }
 
     // MARK: favourites

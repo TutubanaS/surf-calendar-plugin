@@ -63,13 +63,14 @@ enum Guides {
                             tr("Pick a day: the card describes it, and the table lists every hour of it."),
                             tr("Windows more than three days out move around. Check again the evening before."),
                          ],
-                         watch: tr("The score reads weather models, not the beach. Sandbanks and tide are not in it."))
+                         watch: tr("The score reads weather models, not the beach. Sandbanks are not in it, and the tide counts only where a spot names the tide it works at. An hour with a thunderstorm is never recommended."))
         case (.score, .ski):
             return Guide(key: key, title: tr("Score"), tag: tr("How good the skiing should be, hour by hour, from 0 to 10."),
                          read: [
                             tr("Only lift hours get a score, 09:00 to 16:00. The dark stripes are when the lifts are closed."),
                             tr("New snow counts most: 10 cm or more in a day makes a powder day. Then sun, a deep base, little wind, and dry cold between about −12 and −2 °C."),
-                            tr("Fog, rain on the snow, gusts that stop the lifts, and a model that sees almost no snow all hold the score down."),
+                            tr("Fog, rain on the snow, gusts that stop the lifts, and a model that sees almost no snow all hold the score down. An hour with a thunderstorm is never recommended."),
+                            tr("The score knows nothing of avalanche danger: fresh snow off the piste means reading the avalanche bulletin first."),
                             tr("Pink is the part above the dashed line (\(minScore)). \(run) or more such hours in a row become a calendar event."),
                             tr("Drag the charts sideways, or tap a day at the top, to move through the two weeks."),
                          ],
@@ -93,13 +94,22 @@ enum Guides {
                          ],
                          watch: tr("The size at the beach is worked out from the coastline and the wave period. Sandbanks and tide are not in it."))
         case (.tide, _):
+            // what the tide does to the score here: at a spot that names its tide, the points; elsewhere, nothing
+            var counts = tr("The tide counts in the score only where a spot names the tide it works at. This one does not, so here it is shown and not scored.")
+            if let info = place?.surf, info.tideBand != nil, let table = info.rules?.tide {
+                counts = ScoreStory.Tide.likes(info.tidePref ?? "")
+                if info.tideFlow == "rising" { counts += " " + tr("It likes the water coming in.") }
+                if info.tideFlow == "falling" { counts += " " + tr("It likes the water going out.") }
+                counts += " " + tr("An hour at that tide scores \(Num.short(table.inside)) more; one far from it up to \(Num.short(abs(table.outside))) less.")
+            }
             return Guide(key: key, title: tr("Tide"), tag: tr("How high the sea stands, hour by hour."),
                          read: [
                             tr("The top of each wave in the line is high water, the bottom is low water. Zero is the average sea level."),
                             tr("Line going up: the tide is coming in. Line going down: it is going out."),
+                            counts,
                          ],
                          tips: [tr("Many beach breaks work best around mid tide; some only work near high or low. Compare the tide here with the days you scored.")],
-                         watch: tr("The tide is not part of the score. This is sea level from a model a few kilometres out, not a tide table for the harbour."))
+                         watch: tr("This is sea level from a model a few kilometres out, not a tide table for the harbour."))
         case (.energy, _):
             return Guide(key: key, title: tr("Wave energy"), tag: tr("Height and period folded into one number: the push a wave carries."),
                          read: [
