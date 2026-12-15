@@ -16,14 +16,14 @@ final class DayMotionTests: XCTestCase {
     @MainActor
     private func open(view: String, trace: String) -> XCUIApplication {
         let app = XCUIApplication()
-        var arguments = ["-onboarded", "YES", "-link", "fishforecast://spot/\(place)?view=\(view)&section=timeline"]
+        var arguments = ["-onboarded", "YES", "-link", "fishforecast://spot/\(place)?view=\(view)&section=timeline&day=0"]      // today, also after dark, when a place opens on tomorrow
         let environment = ProcessInfo.processInfo.environment
         if let source = environment["FF_SOURCE"] { arguments += ["-source", source] }
         if let file = environment["FF_TRACE"] { arguments += ["-trace", "\(file).\(trace).log"] }
         app.launchArguments = arguments
         app.launch()
         XCTAssertTrue(app.segmentedControls.firstMatch.waitForExistence(timeout: 40), "the place's screen did not open")
-        pause(2.5)      // the link scrolls to the forecast once the screen has settled
+        pause(3.5)      // the link goes to today and scrolls to the forecast once the screen has settled
         return app
     }
 
@@ -140,7 +140,7 @@ final class DayMotionTests: XCTestCase {
     @MainActor
     func testSwipeOnTheScreenChangesTheDay() {
         let app = XCUIApplication()
-        var arguments = ["-onboarded", "YES", "-link", "fishforecast://spot/\(place)?view=charts"]
+        var arguments = ["-onboarded", "YES", "-link", "fishforecast://spot/\(place)?view=charts&day=0"]
         let environment = ProcessInfo.processInfo.environment
         if let source = environment["FF_SOURCE"] { arguments += ["-source", source] }
         if let file = environment["FF_TRACE"] { arguments += ["-trace", "\(file).swipe.log"] }

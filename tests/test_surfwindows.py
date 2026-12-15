@@ -50,6 +50,19 @@ def test_home_water_lifts_a_coast_without_sending_anyone_to_a_flat_sea():
         or sw.score_hour(hr(1.3, 8, 310, 6, 110), SCHEV) == 10
 
 
+def test_home_water_helps_a_modest_hour_and_leaves_a_good_one_alone():
+    # an hour that comes to the calendar's line by itself gets nothing; a lifted one stops at that line, so it
+    # never passes an hour that needed no lift; points taken off always count
+    assert sw._home(6.5, 1.0) == 6.5 and sw._home(5.0, 1.0) == 5.0
+    assert sw._home(3.0, 1.0) == 4.0 and sw._home(4.5, 1.0) == 5.0 == sw.HOME_UP_TO
+    assert sw._home(6.5, -0.5) == 6.0 and sw._home(3.0, 0.0) == 3.0
+    scores = [sw._home(x / 4, 1.0) for x in range(0, 41)]
+    assert scores == sorted(scores)
+    home = {s["id"]: s for s in sw.load_config()["spots"]}["scheveningen"]
+    good = hr(1.3, 8, 310, 6, 110)
+    assert sw.score_hour(good, home) == sw.score_hour(hr(1.3, 8, 310, 6, 110), SCHEV) >= 8
+
+
 def test_every_short_period_coast_has_home_water_and_the_ocean_has_none():
     cfg = sw.load_config()
     for spot in cfg["spots"]:
@@ -63,7 +76,8 @@ def test_a_home_mountain_lifts_a_small_range_and_no_veto():
     resorts = {r["id"]: r for r in cfg["resorts"]}
     assert resorts["uludag"]["bias"] > 0 and resorts["uludag"]["bias_why"] and resorts["st-anton"]["bias"] == 0
     plain, home = sw.score_ski(ski()), sw.score_ski(ski(), resorts["uludag"])
-    assert home == pytest.approx(min(10, plain + resorts["uludag"]["bias"]))
+    lift = resorts["uludag"]["bias"]
+    assert home == pytest.approx(plain if plain >= sw.HOME_UP_TO else min(sw.HOME_UP_TO, plain + lift))
     assert sw.score_ski(ski(), resorts["st-anton"]) == plain
     # rain, a storm and bare ground are what they are on every mountain
     assert sw.score_ski(ski(rain=2.0, temp=3), resorts["uludag"]) <= 1.5

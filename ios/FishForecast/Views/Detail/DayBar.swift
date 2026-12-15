@@ -44,7 +44,7 @@ struct DayBar: View {
                 } label: {
                     HStack(spacing: 3) {
                         if todayIndex < selectedIndex { Image(systemName: "chevron.left") }
-                        Text("Today")
+                        Text(tr("Today"))
                         if todayIndex > selectedIndex { Image(systemName: "chevron.right") }
                     }
                     .font(.caption.weight(.bold))
@@ -58,7 +58,7 @@ struct DayBar: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("backToToday")
-                .accessibilityLabel("Back to today")
+                .accessibilityLabel(tr("Back to today"))
                 .transition(.opacity.combined(with: .scale(scale: 0.8)))
             }
         }
@@ -81,10 +81,11 @@ struct DayBar: View {
             let first = hours[day.all.lowerBound].time
             let isToday = day.id == today
             let best = hours[place.bestHour(of: day)].score
-            return DayChip.Model(index: index, offset: day.id - today, title: isToday ? "Today" : clock.dayLabel(first),
+            let dayWord = tr(word: clock.dayName(first, now: now))
+            return DayChip.Model(index: index, offset: day.id - today, title: isToday ? tr("Today") : clock.dayLabel(first),
                                  isToday: isToday, best: best, minScore: minScore, on: day.id == selected,
                                  gone: hours[day.all.upperBound - 1].time < now && !isToday,
-                                 spoken: "\(clock.dayName(first, now: now)), best score \(Num.short(best)) out of 10")
+                                 spoken: tr("\(dayWord), best score \(Num.short(best)) out of 10"))
         }
     }
 }
@@ -198,7 +199,7 @@ private struct DayChip: View, Equatable {
                 Text(model.title)
                     .font(.caption2.weight(model.isToday ? .bold : .medium))
                     .foregroundStyle(palette.ink)
-                Text(verbatim: Num.short(model.best))
+                Text(verbatim: Num.one(model.best))
                     .font(.figure(.callout, weight: .score(model.best)))
                     .foregroundStyle(palette.band(Band(score: model.best, minScore: model.minScore)))
             }

@@ -6,7 +6,7 @@ final class InventoryTests: XCTestCase {
     func testAddABoardAndFindItInWhatToTake() {
         let app = XCUIApplication()
         // a launch argument in place of the saved list: the test starts with nothing owned
-        var arguments = ["-onboarded", "YES", "-inventory", "none", "-when", "all"]
+        var arguments = ["-tab", "surf", "-onboarded", "YES", "-inventory", "none", "-when", "all"]
         if let source = ProcessInfo.processInfo.environment["FF_SOURCE"] { arguments += ["-source", source] }
         app.launchArguments = arguments
         app.launch()

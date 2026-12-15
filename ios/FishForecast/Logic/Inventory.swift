@@ -51,12 +51,24 @@ enum Inventory {
 
     /// "Boards", "Wetsuits", "Skis", "Snowboards".
     static func title(_ group: String) -> String {
-        group.hasSuffix("s") ? group : group + "s"
+        switch group {
+        case "Board": tr("Boards")
+        case "Wetsuit": tr("Wetsuits")
+        case "Skis": tr("Skis")
+        case "Snowboard": tr("Snowboards")
+        default: tr(word: group.hasSuffix("s") ? group : group + "s")
+        }
     }
 
     /// "a board", "a wetsuit", "a pair of skis", "a snowboard".
     static func one(_ group: String) -> String {
-        group == "Skis" ? "a pair of skis" : "a \(group.lowercased())"
+        switch group {
+        case "Board": tr("a board")
+        case "Wetsuit": tr("a wetsuit")
+        case "Skis": tr("a pair of skis")
+        case "Snowboard": tr("a snowboard")
+        default: "a \(group.lowercased())"
+        }
     }
 
     /// The reader's things of one group against that group's ranking for a day, the best fit first.

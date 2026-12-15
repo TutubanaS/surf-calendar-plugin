@@ -42,14 +42,15 @@ struct InventoryView: View {
                             for index in offsets { store.disown(mine[index].id) }
                         }
                         NavigationLink(value: slot) {
-                            Label("Add \(Inventory.one(slot.group))", systemImage: "plus")
+                            let one = Inventory.one(slot.group)
+                            Label(tr("Add \(one)"), systemImage: "plus")
                                 .foregroundStyle(palette.tint)
                         }
                     } header: {
                         Text(Inventory.title(slot.group))
                     } footer: {
                         if slot == slots.last {
-                            Text("Kept on this phone. A day that suits one of yours is marked in the lists, and \u{201C}What to take\u{201D} names it.")
+                            Text(tr("Kept on this phone. A day that suits one of yours is marked in the lists, and \u{201C}What to take\u{201D} names it."))
                         }
                     }
                     .listRowBackground(palette.surface)
@@ -57,7 +58,7 @@ struct InventoryView: View {
             }
             .scrollContentBackground(.hidden)
             .background(palette.ground.ignoresSafeArea())
-            .navigationTitle("My gear")
+            .navigationTitle(tr("My gear"))
             .navigationBarTitleDisplayMode(closable ? .inline : .large)
             .navigationDestination(for: Slot.self) { slot in
                 AddGearView(world: slot.world, group: slot.group)
@@ -68,7 +69,7 @@ struct InventoryView: View {
             .toolbar {
                 if closable {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Done") { dismiss() }
+                        Button(tr("Done")) { dismiss() }
                     }
                 }
             }
@@ -86,10 +87,10 @@ struct InventoryView: View {
                     .accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: 2) {
-                Text(thing.name)
+                Text(thing.name == thing.kind ? tr(word: thing.kind) : thing.name)
                     .font(.body.weight(.semibold))
                     .foregroundStyle(palette.ink)
-                Text(thing.kind)
+                Text(tr(word: thing.kind))
                     .font(.footnote)
                     .foregroundStyle(palette.muted)
                 if Inventory.rides(thing.world).contains(thing.group) {
@@ -105,11 +106,11 @@ struct InventoryView: View {
 
     /// The next day worth going that suits it, at one of the reader's own places.
     private func next(_ thing: OwnedGear) -> String {
-        if store.mine(thing.world).isEmpty { return "Star a \(thing.world.one) to see when it suits." }
-        guard let found = store.nextDay(for: thing) else { return "No day for it at your \(thing.world.many) in this forecast." }
+        if store.mine(thing.world).isEmpty { return thing.world == .ski ? tr("Star a resort to see when it suits.") : tr("Star a spot to see when it suits.") }
+        guard let found = store.nextDay(for: thing) else { return thing.world == .ski ? tr("No day for it at your resorts in this forecast.") : tr("No day for it at your spots in this forecast.") }
         let first = found.place.hours[found.day.all.lowerBound].time
-        let day = found.place.clock.dayName(first, now: store.now, lower: true)
-        return found.ideal ? "Next day made for it: \(day) at \(found.place.name)" : "It would do \(day) at \(found.place.name)"
+        let day = tr(word: found.place.clock.dayName(first, now: store.now, lower: true))
+        return found.ideal ? tr("Next day made for it: \(day) at \(found.place.name)") : tr("It would do \(day) at \(found.place.name)")
     }
 }
 
@@ -136,15 +137,16 @@ private struct AddGearView: View {
 
     var body: some View {
         let kinds = store.gear?.kinds(world, group: group) ?? []
+        let one = Inventory.one(group)
         List {
             Section {
-                TextField(kind ?? "Twin fish 5'8", text: $name)
+                TextField(kind.map { tr(word: $0) } ?? tr("Twin fish 5'8"), text: $name)
                     .textInputAutocapitalization(.sentences)
                     .submitLabel(.done)
             } header: {
-                Text("What do you call it?")
+                Text(tr("What do you call it?"))
             } footer: {
-                Text("Your own name for it, if it has one. Then say which kind it is.")
+                Text(tr("Your own name for it, if it has one. Then say which kind it is."))
             }
             .listRowBackground(palette.surface)
 
@@ -158,10 +160,10 @@ private struct AddGearView: View {
                                 .foregroundStyle(palette.ink)
                                 .frame(width: 30, height: 46)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(item.name)
+                                Text(tr(word: item.name))
                                     .font(.body.weight(.semibold))
                                     .foregroundStyle(palette.ink)
-                                Text(item.text)
+                                Text(tr(lines: item.text))
                                     .font(.footnote)
                                     .foregroundStyle(palette.muted)
                             }
@@ -175,15 +177,15 @@ private struct AddGearView: View {
                     .accessibilityAddTraits(kind == item.name ? .isSelected : [])
                 }
             } header: {
-                Text("Which kind is it?")
+                Text(tr("Which kind is it?"))
             } footer: {
-                if kinds.isEmpty { Text("The list of kinds has not been read yet. Try again in a moment.") }
+                if kinds.isEmpty { Text(tr("The list of kinds has not been read yet. Try again in a moment.")) }
             }
             .listRowBackground(palette.surface)
 
             if let editing {
                 Section {
-                    Button("Remove it from my gear", role: .destructive) {
+                    Button(tr("Remove it from my gear"), role: .destructive) {
                         store.disown(editing.id)
                         dismiss()
                     }
@@ -193,11 +195,11 @@ private struct AddGearView: View {
         }
         .scrollContentBackground(.hidden)
         .background(palette.ground.ignoresSafeArea())
-        .navigationTitle(editing == nil ? "Add \(Inventory.one(group))" : "Change it")
+        .navigationTitle(editing == nil ? tr("Add \(one)") : tr("Change it"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
-                Button(editing == nil ? "Add" : "Save") {
+                Button(editing == nil ? tr("Add") : tr("Save")) {
                     guard let kind else { return }
                     let own = name.trimmingCharacters(in: .whitespacesAndNewlines)
                     if var thing = editing {

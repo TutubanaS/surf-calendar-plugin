@@ -118,7 +118,7 @@ final class ForecastStore {
         if lead == "nearest" { about = nearest[world].flatMap { data.byID[$0] } }
         if lead.hasPrefix("place:") { about = data.byID[String(lead.dropFirst(6))] }
         if let about { return Overview.headline(data, among: [about], name: about.name, own: true, now: now, within: within) }
-        return Overview.headline(data, among: mine(world), name: "your \(world.many)", own: true, now: now, within: within,
+        return Overview.headline(data, among: mine(world), name: world == .ski ? tr("your resorts") : tr("your spots"), own: true, now: now, within: within,
                                  soonest: lead == "soonest")
     }
 
@@ -427,6 +427,14 @@ final class ForecastStore {
         summarize(data.world)
     }
 
+    /// Another language: every sentence kept here is forgotten, and the list lines are made again.
+    func languageChanged() {
+        said.removeAll()
+        roomed.removeAll()
+        rides.removeAll()
+        for world in World.allCases { summarize(world) }
+    }
+
     private func tick() {
         now = Date()
         for world in World.allCases { summarize(world) }
@@ -446,13 +454,13 @@ final class ForecastStore {
         if let error = error as? URLError {
             switch error.code {
             case .notConnectedToInternet, .networkConnectionLost, .dataNotAllowed:
-                return "No internet connection."
+                return tr("No internet connection.")
             case .timedOut:
-                return "GitHub took too long to answer."
+                return tr("GitHub took too long to answer.")
             default:
-                return "Could not reach GitHub."
+                return tr("Could not reach GitHub.")
             }
         }
-        return (error as? LocalizedError)?.errorDescription ?? "The forecast could not be read."
+        return (error as? LocalizedError)?.errorDescription ?? tr("The forecast could not be read.")
     }
 }

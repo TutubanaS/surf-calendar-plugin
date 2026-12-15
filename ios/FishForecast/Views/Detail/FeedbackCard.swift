@@ -10,20 +10,23 @@ struct FeedbackCard: View {
     let hour: Int
 
     @Environment(\.palette) private var palette
-    @Environment(\.openURL) private var openURL
     @State private var answer: Bool?
     @State private var asking = false
+    /// What the reader said is off: the report about it waits to be sent.
+    @State private var off: Report?
+    @State private var sent = false
 
     private var reasons: [String] {
         place.world == .ski
-            ? ["The snow", "The weather or the wind", "The score", "The camera", "Something else"]
-            : ["The wave size", "The wind", "The score", "The camera", "Something else"]
+            ? [key("The snow"), key("The weather or the wind"), key("The score"), key("The camera"), key("Something else")]
+            : [key("The wave size"), key("The wind"), key("The score"), key("The camera"), key("Something else")]
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(answer == true ? "Good to know. Thanks." : answer == false ? "Thanks. The report opened in your browser: send it there."
-                 : "Does this match what you see at \(place.name)?")
+            Text(answer == true ? tr("Good to know. Thanks.")
+                 : answer == false ? (sent ? tr("Thanks. Finish what opened and send it: that is how it reaches us.") : tr("Thanks. Tell us on GitHub or by mail:"))
+                 : tr("Does this match what you see at \(place.name)?"))
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
@@ -32,36 +35,43 @@ struct FeedbackCard: View {
                     Button {
                         answer = true
                     } label: {
-                        Label("Looks right", systemImage: "checkmark")
+                        Label(tr("Looks right"), systemImage: "checkmark")
                     }
                     Button {
                         asking = true
                     } label: {
-                        Label("Something is off", systemImage: "xmark")
+                        Label(tr("Something is off"), systemImage: "xmark")
                     }
                 }
                 .font(.subheadline.weight(.semibold))
                 .buttonStyle(.bordered)
                 .buttonBorderShape(.capsule)
             }
+            if let off, !sent {
+                ReportLinks(report: off) { sent = true }
+            }
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(palette.surface, in: .rect(cornerRadius: 26, style: .continuous))
-        .confirmationDialog("What is off?", isPresented: $asking, titleVisibility: .visible) {
+        .confirmationDialog(tr("What is off?"), isPresented: $asking, titleVisibility: .visible) {
             ForEach(reasons, id: \.self) { reason in
-                Button(reason) {
-                    if let url = report(reason) { openURL(url) }
+                Button(tr(word: reason)) {
+                    off = report(reason)
                     answer = false
                 }
             }
         }
-        .onChange(of: place.id) { answer = nil }
+        .onChange(of: place.id) {
+            answer = nil
+            off = nil
+            sent = false
+        }
         .sensoryFeedback(.success, trigger: answer)
     }
 
     /// A new issue on the repository, with what the app showed written out.
-    private func report(_ reason: String) -> URL? {
+    private func report(_ reason: String) -> Report {
         let core = place.hours[hour], clock = place.clock
         var lines = [
             "What is off: \(reason.lowercased())",
@@ -80,9 +90,6 @@ struct FeedbackCard: View {
         }
         if let camera = place.webcam ?? place.cam { lines.append("Camera: \(camera.absoluteString)") }
         lines += ["Forecast of: \(Overview.stamp(data.generated))", "", "What I saw instead:", ""]
-        var parts = URLComponents(string: "https://github.com/\(ForecastSource.owner)/\(ForecastSource.repository)/issues/new")
-        parts?.queryItems = [URLQueryItem(name: "title", value: "\(place.name): \(reason.lowercased()) looks off"),
-                             URLQueryItem(name: "body", value: lines.joined(separator: "\n"))]
-        return parts?.url
+        return Report(title: "\(place.name): \(reason.lowercased()) looks off", body: lines.joined(separator: "\n"))
     }
 }

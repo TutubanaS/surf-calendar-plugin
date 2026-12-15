@@ -43,19 +43,21 @@ struct SearchView: View {
             .background(palette.ground.ignoresSafeArea())
             .overlay {
                 if store.dataset(.surf) == nil, store.dataset(.ski) == nil {
-                    ProgressView("Loading the forecast")
+                    ProgressView(tr("Loading the forecast"))
                 } else if !query.trimmingCharacters(in: .whitespaces).isEmpty, !hasMatch {
                     // not in the forecast: it can be asked for
                     ContentUnavailableView {
-                        Label("\u{201C}\(query.trimmingCharacters(in: .whitespaces))\u{201D} is not in the forecast yet", systemImage: "mappin.slash")
+                        Label(tr("\u{201C}\(query.trimmingCharacters(in: .whitespaces))\u{201D} is not in the forecast yet"), systemImage: "mappin.slash")
                     } description: {
-                        Text("Check the spelling, or ask for it to be added.")
+                        Text(tr("Check the spelling, or ask for it to be added."))
                     } actions: {
                         Button {
                             suggesting = true
                         } label: {
-                            Label("Suggest a spot", systemImage: "plus.bubble")
+                            Label(tr("Suggest a spot"), systemImage: "plus.bubble")
                                 .font(.headline)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.75)
                                 .foregroundStyle(palette.ink)
                                 .padding(.horizontal, 22)
                                 .frame(height: 50)
@@ -68,9 +70,9 @@ struct SearchView: View {
             .sheet(isPresented: $suggesting) {
                 SuggestSheet(name: query.trimmingCharacters(in: .whitespaces)).environment(\.palette, palette)
             }
-            .navigationTitle("Search")
+            .navigationTitle(tr("Search"))
             .navigationDestination(for: PlaceLink.self) { PlaceScreen(link: $0) }
-            .searchable(text: $router.searchQuery, prompt: "Spots and resorts")
+            .searchable(text: $router.searchQuery, prompt: tr("Spots and resorts"))
             .autocorrectionDisabled()
         }
         .environment(\.palette, palette)
@@ -86,10 +88,10 @@ struct SearchView: View {
 
     private func title(_ world: World, searching: Bool) -> String {
         switch (world, searching) {
-        case (.surf, true): "Surf spots"
-        case (.ski, true): "Ski resorts"
-        case (.surf, false): "Best surf in the forecast"
-        case (.ski, false): "Best skiing in the forecast"
+        case (.surf, true): tr("Surf spots")
+        case (.ski, true): tr("Ski resorts")
+        case (.surf, false): tr("Best surf in the forecast")
+        case (.ski, false): tr("Best skiing in the forecast")
         }
     }
 }
@@ -102,7 +104,7 @@ struct SuggestSheet: View {
     @Environment(\.palette) private var palette
     @Environment(\.dismiss) private var dismiss
 
-    private var request: URL? {
+    private var request: Report {
         let body = """
         **Name and where it is** (country, region, a map link if you have one):
         \(name)
@@ -111,10 +113,7 @@ struct SuggestSheet: View {
 
         **What you know about it** (which way the beach faces and which swell it likes; or the lifts' base and top; a webcam link):
         """
-        var parts = URLComponents(string: "https://github.com/\(ForecastSource.owner)/\(ForecastSource.repository)/issues/new")
-        parts?.queryItems = [URLQueryItem(name: "title", value: "Add a spot: \(name)"), URLQueryItem(name: "labels", value: "enhancement"),
-                             URLQueryItem(name: "body", value: body)]
-        return parts?.url
+        return Report(title: "Add a spot: \(name)", body: body, labels: "enhancement")
     }
 
     var body: some View {
@@ -122,28 +121,19 @@ struct SuggestSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Suggest a spot")
+                        Text(tr("Suggest a spot"))
                             .font(.display(.title2))
                             .foregroundStyle(palette.ink)
-                        Text("Fish Forecast is open source and free of ads. Its spots and resorts are a list on GitHub, and you can make suggestions on the GitHub page.")
+                        Text(tr("Fish Forecast is open source and free of ads. Its spots and resorts are a list on GitHub, and you can make suggestions on the GitHub page."))
                             .font(.body)
                             .foregroundStyle(palette.muted)
                     }
                     VStack(alignment: .leading, spacing: 14) {
-                        step("1", "Open a feature request.", "The button below starts one, with \u{201C}\(name)\u{201D} already filled in. You need a GitHub account, which is free.")
-                        step("2", "Say where it is.", "The country and region, and a map link if you have one. Which way the beach faces, or where the lifts run, helps a lot.")
-                        step("3", "It shows up by itself.", "Once it is on the list, the app reads it with the next forecast. No update needed.")
+                        step("1", tr("Open a feature request."), tr("The button below starts one, with \u{201C}\(name)\u{201D} already filled in. You need a GitHub account, which is free."))
+                        step("2", tr("Say where it is."), tr("The country and region, and a map link if you have one. Which way the beach faces, or where the lifts run, helps a lot."))
+                        step("3", tr("It shows up by itself."), tr("Once it is on the list, the app reads it with the next forecast. No update needed."))
                     }
-                    if let request {
-                        Link(destination: request) {
-                            Label("Suggest it on GitHub", systemImage: "arrow.up.right")
-                                .font(.headline)
-                                .foregroundStyle(palette.ink)
-                                .frame(maxWidth: .infinity)
-                                .frame(height: 54)
-                                .glassEffect(.regular.tint(palette.tint.opacity(0.28)).interactive(), in: .capsule)
-                        }
-                    }
+                    ReportLinks(report: request)
                 }
                 .padding(.horizontal, 22)
                 .padding(.top, 8)
@@ -153,7 +143,7 @@ struct SuggestSheet: View {
             .background(palette.ground.ignoresSafeArea())
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button(tr("Done")) { dismiss() }
                 }
             }
         }

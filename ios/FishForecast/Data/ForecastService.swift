@@ -5,6 +5,8 @@ enum ForecastSource {
     static let owner = "TutubanaS"
     static let repository = "surf-calendar-plugin"
     static let branch = "main"
+    /// Where a reader's letter goes.
+    static let mail = "tunahansari11@gmail.com"
 
     /// The folder the files are read from: `docs/` of the repository. A Debug build started with
     /// `-source http://localhost:8765/` reads a local preview instead (serve `docs/` from the working tree).

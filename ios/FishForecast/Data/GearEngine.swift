@@ -99,9 +99,13 @@ final class GearEngine {
     let earlier: [CameraJoke]
 
     /// The few lines the page keeps for when `jokes.js` is missing.
-    static let spareLater = [CameraJoke(title: "Footage is only available for today",
-                                        surf: "We cannot see the future, as you can imagine.", ski: "We cannot see the future, as you can imagine.")]
-    static let spareEarlier = [CameraJoke(title: "The past stays in the past", surf: "Nobody kept the tape.", ski: "Nobody kept the tape.")]
+    static var spareLater: [CameraJoke] {
+        [CameraJoke(title: tr("Footage is only available for today"),
+                    surf: tr("We cannot see the future, as you can imagine."), ski: tr("We cannot see the future, as you can imagine."))]
+    }
+    static var spareEarlier: [CameraJoke] {
+        [CameraJoke(title: tr("The past stays in the past"), surf: tr("Nobody kept the tape."), ski: tr("Nobody kept the tape."))]
+    }
 
     private static let shim = """
     var FF = {
@@ -182,7 +186,7 @@ final class GearEngine {
     private var picks: [String: [GearTile]] = [:]
     private var rankings: [String: GearRanking?] = [:]
 
-    private func key(_ name: String, _ facts: [String: Double]) -> String {
+    private func memo(_ name: String, _ facts: [String: Double]) -> String {
         var key = name
         for fact in facts.sorted(by: { $0.key < $1.key }) { key += "|\(fact.key)=\(fact.value)" }
         return key
@@ -190,7 +194,7 @@ final class GearEngine {
 
     /// The wetsuit for a set of numbers (water, air, wind, sun), in the words the day's sentence uses.
     func suit(_ facts: [String: Double]) -> String? {
-        let key = key("", facts)
+        let key = memo("", facts)
         if let known = suits[key] { return known }
         var answer: String?
         if let value = bridge.invokeMethod("suit", withArguments: [facts]), value.isString { answer = value.toString() }
@@ -206,13 +210,13 @@ final class GearEngine {
     }
 
     func title(_ world: World) -> String {
-        bridge.invokeMethod("title", withArguments: [sport(world)])?.toString() ?? "What to take"
+        bridge.invokeMethod("title", withArguments: [sport(world)])?.toString() ?? tr("What to take")
     }
 
     /// The best of every group for a day's numbers.
     func tiles(_ world: World, _ facts: [String: Double]) -> [GearTile] {
         guard ranks else { return [] }
-        let key = key(sport(world), facts)
+        let key = memo(sport(world), facts)
         if let known = picks[key] { return known }
         let answer = decode([GearTile].self, bridge.invokeMethod("tiles", withArguments: [sport(world), facts])) ?? []
         if picks.count > 500 { picks.removeAll(keepingCapacity: true) }
@@ -223,7 +227,7 @@ final class GearEngine {
     /// One group from best to worst.
     func ranking(_ world: World, group: String, _ facts: [String: Double]) -> GearRanking? {
         guard ranks else { return nil }
-        let key = key("\(sport(world))|\(group)", facts)
+        let key = memo("\(sport(world))|\(group)", facts)
         if let known = rankings[key] { return known }
         let answer = decode(GearRanking.self, bridge.invokeMethod("options", withArguments: [sport(world), group, facts]))
         if rankings.count > 500 { rankings.removeAll(keepingCapacity: true) }

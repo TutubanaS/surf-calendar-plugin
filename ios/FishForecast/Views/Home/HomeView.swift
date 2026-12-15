@@ -32,6 +32,8 @@ private struct HomeList: View, Equatable {
     @State private var newName = ""
     @State private var editing: PlaceList?
     @AppStorage("theme") private var theme = "system"
+    @AppStorage("language") private var language = ""
+    @AppStorage("morning") private var morning = false
     @Environment(Router.self) private var router
     /// The reader's lists are trembling, each with a button to delete it; and whether the touch under way is theirs.
     @State private var trembling = false
@@ -58,7 +60,7 @@ private struct HomeList: View, Equatable {
             }
         }
         .background(palette.ground.ignoresSafeArea())
-        .navigationTitle(world == .surf ? "Surf" : "Ski & snowboard")
+        .navigationTitle(world == .surf ? tr("Surf") : tr("Ski & snowboard"))
         .navigationDestination(for: PlaceLink.self) { PlaceScreen(link: $0) }
         .sheet(item: $guide) { shown in
             GuideSheet(guide: shown, tour: shown.key == .page ? {
@@ -95,7 +97,7 @@ private struct HomeList: View, Equatable {
         let headline = scope == "my" && lead != "best"
             ? store.headline(world)
             : store.headline(world, among: shown,
-                             name: scope == "my" ? "your \(world.many)" : list?.name ?? data.countries.first { $0.code == scope }?.name ?? "this list",
+                             name: scope == "my" ? (world == .ski ? tr("your resorts") : tr("your spots")) : list?.name ?? data.countries.first { $0.code == scope }?.name ?? tr("this list"),
                              own: scope == "my")
         return List {
             Section {
@@ -122,14 +124,14 @@ private struct HomeList: View, Equatable {
                     Button {
                         editing = list
                     } label: {
-                        Label(places.isEmpty ? "Add \(world.many) to \(list.name)" : "Add or remove \(world.many)", systemImage: "plus.circle.fill")
+                        Label(places.isEmpty ? (world == .ski ? tr("Add resorts to \(list.name)") : tr("Add spots to \(list.name)")) : world == .ski ? tr("Add or remove resorts") : tr("Add or remove spots"), systemImage: "plus.circle.fill")
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(palette.tint)
                     }
                     .listRowBackground(palette.surface)
                 }
                 if places.isEmpty, list == nil {
-                    Text("No \(world.many) here yet. Star a \(world.one) in another list to follow it.")
+                    Text(world == .ski ? tr("No resorts here yet. Star a resort in another list to follow it.") : tr("No spots here yet. Star a spot in another list to follow it."))
                         .font(.subheadline)
                         .foregroundStyle(palette.muted)
                         .listRowBackground(palette.surface)
@@ -151,8 +153,8 @@ private struct HomeList: View, Equatable {
                 .listRowInsets(EdgeInsets())
                 .textCase(nil)
             } footer: {
-                Text(store.refreshError.map { "\($0) Showing the forecast from \(Overview.stamp(data.generated))." }
-                     ?? "\(Overview.updated(data.generated)). The forecast is rebuilt every 3 hours from Open-Meteo data.")
+                Text(store.refreshError.map { tr("\($0) Showing the forecast from \(Overview.stamp(data.generated)).") }
+                     ?? tr("\(Overview.updated(data.generated)). The forecast is rebuilt every 3 hours from Open-Meteo data."))
                     .font(.footnote)
                     .foregroundStyle(palette.muted)
                     .padding(.top, 6)
@@ -170,39 +172,56 @@ private struct HomeList: View, Equatable {
                 if kept { kept = false } else { withAnimation(.snappy(duration: 0.2)) { trembling = false } }
             }
         }, including: trembling ? .all : .subviews)       // only while they tremble: otherwise it takes the taps meant for the rows
-        .alert("A list of your own", isPresented: $naming) {
-            TextField("Its name", text: $newName)
-            Button("Create") {
+        .alert(tr("A list of your own"), isPresented: $naming) {
+            TextField(tr("Its name"), text: $newName)
+            Button(tr("Create")) {
                 let name = newName.trimmingCharacters(in: .whitespacesAndNewlines)
                 guard !name.isEmpty else { return }
                 let list = store.addList(name, world: world)
                 savedScope = "list:\(list.id)"
                 editing = list
             }
-            Button("Cancel", role: .cancel) {}
+            Button(tr("Cancel"), role: .cancel) {}
         } message: {
-            Text("Give it a name, then put the \(world.many) you want in it.")
+            Text(world == .ski ? tr("Give it a name, then put the resorts you want in it.") : tr("Give it a name, then put the spots you want in it."))
         }
         .sheet(item: $editing) { list in
             ListEditor(id: list.id, world: world).environment(\.palette, palette)
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button("How it works", systemImage: "info.circle") {
+                Button(tr("How it works"), systemImage: "info.circle") {
                     guide = Guides.guide(.page, place: nil, data: data)
                 }
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
-                    Picker("Appearance", selection: $theme) {
-                        Label("Light", systemImage: "sun.max").tag("light")
-                        Label("Dark", systemImage: "moon").tag("dark")
-                        Label("Like my phone", systemImage: "circle.lefthalf.filled").tag("system")
+                    Picker(tr("Appearance"), selection: $theme) {
+                        Label(tr("Light"), systemImage: "sun.max").tag("light")
+                        Label(tr("Dark"), systemImage: "moon").tag("dark")
+                        Label(tr("Like my phone"), systemImage: "circle.lefthalf.filled").tag("system")
+                    }
+                    Menu {
+                        Picker(tr("Language"), selection: Binding(get: { language }, set: { Lang.use($0); language = $0 })) {
+                            Text(tr("Like my phone")).tag("")
+                            ForEach(Lang.all, id: \.code) { one in
+                                Text(verbatim: one.name).tag(one.code)
+                            }
+                        }
+                    } label: {
+                        Label(tr("Language"), systemImage: "globe")
+                    }
+                    // a note at six: the best of the starred places today, and whether there is a window
+                    Toggle(isOn: Binding(get: { morning }, set: { wanted in
+                        guard wanted else { return morning = false }
+                        Task { morning = await Morning.allow() }
+                    })) {
+                        Label(tr("Morning note at 06:00"), systemImage: "bell")
                     }
                 } label: {
                     Image(systemName: "circle.lefthalf.filled")
                 }
-                .accessibilityLabel("Appearance")
+                .accessibilityLabel(tr("Appearance"))
             }
         }
     }
@@ -213,7 +232,7 @@ private struct HomeList: View, Equatable {
         // a list for today or the weekend opens the day its line is about
         return NavigationLink(value: PlaceLink(place.ref, day: store.when == .all ? nil : summary?.day)) {
             PlaceRow(place: place, summary: summary, minScore: store.dataset(world)?.minScore ?? 5,
-                     showsCountry: showsCountry, starred: starred && !showsCountry, own: store.ownRide(place)?.name)
+                     showsCountry: showsCountry, starred: starred && !showsCountry, own: store.ownRide(place).map { $0.name == $0.kind ? tr(word: $0.kind) : $0.name })
         }
         .listRowBackground(palette.surface)
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
@@ -223,7 +242,7 @@ private struct HomeList: View, Equatable {
                 if showsCountry { savedScope = "my" }      // stay on this list, also when its last row goes
                 store.toggleFavourite(place.ref)
             } label: {
-                Label(starred ? "Remove" : "Star", systemImage: starred ? "star.slash.fill" : "star.fill")
+                Label(starred ? tr("Remove") : tr("Star"), systemImage: starred ? "star.slash.fill" : "star.fill")
             }
             .tint(palette.tint)
         }
@@ -232,32 +251,32 @@ private struct HomeList: View, Equatable {
             Button {
                 withAnimation { store.toggleFavourite(place.ref) }
             } label: {
-                Label(starred ? "Remove from \(world.mine.lowercased())" : "Add to \(world.mine.lowercased())",
+                Label(starred ? (world == .ski ? tr("Remove from my resorts") : tr("Remove from my spots")) : world == .ski ? tr("Add to my resorts") : tr("Add to my spots"),
                       systemImage: starred ? "star.slash" : "star")
             }
             let lists = store.lists.filter { $0.world == world }
             if !lists.isEmpty {
-                Section("Your lists") {
+                Section(tr("Your lists")) {
                     ForEach(lists) { list in
                         let inside = list.places.contains(place.id)
                         Button {
                             withAnimation { store.toggle(place.id, in: list.id) }
                         } label: {
-                            Label(inside ? "Take out of \(list.name)" : "Put in \(list.name)", systemImage: inside ? "minus.circle" : "plus.circle")
+                            Label(inside ? tr("Take out of \(list.name)") : tr("Put in \(list.name)"), systemImage: inside ? "minus.circle" : "plus.circle")
                         }
                     }
                 }
             }
-            Section("The card at the top") {
+            Section(tr("The card at the top")) {
                 let fixed = store.lead(world) == "place:\(place.id)"
                 Button {
                     withAnimation { store.setLead(fixed ? "best" : "place:\(place.id)", for: world) }
                 } label: {
-                    Label(fixed ? "Back to the best there is" : "Always about \(place.name)", systemImage: fixed ? "trophy" : "pin")
+                    Label(fixed ? tr("Back to the best there is") : tr("Always about \(place.name)"), systemImage: fixed ? "trophy" : "pin")
                 }
             }
             if let webcam = place.webcam {
-                Link(destination: webcam) { Label("Open its camera", systemImage: "video") }
+                Link(destination: webcam) { Label(tr("Open its camera"), systemImage: "video") }
             }
         }
     }
@@ -283,16 +302,16 @@ private struct HomeList: View, Equatable {
         .scrollContentBackground(.hidden)
         .redacted(reason: .placeholder)
         .allowsHitTesting(false)
-        .accessibilityLabel("Loading the forecast")
+        .accessibilityLabel(tr("Loading the forecast"))
     }
 
     private func failure(_ message: String) -> some View {
         ContentUnavailableView {
-            Label("No forecast yet", systemImage: "wifi.slash")
+            Label(tr("No forecast yet"), systemImage: "wifi.slash")
         } description: {
-            Text("\(message) The forecast is read from GitHub, where it is rebuilt every 3 hours.")
+            Text(tr("\(message) The forecast is read from GitHub, where it is rebuilt every 3 hours."))
         } actions: {
-            Button("Try again") {
+            Button(tr("Try again")) {
                 Task { await store.refresh() }
             }
             .buttonStyle(.borderedProminent)
@@ -330,7 +349,7 @@ private struct ScopeBar: View {
                             .background(palette.surface, in: .circle)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Make a list of your own")
+                    .accessibilityLabel(tr("Make a list of your own"))
                 }
                 chip("my", world.mine, mine)
                 ForEach(lists) { list in
@@ -350,7 +369,7 @@ private struct ScopeBar: View {
                                 }
                                 .buttonStyle(.plain)
                                 .offset(x: -8, y: -8)
-                                .accessibilityLabel("Delete the list \(list.name)")
+                                .accessibilityLabel(tr("Delete the list \(list.name)"))
                                 .transition(.scale.combined(with: .opacity))
                             }
                         }
@@ -360,7 +379,7 @@ private struct ScopeBar: View {
                         })
                 }
                 ForEach(countries) { country in
-                    chip(country.code, country.name, country.count)
+                    chip(country.code, Lang.country(country.code, country.name), country.count)
                 }
             }
             .padding(.vertical, 6)
@@ -408,7 +427,7 @@ private struct ScopeBar: View {
             .contentShape(.capsule)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("\(name), \(count) \(world.many)")
+        .accessibilityLabel(world == .ski ? tr("\(name), \(count) resorts") : tr("\(name), \(count) spots"))
         .accessibilityAddTraits(on ? .isSelected : [])
     }
 }
@@ -423,14 +442,15 @@ struct WhenPicker: View {
     var body: some View {
         @Bindable var store = store
         VStack(alignment: .leading, spacing: 6) {
-            Picker("When", selection: $store.when.animation(.snappy(duration: 0.25))) {
+            Picker(tr("When"), selection: $store.when.animation(.snappy(duration: 0.25))) {
                 ForEach(When.allCases) { when in
-                    Text(when.title).tag(when)
+                    Text(tr(word: when.title)).tag(when)
                 }
             }
             .pickerStyle(.segmented)
             if let span {
-                Text("Best \(store.when.phrase): \(span)")
+                let stretch = tr(word: store.when.phrase)
+                Text(tr("Best \(stretch): \(span)"))
                     .font(.footnote)
                     .foregroundStyle(palette.muted)
                     .padding(.leading, 4)
@@ -476,7 +496,7 @@ struct PlaceRow: View {
                         Image(systemName: "star.fill")
                             .font(.caption2)
                             .foregroundStyle(palette.muted)
-                            .accessibilityLabel("In \(place.world.mine.lowercased())")
+                            .accessibilityLabel(place.world == .ski ? tr("In my resorts") : tr("In my spots"))
                     }
                 }
                 if let summary {
@@ -485,7 +505,7 @@ struct PlaceRow: View {
                             Circle()
                                 .fill(palette.dot)
                                 .frame(width: 7, height: 7)
-                                .accessibilityLabel(place.world == .ski ? "Good stretch coming" : "Window coming")
+                                .accessibilityLabel(place.world == .ski ? tr("Good stretch coming") : tr("Window coming"))
                         }
                         ViewThatFits(in: .horizontal) {       // the conditions when they fit, else the time alone
                             Text(summary.line).lineLimit(1)
@@ -500,8 +520,9 @@ struct PlaceRow: View {
                     HStack(spacing: 4) {       // not a Label: a list gives a label's icon a column of its own
                         Image(systemName: place.world == .ski ? "skis.fill" : "surfboard.fill")
                             .accessibilityHidden(true)
-                        Text("A day for your \(own)")
+                        Text(tr("A day for your \(own)"))
                             .lineLimit(1)
+                            .minimumScaleFactor(0.75)
                     }
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(palette.tint)
@@ -514,17 +535,17 @@ struct PlaceRow: View {
                 Image(systemName: symbol)
                     .font(.caption2)
                     .foregroundStyle(place.cam == nil ? Signal.sun : palette.muted)
-                    .accessibilityLabel(place.cam == nil ? "Camera on its own site" : "Live camera")
+                    .accessibilityLabel(place.cam == nil ? tr("Camera on its own site") : tr("Live camera"))
             }
             if let score = summary?.score {
                 ScoreText(score: score, minScore: minScore)
                     .fixedSize()
-                    .accessibilityLabel("\(Num.short(score)) out of 10")
+                    .accessibilityLabel(tr("\(Num.short(score)) out of 10"))
             } else if summary != nil {
                 Text(verbatim: "–")
                     .font(.figure(.title2))
                     .foregroundStyle(palette.muted)
-                    .accessibilityLabel("No score")
+                    .accessibilityLabel(tr("No score"))
             }
         }
         .padding(.vertical, 2)
@@ -552,12 +573,12 @@ private struct ListEditor: View {
             .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
         NavigationStack {
             List {
-                Section("Name") {
-                    TextField("Its name", text: $name)
+                Section(tr("Name")) {
+                    TextField(tr("Its name"), text: $name)
                         .onSubmit { rename() }
                 }
                 .listRowBackground(palette.surface)
-                Section("In this list") {
+                Section(tr("In this list")) {
                     ForEach(all) { place in
                         let inside = list?.places.contains(place.id) ?? false
                         Button {
@@ -566,7 +587,7 @@ private struct ListEditor: View {
                             HStack {
                                 VStack(alignment: .leading, spacing: 1) {
                                     Text(place.name).font(.body.weight(.semibold)).foregroundStyle(palette.ink)
-                                    Text([place.region, place.countryName].filter { !$0.isEmpty }.joined(separator: ", "))
+                                    Text([place.region, Lang.country(place.country, place.countryName)].filter { !$0.isEmpty }.joined(separator: ", "))
                                         .font(.footnote).foregroundStyle(palette.muted)
                                 }
                                 Spacer(minLength: 8)
@@ -581,7 +602,7 @@ private struct ListEditor: View {
                 }
                 .listRowBackground(palette.surface)
                 Section {
-                    Button("Delete this list", role: .destructive) {
+                    Button(tr("Delete this list"), role: .destructive) {
                         store.removeList(id)
                         dismiss()
                     }
@@ -590,12 +611,12 @@ private struct ListEditor: View {
             }
             .scrollContentBackground(.hidden)
             .background(palette.ground.ignoresSafeArea())
-            .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search a place")
-            .navigationTitle(list?.name ?? "List")
+            .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: tr("Search a place"))
+            .navigationTitle(list?.name ?? tr("List"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") {
+                    Button(tr("Done")) {
                         rename()
                         dismiss()
                     }
@@ -609,8 +630,12 @@ private struct ListEditor: View {
                     dismiss()
                 } label: {
                     let count = list?.places.count ?? 0
-                    Text(count == 0 ? "Save the empty list" : "Save the list with \(count) \(count == 1 ? world.one : world.many)")
+                    let words = count == 1 ? (world == .ski ? tr("Save the list with \(count) resort") : tr("Save the list with \(count) spot"))
+                        : world == .ski ? tr("Save the list with \(count) resorts") : tr("Save the list with \(count) spots")
+                    Text(count == 0 ? tr("Save the empty list") : words)
                         .font(.headline)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
                         .foregroundStyle(palette.ink)
                         .frame(maxWidth: .infinity)
                         .frame(height: 54)

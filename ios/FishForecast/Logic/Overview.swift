@@ -9,18 +9,27 @@ enum When: String, CaseIterable, Sendable, Identifiable {
     /// On the picker.
     var title: String {
         switch self {
-        case .today: "Today"
-        case .weekend: "This weekend"
-        case .all: "Next 2 weeks"
+        case .today: tr("Today")
+        case .weekend: tr("This weekend")
+        case .all: tr("Next 2 weeks")
         }
     }
 
     /// In a sentence: "No forecast for this weekend".
     var phrase: String {
         switch self {
-        case .today: "today"
-        case .weekend: "this weekend"
-        case .all: "in the next 2 weeks"
+        case .today: tr("today")
+        case .weekend: tr("this weekend")
+        case .all: tr("in the next 2 weeks")
+        }
+    }
+
+    /// In a list row of a place the stretch is not in the forecast for.
+    var nothing: String {
+        switch self {
+        case .today: tr("No forecast for today")
+        case .weekend: tr("No forecast for this weekend")
+        case .all: tr("No forecast for in the next 2 weeks")
         }
     }
 }
@@ -79,17 +88,17 @@ enum Overview {
     /// The dates a stretch stands for at a place: "Sat 12 – Sun 13", "until Sun 20".
     static func span(_ place: Place, in when: When, now: Date) -> String {
         let days = days(place, in: when, now: now)
-        guard let first = days.first, let last = days.last else { return "not in this forecast" }
+        guard let first = days.first, let last = days.last else { return tr("not in this forecast") }
         let clock = place.clock, hours = place.hours
         let a = clock.dayLabel(hours[first.all.lowerBound].time), z = clock.dayLabel(hours[last.all.lowerBound].time)
-        return when == .all ? "until \(z)" : a == z ? a : "\(a) – \(z)"
+        return when == .all ? tr("until \(z)") : a == z ? a : "\(a) – \(z)"
     }
 
     static func summarize(_ place: Place, in when: When = .all, now: Date) -> PlaceSummary {
         let hours = place.hours, clock = place.clock
         let days = days(place, in: when, now: now)
         guard let first = days.first, let last = days.last else {
-            return PlaceSummary(bestIndex: nil, window: nil, score: nil, rank: -1, when: "No forecast for \(when.phrase)", what: "", day: nil)
+            return PlaceSummary(bestIndex: nil, window: nil, score: nil, rank: -1, when: when.nothing, what: "", day: nil)
         }
         let from = hours[first.all.lowerBound].time, to = hours[last.all.upperBound - 1].end
         // the best window that touches the stretch; the earlier one of two equally good
@@ -103,7 +112,7 @@ enum Overview {
             days.first { at >= hours[$0.all.lowerBound].time && at <= hours[$0.all.upperBound - 1].time } ?? first
         }
 
-        var whenText = "No forecast for \(when.phrase)", what = ""
+        var whenText = when.nothing, what = ""
         if let window {
             whenText = "\(clock.dayName(window.start, now: now)) \(clock.hhmm(window.start))–\(clock.hhmm(window.end))"
             what = window.cond.split(separator: ",").first.map(String.init) ?? window.cond
@@ -113,16 +122,28 @@ enum Overview {
             switch place.kind {
             case .surf(let info):
                 let h = info.hours[best]
-                what = "\(Num.one(h.height)) m at \(Num.int(h.period)) s, \(h.kind.rawValue)"
+                let wind = said(h.kind)
+                what = tr("\(Num.one(h.height)) m at \(Num.int(h.period)) s, \(wind)")
             case .ski(let info):
                 let h = info.hours[best]
-                what = "\(h.fresh) cm new, \(h.kind.word)"
+                let sky = tr(word: h.kind.word)
+                what = tr("\(h.fresh) cm new, \(sky)")
             }
         }
         let score = window?.best ?? best.map { hours[$0].score }
         return PlaceSummary(bestIndex: best, window: window, score: score,
                             rank: window.map { 100 + $0.best } ?? score ?? -1,
                             when: whenText, what: what, day: day?.id)
+    }
+
+    /// The wind in a word, as the data files have it: "offshore", "cross".
+    private static func said(_ kind: WindKind) -> String {
+        switch kind {
+        case .offshore: tr("offshore")
+        case .onshore: tr("onshore")
+        case .cross: tr("cross")
+        case .glassy: tr("glassy")
+        }
     }
 
     /// The best scored hour still ahead in the whole forecast, for the headline's "closest call".
@@ -151,8 +172,10 @@ enum Overview {
         let world = data.world
         let until = within.map { now.addingTimeInterval(Double($0) * 86_400) }
         guard !mine.isEmpty else {
-            return Headline(title: "Pick your \(world.many).", titleLines: ["Pick your \(world.many)."],
-                            lead: "Star the \(world.many) you \(world.verb). This headline will then tell you when they are worth the trip.",
+            let words = world == .ski ? tr("Pick your resorts.") : tr("Pick your spots.")
+            return Headline(title: words, titleLines: [words],
+                            lead: world == .ski ? tr("Star the resorts you ride. This headline will then tell you when they are worth the trip.")
+                                : tr("Star the spots you surf. This headline will then tell you when they are worth the trip."),
                             score: nil, trail: "", target: nil)
         }
         var coming: [(place: Place, window: ForecastWindow)] = []
@@ -163,17 +186,21 @@ enum Overview {
 
         if let first = coming.first {
             let place = first.place, w = first.window, clock = place.clock, more = coming.count - 1
-            var trail = " with \(w.cond)."
+            var trail = tr(" with \(w.cond).")
             if more > 0 {
-                let noun = world == .ski ? "good stretch" + (more > 1 ? "es" : "") : "window" + (more > 1 ? "s" : "")
-                trail += " \(more) more \(noun) at your \(world.many)."
+                switch (world, more > 1) {
+                case (.ski, true): trail += " " + tr("\(more) more good stretches at your resorts.")
+                case (.ski, false): trail += " " + tr("\(more) more good stretch at your resorts.")
+                case (.surf, true): trail += " " + tr("\(more) more windows at your spots.")
+                case (.surf, false): trail += " " + tr("\(more) more window at your spots.")
+                }
             }
             let when = "\(clock.dayName(w.start, now: now)) \(clock.hhmm(w.start))–\(clock.hhmm(w.end))"
-            return Headline(title: "\(when) at \(place.name).", titleLines: [when, "at \(place.name)."],
-                            lead: "Peaks at ", score: w.best, trail: trail, target: place.ref)
+            return Headline(title: tr("\(when) at \(place.name)."), titleLines: [when, tr("at \(place.name).")],
+                            lead: tr("Peaks at "), score: w.best, trail: trail, target: place.ref)
         }
 
-        let nothing = "Nothing worth the trip in the next \(within ?? data.forecastDays) days."
+        let nothing = tr("Nothing worth the trip in the next \(within ?? data.forecastDays) days.")
         let closest = mine.map { (place: $0, best: bestAhead($0, now: now, until: until)) }
         guard let (place, best) = closest.firstMax(by: { $0.place.hours[$0.best].score }) else {
             return Headline(title: nothing, titleLines: [nothing], lead: "", score: nil, trail: "", target: nil)
@@ -182,15 +209,15 @@ enum Overview {
         let detail: String
         switch place.kind {
         case .surf(let info):
-            let h = info.hours[best]
-            detail = "\(Num.one(h.height)) m at \(Num.int(h.period)) s and \(h.wind) kn \(h.kind.rawValue) wind."
+            let h = info.hours[best], wind = said(h.kind)
+            detail = tr(" with \(Num.one(h.height)) m at \(Num.int(h.period)) s and \(h.wind) kn \(wind) wind.")
         case .ski(let info):
-            let h = info.hours[best]
-            detail = "\(h.fresh) cm of new snow, \(h.kind.word) and \(Num.minus(h.temp)) °C."
+            let h = info.hours[best], sky = tr(word: h.kind.word)
+            detail = tr(" with \(h.fresh) cm of new snow, \(sky) and \(Num.minus(h.temp)) °C.")
         }
         return Headline(title: nothing, titleLines: [nothing],
-                        lead: "Closest call: \(place.name), \(clock.dayName(hour.time, now: now, lower: true)) \(clock.hhmm(hour.time)), ",
-                        score: hour.score, trail: " with " + detail, target: place.ref)
+                        lead: tr("Closest call: \(place.name), \(clock.dayName(hour.time, now: now, lower: true)) \(clock.hhmm(hour.time)), "),
+                        score: hour.score, trail: detail, target: place.ref)
     }
 
     /// The headline for the list on screen: the best window among its places in the time the card looks at
@@ -202,13 +229,16 @@ enum Overview {
         let world = data.world
         let until = within.map { now.addingTimeInterval(Double($0) * 86_400) }
         let single = places.count == 1
-        let spoken = single ? "here" : own ? "at \(name)" : "in \(name)"
         guard !places.isEmpty else {
-            let words = own ? "Pick your \(world.many)." : "Nothing in \(name) yet."
-            return Headline(title: words, titleLines: [words],
-                            lead: own ? "Star the \(world.many) you \(world.verb). This card will then tell you when they are worth the trip."
-                                : "Add \(world.many) to this list and this card will tell you when they are worth the trip.",
-                            score: nil, trail: "", target: nil)
+            let words = !own ? tr("Nothing in \(name) yet.") : world == .ski ? tr("Pick your resorts.") : tr("Pick your spots.")
+            let lead: String
+            switch (own, world) {
+            case (true, .ski): lead = tr("Star the resorts you ride. This card will then tell you when they are worth the trip.")
+            case (true, .surf): lead = tr("Star the spots you surf. This card will then tell you when they are worth the trip.")
+            case (false, .ski): lead = tr("Add resorts to this list and this card will tell you when they are worth the trip.")
+            case (false, .surf): lead = tr("Add spots to this list and this card will tell you when they are worth the trip.")
+            }
+            return Headline(title: words, titleLines: [words], lead: lead, score: nil, trail: "", target: nil)
         }
         var coming: [(place: Place, window: ForecastWindow)] = []
         for place in places {
@@ -217,27 +247,39 @@ enum Overview {
         coming.sort { !soonest && $0.window.best != $1.window.best ? $0.window.best > $1.window.best : $0.window.start < $1.window.start }
         if let first = coming.first {
             let place = first.place, w = first.window, clock = place.clock, more = coming.count - 1
-            let word = w.best >= 8 ? "This could be very good." : w.best >= 6.5 ? "A good one." : "A modest one, the pick of a quiet spell."
+            let word = w.best >= 8 ? tr("This could be very good.") : w.best >= 6.5 ? tr("A good one.") : tr("A modest one, the pick of a quiet spell.")
             var trail = ". \(word)"
             if more > 0 {
-                let noun = world == .ski ? "good stretch" + (more > 1 ? "es" : "") : "window" + (more > 1 ? "s" : "")
-                trail += " \(more) more \(noun) \(single ? "here" : "there")."
+                switch (world, more > 1, single) {
+                case (.ski, true, true): trail += " " + tr("\(more) more good stretches here.")
+                case (.ski, true, false): trail += " " + tr("\(more) more good stretches there.")
+                case (.ski, false, true): trail += " " + tr("\(more) more good stretch here.")
+                case (.ski, false, false): trail += " " + tr("\(more) more good stretch there.")
+                case (.surf, true, true): trail += " " + tr("\(more) more windows here.")
+                case (.surf, true, false): trail += " " + tr("\(more) more windows there.")
+                case (.surf, false, true): trail += " " + tr("\(more) more window here.")
+                case (.surf, false, false): trail += " " + tr("\(more) more window there.")
+                }
             }
             let when = "\(clock.dayName(w.start, now: now)) \(clock.hhmm(w.start))–\(clock.hhmm(w.end))"
-            return Headline(title: "\(when) at \(place.name).", titleLines: [when, "at \(place.name)."],
-                            lead: single ? "Peaks at " : soonest ? "Next \(spoken): " : "The best \(spoken): ",
-                            score: w.best, trail: trail, target: place.ref)
+            let lead: String
+            if single { lead = tr("Peaks at ") }
+            else if soonest { lead = own ? tr("Next at \(name): ") : tr("Next in \(name): ") }
+            else { lead = own ? tr("The best at \(name): ") : tr("The best in \(name): ") }
+            return Headline(title: tr("\(when) at \(place.name)."), titleLines: [when, tr("at \(place.name).")],
+                            lead: lead, score: w.best, trail: trail, target: place.ref)
         }
         // no window in that time: the best hour there is, as a headline like any other
         guard let (place, best) = places.map({ (place: $0, best: bestAhead($0, now: now, until: until)) }).firstMax(by: { $0.place.hours[$0.best].score }) else {
-            let words = "The forecast is on its way."
+            let words = tr("The forecast is on its way.")
             return Headline(title: words, titleLines: [words], lead: "", score: nil, trail: "", target: nil)
         }
         let hour = place.hours[best], clock = place.clock
         let when = "\(clock.dayName(hour.time, now: now)) \(clock.hhmm(hour.time))"
-        return Headline(title: "\(when) at \(place.name).", titleLines: [when, "at \(place.name)."],
-                        lead: "The best we have \(spoken): ", score: hour.score,
-                        trail: ". A quiet spell, and this is the pick of it.", target: place.ref)
+        let lead = single ? tr("The best we have here: ") : own ? tr("The best we have at \(name): ") : tr("The best we have in \(name): ")
+        return Headline(title: tr("\(when) at \(place.name)."), titleLines: [when, tr("at \(place.name).")],
+                        lead: lead, score: hour.score,
+                        trail: ". " + tr("A quiet spell, and this is the pick of it."), target: place.ref)
     }
 
     /// "Fri 11 Dec, 06:02", in the reader's own time zone.
@@ -246,5 +288,8 @@ enum Overview {
         return "\(clock.dateLabel(date)), \(clock.hhmm(date))"
     }
 
-    static func updated(_ date: Date) -> String { "Updated " + stamp(date) }
+    static func updated(_ date: Date) -> String {
+        let at = stamp(date)
+        return tr("Updated \(at)")
+    }
 }

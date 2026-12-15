@@ -10,6 +10,10 @@ struct DaySwipe: UIGestureRecognizerRepresentable {
     let track: DayTrack
     /// Another day came to the middle. `rested` is true once the finger is off and the rows are on their way to it.
     let pass: (Int, _ rested: Bool) -> Void
+    /// On the charts a flick, however short, is the next day.
+    var flick = false
+    /// Off while a finger held on a chart is moving the hour line.
+    var enabled = true
 
     func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator { Coordinator() }
 
@@ -18,6 +22,10 @@ struct DaySwipe: UIGestureRecognizerRepresentable {
         pan.maximumNumberOfTouches = 1
         pan.delegate = context.coordinator
         return pan
+    }
+
+    func updateUIGestureRecognizer(_ pan: UIPanGestureRecognizer, context: Context) {
+        pan.isEnabled = enabled
     }
 
     func handleUIGestureRecognizerAction(_ pan: UIPanGestureRecognizer, context: Context) {
@@ -30,7 +38,9 @@ struct DaySwipe: UIGestureRecognizerRepresentable {
             if let index = track.drag(to: -moved / width) { pass(index, false) }
         case .ended:
             // a flick counts for where it would have carried the finger in the next moment
-            let carried = moved + pan.velocity(in: pan.view).x * 0.18
+            let speed = pan.velocity(in: pan.view).x
+            var carried = moved + speed * 0.18
+            if flick, abs(speed) > 250 { carried = speed < 0 ? min(carried, -width * 0.55) : max(carried, width * 0.55) }
             if let index = track.dragEnded(at: -carried / width) { pass(index, true) }
         case .cancelled, .failed:
             if let index = track.dragEnded(at: -moved / width) { pass(index, true) }

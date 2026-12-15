@@ -26,8 +26,8 @@ struct GuideSheet: View {
                                 Image(systemName: "play.circle.fill")
                                     .font(.title2)
                                 VStack(alignment: .leading, spacing: 1) {
-                                    Text("Take me through it").font(.headline)
-                                    Text("The tour from the first day: what the app does, and your choices")
+                                    Text(tr("Take me through it")).font(.headline)
+                                    Text(tr("The tour from the first day: what the app does, and your choices"))
                                         .font(.footnote)
                                         .foregroundStyle(palette.muted)
                                         .multilineTextAlignment(.leading)
@@ -56,10 +56,10 @@ struct GuideSheet: View {
                             }
                         }
                     }
-                    if !guide.read.isEmpty { list("How to read it", guide.read) }
-                    if !guide.tips.isEmpty { list("How to use it", guide.tips) }
+                    if !guide.read.isEmpty { list(tr("How to read it"), guide.read) }
+                    if !guide.tips.isEmpty { list(tr("How to use it"), guide.tips) }
                     VStack(alignment: .leading, spacing: 4) {
-                        Label("Watch out", systemImage: "exclamationmark.triangle.fill")
+                        Label(tr("Watch out"), systemImage: "exclamationmark.triangle.fill")
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(palette.fire)
                         Text(guide.watch)
@@ -77,7 +77,7 @@ struct GuideSheet: View {
             .scrollBounceBehavior(.basedOnSize)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button(tr("Done")) { dismiss() }
                 }
             }
         }
@@ -123,6 +123,6 @@ struct InfoButton: View {
                 .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("How to read \(about)")
+        .accessibilityLabel(tr("How to read \(about)"))
     }
 }

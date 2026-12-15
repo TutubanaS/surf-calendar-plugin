@@ -5,7 +5,7 @@ final class OnboardingTests: XCTestCase {
     @MainActor
     func testTheTourOpensFromTheGuideAndEndsOnTheForecast() {
         let app = XCUIApplication()
-        var arguments = ["-onboarded", "YES", "-nointro", "YES", "-when", "all"]
+        var arguments = ["-tab", "surf", "-onboarded", "YES", "-nointro", "YES", "-when", "all"]
         if let source = ProcessInfo.processInfo.environment["FF_SOURCE"] { arguments += ["-source", source] }
         app.launchArguments = arguments
         app.launch()

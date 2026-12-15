@@ -20,18 +20,18 @@ struct GearSection: View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 2) {
                 // on a day the forecast says is not worth it, the advice is for the stubborn
-                Text(say.gearPoor ? "If you go anyway" : engine.title(world))
+                Text(say.gearPoor ? tr("If you go anyway") : tr(word: engine.title(world)))
                     .font(.title3.weight(.bold))
                     .foregroundStyle(palette.ink)
                     .accessibilityAddTraits(.isHeader)
-                Text("For \(say.gearWhen), from best to worst.")
+                Text(tr("For \(say.gearWhen), from best to worst."))
                     .font(.subheadline)
                     .foregroundStyle(palette.muted)
             }
             if tiles.count > 1 {
-                Picker("Group", selection: Binding(get: { chosen?.group ?? "" }, set: { group = $0 })) {
+                Picker(tr("Group"), selection: Binding(get: { chosen?.group ?? "" }, set: { group = $0 })) {
                     ForEach(tiles) { tile in
-                        Text(tile.group).tag(tile.group)
+                        Text(tr(word: tile.group)).tag(tile.group)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -39,7 +39,7 @@ struct GearSection: View {
             if let chosen {
                 if let ranking = engine.ranking(world, group: chosen.group, say.gear), !ranking.rows.isEmpty {
                     if !ranking.facts.isEmpty {
-                        Text(ranking.facts)
+                        Text(tr(lines: ranking.facts))
                             .font(.footnote)
                             .foregroundStyle(palette.muted)
                     }
@@ -61,14 +61,32 @@ struct GearSection: View {
         .padding(.horizontal, 16)
     }
 
+    private func ask(_ group: String) -> String {
+        switch group {
+        case "Board": return tr("Tell the app which boards you own")
+        case "Wetsuit": return tr("Tell the app which wetsuits you own")
+        case "Skis": return tr("Tell the app which skis you own")
+        case "Snowboard": return tr("Tell the app which snowboards you own")
+        default:
+            let things = tr(word: Inventory.title(group).lowercased())
+            return tr("Tell the app which \(things) you own")
+        }
+    }
+
+    private func take(_ good: [OwnFit]) -> String {
+        let first = good[0].gear.name
+        guard good.count > 1 else { return good[0].ideal ? tr("Take your \(first).") : tr("Your \(first) would do.") }
+        let others = good.dropFirst().map(\.gear.name).joined(separator: tr(" and your "))
+        return good[0].ideal ? tr("Take your \(first). So would your \(others).") : tr("Your \(first) would do. So would your \(others).")
+    }
+
     /// Which of the reader's own to take from this group, or the way to tell the app what they own.
     @ViewBuilder
     private func own(_ mine: [OwnFit], group: String) -> some View {
         let good = mine.filter(\.good)
-        let words = mine.isEmpty ? "Tell the app which \(Inventory.title(group).lowercased()) you own"
-            : good.isEmpty ? "Nothing of yours suits this day."
-            : (good[0].ideal ? "Take your \(good[0].gear.name)." : "Your \(good[0].gear.name) would do.")
-                + (good.count > 1 ? " So would your \(good.dropFirst().map(\.gear.name).joined(separator: " and your "))." : "")
+        let words = mine.isEmpty ? ask(group)
+            : good.isEmpty ? tr("Nothing of yours suits this day.")
+            : take(good)
         Button {
             edit?()
         } label: {
@@ -93,7 +111,7 @@ struct GearSection: View {
         }
         .buttonStyle(.plain)
         .disabled(edit == nil)
-        .accessibilityHint(edit == nil ? "" : "Opens your own gear")
+        .accessibilityHint(edit == nil ? "" : tr("Opens your own gear"))
     }
 }
 
@@ -118,8 +136,8 @@ struct GearButton: View, Equatable {
     private func name(_ tile: GearTile) -> String {
         let mine = owned.filter { $0.group == tile.group }
         guard !mine.isEmpty, !say.gearPoor,
-              let fit = Inventory.fits(mine, in: engine.ranking(world, group: tile.group, say.gear)).first, fit.good else { return tile.name }
-        return "your \(fit.gear.name)"
+              let fit = Inventory.fits(mine, in: engine.ranking(world, group: tile.group, say.gear)).first, fit.good else { return tr(word: tile.name) }
+        return tr("your \(fit.gear.name)")
     }
 
     var body: some View {
@@ -133,7 +151,7 @@ struct GearButton: View, Equatable {
                         .frame(width: 44, height: 44)
                         .background(palette.ink.opacity(0.08), in: .circle)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("Show what to take")
+                        Text(tr("Show what to take"))
                             .font(.headline)
                             .foregroundStyle(palette.ink)
                         Text(tiles.prefix(3).map(name).joined(separator: " · "))
@@ -154,7 +172,7 @@ struct GearButton: View, Equatable {
                 .contentShape(.rect(cornerRadius: 26, style: .continuous))
             }
             .buttonStyle(.plain)
-            .accessibilityHint("Opens the suggested gear, ranked")
+            .accessibilityHint(tr("Opens the suggested gear, ranked"))
         }
     }
 }
@@ -184,10 +202,10 @@ struct GearSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button(tr("Done")) { dismiss() }
                 }
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("My gear", systemImage: place.world == .ski ? "skis.fill" : "surfboard.fill") { showsOwn = true }
+                    Button(tr("My gear"), systemImage: place.world == .ski ? "skis.fill" : "surfboard.fill") { showsOwn = true }
                 }
             }
         }
@@ -218,7 +236,7 @@ private struct GearCard: View {
                 .frame(width: 44, height: 64)
             VStack(alignment: .leading, spacing: 3) {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text(grade)
+                    Text(tr(word: grade))
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(picked ? palette.tint : palette.muted)
                     Spacer(minLength: 4)
@@ -226,25 +244,25 @@ private struct GearCard: View {
                         Text(verbatim: "\(place)/\(of)")
                             .font(.figure(.caption, weight: .medium))
                             .foregroundStyle(palette.muted)
-                            .accessibilityLabel("Number \(place) of \(of)")
+                            .accessibilityLabel(tr("Number \(place) of \(of)"))
                     }
                 }
-                Text(name)
+                Text(tr(word: name))
                     .font(.headline)
                     .foregroundStyle(out ? palette.muted : palette.ink)
                 if !yours.isEmpty {
-                    Label("Yours: \(yours.joined(separator: ", "))", systemImage: "person.fill")
+                    Label(tr("Yours: \(yours.joined(separator: ", "))"), systemImage: "person.fill")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(out ? palette.muted : palette.tint)
                 }
-                Text(text)
+                Text(tr(lines: text))
                     .font(.footnote)
                     .foregroundStyle(palette.muted)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.bottom, 4)
                 if let score {
                     FitBar(score: score, lit: !out)
-                        .accessibilityLabel("Fits the day \(Int((score * 100).rounded())) percent")
+                        .accessibilityLabel(tr("Fits the day \(Int((score * 100).rounded())) percent"))
                 }
             }
         }

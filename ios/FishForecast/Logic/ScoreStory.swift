@@ -41,18 +41,31 @@ struct ScoreStory: Sendable, Equatable {
         /// The readings that sit on a limit.
         var edges: [String] = []
 
-        /// A number of the data file as the score should take it, and the words to put before it. The file
+        /// A number of the data file as the score should take it, and whether to say "just under" before it. The file
         /// rounds: 2 cm of new snow may have been 1.6, which the forecast scored as "under 2". A reading that
         /// equals a limit is noted, and taken a hair under it when its name leans.
-        mutating func read(_ name: String, _ x: Double, under limits: [Double]) -> (x: Double, about: String) {
-            guard limits.contains(where: { abs($0 - x) < 1e-6 }) else { return (x, "") }
+        mutating func read(_ name: String, _ x: Double, under limits: [Double]) -> (x: Double, leans: Bool) {
+            guard limits.contains(where: { abs($0 - x) < 1e-6 }) else { return (x, false) }
             edges.append(name)
-            return lean.contains(name) ? (x - 1e-4, "just under ") : (x, "")
+            return lean.contains(name) ? (x - 1e-4, true) : (x, false)
         }
 
         mutating func add(_ name: String, _ value: String, _ points: Double, _ why: String) {
             steps.append(Step(name: name, value: value, points: points, cap: nil, from: nil, why: why))
             total += points
+        }
+
+        /// Home water or the home mountain (`_home()` of `surfwindows.py`): help for a modest hour. One that
+        /// comes to `limit` by itself gets nothing and is told so; a lifted one stops at `limit`.
+        mutating func home(_ name: String, _ bias: Double, upTo limit: Double?, why: String) {
+            guard bias != 0 else { return }
+            guard bias > 0, let limit else { return add(name, "", bias, why) }
+            if total >= limit {
+                add(name, "", 0, tr("A good hour by itself: the points this place gets on a modest day (+\(Num.short(bias))) are left out."))
+            } else {
+                let given = min(bias, limit - total)
+                add(name, "", given, given < bias ? why + " " + tr("They lift a score as far as \(Num.short(limit)), where the calendar starts.") : why)
+            }
         }
 
         /// A rule that stops the score at `cap`. One the sum is already under changes nothing, and is left
@@ -112,54 +125,52 @@ struct ScoreStory: Sendable, Equatable {
         var sum = Sum(lean: lean)
         let size = sum.read("size", h.surf, under: limits(p.sizeSteps) + [p.flat, p.chopHeight] + [p.mild, p.tooBig].compactMap { $0 })
         let surf = size.x
-        sum.add("Waves at the beach", "\(size.about)\(Num.one(h.surf)) m", step(p.sizeSteps, surf).points,
-                surf < p.flat ? "Next to nothing arrives." : surf < p.bestLow ? "Rideable; this coast is at its best from \(Num.one(p.bestLow)) m." : "The size this coast is best at.")
+        sum.add(tr("Waves at the beach"), size.leans ? tr("just under \(Num.one(h.surf)) m") : "\(Num.one(h.surf)) m", step(p.sizeSteps, surf).points,
+                surf < p.flat ? tr("Next to nothing arrives.") : surf < p.bestLow ? tr("Rideable; this coast is at its best from \(Num.one(p.bestLow)) m.") : tr("The size this coast is best at."))
         let between = sum.read("period", h.period, under: limits(p.periodSteps) + [p.chopPeriod])
         let period = between.x
-        sum.add("Time between waves", "\(between.about)\(Num.int(h.period)) s", step(p.periodSteps, period).points,
-                period < p.chopPeriod ? "Close together: wind chop with little push." : period < p.swellPeriod ? "Some room between them." : "Real swell, with push.")
+        sum.add(tr("Time between waves"), between.leans ? tr("just under \(Num.int(h.period)) s") : "\(Num.int(h.period)) s", step(p.periodSteps, period).points,
+                period < p.chopPeriod ? tr("Close together: wind chop with little push.") : period < p.swellPeriod ? tr("Some room between them.") : tr("Real swell, with push."))
 
         if let blocked = info.blocked, blocked.contains(h.swellDir) {
-            sum.add("Direction", Geo.compass(h.swellDir), -2, "The beach is sheltered from there.")
+            sum.add(tr("Direction"), Geo.compass(h.swellDir), -2, tr("The beach is sheltered from there."))
         } else if info.good.contains(h.swellDir) {
-            sum.add("Direction", Geo.compass(h.swellDir), 1, "Straight into the beach's window.")
+            sum.add(tr("Direction"), Geo.compass(h.swellDir), 1, tr("Straight into the beach's window."))
         } else {
-            sum.add("Direction", Geo.compass(h.swellDir), 0, "Off to the side of the beach's window.")
+            sum.add(tr("Direction"), Geo.compass(h.swellDir), 0, tr("Off to the side of the beach's window."))
         }
 
         // the wind with its decimal: the limits are at whole knots, and 7.6 kn is not 8
         let rel = Geo.angDiff(h.windDir, Geo.mod360(info.facing + 180))
-        let wind: Double, word: String, blows: (x: Double, about: String)
+        let wind: Double, word: String, blows: (x: Double, leans: Bool)
         if rel <= 45 {
-            blows = (h.windExact, "")
+            blows = (h.windExact, false)
             wind = blows.x <= 20 ? 2.5 : 0.5
-            word = "From the land: it holds the faces up."
+            word = tr("From the land: it holds the faces up.")
         } else if rel <= 110 {
             blows = sum.read("wind", h.windExact, under: [8, 14])
             let s = blows.x
             wind = s < 8 ? 1.5 : s < 14 ? 0 : -2
-            word = s < 8 ? "Along the beach, and light." : s < 14 ? "Along the beach: neither here nor there." : "Along the beach, and strong: messy."
+            word = s < 8 ? tr("Along the beach, and light.") : s < 14 ? tr("Along the beach: neither here nor there.") : tr("Along the beach, and strong: messy.")
         } else {
             blows = sum.read("wind", h.windExact, under: [6, 12, 18])
             let s = blows.x
             wind = s < 6 ? 1 : s < 12 ? -1 : s < 18 ? -2.5 : -4
-            word = s < 6 ? "From the sea, but barely there." : "From the sea: it pushes the waves over."
+            word = s < 6 ? tr("From the sea, but barely there.") : tr("From the sea: it pushes the waves over.")
         }
-        sum.add("Wind", "\(blows.about)\(h.wind) kn \(Geo.compass(h.windDir))", wind, word)
-        if info.bias != 0 {
-            sum.add("Home water", "", info.bias,
-                    info.biasWhy.flatMap { $0.isEmpty ? nil : $0 } ?? "This coast is rated against what it gets, not against another ocean.")
-        }
+        sum.add(tr("Wind"), blows.leans ? tr("just under \(h.wind) kn \(Geo.compass(h.windDir))") : "\(h.wind) kn \(Geo.compass(h.windDir))", wind, word)
+        sum.home(tr("Home water"), info.bias, upTo: info.homeUpTo,
+                 why: info.biasWhy.flatMap { $0.isEmpty ? nil : $0 } ?? tr("This coast is rated against what it gets, not against another ocean."))
 
-        if surf < p.flat { sum.ceiling(1, "Flat", "Under \(Num.one(p.flat)) m nothing reaches the beach.") }
+        if surf < p.flat { sum.ceiling(1, tr("Flat"), tr("Under \(Num.one(p.flat)) m nothing reaches the beach.")) }
         if period < p.chopPeriod, surf < p.chopHeight {
-            sum.ceiling(2 + info.bias, "Short and small", "Under \(Num.int(p.chopPeriod)) s and under \(Num.one(p.chopHeight)) m the waves have little push at the beach.")
+            sum.ceiling(2 + info.bias, tr("Short and small"), tr("Under \(Num.int(p.chopPeriod)) s and under \(Num.one(p.chopHeight)) m the waves have little push at the beach."))
         }
         if info.reachTable == nil, Geo.angDiff(h.swellDir, info.swellFrom) > 100 {
-            sum.ceiling(1, "Going the other way", "These waves travel away from the beach.")
+            sum.ceiling(1, tr("Going the other way"), tr("These waves travel away from the beach."))
         }
-        if let mild = p.mild, surf < mild { sum.ceiling(5, "Mild", "Small surf is a mellow session: fine for a paddle, short of a day to remember.") }
-        if let big = p.tooBig, surf >= big { sum.ceiling(3, "Too big", "From \(Num.one(big)) m it is a day to watch from the beach.") }
+        if let mild = p.mild, surf < mild { sum.ceiling(5, tr("Mild"), tr("Small surf is a mellow session: fine for a paddle, short of a day to remember.")) }
+        if let big = p.tooBig, surf >= big { sum.ceiling(3, tr("Too big"), tr("From \(Num.one(big)) m it is a day to watch from the beach.")) }
         return (sum.story(score: score), sum.edges)
     }
 
@@ -195,74 +206,74 @@ struct ScoreStory: Sendable, Equatable {
 
         if let depth = h.depth {
             let base = step(r.base, Double(depth))
-            sum.add("Snow on the ground", "\(depth) cm", base.points,
-                    Double(depth) < r.thin ? "A thin cover: the made runs carry the day."
-                        : base.next.map { "A fair cover; from \(Num.short($0)) cm it counts for more." } ?? "A deep cover, the whole mountain over.")
+            sum.add(tr("Snow on the ground"), "\(depth) cm", base.points,
+                    Double(depth) < r.thin ? tr("A thin cover: the made runs carry the day.")
+                        : base.next.map { tr("A fair cover; from \(Num.short($0)) cm it counts for more.") } ?? tr("A deep cover, the whole mountain over."))
         } else {
-            sum.add("Snow on the ground", "", 1, "The forecast has no depth for this mountain and counts a fair cover.")
+            sum.add(tr("Snow on the ground"), "", 1, tr("The forecast has no depth for this mountain and counts a fair cover."))
         }
 
         let new = sum.read("new snow", Double(h.fresh), under: limits(r.fresh))
         let fresh = step(r.fresh, new.x)
-        sum.add("New snow", "\(new.about)\(h.fresh) cm in a day", fresh.points,
-                fresh.index == 0 ? "The pistes are as the groomers left them."
-                    : fresh.next.map { "\(new.x >= r.powder ? "Powder on top" : "A fresh layer on top"); from \(Num.short($0)) cm it counts for more." }
-                        ?? "Deep new snow: a day to remember.")
+        sum.add(tr("New snow"), new.leans ? tr("just under \(h.fresh) cm in a day") : tr("\(h.fresh) cm in a day"), fresh.points,
+                fresh.index == 0 ? tr("The pistes are as the groomers left them.")
+                    : fresh.next.map {
+                        new.x >= r.powder ? tr("Powder on top; from \(Num.short($0)) cm it counts for more.")
+                            : tr("A fresh layer on top; from \(Num.short($0)) cm it counts for more.")
+                    } ?? tr("Deep new snow: a day to remember."))
 
         let sky = sky(h, rules: r)
         let skyWords: [String: (String, String)] = [
-            "clear": ("sunny", "You see every bump in the snow."),
-            "partly": ("sun and cloud", "Sun and cloud take turns."),
-            "overcast": ("grey", "Flat light under a grey sky."),
-            "snow": ("snowing", "Snow in the air: soft light, and more on the ground by the hour."),
-            "fog": ("fog", "In the cloud: the bumps are hard to read."),
+            "clear": (tr("sunny"), tr("You see every bump in the snow.")),
+            "partly": (tr("sun and cloud"), tr("Sun and cloud take turns.")),
+            "overcast": (tr("grey"), tr("Flat light under a grey sky.")),
+            "snow": (tr("snowing"), tr("Snow in the air: soft light, and more on the ground by the hour.")),
+            "fog": (tr("fog"), tr("In the cloud: the bumps are hard to read.")),
         ]
-        sum.add("Sky", skyWords[sky]?.0 ?? sky, r.sky[sky] ?? 0, skyWords[sky]?.1 ?? "")
+        sum.add(tr("Sky"), skyWords[sky]?.0 ?? sky, r.sky[sky] ?? 0, skyWords[sky]?.1 ?? "")
 
         let blows = sum.read("wind", Double(h.wind), under: limits(r.wind))
         let wind = step(r.wind, blows.x)
-        sum.add("Wind", "\(blows.about)\(h.wind) km/h", wind.points,
-                wind.index == 0 ? "Calm on the lifts."
-                    : wind.points > 0 ? "A breeze on the chairs."
-                    : wind.next == nil ? "Strong: cold on the chairs, and the snow blows off the pistes."
-                    : "Windy on the ridges and on the chairs.")
+        sum.add(tr("Wind"), blows.leans ? tr("just under \(h.wind) km/h") : "\(h.wind) km/h", wind.points,
+                wind.index == 0 ? tr("Calm on the lifts.")
+                    : wind.points > 0 ? tr("A breeze on the chairs.")
+                    : wind.next == nil ? tr("Strong: cold on the chairs, and the snow blows off the pistes.")
+                    : tr("Windy on the ridges and on the chairs."))
 
         // the cold, as `score_ski()` has it: these limits are in the code there, not in a table
         let air = sum.read("temperature", h.temp, under: [-12, -2, 3, 8]), t = air.x
         let feels = sum.read("feels", Double(h.feels), under: [-25])
         let cold: (Double, String)
         if feels.x < -25 {
-            cold = (-1.5, "Bitter on the lift: it feels like \(Num.minus(h.feels)) °C.")
+            cold = (-1.5, tr("Bitter on the lift: it feels like \(Num.minus(h.feels)) °C."))
         } else if t >= -12, t < -2 {
-            cold = (1, "Cold enough to keep the snow dry.")
+            cold = (1, tr("Cold enough to keep the snow dry."))
         } else if t >= -2, t < 3 {
-            cold = (0.5, "Around freezing: the snow is soft.")
+            cold = (0.5, tr("Around freezing: the snow is soft."))
         } else if t >= 8 {
-            cold = (-1, "Warm: the snow turns to slush.")
+            cold = (-1, tr("Warm: the snow turns to slush."))
         } else {
-            cold = (0, t < -12 ? "Very cold: the snow stays dry, and so should you." : "Mild: the snow gets heavy as the day goes on.")
+            cold = (0, t < -12 ? tr("Very cold: the snow stays dry, and so should you.") : tr("Mild: the snow gets heavy as the day goes on."))
         }
-        sum.add("Temperature", "\(air.about)\(Num.minus(h.temp)) °C", cold.0, cold.1)
+        sum.add(tr("Temperature"), air.leans ? tr("just under \(Num.minus(h.temp)) °C") : "\(Num.minus(h.temp)) °C", cold.0, cold.1)
 
-        if info.bias != 0 {
-            sum.add("Home mountain", "", info.bias,
-                    info.biasWhy.flatMap { $0.isEmpty ? nil : $0 } ?? "This mountain is rated against what it gets, not against the high Alps.")
-        }
+        sum.home(tr("Home mountain"), info.bias, upTo: info.homeUpTo,
+                 why: info.biasWhy.flatMap { $0.isEmpty ? nil : $0 } ?? tr("This mountain is rated against what it gets, not against the high Alps."))
 
         if let depth = h.depth, Double(depth) < r.thin {
-            sum.ceiling(3.5, "Thin cover", "Under \(Num.short(r.thin)) cm of snow the mountain is down to its made runs.")
+            sum.ceiling(3.5, tr("Thin cover"), tr("Under \(Num.short(r.thin)) cm of snow the mountain is down to its made runs."))
         }
         let rain = sum.read("rain", h.rain, under: [0.2, 1]).x
         if rain >= 1 {
-            sum.ceiling(1.5, "Rain", "Rain on the snow (\(Num.one(h.rain)) mm in the hour): wet through, and the snow turns heavy.")
+            sum.ceiling(1.5, tr("Rain"), tr("Rain on the snow (\(Num.one(h.rain)) mm in the hour): wet through, and the snow turns heavy."))
         } else if rain >= 0.2 {
-            sum.ceiling(3, "Some rain", "A little rain on the snow (\(Num.one(h.rain)) mm in the hour).")
+            sum.ceiling(3, tr("Some rain"), tr("A little rain on the snow (\(Num.one(h.rain)) mm in the hour)."))
         }
         let gust = sum.read("gusts", Double(h.gust), under: [r.gustHold, r.gustStop]).x
         if gust >= r.gustStop {
-            sum.ceiling(1, "Storm", "In gusts of \(h.gust) km/h most lifts stand still.")
+            sum.ceiling(1, tr("Storm"), tr("In gusts of \(h.gust) km/h most lifts stand still."))
         } else if gust >= r.gustHold {
-            sum.ceiling(3, "Gusts", "In gusts of \(h.gust) km/h the upper lifts usually wait.")
+            sum.ceiling(3, tr("Gusts"), tr("In gusts of \(h.gust) km/h the upper lifts usually wait."))
         }
         return (sum.story(score: score), sum.edges)
     }

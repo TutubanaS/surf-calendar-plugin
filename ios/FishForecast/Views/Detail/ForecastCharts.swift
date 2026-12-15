@@ -60,7 +60,7 @@ struct ForecastCharts: View {
                             .contentShape(.rect)
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel("\(panel.title), how to read it")
+                        .accessibilityLabel(tr("\(panel.title), how to read it"))
                         Spacer(minLength: 8)
                         Text(panel.readout(selectedHour))
                             .font(.figure(.subheadline))
@@ -192,30 +192,30 @@ struct ChartModel {
             let topEnergy = max(10, ((sea[span].map(\.energy).max() ?? 0) * 1.15 / 5).rounded(.up) * 5)
             let topWind = max(25, (Double(sea[span].map { max($0.wind, $0.gust) }.max() ?? 0) * 1.1).rounded(.up))
             var panels = [
-                ChartPanel(kind: .height, key: .height, title: "Wave height",
-                           note: "Metres. Filled: at the beach. Line: at sea. Dashed: flat below \(Num.one(info.profile.flat))", height: 132,
+                ChartPanel(kind: .height, key: .height, title: tr("Wave height"),
+                           note: tr("Metres. Filled: at the beach. Line: at sea. Dashed: flat below \(Num.one(info.profile.flat))"), height: 132,
                            top: topHeight, ticks: upTo(topHeight, step: topHeight <= 4 ? 1 : 2),
-                           readout: { i in "\(Num.one(sea[i].surf)) m at the beach, \(Num.one(sea[i].height)) at sea" }),
+                           readout: { i in tr("\(Num.one(sea[i].surf)) m at the beach, \(Num.one(sea[i].height)) at sea") }),
             ]
             if info.tidal {
                 let levels = sea.compactMap(\.tide)
                 let high = (((levels.max() ?? 1) * 2 + 0.2).rounded(.up)) / 2, low = (((levels.min() ?? -1) * 2 - 0.2).rounded(.down)) / 2
-                panels.append(ChartPanel(kind: .tide, key: .tide, title: "Tide", note: "Metres above or below mean sea level", height: 78,
+                panels.append(ChartPanel(kind: .tide, key: .tide, title: tr("Tide"), note: tr("Metres above or below mean sea level"), height: 78,
                                          top: high, bottom: low, ticks: upTo(high, step: 1, from: (low + 0.01).rounded(.up)),
                                          readout: { i in sea[i].tide.map { "\($0 > 0 ? "+" : "")\(Num.one($0)) m" } ?? "–" }))
             }
             panels += [
-                ChartPanel(kind: .score, key: .score, title: "Score", note: "0 to 10. Dashed: in the calendar from \(minScore)",
+                ChartPanel(kind: .score, key: .score, title: tr("Score"), note: tr("0 to 10. Dashed: in the calendar from \(minScore)"),
                            height: 88, top: 10.5, ticks: [5, 10], readout: scoreText),
-                ChartPanel(kind: .period, key: .period, title: "Wave period",
-                           note: "Seconds. Dashed: real swell from \(Num.short(info.profile.swellPeriod)) s", height: 88,
+                ChartPanel(kind: .period, key: .period, title: tr("Wave period"),
+                           note: tr("Seconds. Dashed: real swell from \(Num.short(info.profile.swellPeriod)) s"), height: 88,
                            top: topPeriod, ticks: topPeriod > 16 ? [5, 10, 15] : [5, 10], readout: { "\(Num.int(sea[$0].period)) s" }),
-                ChartPanel(kind: .energy, key: .energy, title: "Wave energy", note: "Kilowatts per metre of wave", height: 88,
+                ChartPanel(kind: .energy, key: .energy, title: tr("Wave energy"), note: tr("Kilowatts per metre of wave"), height: 88,
                            top: topEnergy, ticks: upTo(topEnergy, step: topEnergy <= 20 ? 5 : topEnergy <= 100 ? 20 : 50),
                            readout: { "\(Num.int(sea[$0].energy)) kW/m" }),
-                ChartPanel(kind: .wind, key: .wind, title: "Wind", note: "Knots. Thin line: gusts", height: 88, footer: 22,
+                ChartPanel(kind: .wind, key: .wind, title: tr("Wind"), note: tr("Knots. Thin line: gusts"), height: 88, footer: 22,
                            top: topWind, ticks: topWind > 32 ? [10, 20, 30] : [10, 20],
-                           readout: { "\(sea[$0].wind) kn \(Geo.compass(sea[$0].windDir)), gusts \(sea[$0].gust)" }),
+                           readout: { tr("\(sea[$0].wind) kn \(Geo.compass(sea[$0].windDir)), gusts \(sea[$0].gust)") }),
             ]
             self.panels = panels
 
@@ -232,23 +232,23 @@ struct ChartModel {
             let levels = snow.map { Double($0.freezing ?? 0) }
             let topLevel = max(Double(info.top) + 500, ((levels[span].max() ?? 0) / 500).rounded(.up) * 500 + 500)
             self.panels = [
-                ChartPanel(kind: .snow, key: .snow, title: "New snow", note: "Centimetres per hour. Pink: a good stretch", height: 104,
+                ChartPanel(kind: .snow, key: .snow, title: tr("New snow"), note: tr("Centimetres per hour. Pink: a good stretch"), height: 104,
                            top: topSnow, ticks: topSnow <= 3 ? [1, 2].filter { $0 < topSnow } : [(topSnow / 2).rounded()],
-                           readout: { i in snow[i].snow >= 0.05 ? "\(Num.one(rates[i])) cm/h, \(snow[i].fresh) cm in 24 h" : "\(snow[i].fresh) cm in 24 h" }),
-                ChartPanel(kind: .score, key: .score, title: "Score", note: "Lift hours only. Dashed: in the calendar from \(minScore)",
+                           readout: { i in snow[i].snow >= 0.05 ? tr("\(Num.one(rates[i])) cm/h, \(snow[i].fresh) cm in 24 h") : tr("\(snow[i].fresh) cm in 24 h") }),
+                ChartPanel(kind: .score, key: .score, title: tr("Score"), note: tr("Lift hours only. Dashed: in the calendar from \(minScore)"),
                            height: 88, top: 10.5, ticks: [5, 10], readout: scoreText),
-                ChartPanel(kind: .depth, key: .depth, title: "Snow on the ground", note: "Centimetres, estimated. Dashed: thin below 10", height: 78,
+                ChartPanel(kind: .depth, key: .depth, title: tr("Snow on the ground"), note: tr("Centimetres, estimated. Dashed: thin below 10"), height: 78,
                            top: topDepth, ticks: upTo(topDepth, step: topDepth <= 100 ? 25 : topDepth <= 200 ? 50 : 100),
                            readout: { snow[$0].depth.map { "\($0) cm" } ?? "–" }),
-                ChartPanel(kind: .temp, key: .temp, title: "Temperature", note: "°C at \(info.elevation) m. Thin line: feels like", height: 84,
+                ChartPanel(kind: .temp, key: .temp, title: tr("Temperature"), note: tr("°C at \(info.elevation) m. Thin line: feels like"), height: 84,
                            top: topTemp, bottom: lowTemp, ticks: upTo(topTemp, step: topTemp - lowTemp > 30 ? 10 : 5, from: lowTemp + 5),
-                           readout: { "\(Num.minus(snow[$0].temp))°, feels \(Num.minus(snow[$0].feels))°" }),
-                ChartPanel(kind: .cloud, key: .cloud, title: "Cloud", note: "Share of the sky covered", height: 62,
+                           readout: { tr("\(Num.minus(snow[$0].temp))°, feels \(Num.minus(snow[$0].feels))°") }),
+                ChartPanel(kind: .cloud, key: .cloud, title: tr("Cloud"), note: tr("Share of the sky covered"), height: 62,
                            top: 100, ticks: [50], readout: { snow[$0].cloud.map { "\($0)%" } ?? "–" }),
-                ChartPanel(kind: .skiWind, key: .wind, title: "Wind", note: "km/h. Thin: gusts. Dashed: top lifts stop", height: 84, footer: 22,
+                ChartPanel(kind: .skiWind, key: .wind, title: tr("Wind"), note: tr("km/h. Thin: gusts. Dashed: top lifts stop"), height: 84, footer: 22,
                            top: topWind, ticks: topWind > 80 ? [30, 60] : [20, 40].filter { $0 < topWind },
-                           readout: { "\(snow[$0].wind) km/h \(Geo.compass(snow[$0].windDir)), gusts \(snow[$0].gust)" }),
-                ChartPanel(kind: .freeze, key: .freeze, title: "Freezing level", note: "Metres. Dashed: bottom and top lift", height: 78,
+                           readout: { tr("\(snow[$0].wind) km/h \(Geo.compass(snow[$0].windDir)), gusts \(snow[$0].gust)") }),
+                ChartPanel(kind: .freeze, key: .freeze, title: tr("Freezing level"), note: tr("Metres. Dashed: bottom and top lift"), height: 78,
                            top: topLevel, ticks: upTo(topLevel, step: topLevel > 4_000 ? 2_000 : 1_000),
                            readout: { snow[$0].freezing.map { "\($0) m" } ?? "–" }),
             ]
@@ -313,10 +313,15 @@ private struct ChartPager: View {
             }
         }
         .scrollPosition($position)
-        .scrollDisabled(scrubbing)
-        .scrollTargetBehavior(DayStops(row: .charts, lead: track.lead, step: width, single: true))
+        // The pages are never dragged by the scroll view itself. Inside the screen's own up-and-down scroll it
+        // took every stroke that leaned a little sideways, which is most strokes of a thumb: with the charts
+        // filling the screen the page could no longer be moved up or down. The days are turned by a pan that
+        // begins only for a clearly sideways move, and these pages follow the track like the strip does.
+        .scrollDisabled(true)
         .scrollIndicators(.hidden)
-        .simultaneousGesture(DragGesture(minimumDistance: 0).onChanged { _ in track.touched(.charts) })
+        .gesture(DaySwipe(track: track, pass: { index, rested in
+            if days.indices.contains(index) { pass(days[index], rested) }
+        }, flick: true, enabled: !scrubbing))
         .onScrollPhaseChange { _, phase in
             if let index = track.phase(.charts, phase), days.indices.contains(index) { pass(days[index], true) }
         }
@@ -372,6 +377,7 @@ private struct DaySlice: View, Equatable {
         let clock = place.clock
         let start = clock.start(ofDay: day.id), end = clock.start(ofDay: day.id + 1)
         let width = pageWidth, hourWidth = pageWidth / CGFloat(max(1, end.timeIntervalSince(start) / 3_600))
+        let dayWord = tr(word: clock.dayName(place.hours[day.all.lowerBound].time, now: now))
         Canvas { context, size in
             var pen = ChartPen(context: context, place: place, palette: palette, start: start, hourWidth: hourWidth,
                                width: size.width, indices: day.all, now: now, minScore: model.minScore)
@@ -394,8 +400,8 @@ private struct DaySlice: View, Equatable {
         })
         .accessibilityElement(children: .ignore)
         .accessibilityIdentifier("charts\(day.id - clock.dayNumber(now))")
-        .accessibilityLabel("Charts for \(clock.dayName(place.hours[day.all.lowerBound].time, now: now))")
-        .accessibilityHint("The forecast table shows the same hours as numbers.")
+        .accessibilityLabel(tr("Charts for \(dayWord)"))
+        .accessibilityHint(tr("The forecast table shows the same hours as numbers."))
     }
 }
 
@@ -460,7 +466,7 @@ private struct ChartPen {
         let clock = place.clock
         let first = core[day.all.lowerBound].time
         let isToday = day.id == clock.dayNumber(now)
-        let label = context.resolve(Text(verbatim: isToday ? "Today" : clock.dayLabel(first))
+        let label = context.resolve(Text(verbatim: isToday ? tr("Today") : clock.dayLabel(first))
             .font(.caption.weight(.bold)).foregroundStyle(palette.ink))
         context.draw(label, at: CGPoint(x: 6, y: ChartLayout.dayHeader / 2), anchor: .leading)
         context.stroke(Path { $0.move(to: CGPoint(x: 0.5, y: 4)); $0.addLine(to: CGPoint(x: 0.5, y: totalHeight - 4)) },

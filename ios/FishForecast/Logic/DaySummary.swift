@@ -64,7 +64,7 @@ enum DaySummary {
 
     /// The wetsuit in words, by the ranking when there is one.
     static func suitWords(_ facts: [String: Double], _ suit: (([String: Double]) -> String?)?) -> String {
-        suit?(facts) ?? wetsuit(facts["water"] ?? 0)
+        tr(word: suit?(facts) ?? wetsuit(facts["water"] ?? 0))
     }
 
     // MARK: shared
@@ -72,34 +72,51 @@ enum DaySummary {
     /// "Today is", "Tomorrow looks", "Saturday was"…
     private static func subject(_ place: Place, day: ForecastDay, now: Date, done: Bool, gone: Bool) -> String {
         let clock = place.clock, today = clock.dayNumber(now)
-        let weekday = PlaceClock.weekdaysLong[PlaceClock.weekday(day.id)]
-        if done { return "Today was" }
-        if day.id == today { return "Today is" }
-        if day.id == clock.dayNumber(now.addingTimeInterval(-86_400)) { return "Yesterday was" }
-        if gone { return weekday + " was" }
-        if day.id == clock.dayNumber(now.addingTimeInterval(86_400)) { return "Tomorrow looks" }
-        return weekday + " looks"
+        let weekday = tr(word: PlaceClock.weekdaysLong[PlaceClock.weekday(day.id)])
+        if done { return tr("Today was") }
+        if day.id == today { return tr("Today is") }
+        if day.id == clock.dayNumber(now.addingTimeInterval(-86_400)) { return tr("Yesterday was") }
+        if gone { return tr("\(weekday) was") }
+        if day.id == clock.dayNumber(now.addingTimeInterval(86_400)) { return tr("Tomorrow looks") }
+        return tr("\(weekday) looks")
     }
 
+    /// The sky of a day in the reader's language. Inside the code it stays English: the day card reads its
+    /// sun, clouds and rain off those words.
+    static func said(sky: String) -> String {
+        for tail in [key(" with a few showers"), key(" with some snow"), key(" with some rain")] where sky.hasSuffix(tail) {
+            let base = tr(word: String(sky.dropLast(tail.count)))
+            switch tail {
+            case " with a few showers": return tr("\(base) with a few showers")
+            case " with some snow": return tr("\(base) with some snow")
+            default: return tr("\(base) with some rain")
+            }
+        }
+        return tr(word: sky)
+    }
+
+    /// `subject`, `tail` and `word` come translated; the sky in English.
     private static func headline(subject: String, sky: String, tail: String, word: String) -> String {
-        sky.isEmpty ? "\(subject) \(word)." : "\(subject) \(sky)\(sky.contains(" with ") ? "," : "") \(tail)."
+        let skyWords = said(sky: sky)
+        if sky.isEmpty { return tr("\(subject) \(word).") }
+        return sky.contains(" with ") ? tr("\(subject) \(skyWords), \(tail).") : tr("\(subject) \(skyWords) \(tail).")
     }
 
     // MARK: surf
 
     static func skyWord(_ code: Int) -> String {
         switch code {
-        case 0: "clear"
-        case 1: "mostly clear"
-        case 2: "partly cloudy"
-        case 3: "overcast"
-        case 45, 48: "fog"
-        case 51...57: "drizzle"
-        case 61...67: "rain"
-        case 71...77: "snow"
-        case 80...82: "showers"
-        case 85, 86: "snow showers"
-        case 95...: "thunderstorm"
+        case 0: key("clear")
+        case 1: key("mostly clear")
+        case 2: key("partly cloudy")
+        case 3: key("overcast")
+        case 45, 48: key("fog")
+        case 51...57: key("drizzle")
+        case 61...67: key("rain")
+        case 71...77: key("snow")
+        case 80...82: key("showers")
+        case 85, 86: key("snow showers")
+        case 95...: key("thunderstorm")
         default: ""
         }
     }
@@ -110,23 +127,23 @@ enum DaySummary {
         let n = Double(codes.count)
         func count(_ test: (Int) -> Bool) -> Int { codes.filter(test).count }
         let wet = count { (51...67).contains($0) || (80...82).contains($0) }
-        if count({ $0 >= 95 }) > 0 { return "stormy" }
-        if count({ (71...77).contains($0) || $0 == 85 || $0 == 86 }) >= 2 { return "snowy" }
-        if Double(wet) >= n / 2 { return "rainy" }
-        if Double(count { $0 == 45 || $0 == 48 }) >= n / 2 { return "foggy" }
+        if count({ $0 >= 95 }) > 0 { return key("stormy") }
+        if count({ (71...77).contains($0) || $0 == 85 || $0 == 86 }) >= 2 { return key("snowy") }
+        if Double(wet) >= n / 2 { return key("rainy") }
+        if Double(count { $0 == 45 || $0 == 48 }) >= n / 2 { return key("foggy") }
         let cloud = codes.reduce(0.0) { $0 + ($1 <= 1 ? 0 : $1 == 2 ? 0.5 : 1) } / n
-        let base = cloud < 0.3 ? "sunny" : cloud < 0.7 ? "partly cloudy" : "cloudy"
+        let base = cloud < 0.3 ? key("sunny") : cloud < 0.7 ? key("partly cloudy") : key("cloudy")
         return wet > 0 ? base + " with a few showers" : base
     }
 
     static func wetsuit(_ sea: Double) -> String {
-        sea >= 23 ? "boardshorts" : sea >= 20 ? "a shorty or 2 mm" : sea >= 17 ? "a 3/2 wetsuit"
-            : sea >= 14 ? "a 4/3 wetsuit" : sea >= 11 ? "a 5/4 with boots" : "a 5/4 or 6/5 with boots, gloves and hood"
+        sea >= 23 ? key("boardshorts") : sea >= 20 ? key("a shorty or 2 mm") : sea >= 17 ? key("a 3/2 wetsuit")
+            : sea >= 14 ? key("a 4/3 wetsuit") : sea >= 11 ? key("a 5/4 with boots") : key("a 5/4 or 6/5 with boots, gloves and hood")
     }
 
     static func pushWord(_ energy: Double) -> String {
-        energy < 2 ? "almost no push" : energy < 6 ? "weak" : energy < 15 ? "a decent push"
-            : energy < 40 ? "plenty of push" : "a lot of power"
+        energy < 2 ? key("almost no push") : energy < 6 ? key("weak") : energy < 15 ? key("a decent push")
+            : energy < 40 ? key("plenty of push") : key("a lot of power")
     }
 
     private static func surf(_ place: Place, _ info: SurfInfo, day: ForecastDay, now: Date, minScore: Double,
@@ -159,73 +176,77 @@ enum DaySummary {
 
         let tail: String, word: String
         var why = ""
-        if bestScore >= 8 { tail = "with very good surf"; word = "very good" }
-        else if bestScore >= 6.5 { tail = "with good surf"; word = "good" }
-        else if bestScore >= minScore && got < profile.bestLow * 0.5 { tail = "with mild, small surf"; word = "mild" }
-        else if bestScore >= minScore { tail = "with surfable waves"; word = "surfable" }
-        else if wh < profile.flat { tail = "and flat"; word = "flat"; why = "Too small to surf." }
+        if bestScore >= 8 { tail = tr("with very good surf"); word = key("very good") }
+        else if bestScore >= 6.5 { tail = tr("with good surf"); word = key("good") }
+        else if bestScore >= minScore && got < profile.bestLow * 0.5 { tail = tr("with mild, small surf"); word = key("mild") }
+        else if bestScore >= minScore { tail = tr("with surfable waves"); word = key("surfable") }
+        else if wh < profile.flat { tail = tr("and flat"); word = key("flat"); why = tr("Too small to surf.") }
         else if info.reachTable == nil, most({ Geo.angDiff(sea[$0].swellDir, info.swellFrom) > 100 }) {
-            tail = "and flat"; word = "flat"; why = "The waves are moving away from this beach, so nothing arrives."
+            tail = tr("and flat"); word = key("flat"); why = tr("The waves are moving away from this beach, so nothing arrives.")
         }
-        else if got < profile.flat && open < 0.6 { tail = "and nearly flat"; word = "nearly flat"; why = "There are waves out at sea, but they pass this beach by." }
+        else if got < profile.flat && open < 0.6 { tail = tr("and nearly flat"); word = key("nearly flat"); why = tr("There are waves out at sea, but they pass this beach by.") }
         else if got < profile.flat {
-            tail = "and nearly flat"; word = "nearly flat"; why = "The waves out at sea are small and too close together to break properly here."
+            tail = tr("and nearly flat"); word = key("nearly flat"); why = tr("The waves out at sea are small and too close together to break properly here.")
         }
-        else if let tooBig = profile.tooBig, got >= tooBig { tail = "and too big"; word = "too big"; why = "Too big and out of control." }
-        else if kind == .onshore && ws >= 18 { tail = "and blown out"; word = "blown out"; why = "Strong wind from the sea is wrecking the waves." }
-        else if kind == .onshore && ws >= 10 { tail = "and choppy"; word = "choppy"; why = "Wind from the sea makes it bumpy." }
-        else if wt < profile.chopPeriod { tail = "with weak wind chop"; word = "weak"; why = "The waves are too close together to have any push." }
-        else if kind == .cross && ws >= 14 { tail = "and messy"; word = "messy"; why = "Strong wind along the beach is tearing the waves up." }
+        else if let tooBig = profile.tooBig, got >= tooBig { tail = tr("and too big"); word = key("too big"); why = tr("Too big and out of control.") }
+        else if kind == .onshore && ws >= 18 { tail = tr("and blown out"); word = key("blown out"); why = tr("Strong wind from the sea is wrecking the waves.") }
+        else if kind == .onshore && ws >= 10 { tail = tr("and choppy"); word = key("choppy"); why = tr("Wind from the sea makes it bumpy.") }
+        else if wt < profile.chopPeriod { tail = tr("with weak wind chop"); word = key("weak"); why = tr("The waves are too close together to have any push.") }
+        else if kind == .cross && ws >= 14 { tail = tr("and messy"); word = key("messy"); why = tr("Strong wind along the beach is tearing the waves up.") }
         else if let blocked = info.blocked, most({ blocked.contains(sea[$0].swellDir) }) {
-            tail = "and mostly blocked"; word = "blocked"; why = "The swell comes from a direction this beach is sheltered from."
+            tail = tr("and mostly blocked"); word = key("blocked"); why = tr("The swell comes from a direction this beach is sheltered from.")
         }
-        else if got < profile.bestLow * 0.5 { tail = "with mild, small surf"; word = "mild"; why = "Enough for a longboard or a first lesson, not more." }
-        else if got < profile.bestLow { tail = "with small waves"; word = "small"; why = "Small, and not quite worth the trip." }
-        else { tail = "with so-so waves"; word = "so-so"; why = "The waves and the wind do not line up." }
+        else if got < profile.bestLow * 0.5 { tail = tr("with mild, small surf"); word = key("mild"); why = tr("Enough for a longboard or a first lesson, not more.") }
+        else if got < profile.bestLow { tail = tr("with small waves"); word = key("small"); why = tr("Small, and not quite worth the trip.") }
+        else { tail = tr("with so-so waves"); word = key("so-so"); why = tr("The waves and the wind do not line up.") }
 
         let sky = skyOfDay(day.light.map { sea[$0].weather })
         let gone = !isToday && core[day.all.upperBound - 1].time < now      // a day behind us: say what it was like
-        let head = headline(subject: subject(place, day: day, now: now, done: done, gone: gone), sky: sky, tail: tail, word: word)
+        let head = headline(subject: subject(place, day: day, now: now, done: done, gone: gone), sky: sky, tail: tail, word: tr(word: word))
 
         // the words under it: what to do first, then the waves, the wind and what to wear, with the numbers in brackets
         let at = clock.hhmm(core[best].time), points = "(\(Num.short(bestScore))/10)"
         let verdict: String
         if let window, gone {
-            verdict = "The good hours were \(clock.hhmm(window.start)) to \(clock.hhmm(window.end)) (\(Num.short(window.best))/10)."
+            verdict = tr("The good hours were \(clock.hhmm(window.start)) to \(clock.hhmm(window.end)) (\(Num.short(window.best))/10).")
         } else if gone {
-            verdict = (bestScore >= minScore ? "" : why + " ") + "The best hour was around \(at) \(points)."
+            let was = tr("The best hour was around \(at) \(points).")
+            verdict = bestScore >= minScore ? was : why + " " + was
         } else if let window {
-            verdict = "Go between \(clock.hhmm(window.start)) and \(clock.hhmm(window.end)), that is when it is best (\(Num.short(window.best))/10)."
+            verdict = tr("Go between \(clock.hhmm(window.start)) and \(clock.hhmm(window.end)), that is when it is best (\(Num.short(window.best))/10).")
         } else if bestScore >= minScore {
-            verdict = "Rideable around \(at) \(points), but only for a short while."
+            verdict = tr("Rideable around \(at) \(points), but only for a short while.")
         } else {
-            verdict = why + (bestScore >= 3 ? " Your best chance is around \(at) \(points)." : "")
+            verdict = bestScore >= 3 ? why + " " + tr("Your best chance is around \(at) \(points).") : why
         }
 
         let size = got * scale
-        let high = size < 0.3 ? "about ankle high" : size < 0.6 ? "about knee high" : size < 1 ? "about waist high"
-            : size < 1.4 ? "about chest high" : size < 1.9 ? "about head high" : size < 2.8 ? "overhead" : "well overhead"
+        let high = size < 0.3 ? tr("about ankle high") : size < 0.6 ? tr("about knee high") : size < 1 ? tr("about waist high")
+            : size < 1.4 ? tr("about chest high") : size < 1.9 ? tr("about head high") : size < 2.8 ? tr("overhead") : tr("well overhead")
         let seconds = Num.int(wt)
-        let gap = wt < profile.chopPeriod ? "close together and weak (every \(seconds) s)"
-            : wt < profile.swellPeriod ? "with a fair gap between them (\(seconds) s)"
-            : "far apart and powerful (every \(seconds) s)"
+        let gap = wt < profile.chopPeriod ? tr("close together and weak (every \(seconds) s)")
+            : wt < profile.swellPeriod ? tr("with a fair gap between them (\(seconds) s)")
+            : tr("far apart and powerful (every \(seconds) s)")
         let waves: String
         if got < profile.flat && wh >= profile.flat {
-            waves = open < 0.6 ? "Hardly anything reaches the beach, though it is \(Num.one(wh)) m out at sea."
-                : "Hardly anything breaks at the beach: it is \(Num.one(wh)) m out at sea, but only \(seconds) s apart."
+            waves = open < 0.6 ? tr("Hardly anything reaches the beach, though it is \(Num.one(wh)) m out at sea.")
+                : tr("Hardly anything breaks at the beach: it is \(Num.one(wh)) m out at sea, but only \(seconds) s apart.")
         } else {
-            let where_ = abs(got - wh) > 0.2 * wh ? "at the beach (\(Num.one(wh)) m out at sea)" : "(\(Num.one(wh)) m)"
-            waves = "Waves \(high) \(where_)\(word == "weak" ? "" : ", " + gap)."      // "weak" already said why
+            let where_ = abs(got - wh) > 0.2 * wh ? tr("at the beach (\(Num.one(wh)) m out at sea)") : "(\(Num.one(wh)) m)"
+            waves = word == "weak" ? tr("Waves \(high) \(where_).") : tr("Waves \(high) \(where_), \(gap).")      // "weak" already said why
         }
         let wind: String
         if ws < 5 {
-            wind = "Hardly any wind, so the water is smooth."
+            wind = tr("Hardly any wind, so the water is smooth.")
         } else if kind == .offshore {
-            wind = "Wind from the land (\(ws) kn): the good kind, it keeps the waves clean\(ws > 20 ? ", but this strong it is hard work" : "")."
+            wind = ws > 20 ? tr("Wind from the land (\(ws) kn): the good kind, it keeps the waves clean, but this strong it is hard work.")
+                : tr("Wind from the land (\(ws) kn): the good kind, it keeps the waves clean.")
         } else if kind == .cross {
-            wind = "Wind along the beach (\(ws) kn)\(ws < 8 ? ", too light to matter" : ws < 14 ? ", a little bumpy" : ", which roughs the waves up")."
+            wind = ws < 8 ? tr("Wind along the beach (\(ws) kn), too light to matter.")
+                : ws < 14 ? tr("Wind along the beach (\(ws) kn), a little bumpy.") : tr("Wind along the beach (\(ws) kn), which roughs the waves up.")
         } else {
-            wind = "Wind from the sea (\(ws) kn)\(ws < 6 ? ", too light to hurt" : ws < 12 ? ", which makes the waves bumpy" : ", which makes a mess of the waves")."
+            wind = ws < 6 ? tr("Wind from the sea (\(ws) kn), too light to hurt.")
+                : ws < 12 ? tr("Wind from the sea (\(ws) kn), which makes the waves bumpy.") : tr("Wind from the sea (\(ws) kn), which makes a mess of the waves.")
         }
         let airs = day.light.compactMap { sea[$0].air }, seas = day.all.compactMap { sea[$0].sea }
         let airTop = airs.max()
@@ -247,14 +268,20 @@ enum DaySummary {
         if let water { gear["water"] = Double(water) }
         let outAirs = out.compactMap { sea[$0].air }
         if let outAir = outAirs.isEmpty ? airTop : outAirs.median { gear["air"] = outAir }
-        var gearWhen = "around \(at)"
-        if let window, !inWindow.isEmpty { gearWhen = "\(clock.hhmm(window.start)) to \(clock.hhmm(window.end))" }
+        var gearWhen = tr("around \(at)")
+        if let window, !inWindow.isEmpty { gearWhen = tr("\(clock.hhmm(window.start)) to \(clock.hhmm(window.end))") }
 
         var wear = ""
         if let water {
-            wear = (air.map { "Air up to \($0) °C, w" } ?? "W") + "ater \(water) °C" + (gone ? "." : ": wear \(suitWords(gear, suit)).")
+            let suit = gone ? "" : suitWords(gear, suit)
+            switch (air, gone) {
+            case (let air?, false): wear = tr("Air up to \(air) °C, water \(water) °C: wear \(suit).")
+            case (let air?, true): wear = tr("Air up to \(air) °C, water \(water) °C.")
+            case (nil, false): wear = tr("Water \(water) °C: wear \(suit).")
+            case (nil, true): wear = tr("Water \(water) °C.")
+            }
         } else if let air {
-            wear = "Air up to \(air) °C."
+            wear = tr("Air up to \(air) °C.")
         }
         let more = [verdict, waves, wind, wear].filter { !$0.isEmpty }.joined(separator: " ")
         let chop = kind == .onshore && ws >= 10 ? (ws >= 18 ? 2 : 1) : 0
@@ -275,13 +302,13 @@ enum DaySummary {
         func count(_ test: (Int) -> Bool) -> Int { hrs.filter(test).count }
         let snowing = count { snowRate(info.hours[$0], place.hours[$0]) >= 0.3 }
         let raining = count { info.hours[$0].rain >= 0.2 }
-        if count({ info.hours[$0].kind == .storm }) * 2 >= n { return "stormy" }
-        if raining * 2 >= n { return "rainy" }
-        if snowing * 2 >= n { return "snowy" }
-        if count({ info.hours[$0].kind == .fog }) * 2 >= n { return "foggy" }
+        if count({ info.hours[$0].kind == .storm }) * 2 >= n { return key("stormy") }
+        if raining * 2 >= n { return key("rainy") }
+        if snowing * 2 >= n { return key("snowy") }
+        if count({ info.hours[$0].kind == .fog }) * 2 >= n { return key("foggy") }
         let covers = hrs.compactMap { info.hours[$0].cloud }.map(Double.init)
         let cloud = covers.isEmpty ? 60 : covers.median
-        let base = cloud < 30 ? "sunny" : cloud < 70 ? "partly cloudy" : "cloudy"
+        let base = cloud < 30 ? key("sunny") : cloud < 70 ? key("partly cloudy") : key("cloudy")
         return snowing >= 2 ? base + " with some snow" : raining >= 2 ? base + " with some rain" : base
     }
 
@@ -310,29 +337,29 @@ enum DaySummary {
 
         let tail: String, word: String
         var why = ""
-        if bestScore >= 8 { tail = fresh >= 10 ? "with fresh powder" : "with great skiing"; word = "great" }
-        else if bestScore >= 6.5 { tail = fresh >= 10 ? "with fresh snow" : "with good skiing"; word = "good" }
-        else if bestScore >= minScore { tail = "with decent skiing"; word = "decent" }
-        else if rain >= 1 { tail = "and wet on the slopes"; word = "wet"; why = "Rain on the snow: heavy and wet, and icy once it freezes again." }
+        if bestScore >= 8 { tail = fresh >= 10 ? tr("with fresh powder") : tr("with great skiing"); word = key("great") }
+        else if bestScore >= 6.5 { tail = fresh >= 10 ? tr("with fresh snow") : tr("with good skiing"); word = key("good") }
+        else if bestScore >= minScore { tail = tr("with decent skiing"); word = key("decent") }
+        else if rain >= 1 { tail = tr("and wet on the slopes"); word = key("wet"); why = tr("Rain on the snow: heavy and wet, and icy once it freezes again.") }
         else if gust >= 70 {
-            tail = sky.contains("stormy") ? "with wild wind" : "and stormy"; word = "stormy"
-            why = "Gusts up to \(gust) km/h: the upper lifts will probably stop."
+            tail = sky.contains("stormy") ? tr("with wild wind") : tr("and stormy"); word = key("stormy")
+            why = tr("Gusts up to \(gust) km/h: the upper lifts will probably stop.")
         }
         else if most({ snowHours[$0].kind == .thin }) {
-            tail = "with hardly any snow"; word = "thin"
-            why = "The weather model sees almost no snow up here. Only runs on machine-made snow will be open, if any."
+            tail = tr("with hardly any snow"); word = key("thin")
+            why = tr("The weather model sees almost no snow up here. Only runs on machine-made snow will be open, if any.")
         }
-        else if most({ snowHours[$0].kind == .fog }) { tail = "and flat light"; word = "foggy"; why = "Fog most of the day: you cannot see the bumps." }
-        else if ws >= 30 { tail = "and windy"; word = "windy"; why = "Windy: cold on the lifts, and the top ones may close." }
-        else if feels < -25 { tail = "and bitterly cold"; word = "bitter"; why = "Bitterly cold with the wind: short runs, cover your face." }
-        else if temp >= 6 { tail = "and slushy"; word = "slushy"; why = "Warm: the snow turns soft and heavy by midday. Go early." }
+        else if most({ snowHours[$0].kind == .fog }) { tail = tr("and flat light"); word = key("foggy"); why = tr("Fog most of the day: you cannot see the bumps.") }
+        else if ws >= 30 { tail = tr("and windy"); word = key("windy"); why = tr("Windy: cold on the lifts, and the top ones may close.") }
+        else if feels < -25 { tail = tr("and bitterly cold"); word = key("bitter"); why = tr("Bitterly cold with the wind: short runs, cover your face.") }
+        else if temp >= 6 { tail = tr("and slushy"); word = key("slushy"); why = tr("Warm: the snow turns soft and heavy by midday. Go early.") }
         else {
-            tail = sky.contains("sunny") ? "but nothing special" : "and grey"; word = "so-so"
-            why = "Not much sun: fine for laps on groomed runs, nothing special."
+            tail = sky.contains("sunny") ? tr("but nothing special") : tr("and grey"); word = key("so-so")
+            why = tr("Not much sun: fine for laps on groomed runs, nothing special.")
         }
 
         let gone = !isToday && core[day.all.upperBound - 1].time < now
-        let head = headline(subject: subject(place, day: day, now: now, done: done, gone: gone), sky: sky, tail: tail, word: word)
+        let head = headline(subject: subject(place, day: day, now: now, done: done, gone: gone), sky: sky, tail: tail, word: tr(word: word))
 
         let at = clock.hhmm(core[best].time), points = "(\(Num.short(bestScore))/10)"
         var allDay = false
@@ -341,30 +368,37 @@ enum DaySummary {
         }
         let verdict: String
         if let window, gone {
-            verdict = "The good hours were \(clock.hhmm(window.start)) to \(clock.hhmm(window.end)) (\(Num.short(window.best))/10)."
+            verdict = tr("The good hours were \(clock.hhmm(window.start)) to \(clock.hhmm(window.end)) (\(Num.short(window.best))/10).")
         } else if gone {
-            verdict = (bestScore >= minScore ? "" : why + " ") + "The best hour was around \(at) \(points)."
+            let was = tr("The best hour was around \(at) \(points).")
+            verdict = bestScore >= minScore ? was : why + " " + was
         } else if let window, allDay {
-            verdict = "Good from the first lift to the last (\(Num.short(window.best))/10)."
+            verdict = tr("Good from the first lift to the last (\(Num.short(window.best))/10).")
         } else if let window {
-            verdict = "Go between \(clock.hhmm(window.start)) and \(clock.hhmm(window.end)), that is when it is best (\(Num.short(window.best))/10)."
+            verdict = tr("Go between \(clock.hhmm(window.start)) and \(clock.hhmm(window.end)), that is when it is best (\(Num.short(window.best))/10).")
         } else if bestScore >= minScore {
-            verdict = "Worth it around \(at) \(points), but only for a short while."
+            verdict = tr("Worth it around \(at) \(points), but only for a short while.")
         } else {
-            verdict = why + (bestScore >= 3 ? " Your best chance is around \(at) \(points)." : "")
+            verdict = bestScore >= 3 ? why + " " + tr("Your best chance is around \(at) \(points).") : why
         }
-        let snow = (fresh >= 2 ? "\(fresh) cm of new snow" : "No new snow")
-            + (depth.map { ", about \(Num.short($0)) cm on the ground." } ?? ".")
-            + (!gone && during >= 3 ? " More falls during the day." : "")
-        let air = ws < 15 ? "Light wind (\(ws) km/h)." : ws < 30 ? "A breeze (\(ws) km/h, gusts \(gust))."
-            : "Strong wind (\(ws) km/h, gusts \(gust)): the top lifts may stop."
+        var snow: String
+        switch (fresh >= 2, depth) {
+        case (true, let depth?): snow = tr("\(fresh) cm of new snow, about \(Num.short(depth)) cm on the ground.")
+        case (true, nil): snow = tr("\(fresh) cm of new snow.")
+        case (false, let depth?): snow = tr("No new snow, about \(Num.short(depth)) cm on the ground.")
+        case (false, nil): snow = tr("No new snow.")
+        }
+        if !gone && during >= 3 { snow += " " + tr("More falls during the day.") }
+        let air = ws < 15 ? tr("Light wind (\(ws) km/h).") : ws < 30 ? tr("A breeze (\(ws) km/h, gusts \(gust)).")
+            : tr("Strong wind (\(ws) km/h, gusts \(gust)): the top lifts may stop.")
         let low = temp + 0.0065 * Double(info.elevation - info.base)
-        let cold = "\(Num.minus(temp)) °C at \(info.elevation) m, about \(Num.minus(low)) °C at the bottom"
-            + (feels <= -18 ? "; it feels like \(Num.minus(feels)) °C" : "") + "."
+        let cold = feels <= -18
+            ? tr("\(Num.minus(temp)) °C at \(info.elevation) m, about \(Num.minus(low)) °C at the bottom; it feels like \(Num.minus(feels)) °C.")
+            : tr("\(Num.minus(temp)) °C at \(info.elevation) m, about \(Num.minus(low)) °C at the bottom.")
         var wet = ""
         if during + rain >= 1, let freezing {
-            wet = freezing - 300 > Double(info.base)
-                ? " Rain below about \(Num.int((freezing - 300) / 100) * 100) m." : " Snow all the way down."
+            wet = " " + (freezing - 300 > Double(info.base)
+                ? tr("Rain below about \(Num.int((freezing - 300) / 100) * 100) m.") : tr("Snow all the way down."))
         }
         let scene = SkiScene(sky: sky, depth: depth, fresh: Double(fresh), windy: ws >= 25 || gust >= 55,
                              rain: rain >= 1, snowing: during >= 1 && !gone)
@@ -377,6 +411,6 @@ enum DaySummary {
         ]
         if let depth { gear["depth"] = depth }
         return DaySay(head: head, more: [verdict, snow, air, cold + wet].joined(separator: " "), scene: .ski(scene),
-                      gear: gear, gearWhen: "lift hours", gearPoor: bestScore < minScore)
+                      gear: gear, gearWhen: tr("lift hours"), gearPoor: bestScore < minScore)
     }
 }

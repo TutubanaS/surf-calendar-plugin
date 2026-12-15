@@ -5,10 +5,10 @@ enum World: String, CaseIterable, Sendable, Codable, Hashable {
     case surf, ski
 
     /// The words the page uses for a place on each side.
-    var one: String { self == .ski ? "resort" : "spot" }
-    var many: String { self == .ski ? "resorts" : "spots" }
-    var mine: String { self == .ski ? "My resorts" : "My spots" }
-    var verb: String { self == .ski ? "ride" : "surf" }
+    var one: String { self == .ski ? tr("resort") : tr("spot") }
+    var many: String { self == .ski ? tr("resorts") : tr("spots") }
+    var mine: String { self == .ski ? tr("My resorts") : tr("My spots") }
+    var verb: String { self == .ski ? tr("ride") : tr("surf") }
 }
 
 /// A place by name: what navigation and favourites pass around.
@@ -79,10 +79,10 @@ enum WindKind: String, Sendable {
     /// The word used next to a number: "11 kn onshore".
     var word: String {
         switch self {
-        case .offshore: "offshore"
-        case .onshore: "onshore"
-        case .cross: "cross-shore"
-        case .glassy: "calm"
+        case .offshore: key("offshore")
+        case .onshore: key("onshore")
+        case .cross: key("cross-shore")
+        case .glassy: key("calm")
         }
     }
 }
@@ -152,7 +152,12 @@ struct SurfInfo: Sendable {
     let hours: [SurfHour]
     /// Home water (`bias` in `config.json`): points every score here got for the coast it is, and why.
     var bias: Double = 0
-    var biasWhy: String?
+    /// Why, in every language the data file has it in.
+    var biasWords: [String: String] = [:]
+    var biasWhy: String? { biasWords[Lang.code] ?? biasWords["en"] ?? biasWords.values.first }
+    /// The score those points lift up to and no further (`HOME_UP_TO`): an hour that gets there by itself gets
+    /// none. Nil in a data file from before that rule, where they were added to every score.
+    var homeUpTo: Double?
 
     /// Share of a swell that gets in, by the direction it comes from: `reach()` of the page,
     /// `swell_reach()` of `surfwindows.py`.
@@ -191,15 +196,15 @@ enum SkiKind: String, Sendable {
 
     var word: String {
         switch self {
-        case .clear: "sunny"
-        case .partly: "sun and cloud"
-        case .overcast: "grey"
-        case .snow: "snowing"
-        case .fog: "fog"
-        case .powder: "powder"
-        case .storm: "storm"
-        case .rain: "rain"
-        case .thin: "thin snow"
+        case .clear: key("sunny")
+        case .partly: key("sun and cloud")
+        case .overcast: key("grey")
+        case .snow: key("snowing")
+        case .fog: key("fog")
+        case .powder: key("powder")
+        case .storm: key("storm")
+        case .rain: key("rain")
+        case .thin: key("thin snow")
         }
     }
 }
@@ -234,7 +239,12 @@ struct SkiInfo: Sendable {
     let hours: [SkiHour]
     /// Home mountain (`ski_bias` in `config.json`): points every score here got for the range it is, and why.
     var bias: Double = 0
-    var biasWhy: String?
+    /// Why, in every language the data file has it in.
+    var biasWords: [String: String] = [:]
+    var biasWhy: String? { biasWords[Lang.code] ?? biasWords["en"] ?? biasWords.values.first }
+    /// The score those points lift up to and no further (`HOME_UP_TO`): an hour that gets there by itself gets
+    /// none. Nil in a data file from before that rule, where they were added to every score.
+    var homeUpTo: Double?
     /// The tables the scores were made with; nil when the data file came without them.
     var rules: SkiRules?
 }

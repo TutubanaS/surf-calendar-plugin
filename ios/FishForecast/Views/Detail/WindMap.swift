@@ -52,20 +52,20 @@ struct WindMap: View {
         case .surf(let info):
             let h = info.hours[hour]
             var out = [MapArrow(id: "swell", bearing: h.swellDir, reach: 0.4, color: palette.ink, dashed: false,
-                                label: "Swell", value: "\(Num.one(h.height)) m, \(Num.int(h.period)) s", word: "", visible: true)]
+                                label: tr("Swell"), value: "\(Num.one(h.height)) m, \(Num.int(h.period)) s", word: "", visible: true)]
             out.append(MapArrow(id: "wind", bearing: h.windDir, reach: 0.29, color: Signal.wind(h.kind), dashed: true,
-                                label: "Wind", value: "\(h.wind) kn", word: h.kind.word, visible: h.wind >= 1))
+                                label: tr("Wind"), value: "\(h.wind) kn", word: tr(word: h.kind.word), visible: h.wind >= 1))
             return out
         case .ski(let info):
             let h = info.hours[hour], level = SkiWindLevel(kmh: h.wind)
             return [MapArrow(id: "wind", bearing: h.windDir, reach: 0.34, color: Signal.skiWind(level), dashed: true,
-                             label: "Wind", value: "\(h.wind) km/h", word: level.rawValue, visible: true)]
+                             label: tr("Wind"), value: "\(h.wind) km/h", word: tr(word: level.rawValue, in: "wind"), visible: true)]
         }
     }
 
     private var spoken: String {
-        let parts = arrows.filter(\.visible).map { "\($0.label) \($0.value) \($0.word) from the \(Geo.compass($0.bearing))" }
-        return "Map of \(place.name). " + parts.joined(separator: ". ")
+        let parts = arrows.filter(\.visible).map { tr("\($0.label) \($0.value) \($0.word) from the \(Geo.compass($0.bearing))") }
+        return tr("Map of \(place.name).") + " " + parts.joined(separator: ". ")
     }
 }
 

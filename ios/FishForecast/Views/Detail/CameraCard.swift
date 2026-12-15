@@ -34,13 +34,13 @@ struct CameraCard: View {
         let isToday = drawnToday ?? realToday
         // every line the short card can show on another day: it keeps room for the longest, so it is one height on all of them
         let lines = kind == .none ? [] : Array(Set(place.days.filter { $0.id != today }.map {
-            PosterLine(title: CameraWords.joke(place, day: $0, now: now, later: later, earlier: earlier).title,
+            PosterLine(title: tr(word: CameraWords.joke(place, day: $0, now: now, later: later, earlier: earlier).title),
                        hint: CameraWords.comeBack(place, day: $0, now: now).short)
         }))
         Group {
             if kind == .none {
                 let card = CameraWords.missing(place.world)
-                poster(card, hint: CameraWords.Hint(long: card.text, short: "None found for this \(place.world == .ski ? "resort" : "beach") yet."),
+                poster(card, hint: CameraWords.Hint(long: card.text, short: place.world == .ski ? tr("None found for this resort yet.") : tr("None found for this beach yet.")),
                        symbol: "video.slash.fill", dimmed: true)
             } else if !isToday {
                 // a camera films today only: the card says so, and a tap anywhere on it brings the days back to today
@@ -50,7 +50,7 @@ struct CameraCard: View {
                            mark: "arrow.uturn.backward")
                 }
                 .buttonStyle(.plain)
-                .accessibilityHint("Goes back to today, when the camera is live")
+                .accessibilityHint(tr("Goes back to today, when the camera is live"))
             } else if case .play(let player, let page) = kind {
                 live(player: player, page: page, host: kind.host)
             } else if case .link(let page) = kind {
@@ -63,7 +63,7 @@ struct CameraCard: View {
                            room: lines, mark: "arrow.up.right")
                 }
                 .buttonStyle(.plain)
-                .accessibilityHint("Opens the camera on its own site")
+                .accessibilityHint(tr("Opens the camera on its own site"))
             }
         }
         .transition(.opacity)
@@ -100,7 +100,7 @@ struct CameraCard: View {
         return VStack(alignment: .leading, spacing: 8) {
             Widescreen {
                 if playing {
-                    CameraPlayer(source: player, title: "Live camera at \(place.name)", site: site)
+                    CameraPlayer(source: player, title: tr("Live camera at \(place.name)"), site: site)
                 } else {
                     Button {
                         playing = true
@@ -113,10 +113,10 @@ struct CameraCard: View {
                                     .foregroundStyle(palette.heroBottom)
                                     .frame(width: 60, height: 60)
                                     .background(palette.heroInk, in: .circle)
-                                Text(panorama ? "Show the panorama" : "Watch the live camera")
+                                Text(panorama ? tr("Show the panorama") : tr("Watch the live camera"))
                                     .font(.headline)
                                     .foregroundStyle(palette.heroInk)
-                                Text("Plays from \(host)")
+                                Text(tr("Plays from \(host)"))
                                     .font(.footnote)
                                     .foregroundStyle(palette.heroMuted)
                             }
@@ -124,19 +124,19 @@ struct CameraCard: View {
                         }
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(panorama ? "Show the panorama of \(place.name)" : "Watch the live camera at \(place.name)")
+                    .accessibilityLabel(panorama ? tr("Show the panorama of \(place.name)") : tr("Watch the live camera at \(place.name)"))
                 }
             }
             .clipShape(.rect(cornerRadius: 26, style: .continuous))
 
             HStack(spacing: 8) {
-                Label(panorama ? "Panorama, renewed every few minutes" : "Live", systemImage: "circle.fill")
+                Label(panorama ? tr("Panorama, renewed every few minutes") : tr("Live"), systemImage: "circle.fill")
                     .labelStyle(StatusLabel(dot: playing ? palette.fireFill : palette.muted))
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(palette.ink)
                 Spacer(minLength: 8)
                 Link(destination: page) {
-                    Label("Open at \(host)", systemImage: "arrow.up.right")
+                    Label(tr("Open at \(host)"), systemImage: "arrow.up.right")
                         .labelStyle(.titleAndIcon)
                         .font(.footnote.weight(.semibold))
                 }
@@ -163,7 +163,7 @@ struct CameraCard: View {
                 Text(card.status)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(palette.muted)
-                Text(card.title)
+                Text(tr(word: card.title))
                     .font(.headline)
                     .foregroundStyle(palette.ink)
                 Text(hint.short)

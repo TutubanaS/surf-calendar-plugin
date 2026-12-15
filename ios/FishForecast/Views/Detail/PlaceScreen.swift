@@ -12,8 +12,8 @@ struct PlaceScreen: View {
             if let place = store.place(ref), let data = store.dataset(ref.world), !place.days.isEmpty {
                 PlaceDetail(place: place, data: data, now: store.now, day: link.day)
             } else {
-                ContentUnavailableView("Not in the forecast", systemImage: "questionmark.circle",
-                                       description: Text("This \(ref.world.one) is no longer part of the forecast."))
+                ContentUnavailableView(tr("Not in the forecast"), systemImage: "questionmark.circle",
+                                       description: Text(ref.world == .ski ? tr("This resort is no longer part of the forecast.") : tr("This spot is no longer part of the forecast.")))
             }
         }
         .background(palette.ground.ignoresSafeArea())
@@ -152,8 +152,9 @@ private struct PlaceDetail: View {
                     .sheet(item: $story) { asked in
                         let hour = place.hours.indices.contains(asked.id) ? asked.id : hour
                         if let story = sum(at: hour) {
+                            let dayWord = tr(word: place.clock.dayName(place.hours[hour].time, now: now, lower: true))
                             ScoreStoryView(story: story, place: place,
-                                           when: "\(place.clock.dayName(place.hours[hour].time, now: now, lower: true)) at \(place.clock.hhmm(place.hours[hour].time))",
+                                           when: tr("\(dayWord) at \(place.clock.hhmm(place.hours[hour].time))"),
                                            minScore: data.minScore)
                                 .environment(\.palette, palette)
                         }
@@ -183,7 +184,7 @@ private struct PlaceDetail: View {
             .onChange(of: router.launch) { apply(router.launch, proxy) }
         }
         .navigationTitle(place.name)
-        .navigationSubtitle([place.region, place.countryName].filter { !$0.isEmpty }.joined(separator: ", "))
+        .navigationSubtitle([place.region, Lang.country(place.country, place.countryName)].filter { !$0.isEmpty }.joined(separator: ", "))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar }
         .sheet(item: $guide) { guide in
@@ -301,8 +302,8 @@ private struct PlaceDetail: View {
         if key == .score || key == .table {
             let from = Num.short(data.minScore)
             card.read.append(place.world == .ski
-                ? "How a score comes about: it starts from the new snow and the snow on the ground, then the weather, the wind on the lifts and the cold add to it or take from it. Rain or closed lifts keep it low."
-                : "How a score comes about: it starts from the size of the waves at the beach, then the time between waves, the direction of the swell and the wind add to it or take from it. A flat sea, blown-out chop or waves far too big keep it low.")
+                ? tr("How a score comes about: it starts from the new snow and the snow on the ground, then the weather, the wind on the lifts and the cold add to it or take from it. Rain or closed lifts keep it low.")
+                : tr("How a score comes about: it starts from the size of the waves at the beach, then the time between waves, the direction of the swell and the wind add to it or take from it. A flat sea, blown-out chop or waves far too big keep it low."))
             // home water or the home mountain, where this place has it
             let home: (points: Double, why: String?) = {
                 switch place.kind {
@@ -312,24 +313,28 @@ private struct PlaceDetail: View {
             }()
             if home.points != 0 {
                 let sign = home.points > 0 ? "+" : "−"
-                card.read.append("\(place.world == .ski ? "Home mountain" : "Home water"): \(sign)\(Num.short(abs(home.points))) on every score here. "
-                                 + (home.why.flatMap { $0.isEmpty ? nil : $0 } ?? "A place is rated against what it gets."))
+                let points = Num.short(abs(home.points))
+                let why = home.why.flatMap { $0.isEmpty ? nil : $0 } ?? tr("A place is rated against what it gets.")
+                card.read.append(place.world == .ski
+                    ? tr("Home mountain: \(sign)\(points) for a modest hour here, as far as a score of 5; an hour that is good by itself gets none. \(why)")
+                    : tr("Home water: \(sign)\(points) for a modest hour here, as far as a score of 5; an hour that is good by itself gets none. \(why)"))
             }
-            let best = place.world == .ski ? "pink" : "orange"
-            card.read.append("The colour of a score: \(best) is the best there is, 8 and up. From 6.5 it has the strong colour of this side, from \(from) (where the calendar starts) the calm one, and below that it is grey. \(best.capitalized) never means anything but the best. From 5 up a score is also set heavier with every point.")
+            card.read.append(place.world == .ski
+                ? tr("The colour of a score: pink is the best there is, 8 and up. From 6.5 it has the strong colour of this side, from \(from) (where the calendar starts) the calm one, and below that it is grey. Pink never means anything but the best. From 5 up a score is also set heavier with every point.")
+                : tr("The colour of a score: orange is the best there is, 8 and up. From 6.5 it has the strong colour of this side, from \(from) (where the calendar starts) the calm one, and below that it is grey. Orange never means anything but the best. From 5 up a score is also set heavier with every point."))
         }
         if key == .table {
             card.read.append(place.world == .ski
-                ? "The table runs hour by hour from two hours before the lifts open to two hours after they close: the time you are on the way up or down. Only lift hours have a score."
-                : "The table runs hour by hour from two hours before first light to two hours after dark: the time you are on the way, in the water or packing up. Only daylight hours have a score.")
+                ? tr("The table runs hour by hour from two hours before the lifts open to two hours after they close: the time you are on the way up or down. Only lift hours have a score.")
+                : tr("The table runs hour by hour from two hours before first light to two hours after dark: the time you are on the way, in the water or packing up. Only daylight hours have a score."))
             card.read.append(place.world == .ski
-                ? "The columns a shade darker are hours with the lifts closed: there to see what the morning starts from and the evening ends in."
-                : "The columns a shade darker are hours without daylight: there to see what you paddle out into at first light and come in from at dusk.")
+                ? tr("The columns a shade darker are hours with the lifts closed: there to see what the morning starts from and the evening ends in.")
+                : tr("The columns a shade darker are hours without daylight: there to see what you paddle out into at first light and come in from at dusk."))
         }
         if key == .wind, note == nil {
-            card.read.append("The dots: green is good for the day, blue-grey is so-so, red is bad. A faint dot is a number that is neither, like the water or the tide.")
-            card.read.append("The wind's arrow and word have the same colours: green from the land, blue-grey along the beach, red from the sea.")
-            card.read.append("Orange is kept for the best: a score of 8 or more, and a window on the charts.")
+            card.read.append(tr("The dots: green is good for the day, blue-grey is so-so, red is bad. A faint dot is a number that is neither, like the water or the tide."))
+            card.read.append(tr("The wind's arrow and word have the same colours: green from the land, blue-grey along the beach, red from the sea."))
+            card.read.append(tr("Orange is kept for the best: a score of 8 or more, and a window on the charts."))
         }
         guide = card
     }
@@ -358,13 +363,13 @@ private struct PlaceDetail: View {
     private func timeline(day: ForecastDay, hour: Int) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 4) {
-                Picker("Show the forecast as", selection: $viewMode) {
-                    Text("Table").tag("table")
-                    Text("Charts").tag("charts")
+                Picker(tr("Show the forecast as"), selection: $viewMode) {
+                    Text(tr("Table")).tag("table")
+                    Text(tr("Charts")).tag("charts")
                 }
                 .pickerStyle(.segmented)
                 InfoButton(key: viewMode == "charts" ? .score : .table,
-                           about: viewMode == "charts" ? "the charts" : "the table", action: show)
+                           about: viewMode == "charts" ? tr("the charts") : tr("the table"), action: show)
             }
             .padding(.leading, 16)
             .padding(.trailing, 4)
@@ -382,12 +387,12 @@ private struct PlaceDetail: View {
     // MARK: about the place
 
     private var facts: String {
-        var text = [place.region, place.countryName].filter { !$0.isEmpty }.joined(separator: ", ") + ". "
+        var text = [place.region, Lang.country(place.country, place.countryName)].filter { !$0.isEmpty }.joined(separator: ", ") + ". "
         switch place.kind {
         case .surf(let info):
-            text += "Faces \(Geo.compass(info.facing)). Works on swell from \(Geo.compass(info.good.start)) round to \(Geo.compass(info.good.end))."
+            text += tr("Faces \(Geo.compass(info.facing)). Works on swell from \(Geo.compass(info.good.start)) round to \(Geo.compass(info.good.end)).")
         case .ski(let info):
-            text += "Lifts from \(info.base) to \(info.top) m; the weather is for \(info.elevation) m."
+            text += tr("Lifts from \(info.base) to \(info.top) m; the weather is for \(info.elevation) m.")
         }
         if let notes = place.notes, !notes.isEmpty { text += " " + notes }
         return text
@@ -402,12 +407,12 @@ private struct PlaceDetail: View {
             HStack(spacing: 10) {
                 if let webcam = place.webcam {
                     Link(destination: webcam) {
-                        Label("Check the webcam", systemImage: "video")
+                        Label(tr("Check the webcam"), systemImage: "video")
                     }
                 }
                 if let maps = mapsURL {
                     Link(destination: maps) {
-                        Label("Open in Maps", systemImage: "map")
+                        Label(tr("Open in Maps"), systemImage: "map")
                     }
                 }
             }
@@ -416,12 +421,13 @@ private struct PlaceDetail: View {
             .buttonBorderShape(.capsule)
 
             VStack(alignment: .leading, spacing: 6) {
-                Text("Times are local to the \(place.world.one) (\(place.clock.city)). Beyond about 3 days the forecast is rough.")
+                Text(place.world == .ski ? tr("Times are local to the resort (\(place.clock.city)). Beyond about 3 days the forecast is rough.") : tr("Times are local to the spot (\(place.clock.city)). Beyond about 3 days the forecast is rough."))
                 switch place.kind {
                 case .surf:
-                    Text("Forecast data from [Open-Meteo](https://open-meteo.com): waves are the median of five wave models, wind and weather come from the best local model.")
+                    Text(LocalizedStringKey(tr("Forecast data from [Open-Meteo](https://open-meteo.com): waves are the median of five wave models, wind and weather come from the best local model.")))
                 case .ski(let info):
-                    Text("Forecast data from [Open-Meteo](https://open-meteo.com), for \(info.elevation) m, two thirds of the way up the lifts. Snow on the ground is an estimate from the weather model, not the resort's snow report.")
+                    let metres = info.elevation.formatted()
+                    Text(LocalizedStringKey(tr("Forecast data from [Open-Meteo](https://open-meteo.com), for \(metres) m, two thirds of the way up the lifts. Snow on the ground is an estimate from the weather model, not the resort's snow report.")))
                 }
             }
             .font(.footnote)
@@ -450,31 +456,30 @@ private struct PlaceDetail: View {
                 Image(systemName: starred ? "star.fill" : "star")
                     .symbolEffect(.bounce, value: starred)
             }
-            .accessibilityLabel(starred ? "Remove from \(place.world.mine.lowercased())" : "Add to \(place.world.mine.lowercased())")
+            .accessibilityLabel(place.world == .ski ? (starred ? tr("Remove from my resorts") : tr("Add to my resorts")) : (starred ? tr("Remove from my spots") : tr("Add to my spots")))
             .sensoryFeedback(.impact(weight: .light), trigger: starred)
 
             Menu {
                 let scores = data.calendarScores
                 let from = scores.contains(calendarFrom) ? calendarFrom : scores.first ?? data.minScore
-                let what = place.world == .ski ? "Good days" : "Windows"
                 if scores.count > 1 {
                     // one feed holds every window; the stricter ones only the stretches from that score up
-                    Picker("In my calendar from a score of", selection: $calendarFrom) {
+                    Picker(tr("In my calendar from a score of"), selection: $calendarFrom) {
                         ForEach(scores, id: \.self) { score in
-                            Text("\(Num.short(score)) and up").tag(score == scores.first ? 0 : score)
+                            Text(tr("\(Num.short(score)) and up")).tag(score == scores.first ? 0 : score)
                         }
                     }
                     .pickerStyle(.menu)
                 }
                 if let feed = data.feedURL(for: place, from: from) {
-                    Section("\(what) at \(place.name) that score \(Num.short(from)) or more, as calendar events") {
-                        Button("Subscribe in Calendar", systemImage: "calendar.badge.plus") {
+                    Section(place.world == .ski ? tr("Good days at \(place.name) that score \(Num.short(from)) or more, as calendar events") : tr("Windows at \(place.name) that score \(Num.short(from)) or more, as calendar events")) {
+                        Button(tr("Subscribe in Calendar"), systemImage: "calendar.badge.plus") {
                             if let url = webcal(feed) { openURL(url) }
                         }
-                        Button("Add to Google Calendar", systemImage: "globe") {
+                        Button(tr("Add to Google Calendar"), systemImage: "globe") {
                             if let url = google(feed) { openURL(url) }
                         }
-                        Button(copied ? "Copied" : "Copy the feed link", systemImage: copied ? "checkmark" : "doc.on.doc") {
+                        Button(copied ? tr("Copied") : tr("Copy the feed link"), systemImage: copied ? "checkmark" : "doc.on.doc") {
                             UIPasteboard.general.string = feed.absoluteString
                             copied = true
                         }
@@ -483,7 +488,7 @@ private struct PlaceDetail: View {
             } label: {
                 Image(systemName: "calendar.badge.plus")
             }
-            .accessibilityLabel("Subscribe to calendar")
+            .accessibilityLabel(tr("Subscribe to calendar"))
         }
     }
 

@@ -33,23 +33,23 @@ struct HeroCard: View {
                 Button(action: open) { card }
                     .buttonStyle(.plain)
                     .accessibilityElement(children: .combine)
-                    .accessibilityHint("Opens the forecast")
+                    .accessibilityHint(tr("Opens the forecast"))
             }
         }
         // A long press lifts the card, like an app on the home screen, and offers what it can be about and
         // how far ahead it looks: the end of a long forecast is the earliest heads-up, not the surest.
         .contextMenu {
             if let setHorizon {
-                    Picker("Look ahead", selection: Binding(get: { days }, set: { setHorizon($0 >= data.forecastDays ? 0 : $0) })) {
+                    Picker(tr("Look ahead"), selection: Binding(get: { days }, set: { setHorizon($0 >= data.forecastDays ? 0 : $0) })) {
                         ForEach([3, 5, 7, data.forecastDays].filter { $0 <= data.forecastDays }, id: \.self) { count in
-                            Text(count >= data.forecastDays ? "The whole forecast (\(count) days)" : "The next \(count) days").tag(count)
+                            Text(count >= data.forecastDays ? tr("The whole forecast (\(count) days)") : tr("The next \(count) days")).tag(count)
                         }
                     }
                     if let setLead {
-                        Picker("About", selection: Binding(get: { lead }, set: setLead)) {
-                            Text("The best in that time").tag("best")
-                            Text("The next window").tag("soonest")
-                            Text("The \(data.world.one) nearest to me").tag("nearest")
+                        Picker(tr("About"), selection: Binding(get: { lead }, set: setLead)) {
+                            Text(tr("The best in that time")).tag("best")
+                            Text(tr("The next window")).tag("soonest")
+                            Text(data.world == .ski ? tr("The resort nearest to me") : tr("The spot nearest to me")).tag("nearest")
                         }
                         if !choices.isEmpty {
                             // one place of the reader's own, chosen from their places
@@ -62,7 +62,7 @@ struct HeroCard: View {
                                     }
                                 }
                             } label: {
-                                Label("Always a specific \(data.world.one)", systemImage: lead.hasPrefix("place:") ? "checkmark" : "pin")
+                                Label(data.world == .ski ? tr("Always a specific resort") : tr("Always a specific spot"), systemImage: lead.hasPrefix("place:") ? "checkmark" : "pin")
                             }
                         }
                     }
@@ -189,8 +189,8 @@ struct HeroCard: View {
 
     private func caption(_ place: Place, days: Int) -> String {
         place.world == .ski
-            ? "Snow on the ground at \(place.name); + is new snow, in cm"
-            : "Waves at \(place.name) over the next \(days) days"
+            ? tr("Snow on the ground at \(place.name); + is new snow, in cm")
+            : tr("Waves at \(place.name) over the next \(days) days")
     }
 }
 
@@ -304,7 +304,7 @@ struct MiniForecast: View {
         if now >= first.time && now <= last.time {
             let at = x(now)
             let crest = hours.indices.last { hours[$0].time <= now }.map { points[$0].y } ?? size.height - base
-            nowMark(&context, x: at, crest: crest, words: "now", size: size)
+            nowMark(&context, x: at, crest: crest, words: tr("now"), size: size)
         }
     }
 
@@ -365,7 +365,7 @@ struct MiniForecast: View {
             let at = x(now)
             // the depth right now gives the drawing its scale
             let index = hours.indices.last { hours[$0].time <= now }
-            let words = "now, \(Int((index.map { depths[$0] } ?? 0).rounded())) cm"
+            let words = tr("now, \(Int((index.map { depths[$0] } ?? 0).rounded())) cm")
             nowLabel = nowMark(&context, x: at, crest: index.map { points[$0].y } ?? size.height - base, words: words, size: size)
         }
 

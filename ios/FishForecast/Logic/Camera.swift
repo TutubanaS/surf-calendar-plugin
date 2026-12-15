@@ -50,13 +50,20 @@ enum CameraWords {
         let first = place.hours[day.all.lowerBound].time
         let joke = joke(place, day: day, now: now, later: later, earlier: earlier)
         let name = clock.dayName(first, now: now)
-        let relative = name == "Yesterday" || name == "Tomorrow"
-        let low = relative ? name.lowercased() : name
+        let relative = nextDoor(first, now: now, clock)
+        let low = relative ? clock.dayName(first, now: now, lower: true) : name
         // "on DAY" reads "tomorrow" or "on Sunday"; DAY at the start of a sentence keeps its capital
-        var text = joke.text(place.world).replacingOccurrences(of: "on DAY", with: relative ? low : "on \(name)")
+        var text = tr(word: joke.text(place.world)).replacingOccurrences(of: "on DAY", with: relative ? low : tr("on \(name)"))
         text = text.replacing(/(^|[.!?] )DAY/) { "\($0.output.1)\(name)" }
         text = text.replacingOccurrences(of: "DAY", with: low)
-        return Card(status: "Only today", title: joke.title, text: text)
+        return Card(status: tr("Only today"), title: tr(word: joke.title), text: text)
+    }
+
+    /// Whether `dayName()` calls the day "Yesterday" or "Tomorrow".
+    private static func nextDoor(_ date: Date, now: Date, _ clock: PlaceClock) -> Bool {
+        let n = clock.dayNumber(date)
+        return n != clock.dayNumber(now)
+            && (n == clock.dayNumber(now.addingTimeInterval(86_400)) || n == clock.dayNumber(now.addingTimeInterval(-86_400)))
     }
 
     /// The line a day gets: one of the later ones for a day to come, one of the earlier ones for a day gone.
@@ -75,26 +82,29 @@ enum CameraWords {
     /// Under the line of a day that is not today: said plainly, when the camera is worth looking at again.
     static func comeBack(_ place: Place, day: ForecastDay, now: Date) -> Hint {
         let clock = place.clock
-        let name = clock.dayName(place.hours[day.all.lowerBound].time, now: now)
-        let relative = name == "Yesterday" || name == "Tomorrow"
+        let first = place.hours[day.all.lowerBound].time
+        let name = clock.dayName(first, now: now)
         if day.id > clock.dayNumber(now) {
-            let when = relative ? name.lowercased() : "on \(name)"
-            return Hint(long: "Look at it again \(when), when that day is live.", short: "Look at it again \(when).")
+            if nextDoor(first, now: now, clock) {
+                let low = clock.dayName(first, now: now, lower: true)
+                return Hint(long: tr("Look at it again \(low), when that day is live."), short: tr("Look at it again \(low)."))
+            }
+            return Hint(long: tr("Look at it again on \(name), when that day is live."), short: tr("Look at it again on \(name)."))
         }
-        return Hint(long: "\(name) is over: the camera only shows today.", short: "It only shows today.")
+        return Hint(long: tr("\(name) is over: the camera only shows today."), short: tr("It only shows today."))
     }
 
     /// Under the title of a camera that only plays on its own site.
     static func ownSite(_ world: World) -> Hint {
-        Hint(long: "This camera only plays on its own site. A tap opens it there.", short: "A tap opens it there.")
+        Hint(long: tr("This camera only plays on its own site. A tap opens it there."), short: tr("A tap opens it there."))
     }
 
     static func onItsOwnSite(host: String) -> Card {
-        Card(status: "On its own site", title: "Live on \(host)", text: "This camera only plays on its own site.")
+        Card(status: tr("On its own site"), title: tr("Live on \(host)"), text: tr("This camera only plays on its own site."))
     }
 
     static func missing(_ world: World) -> Card {
-        Card(status: "Not available", title: "No camera here",
-             text: "We have not found a live camera for this \(world == .ski ? "resort" : "beach").")
+        Card(status: tr("Not available"), title: tr("No camera here"),
+             text: world == .ski ? tr("We have not found a live camera for this resort.") : tr("We have not found a live camera for this beach."))
     }
 }

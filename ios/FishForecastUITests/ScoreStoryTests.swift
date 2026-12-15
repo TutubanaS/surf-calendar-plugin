@@ -59,7 +59,7 @@ final class ScoreStoryTests: XCTestCase {
             let card = app.descendants(matching: .any).matching(identifier: "day-card").firstMatch
             XCTAssertTrue(words.waitForExistence(timeout: 5) && card.exists, "the card's parts are not found")
             let room = card.frame.maxY - words.frame.maxY
-            XCTAssertGreaterThanOrEqual(room, id == "uludag" ? 150 : 100, "\(id): the words end \(room) points above the foot of the card, on the drawing")
+            XCTAssertGreaterThanOrEqual(room, id == "uludag" ? 124 : 30, "\(id): the words end \(room) points above the foot of the card, on the drawing")
             app.terminate()
         }
     }

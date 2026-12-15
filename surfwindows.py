@@ -423,6 +423,18 @@ def _step(table: list[tuple[float, float]], x: float) -> float:
     return next(points for limit, points in table if x < limit)
 
 
+HOME_UP_TO = 5.0    # home water and the home mountain lift a score as far as this, the calendar's line, and no further
+
+
+def _home(pts: float, bias: float) -> float:
+    """The points of the place's home water or home mountain. They are help for a modest day: an hour that
+    comes to HOME_UP_TO by itself is a good one already and gets nothing, and a lifted hour stops there, so
+    it never passes one that needed no lift. Points taken off (a negative bias) always count."""
+    if bias <= 0:
+        return pts + bias
+    return pts if pts >= HOME_UP_TO else min(pts + bias, HOME_UP_TO)
+
+
 def score_hour(hr: Hour, spot: dict) -> float:
     """0..10 for one hour at one spot. Model height at sea alone lies; period, direction and wind matter."""
     prof = PROFILES[spot.get("profile", "windswell")]
@@ -458,7 +470,7 @@ def score_hour(hr: Hour, spot: dict) -> float:
     # surf with it, which is what such a coast mostly gets; a flat sea, mild surf, waves going the other way
     # and a sea out of control stay where they are.
     bias = spot.get("bias", 0.0)
-    pts += bias
+    pts = _home(pts, bias)
 
     # hard vetoes
     if h < prof["flat"]:
@@ -732,7 +744,7 @@ def to_data(cfg: dict, spot_hours: dict[str, tuple[dict, list[Hour]]],
         "generated": int(now.timestamp()), "min_score": cfg["min_score"], "forecast_days": cfg["forecast_days"],
         "min_window_hours": cfg["min_window_hours"], "past_days": cfg.get("past_days", 0),
         "defaults": cfg.get("calendar_spots") or [], "feed_base": cfg.get("feed_base", ""),
-        "cal_scores": cal_scores(cfg),
+        "cal_scores": cal_scores(cfg), "home_up_to": HOME_UP_TO,
         "countries": COUNTRIES,
         # the whole scoring table goes to the page: it scores a single wave model itself when the reader picks one
         "profiles": {name: {**{k: p.get(k) for k in ("flat", "mild", "best", "too_big", "chop_t", "chop_h", "swell_t", "ref_t")},
@@ -879,7 +891,7 @@ def score_ski(h: SkiHour, resort: dict | None = None) -> float:
         pts += 0.5                              # soft
     elif t >= 8:
         pts -= 1.0                              # slush
-    pts += (resort or {}).get("bias", 0.0)      # home mountain: a small range is judged by what it gets
+    pts = _home(pts, (resort or {}).get("bias", 0.0))      # home mountain: a small range is judged by what it gets
     if thin:
         pts = min(pts, 3.5)                     # the model sees hardly any snow: only machine-made runs, if that
     if h.rain_mm >= 1.0:
@@ -1002,7 +1014,7 @@ def to_ski_data(cfg: dict, resort_hours: dict[str, tuple[dict, list[SkiHour]]], 
         "generated": int(now.timestamp()), "min_score": cfg["min_score"], "forecast_days": cfg["forecast_days"],
         "min_window_hours": cfg["min_window_hours"], "past_days": cfg.get("past_days", 0),
         "defaults": [], "feed_base": cfg.get("feed_base", ""), "countries": SKI_COUNTRIES,
-        "cal_scores": cal_scores(cfg),
+        "cal_scores": cal_scores(cfg), "home_up_to": HOME_UP_TO,
         "lifts": list(LIFTS), "rules": rules, "spots": out,
     }
     return "window.SKI=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"

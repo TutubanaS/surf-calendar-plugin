@@ -78,27 +78,27 @@ struct PlaceClock: Sendable, Hashable {
         return "\(h < 10 ? "0" : "")\(h):\(m < 10 ? "0" : "")\(m)"
     }
 
-    func weekdayLong(_ date: Date) -> String { Self.weekdaysLong[Self.weekday(dayNumber(date))] }
+    func weekdayLong(_ date: Date) -> String { tr(word: Self.weekdaysLong[Self.weekday(dayNumber(date))]) }
 
     /// "Sat 12"
     func dayLabel(_ date: Date) -> String {
         let n = dayNumber(date)
-        return "\(Self.weekdaysShort[Self.weekday(n)]) \(Self.civil(n).day)"
+        return "\(tr(word: Self.weekdaysShort[Self.weekday(n)])) \(Self.civil(n).day)"
     }
 
     /// "Sat 12 Dec"
     func dateLabel(_ date: Date) -> String {
         let n = dayNumber(date), c = Self.civil(n)
-        return "\(Self.weekdaysShort[Self.weekday(n)]) \(c.day) \(Self.months[c.month - 1])"
+        return "\(tr(word: Self.weekdaysShort[Self.weekday(n)])) \(c.day) \(tr(word: Self.months[c.month - 1]))"
     }
 
     /// Today, Tomorrow, Yesterday, a weekday within the week, or a date further out
     /// (two Sundays fit in two weeks).
     func dayName(_ date: Date, now: Date, lower: Bool = false) -> String {
         let n = dayNumber(date)
-        if n == dayNumber(now) { return lower ? "today" : "Today" }
-        if n == dayNumber(now.addingTimeInterval(86_400)) { return lower ? "tomorrow" : "Tomorrow" }
-        if n == dayNumber(now.addingTimeInterval(-86_400)) { return lower ? "yesterday" : "Yesterday" }
+        if n == dayNumber(now) { return lower ? tr("today") : tr("Today") }
+        if n == dayNumber(now.addingTimeInterval(86_400)) { return lower ? tr("tomorrow") : tr("Tomorrow") }
+        if n == dayNumber(now.addingTimeInterval(-86_400)) { return lower ? tr("yesterday") : tr("Yesterday") }
         if date.timeIntervalSince(now) > 6 * 86_400 || date < now.addingTimeInterval(-86_400) {
             return dateLabel(date)
         }
@@ -107,9 +107,9 @@ struct PlaceClock: Sendable, Hashable {
 
     // MARK: calendar arithmetic
 
-    static let weekdaysShort = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-    static let weekdaysLong = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
-    static let months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    static let weekdaysShort = [key("Sun"), key("Mon"), key("Tue"), key("Wed"), key("Thu"), key("Fri"), key("Sat")]
+    static let weekdaysLong = [key("Sunday"), key("Monday"), key("Tuesday"), key("Wednesday"), key("Thursday"), key("Friday"), key("Saturday")]
+    static let months = [key("Jan"), key("Feb"), key("Mar"), key("Apr"), key("May"), key("Jun"), key("Jul"), key("Aug"), key("Sep"), key("Oct"), key("Nov"), key("Dec")]
 
     /// 0 is Sunday. 1 January 1970 was a Thursday.
     static func weekday(_ day: Int) -> Int { floorMod(day + 4, 7) }

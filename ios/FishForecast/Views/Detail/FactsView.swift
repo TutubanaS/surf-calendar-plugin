@@ -23,21 +23,21 @@ struct FactsView: View {
                         .accessibilityAddTraits(.isHeader)
                 }
                 .lineLimit(1)
-                InfoButton(key: .wind, about: "wind and swell", action: info)
+                InfoButton(key: .wind, about: tr("wind and swell"), action: info)
                 Spacer(minLength: 0)
             }
             Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 14, verticalSpacing: 9) {
                 ForEach(rows) { row in
                     // an hour without a reading for this line still shows the line
                     let fact = report.facts.first { $0.label == row.label }
-                        ?? Fact(tone: .noScore, label: row.label, text: "No reading for this hour.", note: "")
+                        ?? Fact(tone: .noScore, label: row.label, text: tr("No reading for this hour."), note: "")
                     GridRow {
                         HStack(alignment: .firstTextBaseline, spacing: 8) {
                             Circle()
                                 .fill(color(fact))
                                 .frame(width: 9, height: 9)
                                 .alignmentGuide(.firstTextBaseline) { $0[.bottom] - 1 }
-                            Text(fact.label)
+                            Text(tr(word: fact.label))
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(palette.ink)
                         }
@@ -75,7 +75,7 @@ struct FactsView: View {
                     .contentShape(.rect)
                     .onTapGesture(perform: action)
                     .accessibilityAddTraits(.isButton)
-                    .accessibilityHint("Shows how the score comes about")
+                    .accessibilityHint(tr("Shows how the score comes about"))
             } else {
                 content
             }

@@ -28,6 +28,18 @@ struct SceneCard: View {
 
     /// Where the words begin: close under the score, and clear of the lowest cloud.
     static let wordsTop: CGFloat = 64
+    static let scoreTop: CGFloat = 14
+
+    /// The room a day needs under its words: its own sea and a little air, or the range. The card is as tall
+    /// as the day that needs most, so the longest text ends right above the water it has that day, and no
+    /// day's words lie on their sea.
+    private func under(_ day: DaySay) -> CGFloat {
+        let look = SceneLook(day.scene)
+        return look.isSki ? SceneDrawing.mountainRoom : SceneDrawing.crest(look) + 12
+    }
+
+    /// Whether the words and the score slide sideways with the days.
+    private var slides: Bool { track != nil && !room.isEmpty && !reduceMotion }
 
     var body: some View {
         let say = marker.flatMap { room.indices.contains($0.index) ? room[$0.index] : nil } ?? self.say
@@ -35,13 +47,15 @@ struct SceneCard: View {
         ZStack(alignment: .topLeading) {
             ForEach(room.indices, id: \.self) { index in
                 DayWords(say: room[index])
+                    .padding(.bottom, under(room[index]))       // each day asks for its words and its own sea under them
                     .hidden()
                     .accessibilityHidden(true)
             }
-            if let track, !room.isEmpty, !reduceMotion {
-                SlidingWords(says: room, track: track)
+            if let track, slides {
+                SlidingWords(says: room, scores: scores, look: look, track: track)
             } else {
                 DayWords(say: say)
+                    .padding(.bottom, room.isEmpty ? under(say) : 0)
                     .contentTransition(.opacity)
                     .animation(.easeInOut(duration: 0.28), value: say.head)
             }
@@ -49,30 +63,18 @@ struct SceneCard: View {
         .foregroundStyle(look.ink)
         .padding(.horizontal, 20)
         .padding(.top, SceneCard.wordsTop)      // the words start under the score, the sun and the clouds
-        // Room for the drawing: the words end above the highest crest and the highest peak, on every day and
-        // with the longest text. (Left out once, the card was only as tall as its words and they lay on the sea.)
-        .padding(.bottom, look.isSki ? SceneDrawing.mountainRoom : SceneDrawing.seaRoom)
         .overlay(alignment: .topLeading) {
             // The day's best score, where the eye starts. Its colour is chosen for the card's own sky, which is
             // pale in both appearances: the card's dark ink, and the colour of the best when it is among the
             // best. (The palette's score colours are made for the screen's ground, and on a dark phone they
             // are light: on this sky they all but vanished.)
-            if let index = marker?.index, scores.indices.contains(index) {
-                let score = scores[index]
-                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                    Text(verbatim: Num.short(score))
-                        .font(.figure(.largeTitle, weight: .score(score)))
-                        .foregroundStyle(score >= 8 ? look.best : look.ink)
-                        .contentTransition(.numericText(value: score))
-                    Text(verbatim: "/10")
-                        .font(.figure(.title3, weight: .semibold))
-                        .foregroundStyle(look.ink.opacity(0.7))
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 14)
-                .animation(.snappy(duration: 0.3), value: score)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Best score of the day: \(Num.short(score)) out of 10")
+            // With the days sliding, `SlidingWords` shows the score and counts it along with the hand: changed
+            // here when the day passed the middle, it stood still while the words moved and then jumped.
+            if !slides, let index = marker?.index, scores.indices.contains(index) {
+                ScoreBadge(score: scores[index], look: look)
+                    .padding(.horizontal, 20)
+                    .padding(.top, SceneCard.scoreTop)
+                    .animation(.snappy(duration: 0.3), value: scores[index])
             }
         }
         .background {
@@ -98,7 +100,7 @@ struct SceneCard: View {
         .contentShape(.rect(cornerRadius: 26, style: .continuous))
         .onTapGesture { explain?() }        // anywhere on the card: how the day's score came about
         .accessibilityAddTraits(explain == nil ? [] : .isButton)
-        .accessibilityHint(explain == nil ? "" : "Shows how the score comes about")
+        .accessibilityHint(explain == nil ? "" : tr("Shows how the score comes about"))
         .accessibilityElement(children: .contain)       // the card as one thing with its parts inside: tests measure it
         .accessibilityIdentifier("day-card")
         .onScrollVisibilityChange(threshold: 0.05) { onScreen = $0 }
@@ -111,6 +113,30 @@ struct SceneCard: View {
                 if !Task.isCancelled { easing = false }
             }
         }
+    }
+}
+
+/// The day's best score, where the eye starts. Its colour is chosen for the card's own sky, which is pale in
+/// both appearances: the card's dark ink, and the colour of the best when it is among the best. (The palette's
+/// score colours are made for the screen's ground, and on a dark phone they are light: on this sky they all
+/// but vanished.)
+private struct ScoreBadge: View {
+    let score: Double
+    let look: SceneLook
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 3) {
+            Text(verbatim: Num.one(score))
+                .font(.figure(.largeTitle, weight: .score(score)))
+                .foregroundStyle(score >= 8 ? look.best : look.ink)
+                .contentTransition(.numericText(value: score))
+            Text(verbatim: "/10")
+                .font(.figure(.title3, weight: .semibold))
+                .foregroundStyle(look.ink.opacity(0.7))
+        }
+        .fixedSize()
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(tr("Best score of the day: \(Num.short(score)) out of 10"))
     }
 }
 
@@ -139,14 +165,29 @@ private struct DayWords: View, Equatable {
 /// a finger they move with it, and a day that is tapped slides in. Only the one or two days in view are there.
 private struct SlidingWords: View {
     let says: [DaySay]
+    /// Every day's best score, in the order of `says`.
+    let scores: [Double]
+    let look: SceneLook
     let track: DayTrack
     /// The track's number as these words were last put.
     @State private var at: CGFloat
 
-    init(says: [DaySay], track: DayTrack) {
+    init(says: [DaySay], scores: [Double], look: SceneLook, track: DayTrack) {
         self.says = says
+        self.scores = scores
+        self.look = look
         self.track = track
         _at = State(initialValue: track.progress)
+    }
+
+    /// The score between two days, in the half points scores come in.
+    private func score(at place: CGFloat) -> Double? {
+        guard !scores.isEmpty else { return nil }
+        let spot = min(max(Double(place), 0), Double(scores.count - 1))
+        let low = Int(spot.rounded(.down)), high = min(low + 1, scores.count - 1), share = spot - Double(low)
+        if share < 0.02 { return scores[low] }
+        if share > 0.98 { return scores[high] }
+        return ((scores[low] + (scores[high] - scores[low]) * share) * 2).rounded() / 2
     }
 
     var body: some View {
@@ -165,6 +206,15 @@ private struct SlidingWords: View {
                                 .opacity(Double(1 - away * away * 0.6))
                         }
                     }
+                }
+            }
+            // The score stays where it is and counts with the hand: half-way between a day of 2 and a day of 4
+            // it reads 3, so it arrives with the day instead of after it.
+            .overlay(alignment: .topLeading) {
+                if let score = score(at: at) {
+                    ScoreBadge(score: score, look: look)
+                        .offset(y: SceneCard.scoreTop - SceneCard.wordsTop)
+                        .animation(.snappy(duration: 0.16), value: score)
                 }
             }
             .onAppear { track.attach(.words) { at = $0 } }
@@ -376,13 +426,17 @@ struct SceneTween {
 // MARK: - drawing
 
 enum SceneDrawing {
-    /// How high the sea is drawn, and the room the card keeps for it under its words: the highest crest
-    /// (the biggest swell with chop on it) comes to about 64 points.
+    /// How high the sea is drawn.
     static let seaBand: CGFloat = 84
-    static let seaRoom: CGFloat = 104
-    /// The same for the range: its highest peak comes to about 132 points on a phone.
-    static let mountainBand: CGFloat = 138
-    static let mountainRoom: CGFloat = 158
+    /// How far up from the foot of the card the highest crest of a sea comes: `sea()`'s two waves, with the
+    /// chop riding on them.
+    static func crest(_ look: SceneLook) -> CGFloat {
+        let amp = look.amp * (1 + 0.16 * look.chop)
+        return seaBand - seaBand / 120 * CGFloat(min(62 - 0.7 * amp, 78 - amp))
+    }
+    /// The same for the range: its highest peak comes to about 107 points on a phone.
+    static let mountainBand: CGFloat = 112
+    static let mountainRoom: CGFloat = 128
 
     /// A fixed pseudo-random run, the same one the page uses, so the drops and trees sit where they do there.
     private struct Lehmer {

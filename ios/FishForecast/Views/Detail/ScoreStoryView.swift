@@ -42,10 +42,10 @@ struct ScoreStoryView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("Why \(Num.short(story.score))?")
+                        Text(tr("Why \(Num.short(story.score))?"))
                             .font(.display(.title2))
                             .foregroundStyle(palette.ink)
-                        Text("\(place.name), \(when). A score starts at nothing and every hour is judged on the same few things.")
+                        Text(tr("\(place.name), \(when). A score starts at nothing and every hour is judged on the same few things."))
                             .font(.subheadline)
                             .foregroundStyle(palette.muted)
                     }
@@ -59,25 +59,25 @@ struct ScoreStoryView: View {
                     }
                     if shown >= story.steps.count {
                         if !story.agrees {
-                            Text("The forecast works with finer numbers than are shown here, and came to \(Num.short(story.score)).")
+                            Text(tr("The forecast works with finer numbers than are shown here, and came to \(Num.short(story.score))."))
                                 .font(.footnote)
                                 .foregroundStyle(palette.muted)
                                 .transition(.opacity)
                         }
-                        Text("From \(Num.short(minScore)) an hour goes into the calendar. 8 and up is the best there is, and \(place.world == .ski ? "pink" : "orange").")
+                        Text(place.world == .ski ? tr("From \(Num.short(minScore)) an hour goes into the calendar. 8 and up is the best there is, and pink.") : tr("From \(Num.short(minScore)) an hour goes into the calendar. 8 and up is the best there is, and orange."))
                             .font(.footnote)
                             .foregroundStyle(palette.muted)
                             .transition(.opacity)
                         // The rules are open and anyone who knows the place can better them: the sum goes along
                         // into a GitHub issue, so whoever reads it sees exactly what was judged.
-                        if let report {
-                            Link(destination: report) {
-                                Label("Know this place better? Tell us what it was really like", systemImage: "bubble.left.and.text.bubble.right")
-                                    .font(.subheadline.weight(.semibold))
-                                    .multilineTextAlignment(.leading)
-                            }
-                            .transition(.opacity)
+                        VStack(alignment: .leading, spacing: 10) {
+                            Label(tr("Know this place better? Tell us what it was really like"), systemImage: "bubble.left.and.text.bubble.right")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(palette.ink)
+                                .multilineTextAlignment(.leading)
+                            ReportLinks(report: report)
                         }
+                        .transition(.opacity)
                     }
                     Color.clear.frame(height: 1).id(Self.end)
                 }
@@ -99,10 +99,10 @@ struct ScoreStoryView: View {
             .background(palette.ground.ignoresSafeArea())
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Again", systemImage: "arrow.counterclockwise") { run += 1 }
+                    Button(tr("Again"), systemImage: "arrow.counterclockwise") { run += 1 }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button(tr("Done")) { dismiss() }
                 }
             }
         }
@@ -119,17 +119,14 @@ struct ScoreStoryView: View {
     }
 
     /// A new issue in the forecast's repository, with this hour and its sum already written in.
-    private var report: URL? {
+    private var report: Report {
         var lines = ["**\(place.name)** (`\(place.id)`), \(when). The app gave it **\(Num.short(story.score))**.", ""]
         for step in story.steps {
             let points = step.cap.map { "the score stops at \(Self.points($0))" } ?? (step.points.map { ($0 > 0 ? "+" : $0 < 0 ? "−" : "") + Self.points($0) } ?? "")
             lines.append("- \(step.name)\(step.value.isEmpty ? "" : " \(step.value)"): \(points)")
         }
         lines += ["", "What it was really like, and the score I would give it:", ""]
-        var parts = URLComponents(string: "https://github.com/\(ForecastSource.owner)/\(ForecastSource.repository)/issues/new")
-        parts?.queryItems = [URLQueryItem(name: "title", value: "Score at \(place.name): \(Num.short(story.score)) feels off"),
-                             URLQueryItem(name: "body", value: lines.joined(separator: "\n"))]
-        return parts?.url
+        return Report(title: "Score at \(place.name): \(Num.short(story.score)) feels off", body: lines.joined(separator: "\n"))
     }
 
     /// The total, counting along as the steps come in: one bar at the foot of the sheet, the words on the
@@ -138,7 +135,7 @@ struct ScoreStoryView: View {
         let done = shown >= story.steps.count
         let value = done ? story.score : sum       // at the end the forecast's own score, to the tenth
         return HStack(alignment: .center, spacing: 12) {
-            Text("The total score")
+            Text(tr("The total score"))
                 .font(.headline)
                 .foregroundStyle(palette.ink)
             Spacer(minLength: 8)
@@ -166,15 +163,17 @@ struct ScoreStoryView: View {
         }
         .animation(.snappy(duration: 0.35), value: value)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("The total score: \(Num.one(value)) out of 10")
+        .accessibilityLabel(tr("The total score: \(Num.one(value)) out of 10"))
     }
 
     /// The line under a step. A ceiling also says what it did to the sum: the rule alone left the reader
     /// to work that out.
     private func words(_ step: ScoreStory.Step) -> String {
         guard let cap = step.cap else { return step.why }
-        let came = step.from.map { ": here it came down from \(Self.points($0))" } ?? ""
-        return "\(step.why) Whatever else is good, the score stops at \(Self.points(cap))\(came)."
+        if let from = step.from {
+            return tr("\(step.why) Whatever else is good, the score stops at \(Self.points(cap)): here it came down from \(Self.points(from)).")
+        }
+        return tr("\(step.why) Whatever else is good, the score stops at \(Self.points(cap)).")
     }
 
     private func row(_ step: ScoreStory.Step) -> some View {
@@ -186,7 +185,7 @@ struct ScoreStoryView: View {
                 Text(step.value).font(.subheadline).foregroundStyle(palette.muted)
                 Spacer(minLength: 8)
                 // a ceiling says in words what it does: "max 2" on its own read like a riddle
-                Text(verbatim: step.cap.map { "stops at \(Self.points($0))" } ?? (points > 0 ? "+\(Self.points(points))" : points < 0 ? "−\(Self.points(points))" : "0"))
+                Text(verbatim: step.cap.map { tr("stops at \(Self.points($0))") } ?? (points > 0 ? "+\(Self.points(points))" : points < 0 ? "−\(Self.points(points))" : "0"))
                     .font(.figure(.title3))
                     .foregroundStyle(color)
             }

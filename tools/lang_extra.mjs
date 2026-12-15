@@ -1,0 +1,37 @@
+// The texts that reach the iPhone app from docs/design/gear.js and jokes.js, written to
+// ios/FishForecast/Lang/extra.json so that tools/lang_keys.py counts them among the texts to translate.
+// The app looks them up whole (`tr(word:)`), sentence by sentence, or with a number taken out ("%@ s apart").
+//   node tools/lang_extra.mjs
+import {readFileSync, writeFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import vm from 'node:vm';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const box = {window: {}};
+vm.createContext(box);
+for (const f of ['gear.js', 'jokes.js']) vm.runInContext(readFileSync(`${root}docs/design/${f}`, 'utf8'), box);
+const {GEAR, CAM_JOKES} = box.window, out = new Set();
+const add = s => { if (typeof s === 'string' && /[A-Za-z]/.test(s)) out.add(s); };
+// a text of several sentences is also looked up sentence by sentence (the app glues reasons together)
+const sentences = s => { add(s); if (typeof s === 'string') s.split(/(?<=[.!?]) (?=[A-Z0-9])/).forEach(add); };
+
+for (const [k, f] of Object.entries(GEAR.facts)) {
+  add(f[0]);
+  (f[2] || []).forEach(w => { add(w[1]); if (f[3]) add(f[3].replace('%', w[1])); });
+  if (f[3]) add(f[3].replace('%', '%@' + (f[1] ? ' ' + f[1].replace('%', '%%') : '')));      // "12 s apart" is looked up as "%@ s apart"
+}
+for (const sport of ['surf', 'ski']) {
+  add(GEAR[sport].title);
+  for (const g of GEAR[sport].groups) {
+    add(g.label); add(g.label + ', at a stretch');
+    for (const item of [...g.items, ...(g.fallback ? [g.fallback] : [])]) {
+      add(item.name); add(item.say); sentences(item.text);
+      Object.values(item.why || {}).forEach(pair => pair.forEach(sentences));
+    }
+  }
+}
+["The least bad today", "Today's pick", "Just as good", "Would also do", "A stretch", "Not today", "no wind"].forEach(add);
+for (const list of Object.values(CAM_JOKES)) for (const [title, line] of list) { add(title); [line].flat().forEach(add); }
+
+writeFileSync(`${root}ios/FishForecast/Lang/extra.json`, JSON.stringify([...out].sort(), null, 1) + '\n');
+console.log(`${out.size} texts from gear.js and jokes.js`);

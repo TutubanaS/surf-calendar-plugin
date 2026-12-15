@@ -90,7 +90,7 @@ struct NoteCard: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if let link = note.link.flatMap({ $0.isEmpty ? nil : URL(string: $0) }) {
-                    Link("Read more", destination: link)
+                    Link(tr("Read more"), destination: link)
                         .font(.subheadline.weight(.semibold))
                         .padding(.top, 2)
                 }
@@ -111,18 +111,19 @@ struct UpdateWall: View {
 
     var body: some View {
         let palette = Palette.surf
+        let mine = AppRequirement.installed, wanted = requirement.minimum ?? ""
         VStack(spacing: 18) {
             Spacer()
             FishShape()
                 .fill(Color(hex: 0xFF8E37))
                 .overlay { FishShape.eye.fill(palette.ground) }
                 .frame(width: 84, height: 84)
-            Text("A new Fish Forecast is ready")
+            Text(tr("A new Fish Forecast is ready"))
                 .font(.display(.title2))
                 .foregroundStyle(palette.ink)
                 .multilineTextAlignment(.center)
             Text(requirement.message.flatMap { $0.isEmpty ? nil : $0 }
-                 ?? "This is version \(AppRequirement.installed). The forecast now needs version \(requirement.minimum ?? "") or newer: update, and you are back in a moment.")
+                 ?? tr("This is version \(mine). The forecast now needs version \(wanted) or newer: update, and you are back in a moment."))
                 .font(.body)
                 .foregroundStyle(palette.muted)
                 .multilineTextAlignment(.center)
@@ -130,7 +131,7 @@ struct UpdateWall: View {
                 Button {
                     openURL(link)
                 } label: {
-                    Text("Get the update")
+                    Text(tr("Get the update"))
                         .font(.headline)
                         .foregroundStyle(palette.ink)
                         .padding(.horizontal, 28)

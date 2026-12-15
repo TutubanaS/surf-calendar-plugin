@@ -1086,7 +1086,8 @@ function scoreHour(h, s) {
   else { kind = 'onshore'; pts += w < 6 ? 1 : w < 12 ? -1 : w < 18 ? -2.5 : -4; }
   if (w < 5) kind = 'glassy';
   const B = s.bias || 0;                                          // home water: what this coast is judged by
-  pts += B;
+  const UP = D.home_up_to;                                        // home water helps a modest hour up to here, and no further
+  if (B <= 0 || UP == null) pts += B; else if (pts < UP) pts = Math.min(pts + B, UP);
   if (hgt < P.flat) pts = Math.min(pts, 1);
   if (t < P.chop_t && hgt < P.chop_h) pts = Math.min(pts, 2 + B);
   if (!s.rt && angDiff(h.wd, s.from) > 100) pts = Math.min(pts, 1);      // a coast table says so itself

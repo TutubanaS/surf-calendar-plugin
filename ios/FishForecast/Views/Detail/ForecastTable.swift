@@ -70,15 +70,15 @@ struct ForecastTable: View {
         }
         .frame(height: headerHeight + rowHeight * CGFloat(rows.count + 1))
         .overlay(alignment: .topLeading) { labels(rows) }
-        .accessibilityLabel("Forecast table. Scroll sideways for other days.")
+        .accessibilityLabel(tr("Forecast table. Scroll sideways for other days."))
     }
 
     private func labels(_ rows: [TableRows.Row]) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Color.clear.frame(height: headerHeight)
-            label("Hour")
+            label(tr("Hour"))
             ForEach(rows) { row in
-                label(row.label)
+                label(tr(word: row.label))
             }
         }
         .frame(width: labelWidth, alignment: .leading)
@@ -100,7 +100,7 @@ struct ForecastTable: View {
     private func dayColumns(_ day: ForecastDay, rows: [TableRows.Row]) -> some View {
         let clock = place.clock
         let first = place.hours[day.all.lowerBound].time
-        let title = day.id == clock.dayNumber(now) ? "Today" : clock.dayLabel(first)
+        let title = day.id == clock.dayNumber(now) ? tr("Today") : clock.dayLabel(first)
         return VStack(alignment: .leading, spacing: 0) {
             Text(title)
                 .font(.caption.weight(.bold))
@@ -209,16 +209,18 @@ private struct HourColumn: View, Equatable {
 
     private func spoken(_ hour: HourCore) -> String {
         let clock = place.clock
-        var parts = ["\(clock.dayName(hour.time, now: now)) \(clock.hhmm(hour.time))", "score \(Num.short(hour.score))"]
+        let dayWord = tr(word: clock.dayName(hour.time, now: now))
+        var parts = ["\(dayWord) \(clock.hhmm(hour.time))", tr("score \(Num.short(hour.score))")]
         switch place.kind {
         case .surf(let info):
             let h = info.hours[index]
-            parts.append("surf \(Num.one(h.surf)) metres every \(Num.int(h.period)) seconds")
-            parts.append("wind \(h.wind) knots \(h.kind.word)")
+            let kind = tr(word: h.kind.word)
+            parts.append(tr("surf \(Num.one(h.surf)) metres every \(Num.int(h.period)) seconds"))
+            parts.append(tr("wind \(h.wind) knots \(kind)"))
         case .ski(let info):
             let h = info.hours[index]
-            parts.append("\(h.fresh) centimetres of new snow")
-            parts.append("\(Num.int(h.temp)) degrees, wind \(h.wind) kilometres per hour")
+            parts.append(tr("\(h.fresh) centimetres of new snow"))
+            parts.append(tr("\(Num.int(h.temp)) degrees, wind \(h.wind) kilometres per hour"))
         }
         return parts.joined(separator: ", ")
     }
@@ -266,7 +268,7 @@ enum TableRows {
 
     static func rows(for place: Place, minScore: Double) -> [Row] {
         let core = place.hours
-        let score = Row(label: "Score") { i in
+        let score = Row(label: key("Score")) { i in
             // an hour in the dark (or with the lifts closed) is shown but not scored
             core[i].isDay ? Cell(content: .text(Num.short(core[i].score)), band: Band(score: core[i].score, minScore: minScore), weight: .score(core[i].score))
                 : Cell(content: .text("–"), dim: true)
@@ -276,15 +278,15 @@ enum TableRows {
             let sea = info.hours
             var rows = [
                 score,
-                Row(label: "Surf m") { i in
+                Row(label: key("Surf m")) { i in
                     Cell(content: .text(Num.one(sea[i].surf)), tint: wash(light: 0x5FB3A1, dark: 0x5FB3A1, sea[i].surf / 2.5 * 0.8))
                 },
-                Row(label: "Sea m") { i in Cell(content: .text(Num.one(sea[i].height)), dim: true) },
-                Row(label: "Period s") { i in
+                Row(label: key("Sea m")) { i in Cell(content: .text(Num.one(sea[i].height)), dim: true) },
+                Row(label: key("Period s")) { i in
                     Cell(content: .text("\(Num.int(sea[i].period))"), tint: wash(light: 0x63A6C8, dark: 0x63A6C8, (sea[i].period - 4) / 10 * 0.8))
                 },
-                Row(label: "Swell") { i in Cell(content: .arrow(sea[i].swellDir)) },
-                Row(label: "Wind kn") { i in
+                Row(label: key("Swell")) { i in Cell(content: .arrow(sea[i].swellDir)) },
+                Row(label: key("Wind kn")) { i in
                     let strength = 0.2 + Double(sea[i].wind) / 25 * 0.6
                     let tint: Color? = switch sea[i].kind {
                     case .offshore, .glassy: wash(light: 0x5FB3A1, dark: 0x5FB3A1, strength)
@@ -293,25 +295,25 @@ enum TableRows {
                     }
                     return Cell(content: .text("\(sea[i].wind)"), tint: tint)
                 },
-                Row(label: "Gust kn") { i in Cell(content: .text("\(sea[i].gust)"), dim: true) },
-                Row(label: "Wind") { i in Cell(content: .arrow(sea[i].windDir)) },
+                Row(label: key("Gust kn")) { i in Cell(content: .text("\(sea[i].gust)"), dim: true) },
+                Row(label: key("Wind")) { i in Cell(content: .arrow(sea[i].windDir)) },
             ]
             if info.tidal {
-                rows.append(Row(label: "Tide m") { i in
+                rows.append(Row(label: key("Tide m")) { i in
                     guard let tide = sea[i].tide else { return Cell(content: .none) }
                     let turn = sea[i].rising.map { $0 ? "↑" : "↓" } ?? ""
                     return Cell(content: .text(Num.one(tide) + turn), dim: true)
                 })
             }
             rows += [
-                Row(label: "Energy") { i in
+                Row(label: key("Energy")) { i in
                     Cell(content: .text("\(Num.int(sea[i].energy))"), tint: wash(light: 0x6FBFB4, dark: 0xA6D8D2, sea[i].energy / 40 * 0.7))
                 },
-                Row(label: "Sky") { i in Cell(content: SkyGlyph(weatherCode: sea[i].weather).map { .glyph($0) } ?? .none) },
-                Row(label: "Air °C") { i in Cell(content: sea[i].air.map { .text(Num.short($0)) } ?? .none, dim: true) },
+                Row(label: key("Sky")) { i in Cell(content: SkyGlyph(weatherCode: sea[i].weather).map { .glyph($0) } ?? .none) },
+                Row(label: key("Air °C")) { i in Cell(content: sea[i].air.map { .text(Num.short($0)) } ?? .none, dim: true) },
             ]
             if sea.contains(where: { $0.sea != nil }) {
-                rows.append(Row(label: "Water °C") { i in
+                rows.append(Row(label: key("Water °C")) { i in
                     Cell(content: sea[i].sea.map { .text("\(Num.int($0))") } ?? .none,
                          tint: sea[i].sea.flatMap { wash(light: 0x63A6C8, dark: 0x63A6C8, ($0 - 8) / 16 * 0.6) })
                 })
@@ -321,22 +323,22 @@ enum TableRows {
             let snow = info.hours
             return [
                 score,
-                Row(label: "Snow cm") { i in
+                Row(label: key("Snow cm")) { i in
                     Cell(content: snow[i].snow >= 0.05 ? .text(Num.one(snow[i].snow)) : .none,
                          tint: wash(light: 0x79A6E3, dark: 0xDCE8FF, snow[i].snow / 3 * 0.8))
                 },
-                Row(label: "24 h cm") { i in
+                Row(label: key("24 h cm")) { i in
                     Cell(content: snow[i].fresh > 0 ? .text("\(snow[i].fresh)") : .none,
                          tint: wash(light: 0x79A6E3, dark: 0xDCE8FF, Double(snow[i].fresh) / 30 * 0.8))
                 },
-                Row(label: "Base cm") { i in Cell(content: snow[i].depth.map { .text("\($0)") } ?? .none, dim: true) },
-                Row(label: "Sky") { i in Cell(content: SkyGlyph(ski: snow[i], core: core[i]).map { .glyph($0) } ?? .none) },
-                Row(label: "Temp °C") { i in
+                Row(label: key("Base cm")) { i in Cell(content: snow[i].depth.map { .text("\($0)") } ?? .none, dim: true) },
+                Row(label: key("Sky")) { i in Cell(content: SkyGlyph(ski: snow[i], core: core[i]).map { .glyph($0) } ?? .none) },
+                Row(label: key("Temp °C")) { i in
                     Cell(content: .text(Num.minus(snow[i].temp)),
                          tint: snow[i].temp >= 2 ? wash(light: 0xE58872, dark: 0xE58872, 0.15 + snow[i].temp / 12 * 0.5) : nil)
                 },
-                Row(label: "Feels") { i in Cell(content: .text(Num.minus(snow[i].feels)), dim: true) },
-                Row(label: "Wind km/h") { i in
+                Row(label: key("Feels")) { i in Cell(content: .text(Num.minus(snow[i].feels)), dim: true) },
+                Row(label: key("Wind km/h")) { i in
                     let strength = 0.2 + Double(snow[i].wind) / 50 * 0.55
                     let tint: Color? = switch SkiWindLevel(kmh: snow[i].wind) {
                     case .strong: wash(light: 0xE58872, dark: 0xE58872, strength)
@@ -345,9 +347,9 @@ enum TableRows {
                     }
                     return Cell(content: .text("\(snow[i].wind)"), tint: tint)
                 },
-                Row(label: "Gusts") { i in Cell(content: .text("\(snow[i].gust)"), dim: true) },
-                Row(label: "Wind") { i in Cell(content: .arrow(snow[i].windDir)) },
-                Row(label: "0 °C at m") { i in
+                Row(label: key("Gusts")) { i in Cell(content: .text("\(snow[i].gust)"), dim: true) },
+                Row(label: key("Wind")) { i in Cell(content: .arrow(snow[i].windDir)) },
+                Row(label: key("0 °C at m")) { i in
                     Cell(content: snow[i].freezing.map { .text("\(Num.int(Double($0) / 100) * 100)") } ?? .none, dim: true)
                 },
             ]

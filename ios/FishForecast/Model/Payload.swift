@@ -117,6 +117,7 @@ private struct SurfFile: Decodable {
     let defaults: [String]?
     let feed_base: String?
     let cal_scores: [Double]?
+    let home_up_to: Double?
     let countries: [String: String]
     let profiles: [String: Profile]?
     let spots: [Spot]
@@ -234,7 +235,7 @@ private struct SurfFile: Decodable {
             let info = SurfInfo(facing: coast.facing, swellFrom: coast.swellFrom, good: coast.good, blocked: coast.blocked,
                                 reachTable: coast.reachTable, profile: coast.profile, exposure: coast.exposure,
                                 tidal: coast.tidal, hasBand: coast.hasBand, hours: surfHours,
-                                bias: spot.bias ?? 0, biasWhy: spot.bias_why?.text)
+                                bias: spot.bias ?? 0, biasWords: spot.bias_why?.all ?? [:], homeUpTo: home_up_to)
             let country = spot.country ?? ""
             return Place(world: .surf, id: spot.id, name: spot.name, country: country,
                          countryName: countries[country] ?? country, region: spot.region ?? "", clock: clock,
@@ -260,6 +261,7 @@ private struct SkiFile: Decodable {
     let defaults: [String]?
     let feed_base: String?
     let cal_scores: [Double]?
+    let home_up_to: Double?
     let countries: [String: String]
     let rules: Rules?
     let spots: [Resort]
@@ -349,7 +351,7 @@ private struct SkiFile: Decodable {
                         visibility: resort.vis?[i] ?? nil, freezing: (resort.fl?[i] ?? nil).map(Num.int))
             }
             let info = SkiInfo(base: Num.int(resort.base), top: Num.int(resort.top),
-                               elevation: Num.int(resort.elev), hours: skiHours, bias: resort.bias ?? 0, biasWhy: resort.bias_why?.text,
+                               elevation: Num.int(resort.elev), hours: skiHours, bias: resort.bias ?? 0, biasWords: resort.bias_why?.all ?? [:], homeUpTo: home_up_to,
                                rules: rules)
             let country = resort.country ?? ""
             return Place(world: .ski, id: resort.id, name: resort.name, country: country,
@@ -368,16 +370,15 @@ private struct SkiFile: Decodable {
 /// A sentence the data file carries in several languages (`{"en": …, "tr": …}`), or in one, as plain text.
 /// The reader gets it in the first of their languages the file has, else in English.
 struct Words: Decodable {
-    let text: String?
+    /// By language code; a plain text counts as English.
+    let all: [String: String]
 
     init(from decoder: Decoder) throws {
         let box = try decoder.singleValueContainer()
         if let plain = try? box.decode(String.self) {
-            text = plain
+            all = plain.isEmpty ? [:] : ["en": plain]
         } else {
-            let all = (try? box.decode([String: String].self)) ?? [:]
-            let mine = Locale.preferredLanguages.map { String($0.prefix(2)) }
-            text = mine.lazy.compactMap { all[$0] }.first ?? all["en"] ?? all.values.first
+            all = (try? box.decode([String: String].self)) ?? [:]
         }
     }
 }

@@ -1,3 +1,4 @@
+import BackgroundTasks
 import SwiftUI
 
 @main
@@ -6,6 +7,7 @@ struct FishForecastApp: App {
     @State private var router = Router()
 
     init() {
+        Lang.use(UserDefaults.standard.string(forKey: "language") ?? "")
         Trace.begin()
     }
 
@@ -15,5 +17,28 @@ struct FishForecastApp: App {
                 .environment(store)
                 .environment(router)
         }
+        // Now and then the system wakes the app for a moment: it fetches the newest forecast and writes the
+        // morning notes from it, so the note at six is not as old as the last time the app was open.
+        .backgroundTask(.appRefresh(Morning.refreshTask)) {
+            await refreshInBackground()
+        }
+    }
+
+    @MainActor
+    private func refreshInBackground() async {
+        Self.askForRefresh()
+        guard Morning.isOn else { return }
+        if store.dataset(.surf) == nil { await store.start() } else { await store.refresh() }
+        await Morning.plan(store)
+    }
+
+    /// Asks the system for the next wake, early enough for the note at six. It decides when, and whether.
+    static func askForRefresh() {
+        guard Morning.isOn else { return }
+        let request = BGAppRefreshTaskRequest(identifier: Morning.refreshTask)
+        let calendar = Calendar.current, now = Date()
+        let five = calendar.nextDate(after: now, matching: DateComponents(hour: Morning.hour - 1), matchingPolicy: .nextTime) ?? now.addingTimeInterval(6 * 3_600)
+        request.earliestBeginDate = min(five, now.addingTimeInterval(6 * 3_600))
+        try? BGTaskScheduler.shared.submit(request)
     }
 }
