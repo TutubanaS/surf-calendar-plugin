@@ -26,5 +26,10 @@ DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: high. 4 wave models sa
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=wijk-aan-zee
 LOCATION:Wijk aan Zee
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Wijk aan Zee 5/10 · 0.5m 6s W · 7kn SE
+TRIGGER;VALUE=DATE-TIME:20261124T050000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

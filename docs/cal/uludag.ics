@@ -27,6 +27,11 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium.\n\nHour (local
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=uludag
 LOCATION:Uludağ
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Uludağ 5/10 · 69 cm of snow · partly sunny · -4°C
+TRIGGER;VALUE=DATE-TIME:20261217T030000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:34687dbe286c749a@surf-windows
@@ -50,6 +55,11 @@ DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=uludag
 LOCATION:Uludağ
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Uludağ 5.5/10 · 63 cm of snow · sunny · 2°C
+TRIGGER;VALUE=DATE-TIME:20261218T030000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ff34e8603053b446@surf-windows
@@ -68,5 +78,10 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=uludag
 LOCATION:Uludağ
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Uludağ 5/10 · 10 cm of snow · sunny · -0°C
+TRIGGER;VALUE=DATE-TIME:20261221T030000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

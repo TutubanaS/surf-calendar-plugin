@@ -26,6 +26,11 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 4 wave models say
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=wassenaar
 LOCATION:Wassenaarse Slag
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Wassenaarse Slag 5/10 · 1.2m 6s SW · 14kn SSE
+TRIGGER;VALUE=DATE-TIME:20261219T050000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:00a0623be2bd6f1f@surf-windows
@@ -43,5 +48,10 @@ DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: low. 4 wave models say
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=wassenaar
 LOCATION:Wassenaarse Slag
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Wassenaarse Slag 5/10 · 1.2m 6s SW · 16kn SSE
+TRIGGER;VALUE=DATE-TIME:20261219T050000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

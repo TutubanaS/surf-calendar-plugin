@@ -29,6 +29,11 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium.\n\nHour (local
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartalkaya
 LOCATION:Kartalkaya
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Kartalkaya 5/10 · 19 cm of snow · sunny · -3°C
+TRIGGER;VALUE=DATE-TIME:20261218T030000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:7b820124cf9df28d@surf-windows
@@ -48,5 +53,10 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartalkaya
 LOCATION:Kartalkaya
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Kartalkaya 5/10 · 11 cm of snow · sunny · -0°C
+TRIGGER;VALUE=DATE-TIME:20261221T030000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

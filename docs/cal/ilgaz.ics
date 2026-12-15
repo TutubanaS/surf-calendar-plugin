@@ -28,6 +28,11 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium.\n\nHour (local
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ilgaz
 LOCATION:Ilgaz
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Ilgaz 5/10 · 17 cm of snow · sunny · -7°C
+TRIGGER;VALUE=DATE-TIME:20261218T030000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:f82900aafe743df2@surf-windows
@@ -48,5 +53,10 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ilgaz
 LOCATION:Ilgaz
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Ilgaz 5/10 · 17 cm of snow · sunny · -2°C
+TRIGGER;VALUE=DATE-TIME:20261219T030000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

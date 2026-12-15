@@ -27,5 +27,10 @@ DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low. 2 wave models say
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bloemendaal
 LOCATION:Bloemendaal aan Zee
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Bloemendaal aan Zee 5/10 · 0.5m 7s WNW · 4kn WNW
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

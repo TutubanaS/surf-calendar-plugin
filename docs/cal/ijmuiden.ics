@@ -12,11 +12,11 @@ UID:4db1441ecf993961@surf-windows
 DTSTAMP:20261215T180000Z
 DTSTART:20261216T140000Z
 DTEND:20261216T160000Z
-SUMMARY:🤏 IJmuiden (Zuidpier) 5/10 · 1.4m 6s WSW · 14kn SSW
+SUMMARY:🤏 IJmuiden (Zuidpier) 5/10 · 1.4m 6s WSW · 13kn SSW
 DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: high. 3 wave models sa
  y 1.2 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nWed 15:00       5   1.4m  6.3s WSW   1.2m          14kn (g26) SSW cross
- \nWed 16:00       5   1.4m  6.3s WSW   1.1m          14kn (g26) SSW cross\
+ d\nWed 15:00       5   1.4m  6.3s WSW   1.2m          13kn (g27) SSW cross
+ \nWed 16:00       5   1.4m  6.3s WSW   1.1m          12kn (g24) SSW cross\
  n\nCheck the webcam before you go: https://webcam-marinaseaport.nl/\nNotes
  : The south pier takes the edge off northerly wind.\nGenerated 2026-12-15 
  18:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/s
@@ -24,5 +24,33 @@ DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: high. 3 wave models sa
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ijmuiden
 LOCATION:IJmuiden (Zuidpier)
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 IJmuiden (Zuidpier) 5/10 · 1.4m 6s WSW · 13kn SSW
+TRIGGER;VALUE=DATE-TIME:20261216T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:92bf47b8f2da56c1@surf-windows
+DTSTAMP:20261215T180000Z
+DTSTART:20261217T090000Z
+DTEND:20261217T110000Z
+SUMMARY:🤏 IJmuiden (Zuidpier) 5/10 · 0.7m 6s WSW · 3kn N
+DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: medium. 3 wave models 
+ say 0.5 to 0.9 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nThu 10:00       5   0.7m  6.3s WSW   0.6m           3kn (g7)   N glas
+ sy\nThu 11:00       5   0.6m  6.2s WSW   0.5m           3kn (g6) NNE glass
+ y\n\nCheck the webcam before you go: https://webcam-marinaseaport.nl/\nNot
+ es: The south pier takes the edge off northerly wind.\nGenerated 2026-12-1
+ 5 18:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io
+ /surf-calendar-plugin/#spot=ijmuiden
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ijmuiden
+LOCATION:IJmuiden (Zuidpier)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 IJmuiden (Zuidpier) 5/10 · 0.7m 6s WSW · 3kn N
+TRIGGER;VALUE=DATE-TIME:20261217T050000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -28,6 +28,11 @@ DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: medium.\n\nHour (local
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sarikamis
 LOCATION:Sarıkamış
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Sarıkamış 5/10 · 27 cm of snow · sunny · -12°C
+TRIGGER;VALUE=DATE-TIME:20261218T030000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:3dd4f496dd9d8449@surf-windows
@@ -50,6 +55,11 @@ DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low.\n\nHour (local)
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sarikamis
 LOCATION:Sarıkamış
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Sarıkamış 5/10 · 26 cm of snow · sunny · -7°C
+TRIGGER;VALUE=DATE-TIME:20261219T030000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:5d9e4a37627a5a82@surf-windows
@@ -73,6 +83,11 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sarikamis
 LOCATION:Sarıkamış
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Sarıkamış 5/10 · 19 cm of snow · sunny · -8°C
+TRIGGER;VALUE=DATE-TIME:20261221T030000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2c6078bb59770765@surf-windows
@@ -96,5 +111,10 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sarikamis
 LOCATION:Sarıkamış
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Sarıkamış 5/10 · 18 cm of snow · sunny · -8°C
+TRIGGER;VALUE=DATE-TIME:20261222T030000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

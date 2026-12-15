@@ -24,5 +24,10 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 4 wave models say
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=vlieland
 LOCATION:Vlieland
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Vlieland 5/10 · 0.9m 8s W · 18kn S
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

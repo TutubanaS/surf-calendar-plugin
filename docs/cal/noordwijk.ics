@@ -26,5 +26,10 @@ DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: low. 3 wave models say
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=noordwijk
 LOCATION:Noordwijk aan Zee
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Noordwijk aan Zee 5/10 · 1.1m 6s SW · 14kn SSE
+TRIGGER;VALUE=DATE-TIME:20261219T050000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

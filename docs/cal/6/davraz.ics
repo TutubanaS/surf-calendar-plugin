@@ -24,5 +24,10 @@ DESCRIPTION:Best 6.2/10 at 09:00. Forecast confidence: high.\n\nHour (local
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=davraz
 LOCATION:Davraz
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Davraz 6.2/10 · 8 cm new snow · sunny · -4°C
+TRIGGER;VALUE=DATE-TIME:20261216T030000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

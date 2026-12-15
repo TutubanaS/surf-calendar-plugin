@@ -28,6 +28,11 @@ DESCRIPTION:Best 5.5/10 at 13:00. Forecast confidence: medium.\n\nHour (loc
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=palandoken
 LOCATION:Palandöken
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Palandöken 5.5/10 · 44 cm of snow · sunny · -12°C
+TRIGGER;VALUE=DATE-TIME:20261218T030000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:7b78244140b7d105@surf-windows
@@ -51,6 +56,11 @@ DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=palandoken
 LOCATION:Palandöken
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Palandöken 5.5/10 · 43 cm of snow · sunny · -8°C
+TRIGGER;VALUE=DATE-TIME:20261219T030000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:560cb3eacf9fdab4@surf-windows
@@ -74,6 +84,11 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=palandoken
 LOCATION:Palandöken
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Palandöken 5/10 · 17 cm of snow · sunny · -7°C
+TRIGGER;VALUE=DATE-TIME:20261221T030000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:4da0f028531cd729@surf-windows
@@ -97,5 +112,10 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=palandoken
 LOCATION:Palandöken
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Palandöken 5/10 · 15 cm of snow · sunny · -5°C
+TRIGGER;VALUE=DATE-TIME:20261222T030000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

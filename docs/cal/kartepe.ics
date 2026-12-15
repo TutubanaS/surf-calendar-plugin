@@ -28,6 +28,11 @@ DESCRIPTION:Best 5.5/10 at 13:00. Forecast confidence: high.\n\nHour (local
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartepe
 LOCATION:Kartepe
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Kartepe 5.5/10 · 6 cm new snow · partly sunny · -5°C
+TRIGGER;VALUE=DATE-TIME:20261216T030000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c9c61a6754dc78ff@surf-windows
@@ -49,6 +54,11 @@ DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: medium.\n\nHour (local
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartepe
 LOCATION:Kartepe
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Kartepe 5/10 · 27 cm of snow · sunny · -4°C
+TRIGGER;VALUE=DATE-TIME:20261217T030000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:72be9458f2568551@surf-windows
@@ -70,5 +80,10 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium.\n\nHour (local
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartepe
 LOCATION:Kartepe
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Kartepe 5/10 · 24 cm of snow · sunny · -2°C
+TRIGGER;VALUE=DATE-TIME:20261218T030000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

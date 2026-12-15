@@ -29,5 +29,10 @@ DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: high.\n\nHour (local)
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=erciyes
 LOCATION:Erciyes
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Erciyes 6/10 · 12 cm new snow · snowing · -8°C
+TRIGGER;VALUE=DATE-TIME:20261216T030000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

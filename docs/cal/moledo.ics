@@ -23,6 +23,11 @@ DESCRIPTION:Best 5.5/10 at 08:00. Forecast confidence: high. 5 wave models
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=moledo
 LOCATION:Moledo
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Moledo 5.5/10 · 2.8m 14s W · 14kn SSE
+TRIGGER;VALUE=DATE-TIME:20261216T060000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d0d04a207bc97e47@surf-windows
@@ -40,6 +45,11 @@ DESCRIPTION:Best 5.5/10 at 11:00. Forecast confidence: high. 5 wave models
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=moledo
 LOCATION:Moledo
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Moledo 5.5/10 · 3.2m 14s W · 14kn S
+TRIGGER;VALUE=DATE-TIME:20261216T060000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:64453ede419f0c8f@surf-windows
@@ -59,6 +69,11 @@ DESCRIPTION:Best 6.5/10 at 14:00. Forecast confidence: high. 5 wave models
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=moledo
 LOCATION:Moledo
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Moledo 6.5/10 · 2.8m 14s W · 5kn W
+TRIGGER;VALUE=DATE-TIME:20261216T060000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:bb0eaf3203de3e55@surf-windows
@@ -84,5 +99,10 @@ DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: medium. 5 wave models
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=moledo
 LOCATION:Moledo
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Moledo 10/10 · 2.3m 14s WNW · 4kn SE
+TRIGGER;VALUE=DATE-TIME:20261217T060000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -25,5 +25,10 @@ DESCRIPTION:Best 6.5/10 at 13:00. Forecast confidence: low.\n\nHour (local)
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=soelden
 LOCATION:Sölden
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Sölden 6.5/10 · 11 cm new snow · snowing · -5°C
+TRIGGER;VALUE=DATE-TIME:20261220T050000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

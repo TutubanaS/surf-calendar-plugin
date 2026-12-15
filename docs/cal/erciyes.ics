@@ -29,6 +29,11 @@ DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: high.\n\nHour (local)
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=erciyes
 LOCATION:Erciyes
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Erciyes 6/10 · 12 cm new snow · snowing · -8°C
+TRIGGER;VALUE=DATE-TIME:20261216T030000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:a3954816d818c55a@surf-windows
@@ -52,6 +57,11 @@ DESCRIPTION:Best 5.5/10 at 14:00. Forecast confidence: medium.\n\nHour (loc
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=erciyes
 LOCATION:Erciyes
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Erciyes 5.5/10 · 53 cm of snow · sunny · -5°C
+TRIGGER;VALUE=DATE-TIME:20261218T030000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:8f2149c737115a49@surf-windows
@@ -75,6 +85,11 @@ DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=erciyes
 LOCATION:Erciyes
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Erciyes 5.5/10 · 52 cm of snow · sunny · -3°C
+TRIGGER;VALUE=DATE-TIME:20261219T030000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eba0b002e7c7a09f@surf-windows
@@ -96,6 +111,11 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=erciyes
 LOCATION:Erciyes
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Erciyes 5/10 · 13 cm of snow · sunny · -6°C
+TRIGGER;VALUE=DATE-TIME:20261221T030000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2259bf34b2f11dad@surf-windows
@@ -114,5 +134,10 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=erciyes
 LOCATION:Erciyes
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Erciyes 5/10 · 10 cm of snow · sunny · -3°C
+TRIGGER;VALUE=DATE-TIME:20261222T030000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

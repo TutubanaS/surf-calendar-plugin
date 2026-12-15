@@ -28,5 +28,10 @@ DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: medium. 5 wave models
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=afife
 LOCATION:Afife
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Afife 10/10 · 2.2m 14s WNW · 6kn SE
+TRIGGER;VALUE=DATE-TIME:20261217T060000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR
