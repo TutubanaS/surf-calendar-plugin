@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import WidgetKit
 
 /// The forecast the app shows, the reader's favourites, and the clock everything is judged against.
 @MainActor
@@ -398,6 +399,8 @@ final class ForecastStore {
         tick()
         await loadDesign(fetch: true)
         await checkVersion(fetch: true)
+        // the widget fetches its own small file; with the app just open it should not be behind it
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     /// Reads what the repository asks of the app, from the copy on disk or afresh. A file that cannot be had
