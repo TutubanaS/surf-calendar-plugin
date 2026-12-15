@@ -41,8 +41,12 @@ enum Morning {
         guard let top = found.max(by: { ($0.window != nil ? 1 : 0, $0.score) < ($1.window != nil ? 1 : 0, $1.score) }) else { return nil }
         let clock = top.place.clock, score = Num.short(top.score)
         guard let window = top.window else {
-            return (world == .ski ? tr("A quiet day at your resorts") : tr("A quiet day at your spots"),
-                    tr("The best today is \(top.place.name), around \(clock.hhmm(top.at)): \(score)/10."))
+            // one good hour is not a window, and not a quiet day either: a day whose best hour is a 7.5 was
+            // called quiet until the titles were read
+            let good = top.score >= (store.dataset(world)?.minScore ?? 5)
+            let title = world == .ski ? (good ? tr("A good hour at your resorts") : tr("A quiet day at your resorts"))
+                                      : (good ? tr("A good hour at your spots") : tr("A quiet day at your spots"))
+            return (title, tr("The best today is \(top.place.name), around \(clock.hhmm(top.at)): \(score)/10."))
         }
         var body = world == .ski ? tr("The best of your resorts today: \(score)/10.") : tr("The best of your spots today: \(score)/10.")
         let others = found.filter { $0.window != nil }.count - 1
@@ -74,5 +78,38 @@ enum Morning {
                 try? await center.add(request)
             }
         }
+        #if DEBUG || TRACE
+        await record()
+        #endif
     }
+
+    #if DEBUG || TRACE
+    /// The note the app would send today for the surf side, shown in `seconds` from now instead of at six:
+    /// `-morningNow 8` as a launch argument, to see one arrive and read it on the lock or home screen. It asks
+    /// for the permission the switch in the menu asks for.
+    static func showNow(_ store: ForecastStore, in seconds: Double) async {
+        guard await allow() else { return Trace.log("morning now: not allowed") }
+        guard let note = note(store, .surf, on: Date()) else { return Trace.log("morning now: nothing to say") }
+        let content = UNMutableNotificationContent()
+        content.title = note.title
+        content.body = note.body
+        content.sound = .default
+        let request = UNNotificationRequest(identifier: "now-\(prefix)surf", content: content,
+                                            trigger: UNTimeIntervalNotificationTrigger(timeInterval: max(1, seconds), repeats: false))
+        try? await UNUserNotificationCenter.current().add(request)
+        Trace.log("morning now: title=\(note.title) | body=\(note.body)")
+    }
+
+    /// Writes what is planned to the record (`-trace <file>`), a line a note: a test reads the week off it.
+    private static func record() async {
+        guard Trace.on else { return }
+        let planned = await UNUserNotificationCenter.current().pendingNotificationRequests().filter { $0.identifier.hasPrefix(prefix) }
+        Trace.log("morning planned count=\(planned.count)")
+        for request in planned.sorted(by: { $0.identifier < $1.identifier }) {
+            let at = (request.trigger as? UNCalendarNotificationTrigger)?.dateComponents
+            let when = at.map { String(format: "%04d-%02d-%02d %02d:%02d", $0.year ?? 0, $0.month ?? 0, $0.day ?? 0, $0.hour ?? -1, $0.minute ?? -1) } ?? "no calendar trigger"
+            Trace.log("morning note id=\(request.identifier) at=\(when) title=\(request.content.title) | body=\(request.content.body)")
+        }
+    }
+    #endif
 }

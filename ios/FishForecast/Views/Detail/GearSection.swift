@@ -195,7 +195,7 @@ struct GearSheet: View {
                     .padding(.bottom, 32)
             }
             .sheet(isPresented: $showsOwn) {
-                InventoryView(world: place.world).environment(\.palette, palette)
+                InventoryView(world: place.world).environment(\.palette, palette).textSizeTheAppIsMadeFor()
             }
             .background(palette.ground.ignoresSafeArea())
             .navigationTitle(place.name)

@@ -26,6 +26,7 @@ struct CameraCard: View {
     @State private var inView = true
     /// The height of a card without a picture; `GearButton` has the same.
     @ScaledMetric(relativeTo: .body) private var shortCard: CGFloat = 92
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         let kind = CameraKind(place)
@@ -163,9 +164,12 @@ struct CameraCard: View {
                 Text(card.status)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(palette.muted)
+                // With the phone's text turned up the card grows with it and the screen does not get wider: the
+                // title then takes the second line the card has room for, instead of being cut short.
                 Text(tr(word: card.title))
                     .font(.headline)
                     .foregroundStyle(palette.ink)
+                    .lineLimit(textSize > .large ? 2 : 1)
                 Text(hint.short)
                     .font(.subheadline)
                     .foregroundStyle(palette.muted)

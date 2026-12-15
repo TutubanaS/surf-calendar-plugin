@@ -53,6 +53,7 @@ struct ForecastCharts: View {
                                 Text(panel.title)
                                     .font(.subheadline.weight(.semibold))
                                     .foregroundStyle(palette.ink)
+                                    .lineLimit(1)
                                 Image(systemName: "info.circle")
                                     .font(.footnote)
                                     .foregroundStyle(palette.muted)
@@ -60,12 +61,14 @@ struct ForecastCharts: View {
                             .contentShape(.rect)
                         }
                         .buttonStyle(.plain)
+                        .layoutPriority(1)
                         .accessibilityLabel(tr("\(panel.title), how to read it"))
                         Spacer(minLength: 8)
                         Text(panel.readout(selectedHour))
                             .font(.figure(.subheadline))
                             .foregroundStyle(palette.ink)
                             .lineLimit(1)
+                            .minimumScaleFactor(0.7)      // large text: the reading gives way, the chart's name stays whole
                             .contentTransition(.numericText())
                     }
                 }
@@ -211,7 +214,9 @@ struct ChartModel {
                            note: tr("Seconds. Dashed: real swell from \(Num.short(info.profile.swellPeriod)) s"), height: 88,
                            top: topPeriod, ticks: topPeriod > 16 ? [5, 10, 15] : [5, 10], readout: { "\(Num.int(sea[$0].period)) s" }),
                 ChartPanel(kind: .energy, key: .energy, title: tr("Wave energy"), note: tr("Kilowatts per metre of wave"), height: 88,
-                           top: topEnergy, ticks: upTo(topEnergy, step: topEnergy <= 20 ? 5 : topEnergy <= 100 ? 20 : 50),
+                           // a big Atlantic swell carries hundreds of kilowatts: at a step of 50 its numbers lay on each other
+                           top: topEnergy, ticks: upTo(topEnergy, step: topEnergy <= 20 ? 5 : topEnergy <= 100 ? 20 : topEnergy <= 250 ? 50
+                                                       : topEnergy <= 500 ? 100 : topEnergy <= 1_000 ? 200 : 500),
                            readout: { "\(Num.int(sea[$0].energy)) kW/m" }),
                 ChartPanel(kind: .wind, key: .wind, title: tr("Wind"), note: tr("Knots. Thin line: gusts"), height: 88, footer: 22,
                            top: topWind, ticks: topWind > 32 ? [10, 20, 30] : [10, 20],

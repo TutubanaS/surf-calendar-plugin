@@ -82,6 +82,16 @@ struct OnboardingView: View {
         .accessibilityLabel(label)
     }
 
+    /// A question with its answers under it. With the phone's text turned up, or in a language of longer
+    /// words, they can be more than the screen is high: then the page scrolls, and otherwise it lies still.
+    private func page<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0, content: content)
+                .padding(.bottom, 8)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+    }
+
     private func title(_ words: String, _ more: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(words)
@@ -183,7 +193,7 @@ struct OnboardingView: View {
     // MARK: how it looks
 
     private var look: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        page {
             title(tr("How should it look?"), tr("You can change it any time from the button at the top of a home screen."))
             VStack(spacing: 12) {
                 option(tr("Light"), tr("The pale page, day and night"), "sun.max.fill", on: theme == "light") { theme = "light" }
@@ -236,7 +246,7 @@ struct OnboardingView: View {
     // MARK: which side
 
     private var ride: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        page {
             title(tr("What do you ride?"), tr("The app has two sides, each on its own tab: surf spots and ski resorts. It opens on yours."))
             VStack(spacing: 12) {
                 choice(tr("Waves"), tr("Surf spots, with the hours worth paddling out"), "water.waves", [.surf])
@@ -485,7 +495,7 @@ struct OnboardingView: View {
 
     private var ahead: some View {
         let whole = store.dataset(sides == [.ski] ? .ski : .surf)?.forecastDays ?? 14
-        return VStack(alignment: .leading, spacing: 0) {
+        return page {
             title(tr("What do you mainly want to see in your feed?"), tr("The card at the top tells you when it is worth the trip. The nearer the day, the more accurate the forecast: say how far ahead it should look."))
             VStack(spacing: 12) {
                 ForEach([3, 5, 7, whole], id: \.self) { days in

@@ -68,7 +68,7 @@ struct SearchView: View {
                 }
             }
             .sheet(isPresented: $suggesting) {
-                SuggestSheet(name: query.trimmingCharacters(in: .whitespaces)).environment(\.palette, palette)
+                SuggestSheet(name: query.trimmingCharacters(in: .whitespaces)).environment(\.palette, palette).textSizeTheAppIsMadeFor()
             }
             .navigationTitle(tr("Search"))
             .navigationDestination(for: PlaceLink.self) { PlaceScreen(link: $0) }

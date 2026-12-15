@@ -47,6 +47,15 @@ struct RootView: View {
             }
             #endif
             await store.start()
+            #if DEBUG || TRACE
+            // `-morningNow 8`: today's morning note in eight seconds, to see one arrive (see `Morning.showNow`);
+            // with `-morning YES` the week's notes are then planned with the permission it has just asked for
+            let soon = UserDefaults.standard.double(forKey: "morningNow")
+            if soon > 0 {
+                await Morning.showNow(store, in: soon)
+                await Morning.plan(store)
+            }
+            #endif
             await store.keepTime()
         }
         .onChange(of: router.tab) { router.tabChanged() }
@@ -84,8 +93,10 @@ struct RootView: View {
                 .environment(router)
                 .environment(\.layoutDirection, .leftToRight)
                 .preferredColorScheme(theme == "light" ? .light : theme == "dark" ? .dark : nil)
+                .textSizeTheAppIsMadeFor()
         }
         .preferredColorScheme(theme == "light" ? .light : theme == "dark" ? .dark : nil)
         .environment(\.layoutDirection, .leftToRight)
+        .textSizeTheAppIsMadeFor()
     }
 }

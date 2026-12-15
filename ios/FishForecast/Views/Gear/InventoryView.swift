@@ -69,6 +69,7 @@ struct InventoryView: View {
             .sheet(item: $changing) { session in
                 SessionSheet(changing: session, minScore: store.dataset(session.world)?.minScore ?? 5)
                     .environment(\.palette, Palette.of(session.world))
+                    .textSizeTheAppIsMadeFor()
             }
             .onChange(of: store.sessions) {
                 // the links were made for the sessions as they were

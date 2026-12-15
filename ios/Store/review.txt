@@ -1,0 +1,52 @@
+For App Store Connect: App Privacy, age rating, and the note for App Review.
+Everything here was checked against the code of version 1.0 (see PrivacyInfo.xcprivacy and docs/privacy.html).
+
+APP PRIVACY ("Data Collection")
+Answer: "No, we do not collect data from this app."
+Why that is true:
+• No account, no analytics, no advertising or tracking code, no third-party packages.
+• The app and its widget download public files from raw.githubusercontent.com with sessions that keep no cookies.
+  The requests carry nothing about the reader.
+• Starred places, lists, own gear, logged sessions and settings are kept on the phone (UserDefaults, declared in the
+  privacy manifest with reason CA92.1) and are not sent anywhere.
+• Location is asked for only when the reader picks "The nearest to me", used once on the phone to find the nearest
+  place, and neither stored nor sent.
+• Reports ("something is off", "suggest a place", "send my sessions") are texts the app writes and hands to the
+  browser or the mail app. The reader sends them, or does not.
+One thing to decide knowingly: a live camera is its owner's embedded player (YouTube and others) in a web view
+without stored cookies. The camera's owner sees that view like a visit to their page. The app's maker receives
+nothing from it, which is why the answer above is "no". docs/privacy.html says this in plain words.
+Tracking: No.
+
+AGE RATING
+All content questions: None. No user-generated content, no messaging, no advertising, no purchases, no gambling,
+no contests.
+Unrestricted web access: No. The app is not a browser: its one web view shows the camera player of the place on
+screen, and every link opens in Safari.
+Expected rating: the lowest (4+).
+
+EXPORT COMPLIANCE
+ITSAppUsesNonExemptEncryption is false in Info.plist: the app only uses HTTPS through the system, and contains no
+encryption of its own.
+
+NOTES FOR APP REVIEW
+Fish Forecast shows a surf and ski forecast. There is no login and nothing to buy: every screen is open from the
+first start, after seven short questions (which side, which places, how it should look).
+
+• Where the forecast comes from: an open-source script scores Open-Meteo forecast data every three hours and
+  publishes the result as files in a public GitHub repository
+  (https://github.com/TutubanaS/surf-calendar-plugin, folder docs/). The app reads those files and keeps the last
+  copy, so it also opens offline. The same repository holds the app's code.
+• Live cameras: where a place has one, the app shows the player its owner offers for embedding (YouTube live and
+  similar) inside a web view, with a link to the owner's own page. Cameras that their owners do not allow to be
+  embedded are a link only. A camera shows today; on other days the card says so.
+  To see one: Surf tab, search "Scheveningen", open it on today.
+• Location is optional and asked once, only if "The nearest to me" is chosen for the card at the top of a home
+  screen (hold a finger on that card, or the sixth of the first questions).
+• Notifications are local. "Morning note at 06:00" (the button at the top right of a home screen) plans one note a
+  day for the coming week from the forecast on the phone. The "fetch" background mode lets the system wake the app
+  to download a newer forecast before that note.
+• The widget ("Fish Forecast" in the widget gallery) downloads one small public file from the same repository.
+• Forecasts are estimates and the app says so; it is not a safety tool, and on snow days it points to the avalanche
+  bulletin.
+• Contact: tunahansari11@gmail.com

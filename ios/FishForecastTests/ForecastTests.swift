@@ -825,3 +825,62 @@ struct Sessions {
         #expect(SessionLog.report(all: long, room: 1).sent == 1)
     }
 }
+
+// MARK: - the morning note
+
+@MainActor
+@Suite("The morning note")
+struct MorningNote {
+    /// A store of a test's own with the fixture forecast in it: the surf side starts with the owner's two spots
+    /// starred, the ski side with none.
+    private func store(_ defaults: UserDefaults) throws -> ForecastStore {
+        let store = ForecastStore(defaults: defaults)
+        store.adopt(try Fixtures.dataset(.surf))
+        store.adopt(try Fixtures.dataset(.ski))
+        return store
+    }
+
+    /// Noon of the day so many days after the fixtures were taken.
+    private func day(_ offset: Int) throws -> Date {
+        Date(timeIntervalSince1970: try Page.load().surf.now).addingTimeInterval(Double(offset) * 86_400)
+    }
+
+    @Test func saysWhatTheDayIs() throws {
+        let name = "morning-test-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let store = try store(defaults)
+        #expect(store.favourites[.surf] == ["scheveningen", "wijk-aan-zee"])
+
+        // a day with a window: the place and its hours in the title, the score and the other window under it
+        let window = try #require(Morning.note(store, .surf, on: try day(10)))
+        #expect(window.title == "Scheveningen, 09:00–17:00")
+        #expect(window.body == "The best of your spots today: 8/10. One more of them has a window today.")
+        // the window with the higher score leads, whichever place it is at
+        #expect(try #require(Morning.note(store, .surf, on: try day(12))).title == "Wijk aan Zee, 09:00–17:00")
+
+        // a day without one: the best hour, and where
+        let quiet = try #require(Morning.note(store, .surf, on: try day(0)))
+        #expect(quiet.title == "A quiet day at your spots")
+        #expect(quiet.body == "The best today is Wijk aan Zee, around 13:00: 4.5/10.")
+        // one good hour is not a window, and is not called a quiet day either
+        let hour = try #require(Morning.note(store, .surf, on: try day(11)))
+        #expect(hour.title == "A good hour at your spots")
+        #expect(hour.body == "The best today is Wijk aan Zee, around 09:00: 7.5/10.")
+
+        // a day the forecast does not reach has no note
+        #expect(Morning.note(store, .surf, on: try day(40)) == nil)
+
+        // no starred places: nothing to say, on the mountain as at the sea
+        #expect(store.favourites[.ski] == [])
+        #expect(Morning.note(store, .ski, on: try day(1)) == nil)
+        store.toggleFavourite(PlaceRef(world: .ski, id: "st-anton"))
+        let lifts = try #require(Morning.note(store, .ski, on: try day(1)))
+        #expect(lifts.title == "St. Anton am Arlberg, 09:00–16:00")
+        #expect(lifts.body == "The best of your resorts today: 8.5/10.")
+        #expect(try #require(Morning.note(store, .ski, on: try day(0))).title == "A quiet day at your resorts")
+        store.toggleFavourite(PlaceRef(world: .surf, id: "scheveningen"))
+        store.toggleFavourite(PlaceRef(world: .surf, id: "wijk-aan-zee"))
+        #expect(Morning.note(store, .surf, on: try day(10)) == nil)
+    }
+}

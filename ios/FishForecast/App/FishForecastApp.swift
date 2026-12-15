@@ -26,10 +26,12 @@ struct FishForecastApp: App {
 
     @MainActor
     private func refreshInBackground() async {
+        Trace.log("background refresh: woken")
         Self.askForRefresh()
         guard Morning.isOn else { return }
         if store.dataset(.surf) == nil { await store.start() } else { await store.refresh() }
         await Morning.plan(store)
+        Trace.log("background refresh: done")
     }
 
     /// Asks the system for the next wake, early enough for the note at six. It decides when, and whether.
@@ -39,6 +41,11 @@ struct FishForecastApp: App {
         let calendar = Calendar.current, now = Date()
         let five = calendar.nextDate(after: now, matching: DateComponents(hour: Morning.hour - 1), matchingPolicy: .nextTime) ?? now.addingTimeInterval(6 * 3_600)
         request.earliestBeginDate = min(five, now.addingTimeInterval(6 * 3_600))
-        try? BGTaskScheduler.shared.submit(request)
+        do {
+            try BGTaskScheduler.shared.submit(request)
+            Trace.log("background refresh: asked for")
+        } catch {
+            Trace.log("background refresh: refused, \(error)")       // a simulator has no background refresh
+        }
     }
 }

@@ -457,7 +457,9 @@ final class ForecastStore {
         return GearEngine(gear: rules, view: view, jokes: text("jokes"))
     }
 
-    private func adopt(_ data: Dataset) {
+    /// Takes a forecast in: its places, the reader's stars for that side, the list lines. Not private, so a
+    /// test can hand the store a forecast of its own.
+    func adopt(_ data: Dataset) {
         Trace.log("adopt \(data.world.rawValue)")
         datasets[data.world] = data
         phases[data.world] = .ready

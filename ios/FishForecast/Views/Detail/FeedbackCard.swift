@@ -94,10 +94,12 @@ struct FeedbackCard: View {
                 outgoing = report(of: session)
             }
             .environment(\.palette, palette)
+            .textSizeTheAppIsMadeFor()
         }
         .sheet(item: $changing) { session in
             SessionSheet(changing: session, minScore: data.minScore)
                 .environment(\.palette, palette)
+                .textSizeTheAppIsMadeFor()
         }
         .confirmationDialog(tr("What is off?"), isPresented: $asking, titleVisibility: .visible) {
             ForEach(reasons, id: \.self) { reason in

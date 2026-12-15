@@ -169,6 +169,7 @@ private struct PlaceDetail: View {
                                            when: tr("\(dayWord) at \(place.clock.hhmm(place.hours[hour].time))"),
                                            minScore: data.minScore)
                                 .environment(\.palette, palette)
+                                .textSizeTheAppIsMadeFor()
                         }
                     }
                     .id("map")
@@ -191,6 +192,9 @@ private struct PlaceDetail: View {
             .safeAreaBar(edge: .top) {
                 DayBar(place: place, minScore: data.minScore, now: now, marker: marker, track: track,
                        tap: { go(to: $0) }, pass: passed)
+                    // The strip is a time axis and does not grow with the phone's text beyond the usual size:
+                    // one step larger and the day beside the middle touches the "Today" button, two and it is under it.
+                    .dynamicTypeSize(...DynamicTypeSize.large)
             }
             .onAppear { apply(router.launch, proxy) }
             .onChange(of: router.launch) { apply(router.launch, proxy) }
@@ -200,12 +204,13 @@ private struct PlaceDetail: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar }
         .sheet(item: $guide) { guide in
-            GuideSheet(guide: guide).environment(\.palette, palette)
+            GuideSheet(guide: guide).environment(\.palette, palette).textSizeTheAppIsMadeFor()
         }
         .sheet(isPresented: $showsGear) {
             if let engine = store.gear {
                 GearSheet(place: place, say: store.daySay(place, day: self.day), engine: engine)
                     .environment(\.palette, palette)
+                    .textSizeTheAppIsMadeFor()
             }
         }
         .sensoryFeedback(.selection, trigger: pickedHour)

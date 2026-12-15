@@ -71,6 +71,7 @@ private struct HomeList: View, Equatable {
                 }
             } : nil)
             .environment(\.palette, palette)
+            .textSizeTheAppIsMadeFor()
         }
     }
 
@@ -186,7 +187,7 @@ private struct HomeList: View, Equatable {
             Text(world == .ski ? tr("Give it a name, then put the resorts you want in it.") : tr("Give it a name, then put the spots you want in it."))
         }
         .sheet(item: $editing) { list in
-            ListEditor(id: list.id, world: world).environment(\.palette, palette)
+            ListEditor(id: list.id, world: world).environment(\.palette, palette).textSizeTheAppIsMadeFor()
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
