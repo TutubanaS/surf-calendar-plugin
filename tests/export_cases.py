@@ -1,7 +1,8 @@
 """Scoring cases for tests/page_parity.mjs: what surfwindows.py makes of them, as JSON on stdout.
 
 The page has its own port of the scoring rules (it re-scores a single wave model in the browser).
-This writes spots, wave trains and winds together with Python's answers, so the port can be held to them.
+This writes spots, wave trains, winds, tides and thunderstorms together with Python's answers, so the port can
+be held to them.
 """
 import itertools
 import json
@@ -26,13 +27,23 @@ TRAIN_SETS = [
     [(2.5, 150, 10)], [(0.8, 250, 16), (0.8, 20, 3.5)],
 ]
 WINDS = [(3, 100), (6, 110), (10, 120), (15, 220), (25, 300), (7, 20), (19, 200)]
+# The tide: copies of a home-water beach and an ocean beach that like each band, with and without a flow, and one
+# that says "all". States are (level, rising, range in metres); the last two are a sea that hardly moves and no tide.
+LIKES = [dict(SPOTS[base], id=f"{base}/{band}/{flow}", tide=band, tide_flow=flow)
+         for base in ("scheveningen", "supertubos") for band in [*sw.TIDE["bands"], "all"] for flow in (None, "rising", "falling")]
+TIDES = [(level, rising, 1.8) for level in (0.0, 0.05, 0.2, 0.29, 0.3, 0.35, 0.36, 0.42, 0.5, 0.6, 0.61, 0.65, 0.7, 0.71, 0.86, 1.0)
+         for rising in (True, False)] + [(0.5, True, 0.2), None]
+TIDE_DAYS = [([(1.3, 310, 8)], (6, 110)), ([(0.9, 300, 7)], (10, 200)), ([(0.6, 310, 8)], (3, 100)), ([(1.8, 300, 13)], (15, 220))]
+SKIES = [95, 96, 99, 3, 80]            # WMO weather codes: three thunderstorms, overcast, showers
 
 
 def page_spot(spot: dict) -> dict:
     """The fields of a spot as to_data() hands them to the page."""
     d = {"id": spot["id"], "facing": spot["facing_deg"], "from": sw.swell_from(spot), "good": sw.good_arc(spot),
          "blocked": spot.get("blocked_swell_dir"), "profile": spot.get("profile", "windswell"),
-         "exposure": spot.get("exposure", 1), "bias": spot.get("bias", 0), "rt": sw.coast_table(spot)}
+         "exposure": spot.get("exposure", 1), "bias": spot.get("bias", 0), "rt": sw.coast_table(spot),
+         "tide_pref": spot.get("tide") if spot.get("tide") in sw.TIDE["bands"] else None,
+         "tide_flow": spot.get("tide_flow") if spot.get("tide") in sw.TIDE["bands"] else None}
     return {k: v for k, v in d.items() if v is not None}
 
 
@@ -59,18 +70,27 @@ def model_blocks() -> list[dict]:
     return out
 
 
+def case(spot: dict, trains: list, wind: tuple, tide: tuple | None = None, sky: int | None = None) -> dict:
+    """One hour at one spot, with Python's score, and with the tide and the sky as to_data() hands them to the page."""
+    size, period, direction = sw.surf_of(trains, spot)
+    level, rising, swing = tide or (None, None, None)
+    hour = sw.Hour(time=datetime(2026, 11, 24, 10, tzinfo=timezone.utc), wave_h=1.0, wave_t=period, wave_dir=direction,
+                   wind_kn=wind[0], wind_dir=wind[1], gust_kn=wind[0], daylight=True, surf_h=round(size, 2),
+                   weather=sky, tide_level=level, tide_rising=rising, tide_range=swing)
+    score, state = sw.score_hour(hour, spot), sw.tide_of(hour)
+    return {"spot": spot["id"], "trains": [list(t) for t in trains], "wind": list(wind), "sf": hour.surf_h,
+            "wt": period, "wd": direction, "score": score, "kind": hour.wind_kind, "wc": -1 if sky is None else sky,
+            "tl": state[0] if state else None, "tf": "-" if not state else "r" if state[1] else "f"}
+
+
 def main() -> None:
-    cases = []
     spots = [SPOTS[i] for i in PICK] + [FAKE]
-    for spot, (trains, wind) in itertools.product(spots, zip(TRAIN_SETS * 2, itertools.cycle(WINDS))):
-        size, period, direction = sw.surf_of(trains, spot)
-        hour = sw.Hour(time=datetime(2026, 11, 24, 10, tzinfo=timezone.utc), wave_h=1.0, wave_t=period, wave_dir=direction,
-                       wind_kn=wind[0], wind_dir=wind[1], gust_kn=wind[0], daylight=True, surf_h=round(size, 2))
-        score = sw.score_hour(hour, spot)
-        cases.append({"spot": spot["id"], "trains": [list(t) for t in trains], "wind": list(wind), "sf": hour.surf_h,
-                      "wt": period, "wd": direction, "score": score, "kind": hour.wind_kind})
+    cases = [case(spot, trains, wind) for spot, (trains, wind) in itertools.product(spots, zip(TRAIN_SETS * 2, itertools.cycle(WINDS)))]
+    cases += [case(spot, trains, wind, tide=tide) for spot, (trains, wind), tide in itertools.product(LIKES, TIDE_DAYS, TIDES)]
+    cases += [case(spot, trains, wind, tide=tide, sky=sky)
+              for spot, (trains, wind), tide, sky in itertools.product([*spots, LIKES[0]], TIDE_DAYS[:2], (None, TIDES[8]), SKIES)]
     json.dump({"page": json.loads(sw.to_data(dict(CFG, spots=[]), {}, {}, datetime.now(timezone.utc))[len("window.SURF="):].rstrip().rstrip(";")),
-               "spots": {s["id"]: page_spot(s) for s in spots}, "cases": cases, "blocks": model_blocks()}, sys.stdout)
+               "spots": {s["id"]: page_spot(s) for s in spots + LIKES}, "cases": cases, "blocks": model_blocks()}, sys.stdout)
 
 
 if __name__ == "__main__":

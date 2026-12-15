@@ -78,6 +78,21 @@ PROFILES = {
         "ref_t": 12,
     },
 }
+# The tide, for a spot that says at which tide it works: "tide" in spots.json names one of the bands, "tide_flow"
+# ("rising" or "falling") the way the water has to run as well. A level is the share of the way from low water (0)
+# to high water (1), see tide_states(). The page and the app read this table. A first guess, like the spots' own
+# preferences, which come from surf guides: nothing here has been checked against real sessions.
+TIDE = {
+    "bands": {"low": [0.0, 0.35], "low-mid": [0.0, 0.6], "mid": [0.3, 0.7], "mid-high": [0.4, 1.0], "high": [0.65, 1.0]},
+    "inside": 0.5,       # points for an hour at the spot's tide; none when the water runs the other way
+    "outside": -1.5,     # points for an hour `fade` or more past the band's edge; nearer to it, that share of them
+    "fade": 0.35,
+    "min_range": 0.5,    # metres between low and high water under which the tide plays no part (Mediterranean, Black Sea)
+}
+TIDE_REACH = 7           # hours either side in which an hour's low and high water are looked for; a tide takes 12.4
+# Lightning. An hour with one of these WMO weather codes is never recommended, in the water or on a lift.
+THUNDER = {95, 96, 99}
+THUNDER_CAP = 2.0
 
 
 # --------------------------------------------------------------------------- helpers
@@ -240,10 +255,16 @@ def load_config(root: Path = ROOT) -> dict:
         spot.setdefault("bias_why", why.get(region, why.get(country, "")))      # one sentence on why, shown with the score
     # the same for the mountains ("ski_bias"): a small range is not the Alps
     bias, why = cfg.get("ski_bias", {}), cfg.get("ski_bias_why", {})
+    # Where the official avalanche bulletin of a resort's mountains is ("avalanche", by country or "CC/Region" like
+    # the points above): new snow sends people off the piste, and that is the page to read first. Nothing where
+    # no service publishes one.
+    bulletins = cfg.get("avalanche", {})
     for resort in cfg.get("resorts", []):
         country, region = resort.get("country", ""), f'{resort.get("country", "")}/{resort.get("region", "")}'
         resort.setdefault("bias", bias.get(region, bias.get(country, 0.0)))
         resort.setdefault("bias_why", why.get(region, why.get(country, "")))
+        if bulletins.get(region, bulletins.get(country)):
+            resort.setdefault("avalanche", bulletins.get(region, bulletins.get(country)))
     return cfg
 
 
@@ -269,6 +290,9 @@ class Hour:
     temp_c: float | None = None
     tide: float | None = None      # sea level in metres against mean sea level
     sst: float | None = None       # water temperature at the surface, in Celsius
+    tide_level: float | None = None    # where the hour stands in the tide: 0 at low water, 1 at high water (tide_states)
+    tide_rising: bool | None = None
+    tide_range: float | None = None    # metres between that low and that high water
 
 
 def fetch_marine(spot: dict, days: int) -> dict:
@@ -369,9 +393,33 @@ def surf_of(trains: list[tuple[float, float, float]], spot: dict | None = None) 
     return sum(x ** 1.6 for x in sizes) ** 0.625, trains[top][2], trains[top][1]
 
 
+def tide_states(levels: list[float | None]) -> list[tuple[float, bool, float] | None]:
+    """Where each hour of an hourly series of sea levels stands in the tide: (level, rising, range).
+
+    The level is 0 at low water and 1 at high water, measured between the lowest and the highest sea level within
+    TIDE_REACH hours either side, which always holds one of each; the range is the metres between the two. Rising
+    is whether the next hour stands higher. None for an hour without a level, on a sea that does not move, and at
+    the ends of the series, where less than a whole tide is in view.
+    """
+    out: list[tuple[float, bool, float] | None] = []
+    for i, v in enumerate(levels):
+        near = [x for x in levels[max(0, i - TIDE_REACH):i + TIDE_REACH + 1] if x is not None]
+        after = levels[i + 1] if i + 1 < len(levels) else None
+        before = levels[i - 1] if i else None
+        if v is None or len(near) < 2 * TIDE_REACH - 1 or max(near) == min(near) or (after is None and before is None):
+            out.append(None)
+            continue
+        lo, hi = min(near), max(near)
+        rising = after > v if after is not None else v > before        # the last hour of a series looks back
+        out.append((round((v - lo) / (hi - lo), 2), rising, round(hi - lo, 2)))
+    return out
+
+
 def merge(marine: dict, weather: dict, tide: dict | None = None, spot: dict | None = None) -> list[Hour]:
     m, w = marine["hourly"], weather["hourly"]
     levels = dict(zip(tide["hourly"]["time"], tide["hourly"].get("sea_level_height_msl") or [])) if tide else {}
+    # the state of the tide comes from the whole series here: the hours below can have gaps, and the page's are thinned
+    states = dict(zip(levels, tide_states(list(levels.values()))))
     water = dict(zip(tide["hourly"]["time"], tide["hourly"].get("sea_surface_temperature") or [])) if tide else {}
     water = dict(zip(tide["hourly"]["time"], tide["hourly"].get("sea_surface_temperature") or [])) if tide else {}
     wind_by_time = {t: i for i, t in enumerate(w["time"])}
@@ -399,6 +447,7 @@ def merge(marine: dict, weather: dict, tide: dict | None = None, spot: dict | No
         # direction from the finest model that agrees with the others on which train makes the surf
         direction = next((d for _, p, d in surfs if abs(p - period) <= 0.2 * period), surfs[0][2])
         ts = parse_utc(t)
+        level, rising, swing = states.get(t) or (None, None, None)
         hours.append(Hour(
             time=ts, wave_h=round(statistics.median(heights), 2), wave_t=period, wave_dir=direction,
             surf_h=round(statistics.median(x for x, _, _ in surfs), 2) if spot else None,
@@ -407,6 +456,7 @@ def merge(marine: dict, weather: dict, tide: dict | None = None, spot: dict | No
             daylight=any(a <= ts <= b for a, b in suns),
             wave_lo=min(heights), wave_hi=max(heights), n_models=len(models),
             weather=codes[j] if codes else None, temp_c=temps[j] if temps else None, tide=levels.get(t), sst=water.get(t),
+            tide_level=level, tide_rising=rising, tide_range=swing,
         ))
     return hours
 
@@ -433,6 +483,26 @@ def _home(pts: float, bias: float) -> float:
     if bias <= 0:
         return pts + bias
     return pts if pts >= HOME_UP_TO else min(pts + bias, HOME_UP_TO)
+
+
+def tide_of(hr: Hour) -> tuple[float, bool] | None:
+    """(level, rising) of an hour whose tide can count; None without a tide state and where the sea hardly moves."""
+    if hr.tide_level is None or hr.tide_range is None or hr.tide_range < TIDE["min_range"]:
+        return None
+    return hr.tide_level, bool(hr.tide_rising)
+
+
+def tide_points(hr: Hour, spot: dict) -> float:
+    """What the tide adds or takes at a spot that says at which tide it works; nothing anywhere else."""
+    band, state = TIDE["bands"].get(spot.get("tide")), tide_of(hr)
+    if not band or not state:
+        return 0.0
+    level, rising = state
+    away = max(band[0] - level, level - band[1])        # how far outside the band, as a share of the tide
+    if away > 0:
+        return round(TIDE["outside"] * min(1.0, away / TIDE["fade"]), 1)
+    flow = spot.get("tide_flow")
+    return 0.0 if flow in ("rising", "falling") and rising != (flow == "rising") else TIDE["inside"]
 
 
 def score_hour(hr: Hour, spot: dict) -> float:
@@ -466,6 +536,9 @@ def score_hour(hr: Hour, spot: dict) -> float:
     if s < 5:
         hr.wind_kind = "glassy"
 
+    # the tide, at a spot that says at which one it works
+    pts += tide_points(hr, spot)
+
     # home water: what this coast is judged by (config.json "bias"). It lifts the ceiling on short-period
     # surf with it, which is what such a coast mostly gets; a flat sea, mild surf, waves going the other way
     # and a sea out of control stay where they are.
@@ -483,6 +556,8 @@ def score_hour(hr: Hour, spot: dict) -> float:
         pts = min(pts, 5.0)                     # mild surf: just enough for the calendar, never rated higher
     if prof["too_big"] and h >= prof["too_big"]:
         pts = min(pts, 3.0)                     # out of control
+    if hr.weather in THUNDER:
+        pts = min(pts, THUNDER_CAP)             # lightning: nobody belongs in the water
 
     return round(max(0.0, min(10.0, pts)), 1)
 
@@ -597,6 +672,17 @@ def ics_dt(iso: str) -> str:
     return datetime.fromisoformat(iso).astimezone(UTC).strftime("%Y%m%dT%H%M%SZ")
 
 
+def alarm_at(start: str, tz, at: str | None) -> datetime | None:
+    """When a window's reminder goes off: at `at` ("06:00") on its day by the place's own clock, and an hour
+    before it starts when that leaves less than an hour. None when `calendar_alarm` is switched off."""
+    if not at:
+        return None
+    begin = datetime.fromisoformat(start).astimezone(tz)
+    hour, minute = (int(x) for x in at.split(":"))
+    wake = begin.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    return min(wake, begin - timedelta(hours=1)).astimezone(UTC)
+
+
 def cal_scores(cfg: dict) -> list[float]:
     """The scores a calendar can be subscribed from: `min_score`, then the stricter `calendar_scores`."""
     return [cfg["min_score"]] + sorted({n for n in cfg.get("calendar_scores", []) if n > cfg["min_score"]})
@@ -612,13 +698,20 @@ def write_strict_feeds(cal: Path, item: dict, hours: list, find, cfg: dict, now:
               if w.start < horizon and w.end > now.isoformat()]
         (cal / f"{n:g}").mkdir(parents=True, exist_ok=True)
         (cal / f"{n:g}" / f"{item['id']}.ics").write_text(
-            to_ics(ws, now, f"{name} ({n:g}/10 and up)", item.get("tz", "Europe/Amsterdam"), site),
+            to_ics(ws, now, f"{name} ({n:g}/10 and up)", item.get("tz", "Europe/Amsterdam"), site,
+                   cfg.get("calendar_alarm")),
             encoding="utf-8", newline="")
 
 
 def to_ics(windows: list[Window], now: datetime, name: str = "Fish Forecast",
-           tz: str = "Europe/Amsterdam", site: str = "") -> str:
-    """site: the forecast page; each event links to its spot there (in the notes, which Google shows, and as URL)."""
+           tz: str = "Europe/Amsterdam", site: str = "", alarm: str | None = None,
+           zones: dict[str, str] | None = None) -> str:
+    """site: the forecast page; each event links to its spot there (in the notes, which Google shows, and as URL).
+
+    alarm: `calendar_alarm`, the hour of the morning a reminder is set for in every event, so the calendar itself
+    tells its reader on the day of a window. It is written as a moment in UTC: a time before the start would be
+    the middle of the night for a window at first light. zones: the time zone per place, for a feed with places
+    in more than one (surf.ics); the others are in `tz`."""
     stamp = now.strftime("%Y%m%dT%H%M%SZ")
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TutubanaS//surf-windows//EN",
              "CALSCALE:GREGORIAN", "METHOD:PUBLISH", f"X-WR-CALNAME:{ics_escape(name)}",
@@ -633,7 +726,12 @@ def to_ics(windows: list[Window], now: datetime, name: str = "Fish Forecast",
                   f"DESCRIPTION:{ics_escape(desc)}",
                   *([f"URL:{link}"] if link else []),
                   f"LOCATION:{ics_escape(w.spot_name)}",
-                  "TRANSP:TRANSPARENT", "END:VEVENT"]
+                  "TRANSP:TRANSPARENT"]
+        ring = alarm_at(w.start, zone((zones or {}).get(w.spot_id, tz)), alarm)
+        if ring:
+            lines += ["BEGIN:VALARM", "ACTION:DISPLAY", f"DESCRIPTION:{ics_escape(w.summary)}",
+                      f"TRIGGER;VALUE=DATE-TIME:{ring:%Y%m%dT%H%M%SZ}", "END:VALARM"]
+        lines.append("END:VEVENT")
     lines.append("END:VCALENDAR")
     return "\r\n".join(ics_fold(l) for l in lines) + "\r\n"
 
@@ -711,6 +809,8 @@ def to_data(cfg: dict, spot_hours: dict[str, tuple[dict, list[Hour]]],
             "rt": coast_table(spot),                         # reach by direction, when it comes from the coastline
             "webcam": spot.get("webcam"), "notes": spot.get("notes"),
             "cam": spot.get("cam"),                          # a player that may be shown inside the page
+            "tide_pref": spot.get("tide") if spot.get("tide") in TIDE["bands"] else None,    # the tide it works at, if it says
+            "tide_flow": spot.get("tide_flow") if spot.get("tide") in TIDE["bands"] else None,
             "t0": int(t0.timestamp()), "t": None if offsets == list(range(len(hours))) else offsets,
             "score": [h.score for h in hours],
             "sf": [h.surf_h for h in hours],                 # size of the surf at the beach
@@ -732,6 +832,13 @@ def to_data(cfg: dict, spot_hours: dict[str, tuple[dict, list[Hour]]],
             d["tc"] = [None if h.temp_c is None else round(h.temp_c) for h in hours]
         if any(h.tide is not None for h in hours):
             d["tide"] = [None if h.tide is None else round(h.tide, 2) for h in hours]
+        # Where each hour stands in the tide (0 low water, 1 high water) and which way it runs. The page and the app
+        # score with these and cannot work them out themselves: their hours are thinned. Unknown (null, "-") also
+        # where the sea hardly moves, so nobody else has to ask for the range.
+        states = [tide_of(h) for h in hours]
+        if any(states):
+            d["tl"] = [None if st is None else st[0] for st in states]
+            d["tf"] = "".join("-" if st is None else "r" if st[1] else "f" for st in states)
         if any(h.sst is not None for h in hours):
             d["sst"] = [None if h.sst is None else round(h.sst, 1) for h in hours]
         spots.append({k: v for k, v in d.items() if v is not None})
@@ -745,6 +852,7 @@ def to_data(cfg: dict, spot_hours: dict[str, tuple[dict, list[Hour]]],
         "min_window_hours": cfg["min_window_hours"], "past_days": cfg.get("past_days", 0),
         "defaults": cfg.get("calendar_spots") or [], "feed_base": cfg.get("feed_base", ""),
         "cal_scores": cal_scores(cfg), "home_up_to": HOME_UP_TO,
+        "cal_alarm": cfg.get("calendar_alarm") or None,      # when the events' reminder goes off; the pop-up says so
         "countries": COUNTRIES,
         # the whole scoring table goes to the page: it scores a single wave model itself when the reader picks one
         "profiles": {name: {**{k: p.get(k) for k in ("flat", "mild", "best", "too_big", "chop_t", "chop_h", "swell_t", "ref_t")},
@@ -752,6 +860,8 @@ def to_data(cfg: dict, spot_hours: dict[str, tuple[dict, list[Hour]]],
                      for name, p in PROFILES.items()},
         # how to read a model's wave trains, for the same reason (see trains_of)
         "trains": {"mean_models": sorted(MEAN_PERIOD_MODELS), "to_peak": MEAN_TO_PEAK},
+        # and the rules that are not about the waves: the thunderstorm ceiling and the tide table
+        "rules": {"thunder": sorted(THUNDER), "thunder_cap": THUNDER_CAP, "tide": TIDE},
         "spots": spots,
     }
     return "window.SURF=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
@@ -902,6 +1012,8 @@ def score_ski(h: SkiHour, resort: dict | None = None) -> float:
         pts = min(pts, 1.0)
     elif h.gust_kmh >= SKI["gust_hold"]:
         pts = min(pts, 3.0)                     # the upper lifts are on hold
+    if h.weather in THUNDER:
+        pts = min(pts, THUNDER_CAP)             # lightning: the lifts stop
     h.kind = ("rain" if h.rain_mm >= 0.2 else "storm" if h.gust_kmh >= SKI["gust_hold"] or h.wind_kmh >= 45
               else "thin" if thin else "powder" if h.fresh_cm >= SKI["powder"] and sky != "fog" else sky)
     return round(max(0.0, min(10.0, pts)), 1)
@@ -987,6 +1099,7 @@ def to_ski_data(cfg: dict, resort_hours: dict[str, tuple[dict, list[SkiHour]]], 
             "bias": r.get("bias", 0), "bias_why": r.get("bias_why") or None,     # home mountain, and why
             "lat": r["lat"], "lon": r["lon"], "base": r["base"], "top": r["top"], "elev": r["elev"],
             "notes": r.get("notes"), "webcam": r.get("webcam"), "cam": r.get("cam"),
+            "avalanche": r.get("avalanche"),                 # the region's official avalanche bulletin, where there is one
             "t0": int(t0.timestamp()), "t": None if offsets == list(range(len(hours))) else offsets,
             "score": [h.score for h in hours],
             "sf": [round(x, 1) for x in snow], "rn": [round(x, 1) for x in rain],
@@ -1010,11 +1123,12 @@ def to_ski_data(cfg: dict, resort_hours: dict[str, tuple[dict, list[SkiHour]]], 
     out = [d for d in (fresh.get(rid) or (previous or {}).get(rid) for rid in wanted) if d]
     rules = {k: ([[None if lim == INF else lim, pts] for lim, pts in v] if isinstance(v, list) else v)
              for k, v in SKI.items()}
+    rules.update(thunder=sorted(THUNDER), thunder_cap=THUNDER_CAP)
     data = {
         "generated": int(now.timestamp()), "min_score": cfg["min_score"], "forecast_days": cfg["forecast_days"],
         "min_window_hours": cfg["min_window_hours"], "past_days": cfg.get("past_days", 0),
         "defaults": [], "feed_base": cfg.get("feed_base", ""), "countries": SKI_COUNTRIES,
-        "cal_scores": cal_scores(cfg), "home_up_to": HOME_UP_TO,
+        "cal_scores": cal_scores(cfg), "home_up_to": HOME_UP_TO, "cal_alarm": cfg.get("calendar_alarm") or None,
         "lifts": list(LIFTS), "rules": rules, "spots": out,
     }
     return "window.SKI=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
@@ -1029,8 +1143,80 @@ def _read_previous(path: Path, prefix: str) -> dict[str, dict]:
         return {}
 
 
+TODAY_DAYS = 8      # the local days in docs/today.json, today first
+
+
+def hour_says(h) -> str:
+    """One hour in the words of a calendar summary: '1.3m 8s NW, 6kn ESE', or '25 cm new snow, sunny, -6°C'."""
+    if isinstance(h, SkiHour):
+        return ", ".join(p.strip() for p in ski_conditions(h).split("·"))
+    return f"{h.wave_h:.1f}m {h.wave_t:.0f}s {compass(h.wave_dir)}, {h.wind_kn:.0f}kn {compass(h.wind_dir)}"
+
+
+def today_days(item: dict, hours: list, windows: list[Window], now: datetime) -> list[dict]:
+    """The coming days of one place for docs/today.json, by the place's own clock: the best daylight (or lift)
+    hour of each day, its first window, and the conditions in a few words."""
+    tz = spot_zone(item)
+    best: dict = {}
+    for h in hours:
+        if h.lifts if isinstance(h, SkiHour) else h.daylight:
+            d = h.time.astimezone(tz).date()
+            if d not in best or h.score > best[d].score:
+                best[d] = h
+    first: dict = {}
+    for w in sorted(windows, key=lambda w: w.start):
+        first.setdefault(datetime.fromisoformat(w.start).astimezone(tz).date(), w)
+    epoch = lambda iso: int(datetime.fromisoformat(iso).timestamp())  # noqa: E731
+    days = []
+    for i in range(TODAY_DAYS):
+        d = now.astimezone(tz).date() + timedelta(days=i)
+        h, w = best.get(d), first.get(d)
+        day = {"d": d.isoformat(), "best": h.score if h else None, "at": int(h.time.timestamp()) if h else None}
+        if w:
+            day["win"] = [epoch(w.start), epoch(w.end), w.best]
+        if w or h:
+            day["say"] = conditions(w) if w else hour_says(h)
+        days.append(day)
+    return days
+
+
+def write_today(out_dir: Path, cfg: dict, now: datetime, world: str, got: dict[str, tuple[dict, list]],
+                windows: dict[str, list[Window]]) -> None:
+    """docs/today.json: the next days of every place, small enough for the iPhone app's widget.
+
+    Both sides share the file and run one after the other, so each rewrites its own places and keeps the other
+    side's as they were. That also holds when the surf side gave up and only the ski side writes. A place that
+    could not be fetched keeps its entry for as long as it still has days from today on."""
+    path = out_dir / "docs" / "today.json"
+    try:
+        old = {(p["world"], p["id"]): p for p in json.loads(path.read_text(encoding="utf-8"))["places"]}
+    except Exception:
+        old = {}
+    places = []
+    for side, items in (("surf", cfg["spots"]), ("ski", cfg.get("resorts", []))):
+        for item in items:
+            if not item.get("enabled", True):
+                continue
+            if side == world and item["id"] in got:
+                place = {"id": item["id"], "name": item["name"], "world": side, "country": item.get("country", ""),
+                         "tz": item.get("tz", "Europe/Amsterdam"),
+                         "days": today_days(item, got[item["id"]][1], windows.get(item["id"], []), now)}
+            else:
+                place = old.get((side, item["id"]))
+                if place:
+                    today = now.astimezone(zone(place["tz"])).date().isoformat()
+                    place = dict(place, days=[d for d in place["days"] if d["d"] >= today])
+                if not place or not place["days"]:
+                    continue
+            places.append(place)
+    data = {"generated": int(now.timestamp()), "min_score": cfg["min_score"],
+            "defaults": {"surf": cfg.get("calendar_spots") or [], "ski": []}, "places": places}
+    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
 def run_ski(cfg: dict, now: datetime, fetch=fetch_resort, out_dir: Path = ROOT) -> dict[str, list[Window]]:
-    """Fetch every ski resort, write its feed docs/cal/<id>.ics and docs/ski.js. Never stops the surf side."""
+    """Fetch every ski resort, write its feed docs/cal/<id>.ics, docs/ski.js and its part of docs/today.json.
+    Never stops the surf side."""
     global PAST_DAYS
     PAST_DAYS = cfg.get("past_days", 0)
     resorts = [r for r in cfg.get("resorts", []) if r.get("enabled", True)]
@@ -1056,12 +1242,13 @@ def run_ski(cfg: dict, now: datetime, fetch=fetch_resort, out_dir: Path = ROOT) 
     site = cfg.get("feed_base", "")
     for rid, (r, _) in resort_hours.items():
         near = [w for w in by_resort[rid] if w.start < horizon and w.end > now.isoformat()]
-        (cal / f"{rid}.ics").write_text(to_ics(near, now, f"Ski: {r['name']}", r["tz"], site),
+        (cal / f"{rid}.ics").write_text(to_ics(near, now, f"Ski: {r['name']}", r["tz"], site, cfg.get("calendar_alarm")),
                                         encoding="utf-8", newline="")
         write_strict_feeds(cal, r, resort_hours[rid][1], find_ski_windows, cfg, now, f"Ski: {r['name']}", site)
     path = out_dir / "docs" / "ski.js"
     path.write_text(to_ski_data(cfg, resort_hours, by_resort, now, _read_previous(path, "window.SKI=")),
                     encoding="utf-8")
+    write_today(out_dir, cfg, now, "ski", resort_hours, by_resort)
     return by_resort
 
 
@@ -1152,11 +1339,14 @@ def run(cfg: dict, now: datetime, fetch=fetch_spot, out_dir: Path = ROOT) -> lis
     hist_path.write_text(json.dumps([asdict(w) for w in windows], indent=1, ensure_ascii=False) + "\n",
                          encoding="utf-8")
     site = cfg.get("feed_base", "")
-    (docs / "surf.ics").write_text(to_ics(windows, now, site=site), encoding="utf-8", newline="")
+    alarm = cfg.get("calendar_alarm")
+    zones = {s["id"]: s.get("tz", "Europe/Amsterdam") for s in cfg["spots"]}       # surf.ics can hold more than one
+    (docs / "surf.ics").write_text(to_ics(windows, now, site=site, alarm=alarm, zones=zones),
+                                   encoding="utf-8", newline="")
     for sid, (spot, _) in spot_hours.items():
         feed = [w for w in windows if w.spot_id == sid] if sid in cal_ids else near[sid]
         (cal / f"{sid}.ics").write_text(
-            to_ics(feed, now, f"Surf: {spot['name']}", spot.get("tz", "Europe/Amsterdam"), site),
+            to_ics(feed, now, f"Surf: {spot['name']}", spot.get("tz", "Europe/Amsterdam"), site, alarm),
             encoding="utf-8", newline="")
         write_strict_feeds(cal, spot, spot_hours[sid][1], find_windows, cfg, now, f"Surf: {spot['name']}", site)
     known = {s["id"] for s in spots} | {r["id"] for r in cfg.get("resorts", []) if r.get("enabled", True)}
@@ -1173,6 +1363,7 @@ def run(cfg: dict, now: datetime, fetch=fetch_spot, out_dir: Path = ROOT) -> lis
     data_path = docs / "data.js"
     data_path.write_text(to_data(cfg, spot_hours, by_spot, now, _read_previous(data_path, "window.SURF=")),
                          encoding="utf-8")
+    write_today(out_dir, cfg, now, "surf", spot_hours, by_spot)
     print(f"{sum(map(len, by_spot.values()))} window(s) at {len(fresh)} of {len(spots)} spots; "
           f"{len(windows)} in the main feed.")
     return windows

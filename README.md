@@ -5,7 +5,7 @@ Finds surfable windows at wave-surfing spots, and good days at ski resorts, for 
 - **Spots:** 117 in the Netherlands, Portugal, Morocco and Türkiye (edit `spots.json`). Coordinates and beach orientation are approximate; fix a spot there if it looks off.
 - **Data:** [Open-Meteo](https://open-meteo.com) Marine API (waves, tide, water temperature) and Forecast API (wind, weather, sunrise/sunset). Free, no API key needed. Wave height is the median of five wave models (DWD EWAM and GWAM, Météo-France, NOAA GFS-Wave, ECMWF), because a single model can be far off this close to the coast.
 - **Ski resorts:** 63 in Türkiye, Austria, Switzerland, France, Italy, Germany, Romania and Bulgaria (edit `resorts.json`). The page has a **Surf / Ski & snowboard** switch at the top.
-- **Output:** `docs/index.html` + `docs/data.js` (forecast page), `docs/ski.js` (the ski side of the page), `docs/cal/<id>.ics` (one calendar per spot and per resort), `docs/surf.ics` (one calendar for your own spots), `FORECAST.md` (plain table for your own spots), `data/windows.json` (history of what was forecast for them)
+- **Output:** `docs/index.html` + `docs/data.js` (forecast page), `docs/ski.js` (the ski side of the page), `docs/today.json` (the next 8 days of every place in a few words, for the iPhone app's widget), `docs/cal/<id>.ics` (one calendar per spot and per resort), `docs/surf.ics` (one calendar for your own spots), `FORECAST.md` (plain table for your own spots), `data/windows.json` (history of what was forecast for them)
 
 👉 **[Current forecast](https://tutubanas.github.io/surf-calendar-plugin/)** (needs GitHub Pages on `main` / `docs`) · [plain table](FORECAST.md)
 
@@ -34,6 +34,8 @@ https://tutubanas.github.io/surf-calendar-plugin/surf.ics
 
 Google Calendar → *Other calendars* → **+** → *From URL*. Apple Calendar: *File → New Calendar Subscription*.
 
+Every event carries a reminder, so the calendar itself tells you on the morning of a window: at 06:00 on the spot's own clock, or an hour before the window when it starts before 07:00 (`calendar_alarm` in `config.json`; `null` leaves the reminders out). iPhone and Mac take reminders out of a subscribed calendar unless you switch off **Remove Alarms** for that calendar.
+
 Google re-reads subscribed feeds on its own schedule (usually every 8–24 h), so the feed in the repo is always fresher than your calendar. Check the forecast page before a session.
 
 ## How it scores (0–10)
@@ -61,6 +63,10 @@ A spot can still say more than the coastline knows: `swell_from` or `good_swell_
 
 A **window** is 2+ consecutive daylight hours scoring ≥ `min_score` (default 5). The page shows windows for all 14 days; calendars only get those starting within `calendar_days` (7), because beyond a week only two or three coarse models are left. Events are labelled 🔥 ≥8, 👍 ≥6.5, 🤏 otherwise, and the description lists every hour plus a confidence note (forecasts beyond about 3 days are rough, and confidence drops when the wave models disagree).
 
+**Tide.** Some spots only work at a certain tide, and no wave model knows which. A spot in `spots.json` can say so: `"tide"` is `low`, `low-mid`, `mid`, `mid-high` or `high`, and `"tide_flow"` (`rising` or `falling`) adds the way the water has to run. Every hour is placed between low water (0) and high water (1): its sea level between the lowest and the highest one within seven hours either side, from Open-Meteo. An hour at the spot's tide gets half a point (none when the water runs the other way). An hour outside it loses points, more the further the tide is from what the spot likes, up to one and a half when it is a third of the tide or more away (`TIDE` in `surfwindows.py`). A good day stays a good day at any tide; a modest one is cut down to the hours when the tide is right. The tide plays no part at a spot that names none, on a sea with less than half a metre between low and high water (the Mediterranean, the Black Sea), and beyond the ten days or so the sea level forecast reaches. The preferences are estimates taken from surf guides and the points are a first guess: if a spot works at another tide than it says, [open an issue](https://github.com/TutubanaS/surf-calendar-plugin/issues/new/choose).
+
+**Thunderstorms.** An hour with a thunderstorm in the forecast scores 2 at most, however good the waves are, so it never becomes a window. Lightning is a reason to stay out of the water.
+
 **Home water.** Scheveningen will never be Portugal, and a day that is good for the North Sea should read as good there. `bias` in `config.json` adds points to the modest hours of a country (`"NL": 1.0`) or of one region of it (`"NL/Zeeland"`, which wins); a spot in `spots.json` can carry its own `bias`. They are help for a modest day: an hour that reaches 5 by itself is a good one already and gets nothing, and a lifted hour stops at 5. The points also lift the ceiling on short-period surf, which is what such a coast mostly gets; a flat sea, mild surf and waves going the other way stay what they are. `bias_why` holds a sentence on why, shown with the score. The values are first guesses: if a score was not what the day was like, [open an issue](https://github.com/TutubanaS/surf-calendar-plugin/issues/new/choose) with what it was really like.
 
 ## Ski and snowboard
@@ -69,8 +75,9 @@ Each resort in `resorts.json` has a point in the ski area, its bottom and top li
 
 - **Snow or rain** is worked out from that temperature, not taken from the model, whose smoothed mountains sit hundreds of metres too low: all snow at 0.5 °C and below, all rain from 2.5 °C, 1 cm of snow per mm of water when it is −5 °C or colder, 0.8 cm otherwise.
 - **Snow on the ground** is the larger of the model's snow depth and 60 % of the snow that fell at the resort's height over the last week. It is an estimate, not the resort's snow report: runs on machine-made snow can be open while it shows next to nothing.
-- **Score** per lift hour (09:00 to 16:00): new snow over 24 h (up to +4, 10 cm+ is a powder day), snow on the ground (up to +2), sky (sun +2, fog −1.5), wind (light +1.5, 45 km/h+ −2.5) and temperature (−12 to −2 °C +1, bitter cold −1.5). Vetoes: under 10 cm on the ground → at most 3.5, rain → at most 3, gusts of 70 km/h+ (upper lifts stop) → at most 3, 90 km/h+ → at most 1. A sunny day on a good base lands around 6, a powder day with sun 9 to 10. These are first guesses, not tuned on real days yet.
+- **Score** per lift hour (09:00 to 16:00): new snow over 24 h (up to +4, 10 cm+ is a powder day), snow on the ground (up to +2), sky (sun +2, fog −1.5), wind (light +1.5, 45 km/h+ −2.5) and temperature (−12 to −2 °C +1, bitter cold −1.5). Vetoes: under 10 cm on the ground → at most 3.5, rain → at most 3, gusts of 70 km/h+ (upper lifts stop) → at most 3, 90 km/h+ → at most 1, a thunderstorm → at most 2. A sunny day on a good base lands around 6, a powder day with sun 9 to 10. These are first guesses, not tuned on real days yet.
 - A **good stretch** is 2+ lift hours in a row at `min_score` or more; it goes into that resort's feed, `cal/<resort-id>.ics`, if it starts within `calendar_days`. There is no combined ski feed.
+- **Avalanche bulletin.** The score is about the pistes. A day of new snow is also the day people leave them, so each resort's page links the official avalanche bulletin of its region (`avalanche` in `config.json`, by country or `"CC/Region"`; a resort in `resorts.json` can carry its own): SLF for Switzerland, the warning services of Tirol, Salzburg, Styria and Vorarlberg, Météo-France, AINEVA, the Euregio bulletin for South Tyrol and Trentino, Lawinenwarndienst Bayern and Romania's ANM. Türkiye, Bulgaria and the German low ranges have no link: no service publishes a current bulletin there.
 
 ## Looking back
 
@@ -88,6 +95,8 @@ It reads `docs/data.js`, `docs/ski.js` and the gear rules in `docs/design/` stra
 
 Open `ios/FishForecast.xcodeproj` in Xcode 26 or newer, pick a simulator or your connected iPhone, and press Run. For a real device, choose your team under Signing & Capabilities first, or put `DEVELOPMENT_TEAM = <your team id>` in `ios/Config/Local.xcconfig`. A fork should also change the owner in `ios/FishForecast/Data/ForecastService.swift`, or the app keeps reading this repository's forecast.
 
+The app has no account, no analytics and no ads, and what you do in it stays on the phone. [`docs/privacy.html`](https://tutubanas.github.io/surf-calendar-plugin/privacy.html) says so in full.
+
 ## Run locally
 
 ```bash
@@ -103,5 +112,4 @@ Open `docs/index.html` in a browser to see the page; it reads `docs/data.js` fro
 ## Ideas
 
 - Log actual conditions (webcam, own sessions) next to `data/windows.json` and tune the thresholds from that
-- Tide (Scheveningen is often better around mid–high)
 - Telegram push for 🔥 windows

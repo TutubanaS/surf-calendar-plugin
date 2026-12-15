@@ -35,7 +35,7 @@ for (const c of data.cases) {
   const s = data.spots[c.spot], r = page.surfOf(c.trains, s);
   if (Math.abs(r.sf - c.sf) > 0.011) fail('size', r.sf, c.sf, c);
   if (r.wt !== c.wt || r.wd !== c.wd) fail('dominant train', [r.wt, r.wd], [c.wt, c.wd], c);
-  const got = page.scoreHour({sf: c.sf, wt: c.wt, wd: c.wd, wsx: c.wind[0], wdir: c.wind[1]}, s);
+  const got = page.scoreHour({sf: c.sf, wt: c.wt, wd: c.wd, wsx: c.wind[0], wdir: c.wind[1], tl: c.tl, tf: c.tf, wc: c.wc}, s);
   if (Math.abs(got.score - c.score) > 0.05) fail('score', got.score, c.score, c);
   if (got.kind !== c.kind) fail('wind kind', got.kind, c.kind, c);
 }
@@ -45,5 +45,6 @@ for (const b of data.blocks) {
   const same = got.length === b.trains.length && got.every((t, i) => t.every((v, j) => Math.abs(v - b.trains[i][j]) < 1e-9));
   if (!same) fail('trains', got, b.trains, b.model);
 }
-console.log(`${data.cases.length} scoring cases and ${data.blocks.length} model blocks: ${bad ? bad + ' MISMATCHES' : 'the page agrees with surfwindows.py'}`);
+const tides = data.cases.filter(c => c.tl != null && data.spots[c.spot].tide_pref).length, storms = data.cases.filter(c => data.page.rules.thunder.includes(c.wc)).length;
+console.log(`${data.cases.length} scoring cases (${tides} with a tide that counts, ${storms} in a thunderstorm) and ${data.blocks.length} model blocks: ${bad ? bad + ' MISMATCHES' : 'the page agrees with surfwindows.py'}`);
 process.exit(bad ? 1 : 0);

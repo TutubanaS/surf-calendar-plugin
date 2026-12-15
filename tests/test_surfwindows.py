@@ -1,4 +1,5 @@
 import json
+import math
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -34,7 +35,7 @@ def test_home_water_lifts_a_coast_without_sending_anyone_to_a_flat_sea():
     assert HOME["scheveningen"] == cfg["bias"]["NL"] > 0 and HOME["ribeira-dilhas"] == 0
     # every spot says why in every language the app speaks, also the ones that get nothing
     for spot in cfg["spots"] + cfg["resorts"]:
-        assert set(spot["bias_why"]) == {"en", "tr", "nl", "pt", "es", "de", "fr"} and all(spot["bias_why"].values()), spot["id"]
+        assert set(spot["bias_why"]) == {"en", "tr", "nl", "pt", "es", "de", "fr", "ar"} and all(spot["bias_why"].values()), spot["id"]
         assert spot["name"] in spot["bias_why"]["en"]
     home = spots["scheveningen"]
     # the Nov 2026 miss again (0.9 m at 5 s, flat at the beach): rated a little higher at home, still far from the calendar
@@ -152,6 +153,8 @@ def test_spots_file_is_valid():
         assert s.get("webcam", "https://").startswith("https://"), s["id"]
         if "cam" in s:                         # a player the page can show itself; the webcam link stays next to it
             assert s["cam"].startswith("https://") and "webcam" in s, s["id"]
+        # the tide a spot works at, and the way the water has to run: optional, and only these words
+        assert s.get("tide", "all") in {*sw.TIDE["bands"], "all"} and s.get("tide_flow", "rising") in ("rising", "falling"), s["id"]
         if "coast" in s:                       # from coast.json: reach for swell from 0, 10, ... 350 degrees
             assert len(s["coast"]["reach"]) == 36 and all(0 <= v <= 1 for v in s["coast"]["reach"]), s["id"]
             assert len(s["coast"]["window"]) == 2 and 0 <= s["coast"]["from"] < 360, s["id"]
@@ -355,6 +358,127 @@ def test_merge_uses_median_of_models():
     assert (b.wave_h, b.n_models, b.wave_dir) == (1.0, 2, 320)   # ewam has run out
     assert b.wave_t == 4.5
     assert a.weather is None and a.tide is None      # weather and tide are optional
+
+
+# --------------------------------------------------------------------------- the tide and the sky
+
+BEACH = {k: v for k, v in SCHEV.items() if k not in ("tide", "tide_flow")}      # Scheveningen without a tide of its own:
+                                                                                # these tests give it the one they are about
+
+
+def sine_tide(n, metres=0.9):
+    """Hourly sea levels of a 12.4-hour tide: low water at hour 0, high water at 6.2, 18.6 and exactly at hour 31."""
+    return [-metres * math.cos(2 * math.pi * i / 12.4) for i in range(n)]
+
+
+def at_tide(level, rising=True, swing=1.8, h=1.3):
+    """A decent hour at Scheveningen (6.5 by itself: 1.3 m at 8 s, a 10 kn cross wind) at some state of the tide."""
+    hour = hr(h, 8, 310, 10, 200)
+    hour.tide_level, hour.tide_rising, hour.tide_range = level, rising, swing
+    return hour
+
+
+def test_merge_reads_where_each_hour_stands_in_the_tide():
+    n = 48
+    times = [f"2026-11-{24 + i // 24}T{i % 24:02d}:00" for i in range(n)]
+    marine = {"hourly": {"time": times, "wave_height": [1.2] * n, "wave_direction": [300] * n, "wave_peak_period": [8] * n}}
+    weather = {"hourly": {"time": times, "wind_speed_10m": [5] * n, "wind_direction_10m": [100] * n, "wind_gusts_10m": [8] * n},
+               "daily": {"sunrise": ["2026-11-24T07:20", "2026-11-25T07:20"], "sunset": ["2026-11-24T15:40", "2026-11-25T15:40"]}}
+    tide = {"hourly": {"time": times[:44], "sea_level_height_msl": sine_tide(44)}}       # the tide model stops before the waves do
+    hours = sw.merge(marine, weather, tide, SCHEV)
+    low, high = hours[25], hours[31]                    # low water at 24.8 hours, high water at 31
+    assert (low.tide_level, low.tide_rising) == (0.0, True) and (high.tide_level, high.tide_rising) == (1.0, False)
+    between = [h.tide_level for h in hours[25:32]]
+    assert all(h.tide_rising for h in hours[25:31]) and between == sorted(between) and 0.4 < hours[28].tide_level < 0.6
+    assert not hours[24].tide_rising and not hours[32].tide_rising          # still going out before, going out again after
+    assert all(h.tide_range == pytest.approx(1.8, abs=0.05) for h in hours[5:39])      # 0.9 m either side of the mean
+    # no state where less than a whole tide is in view (the ends of the series) and where there is no tide at all
+    assert hours[0].tide == pytest.approx(-0.9) and hours[0].tide_level is None and hours[40].tide_level is None
+    assert hours[45].tide is None and (hours[45].tide_level, hours[45].tide_rising, hours[45].tide_range) == (None, None, None)
+    assert sw.tide_states([0.3] * 30) == [None] * 30    # a sea that does not move has no low and no high water
+
+
+def test_the_tide_counts_at_a_spot_that_says_which_one_it_likes():
+    T = sw.TIDE
+    likes_low = dict(BEACH, tide="low")
+    base = sw.score_hour(at_tide(None, None, None), likes_low)          # an hour without a tide state: no part
+    assert base == sw.score_hour(hr(1.3, 8, 310, 10, 200), BEACH) == 6.5
+    low, high = sw.score_hour(at_tide(0.0), likes_low), sw.score_hour(at_tide(1.0), likes_low)
+    assert low == base + T["inside"] == 7.0 and high == base + T["outside"] == 5.0
+    assert sw.score_hour(at_tide(0.35), likes_low) == low               # the band's own edge is still inside
+    assert sw.score_hour(at_tide(0.42), likes_low) == pytest.approx(base - 0.3)    # a fifth of the way out: a fifth of the points
+    assert sw.score_hour(at_tide(0.7), likes_low) == sw.score_hour(at_tide(0.9), likes_low) == high    # no further than that
+    for name, (lo, hi) in T["bands"].items():           # every band rewards its own middle and nothing else
+        spot = dict(BEACH, tide=name)
+        assert sw.score_hour(at_tide((lo + hi) / 2), spot) == low, name
+        assert all(sw.score_hour(at_tide(x), spot) < base for x in (0.0, 1.0) if not lo <= x <= hi), name
+    # no part: a sea that hardly moves (the Mediterranean, the Black Sea), and a spot that names no tide
+    assert sw.score_hour(at_tide(1.0, swing=0.2), likes_low) == base and T["min_range"] == 0.5
+    assert sw.score_hour(at_tide(1.0, swing=0.5), likes_low) == high
+    for plain in (dict(BEACH, tide="all"), BEACH):
+        assert sw.score_hour(at_tide(0.0), plain) == sw.score_hour(at_tide(1.0), plain) == base
+    # a spot can also say which way the water has to run: at the right height the wrong way earns nothing
+    incoming = dict(BEACH, tide="mid", tide_flow="rising")
+    assert sw.score_hour(at_tide(0.5, rising=True), incoming) == base + T["inside"]
+    assert sw.score_hour(at_tide(0.5, rising=False), incoming) == base
+    assert sw.score_hour(at_tide(0.5, rising=False), dict(incoming, tide_flow="falling")) == base + T["inside"]
+    assert sw.score_hour(at_tide(0.5, rising=False), dict(BEACH, tide="mid")) == base + T["inside"]
+    assert sw.score_hour(at_tide(1.0, rising=True), incoming) == sw.score_hour(at_tide(1.0, rising=False), incoming) < base
+    # the right tide does not make waves: a flat sea stays flat
+    assert sw.score_hour(at_tide(0.0, h=0.45), likes_low) <= 1
+    # the points go in before home water: a modest hour (4.5 by itself) is lifted from where the tide left it
+    home = dict(likes_low, bias=1.0)
+    assert sw.score_hour(at_tide(None, None, None, h=0.6), likes_low) == 4.5
+    assert sw.score_hour(at_tide(0.0, h=0.6), home) == sw.HOME_UP_TO and sw.score_hour(at_tide(1.0, h=0.6), home) == 4.0
+
+
+def test_a_thunderstorm_is_never_recommended():
+    def surf(code, h=1.3):
+        hour = hr(h, 8, 310, 6, 110)
+        hour.weather = code
+        return sw.score_hour(hour, SCHEV)
+    assert surf(None) == surf(3) >= 8                    # the real day of the test above, under any other sky
+    assert surf(95) == surf(96) == surf(99) == sw.THUNDER_CAP == 2
+    assert surf(95, h=0.45) <= 1                         # a ceiling, not a score: a flat sea stays flat
+    # on the mountain the lifts stop in lightning, powder or not
+    assert sw.score_ski(ski(fresh=25, weather=3)) == sw.score_ski(ski(fresh=25)) >= 9
+    assert sw.score_ski(ski(fresh=25, weather=95)) == sw.score_ski(ski(fresh=25, weather=99)) == 2
+    assert sw.score_ski(ski(fresh=12, temp=3, rain=1.4, cloud=100, weather=95)) <= 1.5      # the lower ceilings stay
+
+
+def test_data_files_carry_the_tide_and_the_thunderstorm_rule(tmp_path):
+    now = datetime(2026, 11, 23, 4, tzinfo=UTC)
+    seas = {}
+
+    def fetch(spot, days):                       # "med" is the same beach on a sea with 20 cm between low and high water
+        hours = fake_fetch_factory(now.replace(hour=0))(spot, days)
+        sea = seas[spot["id"]] = sine_tide(len(hours), 0.1 if spot["id"] == "med" else 0.9)
+        for h, level, state in zip(hours, sea, sw.tide_states(sea)):
+            h.tide = level
+            h.tide_level, h.tide_rising, h.tide_range = state or (None, None, None)
+        return hours
+
+    spots = [dict(BEACH, tide="mid-high", tide_flow="rising"), dict(BEACH, id="med", tide="mid"), dict(BEACH, id="plain", tide="all")]
+    sw.run(dict(CFG, spots=spots, calendar_spots=["scheveningen"]), now, fetch=fetch, out_dir=tmp_path)
+    data = read_data(tmp_path)
+    schev, med, plain = data["spots"]
+    n = len(schev["score"])
+    assert len(schev["tl"]) == len(schev["tf"]) == len(schev["tide"]) == n and n < len(seas["scheveningen"])     # one per hour kept
+    assert all((level is None) == (flow == "-") for level, flow in zip(schev["tl"], schev["tf"])) and set(schev["tf"]) == {"r", "f", "-"}
+    # an hour's state is its own in the whole series, also where the nights are thinned to one hour in three
+    whole = sw.tide_states(seas["scheveningen"])
+    assert schev["tl"] == [whole[i] and whole[i][0] for i in schev["t"]]
+    assert schev["tf"] == "".join("-" if not whole[i] else "r" if whole[i][1] else "f" for i in schev["t"])
+    assert schev["tl"][0] is None and {0, 1} <= set(schev["tl"])
+    assert (schev["tide_pref"], schev["tide_flow"]) == ("mid-high", "rising")
+    assert "tl" in plain and "tide_pref" not in plain and "tide_flow" not in plain     # "all": the state is there, no wish
+    assert "tide" in med and "tl" not in med and "tf" not in med and med["tide_pref"] == "mid"       # too little tide to count
+    assert data["rules"] == {"thunder": [95, 96, 99], "thunder_cap": 2.0, "tide": sw.TIDE}
+    # the tide is in the scores of the one beach it counts at: the three are the same beach with the same waves
+    assert schev["score"] != plain["score"] and med["score"] == plain["score"]
+    ski_file = sw.to_ski_data(dict(CFG, resorts=[]), {}, {}, now)
+    rules = json.loads(ski_file[len("window.SKI="):].rstrip().rstrip(";"))["rules"]
+    assert (rules["thunder"], rules["thunder_cap"]) == ([95, 96, 99], 2.0) and set(sw.SKI) <= set(rules)
 
 
 # --------------------------------------------------------------------------- the coast
@@ -652,3 +776,211 @@ def test_ski_end_to_end(tmp_path):
     sw.run_ski(cfg, now, fetch=flaky, out_dir=tmp_path)
     data = json.loads((tmp_path / "docs" / "ski.js").read_text(encoding="utf-8")[len("window.SKI="):].rstrip().rstrip(";"))
     assert [s["id"] for s in data["spots"]] == ["uludag", "st-anton"] and events(cal / "uludag.ics") == 1
+
+
+# --------------------------------------------------------------------------- calendar alarms
+
+def window(place, start, hours=3, summary=None):
+    end = start + timedelta(hours=hours)
+    return sw.Window(uid=f"{place['id']}-{start:%Y%m%dT%H}@test", spot_id=place["id"], spot_name=place["name"],
+                     start=start.isoformat(), end=end.isoformat(), best=7.0,
+                     summary=summary or f"👍 {place['name']} 7/10 · 1.3m 8s NW · 6kn ESE", description="Best 7/10.")
+
+
+def alarms(ics):
+    return [l.split(":", 1)[1] for l in ics.replace("\r\n ", "").split("\r\n") if l.startswith("TRIGGER")]
+
+
+def test_every_event_rings_in_the_morning_by_the_places_own_clock():
+    now = datetime(2026, 12, 1, 4, tzinfo=UTC)
+    kilyos = SPOTS["kilyos"]
+    # 06:00 on the day of the window. In winter that is 05:00 UTC in the Netherlands and 03:00 UTC in Türkiye;
+    # in summer the Dutch clock has moved an hour and the Turkish one has not
+    winter, summer = datetime(2026, 12, 10, 9, tzinfo=UTC), datetime(2027, 6, 10, 9, tzinfo=UTC)
+    for place, when, rings in ((SCHEV, winter, "20261210T050000Z"), (kilyos, winter, "20261210T030000Z"),
+                               (SCHEV, summer, "20270610T040000Z"), (kilyos, summer, "20270610T030000Z")):
+        ics = sw.to_ics([window(place, when)], now, tz=place["tz"], alarm="06:00")
+        assert alarms(ics) == [rings], (place["id"], when)
+        flat = ics.replace("\r\n ", "")
+        assert "BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:👍 " + place["name"] in flat
+        assert flat.index("BEGIN:VALARM") < flat.index("END:VALARM") < flat.index("END:VEVENT")
+        assert "TRIGGER;VALUE=DATE-TIME:" + rings in flat
+    # a window at first light, 06:30 on the Dutch clock in June: an hour before it, not half an hour
+    assert alarms(sw.to_ics([window(SCHEV, datetime(2027, 6, 10, 4, 30, tzinfo=UTC))], now, alarm="06:00")) == ["20270610T033000Z"]
+    assert alarms(sw.to_ics([window(SCHEV, datetime(2027, 6, 10, 5, tzinfo=UTC))], now, alarm="06:00")) == ["20270610T040000Z"]
+    # the main feed can hold places in two time zones: each event goes by its own
+    both = sw.to_ics([window(SCHEV, winter), window(kilyos, winter)], now, alarm="06:00",
+                     zones={"scheveningen": "Europe/Amsterdam", "kilyos": "Europe/Istanbul"})
+    assert sorted(alarms(both)) == ["20261210T030000Z", "20261210T050000Z"]
+    # another hour from config.json, and none when it is switched off
+    assert alarms(sw.to_ics([window(SCHEV, winter)], now, alarm="07:30")) == ["20261210T063000Z"]
+    for off in (None, ""):
+        assert "VALARM" not in sw.to_ics([window(SCHEV, winter)], now, alarm=off)
+    # the alarm's text is the summary, escaped and folded like every other line
+    long = "🔥 Şile, İğneada; Kıyıköy 9/10 · " + "çok uzun bir özet, " * 8
+    ics = sw.to_ics([window(kilyos, winter, summary=long)], now, tz="Europe/Istanbul", alarm="06:00")
+    assert all(len(l.encode()) <= 75 for l in ics.split("\r\n")) and ics.endswith("END:VCALENDAR\r\n")
+    assert ics.replace("\r\n ", "").count(sw.ics_escape(long)) == 2 and "\n" not in ics.replace("\r\n", "")
+
+
+def test_all_feeds_carry_the_alarm_and_config_switches_it_off(tmp_path):
+    now = datetime(2026, 11, 23, 4, tzinfo=UTC)
+    assert CFG["calendar_alarm"] == "06:00"
+    cfg = dict(CFG, spots=[SCHEV], resorts=[RESORTS["uludag"]], calendar_scores=[7])
+    sw.run(cfg, now, fetch=fake_fetch_factory(now.replace(hour=0)), out_dir=tmp_path)
+    sw.run_ski(cfg, now, fetch=fake_ski_factory(now.replace(hour=0)), out_dir=tmp_path)
+    docs = tmp_path / "docs"
+    feeds = [docs / "surf.ics", docs / "cal" / "scheveningen.ics", docs / "cal" / "7" / "scheveningen.ics",
+             docs / "cal" / "uludag.ics", docs / "cal" / "7" / "uludag.ics"]
+    for feed in feeds:
+        ics = feed.read_bytes().decode()
+        assert events(feed) == 1 and len(alarms(ics)) == 1, feed
+        assert all(len(l.encode()) <= 75 for l in ics.split("\r\n")), feed
+    # the window starts at 08:00 in Scheveningen: 06:00 there is 05:00 UTC. On Uludağ it starts at 11:00: 06:00 is 03:00 UTC
+    assert alarms(feeds[0].read_bytes().decode()) == alarms(feeds[2].read_bytes().decode()) == ["20261124T050000Z"]
+    assert alarms(feeds[3].read_bytes().decode()) == ["20261124T030000Z"]
+    assert read_data(tmp_path)["cal_alarm"] == "06:00"        # the subscribe pop-up says when it rings
+    uid = lambda feed: [l for l in feed.read_bytes().decode().split("\r\n") if l.startswith("UID:")]
+    before = uid(feeds[0])
+    off = dict(cfg, calendar_alarm=None)
+    sw.run(off, now, fetch=fake_fetch_factory(now.replace(hour=0)), out_dir=tmp_path)
+    sw.run_ski(off, now, fetch=fake_ski_factory(now.replace(hour=0)), out_dir=tmp_path)
+    assert all("VALARM" not in feed.read_bytes().decode() and events(feed) == 1 for feed in feeds)
+    assert uid(feeds[0]) == before                       # the alarm is no part of what an event is
+    assert read_data(tmp_path)["cal_alarm"] is None
+
+
+# --------------------------------------------------------------------------- avalanche bulletins
+
+def test_resorts_carry_their_regions_avalanche_bulletin(tmp_path):
+    cfg = sw.load_config()
+    table = cfg["avalanche"]
+    assert all(url.startswith("https://") for url in table.values())
+    for r in cfg["resorts"]:
+        region = f'{r["country"]}/{r["region"]}'
+        want = table.get(region, table.get(r["country"]))
+        assert r.get("avalanche") == want, r["id"]
+        # every resort of the Alps and of Romania has one; no service publishes a bulletin for Türkiye or Bulgaria
+        assert bool(want) == (r["country"] in ("CH", "AT", "FR", "IT", "RO") or region == "DE/Bavaria"), r["id"]
+    by = {r["id"]: r for r in cfg["resorts"]}
+    assert by["val-gardena"]["avalanche"] == table["IT/South Tyrol"] != table["IT"] == by["cervinia"]["avalanche"]     # a region wins
+    # a resort can carry its own, and the file for the page has it, or nothing
+    bare = lambda rid: {k: v for k, v in RESORTS[rid].items() if k != "avalanche"}       # as it stands in resorts.json
+    (tmp_path / "config.json").write_text(json.dumps({"avalanche": {"AT": "https://example.org/at"}, "spots": [], "resorts": [
+        dict(bare("st-anton"), avalanche="https://example.org/own"), bare("lech"), bare("uludag")]}), encoding="utf-8")
+    own = sw.load_config(tmp_path)["resorts"]
+    assert [r.get("avalanche") for r in own] == ["https://example.org/own", "https://example.org/at", None]
+    now = datetime(2026, 12, 9, 4, tzinfo=UTC)
+    run_cfg = dict(CFG, spots=[SCHEV], resorts=own)
+    sw.run_ski(run_cfg, now, fetch=fake_ski_factory(now.replace(hour=0)), out_dir=tmp_path)
+    text = (tmp_path / "docs" / "ski.js").read_text(encoding="utf-8")
+    spots = json.loads(text[len("window.SKI="):].rstrip().rstrip(";"))["spots"]
+    assert [s.get("avalanche") for s in spots] == ["https://example.org/own", "https://example.org/at", None]
+    assert "avalanche" not in spots[2]
+
+
+# --------------------------------------------------------------------------- today.json, for the app's widget
+
+def read_today(tmp_path):
+    return json.loads((tmp_path / "docs" / "today.json").read_text(encoding="utf-8"))
+
+
+def test_today_file_has_the_next_days_of_both_sides(tmp_path):
+    now = datetime(2026, 11, 23, 4, tzinfo=UTC)
+    cfg = dict(CFG, spots=[SCHEV, SPOTS["zandvoort"]], resorts=[RESORTS["uludag"], RESORTS["st-anton"]],
+               calendar_spots=["scheveningen"])
+    surf, snow = fake_fetch_factory(now.replace(hour=0)), fake_ski_factory(now.replace(hour=0))
+    wins = sw.run(cfg, now, fetch=surf, out_dir=tmp_path)
+    today = read_today(tmp_path)
+    assert list(today) == ["generated", "min_score", "defaults", "places"]
+    assert today["generated"] == int(now.timestamp()) and today["min_score"] == CFG["min_score"]
+    assert today["defaults"] == {"surf": ["scheveningen"], "ski": []}
+    assert [(p["id"], p["world"]) for p in today["places"]] == [("scheveningen", "surf"), ("zandvoort", "surf")]
+    schev = today["places"][0]
+    assert list(schev) == ["id", "name", "world", "country", "tz", "days"]
+    assert (schev["name"], schev["country"], schev["tz"]) == ("Scheveningen", "NL", "Europe/Amsterdam")
+    assert [d["d"] for d in schev["days"]] == [f"2026-11-{n}" for n in range(23, 31)]         # eight days, today first
+    # tomorrow has the window: its start, end and best, and the words the calendar and the page use for it
+    w, day = wins[0], schev["days"][1]
+    start, end = (int(datetime.fromisoformat(x).timestamp()) for x in (w.start, w.end))
+    assert day["win"] == [start, end, w.best] and day["best"] == w.best and start <= day["at"] < end
+    assert day["say"] == sw.conditions(w) == read_data(tmp_path)["spots"][0]["windows"][0]["cond"]
+    # a day without one: its best daylight hour, in the same words
+    quiet = schev["days"][0]
+    assert "win" not in quiet and 0 <= quiet["best"] < CFG["min_score"] and quiet["say"] == "0.6m 4s NW, 7kn ESE"
+    assert datetime.fromtimestamp(quiet["at"], UTC) == datetime(2026, 11, 23, 7, tzinfo=UTC)
+    text = (tmp_path / "docs" / "today.json").read_text(encoding="utf-8")
+    assert ", " not in text.replace("NW, 7kn", "") and '": ' not in text and text.endswith("}\n")      # compact
+
+    # the ski side runs after the surf side and adds its places to the same file
+    by = sw.run_ski(cfg, now, fetch=snow, out_dir=tmp_path)
+    today = read_today(tmp_path)
+    assert [(p["id"], p["world"]) for p in today["places"]] == [
+        ("scheveningen", "surf"), ("zandvoort", "surf"), ("uludag", "ski"), ("st-anton", "ski")]
+    assert today["places"][0] == schev
+    anton, w = today["places"][3], by["st-anton"][0]
+    assert anton["tz"] == "Europe/Vienna" and anton["days"][1]["win"][2] == w.best
+    assert anton["days"][1]["say"] == sw.conditions(w) and anton["days"][1]["say"].startswith("20 cm new snow, sunny")
+    assert "win" not in anton["days"][0] and anton["days"][0]["say"] == "90 cm of snow, cloudy, -6°C"
+
+    # the next morning one spot and one resort cannot be fetched: they keep their entry, without the day that is over
+    later = now + timedelta(days=1)
+
+    def flaky(place, days):
+        if place["id"] in ("zandvoort", "uludag"):
+            raise OSError("api down")
+        return (snow if "elev" in place else surf)(place, days)
+    sw.run(cfg, later, fetch=flaky, out_dir=tmp_path)
+    sw.run_ski(cfg, later, fetch=flaky, out_dir=tmp_path)
+    today = read_today(tmp_path)
+    places = {p["id"]: p for p in today["places"]}
+    assert list(places) == ["scheveningen", "zandvoort", "uludag", "st-anton"] and today["generated"] == int(later.timestamp())
+    assert [len(places[i]["days"]) for i in places] == [8, 7, 7, 8]
+    assert all(p["days"][0]["d"] == "2026-11-24" for p in today["places"])
+    assert "win" in places["zandvoort"]["days"][0] and "win" in places["uludag"]["days"][0]
+
+    # the surf side gives up altogether: the ski side still writes, and the surf places stay in the file
+    def down(place, days):
+        raise OSError("api down")
+    with pytest.raises(SystemExit):
+        sw.run(cfg, later, fetch=down, out_dir=tmp_path)
+    sw.run_ski(cfg, later, fetch=snow, out_dir=tmp_path)
+    today = read_today(tmp_path)
+    assert [p["id"] for p in today["places"]] == ["scheveningen", "zandvoort", "uludag", "st-anton"]
+    assert len({p["id"]: p for p in today["places"]}["uludag"]["days"]) == 8
+    # an entry whose days are all over is dropped, and so is a place that left the config
+    much_later = now + timedelta(days=12)
+    sw.run_ski(dict(cfg, resorts=[RESORTS["st-anton"]]), much_later, fetch=snow, out_dir=tmp_path)
+    assert [p["id"] for p in read_today(tmp_path)["places"]] == ["st-anton"]
+
+
+def test_today_file_starts_from_nothing_on_either_side(tmp_path):
+    now = datetime(2026, 12, 9, 4, tzinfo=UTC)
+    cfg = dict(CFG, spots=[SCHEV], resorts=[RESORTS["uludag"]])
+    sw.run_ski(cfg, now, fetch=fake_ski_factory(now.replace(hour=0)), out_dir=tmp_path)      # no file yet, and no surf
+    assert [(p["id"], p["world"]) for p in read_today(tmp_path)["places"]] == [("uludag", "ski")]
+    (tmp_path / "docs" / "today.json").write_text("not json", encoding="utf-8")              # a broken file is started again
+    sw.run(cfg, now, fetch=fake_fetch_factory(now.replace(hour=0)), out_dir=tmp_path)
+    assert [p["id"] for p in read_today(tmp_path)["places"]] == ["scheveningen"]
+
+
+def test_today_days_are_the_places_own_days():
+    # 22:00 UTC on the 9th is one in the morning of the 10th on Uludağ and 23:00 on the 9th in St. Anton
+    now = datetime(2026, 12, 9, 22, tzinfo=UTC)
+    hours = fake_ski_factory(datetime(2026, 12, 9, tzinfo=UTC))(RESORTS["uludag"], 2)
+    for h in hours:
+        h.lifts = h.time.hour in (5, 21)             # 08:00 and midnight on Uludağ; 06:00 and 22:00 in St. Anton
+        h.score = 3.0 if h.time.hour == 5 else 6.0
+    east = sw.today_days(RESORTS["uludag"], hours, [], now)
+    west = sw.today_days(RESORTS["st-anton"], hours, [], now)
+    assert [d["d"] for d in east[:2]] == ["2026-12-10", "2026-12-11"] and [d["d"] for d in west[:2]] == ["2026-12-09", "2026-12-10"]
+    at = lambda day, hour: int(datetime(2026, 12, day, hour, tzinfo=UTC).timestamp())
+    # the hour at 21:00 UTC belongs to the next day in Türkiye and to the same day in Austria
+    assert (east[0]["best"], east[0]["at"]) == (6.0, at(9, 21)) and (east[1]["best"], east[1]["at"]) == (6.0, at(10, 21))
+    assert (west[0]["best"], west[0]["at"]) == (6.0, at(9, 21)) and (west[1]["best"], west[1]["at"]) == (6.0, at(10, 21))
+    # a window belongs to the day it starts on there
+    late = window(RESORTS["uludag"], datetime(2026, 12, 10, 21, tzinfo=UTC))
+    assert "win" in sw.today_days(RESORTS["uludag"], hours, [late], now)[1]
+    assert "win" in sw.today_days(RESORTS["st-anton"], hours, [late], now)[1] and "win" not in west[1]
+    # past the end of the forecast a day is there with nothing in it
+    assert len(east) == 8 and east[4] == {"d": "2026-12-14", "best": None, "at": None}

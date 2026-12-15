@@ -880,6 +880,7 @@ D.spots.forEach(s => {
     lo: s.lo ? s.lo[i] : s.wh[i], hi: s.hi ? s.hi[i] : s.wh[i], wt: s.wt[i], wd: s.wd[i],
     ws: Math.round(s.ws[i]), wsx: s.ws[i], wg: s.wg[i], wdir: s.wdir[i], kind: KIND[s.kind[i]] || 'cross', day: s.day[i] === '1',
     wc: s.wc ? s.wc[i] : -1, tc: s.tc ? s.tc[i] : null, tide: s.tide ? s.tide[i] : null, sst: s.sst ? s.sst[i] : null,
+    tl: s.tl ? s.tl[i] : null, tf: s.tf ? s.tf[i] : '-',      // the tide's state, 0 low water to 1 high water, and its flow: from the bot, these hours are thinned
     en: 0.5 * s.wh[i] * s.wh[i] * s.wt[i],      // wave power in kW per metre of wave crest: height squared times period
   });
   // tide: worth showing only where the sea actually moves (the Black Sea and the Med barely do)
@@ -1085,6 +1086,12 @@ function scoreHour(h, s) {
   else if (rel <= 110) { kind = 'cross'; pts += w < 8 ? 1.5 : w < 14 ? 0 : -2; }
   else { kind = 'onshore'; pts += w < 6 ? 1 : w < 12 ? -1 : w < 18 ? -2.5 : -4; }
   if (w < 5) kind = 'glassy';
+  const R = D.rules || {}, T = R.tide, band = T && T.bands[s.tide_pref];      // the tide, at a spot that says at which one it works
+  if (band && h.tl != null) {
+    const away = Math.max(band[0] - h.tl, h.tl - band[1]), flow = s.tide_flow;
+    if (away > 0) pts += Math.round(T.outside * Math.min(1, away / T.fade) * 10) / 10;
+    else if (!(flow === 'rising' && h.tf !== 'r' || flow === 'falling' && h.tf === 'r')) pts += T.inside;
+  }
   const B = s.bias || 0;                                          // home water: what this coast is judged by
   const UP = D.home_up_to;                                        // home water helps a modest hour up to here, and no further
   if (B <= 0 || UP == null) pts += B; else if (pts < UP) pts = Math.min(pts + B, UP);
@@ -1093,6 +1100,7 @@ function scoreHour(h, s) {
   if (!s.rt && angDiff(h.wd, s.from) > 100) pts = Math.min(pts, 1);      // a coast table says so itself
   if (P.mild && hgt < P.mild) pts = Math.min(pts, 5);
   if (P.too_big && hgt >= P.too_big) pts = Math.min(pts, 3);
+  if (R.thunder && R.thunder.includes(h.wc)) pts = Math.min(pts, R.thunder_cap);      // lightning
   return {score: Math.round(Math.max(0, Math.min(10, pts)) * 10) / 10, kind};
 }
 function windowsOf(s) {       // runs of good daylight hours, like find_windows() does for the calendar
@@ -1957,8 +1965,11 @@ function renderDetail() {
     + viewbarHTML(s) + (view === 'table' ? tableHTML(s) : chartsHTML(s, day) + hourlyHTML(s, day))
     + `<footer><p>Times are local to the spot (${esc(tz.split('/').pop().replace(/_/g, ' '))}). Beyond about 3 days the forecast is rough.</p>`
     + (homeWhy(s) ? `<p>${esc(homeWhy(s).trim())}</p>` : '')       // why this place's scores get the points they get
+    // new snow sends people off the piste: the region's own warning service says what the slopes hold (none in ski.js where no service publishes one)
+    + (s.ski && s.avalanche ? `<p>Leaving the piste? Read the <a href="${esc(s.avalanche)}" target="_blank" rel="noopener">Avalanche bulletin</a> for these mountains first.</p>` : '')
     + (s.ski ? `<p>Forecast data from <a href="https://open-meteo.com">Open-Meteo</a>, for ${s.elev} m, two thirds of the way up the lifts. Snow on the ground is an estimate from the weather model, not the resort's snow report.</p>`
       : '<p>Forecast data from <a href="https://open-meteo.com">Open-Meteo</a>: waves are the median of five wave models, wind and weather come from the best local model.</p>')
+    + '<p><a href="privacy.html">Privacy</a></p>'
     + '</footer>';
   placeDetail(s, before, say, after);
   const root = el('detail'), head = root.querySelector('.dh'), wrap = root.querySelector('.wgwrap');
@@ -2312,6 +2323,9 @@ const animWind = () => '<svg viewBox="0 0 320 150" aria-hidden="true"><path d="M
   + '<g class="ga-fade"><path d="M236 22H186" stroke="#5FB3A1" stroke-width="2.5" stroke-linecap="round"/><path d="M194 15L184 22L194 29" fill="none" stroke="#5FB3A1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text class="ga-t" x="10" y="20">offshore: clean</text></g>'
   + '<path class="ga-draw" d="M10 128L24 118L34 131L48 116L60 130L76 119L88 132L104 117L118 130L134 120L146 131L162 116L176 129L192 119L206 131L222 118L236 130L250 122" stroke="#D98B73" stroke-width="2" style="animation-delay:.6s"/>'
   + '<g class="ga-fade d2"><path d="M186 98H236" stroke="#D98B73" stroke-width="2.5" stroke-linecap="round"/><path d="M228 91L238 98L228 105" fill="none" stroke="#D98B73" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text class="ga-t" x="10" y="98">onshore: bumpy</text></g></svg>';
+// the tide a spot works at, in words: `tide_pref` and `tide_flow` from spots.json ("tide", "tide_flow")
+const TIDE_WORDS = {low: 'around low tide', 'low-mid': 'from low to mid tide', mid: 'around mid tide', 'mid-high': 'from mid to high tide', high: 'around high tide'};
+const FLOW_WORDS = {rising: ', while the tide is coming in', falling: ', while the tide is going out'};
 const GUIDES = {
   page: () => ({
     title: 'Fish Forecast', kind: 'How this page works', tag: 'Tells you when your spots are worth the trip, and why.',
@@ -2334,12 +2348,14 @@ const GUIDES = {
       'A sun marks the middle of each day and a moon each night; the dark stripes are the hours without daylight. The thin vertical line is now.',
       'The charts show five days at a time. Drag them sideways, or use the arrows beside the day buttons, to move through the two weeks.',
       'Click a day button, or the chart itself, to open that day on its own. Click again to close it.',
+      'Where a spot is known to work at a certain tide, an hour at that tide scores half a point higher and an hour far from it up to one and a half lower.',
+      'An hour with a thunderstorm in the forecast scores 2 at most, whatever the waves: lightning is a reason to stay on the beach.',
     ],
     tips: [
       'Open a day: the sentence on top describes it, the charts stretch to that day, and "Hour by hour" under them lists every hour.',
       'Windows more than three days out move around. Check again the evening before.',
     ],
-    watch: 'The score reads weather models, not the beach. Sandbanks and tide are not in it.',
+    watch: 'The score reads weather models, not the beach. Sandbanks are not in it, and the tide only at spots known to work at a certain tide.',
   }),
   height: s => {
     const L = limits(s);
@@ -2360,14 +2376,15 @@ const GUIDES = {
       watch: 'The size at the beach is worked out from the coastline and the wave period. Sandbanks and tide are not in it.',
     };
   },
-  tide: () => ({
+  tide: s => ({
     title: 'Tide', tag: 'How high the sea stands, hour by hour.', anim: animPeriod(),
     read: [
       'The top of each wave in the line is high water, the bottom is low water. Zero is the average sea level.',
       'Line going up: the tide is coming in. Line going down: it is going out.',
     ],
     tips: ['Many beach breaks work best around mid tide; some only work near high or low. Compare the tide here with the days you scored.'],
-    watch: 'The tide is not part of the score. This is sea level from a model a few kilometres out, not a tide table for the harbour.',
+    watch: (TIDE_WORDS[s.tide_pref] ? `${s.name} is said to work best ${TIDE_WORDS[s.tide_pref]}${FLOW_WORDS[s.tide_flow] || ''}: hours at that tide score a little higher, hours far from it lower. `
+      : 'The tide is part of the score only at spots known to work at a certain tide. ') + 'This is sea level from a model a few kilometres out, not a tide table for the harbour.',
   }),
   energy: () => ({
     title: 'Wave energy', tag: 'Height and period folded into one number: the push a wave carries.', anim: animHeight(),
@@ -2477,7 +2494,9 @@ function subHTML(s) {
     + `<div class="subacts"><a class="sbtn main" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal(url))}">Google Calendar</a>`
     + `<a class="sbtn" href="${esc(webcal(url))}">Apple or Outlook</a><button type="button" class="sbtn" data-copy="${esc(url)}">Copy link</button></div>`
     + `<p class="subl"><code>${esc(url)}</code><br>If Google says it cannot add it: copy the link, then in Google Calendar go to Other calendars, +, From URL.`
-    + (scores.length > 1 ? ' To change the score later, remove the calendar and subscribe again.' : '') + '</p>';
+    + (scores.length > 1 ? ' To change the score later, remove the calendar and subscribe again.' : '') + '</p>'
+    // every event carries a reminder (calendar_alarm in config.json); Apple's calendars drop it from a subscription unless told not to
+    + (D.cal_alarm ? `<p class="subl">Each event has a reminder at ${esc(D.cal_alarm)} on its day. On iPhone and Mac it only rings after you switch off "Remove Alarms" for this calendar.</p>` : '');
 }
 function openSub() {
   closeGuide();
@@ -2930,11 +2949,12 @@ const SKI_GUIDES = {
       'Only lift hours get a score, 09:00 to 16:00. The dark stripes are when the lifts are closed.',
       'New snow counts most: 10 cm or more in a day makes a powder day. Then sun, a deep base, little wind, and dry cold between about −12 and −2 °C.',
       'Fog, rain on the snow, gusts that stop the lifts, and a model that sees almost no snow all hold the score down.',
+      'An hour with a thunderstorm in the forecast scores 2 at most: the lifts stop when there is lightning.',
       `Pink is the part above the dashed line (${MIN}). ${D.min_window_hours} or more such hours in a row become a calendar event.`,
       'Drag the charts sideways or use the arrows to move through the two weeks. Click a day to open it on its own.',
     ],
     tips: ['A sunny day after a night of snow is the one to aim for.'],
-    watch: 'The score cannot see grooming, crowds or which lifts are open.',
+    watch: 'The score cannot see grooming, crowds or which lifts are open. It is about the pistes: new snow off the piste means reading the avalanche bulletin of the region first.',
   }),
   snow: () => ({
     title: 'New snow', tag: 'How much snow falls at the resort, hour by hour.', anim: animSnow(),
