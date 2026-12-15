@@ -9,28 +9,52 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:540c0b30d6bcbac0@surf-windows
-DTSTAMP:20261215T180000Z
+DTSTAMP:20261215T190000Z
 DTSTART:20261221T090000Z
-DTEND:20261221T150000Z
-SUMMARY:🤏 Zandvoort 5/10 · 0.5m 7s WNW · 4kn WNW
+DTEND:20261221T140000Z
+SUMMARY:🤏 Zandvoort 5/10 · 0.5m 7s WNW · 4kn NNW
 DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low. 2 wave models say
   0.5 to 0.6 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 10:00       5   0.5m  7.4s WNW   0.5m           4kn (g7) WNW glassy\
- nMon 11:00       5   0.6m  7.3s WNW   0.5m           4kn (g7)   W glassy\n
- Mon 12:00       5   0.6m  7.2s WNW   0.5m           4kn (g8) WSW glassy\nM
- on 13:00       5   0.6m  7.1s  NW   0.5m           4kn (g8) WSW glassy\nMo
- n 14:00       5   0.6m  7.1s  NW   0.6m           5kn (g8) WSW glassy\nMon
-  15:00       5   0.7m  7.1s WNW   0.6m           5kn (g8)  SW onshore\n\nC
- heck the webcam before you go: https://www.strandweer.nu/livestreams/zandv
- oort/\nGenerated 2026-12-15 18:00 UTC from Open-Meteo.\n\nFull forecast: h
- ttps://tutubanas.github.io/surf-calendar-plugin/#spot=zandvoort
+ \nMon 10:00       5   0.5m  7.4s WNW   0.5m           4kn (g8) NNW glassy\
+ nMon 11:00       5   0.6m  7.3s WNW   0.5m           5kn (g6) WNW glassy\n
+ Mon 12:00       5   0.6m  7.2s WNW   0.5m           5kn (g6)   W glassy\nM
+ on 13:00       5   0.6m  7.1s  NW   0.5m           5kn (g6) WSW onshore\nM
+ on 14:00       5   0.6m  7.1s  NW   0.6m           6kn (g6) WSW onshore\n\
+ nCheck the webcam before you go: https://www.strandweer.nu/livestreams/zan
+ dvoort/\nGenerated 2026-12-15 19:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://tutubanas.github.io/surf-calendar-plugin/#spot=zandvoort
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zandvoort
 LOCATION:Zandvoort
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Zandvoort 5/10 · 0.5m 7s WNW · 4kn WNW
+DESCRIPTION:🤏 Zandvoort 5/10 · 0.5m 7s WNW · 4kn NNW
 TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:aab394b98eeea577@surf-windows
+DTSTAMP:20261215T190000Z
+DTSTART:20261222T110000Z
+DTEND:20261222T160000Z
+SUMMARY:🤏 Zandvoort 5/10 · 0.7m 8s WSW · 3kn SSW
+DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low. 2 wave models say
+  0.5 to 0.9 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 12:00       5   0.7m  8.2s WSW   0.6m           3kn (g8) SSW glassy\
+ nTue 13:00       5   0.7m  9.3s WSW   0.6m           3kn (g8) SSW glassy\n
+ Tue 14:00       5   0.7m  9.8s   W   0.6m           2kn (g8) WSW glassy\nT
+ ue 15:00       5   0.7m  9.9s   W   0.7m           2kn (g9)  NW glassy\nTu
+ e 16:00       5   0.7m  9.5s WNW   0.7m           5kn (g10) NNW glassy\n\n
+ Check the webcam before you go: https://www.strandweer.nu/livestreams/zand
+ voort/\nGenerated 2026-12-15 19:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://tutubanas.github.io/surf-calendar-plugin/#spot=zandvoort
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zandvoort
+LOCATION:Zandvoort
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Zandvoort 5/10 · 0.7m 8s WSW · 3kn SSW
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

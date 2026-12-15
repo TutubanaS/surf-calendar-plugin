@@ -7,4 +7,28 @@ X-WR-CALNAME:Surf: Petten
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:6429766ffed14b9f@surf-windows
+DTSTAMP:20261215T190000Z
+DTSTART:20261222T120000Z
+DTEND:20261222T160000Z
+SUMMARY:🤏 Petten 6/10 · 1.4m 6s SW · 4kn SSW
+DESCRIPTION:Best 6/10 at 13:00. Forecast confidence: low. 4 wave models say
+  0.8 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 13:00       6   1.4m  6.1s  SW   1.2m           4kn (g10) SSW glassy
+ \nTue 14:00       5   1.4m  5.8s WNW   1.2m           3kn (g9) SSW glassy\
+ nTue 15:00     5.5   1.4m  6.0s WNW   1.2m           2kn (g9) WSW glassy\n
+ Tue 16:00     5.5   1.4m  6.0s WNW   1.2m           2kn (g9) WNW glassy\n\
+ nCheck the webcam before you go: https://www.strandweer.nu/livestreams/pet
+ ten/\nGenerated 2026-12-15 19:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ tps://tutubanas.github.io/surf-calendar-plugin/#spot=petten
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=petten
+LOCATION:Petten
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Petten 6/10 · 1.4m 6s SW · 4kn SSW
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR
