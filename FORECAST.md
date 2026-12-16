@@ -1,6 +1,6 @@
 # Fish Forecast
 
-_Updated 2026-12-16 12:00 UTC. Calendar spots only; the forecast page has all 143._
+_Updated 2026-12-16 15:00 UTC. Calendar spots only; the forecast page has all 143._
 
 ## Upcoming windows
 
@@ -20,7 +20,7 @@ _Updated 2026-12-16 12:00 UTC. Calendar spots only; the forecast page has all 14
 | Tue 15 Dec | 1.6 | 15:00 | 1.3m 6s W | 13kn SSW (cross) |
 | Wed 16 Dec | 2.3 | 11:00 | 1.3m 6s W | 13kn SSW (cross) |
 | Thu 17 Dec | 2.5 | 09:00 | 0.8m 5s WSW | 6kn WNW (onshore) |
-| Fri 18 Dec | 1 | 09:00 | 0.7m 5s SW | 12kn SSE (offshore) |
+| Fri 18 Dec | 1 | 09:00 | 0.7m 5s SW | 10kn SSE (offshore) |
 | Sat 19 Dec | 1 | 09:00 | 1.2m 6s SW | 15kn SSE (offshore) |
 | Sun 20 Dec | 1 | 09:00 | 0.5m 5s SW | 6kn ESE (offshore) |
 | Mon 21 Dec | 1 | 09:00 | 0.3m 6s WNW | 5kn WNW (glassy) |
@@ -40,9 +40,9 @@ _Updated 2026-12-16 12:00 UTC. Calendar spots only; the forecast page has all 14
 | Sun 13 Dec | 4.5 | 16:00 | 2.3m 7s WNW | 15kn NW (onshore) |
 | Mon 14 Dec | 3 | 09:00 | 1.2m 6s WNW | 12kn SW (onshore) |
 | Tue 15 Dec | 1 | 09:00 | 1.3m 5s WSW | 16kn SW (onshore) |
-| Wed 16 Dec | 4.4 | 16:00 | 1.6m 7s WSW | 13kn S (cross) |
-| Thu 17 Dec | 2.3 | 10:00 | 0.7m 6s WSW | 5kn W (onshore) |
-| Fri 18 Dec | 1.6 | 15:00 | 1.0m 6s WSW | 10kn S (cross) |
+| Wed 16 Dec | 2.4 | 16:00 | 1.6m 7s WSW | 14kn SSW (cross) |
+| Thu 17 Dec | 2.3 | 10:00 | 0.7m 6s WSW | 4kn NNW (glassy) |
+| Fri 18 Dec | 1.6 | 15:00 | 1.0m 6s WSW | 11kn SSE (cross) |
 | Sat 19 Dec | 1.2 | 09:00 | 1.2m 6s SW | 12kn SSE (cross) |
 | Sun 20 Dec | 1 | 09:00 | 0.5m 5s SW | 6kn ESE (offshore) |
 | Mon 21 Dec | 1 | 09:00 | 0.3m 10s NW | 2kn WSW (glassy) |
