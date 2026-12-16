@@ -9,21 +9,45 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-30768de0f953eddb@surf-windows
-DTSTAMP:20261216T150000Z
+DTSTAMP:20261216T170000Z
 DTSTART:20261217T110000Z
 DTEND:20261217T180000Z
-SUMMARY:🔥 Cortegaça 9.5/10 · 2.1m 13s WNW · 7kn S
+SUMMARY:🔥 Cortegaça 9.5/10 · 2.1m 13s WNW · 8kn S
 DESCRIPTION:Best 9.5/10 at 12:00. Forecast confidence: high. 5 wave models 
  say 1.8 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nThu 11:00     8.6   2.2m 13.2s WNW   2.2m           6kn (g14) SSE cro
- ss\nThu 12:00     9.5   2.1m 13.2s WNW   2.2m           7kn (g16)   S cros
- s\nThu 13:00     9.5   2.1m 13.2s WNW   2.2m           7kn (g18)   S cross
- \nThu 14:00     9.5   2.2m 13.2s WNW   2.2m           6kn (g18) SSW cross\
- nThu 15:00     9.5   2.2m 13.1s WNW   2.2m           5kn (g17)   S glassy\
- nThu 16:00     9.5   2.2m 13.1s WNW   2.2m           5kn (g12)   S cross\n
- Thu 17:00       8   2.3m 12.9s WNW   2.2m           5kn (g12) SSE cross\n\
+ ind\nThu 11:00     8.6   2.2m 13.2s WNW   2.2m           6kn (g13) SSE cro
+ ss\nThu 12:00     9.5   2.1m 13.2s WNW   2.2m           8kn (g17)   S cros
+ s\nThu 13:00     9.5   2.1m 13.2s WNW   2.2m           7kn (g17)   S cross
+ \nThu 14:00     9.5   2.2m 13.2s WNW   2.2m           6kn (g17) SSW cross\
+ nThu 15:00     9.5   2.2m 13.1s WNW   2.2m           6kn (g16) SSE cross\n
+ Thu 16:00     9.5   2.2m 13.1s WNW   2.2m           5kn (g13) SSE cross\nT
+ hu 17:00       8   2.3m 12.9s WNW   2.2m           6kn (g14) SSE cross\n\n
+ Check the webcam before you go: https://www.surftotal.com/camaras-report/a
+ veiro/cortegaca-hd\nGenerated 2026-12-16 17:00 UTC from Open-Meteo.\n\nFul
+ l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=cortega
+ ca
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cortegaca
+LOCATION:Cortegaça
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Cortegaça 9.5/10 · 2.1m 13s WNW · 8kn S
+TRIGGER;VALUE=DATE-TIME:20261217T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-7bcd036d44bcead8@surf-windows
+DTSTAMP:20261216T170000Z
+DTSTART:20261223T080000Z
+DTEND:20261223T110000Z
+SUMMARY:🔥 Cortegaça 9/10 · 2.1m 10s NW · 2kn E
+DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 3 wave models say
+  2.0 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 08:00       9   2.1m  9.9s  NW   1.8m           2kn (g5)   E glassy\
+ nWed 09:00       9   2.1m 10.1s  NW   1.7m           2kn (g5)   E glassy\n
+ Wed 10:00     8.4   2.1m 10.1s  NW   1.7m           2kn (g3)   E glassy\n\
  nCheck the webcam before you go: https://www.surftotal.com/camaras-report/
- aveiro/cortegaca-hd\nGenerated 2026-12-16 15:00 UTC from Open-Meteo.\n\nFu
+ aveiro/cortegaca-hd\nGenerated 2026-12-16 17:00 UTC from Open-Meteo.\n\nFu
  ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=corteg
  aca
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cortegaca
@@ -31,30 +55,7 @@ LOCATION:Cortegaça
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Cortegaça 9.5/10 · 2.1m 13s WNW · 7kn S
-TRIGGER;VALUE=DATE-TIME:20261217T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from8-7bcd036d44bcead8@surf-windows
-DTSTAMP:20261216T150000Z
-DTSTART:20261223T080000Z
-DTEND:20261223T100000Z
-SUMMARY:🔥 Cortegaça 8/10 · 2.1m 10s NW · 3kn NE
-DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 3 wave models say
-  2.0 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 08:00       8   2.1m  9.9s  NW   1.8m           3kn (g5)  NE glassy\
- nWed 09:00       8   2.1m 10.1s  NW   1.7m           3kn (g5)  NE glassy\n
- \nCheck the webcam before you go: https://www.surftotal.com/camaras-report
- /aveiro/cortegaca-hd\nGenerated 2026-12-16 15:00 UTC from Open-Meteo.\n\nF
- ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=corte
- gaca
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cortegaca
-LOCATION:Cortegaça
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Cortegaça 8/10 · 2.1m 10s NW · 3kn NE
+DESCRIPTION:🔥 Cortegaça 9/10 · 2.1m 10s NW · 2kn E
 TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT

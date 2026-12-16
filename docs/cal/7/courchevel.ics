@@ -8,25 +8,28 @@ X-WR-TIMEZONE:Europe/Paris
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from7-9ebba3f74461f91f@surf-windows
-DTSTAMP:20261216T150000Z
-DTSTART:20261220T130000Z
+UID:from7-4ea2553df2c87b7e@surf-windows
+DTSTAMP:20261216T170000Z
+DTSTART:20261220T100000Z
 DTEND:20261220T150000Z
-SUMMARY:👍 Courchevel 7/10 · 10 cm new snow · snowing · -4°C
-DESCRIPTION:Best 7/10 at 14:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nSun 14:00       7     10 cm   
- snowing         -4°C    7 km/h (g11)\nSun 15:00       7     12 cm   snowi
- ng         -4°C    6 km/h (g11)\n\nWeather at 2260 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Perfect grooming\, part of the 3 Vallées.\nGenerated 2026-12-16 15
- :00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/sur
- f-calendar-plugin/#spot=courchevel
+SUMMARY:👍 Courchevel 7/10 · 11 cm new snow · snowing · -2°C
+DESCRIPTION:Best 7/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nSun 11:00       7     11 cm   
+ snowing         -2°C    5 km/h (g16)\nSun 12:00       7     12 cm   snowi
+ ng         -2°C    1 km/h (g16)\nSun 13:00       7     12 cm   snowing   
+       -3°C    5 km/h (g16)\nSun 14:00       7     13 cm   snowing        
+  -3°C    5 km/h (g9)\nSun 15:00       7     15 cm   snowing         -3°C
+     4 km/h (g9)\n\nWeather at 2260 m. Snow depth and new snow are the weat
+ her model's numbers\, not the resort's own snow report.\nNotes: Perfect gr
+ ooming\, part of the 3 Vallées.\nGenerated 2026-12-16 17:00 UTC from Open
+ -Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin
+ /#spot=courchevel
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=courchevel
 LOCATION:Courchevel
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Courchevel 7/10 · 10 cm new snow · snowing · -4°C
+DESCRIPTION:👍 Courchevel 7/10 · 11 cm new snow · snowing · -2°C
 TRIGGER;VALUE=DATE-TIME:20261220T050000Z
 END:VALARM
 END:VEVENT

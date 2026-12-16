@@ -9,16 +9,16 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-1b4bc410d888788e@surf-windows
-DTSTAMP:20261216T150000Z
+DTSTAMP:20261216T170000Z
 DTSTART:20261220T080000Z
 DTEND:20261220T100000Z
-SUMMARY:🤏 Barcelona (Barceloneta) 6/10 · 1.9m 8s SSW · 8kn W
+SUMMARY:🤏 Barcelona (Barceloneta) 6/10 · 1.9m 8s SSW · 9kn W
 DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low. 4 wave models say
   1.5 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 09:00       6   1.9m  8.1s SSW   1.0m           8kn (g12)   W offsho
- re\nSun 10:00       6   1.9m  8.1s SSW   1.0m           8kn (g12)   W offs
+ \nSun 09:00       6   1.9m  8.1s SSW   1.0m           9kn (g15)   W offsho
+ re\nSun 10:00       6   1.9m  8.1s SSW   1.0m           9kn (g15) WSW offs
  hore\n\nNotes: Only breaks on an east to south-east wind swell (llevant)\,
-  mostly October to April.\nGenerated 2026-12-16 15:00 UTC from Open-Meteo.
+  mostly October to April.\nGenerated 2026-12-16 17:00 UTC from Open-Meteo.
  \n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=
  barceloneta
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=barceloneta
@@ -26,7 +26,7 @@ LOCATION:Barcelona (Barceloneta)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Barcelona (Barceloneta) 6/10 · 1.9m 8s SSW · 8kn W
+DESCRIPTION:🤏 Barcelona (Barceloneta) 6/10 · 1.9m 8s SSW · 9kn W
 TRIGGER;VALUE=DATE-TIME:20261220T050000Z
 END:VALARM
 END:VEVENT

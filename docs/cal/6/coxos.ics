@@ -9,47 +9,70 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-bb0ef0710f84cd6d@surf-windows
-DTSTAMP:20261216T150000Z
+DTSTAMP:20261216T170000Z
 DTSTART:20261217T100000Z
 DTEND:20261217T130000Z
-SUMMARY:👍 Coxos 6.5/10 · 2.5m 13s WNW · 5kn WNW
+SUMMARY:👍 Coxos 6.5/10 · 2.5m 13s WNW · 6kn WNW
 DESCRIPTION:Best 6.5/10 at 11:00. Forecast confidence: high. 5 wave models 
  say 2.2 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nThu 10:00     6.4   2.5m 13.1s WNW   2.6m           5kn (g12)   W gla
- ssy\nThu 11:00     6.5   2.5m 13.1s WNW   2.5m           5kn (g13) WNW ons
- hore\nThu 12:00     6.5   2.5m 13.1s WNW   2.5m           5kn (g12) WNW on
+ ind\nThu 10:00     6.4   2.5m 13.1s WNW   2.6m           4kn (g12) WNW gla
+ ssy\nThu 11:00     6.5   2.5m 13.1s WNW   2.5m           6kn (g13) WNW ons
+ hore\nThu 12:00     6.5   2.5m 13.1s WNW   2.5m           6kn (g13)   W on
  shore\n\nNotes: Powerful right point for experienced surfers.\nGenerated 2
- 026-12-16 15:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.g
+ 026-12-16 17:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.g
  ithub.io/surf-calendar-plugin/#spot=coxos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=coxos
 LOCATION:Coxos
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Coxos 6.5/10 · 2.5m 13s WNW · 5kn WNW
+DESCRIPTION:👍 Coxos 6.5/10 · 2.5m 13s WNW · 6kn WNW
 TRIGGER;VALUE=DATE-TIME:20261217T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-8f7fa7eb7d4cd60b@surf-windows
-DTSTAMP:20261216T150000Z
+DTSTAMP:20261216T170000Z
 DTSTART:20261222T080000Z
 DTEND:20261222T100000Z
-SUMMARY:🔥 Coxos 8.5/10 · 2.5m 11s NW · 5kn NW
-DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 4 wave models s
+SUMMARY:👍 Coxos 6.5/10 · 2.5m 11s NW · 11kn NW
+DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: low. 4 wave models s
  ay 2.0 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 08:00     8.5   2.5m 11.3s  NW   2.2m           5kn (g11)  NW onsh
- ore\nTue 09:00     8.5   2.5m 11.4s  NW   2.3m           6kn (g11)  NW ons
+ nd\nTue 08:00     6.5   2.5m 11.3s  NW   2.2m          11kn (g22)  NW onsh
+ ore\nTue 09:00     6.5   2.5m 11.4s  NW   2.3m          10kn (g22)  NW ons
  hore\n\nNotes: Powerful right point for experienced surfers.\nGenerated 20
- 26-12-16 15:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.gi
+ 26-12-16 17:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.gi
  thub.io/surf-calendar-plugin/#spot=coxos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=coxos
 LOCATION:Coxos
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Coxos 8.5/10 · 2.5m 11s NW · 5kn NW
+DESCRIPTION:👍 Coxos 6.5/10 · 2.5m 11s NW · 11kn NW
 TRIGGER;VALUE=DATE-TIME:20261222T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-b52ffdb778e816a4@surf-windows
+DTSTAMP:20261216T170000Z
+DTSTART:20261223T080000Z
+DTEND:20261223T110000Z
+SUMMARY:👍 Coxos 6.5/10 · 2.8m 10s NW · 4kn N
+DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: low. 3 wave models s
+ ay 2.5 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 08:00     6.5   2.8m  9.9s  NW   2.1m           4kn (g9)   N glass
+ y\nWed 09:00     6.5   2.8m  9.9s  NW   2.1m           4kn (g9) NNW glassy
+ \nWed 10:00     6.5   2.7m  9.9s  NW   2.0m           4kn (g12) NNW glassy
+ \n\nNotes: Powerful right point for experienced surfers.\nGenerated 2026-1
+ 2-16 17:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github
+ .io/surf-calendar-plugin/#spot=coxos
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=coxos
+LOCATION:Coxos
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Coxos 6.5/10 · 2.8m 10s NW · 4kn N
+TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

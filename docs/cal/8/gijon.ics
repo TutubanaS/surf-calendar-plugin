@@ -7,29 +7,4 @@ X-WR-CALNAME:Surf: Gijón (San Lorenzo) (8/10 and up)
 X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:from8-82f56733d5557232@surf-windows
-DTSTAMP:20261216T150000Z
-DTSTART:20261218T130000Z
-DTEND:20261218T170000Z
-SUMMARY:🔥 Gijón (San Lorenzo) 9/10 · 3.6m 13s NW · 5kn SW
-DESCRIPTION:Best 9/10 at 16:00. Forecast confidence: low. 5 wave models say
-  2.2 to 4.8 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nFri 14:00       8   3.6m 13.1s  NW   1.5m           6kn (g12) WSW cross\
- nFri 15:00       8   3.6m 13.2s  NW   1.6m           5kn (g10) WSW glassy\
- nFri 16:00       9   3.6m 13.4s  NW   1.5m           5kn (g8)  SW glassy\n
- Fri 17:00       8   3.6m 13.5s  NW   1.6m           5kn (g8) WSW glassy\n\
- nCheck the webcam before you go: https://www.gijon.es/es/turismo/webcams\n
- Notes: City bay that picks up limited swell\; at high tide the sea reaches
-  the wall.\nGenerated 2026-12-16 15:00 UTC from Open-Meteo.\n\nFull foreca
- st: https://tutubanas.github.io/surf-calendar-plugin/#spot=gijon
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=gijon
-LOCATION:Gijón (San Lorenzo)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Gijón (San Lorenzo) 9/10 · 3.6m 13s NW · 5kn SW
-TRIGGER;VALUE=DATE-TIME:20261218T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

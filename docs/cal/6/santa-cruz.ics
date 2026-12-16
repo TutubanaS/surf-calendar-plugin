@@ -9,17 +9,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-57c9604787a536cb@surf-windows
-DTSTAMP:20261216T150000Z
+DTSTAMP:20261216T170000Z
 DTSTART:20261217T110000Z
 DTEND:20261217T130000Z
 SUMMARY:👍 Santa Cruz 6.5/10 · 2.4m 13s WNW · 4kn W
 DESCRIPTION:Best 6.5/10 at 11:00. Forecast confidence: high. 5 wave models 
  say 2.1 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  w
  ind\nThu 11:00     6.5   2.4m 12.9s WNW   2.4m           4kn (g11)   W gla
- ssy\nThu 12:00     6.5   2.4m 12.9s WNW   2.4m           4kn (g11)   W gla
- ssy\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/sa
- nta-cruz/\nGenerated 2026-12-16 15:00 UTC from Open-Meteo.\n\nFull forecas
- t: https://tutubanas.github.io/surf-calendar-plugin/#spot=santa-cruz
+ ssy\nThu 12:00     6.5   2.4m 12.9s WNW   2.4m           5kn (g10)   W ons
+ hore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/s
+ anta-cruz/\nGenerated 2026-12-16 17:00 UTC from Open-Meteo.\n\nFull foreca
+ st: https://tutubanas.github.io/surf-calendar-plugin/#spot=santa-cruz
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=santa-cruz
 LOCATION:Santa Cruz
 TRANSP:TRANSPARENT
@@ -30,47 +30,24 @@ TRIGGER;VALUE=DATE-TIME:20261217T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-43d6532aadde650e@surf-windows
-DTSTAMP:20261216T150000Z
-DTSTART:20261222T080000Z
-DTEND:20261222T100000Z
-SUMMARY:👍 Santa Cruz 6.5/10 · 2.5m 11s NW · 5kn NW
-DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: low. 4 wave models s
- ay 1.9 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 08:00     6.5   2.5m 11.4s  NW   2.4m           5kn (g11)  NW onsh
- ore\nTue 09:00     6.5   2.5m 11.1s  NW   2.4m           6kn (g11)  NW ons
- hore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/s
- anta-cruz/\nGenerated 2026-12-16 15:00 UTC from Open-Meteo.\n\nFull foreca
- st: https://tutubanas.github.io/surf-calendar-plugin/#spot=santa-cruz
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=santa-cruz
-LOCATION:Santa Cruz
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Santa Cruz 6.5/10 · 2.5m 11s NW · 5kn NW
-TRIGGER;VALUE=DATE-TIME:20261222T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-9ef7f11fb9c0f8a6@surf-windows
-DTSTAMP:20261216T150000Z
-DTSTART:20261223T080000Z
-DTEND:20261223T110000Z
-SUMMARY:👍 Santa Cruz 6.5/10 · 2.8m 10s NW · 9kn N
-DESCRIPTION:Best 6.5/10 at 10:00. Forecast confidence: low. 3 wave models s
+UID:from6-7970679b16c2d586@surf-windows
+DTSTAMP:20261216T170000Z
+DTSTART:20261223T100000Z
+DTEND:20261223T120000Z
+SUMMARY:👍 Santa Cruz 7.5/10 · 2.8m 10s NW · 4kn NNW
+DESCRIPTION:Best 7.5/10 at 10:00. Forecast confidence: low. 3 wave models s
  ay 2.4 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 08:00       6   2.8m  9.9s  NW   2.4m           7kn (g12)   N cros
- s\nWed 09:00       6   2.8m  9.9s  NW   2.3m           7kn (g12)   N cross
- \nWed 10:00     6.5   2.8m  9.9s  NW   2.3m           9kn (g19)   N cross\
- n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/santa-
- cruz/\nGenerated 2026-12-16 15:00 UTC from Open-Meteo.\n\nFull forecast: h
- ttps://tutubanas.github.io/surf-calendar-plugin/#spot=santa-cruz
+ nd\nWed 10:00     7.5   2.8m  9.9s  NW   2.3m           4kn (g12) NNW glas
+ sy\nWed 11:00     6.6   2.7m  9.9s  NW   2.2m           5kn (g12) NNW onsh
+ ore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/sa
+ nta-cruz/\nGenerated 2026-12-16 17:00 UTC from Open-Meteo.\n\nFull forecas
+ t: https://tutubanas.github.io/surf-calendar-plugin/#spot=santa-cruz
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=santa-cruz
 LOCATION:Santa Cruz
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Santa Cruz 6.5/10 · 2.8m 10s NW · 9kn N
+DESCRIPTION:👍 Santa Cruz 7.5/10 · 2.8m 10s NW · 4kn NNW
 TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT
