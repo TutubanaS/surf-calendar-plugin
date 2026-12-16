@@ -8,40 +8,17 @@ X-WR-TIMEZONE:Europe/Zurich
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-835e023a58c14ec2@surf-windows
-DTSTAMP:20261216T000000Z
-DTSTART:20261218T130000Z
-DTEND:20261218T150000Z
-SUMMARY:👍 Saas-Fee 6.5/10 · 11 cm new snow · snowing · -7°C
-DESCRIPTION:Best 6.5/10 at 14:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nFri 14:00     6.5     11 
- cm   snowing         -7°C   14 km/h (g64)\nFri 15:00     6.5     11 cm   
- snowing         -7°C   15 km/h (g62)\n\nWeather at 3000 m. Snow depth and
-  new snow are the weather model's numbers\, not the resort's own snow repo
- rt.\nNotes: Glacier resort\, snow-sure.\nGenerated 2026-12-16 00:00 UTC fr
- om Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar
- -plugin/#spot=saas-fee
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saas-fee
-LOCATION:Saas-Fee
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Saas-Fee 6.5/10 · 11 cm new snow · snowing · -7°C
-TRIGGER;VALUE=DATE-TIME:20261218T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:from6-bf16a95c92998118@surf-windows
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261216T030000Z
 DTSTART:20261220T130000Z
 DTEND:20261220T150000Z
-SUMMARY:👍 Saas-Fee 7.2/10 · 38 cm new snow · snowing · -6°C
+SUMMARY:👍 Saas-Fee 7.2/10 · 35 cm new snow · snowing · -6°C
 DESCRIPTION:Best 7.2/10 at 14:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nSun 14:00     7.2     38 cm 
-   snowing         -6°C   19 km/h (g63)\nSun 15:00     7.2     42 cm   sno
- wing         -6°C   16 km/h (g63)\n\nWeather at 3000 m. Snow depth and ne
+   score  new snow  sky           temp   wind\nSun 14:00     7.2     35 cm 
+   snowing         -6°C   20 km/h (g65)\nSun 15:00     7.2     37 cm   sno
+ wing         -6°C   16 km/h (g65)\n\nWeather at 3000 m. Snow depth and ne
  w snow are the weather model's numbers\, not the resort's own snow report.
- \nNotes: Glacier resort\, snow-sure.\nGenerated 2026-12-16 00:00 UTC from 
+ \nNotes: Glacier resort\, snow-sure.\nGenerated 2026-12-16 03:00 UTC from 
  Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-pl
  ugin/#spot=saas-fee
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saas-fee
@@ -49,33 +26,8 @@ LOCATION:Saas-Fee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Saas-Fee 7.2/10 · 38 cm new snow · snowing · -6°C
+DESCRIPTION:👍 Saas-Fee 7.2/10 · 35 cm new snow · snowing · -6°C
 TRIGGER;VALUE=DATE-TIME:20261220T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-bebae9cb466b7636@surf-windows
-DTSTAMP:20261216T000000Z
-DTSTART:20261221T080000Z
-DTEND:20261221T120000Z
-SUMMARY:👍 Saas-Fee 6.5/10 · 39 cm new snow · foggy · -10°C
-DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nMon 09:00     6.5     39 cm 
-   foggy          -10°C    2 km/h (g11)\nMon 10:00     6.5     36 cm   fog
- gy          -10°C    2 km/h (g11)\nMon 11:00       6     30 cm   foggy   
-        -10°C    1 km/h (g14)\nMon 12:00       6     24 cm   foggy        
-   -10°C    2 km/h (g14)\n\nWeather at 3000 m. Snow depth and new snow are
-  the weather model's numbers\, not the resort's own snow report.\nNotes: G
- lacier resort\, snow-sure.\nGenerated 2026-12-16 00:00 UTC from Open-Meteo
- .\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot
- =saas-fee
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saas-fee
-LOCATION:Saas-Fee
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Saas-Fee 6.5/10 · 39 cm new snow · foggy · -10°C
-TRIGGER;VALUE=DATE-TIME:20261221T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
