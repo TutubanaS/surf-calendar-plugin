@@ -168,7 +168,10 @@ final class DayMotionTests: XCTestCase {
         pause(1.2)
         expectUnderLens(app, 0, "after scrolling the page")
         XCTAssertEqual(app.buttons["day0"].frame.minY, before.minY, accuracy: 0.6, "the strip of days moved with the page")
-        XCTAssertFalse(app.staticTexts["Wind and swell"].frame.isEmpty, "the page did not scroll up to the map")
+        // the map's own line, which names the notes behind it, has come onto the screen
+        let line = app.buttons["map-notes"]
+        XCTAssertTrue(line.exists && line.label.hasPrefix("Wind and swell"), "the map has no line under it")
+        XCTAssertLessThan(line.frame.maxY, window.frame.height, "the page did not scroll up to the map")
     }
 
     @MainActor

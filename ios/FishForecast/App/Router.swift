@@ -5,7 +5,7 @@ enum AppTab: String, Hashable, Sendable {
 }
 
 /// How a spot screen should open when a link asks for more than the spot itself.
-/// `fishforecast://spot/<id>?view=charts&day=2&section=timeline&guide=score`
+/// `fishforecast://spot/<id>?view=charts&day=2&section=map&facts=1&guide=score`
 struct DetailLaunch: Equatable, Sendable {
     var id: String
     /// Table or charts.
@@ -19,6 +19,8 @@ struct DetailLaunch: Equatable, Sendable {
     var play: Bool?
     /// Play the sum behind the score of the day's best hour.
     var story: Bool?
+    /// Bring the notes of the hour up over the map.
+    var notes: Bool?
 }
 
 /// Which tab is in front and what each tab has open.
@@ -90,6 +92,7 @@ final class Router {
                 case "guide": launch.guide = item.value.flatMap(Guide.Key.init(rawValue:))
                 case "play": launch.play = item.value == "1"
                 case "story": launch.story = item.value == "1"
+                case "facts": launch.notes = item.value == "1"
                 default: break
                 }
             }

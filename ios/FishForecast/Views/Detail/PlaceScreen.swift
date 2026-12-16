@@ -40,12 +40,19 @@ private struct PlaceDetail: View {
     @AppStorage("calendarFrom") private var calendarFrom = 0.0
     @State private var selectedDay: Int?
     @State private var pickedHour: Int?
+    /// The hour under a finger held on a chart, while it moves. The maps and the charts' own line read it;
+    /// this screen does not, and learns the hour (`pickedHour`) when the finger lifts.
+    @State private var scrub = HourMarker()
+    /// Counts the hours picked by a tap, for the tick each one gets.
+    @State private var taps = 0
     /// Where the strip of days and the charts are scrolled to, as one number they are both placed from.
     @State private var track: DayTrack
     /// The day in the middle of the strip while the days are moving. The chosen day (`selectedDay`), and with
     /// it everything under the day card, follows when they come to rest: redrawing the screen in the middle
     /// of a swipe made the swipe stumble.
     @State private var marker: DayMarker
+    /// Which day's charts are on a scale of their own: the one the days rest on, a moment after they do.
+    @State private var fit: ChartFit
     /// The day the table was last asked to show.
     @State private var jump: DayJump
     @State private var guide: Guide?
@@ -58,6 +65,13 @@ private struct PlaceDetail: View {
     /// The hour whose sum is being played. The hour travels with the sheet itself: set beside a flag, the
     /// sheet opened on the hour of the time before.
     @State private var story: StoryHour?
+    /// Whether the notes of the hour are up over the map.
+    @State private var showsNotes = false
+    /// Whether the small map is pinned over the forecast, and its picture of the place.
+    @State private var pin = MapPin()
+    @State private var still = MapStill()
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.displayScale) private var displayScale
     /// Whether the parts below the first screenful are on screen yet: the map, and the table or the charts.
     /// They are the expensive ones to make, and nobody sees them while the place slides in. Made with the
     /// rest, they held the slide back by a few tenths of a second; they are made a moment after it has begun,
@@ -74,6 +88,8 @@ private struct PlaceDetail: View {
         _jump = State(initialValue: DayJump(day: first.id))
         _track = State(initialValue: DayTrack(count: place.days.count, index: place.days.firstIndex(of: first) ?? 0))
         _marker = State(initialValue: DayMarker(place.days.firstIndex(of: first) ?? 0))
+        _fit = State(initialValue: ChartFit(day: place.days.firstIndex(of: first) ?? 0))
+        Trace.log("place init \(place.id)")       // with the first `frame scene` after it: how long a place takes to open
     }
 
     private var now: Date { store.now }
@@ -89,6 +105,7 @@ private struct PlaceDetail: View {
     }
 
     var body: some View {
+        let _ = Trace.log("screen")         // the whole screen is asked for again: the record shows how often
         let day = day, hour = hour
         let index = place.days.firstIndex(of: day) ?? 0
         let says = store.daySays(place)
@@ -151,32 +168,45 @@ private struct PlaceDetail: View {
                             .id("gear")
                     }
 
-                    VStack(alignment: .leading, spacing: 18) {
-                        WindMap(place: place, hour: hour, live: settled)
-                        FactsView(report: HourFacts.report(place, hour: hour, suit: store.suit), room: store.factsRoom(place),
-                                  minScore: data.minScore, info: show,
-                                  // a tap on the line with this hour's score plays the sum of this very hour
-                                  explain: sum(at: hour) == nil ? nil : { story = StoryHour(id: hour) })
-                    }
-                    .gesture(swipe)
-                    .padding(.horizontal, 16)
-                    .traced("map")
-                    .sheet(item: $story) { asked in
-                        let hour = place.hours.indices.contains(asked.id) ? asked.id : hour
-                        if let story = sum(at: hour) {
-                            let dayWord = tr(word: place.clock.dayName(place.hours[hour].time, now: now, lower: true))
-                            ScoreStoryView(story: story, place: place,
-                                           when: tr("\(dayWord) at \(place.clock.hhmm(place.hours[hour].time))"),
-                                           minScore: data.minScore)
-                                .environment(\.palette, palette)
-                                .textSizeTheAppIsMadeFor()
+                    // The map sits right above the forecast, with the notes of its hour a tap away, on the map
+                    // itself: under it they were a screenful between the map and the charts.
+                    MapCard(place: place, hour: hour, marker: scrub, live: settled, minScore: data.minScore, open: $showsNotes,
+                            suit: store.suit, info: show,
+                            // a tap on the line with an hour's score plays the sum of that very hour
+                            explain: { asked in sum(at: asked) == nil ? nil : { story = StoryHour(id: asked) } })
+                        .gesture(swipe)
+                        .padding(.horizontal, 16)
+                        .traced("map")
+                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Trace.space)) } action: { pin.map = $0 }
+                        // the picture for the small map is asked for once the big one has been looked at: by the
+                        // time it has scrolled away the picture is there
+                        .onScrollVisibilityChange(threshold: 0.5) { seen in
+                            if seen, settled { still.take(of: place, dark: scheme == .dark, scale: displayScale) }
                         }
-                    }
-                    .id("map")
+                        .sheet(item: $story) { asked in
+                            let hour = place.hours.indices.contains(asked.id) ? asked.id : hour
+                            if let story = sum(at: hour) {
+                                let dayWord = tr(word: place.clock.dayName(place.hours[hour].time, now: now, lower: true))
+                                ScoreStoryView(story: story, place: place,
+                                               when: tr("\(dayWord) at \(place.clock.hhmm(place.hours[hour].time))"),
+                                               minScore: data.minScore)
+                                    .environment(\.palette, palette)
+                                    .textSizeTheAppIsMadeFor()
+                            }
+                        }
+                        .id("map")
 
                     timeline(day: day, hour: hour)
                         .traced("timeline")
-                        .id("timeline")
+                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Trace.space)) } action: { pin.forecast = $0 }
+                        // what a link to the forecast scrolls to: the forecast with the room above it that
+                        // the pinned map takes, so the Table / Charts switch lands under that map and not behind it
+                        .background(alignment: .top) {
+                            Color.clear
+                                .frame(height: MapStrip.room)
+                                .id("timeline")
+                                .padding(.top, -MapStrip.room)
+                        }
 
                     notes
                         .gesture(swipe)
@@ -189,6 +219,24 @@ private struct PlaceDetail: View {
                 .coordinateSpace(.named(Trace.space))
             }
             .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y } action: { _, y in Trace.log("page y=\(Trace.n(y))") }
+            // where the page is, is what pins the small map and lets it go
+            .onScrollGeometryChange(for: Int.self) { page in
+                pin.zone(top: page.contentOffset.y + page.contentInsets.top,
+                         bottom: page.contentOffset.y + page.containerSize.height - page.contentInsets.bottom)
+            } action: { _, zone in
+                pin.follow(zone)
+            }
+            .onScrollPhaseChange { _, phase in
+                pin.moving = phase != .idle
+                pin.rehearse()
+            }
+            // The small map lies over the page, under the strip of days: laid into the page or into the bar
+            // it would push the forecast down as it came, under the very finger that is on a chart.
+            .overlay(alignment: .top) {
+                PinnedMap(pin: pin, place: place, hour: hour, marker: scrub, still: still) {
+                    withAnimation(reduceMotion ? nil : .snappy(duration: 0.4)) { proxy.scrollTo("map", anchor: .top) }
+                }
+            }
             .safeAreaBar(edge: .top) {
                 DayBar(place: place, minScore: data.minScore, now: now, marker: marker, track: track,
                        tap: { go(to: $0) }, pass: passed)
@@ -199,8 +247,7 @@ private struct PlaceDetail: View {
             .onAppear { apply(router.launch, proxy) }
             .onChange(of: router.launch) { apply(router.launch, proxy) }
         }
-        .navigationTitle(place.name)
-        .navigationSubtitle([place.region, Lang.country(place.country, place.countryName)].filter { !$0.isEmpty }.joined(separator: ", "))
+        .navigationTitle(place.name)        // what VoiceOver and the way back call this screen; the bar shows the two lines below
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar }
         .sheet(item: $guide) { guide in
@@ -213,17 +260,23 @@ private struct PlaceDetail: View {
                     .textSizeTheAppIsMadeFor()
             }
         }
-        .sensoryFeedback(.selection, trigger: pickedHour)
-        .onChange(of: data.generated) { pickedHour = nil }      // hours are counted from the start of one forecast
+        .sensoryFeedback(.selection, trigger: taps)
+        .onChange(of: data.generated) {       // hours are counted from the start of one forecast
+            pickedHour = nil
+            scrub.live = nil
+        }
         .onChange(of: place.days.map(\.id), initial: true) { old, new in
             if old != new {
                 // a newer forecast has other days: the rows are put back on the chosen one, without a move
                 track.reset(count: place.days.count, index: place.days.firstIndex(of: self.day) ?? 0)
                 marker.index = place.days.firstIndex(of: self.day) ?? 0
+                fit.reset(to: marker.index)
             }
             // when the days come to rest, the screen turns to the day they rest on
             let days = place.days
+            track.left = { fit.leave() }
             track.rested = { index in
+                fit.rest(on: index)
                 guard !track.held, days.indices.contains(index) else { return }
                 let quiet = track.quiet
                 track.quiet = false
@@ -240,6 +293,9 @@ private struct PlaceDetail: View {
         .task {
             try? await Task.sleep(for: .milliseconds(80))      // the first frame is out and the slide has begun
             settled = true
+            try? await Task.sleep(for: .milliseconds(900))     // the place has slid in and stands still
+            pin.arrived = true
+            pin.rehearse()
         }
     }
 
@@ -273,7 +329,9 @@ private struct PlaceDetail: View {
     private func commit(_ picked: ForecastDay, moveTable: Bool) {
         Trace.log("commit \(picked.id - place.clock.dayNumber(now))")
         choose(picked)
-        if moveTable, jump.day != picked.id { jump = DayJump(day: picked.id, count: jump.count + 1) }
+        // Asked again even when a tap has asked already: a table that was not on screen yet when the tap came
+        // (a link that opens a place on another day) never heard it, and stayed on today.
+        if moveTable { jump = DayJump(day: picked.id, count: jump.count + 1) }
     }
 
     /// The table was dragged so that another day lies at its leading edge. The strip turns to it; the
@@ -292,8 +350,10 @@ private struct PlaceDetail: View {
         selectedDay = picked.id
     }
 
-    /// An hour tapped in the table or the charts goes on the map, and its day into the card.
+    /// An hour tapped in the table or the charts goes on the map, and its day into the card. So does the hour
+    /// a finger held on a chart was lifted from; that one has had its ticks on the way.
     private func pick(hour index: Int) {
+        if scrub.live == nil, index != hour { taps += 1 }
         pickedHour = index
         if let owner = place.day(containing: index) { selectedDay = owner.id }
     }
@@ -312,10 +372,15 @@ private struct PlaceDetail: View {
         }
     }
 
-    /// `note` is the short line a chart used to carry under its title: it is read here now.
-    private func show(_ key: Guide.Key, note: String?) {
+    /// `note` is the short line a chart used to carry under its title: it is read here now. `fitted` is a
+    /// chart that goes to the scale of the day in view: how high its curve stands is not the same number on
+    /// every day, and the card says where to read it.
+    private func show(_ key: Guide.Key, note: String?, fitted: Bool = false) {
         var card = Guides.guide(key, place: place, data: data)
         if let note { card.read.insert(note + ".", at: 0) }
+        if fitted {
+            card.read.append(tr("Once the days rest, this chart fills its height with the day in view. The numbers on the left say how big that is."))
+        }
         if key == .score || key == .table {
             let from = Num.short(data.minScore)
             card.read.append(place.world == .ski
@@ -368,6 +433,7 @@ private struct PlaceDetail: View {
             try? await Task.sleep(for: .milliseconds(350))
             if let offset = launch.day, let wanted = place.day(place.clock.dayNumber(now) + offset) { go(to: wanted) }
             if let section = launch.section { proxy.scrollTo(section, anchor: .top) }
+            if launch.notes == true { showsNotes = true }
             if launch.story == true {
                 let best = place.bestHour(of: launch.day.flatMap { place.day(place.clock.dayNumber(now) + $0) } ?? day)
                 if sum(at: best) != nil { story = StoryHour(id: best) }
@@ -392,8 +458,8 @@ private struct PlaceDetail: View {
             .padding(.trailing, 4)
 
             if viewMode == "charts" {
-                ForecastCharts(place: place, data: data, now: now, selectedHour: hour, track: track, live: settled,
-                               pass: passed, pick: pick(hour:), info: { show($0, note: $1) })
+                ForecastCharts(place: place, data: data, now: now, selectedHour: hour, marker: scrub, track: track, fit: fit, live: settled,
+                               pass: passed, pick: pick(hour:), info: { show($0, note: $1, fitted: $2) })
             } else {
                 ForecastTable(place: place, stamp: data.generated, minScore: data.minScore, now: now, selectedHour: hour, shown: day.id, jump: jump,
                               live: settled, leading: read, pick: pick(hour:))
@@ -494,6 +560,27 @@ private struct PlaceDetail: View {
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
         let starred = store.isFavourite(place.ref)
+        // The name, and under it where the place is, right after the way back at every place. Left to itself
+        // the bar puts a title that is short enough in the middle and a longer one at the leading edge:
+        // "Uludağ" sat in the middle and "Scheveningen" at the side. In the bar's own two places for a title,
+        // each as wide as its place, they are at the side whatever their length.
+        ToolbarItem(placement: .title) {
+            Text(place.name)
+                .font(.headline)
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("place-title")
+        }
+        ToolbarItem(placement: .subtitle) {
+            Text([place.region, Lang.country(place.country, place.countryName)].filter { !$0.isEmpty }.joined(separator: ", "))
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityIdentifier("place-where")
+        }
         ToolbarItemGroup(placement: .topBarTrailing) {
             Button {
                 store.toggleFavourite(place.ref)

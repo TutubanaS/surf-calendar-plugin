@@ -11,31 +11,39 @@ struct ForecastCharts: View {
     let data: Dataset
     let now: Date
     let selectedHour: Int
+    /// The hour under a finger held on a chart, while it moves.
+    let marker: HourMarker
     let track: DayTrack
+    /// Which day's page is on a scale of its own.
+    let fit: ChartFit
     /// Whether the charts are drawn yet: until then they are their own height of empty room (see `PlaceDetail`).
     var live = true
     /// Another day came to the middle under the finger. `rested` is true once the charts have stopped on it.
     let pass: (ForecastDay, _ rested: Bool) -> Void
     let pick: (Int) -> Void
-    /// Opens the card about a chart, with the chart's own small print.
-    let info: (Guide.Key, String?) -> Void
+    /// Opens the card about a chart, with the chart's own small print, and whether it is one that goes to
+    /// the scale of the day in view.
+    let info: (Guide.Key, String?, _ fitted: Bool) -> Void
 
     @Environment(\.palette) private var palette
     @ScaledMetric(relativeTo: .subheadline) private var titleHeight: CGFloat = 30
 
     var body: some View {
-        // one scale for every day: a page that rescaled to its own day made the curves and the axis numbers
-        // jump while sliding from one day to the next
+        // One scale for every day while the days move: a page that slid in on its own day's scale made the
+        // curves and the axis numbers jump from one day to the next. The page the days rest on goes to its
+        // own scale a moment later (`ChartFit`).
         let model = ChartModel(place: place, data: data)
         let layout = ChartLayout(panels: model.panels, titleHeight: titleHeight)
         GeometryReader { box in
             if live, box.size.width > 0 {
-                ChartPager(place: place, model: model, layout: layout, now: now, selectedHour: selectedHour,
-                           width: box.size.width, palette: palette, track: track, pass: pass, pick: pick)
+                ChartPager(place: place, model: model, layout: layout, now: now, selectedHour: selectedHour, marker: marker,
+                           width: box.size.width, palette: palette, track: track, fit: fit, pass: pass, pick: pick)
             }
         }
         .frame(height: layout.height)
-        .overlay(alignment: .topLeading) { if live { ticks(model, layout) } }
+        .overlay(alignment: .topLeading) {
+            if live { ChartTicks(place: place, model: model, layout: layout, fit: fit, palette: palette) }
+        }
         .overlay(alignment: .topLeading) { if live { titles(model, layout) } }
     }
 
@@ -47,7 +55,7 @@ struct ForecastCharts: View {
                 VStack(alignment: .leading, spacing: 1) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Button {
-                            info(panel.key, panel.note)
+                            info(panel.key, panel.note, panel.fit != nil)
                         } label: {
                             HStack(alignment: .firstTextBaseline, spacing: 5) {
                                 Text(panel.title)
@@ -64,12 +72,7 @@ struct ForecastCharts: View {
                         .layoutPriority(1)
                         .accessibilityLabel(tr("\(panel.title), how to read it"))
                         Spacer(minLength: 8)
-                        Text(panel.readout(selectedHour))
-                            .font(.figure(.subheadline))
-                            .foregroundStyle(palette.ink)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)      // large text: the reading gives way, the chart's name stays whole
-                            .contentTransition(.numericText())
+                        ChartReading(panel: panel, selectedHour: selectedHour, marker: marker, ink: palette.ink)
                     }
                 }
                 .padding(.horizontal, 16)
@@ -78,26 +81,219 @@ struct ForecastCharts: View {
             }
         }
         .accessibilityElement(children: .contain)
+        .background { ScrubTick(marker: marker) }
+    }
+}
+
+/// What a chart says for the picked hour, beside its title. Under a held finger it is the hour the finger
+/// is on: it reads that itself, so only these few words are drawn again as the finger moves.
+private struct ChartReading: View {
+    let panel: ChartPanel
+    let selectedHour: Int
+    let marker: HourMarker
+    let ink: Color
+
+    var body: some View {
+        Text(panel.readout(marker.live ?? selectedHour))
+            .font(.figure(.subheadline))
+            .foregroundStyle(ink)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)      // large text: the reading gives way, the chart's name stays whole
+            .contentTransition(.numericText())
+    }
+}
+
+/// A tick for every hour that passes under a held finger.
+private struct ScrubTick: View {
+    let marker: HourMarker
+
+    var body: some View {
+        Color.clear
+            .sensoryFeedback(.selection, trigger: marker.live) { _, hour in hour != nil }
+    }
+}
+
+// MARK: - the numbers on the left
+
+/// The numbers on the left of each chart. They are laid over the row of pages and stay put while the days
+/// slide; they go to the scale of the day the pages rest on in the same ease as that day's page.
+private struct ChartTicks: View {
+    let place: Place
+    let model: ChartModel
+    let layout: ChartLayout
+    let fit: ChartFit
+    let palette: Palette
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        // read here, so that a change of scale draws these numbers again and not the charts around them
+        let own = fit.day != nil
+        let hours = place.days.indices.contains(fit.last) ? place.days[fit.last].all : nil
+        AxisNumbers(stretch: own ? 1 : 0, model: model, layout: layout, hours: hours, palette: palette)
+            .animation(reduceMotion ? nil : own ? ChartFit.settle : ChartFit.release, value: own)
+            .frame(width: 60, height: layout.height)
+            .allowsHitTesting(false)
+            // what the axes run to, in words: the numbers themselves are a drawing
+            .accessibilityElement()
+            .accessibilityIdentifier("chart-axis")
+            .accessibilityLabel(tr("Scale of the charts"))
+            .accessibilityValue(model.scaleWords(over: own ? hours : nil))
+    }
+}
+
+/// The axis numbers at one instant of the way from the common scale (`stretch` 0) to a day's own (1). A
+/// number rides up or down with its grid line; one that only one of the two scales has fades in or out.
+private struct AxisNumbers: View, @preconcurrency Animatable {
+    var stretch: Double
+    let model: ChartModel
+    let layout: ChartLayout
+    /// The hours of the day whose scale this is, or was last.
+    let hours: Range<Int>?
+    let palette: Palette
+
+    var animatableData: Double {
+        get { stretch }
+        set { stretch = newValue }
     }
 
-    /// The numbers on the left of each chart.
-    private func ticks(_ model: ChartModel, _ layout: ChartLayout) -> some View {
+    var body: some View {
         Canvas { context, _ in
             for (n, panel) in model.panels.enumerated() {
                 let frame = layout.plot(n)
-                for tick in panel.ticks {
-                    let y = frame.minY + frame.height * CGFloat(1 - (tick - panel.bottom) / (panel.top - panel.bottom))
-                    let text = context.resolve(Text(verbatim: Num.tick(tick)).font(.caption2.weight(.medium)).foregroundStyle(palette.muted))
+                let axis = panel.axis(over: hours, stretch: stretch)
+                for mark in axis.marks {
+                    let y = frame.minY + frame.height * CGFloat(1 - (mark.value - axis.bottom) / (axis.top - axis.bottom))
+                    // a number whose line leaves through the top of its chart goes out at the edge, not over the title
+                    let show = mark.strength * Double(min(1, max(0, (y - frame.minY + 2) / 6)))
+                    guard show > 0.01 else { continue }
+                    var faded = context
+                    faded.opacity = show
+                    let text = faded.resolve(Text(verbatim: Num.tick(mark.value)).font(.caption2.weight(.medium)).foregroundStyle(palette.muted))
                     let size = text.measure(in: CGSize(width: 80, height: 40))
                     let box = CGRect(x: 4, y: y - size.height / 2, width: size.width + 8, height: size.height)
-                    context.fill(Path(roundedRect: box, cornerRadius: size.height / 2), with: .color(palette.ground.opacity(0.72)))
-                    context.draw(text, at: CGPoint(x: 8, y: y), anchor: .leading)
+                    faded.fill(Path(roundedRect: box, cornerRadius: size.height / 2), with: .color(palette.ground.opacity(0.72)))
+                    faded.draw(text, at: CGPoint(x: 8, y: y), anchor: .leading)
                 }
             }
         }
-        .frame(width: 60, height: layout.height)
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
+    }
+}
+
+// MARK: - the scale of a day
+
+/// Which day's charts are on a scale of their own. While the days move, every page is drawn to the top of
+/// the whole forecast, so neighbours meet at their edges. Half a second after they have come to rest, the
+/// page they rest on eases to that day's own scale, where a day of small waves is not a flat line under
+/// the room a big day needs. As soon as they set off again it goes back, before the next page is far in.
+@MainActor
+@Observable
+final class ChartFit {
+    /// The ease to a day's own scale, and the quick way back when the days set off.
+    static let settle = Animation.easeInOut(duration: 0.45)
+    static let release = Animation.easeOut(duration: 0.18)
+
+    /// The day, by its place in the row, whose page is on its own scale; nil while the days move and for
+    /// the half second after.
+    private(set) var day: Int?
+    /// The day that last was: the axis numbers come back from its scale.
+    private(set) var last: Int
+    @ObservationIgnored private var wait: Task<Void, Never>?
+
+    /// A place opens at rest on a day: its charts are on that day's scale from the first frame.
+    init(day: Int) {
+        self.day = day
+        last = day
+    }
+
+    /// The days have come to rest on a day.
+    func rest(on index: Int) {
+        wait?.cancel()
+        guard day != index else { return }
+        wait = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(500))
+            guard !Task.isCancelled, let self else { return }
+            Trace.log("fit day=\(index)")
+            self.last = index
+            self.day = index
+        }
+    }
+
+    /// The days have set off.
+    func leave() {
+        wait?.cancel()
+        wait = nil
+        guard day != nil else { return }
+        Trace.log("fit off")
+        day = nil
+    }
+
+    /// The days themselves are other days (a newer forecast): on the chosen one at once, without a move.
+    func reset(to index: Int) {
+        wait?.cancel()
+        wait = nil
+        last = index
+        day = index
+    }
+}
+
+/// The scale one chart is drawn to at an instant: its top, and the marks of its axis with how strongly each shows.
+struct ChartAxis {
+    struct Mark {
+        let value: Double
+        /// 1 is a mark in full; one that is coming or going is in between.
+        let strength: Double
+    }
+
+    let top: Double
+    let bottom: Double
+    let marks: [Mark]
+}
+
+extension ChartPanel {
+    /// What a chart is fitted to a day by: its value in an hour, and the tightest top it ever gets. The
+    /// floors of the surf side are those of the page's `rescale()`.
+    struct Fit {
+        let value: (Int) -> Double
+        let floor: Double
+    }
+
+    /// The top of this chart on a day of its own: the day's highest value with a fifth of air above it,
+    /// never tighter than the chart's floor and never looser than the scale of the whole forecast.
+    func top(over hours: Range<Int>) -> Double {
+        guard let fit else { return top }
+        return min(top, max(fit.floor, (hours.map(fit.value).max() ?? 0) * 1.2))
+    }
+
+    /// The marks of the axis when it ends at a day's `top`. The common ones stay while two of them still
+    /// fit under it: the numbers then only ride up. Otherwise the page's steps: at most four and a half to the top.
+    private func marks(to own: Double) -> [Double] {
+        let kept = ticks.filter { $0 < own * 0.95 }
+        if kept.count >= 2 { return kept }
+        let step = [0.25, 0.5, 1, 2, 5, 10, 20, 50, 100].first { own / $0 <= 4.5 } ?? 200
+        return Array(stride(from: step, to: own * 0.95, by: step))
+    }
+
+    /// The scale at `stretch` of the way from the common one (0) to the own one of the day with these hours (1).
+    func axis(over hours: Range<Int>?, stretch: Double) -> ChartAxis {
+        let common = ChartAxis(top: top, bottom: bottom, marks: ticks.map { ChartAxis.Mark(value: $0, strength: 1) })
+        guard let hours, stretch > 0, fit != nil else { return common }
+        let own = top(over: hours)
+        guard own < top else { return common }
+        // even steps of the picture, not of the number at the top: the curves rise at one speed all the way
+        let now = 1 / ((1 - stretch) / top + stretch / own)
+        let to = marks(to: own)
+        var marks = ticks.map { ChartAxis.Mark(value: $0, strength: to.contains($0) ? 1 : 1 - stretch) }
+        marks += to.filter { !ticks.contains($0) }.map { ChartAxis.Mark(value: $0, strength: stretch) }
+        return ChartAxis(top: now, bottom: bottom, marks: marks)
+    }
+}
+
+extension ChartModel {
+    /// What the charts that follow the day run to, in words: over one day's hours, or over the whole forecast.
+    func scaleWords(over hours: Range<Int>?) -> String {
+        panels.filter { $0.fit != nil }
+            .map { panel in tr("\(panel.title) up to \(Num.tick(hours.map { panel.top(over: $0) } ?? panel.top))") }
+            .joined(separator: ", ")
     }
 }
 
@@ -120,6 +316,10 @@ struct ChartPanel: Identifiable {
     let top: Double
     var bottom: Double = 0
     let ticks: [Double]
+    /// Set for a chart that goes to the scale of the day in view. One that does not start at zero, or has
+    /// marks at fixed heights in it (the tide, the score, a share of the sky, the strip under the new snow),
+    /// keeps the scale of the whole forecast.
+    var fit: Fit?
     let readout: (Int) -> String
 
     var id: Guide.Key { key }
@@ -198,6 +398,7 @@ struct ChartModel {
                 ChartPanel(kind: .height, key: .height, title: tr("Wave height"),
                            note: tr("Metres. Filled: at the beach. Line: at sea. Dashed: flat below \(Num.one(info.profile.flat))"), height: 132,
                            top: topHeight, ticks: upTo(topHeight, step: topHeight <= 4 ? 1 : 2),
+                           fit: ChartPanel.Fit(value: { max(sea[$0].high, sea[$0].surf) }, floor: 1.2),
                            readout: { i in tr("\(Num.one(sea[i].surf)) m at the beach, \(Num.one(sea[i].height)) at sea") }),
             ]
             if info.tidal {
@@ -212,14 +413,16 @@ struct ChartModel {
                            height: 88, top: 10.5, ticks: [5, 10], readout: scoreText),
                 ChartPanel(kind: .period, key: .period, title: tr("Wave period"),
                            note: tr("Seconds. Dashed: real swell from \(Num.short(info.profile.swellPeriod)) s"), height: 88,
-                           top: topPeriod, ticks: topPeriod > 16 ? [5, 10, 15] : [5, 10], readout: { "\(Num.int(sea[$0].period)) s" }),
+                           top: topPeriod, ticks: topPeriod > 16 ? [5, 10, 15] : [5, 10],
+                           fit: ChartPanel.Fit(value: { sea[$0].period }, floor: 9), readout: { "\(Num.int(sea[$0].period)) s" }),
                 ChartPanel(kind: .energy, key: .energy, title: tr("Wave energy"), note: tr("Kilowatts per metre of wave"), height: 88,
                            // a big Atlantic swell carries hundreds of kilowatts: at a step of 50 its numbers lay on each other
                            top: topEnergy, ticks: upTo(topEnergy, step: topEnergy <= 20 ? 5 : topEnergy <= 100 ? 20 : topEnergy <= 250 ? 50
                                                        : topEnergy <= 500 ? 100 : topEnergy <= 1_000 ? 200 : 500),
-                           readout: { "\(Num.int(sea[$0].energy)) kW/m" }),
+                           fit: ChartPanel.Fit(value: { sea[$0].energy }, floor: 6), readout: { "\(Num.int(sea[$0].energy)) kW/m" }),
                 ChartPanel(kind: .wind, key: .wind, title: tr("Wind"), note: tr("Knots. Thin line: gusts"), height: 88, footer: 22,
                            top: topWind, ticks: topWind > 32 ? [10, 20, 30] : [10, 20],
+                           fit: ChartPanel.Fit(value: { Double(max(sea[$0].wind, sea[$0].gust)) }, floor: 14),
                            readout: { tr("\(sea[$0].wind) kn \(Geo.compass(sea[$0].windDir)), gusts \(sea[$0].gust)") }),
             ]
             self.panels = panels
@@ -244,7 +447,7 @@ struct ChartModel {
                            height: 88, top: 10.5, ticks: [5, 10], readout: scoreText),
                 ChartPanel(kind: .depth, key: .depth, title: tr("Snow on the ground"), note: tr("Centimetres, estimated. Dashed: thin below 10"), height: 78,
                            top: topDepth, ticks: upTo(topDepth, step: topDepth <= 100 ? 25 : topDepth <= 200 ? 50 : 100),
-                           readout: { snow[$0].depth.map { "\($0) cm" } ?? "–" }),
+                           fit: ChartPanel.Fit(value: { depths[$0] }, floor: 50), readout: { snow[$0].depth.map { "\($0) cm" } ?? "–" }),
                 ChartPanel(kind: .temp, key: .temp, title: tr("Temperature"), note: tr("°C at \(info.elevation) m. Thin line: feels like"), height: 84,
                            top: topTemp, bottom: lowTemp, ticks: upTo(topTemp, step: topTemp - lowTemp > 30 ? 10 : 5, from: lowTemp + 5),
                            readout: { tr("\(Num.minus(snow[$0].temp))°, feels \(Num.minus(snow[$0].feels))°") }),
@@ -252,9 +455,12 @@ struct ChartModel {
                            top: 100, ticks: [50], readout: { snow[$0].cloud.map { "\($0)%" } ?? "–" }),
                 ChartPanel(kind: .skiWind, key: .wind, title: tr("Wind"), note: tr("km/h. Thin: gusts. Dashed: top lifts stop"), height: 84, footer: 22,
                            top: topWind, ticks: topWind > 80 ? [30, 60] : [20, 40].filter { $0 < topWind },
+                           fit: ChartPanel.Fit(value: { Double(max(snow[$0].wind, snow[$0].gust)) }, floor: 30),
                            readout: { tr("\(snow[$0].wind) km/h \(Geo.compass(snow[$0].windDir)), gusts \(snow[$0].gust)") }),
                 ChartPanel(kind: .freeze, key: .freeze, title: tr("Freezing level"), note: tr("Metres. Dashed: bottom and top lift"), height: 78,
                            top: topLevel, ticks: upTo(topLevel, step: topLevel > 4_000 ? 2_000 : 1_000),
+                           // never tighter than the lifts: their two lines are what the curve is read against
+                           fit: ChartPanel.Fit(value: { levels[$0] }, floor: Double(info.top) + 500),
                            readout: { snow[$0].freezing.map { "\($0) m" } ?? "–" }),
             ]
         }
@@ -272,9 +478,11 @@ private struct ChartPager: View {
     let layout: ChartLayout
     let now: Date
     let selectedHour: Int
+    let marker: HourMarker
     let width: CGFloat
     let palette: Palette
     let track: DayTrack
+    let fit: ChartFit
     let pass: (ForecastDay, Bool) -> Void
     let pick: (Int) -> Void
 
@@ -284,16 +492,18 @@ private struct ChartPager: View {
     /// A finger is held on a page and moves the hour: the pages stay where they are meanwhile.
     @State private var scrubbing = false
 
-    init(place: Place, model: ChartModel, layout: ChartLayout, now: Date, selectedHour: Int, width: CGFloat, palette: Palette,
-         track: DayTrack, pass: @escaping (ForecastDay, Bool) -> Void, pick: @escaping (Int) -> Void) {
+    init(place: Place, model: ChartModel, layout: ChartLayout, now: Date, selectedHour: Int, marker: HourMarker, width: CGFloat,
+         palette: Palette, track: DayTrack, fit: ChartFit, pass: @escaping (ForecastDay, Bool) -> Void, pick: @escaping (Int) -> Void) {
         self.place = place
         self.model = model
         self.layout = layout
         self.now = now
         self.selectedHour = selectedHour
+        self.marker = marker
         self.width = width
         self.palette = palette
         self.track = track
+        self.fit = fit
         self.pass = pass
         self.pick = pick
         _position = State(initialValue: ScrollPosition(x: track.progress * width))
@@ -302,15 +512,23 @@ private struct ChartPager: View {
 
     var body: some View {
         let days = place.days
+        // read here and handed to the pages as a yes or no: only the page whose answer changes is drawn again
+        let fitted = fit.day
         ScrollView(.horizontal) {
             HStack(alignment: .top, spacing: 0) {
                 ForEach(days.indices, id: \.self) { index in
                     if abs(index - near) <= 1 {
                         let day = days[index]
                         DaySlice(place: place, model: model, stamp: model.stamp, layout: layout, day: day, now: now,
-                                 selectedHour: day.all.contains(selectedHour) ? selectedHour : nil,
+                                 own: index == fitted, marker: marker,
                                  pageWidth: width, palette: palette, pick: pick, scrub: { scrubbing = $0 })
                             .equatable()
+                            // the picked hour is a layer of its own over the page: the charts under it stay as drawn
+                            .overlay {
+                                HourLine(place: place, layout: layout, panels: model.panels.count, day: day, now: now,
+                                         selectedHour: day.all.contains(selectedHour) ? selectedHour : nil, marker: marker,
+                                         pageWidth: width, palette: palette)
+                            }
                     } else {
                         Color.clear.frame(width: width, height: layout.height)
                     }
@@ -363,18 +581,21 @@ private struct DaySlice: View, Equatable {
     let layout: ChartLayout
     let day: ForecastDay
     let now: Date
-    /// The picked hour, when it is one of this day's.
-    let selectedHour: Int?
+    /// Whether the page is on its own day's scale: the days rest on it. Else on that of the whole forecast.
+    let own: Bool
+    /// Where the hour under a held finger is put, for whatever follows the finger.
+    let marker: HourMarker
     /// The day fills the screen from midnight to midnight.
     let pageWidth: CGFloat
     let palette: Palette
     let pick: (Int) -> Void
     /// A finger is held on the page, or has let go.
     var scrub: (Bool) -> Void = { _ in }
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    /// A page is drawn again only when something it shows has changed: not for an hour picked on another day.
+    /// A page is drawn again only when something it shows has changed: not for an hour that is picked.
     nonisolated static func == (a: DaySlice, b: DaySlice) -> Bool {
-        a.day == b.day && a.selectedHour == b.selectedHour && a.pageWidth == b.pageWidth && a.now == b.now
+        a.day == b.day && a.own == b.own && a.pageWidth == b.pageWidth && a.now == b.now
             && a.stamp == b.stamp && a.layout.height == b.layout.height && a.palette.world == b.palette.world
     }
 
@@ -383,41 +604,115 @@ private struct DaySlice: View, Equatable {
         let start = clock.start(ofDay: day.id), end = clock.start(ofDay: day.id + 1)
         let width = pageWidth, hourWidth = pageWidth / CGFloat(max(1, end.timeIntervalSince(start) / 3_600))
         let dayWord = tr(word: clock.dayName(place.hours[day.all.lowerBound].time, now: now))
-        Canvas { context, size in
-            var pen = ChartPen(context: context, place: place, palette: palette, start: start, hourWidth: hourWidth,
-                               width: size.width, indices: day.all, now: now, minScore: model.minScore)
-            pen.header(day: day, height: size.height)
-            for (n, panel) in model.panels.enumerated() {
-                pen.draw(panel, in: layout.plot(n), nights: model.nights, selected: selectedHour ?? -1)
+        SliceDrawing(stretch: own ? 1 : 0, place: place, model: model, layout: layout, day: day, now: now,
+                     start: start, hourWidth: hourWidth, palette: palette)
+            // the curves, the fills, the window's colour and the grid go to the day's scale in one ease, and
+            // back in a shorter one when the days set off
+            .animation(reduceMotion ? nil : own ? ChartFit.settle : ChartFit.release, value: own)
+            .frame(width: width, height: layout.height)
+            .contentShape(.rect)
+            .onTapGesture { location in
+                if let hit = hour(at: location.x, start: start, hourWidth: hourWidth) { pick(hit) }
             }
-            pen.hourAxis(y: size.height - ChartLayout.hourAxis)
-            if let selectedHour { pen.hourMark(selectedHour) }
+            // A finger held down takes the line along: every hour it passes is read out above the charts and
+            // shown on the maps. Those read the marker themselves; the screen is told the hour once, when
+            // the finger lifts, so it is not drawn again for every hour on the way.
+            .gesture(HoldScrub { x, holding in
+                scrub(holding)
+                if holding {
+                    if let hit = hour(at: x, start: start, hourWidth: hourWidth), hit != marker.live {
+                        Trace.log("scrub hour=\(hit)")
+                        marker.live = hit
+                    }
+                } else if let last = marker.live {
+                    Trace.log("scrub lifted")
+                    pick(last)
+                    marker.live = nil
+                }
+            })
+            .accessibilityElement(children: .ignore)
+            .accessibilityIdentifier("charts\(day.id - clock.dayNumber(now))")
+            .accessibilityLabel(tr("Charts for \(dayWord)"))
+            .accessibilityValue(model.scaleWords(over: day.all))        // what this day's own scale runs to
+            .accessibilityHint(tr("The forecast table shows the same hours as numbers."))
+    }
+}
+
+/// One day's page at one instant of the way from the common scale (`stretch` 0) to the day's own (1).
+/// SwiftUI moves `stretch` and asks for the picture again on every frame of the ease; nothing else on the
+/// screen is drawn for it.
+private struct SliceDrawing: View, @preconcurrency Animatable {
+    var stretch: Double
+    let place: Place
+    let model: ChartModel
+    let layout: ChartLayout
+    let day: ForecastDay
+    let now: Date
+    let start: Date
+    let hourWidth: CGFloat
+    let palette: Palette
+
+    var animatableData: Double {
+        get { stretch }
+        set { stretch = newValue }
+    }
+
+    var body: some View {
+        Canvas { context, size in
+            Trace.time("draw day=\(day.id - place.clock.dayNumber(now)) stretch=\(Trace.p(stretch))") {
+                var pen = ChartPen(context: context, place: place, palette: palette, start: start, hourWidth: hourWidth,
+                                   width: size.width, indices: day.all, now: now, minScore: model.minScore)
+                pen.header(day: day, height: size.height)
+                for (n, panel) in model.panels.enumerated() {
+                    pen.draw(panel, to: panel.axis(over: day.all, stretch: stretch), in: layout.plot(n), nights: model.nights)
+                }
+                pen.hourAxis(y: size.height - ChartLayout.hourAxis)
+            }
         }
-        .frame(width: width, height: layout.height)
-        .contentShape(.rect)
-        .onTapGesture { location in
-            pick(at: location.x, start: start, hourWidth: hourWidth)
-        }
-        // a finger held down takes the line along: every hour it passes is read out above the charts
-        .gesture(HoldScrub { x, holding in
-            scrub(holding)
-            if holding { pick(at: x, start: start, hourWidth: hourWidth) }
-        })
-        .accessibilityElement(children: .ignore)
-        .accessibilityIdentifier("charts\(day.id - clock.dayNumber(now))")
-        .accessibilityLabel(tr("Charts for \(dayWord)"))
-        .accessibilityHint(tr("The forecast table shows the same hours as numbers."))
     }
 }
 
 extension DaySlice {
-    /// The hour under a point of the page becomes the picked one.
-    fileprivate func pick(at x: CGFloat, start: Date, hourWidth: CGFloat) {
+    /// The hour under a point of the page.
+    fileprivate func hour(at x: CGFloat, start: Date, hourWidth: CGFloat) -> Int? {
         let time = start.addingTimeInterval(Double(x / hourWidth) * 3_600)
         let hours = place.hours
-        let hit = day.all.first { hours[$0].time <= time && time < hours[$0].end }
+        return day.all.first { hours[$0].time <= time && time < hours[$0].end }
             ?? day.all.min { abs(hours[$0].time.timeIntervalSince(time)) < abs(hours[$1].time.timeIntervalSince(time)) }
-        if let hit, hit != selectedHour { pick(hit) }
+    }
+}
+
+/// The picked hour on a day's page: a line through every chart, and the time at its top. It lies over the
+/// page as a layer of its own and reads the hour under a held finger itself, so a finger moving along a
+/// chart draws this again, a few strokes, and leaves the charts under it as they are.
+private struct HourLine: View {
+    let place: Place
+    let layout: ChartLayout
+    /// How many charts the page has.
+    let panels: Int
+    let day: ForecastDay
+    let now: Date
+    /// The hour the screen is on, when it is one of this day's.
+    let selectedHour: Int?
+    let marker: HourMarker
+    let pageWidth: CGFloat
+    let palette: Palette
+
+    var body: some View {
+        let hour = marker.live ?? selectedHour
+        let clock = place.clock
+        let start = clock.start(ofDay: day.id), end = clock.start(ofDay: day.id + 1)
+        let hourWidth = pageWidth / CGFloat(max(1, end.timeIntervalSince(start) / 3_600))
+        Canvas { context, size in
+            guard let hour, day.all.contains(hour) else { return }
+            var pen = ChartPen(context: context, place: place, palette: palette, start: start, hourWidth: hourWidth,
+                               width: size.width, indices: day.all, now: now, minScore: 0)
+            for n in 0..<panels { pen.hourLine(hour, in: layout.plot(n)) }
+            pen.hourMark(hour)
+        }
+        .frame(width: pageWidth, height: layout.height)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
 
@@ -502,10 +797,19 @@ private struct ChartPen {
 
     // MARK: one chart
 
-    mutating func draw(_ panel: ChartPanel, in band: CGRect, nights: [(start: Date, end: Date)], selected: Int) {
+    /// The line of the picked hour through one chart.
+    mutating func hourLine(_ index: Int, in band: CGRect) {
+        guard indices.contains(index) else { return }
+        let at = mid(index)
+        context.stroke(Path { $0.move(to: CGPoint(x: at, y: band.minY)); $0.addLine(to: CGPoint(x: at, y: band.maxY)) },
+                       with: .color(palette.chartLine), style: StrokeStyle(lineWidth: 1.5))
+    }
+
+    /// `axis` is the scale the chart is drawn to at this instant: the common one, a day's own, or on the way.
+    mutating func draw(_ panel: ChartPanel, to axis: ChartAxis, in band: CGRect, nights: [(start: Date, end: Date)]) {
         let frame = CGRect(x: 0, y: band.minY, width: width, height: band.height)
-        let span = panel.top - panel.bottom
-        func y(_ value: Double) -> CGFloat { frame.maxY - frame.height * CGFloat((value - panel.bottom) / span) }
+        let span = axis.top - axis.bottom
+        func y(_ value: Double) -> CGFloat { frame.maxY - frame.height * CGFloat((value - axis.bottom) / span) }
         var plot = context
         plot.clip(to: Path(frame))
 
@@ -520,8 +824,8 @@ private struct ChartPen {
                 plot.fill(Path(CGRect(x: from, y: frame.minY, width: to - from, height: frame.height)), with: .color(palette.chartPast))
             }
         }
-        for tick in panel.ticks {
-            plot.stroke(line(y(tick)), with: .color(palette.chartLine.opacity(0.12)), lineWidth: 1)
+        for mark in axis.marks {
+            plot.stroke(line(y(mark.value)), with: .color(palette.chartLine.opacity(0.12 * mark.strength)), lineWidth: 1)
         }
 
         series(panel, &plot, frame: frame, y: y)
@@ -530,11 +834,6 @@ private struct ChartPen {
         if nowX >= 0 && nowX <= width, let first = core.first, let last = core.last, now >= first.time, now <= last.end {
             plot.stroke(Path { $0.move(to: CGPoint(x: nowX, y: frame.minY)); $0.addLine(to: CGPoint(x: nowX, y: frame.maxY)) },
                         with: .color(palette.chartLine.opacity(0.75)), lineWidth: 1)
-        }
-        if indices.contains(selected) {
-            let at = mid(selected)
-            plot.stroke(Path { $0.move(to: CGPoint(x: at, y: frame.minY)); $0.addLine(to: CGPoint(x: at, y: frame.maxY)) },
-                        with: .color(palette.chartLine), style: StrokeStyle(lineWidth: 1.5))
         }
         if panel.footer > 0 { arrows(panel, y: frame.maxY + panel.footer / 2 + 2) }
     }
@@ -602,7 +901,7 @@ private struct ChartPen {
                 plot.fill(band, with: .color(palette.chartBand))
             }
             plot.stroke(Path.smooth(top), with: .color(ink), style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
-            if info.profile.flat < panel.top { dashed(&plot, y(info.profile.flat)) }
+            dashed(&plot, y(info.profile.flat))        // above the top of the scale it is outside the plot, and cut off with it
 
         case (.tide, .surf(let info)):
             let sea = info.hours
@@ -680,7 +979,7 @@ private struct ChartPen {
         case (.skiWind, .ski(let info)):
             curve({ Double(info.hours[$0].gust) }, width: 1, opacity: 0.45)
             curve { Double(info.hours[$0].wind) }
-            if panel.top > 70 { dashed(&plot, y(70)) }
+            dashed(&plot, y(70))
 
         case (.freeze, .ski(let info)):
             curve { Double(info.hours[$0].freezing ?? 0) }

@@ -34,7 +34,15 @@ final class DayTrack: NSObject {
     }
 
     private(set) var progress: CGFloat {
-        didSet { lead.progress = progress }
+        didSet {
+            lead.progress = progress
+            // a row pulled past its end moves nothing else, so that is not yet leaving the day
+            if !away, abs(bounded(progress) - home) > 0.004 {
+                away = true
+                Trace.log("track left")
+                left?()
+            }
+        }
     }
     private(set) var count: Int
     /// The day in the middle, as the rest of the screen has been told.
@@ -54,6 +62,13 @@ final class DayTrack: NSObject {
     /// The rows have come to rest on a day. This is the moment for work that would make a moving row
     /// stumble: redrawing the rest of the screen for the new day waits for it.
     var rested: ((Int) -> Void)?
+    /// The rows have set off from the day they were resting on, whoever moves them: a finger on a row or on
+    /// the screen, a tap gliding to another day. With `rested` it brackets every move; the charts are on the
+    /// one scale of the whole forecast between the two.
+    var left: (() -> Void)?
+    /// The day the rows last rested on, and whether they are away from it.
+    private var home: CGFloat
+    private var away = false
     /// Something that is not a row is still being moved by hand (the table): rest is not yet the end of it.
     var held = false
     /// The day was chosen by reading along the table: the table stays where the hand left it.
@@ -70,6 +85,7 @@ final class DayTrack: NSObject {
         self.count = max(1, count)
         middle = min(max(index, 0), max(0, count - 1))
         progress = CGFloat(middle)
+        home = CGFloat(middle)
         lead.progress = progress
         lead.origin = middle
     }
@@ -138,7 +154,7 @@ final class DayTrack: NSObject {
                 go(to: rest)             // held between two days and let go: on to the nearer one
             } else {
                 place(CGFloat(rest), except: row)
-                rested?(rest)
+                arrive(rest)
             }
             return rest
         default:
@@ -227,7 +243,7 @@ final class DayTrack: NSObject {
         guard animated, abs(progress - target) > 0.0005 else {
             stop()
             place(target)
-            rested?(Int(target))
+            arrive(Int(target))
             return
         }
         Trace.log("track go \(Int(target)) from=\(String(format: "%.3f", progress))")
@@ -249,6 +265,8 @@ final class DayTrack: NSObject {
         self.count = max(1, count)
         middle = min(max(index, 0), self.count - 1)
         lead.origin = middle
+        home = CGFloat(middle)          // put there, not moved there: nothing is told that the rows left
+        away = false
         place(CGFloat(middle))
     }
 
@@ -272,7 +290,7 @@ final class DayTrack: NSObject {
         if abs(now.value - glide.target) < 0.0005, abs(now.speed) < 0.02 {
             stop()
             place(glide.target)
-            rested?(Int(glide.target))
+            arrive(Int(glide.target))
         } else {
             speed = now.speed
             place(now.value)
@@ -280,6 +298,13 @@ final class DayTrack: NSObject {
     }
 
     // MARK: the number
+
+    /// The rows are at rest on a day.
+    private func arrive(_ index: Int) {
+        home = CGFloat(index)
+        away = false
+        rested?(index)
+    }
 
     private func nearest(_ value: CGFloat) -> Int {
         Int(bounded(value).rounded())
@@ -342,6 +367,16 @@ final class DayMarker {
     var index: Int
 
     init(_ index: Int) { self.index = index }
+}
+
+/// The hour under a finger that is held on a chart, while it moves along it. Only what must follow the
+/// finger at once reads it (the map and the small map pinned over the forecast, the charts' own line and the
+/// readings beside their titles): a view that reads it is drawn again for every hour the finger passes, and
+/// the screen as a whole is not. The screen's picked hour follows when the finger lifts.
+@MainActor
+@Observable
+final class HourMarker {
+    var live: Int?
 }
 
 /// Where a row comes to rest when a finger lets it go: on a whole day.

@@ -884,3 +884,155 @@ struct MorningNote {
         #expect(Morning.note(store, .surf, on: try day(10)) == nil)
     }
 }
+
+// MARK: - the charts on a day's own scale
+
+@Suite("The charts' scale")
+struct ChartScale {
+    /// On a scale of its own a day shows everything it has, is never tighter than the chart's floor and never
+    /// looser than the scale of the whole forecast. A chart with marks of its own keeps that one.
+    @Test(arguments: World.allCases)
+    func aDayFitsItsOwnScale(_ world: World) throws {
+        let data = try Fixtures.dataset(world)
+        var tighter = 0
+        for place in data.places {
+            let model = ChartModel(place: place, data: data)
+            for day in place.days {
+                for panel in model.panels {
+                    let own = panel.top(over: day.all)
+                    guard let fit = panel.fit else {
+                        #expect(own == panel.top, "\(place.id) \(panel.key)")
+                        continue
+                    }
+                    #expect(own <= panel.top && own >= fit.floor, "\(place.id) \(panel.key)")
+                    #expect(day.all.allSatisfy { fit.value($0) <= own }, "\(place.id) \(panel.key)")
+                    if own < panel.top { tighter += 1 }
+                }
+            }
+            #expect(model.panels.first { $0.kind == .score }?.fit == nil)
+            #expect(model.panels.first { $0.kind == .tide }?.fit == nil)
+            #expect(model.panels.first { $0.kind == .snow }?.fit == nil)
+        }
+        #expect(tighter > 0, "no day of the fixtures is smaller than the biggest of its forecast")
+    }
+
+    /// Half-way through the ease the picture is half-way, so the curves rise at one speed; a mark that only
+    /// one of the two scales has is half there, and at the end every mark in full lies under the top.
+    @Test(arguments: World.allCases)
+    func theEaseMovesThePictureEvenly(_ world: World) throws {
+        let data = try Fixtures.dataset(world)
+        var checked = 0
+        for place in data.places {
+            let model = ChartModel(place: place, data: data)
+            for day in place.days {
+                for panel in model.panels where panel.top(over: day.all) < panel.top {
+                    let from = panel.axis(over: day.all, stretch: 0), half = panel.axis(over: day.all, stretch: 0.5)
+                    let to = panel.axis(over: day.all, stretch: 1)
+                    #expect(from.top == panel.top && from.marks.map(\.value) == panel.ticks)
+                    #expect(abs(to.top - panel.top(over: day.all)) < 1e-9)
+                    #expect(abs(1 / half.top - (1 / from.top + 1 / to.top) / 2) < 1e-9)
+                    #expect(half.marks.allSatisfy { $0.strength == 1 || $0.strength == 0.5 })
+                    let shown = to.marks.filter { $0.strength == 1 }
+                    #expect(!shown.isEmpty && shown.allSatisfy { $0.value < to.top }, "\(place.id) \(panel.key) \(to.top)")
+                    #expect(to.marks.allSatisfy { $0.strength == 1 || $0.strength == 0 })
+                    checked += 1
+                }
+            }
+        }
+        #expect(checked > 0)
+    }
+
+    /// Every move of the days is bracketed: they leave a day once, however many steps the move has, and rest
+    /// once. Put on another day without a move, or pulled past the last day, they have not left.
+    @MainActor @Test func theTrackSaysWhenTheDaysLeaveAndRest() {
+        let track = DayTrack(count: 5, index: 1)
+        var told: [String] = []
+        track.left = { told.append("left") }
+        track.rested = { told.append("rested \($0)") }
+        track.dragBegan()
+        #expect(told.isEmpty)
+        _ = track.drag(to: 0.2)
+        _ = track.drag(to: 0.4)
+        #expect(told == ["left"])
+        track.go(to: 2, animated: false)
+        #expect(told == ["left", "rested 2"])
+        track.go(to: 3, animated: false)
+        #expect(told == ["left", "rested 2", "left", "rested 3"])
+        track.reset(count: 5, index: 4)
+        track.dragBegan()
+        _ = track.drag(to: 0.5)
+        #expect(told.count == 4)
+    }
+
+    /// A day gets its own scale half a second after the days have come to rest on it, and not at all when
+    /// they set off again before that.
+    @MainActor @Test func aDayGetsItsScaleHalfASecondAfterTheDaysRest() async throws {
+        let fit = ChartFit(day: 0)
+        #expect(fit.day == 0)
+        fit.leave()
+        #expect(fit.day == nil)
+        fit.rest(on: 2)
+        try await Task.sleep(for: .milliseconds(250))
+        #expect(fit.day == nil)
+        try await Task.sleep(for: .milliseconds(550))
+        #expect(fit.day == 2 && fit.last == 2)
+        fit.leave()
+        fit.rest(on: 3)
+        fit.leave()
+        try await Task.sleep(for: .milliseconds(800))
+        #expect(fit.day == nil && fit.last == 2)
+    }
+}
+
+// MARK: - the map, its notes and the small map
+
+@Suite("The map and its notes")
+struct MapAndNotes {
+    /// The notes show the same lines in every hour of a place, in one order: every line an hour has is one
+    /// of them, and each of them is there in some hour.
+    @Test(arguments: World.allCases)
+    func theNotesKeepTheirLines(_ world: World) throws {
+        for place in try Fixtures.dataset(world).places {
+            let labels = HourFacts.labels(place)
+            #expect(labels.last == "Score", "\(place.id)")
+            var seen: Set<String> = []
+            for hour in place.hours.indices {
+                let got = HourFacts.report(place, hour: hour).facts.map(\.label)
+                #expect(got == labels.filter { got.contains($0) }, "\(place.id) hour \(hour): \(got)")
+                seen.formUnion(got)
+            }
+            #expect(seen == Set(labels), "\(place.id)")
+            #expect(HourFacts.report(place, hour: 0).title == HourFacts.title(world))
+        }
+    }
+
+    /// The small map is pinned when no more of the big one is left than it covers itself, with the forecast
+    /// on screen. It gives way when the big one is back or the forecast has gone, and between the two it
+    /// stays as it is. A link to the forecast lands where it is pinned, with the forecast right under it.
+    @MainActor @Test func theSmallMapIsPinnedWhenTheBigOneHasGone() {
+        let pin = MapPin()
+        #expect(pin.zone(top: 900, bottom: 1_500) == -1)
+        pin.map = CGRect(x: 0, y: 700, width: 400, height: 304)             // ends at 1004
+        pin.forecast = CGRect(x: 0, y: 1_030, width: 400, height: 900)      // ends at 1930
+        func zone(_ top: CGFloat) -> Int { pin.zone(top: top, bottom: top + 600) }
+        #expect(zone(0) == -1)
+        #expect(zone(700) == -1)
+        #expect(zone(1_004 - MapStrip.room - 21) == -1)
+        #expect(zone(1_004 - MapStrip.room) == 0)
+        #expect(zone(1_004 - MapStrip.room + 20) == 1)
+        #expect(zone(1_030 - MapStrip.room) == 1)
+        #expect(zone(1_500) == 1)
+        #expect(zone(1_930 - MapStrip.room - 80) == 0)
+        #expect(zone(1_930 - MapStrip.room - 59) == -1)
+
+        #expect(!pin.shown)
+        pin.follow(0)
+        #expect(!pin.shown)
+        pin.follow(1)
+        #expect(pin.shown)
+        pin.follow(0)
+        #expect(pin.shown)
+        pin.follow(-1)
+        #expect(!pin.shown)
+    }
+}

@@ -1,6 +1,6 @@
 import Foundation
 
-/// One line of the notes beside the map: what one thing is doing in the picked hour.
+/// One line of the notes on the map (beside it on the page): what one thing is doing in the picked hour.
 struct Fact: Sendable, Identifiable, Equatable {
     enum Tone: Sendable, Equatable {
         case wind(WindKind)
@@ -44,7 +44,7 @@ enum SkiWindLevel: String, Sendable {
     }
 }
 
-/// What the map shows for the picked hour: the arrows' numbers and the notes under them.
+/// What the map says about the picked hour in words: the notes a tap on it brings up.
 struct HourReport: Sendable, Equatable {
     let title: String
     /// "Fri 11, 16:00, after dark"
@@ -52,41 +52,18 @@ struct HourReport: Sendable, Equatable {
     let facts: [Fact]
 }
 
-/// The room one line of the notes needs at a place: its label, and the longest things it says in any hour.
-struct FactRoom: Sendable, Identifiable, Equatable {
-    let label: String
-    let longest: [Fact]
-
-    var id: String { label }
-}
-
 enum HourFacts {
-    /// The lines in the order they are shown, on each side.
-    private static let order = ["Wind", "Swell", "Energy", "Water", "Tide", "Score"]
-    private static let skiOrder = ["Snow", "Sky", "Wind", "Cold", "0 °C", "Score"]
-
-    /// Every line the notes can show at a place, each with the longest texts it gets in any hour of the
-    /// forecast. The notes are laid out with room for these, so they keep one height from hour to hour.
-    static func room(_ place: Place, suit: (([String: Double]) -> String?)? = nil) -> [FactRoom] {
-        // per line, the four longest texts, longest first: the longest wraps to the most lines, and the
-        // runners-up are there for a wrap that falls badly
-        var longest: [String: [(fact: Fact, length: Int)]] = [:]
-        for index in place.hours.indices {
-            for fact in report(place, hour: index, suit: suit).facts {
-                var kept = longest[fact.label] ?? []
-                let length = fact.text.count + fact.note.count
-                if kept.count == 4, length <= kept[3].length { continue }
-                if kept.contains(where: { $0.fact == fact }) { continue }
-                let at = kept.firstIndex { $0.length < length } ?? kept.count     // after the ones as long: first come stays first
-                kept.insert((fact, length), at: at)
-                if kept.count > 4 { kept.removeLast() }
-                longest[fact.label] = kept
-            }
+    /// Every line the notes can show at a place, in their order. The notes show all of them in every hour,
+    /// one without a reading too, so a line is found in the same place from hour to hour.
+    static func labels(_ place: Place) -> [String] {
+        switch place.kind {
+        case .surf(let info):
+            return [key("Wind"), key("Swell"), key("Energy")] + (info.hours.contains { $0.sea != nil } ? [key("Water")] : [])
+                + (info.tidal && info.hours.contains { $0.tide != nil } ? [key("Tide")] : []) + [key("Score")]
+        case .ski(let info):
+            return [key("Snow"), key("Sky"), key("Wind"), key("Cold")] + (info.hours.contains { $0.freezing != nil } ? [key("0 °C")] : [])
+                + [key("Score")]
         }
-        let order = place.world == .ski ? skiOrder : order
-        return longest.keys
-            .sorted { (order.firstIndex(of: $0) ?? order.count, $0) < (order.firstIndex(of: $1) ?? order.count, $1) }
-            .map { label in FactRoom(label: label, longest: (longest[label] ?? []).map(\.fact)) }
     }
 
     static let windWords: [WindKind: String] = [
@@ -96,15 +73,26 @@ enum HourFacts {
         .glassy: key("There is almost no wind, so the water is smooth. Good."),
     ]
 
+    /// What the notes are called on each side.
+    static func title(_ world: World) -> String {
+        world == .ski ? tr("On the mountain") : tr("Wind and swell")
+    }
+
+    /// The hour the map is about, as it is written beside it: "Fri 11, 16:00".
+    static func when(_ place: Place, hour index: Int) -> String {
+        let time = place.hours[index].time
+        return "\(place.clock.dayLabel(time)), \(place.clock.hhmm(time))"
+    }
+
     static func report(_ place: Place, hour index: Int, suit: (([String: Double]) -> String?)? = nil) -> HourReport {
-        let core = place.hours[index], clock = place.clock
-        let when = "\(clock.dayLabel(core.time)), \(clock.hhmm(core.time))"
+        let core = place.hours[index]
+        let when = when(place, hour: index)
         switch place.kind {
         case .surf(let info):
-            return HourReport(title: tr("Wind and swell"), when: core.isDay ? when : tr("\(when), after dark"),
+            return HourReport(title: title(.surf), when: core.isDay ? when : tr("\(when), after dark"),
                               facts: surf(info, info.hours[index], core, suit: suit))
         case .ski(let info):
-            return HourReport(title: tr("On the mountain"), when: core.isDay ? when : tr("\(when), lifts closed"),
+            return HourReport(title: title(.ski), when: core.isDay ? when : tr("\(when), lifts closed"),
                               facts: ski(info, info.hours[index], core))
         }
     }

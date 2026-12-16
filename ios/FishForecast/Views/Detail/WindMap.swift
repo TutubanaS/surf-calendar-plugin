@@ -11,29 +11,18 @@ struct WindMap: View {
     var live = true
     @Environment(\.palette) private var palette
 
+    static let height: CGFloat = 260
+
     var body: some View {
-        if let latitude = place.latitude, let longitude = place.longitude {
-            let center = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
-            // about what the page shows: 17 km across for a beach, half that for a resort
-            let across: CLLocationDistance = place.world == .ski ? 9_000 : 17_000
-            Group {
-                if live {
-                    Map(initialPosition: .region(MKCoordinateRegion(center: center, latitudinalMeters: across * 0.66, longitudinalMeters: across)),
-                        interactionModes: [])
-                        .mapStyle(.standard(elevation: place.world == .ski ? .realistic : .flat, pointsOfInterest: .excludingAll))
-                        .mapControlVisibility(.hidden)
-                        .allowsHitTesting(false)
-                } else {
-                    palette.surface        // the map's place until the map is made
-                }
-            }
-                .overlay { ArrowOverlay(arrows: arrows, palette: palette) }
-                .overlay(alignment: .topLeading) { north }
-                .frame(height: 260)
-                .clipShape(.rect(cornerRadius: 26, style: .continuous))
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(spoken)
-        }
+        let arrows = MapArrow.list(place, hour: hour, ink: palette.ink)
+        // the map is the same picture for every hour: only what lies on it is made again when the hour changes
+        MapPicture(place: place, live: live)
+            .equatable()
+            .overlay { ArrowOverlay(arrows: arrows, palette: palette) }
+            .overlay(alignment: .topLeading) { north }
+            .frame(height: Self.height)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(MapArrow.spoken(arrows, at: place))
     }
 
     private var north: some View {
@@ -45,27 +34,40 @@ struct WindMap: View {
         .padding(10)
         .accessibilityHidden(true)
     }
+}
 
-    /// The arrows of the picked hour, the swell first.
-    private var arrows: [MapArrow] {
-        switch place.kind {
-        case .surf(let info):
-            let h = info.hours[hour]
-            var out = [MapArrow(id: "swell", bearing: h.swellDir, reach: 0.4, color: palette.ink, dashed: false,
-                                label: tr("Swell"), value: "\(Num.one(h.height)) m, \(Num.int(h.period)) s", word: "", visible: true)]
-            out.append(MapArrow(id: "wind", bearing: h.windDir, reach: 0.29, color: Signal.wind(h.kind), dashed: true,
-                                label: tr("Wind"), value: "\(h.wind) kn", word: tr(word: h.kind.word), visible: h.wind >= 1))
-            return out
-        case .ski(let info):
-            let h = info.hours[hour], level = SkiWindLevel(kmh: h.wind)
-            return [MapArrow(id: "wind", bearing: h.windDir, reach: 0.34, color: Signal.skiWind(level), dashed: true,
-                             label: tr("Wind"), value: "\(h.wind) km/h", word: tr(word: level.rawValue, in: "wind"), visible: true)]
-        }
+/// The map itself, without anything on it. It does not depend on the hour, and says so by being equal to
+/// itself from one hour to the next: MapKit is then left alone while a finger moves the hour along a chart.
+private struct MapPicture: View, Equatable {
+    let place: Place
+    let live: Bool
+    @Environment(\.palette) private var palette
+
+    nonisolated static func == (a: MapPicture, b: MapPicture) -> Bool {
+        a.live == b.live && a.place.id == b.place.id && a.place.world == b.place.world
+            && a.place.latitude == b.place.latitude && a.place.longitude == b.place.longitude
     }
 
-    private var spoken: String {
-        let parts = arrows.filter(\.visible).map { tr("\($0.label) \($0.value) \($0.word) from the \(Geo.compass($0.bearing))") }
-        return tr("Map of \(place.name).") + " " + parts.joined(separator: ". ")
+    var body: some View {
+        if live, let region = place.mapRegion(aspect: 0.66) {
+            Map(initialPosition: .region(region), interactionModes: [])
+                .mapStyle(.standard(elevation: place.world == .ski ? .realistic : .flat, pointsOfInterest: .excludingAll))
+                .mapControlVisibility(.hidden)
+                .allowsHitTesting(false)
+        } else {
+            palette.surface        // the map's place until the map is made, and at a place without coordinates
+        }
+    }
+}
+
+extension Place {
+    /// What the maps of a place show: about what the page does, 17 km across for a beach and half that for
+    /// a resort. `aspect` is the picture's height over its width.
+    func mapRegion(aspect: Double) -> MKCoordinateRegion? {
+        guard let latitude, let longitude else { return nil }
+        let across: CLLocationDistance = world == .ski ? 9_000 : 17_000
+        return MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: latitude, longitude: longitude),
+                                  latitudinalMeters: across * aspect, longitudinalMeters: across)
     }
 }
 
@@ -81,6 +83,28 @@ struct MapArrow: Identifiable, Equatable {
     let value: String
     let word: String
     let visible: Bool
+
+    /// The arrows of an hour at a place, the swell first.
+    static func list(_ place: Place, hour: Int, ink: Color) -> [MapArrow] {
+        switch place.kind {
+        case .surf(let info):
+            let h = info.hours[hour]
+            return [MapArrow(id: "swell", bearing: h.swellDir, reach: 0.4, color: ink, dashed: false,
+                             label: tr("Swell"), value: "\(Num.one(h.height)) m, \(Num.int(h.period)) s", word: "", visible: true),
+                    MapArrow(id: "wind", bearing: h.windDir, reach: 0.29, color: Signal.wind(h.kind), dashed: true,
+                             label: tr("Wind"), value: "\(h.wind) kn", word: tr(word: h.kind.word), visible: h.wind >= 1)]
+        case .ski(let info):
+            let h = info.hours[hour], level = SkiWindLevel(kmh: h.wind)
+            return [MapArrow(id: "wind", bearing: h.windDir, reach: 0.34, color: Signal.skiWind(level), dashed: true,
+                             label: tr("Wind"), value: "\(h.wind) km/h", word: tr(word: level.rawValue, in: "wind"), visible: true)]
+        }
+    }
+
+    /// The map in words: where each thing on it comes from.
+    static func spoken(_ arrows: [MapArrow], at place: Place) -> String {
+        let parts = arrows.filter(\.visible).map { tr("\($0.label) \($0.value) \($0.word) from the \(Geo.compass($0.bearing))") }
+        return tr("Map of \(place.name).") + " " + parts.joined(separator: ". ")
+    }
 }
 
 /// Where a label sits, told from its arrow: how far from the middle of the map, and how many degrees round
@@ -92,7 +116,7 @@ private struct TagPlace: Equatable {
     var radius: Double
 }
 
-private struct ArrowOverlay: View {
+struct ArrowOverlay: View {
     let arrows: [MapArrow]
     let palette: Palette
     @State private var tagSizes: [String: CGSize] = [:]
@@ -156,7 +180,7 @@ private struct ArrowOverlay: View {
     }
 
     /// The degrees to turn from one direction to another, the short way round: -180 up to 180.
-    private static func turn(from: Double, to: Double) -> Double {
+    static func turn(from: Double, to: Double) -> Double {
         (to - from + 540).truncatingRemainder(dividingBy: 360) - 180
     }
 
@@ -259,11 +283,13 @@ private struct ArrowScene<Tag: View>: View, @preconcurrency Animatable {
 private struct ArrowArm: Shape {
     let length: CGFloat
     let head: CGFloat
+    /// How far from the centre the arrow stops: clear of the pin.
+    var gap: CGFloat = 17
 
     func path(in rect: CGRect) -> Path {
         var path = Path()
         path.move(to: CGPoint(x: rect.midX, y: rect.midY - length))
-        path.addLine(to: CGPoint(x: rect.midX, y: rect.midY - 17 - head * 0.6))
+        path.addLine(to: CGPoint(x: rect.midX, y: rect.midY - gap - head * 0.6))
         return path
     }
 }
@@ -271,14 +297,59 @@ private struct ArrowArm: Shape {
 /// The arrowhead, stopping short of the pin.
 private struct ArrowHead: Shape {
     let size: CGFloat
+    var gap: CGFloat = 17
 
     func path(in rect: CGRect) -> Path {
         var path = Path()
-        path.move(to: CGPoint(x: rect.midX, y: rect.midY - 17))
-        path.addLine(to: CGPoint(x: rect.midX - size * 0.62, y: rect.midY - 17 - size))
-        path.addLine(to: CGPoint(x: rect.midX + size * 0.62, y: rect.midY - 17 - size))
+        path.move(to: CGPoint(x: rect.midX, y: rect.midY - gap))
+        path.addLine(to: CGPoint(x: rect.midX - size * 0.62, y: rect.midY - gap - size))
+        path.addLine(to: CGPoint(x: rect.midX + size * 0.62, y: rect.midY - gap - size))
         path.closeSubpath()
         return path
+    }
+}
+
+/// The arrows alone, small and without their labels: the picture of the map that stays with the forecast.
+/// They turn the short way round like the big ones, so a finger moving along a chart swings them.
+struct SmallArrows: View {
+    let arrows: [MapArrow]
+    let pin: Color
+    /// The angles as drawn: they keep counting past 360 so an arrow turns the short way round.
+    @State private var turned: [String: Double] = [:]
+
+    var body: some View {
+        GeometryReader { proxy in
+            let size = proxy.size, short = min(size.width, size.height)
+            // the same fanning apart as on the big map, for two arrows from nearly one direction
+            let aim = MapLayout.place(arrows, sizes: [:], in: size).bearings
+            ZStack {
+                ForEach(arrows) { arrow in
+                    let head: CGFloat = arrow.dashed ? 7 : 9
+                    ArrowArm(length: arrow.reach * 1.15 * short, head: head, gap: 9)
+                        .stroke(arrow.color, style: StrokeStyle(lineWidth: arrow.dashed ? 2.5 : 3, lineCap: .butt, dash: arrow.dashed ? [5, 3] : []))
+                        .overlay { ArrowHead(size: head, gap: 9).fill(arrow.color) }
+                        .rotationEffect(.degrees(turned[arrow.id] ?? aim[arrow.id] ?? arrow.bearing))
+                        .opacity(arrow.visible ? 1 : 0)
+                }
+                Circle()
+                    .fill(pin)
+                    .stroke(.white, lineWidth: 2)
+                    .frame(width: 9, height: 9)
+            }
+            .frame(width: size.width, height: size.height)
+            .onChange(of: aim, initial: true) { _, aim in
+                var angles = turned
+                for (id, bearing) in aim {
+                    let before = angles[id] ?? bearing
+                    angles[id] = before + ArrowOverlay.turn(from: before, to: bearing)
+                }
+                if turned.isEmpty {
+                    turned = angles        // seen for the first time: simply there
+                } else if angles != turned {
+                    withAnimation(.spring(duration: 0.5, bounce: 0)) { turned = angles }
+                }
+            }
+        }
     }
 }
 

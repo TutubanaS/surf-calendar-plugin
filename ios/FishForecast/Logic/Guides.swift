@@ -54,7 +54,7 @@ enum Guides {
                          read: [
                             tr("Each hump is one day of daylight: the higher the line, the better the surf. Nights are left out."),
                             tr("The darker stretch left of the now line is the last three days, scored with the same rules. Compare it with a day you were in the water."),
-                            tr("Tap any chart: the value for that hour appears beside each title, and the map above follows."),
+                            tr("Tap any chart, or hold and slide along it: the value for that hour appears beside each title, and the map follows. A small map stays at the top for that once the big one has scrolled away."),
                             tr("Orange is the part above the dashed line (\(minScore)). \(run) or more such hours in a row become a calendar event."),
                             tr("The dark stripes are the hours without daylight. The thin vertical line is now."),
                             tr("Drag the charts sideways, or tap a day at the top, to move through the two weeks."),
@@ -152,7 +152,7 @@ enum Guides {
                             tr("One column is one hour. Nights are left out. Scroll sideways for other days, or tap a day at the top."),
                             tr("Score is the 0 to 10 rating: grey is flat, green rideable, pale green good, orange means go. An orange line under the hour marks a calendar window."),
                             tr("Surf is what breaks at the beach; Sea is the height a few kilometres out. Surf, period and energy get stronger in colour the bigger they are. Wind is green when offshore or calm, grey when cross-shore, coral when onshore."),
-                            tr("Tap a column to put that hour on the map and in the notes under it."),
+                            tr("Tap a column to put that hour on the map. A tap on the map brings up its notes."),
                          ],
                          tips: [tr("Look for a column where the score, the period and a green wind line up.")],
                          watch: tr("Faded columns are behind us. The last three days are a look back with today's rules, not what was forecast then."))
@@ -171,7 +171,7 @@ enum Guides {
                          read: [
                             tr("Each bar is the snow that falls in that hour, in centimetres. Further out in the forecast one bar stands for three hours."),
                             tr("It is worked out for two thirds of the way up the lifts: the weather model gives the precipitation, and the temperature up there decides whether it is snow or rain."),
-                            tr("Tap an hour to see its total over the last 24 hours in the notes above."),
+                            tr("Tap an hour, then the map: its notes give the total over the last 24 hours."),
                          ],
                          tips: [tr("10 cm or more overnight and then sun: that is a powder day.")],
                          watch: tr("Snow amounts are the least certain part of a forecast, more so beyond three days. Wind also moves snow off ridges into gullies."))

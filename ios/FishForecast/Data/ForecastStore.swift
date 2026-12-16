@@ -77,7 +77,6 @@ final class ForecastStore {
     private var refreshing = false
     /// Worked out once per place and forecast, and asked for on every redraw of a place's screen.
     @ObservationIgnored private var said: [String: [DaySay]] = [:]
-    @ObservationIgnored private var roomed: [String: [FactRoom]] = [:]
 
     /// `defaults` is where the reader's choices are kept: the app's own, or a set of a test's own.
     init(defaults: UserDefaults = .standard) {
@@ -179,16 +178,6 @@ final class ForecastStore {
         if said.count > 24 { said.removeAll() }         // a few screens back and forth, not every place ever opened
         said[key] = days
         return days
-    }
-
-    /// The lines of the notes beside the map at a place, with the longest each gets in any hour.
-    func factsRoom(_ place: Place) -> [FactRoom] {
-        let key = stamp(place)
-        if let known = roomed[key] { return known }
-        let lines = Trace.time("factsRoom \(place.id)") { HourFacts.room(place, suit: suit) }
-        if roomed.count > 24 { roomed.removeAll() }
-        roomed[key] = lines
-        return lines
     }
 
     /// A place in one forecast, read with one set of gear rules.
@@ -470,7 +459,6 @@ final class ForecastStore {
     /// Another language: every sentence kept here is forgotten, and the list lines are made again.
     func languageChanged() {
         said.removeAll()
-        roomed.removeAll()
         rides.removeAll()
         for world in World.allCases { summarize(world) }
     }
