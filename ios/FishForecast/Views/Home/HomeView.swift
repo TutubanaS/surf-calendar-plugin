@@ -20,6 +20,9 @@ struct HomeView: View {
 
 /// The headline, the pickers and the places of one side.
 private struct HomeList: View, Equatable {
+    /// The air between the parts of the screen: the card, the chips, the stretch and the list.
+    static let gap: CGFloat = 18
+
     let world: World
     /// Opens a place from the headline card.
     let open: (PlaceLink) -> Void
@@ -150,7 +153,8 @@ private struct HomeList: View, Equatable {
                     }
                 }
             } header: {
-                VStack(alignment: .leading, spacing: 10) {
+                // one rhythm down the screen: the card, the chips, the stretch, the list, each with the same air
+                VStack(alignment: .leading, spacing: HomeList.gap) {
                     ScopeBar(world: world, mine: mine.count, lists: store.lists.filter { $0.world == world }, countries: data.countries,
                              selection: scope, add: { newName = ""; naming = true },
                              remove: { id in withAnimation(.snappy(duration: 0.25)) { store.removeList(id) } },
@@ -159,6 +163,7 @@ private struct HomeList: View, Equatable {
                     }
                     WhenPicker()
                 }
+                .padding(.bottom, HomeList.gap - 2)
                 .listRowInsets(EdgeInsets())
                 .textCase(nil)
             } footer: {
@@ -166,11 +171,11 @@ private struct HomeList: View, Equatable {
                      ?? tr("\(Overview.updated(data.generated)). The forecast is rebuilt every 3 hours from Open-Meteo data."))
                     .font(.footnote)
                     .foregroundStyle(palette.muted)
-                    .padding(.top, 6)
+                    .padding(.top, 10)
             }
         }
         .listStyle(.insetGrouped)
-        .listSectionSpacing(14)
+        .listSectionSpacing(HomeList.gap)
         .contentMargins(.top, 4, for: .scrollContent)
         .scrollContentBackground(.hidden)
         .refreshable { await store.refresh() }
@@ -456,7 +461,6 @@ struct WhenPicker: View {
             }
             .pickerStyle(.segmented)
         }
-        .padding(.bottom, 4)
     }
 }
 
