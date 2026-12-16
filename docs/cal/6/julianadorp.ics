@@ -7,28 +7,4 @@ X-WR-CALNAME:Surf: Julianadorp aan Zee (6/10 and up)
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:from6-359ca2e7fa792945@surf-windows
-DTSTAMP:20261216T170000Z
-DTSTART:20261222T090000Z
-DTEND:20261222T140000Z
-SUMMARY:👍 Julianadorp aan Zee 6.5/10 · 1.4m 7s WNW · 3kn WNW
-DESCRIPTION:Best 6.5/10 at 10:00. Forecast confidence: low. 4 wave models s
- ay 0.6 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 10:00     6.5   1.4m  7.3s WNW   1.1m           3kn (g7) WNW glass
- y\nTue 11:00     6.5   1.3m  7.2s WNW   1.1m           4kn (g8) WNW glassy
- \nTue 12:00     6.5   1.3m  7.0s WNW   1.1m           4kn (g9)   W glassy\
- nTue 13:00     6.5   1.3m  7.0s WNW   1.0m           5kn (g10) WNW glassy\
- nTue 14:00     6.5   1.3m  7.0s WNW   1.0m           5kn (g11) WNW glassy\
- n\nGenerated 2026-12-16 17:00 UTC from Open-Meteo.\n\nFull forecast: https
- ://tutubanas.github.io/surf-calendar-plugin/#spot=julianadorp
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=julianadorp
-LOCATION:Julianadorp aan Zee
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Julianadorp aan Zee 6.5/10 · 1.4m 7s WNW · 3kn WNW
-TRIGGER;VALUE=DATE-TIME:20261222T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

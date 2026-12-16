@@ -7,4 +7,28 @@ X-WR-CALNAME:Surf: Texel (Paal 9) (7/10 and up)
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from7-252a32401e7705ee@surf-windows
+DTSTAMP:20261216T210000Z
+DTSTART:20261222T090000Z
+DTEND:20261222T120000Z
+SUMMARY:👍 Texel (Paal 9) 7.5/10 · 0.8m 8s NW · 6kn E
+DESCRIPTION:Best 7.5/10 at 10:00. Forecast confidence: low. 4 wave models s
+ ay 0.6 to 1.1 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 10:00     7.5   0.8m  8.0s  NW   0.8m           6kn (g10)   E offs
+ hore\nTue 11:00       7   0.8m  8.0s NNW   0.8m           6kn (g11) ENE of
+ fshore\nTue 12:00       7   0.8m  7.6s NNW   0.8m           6kn (g11) ENE 
+ offshore\n\nCheck the webcam before you go: https://texelinformatie.nl/web
+ cams-texel/webcam-surfstrand-paal-9/\nGenerated 2026-12-16 21:00 UTC from 
+ Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-pl
+ ugin/#spot=texel-paal-9
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=texel-paal-9
+LOCATION:Texel (Paal 9)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Texel (Paal 9) 7.5/10 · 0.8m 8s NW · 6kn E
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

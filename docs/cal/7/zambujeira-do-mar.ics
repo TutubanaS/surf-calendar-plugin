@@ -7,4 +7,30 @@ X-WR-CALNAME:Surf: Zambujeira do Mar (7/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from7-6e85e2b848cf0368@surf-windows
+DTSTAMP:20261216T210000Z
+DTSTART:20261223T080000Z
+DTEND:20261223T120000Z
+SUMMARY:👍 Zambujeira do Mar 7.5/10 · 2.2m 10s NW · 6kn NNE
+DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: low. 4 wave models s
+ ay 2.0 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 08:00     7.5   2.2m  9.6s  NW   1.6m           6kn (g11) NNE cros
+ s\nWed 09:00     7.5   2.1m  9.8s  NW   1.6m           6kn (g11)  NE cross
+ \nWed 10:00     7.5   2.1m  9.9s  NW   1.6m           6kn (g11)  NE cross\
+ nWed 11:00       7   2.1m 10.0s  NW   1.6m           6kn (g11) NNE cross\n
+ \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/zambuje
+ ira-do-mar/\nGenerated 2026-12-16 21:00 UTC from Open-Meteo.\n\nFull forec
+ ast: https://tutubanas.github.io/surf-calendar-plugin/#spot=zambujeira-do-
+ mar
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zambujeira-do-ma
+ r
+LOCATION:Zambujeira do Mar
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Zambujeira do Mar 7.5/10 · 2.2m 10s NW · 6kn NNE
+TRIGGER;VALUE=DATE-TIME:20261223T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

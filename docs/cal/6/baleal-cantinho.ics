@@ -9,57 +9,82 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-99e769f786bc1fe6@surf-windows
-DTSTAMP:20261216T170000Z
+DTSTAMP:20261216T210000Z
 DTSTART:20261217T080000Z
 DTEND:20261217T130000Z
-SUMMARY:🔥 Baleal (Cantinho da Baía) 8.5/10 · 2.7m 13s NW · 5kn W
+SUMMARY:🔥 Baleal (Cantinho da Baía) 8.5/10 · 2.7m 13s NW · 5kn WNW
 DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: high. 5 wave models 
  say 2.4 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nThu 08:00     8.5   2.7m 12.9s  NW   2.3m           5kn (g11)   W cro
- ss\nThu 09:00     8.5   2.7m 12.9s  NW   2.3m           6kn (g12) WNW cros
- s\nThu 10:00     8.5   2.7m 12.9s  NW   2.3m           6kn (g13)   W cross
- \nThu 11:00     8.5   2.7m 12.9s  NW   2.2m           6kn (g13)   W cross\
- nThu 12:00     7.6   2.7m 12.9s  NW   2.2m           7kn (g11)   W cross\n
- \nCheck the webcam before you go: https://www.balealsurfcamp.com/peniche-b
- aleal-beach-webcam/\nNotes: Mellow corner of the bay\; a good place to lea
- rn.\nGenerated 2026-12-16 17:00 UTC from Open-Meteo.\n\nFull forecast: htt
- ps://tutubanas.github.io/surf-calendar-plugin/#spot=baleal-cantinho
+ ind\nThu 08:00     8.5   2.7m 12.7s  NW   2.2m           5kn (g11) WNW gla
+ ssy\nThu 09:00     8.5   2.7m 12.7s  NW   2.2m           6kn (g12) WNW cro
+ ss\nThu 10:00     8.5   2.7m 12.8s  NW   2.2m           6kn (g13)   W cros
+ s\nThu 11:00     8.5   2.7m 12.8s  NW   2.2m           6kn (g13)   W cross
+ \nThu 12:00     7.6   2.7m 12.8s  NW   2.2m           8kn (g12)   W cross\
+ n\nCheck the webcam before you go: https://www.balealsurfcamp.com/peniche-
+ baleal-beach-webcam/\nNotes: Mellow corner of the bay\; a good place to le
+ arn.\nGenerated 2026-12-16 21:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ tps://tutubanas.github.io/surf-calendar-plugin/#spot=baleal-cantinho
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=baleal-cantinho
 LOCATION:Baleal (Cantinho da Baía)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Baleal (Cantinho da Baía) 8.5/10 · 2.7m 13s NW · 5kn W
+DESCRIPTION:🔥 Baleal (Cantinho da Baía) 8.5/10 · 2.7m 13s NW · 5kn WN
+ W
+TRIGGER;VALUE=DATE-TIME:20261217T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-0462c2273920c0b0@surf-windows
+DTSTAMP:20261216T210000Z
+DTSTART:20261217T160000Z
+DTEND:20261217T180000Z
+SUMMARY:👍 Baleal (Cantinho da Baía) 7.5/10 · 2.7m 13s NW · 8kn WSW
+DESCRIPTION:Best 7.5/10 at 17:00. Forecast confidence: high. 5 wave models 
+ say 2.5 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nThu 16:00     6.4   2.7m 12.8s  NW   2.3m           9kn (g16) WSW cro
+ ss\nThu 17:00     7.5   2.7m 12.8s  NW   2.3m           8kn (g14) WSW cros
+ s\n\nCheck the webcam before you go: https://www.balealsurfcamp.com/penich
+ e-baleal-beach-webcam/\nNotes: Mellow corner of the bay\; a good place to 
+ learn.\nGenerated 2026-12-16 21:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://tutubanas.github.io/surf-calendar-plugin/#spot=baleal-cantinho
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=baleal-cantinho
+LOCATION:Baleal (Cantinho da Baía)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Baleal (Cantinho da Baía) 7.5/10 · 2.7m 13s NW · 8kn WS
+ W
 TRIGGER;VALUE=DATE-TIME:20261217T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-8632de8a8c45674a@surf-windows
-DTSTAMP:20261216T170000Z
+DTSTAMP:20261216T210000Z
 DTSTART:20261223T090000Z
 DTEND:20261223T180000Z
-SUMMARY:🔥 Baleal (Cantinho da Baía) 8/10 · 2.8m 10s NW · 1kn W
-DESCRIPTION:Best 8/10 at 12:00. Forecast confidence: low. 3 wave models say
-  2.5 to 3.6 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 09:00     6.1   2.9m  9.9s  NW   2.2m           3kn (g6)   N glassy\
- nWed 10:00     7.5   2.9m  9.9s  NW   2.2m           2kn (g2)   N glassy\n
- Wed 11:00     7.5   2.8m  9.9s  NW   2.1m           1kn (g2) NNW glassy\nW
- ed 12:00       8   2.8m  9.8s  NW   2.1m           1kn (g2)   W glassy\nWe
- d 13:00       7   2.7m  9.7s  NW   2.0m           1kn (g12)  NW glassy\nWe
- d 14:00       7   2.6m  9.7s  NW   2.0m           3kn (g12) NNW glassy\nWe
- d 15:00       7   2.6m  9.6s  NW   1.9m           4kn (g12) NNW glassy\nWe
- d 16:00       7   2.5m 10.8s  NW   1.9m           4kn (g10) NNW glassy\nWe
- d 17:00     6.8   2.4m 10.8s  NW   1.8m           4kn (g10)   N glassy\n\n
+SUMMARY:🔥 Baleal (Cantinho da Baía) 8/10 · 2.6m 10s NW · 1kn W
+DESCRIPTION:Best 8/10 at 12:00. Forecast confidence: low. 4 wave models say
+  2.2 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 09:00     6.1   2.7m 10.5s  NW   1.9m           3kn (g6)   N glassy\
+ nWed 10:00     7.5   2.7m 10.5s  NW   1.9m           2kn (g2)   N glassy\n
+ Wed 11:00     7.5   2.6m 10.5s  NW   2.0m           1kn (g2) NNW glassy\nW
+ ed 12:00       8   2.6m 10.5s  NW   2.0m           1kn (g2)   W glassy\nWe
+ d 13:00       7   2.5m 10.4s  NW   1.9m           1kn (g12)  NW glassy\nWe
+ d 14:00       7   2.5m 10.4s  NW   1.9m           3kn (g12) NNW glassy\nWe
+ d 15:00       7   2.4m 10.4s  NW   1.8m           4kn (g12) NNW glassy\nWe
+ d 16:00       7   2.4m 10.7s  NW   1.8m           4kn (g10) NNW glassy\nWe
+ d 17:00     7.8   2.3m 11.3s  NW   1.8m           4kn (g10)   N glassy\n\n
  Check the webcam before you go: https://www.balealsurfcamp.com/peniche-bal
  eal-beach-webcam/\nNotes: Mellow corner of the bay\; a good place to learn
- .\nGenerated 2026-12-16 17:00 UTC from Open-Meteo.\n\nFull forecast: https
+ .\nGenerated 2026-12-16 21:00 UTC from Open-Meteo.\n\nFull forecast: https
  ://tutubanas.github.io/surf-calendar-plugin/#spot=baleal-cantinho
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=baleal-cantinho
 LOCATION:Baleal (Cantinho da Baía)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Baleal (Cantinho da Baía) 8/10 · 2.8m 10s NW · 1kn W
+DESCRIPTION:🔥 Baleal (Cantinho da Baía) 8/10 · 2.6m 10s NW · 1kn W
 TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT
