@@ -121,6 +121,14 @@ private struct HomeList: View, Equatable {
             }
 
             Section {
+                // What the list under it is: whose places, ranked for which stretch. It heads the card like a
+                // row of its own, in the side's colour, and follows the chip and the stretch chosen above.
+                if let first = places.first {
+                    let stretch = tr(word: store.when.phrase)
+                    ListLead(title: scope == "my" ? tr(word: world.mine) : list?.name ?? data.countries.first { $0.code == scope }.map { Lang.country($0.code, $0.name) } ?? "",
+                             line: tr("Best \(stretch): \(Overview.span(first, in: store.when, now: store.now))"), count: places.count)
+                        .listRowBackground(palette.tint.opacity(0.16).background(palette.surface))
+                }
                 if let list {
                     Button {
                         editing = list
@@ -149,7 +157,7 @@ private struct HomeList: View, Equatable {
                              keep: { kept = true }, trembling: $trembling) { picked in
                         withAnimation(.snappy(duration: 0.25)) { savedScope = picked }
                     }
-                    WhenPicker(span: places.first.map { Overview.span($0, in: store.when, now: store.now) })
+                    WhenPicker()
                 }
                 .listRowInsets(EdgeInsets())
                 .textCase(nil)
@@ -435,8 +443,6 @@ private struct ScopeBar: View {
 
 /// The stretch the list is ranked for: today, this weekend, or the whole forecast.
 struct WhenPicker: View {
-    /// The dates the chosen stretch stands for at the first place of the list: "Sat 12 – Sun 13".
-    let span: String?
     @Environment(ForecastStore.self) private var store
     @Environment(\.palette) private var palette
 
@@ -449,15 +455,41 @@ struct WhenPicker: View {
                 }
             }
             .pickerStyle(.segmented)
-            if let span {
-                let stretch = tr(word: store.when.phrase)
-                Text(tr("Best \(stretch): \(span)"))
-                    .font(.footnote)
-                    .foregroundStyle(palette.muted)
-                    .padding(.leading, 4)
-            }
         }
         .padding(.bottom, 4)
+    }
+}
+
+/// The head of a list: whose places these are and what they are ranked for.
+struct ListLead: View {
+    let title: String
+    /// "Best in the next 2 weeks: until Mon 28"
+    let line: String
+    let count: Int
+    @Environment(\.palette) private var palette
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.headline)
+                    .foregroundStyle(palette.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+                Text(line)
+                    .font(.subheadline)
+                    .foregroundStyle(palette.ink.opacity(0.7))
+                    .lineLimit(2)
+                    .contentTransition(.opacity)
+            }
+            Spacer(minLength: 8)
+            Text(verbatim: "\(count)")
+                .font(.figure(.title3, weight: .semibold))
+                .foregroundStyle(palette.tint)
+        }
+        .padding(.vertical, 2)
+        .animation(.easeInOut(duration: 0.25), value: line)
+        .accessibilityElement(children: .combine)
     }
 }
 
