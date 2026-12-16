@@ -8,44 +8,26 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:9dbad78bc225e096@surf-windows
-DTSTAMP:20261216T030000Z
-DTSTART:20261221T110000Z
-DTEND:20261221T130000Z
-SUMMARY:🤏 Camperduin 5/10 · 0.5m 10s NW · 6kn WNW
-DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low. 4 wave models say
-  0.2 to 0.8 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 12:00       5   0.5m 10.2s  NW   0.5m           6kn (g11) WNW onshor
- e\nMon 13:00       5   0.6m 10.0s  NW   0.6m           7kn (g13) WNW onsho
- re\n\nGenerated 2026-12-16 03:00 UTC from Open-Meteo.\n\nFull forecast: ht
+UID:936121f2e17483f1@surf-windows
+DTSTAMP:20261216T050000Z
+DTSTART:20261222T110000Z
+DTEND:20261222T160000Z
+SUMMARY:👍 Camperduin 6.5/10 · 1.2m 6s WNW · 4kn SSW
+DESCRIPTION:Best 6.5/10 at 12:00. Forecast confidence: low. 4 wave models s
+ ay 0.7 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 12:00     6.5   1.2m  6.0s WNW   1.0m           4kn (g10) SSW glas
+ sy\nTue 13:00       5   1.3m  6.2s WNW   1.1m           4kn (g10) SSW glas
+ sy\nTue 14:00       5   1.3m  6.3s WNW   1.1m           3kn (g10)  SW glas
+ sy\nTue 15:00       5   1.3m  6.4s WNW   1.1m           2kn (g10) WSW glas
+ sy\nTue 16:00       5   1.3m  6.5s WNW   1.2m           3kn (g10) WNW glas
+ sy\n\nGenerated 2026-12-16 05:00 UTC from Open-Meteo.\n\nFull forecast: ht
  tps://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
 LOCATION:Camperduin
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Camperduin 5/10 · 0.5m 10s NW · 6kn WNW
-TRIGGER;VALUE=DATE-TIME:20261221T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e80a78c7661e8faf@surf-windows
-DTSTAMP:20261216T030000Z
-DTSTART:20261222T140000Z
-DTEND:20261222T160000Z
-SUMMARY:🤏 Camperduin 5/10 · 1.0m 7s SW · 2kn WSW
-DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: low. 4 wave models say
-  0.8 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 15:00       5   1.0m  6.5s  SW   1.0m           2kn (g10) WSW glassy
- \nTue 16:00       5   1.0m  6.6s WNW   1.0m           3kn (g10) WNW glassy
- \n\nGenerated 2026-12-16 03:00 UTC from Open-Meteo.\n\nFull forecast: http
- s://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
-LOCATION:Camperduin
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Camperduin 5/10 · 1.0m 7s SW · 2kn WSW
+DESCRIPTION:👍 Camperduin 6.5/10 · 1.2m 6s WNW · 4kn SSW
 TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT

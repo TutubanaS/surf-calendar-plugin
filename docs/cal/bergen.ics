@@ -7,4 +7,29 @@ X-WR-CALNAME:Surf: Bergen aan Zee
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:a71f3792184da2d6@surf-windows
+DTSTAMP:20261216T050000Z
+DTSTART:20261222T110000Z
+DTEND:20261222T160000Z
+SUMMARY:🤏 Bergen aan Zee 6/10 · 1.2m 6s WNW · 4kn SSW
+DESCRIPTION:Best 6/10 at 12:00. Forecast confidence: low. 4 wave models say
+  0.7 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 12:00       6   1.2m  6.0s WNW   1.0m           4kn (g9) SSW glassy\
+ nTue 13:00       5   1.3m  6.2s WNW   1.0m           4kn (g9) SSW glassy\n
+ Tue 14:00       5   1.3m  6.3s WNW   1.1m           3kn (g9)  SW glassy\nT
+ ue 15:00       5   1.3m  6.4s WNW   1.1m           2kn (g9)   W glassy\nTu
+ e 16:00     5.1   1.3m  6.5s WNW   1.1m           3kn (g10) WNW glassy\n\n
+ Check the webcam before you go: https://www.strandweer.nu/livestreams/berg
+ en-aan-zee/\nGenerated 2026-12-16 05:00 UTC from Open-Meteo.\n\nFull forec
+ ast: https://tutubanas.github.io/surf-calendar-plugin/#spot=bergen
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bergen
+LOCATION:Bergen aan Zee
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Bergen aan Zee 6/10 · 1.2m 6s WNW · 4kn SSW
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR
