@@ -127,10 +127,11 @@ private struct HomeList: View, Equatable {
                 // What the list under it is: whose places, ranked for which stretch. It heads the card like a
                 // row of its own, in the side's colour, and follows the chip and the stretch chosen above.
                 if let first = places.first {
-                    let stretch = tr(word: store.when.phrase)
                     ListLead(title: scope == "my" ? tr(word: world.mine) : list?.name ?? data.countries.first { $0.code == scope }.map { Lang.country($0.code, $0.name) } ?? "",
-                             line: tr("Best \(stretch): \(Overview.span(first, in: store.when, now: store.now))"), count: places.count)
-                        .listRowBackground(palette.tint.opacity(0.16).background(palette.surface))
+                             mark: scope == "my" ? .symbol("star.fill") : list != nil ? .symbol("list.bullet") : ScopeBar.flag(scope).map { .flag($0) } ?? .symbol("globe.europe.africa.fill"),
+                             stretch: tr(word: store.when.phrase), span: Overview.span(first, in: store.when, now: store.now))
+                        .listRowBackground(LinearGradient(colors: [palette.heroTop, palette.heroBottom], startPoint: .top, endPoint: .bottom))
+                        .listRowSeparator(.hidden)
                 }
                 if let list {
                     Button {
@@ -464,36 +465,69 @@ struct WhenPicker: View {
     }
 }
 
-/// The head of a list: whose places these are and what they are ranked for.
+/// The head of a list: whose places these are and what they are ranked for. It is the card's title bar,
+/// in the dark of the headline card above, so the list reads as one piece with its name on it.
 struct ListLead: View {
+    enum Mark: Equatable {
+        case symbol(String)
+        case flag(String)
+    }
+
     let title: String
-    /// "Best in the next 2 weeks: until Mon 28"
-    let line: String
-    let count: Int
-    @Environment(\.palette) private var palette
+    let mark: Mark
+    /// "in the next 2 weeks"
+    let stretch: String
+    /// "until Mon 28", "Sat 19 – Sun 20"
+    let span: String
 
     var body: some View {
-        HStack(alignment: .center, spacing: 10) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                    .font(.headline)
-                    .foregroundStyle(palette.ink)
+        HStack(alignment: .center, spacing: 12) {
+            ZStack {
+                Circle().fill(.white.opacity(0.14))
+                switch mark {
+                case .symbol(let name):
+                    Image(systemName: name)
+                        .font(.footnote.weight(.bold))
+                        .foregroundStyle(.white)
+                case .flag(let flag):
+                    Text(verbatim: flag).font(.body)
+                }
+            }
+            .frame(width: 36, height: 36)
+            .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(tr("Best \(stretch)"))
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.white.opacity(0.72))
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
-                Text(line)
-                    .font(.subheadline)
-                    .foregroundStyle(palette.ink.opacity(0.7))
-                    .lineLimit(2)
-                    .contentTransition(.opacity)
+                Text(title)
+                    .font(.display(.headline))
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
             }
             Spacer(minLength: 8)
-            Text(verbatim: "\(count)")
-                .font(.figure(.title3, weight: .semibold))
-                .foregroundStyle(palette.tint)
+            Label {
+                Text(span).monospacedDigit()
+            } icon: {
+                Image(systemName: "calendar")
+            }
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(.white)
+            .lineLimit(1)
+            .minimumScaleFactor(0.75)
+            .padding(.horizontal, 10)
+            .frame(height: 30)
+            .background(.white.opacity(0.16), in: .capsule)
+            .contentTransition(.opacity)
         }
-        .padding(.vertical, 2)
-        .animation(.easeInOut(duration: 0.25), value: line)
-        .accessibilityElement(children: .combine)
+        .padding(.vertical, 6)
+        .animation(.easeInOut(duration: 0.25), value: span)
+        .animation(.easeInOut(duration: 0.25), value: title)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(title). \(tr("Best \(stretch): \(span)"))")
+        .accessibilityAddTraits(.isHeader)
     }
 }
 
