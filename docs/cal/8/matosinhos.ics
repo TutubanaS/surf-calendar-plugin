@@ -8,63 +8,83 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from8-ac952f225ec2e939@surf-windows
-DTSTAMP:20261215T180000Z
-DTSTART:20261217T080000Z
-DTEND:20261217T110000Z
-SUMMARY:🔥 Matosinhos 9/10 · 2.4m 14s WNW · 4kn ESE
-DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: medium. 4 wave models 
- say 2.2 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nThu 08:00       9   2.4m 13.5s WNW   1.7m           4kn (g7) ESE glas
- sy\nThu 09:00       9   2.4m 13.5s WNW   1.7m           5kn (g9)  SE cross
- \nThu 10:00       9   2.3m 13.5s WNW   1.7m           7kn (g12) SSE cross\
- n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-
- de-matosinhos/\nNotes: Sheltered by the Leixões harbour wall\, so it need
- s a solid swell.\nGenerated 2026-12-15 18:00 UTC from Open-Meteo.\n\nFull 
- forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=matosinho
- s
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=matosinhos
-LOCATION:Matosinhos
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:from8-df2a1baa478280ee@surf-windows
-DTSTAMP:20261215T180000Z
-DTSTART:20261221T080000Z
-DTEND:20261221T100000Z
-SUMMARY:🔥 Matosinhos 8/10 · 3.5m 13s NW · 3kn E
-DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 3 wave models say
-  3.0 to 3.7 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 08:00       8   3.5m 13.4s  NW   2.5m           3kn (g6)   E glassy\
- nMon 09:00       8   3.4m 13.5s  NW   2.3m           3kn (g6)   E glassy\n
+UID:from8-1d38d508b078e80d@surf-windows
+DTSTAMP:20261216T000000Z
+DTSTART:20261216T140000Z
+DTEND:20261216T180000Z
+SUMMARY:🔥 Matosinhos 9/10 · 2.7m 14s W · 6kn NW
+DESCRIPTION:Best 9/10 at 15:00. Forecast confidence: high. 4 wave models sa
+ y 2.5 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nWed 14:00     8.5   2.7m 13.5s   W   2.0m           5kn (g20)   W glass
+ y\nWed 15:00       9   2.7m 13.5s   W   2.0m           6kn (g15)  NW cross
+ \nWed 16:00       9   2.7m 13.5s   W   1.9m           8kn (g14)  NW cross\
+ nWed 17:00       9   2.6m 13.5s   W   1.9m           7kn (g14) NNW cross\n
  \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-d
  e-matosinhos/\nNotes: Sheltered by the Leixões harbour wall\, so it needs
-  a solid swell.\nGenerated 2026-12-15 18:00 UTC from Open-Meteo.\n\nFull f
+  a solid swell.\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull f
  orecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=matosinhos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=matosinhos
 LOCATION:Matosinhos
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Matosinhos 9/10 · 2.7m 14s W · 6kn NW
+TRIGGER;VALUE=DATE-TIME:20261216T060000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from8-05f6555312c11e3c@surf-windows
-DTSTAMP:20261215T180000Z
-DTSTART:20261221T120000Z
-DTEND:20261221T180000Z
-SUMMARY:🔥 Matosinhos 9/10 · 3.1m 14s NW · 3kn SSE
-DESCRIPTION:Best 9/10 at 12:00. Forecast confidence: low. 3 wave models say
-  2.6 to 3.3 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 12:00       9   3.1m 13.5s  NW   2.2m           3kn (g7) SSE glassy\
- nMon 13:00     8.5   3.0m 13.3s  NW   2.2m           2kn (g8)   S glassy\n
- Mon 14:00     8.5   2.9m 13.2s  NW   2.1m           2kn (g8)   W glassy\nM
- on 15:00     8.5   2.8m 13.2s  NW   2.1m           4kn (g8) WNW glassy\nMo
- n 16:00     8.5   2.7m 13.1s  NW   2.0m           5kn (g10) WNW glassy\nMo
- n 17:00       8   2.6m 12.9s  NW   1.9m           5kn (g10) WNW onshore\n\
+UID:from8-ac952f225ec2e939@surf-windows
+DTSTAMP:20261216T000000Z
+DTSTART:20261217T080000Z
+DTEND:20261217T110000Z
+SUMMARY:🔥 Matosinhos 9/10 · 2.3m 13s WNW · 4kn ESE
+DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: high. 4 wave models sa
+ y 2.2 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nThu 08:00       9   2.3m 13.5s WNW   1.7m           4kn (g7) ESE glassy
+ \nThu 09:00       9   2.3m 13.5s WNW   1.6m           5kn (g9)  SE cross\n
+ Thu 10:00       9   2.3m 13.5s WNW   1.6m           7kn (g12)  SE cross\n\
  nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-de
  -matosinhos/\nNotes: Sheltered by the Leixões harbour wall\, so it needs 
- a solid swell.\nGenerated 2026-12-15 18:00 UTC from Open-Meteo.\n\nFull fo
+ a solid swell.\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull fo
  recast: https://tutubanas.github.io/surf-calendar-plugin/#spot=matosinhos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=matosinhos
 LOCATION:Matosinhos
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Matosinhos 9/10 · 2.3m 13s WNW · 4kn ESE
+TRIGGER;VALUE=DATE-TIME:20261217T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-df2a1baa478280ee@surf-windows
+DTSTAMP:20261216T000000Z
+DTSTART:20261221T080000Z
+DTEND:20261221T180000Z
+SUMMARY:🔥 Matosinhos 9/10 · 3.1m 14s NW · 3kn ESE
+DESCRIPTION:Best 9/10 at 10:00. Forecast confidence: low. 3 wave models say
+  2.8 to 3.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 08:00       8   3.3m 13.4s  NW   2.5m           3kn (g6)   E glassy\
+ nMon 09:00       8   3.2m 13.5s  NW   2.3m           3kn (g6)   E glassy\n
+ Mon 10:00       9   3.1m 13.5s  NW   2.3m           3kn (g7) ESE glassy\nM
+ on 11:00       9   3.0m 13.3s  NW   2.2m           3kn (g7)  SE glassy\nMo
+ n 12:00       9   2.9m 13.2s  NW   2.1m           3kn (g7) SSE glassy\nMon
+  13:00     8.5   2.8m 13.1s  NW   2.1m           2kn (g8)   S glassy\nMon 
+ 14:00       8   2.7m 12.9s  NW   2.0m           2kn (g8)   W glassy\nMon 1
+ 5:00       8   2.7m 12.8s  NW   1.9m           4kn (g8) WNW glassy\nMon 16
+ :00       8   2.6m 12.6s  NW   1.9m           5kn (g10) WNW glassy\nMon 17
+ :00       8   2.5m 12.5s  NW   1.8m           5kn (g10) WNW onshore\n\nChe
+ ck the webcam before you go: https://beachcam.meo.pt/livecams/praia-de-mat
+ osinhos/\nNotes: Sheltered by the Leixões harbour wall\, so it needs a so
+ lid swell.\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull foreca
+ st: https://tutubanas.github.io/surf-calendar-plugin/#spot=matosinhos
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=matosinhos
+LOCATION:Matosinhos
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Matosinhos 9/10 · 3.1m 14s NW · 3kn ESE
+TRIGGER;VALUE=DATE-TIME:20261221T060000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

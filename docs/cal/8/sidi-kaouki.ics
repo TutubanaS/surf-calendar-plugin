@@ -9,71 +9,133 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-5ffbb79917282361@surf-windows
-DTSTAMP:20261215T120000Z
+DTSTAMP:20261216T000000Z
 DTSTART:20261216T080000Z
-DTEND:20261216T110000Z
-SUMMARY:🔥 Sidi Kaouki 9/10 · 1.8m 16s WNW · 4kn E
-DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: high. 5 wave models sa
- y 1.7 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nWed 08:00       9   1.8m 15.9s WNW   1.6m           4kn (g6)   E glassy
- \nWed 09:00       9   1.8m 15.7s WNW   1.6m           3kn (g6)   E glassy\
- nWed 10:00       9   1.9m 15.2s WNW   1.6m           2kn (g5)   E glassy\n
- \nGenerated 2026-12-15 12:00 UTC from Open-Meteo.\n\nFull forecast: https:
- //tutubanas.github.io/surf-calendar-plugin/#spot=sidi-kaouki
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sidi-kaouki
-LOCATION:Sidi Kaouki
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:from8-bfbea02fd092007f@surf-windows
-DTSTAMP:20261215T120000Z
-DTSTART:20261217T080000Z
-DTEND:20261217T120000Z
-SUMMARY:🔥 Sidi Kaouki 8.5/10 · 2.0m 14s WNW · 3kn ESE
-DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: medium. 5 wave model
- s say 1.8 to 2.1 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nThu 08:00     8.5   2.0m 13.5s WNW   1.5m           3kn (g4) ESE gl
- assy\nThu 09:00     8.5   2.0m 13.5s WNW   1.5m           2kn (g4) ENE gla
- ssy\nThu 10:00     8.5   2.0m 13.5s  NW   1.5m           2kn (g5)   E glas
- sy\nThu 11:00     8.5   2.0m 13.5s  NW   1.5m           4kn (g7) ENE glass
- y\n\nGenerated 2026-12-15 12:00 UTC from Open-Meteo.\n\nFull forecast: htt
+DTEND:20261216T100000Z
+SUMMARY:🔥 Sidi Kaouki 9.5/10 · 1.8m 16s WNW · 3kn ESE
+DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: high. 5 wave models 
+ say 1.8 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nWed 08:00     9.5   1.8m 15.9s WNW   1.6m           3kn (g6) ESE glas
+ sy\nWed 09:00     9.5   1.8m 15.7s WNW   1.6m           3kn (g6) ESE glass
+ y\n\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull forecast: htt
  ps://tutubanas.github.io/surf-calendar-plugin/#spot=sidi-kaouki
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sidi-kaouki
 LOCATION:Sidi Kaouki
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Sidi Kaouki 9.5/10 · 1.8m 16s WNW · 3kn ESE
+TRIGGER;VALUE=DATE-TIME:20261216T060000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from8-b0617c83e424604c@surf-windows
-DTSTAMP:20261215T120000Z
-DTSTART:20261218T080000Z
-DTEND:20261218T110000Z
-SUMMARY:🔥 Sidi Kaouki 8/10 · 2.2m 13s NW · 3kn E
-DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: medium. 4 wave models 
- say 1.9 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nFri 08:00       8   2.2m 12.6s  NW   1.5m           3kn (g5)   E glas
- sy\nFri 09:00       8   2.2m 12.4s  NW   1.5m           4kn (g6)   E glass
- y\nFri 10:00       8   2.2m 12.4s  NW   1.5m           2kn (g7)   E glassy
- \n\nGenerated 2026-12-15 12:00 UTC from Open-Meteo.\n\nFull forecast: http
- s://tutubanas.github.io/surf-calendar-plugin/#spot=sidi-kaouki
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sidi-kaouki
-LOCATION:Sidi Kaouki
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:from8-f8ed2776930080f3@surf-windows
-DTSTAMP:20261215T120000Z
-DTSTART:20261219T080000Z
-DTEND:20261219T110000Z
-SUMMARY:🔥 Sidi Kaouki 9/10 · 2.7m 13s NW · 2kn SE
-DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
-  2.3 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSat 08:00       9   2.7m 13.3s  NW   1.9m           2kn (g4)  SE glassy\
- nSat 09:00       8   2.8m 13.5s  NW   1.9m           2kn (g4) SSE glassy\n
- Sat 10:00       8   2.8m 13.6s  NW   1.9m           3kn (g13) SSW glassy\n
- \nGenerated 2026-12-15 12:00 UTC from Open-Meteo.\n\nFull forecast: https:
+UID:from8-bfbea02fd092007f@surf-windows
+DTSTAMP:20261216T000000Z
+DTSTART:20261217T080000Z
+DTEND:20261217T110000Z
+SUMMARY:🔥 Sidi Kaouki 9/10 · 1.9m 14s WNW · 3kn ESE
+DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: high. 5 wave models sa
+ y 1.8 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nThu 08:00       9   1.9m 14.1s WNW   1.5m           3kn (g6) ESE glassy
+ \nThu 09:00       9   1.9m 14.1s WNW   1.5m           2kn (g6)   E glassy\
+ nThu 10:00       9   1.9m 14.1s WNW   1.5m           2kn (g4) ENE glassy\n
+ \nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull forecast: https:
  //tutubanas.github.io/surf-calendar-plugin/#spot=sidi-kaouki
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sidi-kaouki
 LOCATION:Sidi Kaouki
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Sidi Kaouki 9/10 · 1.9m 14s WNW · 3kn ESE
+TRIGGER;VALUE=DATE-TIME:20261217T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-b85be840b694a19f@surf-windows
+DTSTAMP:20261216T000000Z
+DTSTART:20261217T160000Z
+DTEND:20261217T180000Z
+SUMMARY:🔥 Sidi Kaouki 8.5/10 · 2.2m 14s NW · 6kn N
+DESCRIPTION:Best 8.5/10 at 16:00. Forecast confidence: medium. 5 wave model
+ s say 1.8 to 2.5 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nThu 16:00     8.5   2.2m 13.5s  NW   1.7m           6kn (g11)   N c
+ ross\nThu 17:00     8.5   2.3m 13.5s  NW   1.7m           5kn (g10)   N gl
+ assy\n\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://tutubanas.github.io/surf-calendar-plugin/#spot=sidi-kaouki
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sidi-kaouki
+LOCATION:Sidi Kaouki
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Sidi Kaouki 8.5/10 · 2.2m 14s NW · 6kn N
+TRIGGER;VALUE=DATE-TIME:20261217T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-b0617c83e424604c@surf-windows
+DTSTAMP:20261216T000000Z
+DTSTART:20261218T080000Z
+DTEND:20261218T130000Z
+SUMMARY:🔥 Sidi Kaouki 9.5/10 · 2.4m 14s NW · 3kn E
+DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: medium. 5 wave model
+ s say 2.1 to 2.5 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nFri 08:00     9.5   2.4m 13.5s  NW   1.8m           3kn (g6)   E gl
+ assy\nFri 09:00     9.5   2.4m 13.4s  NW   1.8m           3kn (g6)   E gla
+ ssy\nFri 10:00     9.5   2.3m 13.4s  NW   1.8m           3kn (g7)   E glas
+ sy\nFri 11:00     9.5   2.3m 13.3s  NW   1.8m           5kn (g9)   E offsh
+ ore\nFri 12:00     8.3   2.3m 13.3s  NW   1.8m           4kn (g9)   E glas
+ sy\n\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ tps://tutubanas.github.io/surf-calendar-plugin/#spot=sidi-kaouki
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sidi-kaouki
+LOCATION:Sidi Kaouki
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Sidi Kaouki 9.5/10 · 2.4m 14s NW · 3kn E
+TRIGGER;VALUE=DATE-TIME:20261218T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-f8ed2776930080f3@surf-windows
+DTSTAMP:20261216T000000Z
+DTSTART:20261219T080000Z
+DTEND:20261219T110000Z
+SUMMARY:🔥 Sidi Kaouki 8.5/10 · 2.7m 13s NW · 4kn SSW
+DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 4 wave models s
+ ay 2.4 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSat 08:00     8.5   2.7m 13.4s  NW   1.9m           4kn (g8) SSW glass
+ y\nSat 09:00       8   2.8m 13.4s  NW   1.9m           4kn (g8) SSW glassy
+ \nSat 10:00       8   2.8m 13.4s  NW   1.9m           5kn (g13)  SW onshor
+ e\n\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://tutubanas.github.io/surf-calendar-plugin/#spot=sidi-kaouki
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sidi-kaouki
+LOCATION:Sidi Kaouki
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Sidi Kaouki 8.5/10 · 2.7m 13s NW · 4kn SSW
+TRIGGER;VALUE=DATE-TIME:20261219T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-da80f250bebd0dcd@surf-windows
+DTSTAMP:20261216T000000Z
+DTSTART:20261220T080000Z
+DTEND:20261220T100000Z
+SUMMARY:🔥 Sidi Kaouki 8.5/10 · 2.9m 15s NNW · 6kn NE
+DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 4 wave models s
+ ay 2.9 to 3.1 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSun 08:00     8.5   2.9m 14.7s NNW   2.0m           6kn (g13)  NE cros
+ s\nSun 09:00     8.5   3.1m 15.8s NNW   2.2m           8kn (g13) NNE cross
+ \n\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://tutubanas.github.io/surf-calendar-plugin/#spot=sidi-kaouki
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sidi-kaouki
+LOCATION:Sidi Kaouki
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Sidi Kaouki 8.5/10 · 2.9m 15s NNW · 6kn NE
+TRIGGER;VALUE=DATE-TIME:20261220T060000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

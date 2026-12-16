@@ -9,41 +9,50 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-ae7be1b553209acd@surf-windows
-DTSTAMP:20261215T180000Z
+DTSTAMP:20261216T000000Z
 DTSTART:20261217T080000Z
-DTEND:20261217T110000Z
-SUMMARY:🔥 Vila do Conde (Azurara) 10/10 · 2.2m 14s W · 4kn ESE
-DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: medium. 4 wave models
-  say 2.2 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  
- wind\nThu 08:00      10   2.2m 13.5s   W   2.3m           4kn (g7) ESE gla
- ssy\nThu 09:00      10   2.2m 13.5s   W   2.2m           5kn (g9)  SE offs
- hore\nThu 10:00       9   2.2m 13.5s   W   2.2m           6kn (g11) SSE cr
- oss\n\nCheck the webcam before you go: https://www.surftotal.com/camaras-r
- eport/grande-porto-douro-litoral/azurara\nGenerated 2026-12-15 18:00 UTC f
- rom Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calenda
- r-plugin/#spot=azurara
+DTEND:20261217T120000Z
+SUMMARY:🔥 Vila do Conde (Azurara) 9.5/10 · 2.2m 14s W · 7kn SE
+DESCRIPTION:Best 9.5/10 at 10:00. Forecast confidence: high. 4 wave models 
+ say 2.1 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nThu 08:00     8.7   2.2m 13.5s   W   2.3m           4kn (g8)   E glas
+ sy\nThu 09:00     9.1   2.2m 13.5s   W   2.2m           5kn (g8) ESE offsh
+ ore\nThu 10:00     9.5   2.2m 13.5s   W   2.2m           7kn (g11)  SE cro
+ ss\nThu 11:00       8   2.2m 13.5s   W   2.2m           9kn (g15) SSE cros
+ s\n\nCheck the webcam before you go: https://www.surftotal.com/camaras-rep
+ ort/grande-porto-douro-litoral/azurara\nGenerated 2026-12-16 00:00 UTC fro
+ m Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-
+ plugin/#spot=azurara
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=azurara
 LOCATION:Vila do Conde (Azurara)
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Vila do Conde (Azurara) 9.5/10 · 2.2m 14s W · 7kn SE
+TRIGGER;VALUE=DATE-TIME:20261217T060000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-8d23011171c53aa8@surf-windows
-DTSTAMP:20261215T180000Z
+DTSTAMP:20261216T000000Z
 DTSTART:20261221T080000Z
-DTEND:20261221T120000Z
-SUMMARY:🔥 Vila do Conde (Azurara) 8/10 · 3.3m 13s NW · 4kn ESE
-DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 3 wave models say
-  3.0 to 3.5 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 08:00       8   3.3m 13.4s  NW   2.9m           4kn (g6) ESE glassy\
- nMon 09:00       8   3.2m 13.5s  NW   2.8m           4kn (g6) ESE glassy\n
- Mon 10:00       8   3.1m 13.5s  NW   2.7m           4kn (g7) ESE glassy\nM
- on 11:00       8   3.0m 13.5s  NW   2.6m           3kn (g7)  SE glassy\n\n
- Check the webcam before you go: https://www.surftotal.com/camaras-report/g
- rande-porto-douro-litoral/azurara\nGenerated 2026-12-15 18:00 UTC from Ope
- n-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugi
- n/#spot=azurara
+DTEND:20261221T100000Z
+SUMMARY:🔥 Vila do Conde (Azurara) 8.5/10 · 3.3m 13s NW · 4kn ESE
+DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 3 wave models s
+ ay 3.0 to 3.3 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nMon 08:00     8.5   3.3m 13.4s  NW   2.9m           4kn (g6) ESE glass
+ y\nMon 09:00     8.5   3.2m 13.5s  NW   2.8m           4kn (g6) ESE glassy
+ \n\nCheck the webcam before you go: https://www.surftotal.com/camaras-repo
+ rt/grande-porto-douro-litoral/azurara\nGenerated 2026-12-16 00:00 UTC from
+  Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-p
+ lugin/#spot=azurara
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=azurara
 LOCATION:Vila do Conde (Azurara)
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Vila do Conde (Azurara) 8.5/10 · 3.3m 13s NW · 4kn ESE
+TRIGGER;VALUE=DATE-TIME:20261221T060000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

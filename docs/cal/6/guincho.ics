@@ -8,49 +8,47 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-8fcca1a350a0b17e@surf-windows
-DTSTAMP:20261215T120000Z
-DTSTART:20261215T080000Z
-DTEND:20261215T180000Z
-SUMMARY:🔥 Guincho 10/10 · 1.5m 18s WNW · 7kn E
-DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: high. 4 wave models s
- ay 1.2 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 08:00     9.5   1.4m 18.6s WNW   1.6m           5kn (g10)   E offs
- hore\nTue 09:00      10   1.5m 18.3s WNW   1.7m           7kn (g10)   E of
- fshore\nTue 10:00      10   1.6m 18.1s WNW   1.8m           7kn (g13)   E 
- offshore\nTue 11:00      10   1.8m 18.1s WNW   2.0m           8kn (g14) ES
- E offshore\nTue 12:00      10   1.9m 17.9s WNW   2.1m           8kn (g14) 
- ESE offshore\nTue 13:00      10   2.0m 17.6s WNW   2.3m           8kn (g14
- ) ESE offshore\nTue 14:00       8   2.2m 17.3s WNW   2.4m           8kn (g
- 14)  SE offshore\nTue 15:00       8   2.3m 16.6s WNW   2.4m           7kn 
- (g14)  SE offshore\nTue 16:00       8   2.4m 16.5s WNW   2.5m           7k
- n (g13)  SE offshore\nTue 17:00       8   2.4m 16.4s WNW   2.6m           
- 7kn (g12)  SE offshore\n\nCheck the webcam before you go: https://beachcam
- .meo.pt/livecams/praia-do-guincho/\nGenerated 2026-12-15 12:00 UTC from Op
- en-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plug
- in/#spot=guincho
+UID:from6-a5f4b44ad14e01e4@surf-windows
+DTSTAMP:20261216T000000Z
+DTSTART:20261216T100000Z
+DTEND:20261216T120000Z
+SUMMARY:🤏 Guincho 6/10 · 2.6m 14s WNW · 12kn SSW
+DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: high. 4 wave models sa
+ y 2.5 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nWed 10:00       6   2.6m 14.3s WNW   2.5m          12kn (g23) SSW cross
+ \nWed 11:00       6   2.6m 14.3s WNW   2.6m           9kn (g22)  SW cross\
+ n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-
+ do-guincho/\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull forec
+ ast: https://tutubanas.github.io/surf-calendar-plugin/#spot=guincho
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=guincho
 LOCATION:Guincho
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Guincho 6/10 · 2.6m 14s WNW · 12kn SSW
+TRIGGER;VALUE=DATE-TIME:20261216T060000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-d3b33c2ee1d09b83@surf-windows
-DTSTAMP:20261215T120000Z
-DTSTART:20261217T140000Z
-DTEND:20261217T180000Z
-SUMMARY:🤏 Guincho 6/10 · 2.4m 12s WNW · 10kn W
-DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: medium. 4 wave models 
- say 2.2 to 3.3 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nThu 14:00       6   2.4m 12.3s WNW   2.3m          10kn (g21)   W ons
- hore\nThu 15:00       6   2.4m 12.3s WNW   2.3m           9kn (g18)   W on
- shore\nThu 16:00       6   2.4m 12.2s WNW   2.3m          10kn (g17)   W o
- nshore\nThu 17:00       6   2.4m 12.2s WNW   2.3m          10kn (g18)   W 
- onshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecam
- s/praia-do-guincho/\nGenerated 2026-12-15 12:00 UTC from Open-Meteo.\n\nFu
- ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=guinch
- o
+UID:from6-0af0449b14ffbf87@surf-windows
+DTSTAMP:20261216T000000Z
+DTSTART:20261217T100000Z
+DTEND:20261217T120000Z
+SUMMARY:👍 Guincho 7/10 · 2.5m 13s WNW · 4kn W
+DESCRIPTION:Best 7/10 at 11:00. Forecast confidence: high. 4 wave models sa
+ y 2.2 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nThu 10:00     6.4   2.5m 13.0s WNW   2.4m           3kn (g8) WNW glassy
+ \nThu 11:00       7   2.5m 13.0s WNW   2.4m           4kn (g12)   W glassy
+ \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia
+ -do-guincho/\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull fore
+ cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=guincho
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=guincho
 LOCATION:Guincho
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Guincho 7/10 · 2.5m 13s WNW · 4kn W
+TRIGGER;VALUE=DATE-TIME:20261217T060000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

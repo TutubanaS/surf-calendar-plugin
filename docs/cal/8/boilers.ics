@@ -9,65 +9,59 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-35b2150c95e7b8c2@surf-windows
-DTSTAMP:20261215T120000Z
+DTSTAMP:20261216T000000Z
 DTSTART:20261216T070000Z
-DTEND:20261216T180000Z
-SUMMARY:🔥 Boilers 10/10 · 1.7m 16s NW · 3kn E
-DESCRIPTION:Best 10/10 at 07:00. Forecast confidence: high. 5 wave models s
+DTEND:20261216T170000Z
+SUMMARY:🔥 Boilers 10/10 · 1.8m 16s NW · 4kn ENE
+DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: high. 5 wave models s
  ay 1.7 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 07:00      10   1.7m 16.1s  NW   2.0m           3kn (g10)   E glas
- sy\nWed 08:00      10   1.8m 15.9s  NW   2.0m           4kn (g6)   E glass
- y\nWed 09:00      10   1.8m 15.8s  NW   2.1m           3kn (g6)   E glassy
- \nWed 10:00      10   1.8m 15.6s  NW   2.1m           1kn (g6)  NE glassy\
- nWed 11:00     8.5   1.9m 15.3s  NW   2.1m           1kn (g5) WNW glassy\n
- Wed 12:00     8.5   1.9m 15.0s  NW   2.1m           2kn (g6)   W glassy\nW
- ed 13:00     8.5   1.9m 14.8s  NW   2.1m           3kn (g7) WNW glassy\nWe
- d 14:00     8.5   1.9m 14.8s  NW   2.1m           4kn (g7)  NW glassy\nWed
-  15:00     8.5   1.9m 14.8s  NW   2.1m           4kn (g8)  NW glassy\nWed 
- 16:00       9   1.9m 14.8s  NW   2.1m           6kn (g10) NNW cross\nWed 1
- 7:00       9   1.9m 14.6s  NW   2.1m           6kn (g12)   N cross\n\nGene
- rated 2026-12-15 12:00 UTC from Open-Meteo.\n\nFull forecast: https://tutu
- banas.github.io/surf-calendar-plugin/#spot=boilers
+ nd\nWed 07:00     8.7   1.8m 16.4s  NW   2.1m           4kn (g8) ENE glass
+ y\nWed 08:00     9.6   1.8m 16.1s  NW   2.1m           4kn (g7)  NE glassy
+ \nWed 09:00      10   1.8m 15.9s  NW   2.1m           4kn (g8) ENE glassy\
+ nWed 10:00     9.5   1.9m 15.7s  NW   2.1m           2kn (g6) NNW glassy\n
+ Wed 11:00       9   1.9m 15.3s  NW   2.1m           1kn (g4) WNW glassy\nW
+ ed 12:00     8.5   1.9m 14.9s  NW   2.1m           3kn (g6) WNW glassy\nWe
+ d 13:00     8.5   1.9m 14.8s  NW   2.1m           4kn (g8) WNW glassy\nWed
+  14:00     8.5   1.9m 14.8s  NW   2.1m           4kn (g9)  NW glassy\nWed 
+ 15:00       9   1.9m 14.8s  NW   2.1m           5kn (g10)  NW glassy\nWed 
+ 16:00     8.4   1.9m 14.8s  NW   2.1m           6kn (g11) NNW cross\n\nGen
+ erated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull forecast: https://tut
+ ubanas.github.io/surf-calendar-plugin/#spot=boilers
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=boilers
 LOCATION:Boilers
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Boilers 10/10 · 1.8m 16s NW · 4kn ENE
+TRIGGER;VALUE=DATE-TIME:20261216T060000Z
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-eef6acaf3e6d0709@surf-windows
-DTSTAMP:20261215T120000Z
+DTSTAMP:20261216T000000Z
 DTSTART:20261217T070000Z
-DTEND:20261217T140000Z
-SUMMARY:🔥 Boilers 10/10 · 1.9m 14s NW · 4kn E
-DESCRIPTION:Best 10/10 at 07:00. Forecast confidence: medium. 5 wave models
-  say 1.8 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  
- wind\nThu 07:00      10   1.9m 13.6s  NW   2.1m           4kn (g8)   E gla
- ssy\nThu 08:00      10   2.0m 13.6s  NW   2.1m           4kn (g7)   E glas
- sy\nThu 09:00      10   2.0m 13.5s  NW   2.1m           2kn (g7) ENE glass
- y\nThu 10:00       9   2.0m 13.5s  NW   2.1m           3kn (g9)   N glassy
- \nThu 11:00       9   2.0m 13.5s  NW   2.1m           3kn (g9)   N glassy\
- nThu 12:00       9   2.0m 13.5s  NW   2.1m           5kn (g12)  NW glassy\
- nThu 13:00       9   2.0m 13.5s  NW   2.1m           8kn (g17) NNW cross\n
- \nGenerated 2026-12-15 12:00 UTC from Open-Meteo.\n\nFull forecast: https:
- //tutubanas.github.io/surf-calendar-plugin/#spot=boilers
+DTEND:20261217T160000Z
+SUMMARY:🔥 Boilers 9.6/10 · 2.0m 14s NW · 2kn ENE
+DESCRIPTION:Best 9.6/10 at 09:00. Forecast confidence: high. 5 wave models 
+ say 1.7 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nThu 07:00     8.5   2.0m 13.9s  NW   2.1m           3kn (g7) ENE glas
+ sy\nThu 08:00     8.8   2.0m 14.1s  NW   2.1m           3kn (g7) ENE glass
+ y\nThu 09:00     9.6   2.0m 14.1s  NW   2.1m           2kn (g6) ENE glassy
+ \nThu 10:00       9   2.0m 14.1s  NW   2.1m           1kn (g5) WNW glassy\
+ nThu 11:00       9   2.1m 14.1s  NW   2.2m           2kn (g10) WNW glassy\
+ nThu 12:00       9   2.1m 14.1s  NW   2.2m           5kn (g12)  NW onshore
+ \nThu 13:00       9   2.1m 14.0s  NW   2.2m           6kn (g13)  NW cross\
+ nThu 14:00       9   2.1m 13.9s  NW   2.2m           8kn (g17) NNW cross\n
+ Thu 15:00       9   2.1m 13.9s  NW   2.2m           7kn (g17) NNW cross\n\
+ nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ /tutubanas.github.io/surf-calendar-plugin/#spot=boilers
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=boilers
 LOCATION:Boilers
 TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:from8-57ccbc882a2f0a38@surf-windows
-DTSTAMP:20261215T120000Z
-DTSTART:20261218T110000Z
-DTEND:20261218T140000Z
-SUMMARY:🔥 Boilers 8.5/10 · 2.3m 13s NW · 5kn NNW
-DESCRIPTION:Best 8.5/10 at 11:00. Forecast confidence: medium. 4 wave model
- s say 1.9 to 2.5 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nFri 11:00     8.5   2.3m 12.6s  NW   2.3m           5kn (g13) NNW g
- lassy\nFri 12:00     8.5   2.3m 12.4s  NW   2.3m           6kn (g14) NNW c
- ross\nFri 13:00     8.5   2.3m 12.4s  NW   2.3m           7kn (g20) NNW cr
- oss\n\nGenerated 2026-12-15 12:00 UTC from Open-Meteo.\n\nFull forecast: h
- ttps://tutubanas.github.io/surf-calendar-plugin/#spot=boilers
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=boilers
-LOCATION:Boilers
-TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Boilers 9.6/10 · 2.0m 14s NW · 2kn ENE
+TRIGGER;VALUE=DATE-TIME:20261217T060000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

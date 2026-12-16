@@ -8,23 +8,27 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from7-72cd0ba990360642@surf-windows
-DTSTAMP:20261215T120000Z
-DTSTART:20261219T080000Z
-DTEND:20261219T120000Z
-SUMMARY:👍 Livigno 7.5/10 · 23 cm new snow · snowing · -4°C
-DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nSat 09:00     7.5     23 cm 
-   snowing         -4°C   13 km/h (g35)\nSat 10:00     7.5     22 cm   sno
- wing         -4°C   14 km/h (g35)\nSat 11:00     7.5     22 cm   snowing 
-         -4°C   14 km/h (g37)\nSat 12:00     7.5     20 cm   snowing      
-    -4°C   14 km/h (g37)\n\nWeather at 2470 m. Snow depth and new snow are
-  the weather model's numbers\, not the resort's own snow report.\nNotes: H
- igh and cold\, good parks.\nGenerated 2026-12-15 12:00 UTC from Open-Meteo
- .\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot
- =livigno
+UID:from7-919f78cf19f34288@surf-windows
+DTSTAMP:20261216T000000Z
+DTSTART:20261221T120000Z
+DTEND:20261221T150000Z
+SUMMARY:🔥 Livigno 8.5/10 · 11 cm new snow · sunny · -8°C
+DESCRIPTION:Best 8.5/10 at 13:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nMon 13:00     8.5     11 cm 
+   sunny           -8°C    4 km/h (g13)\nMon 14:00     7.5      9 cm   sun
+ ny           -8°C    4 km/h (g11)\nMon 15:00     7.5      6 cm   sunny   
+         -8°C    3 km/h (g11)\n\nWeather at 2470 m. Snow depth and new sno
+ w are the weather model's numbers\, not the resort's own snow report.\nNot
+ es: High and cold\, good parks.\nGenerated 2026-12-16 00:00 UTC from Open-
+ Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/
+ #spot=livigno
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=livigno
 LOCATION:Livigno
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Livigno 8.5/10 · 11 cm new snow · sunny · -8°C
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

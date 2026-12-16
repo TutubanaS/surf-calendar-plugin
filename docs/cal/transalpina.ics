@@ -8,25 +8,30 @@ X-WR-TIMEZONE:Europe/Bucharest
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:96dc988c3255d059@surf-windows
-DTSTAMP:20261215T120000Z
-DTSTART:20261215T080000Z
-DTEND:20261215T140000Z
-SUMMARY:🤏 Transalpina Ski 5.5/10 · 27 cm of snow · sunny · -7°C
-DESCRIPTION:Best 5.5/10 at 10:00. Forecast confidence: high.\n\nHour (local
- )  score  new snow  sky           temp   wind\nTue 10:00     5.5      1 cm
-    sunny           -7°C   10 km/h (g35)\nTue 11:00     5.5      1 cm   su
- nny           -6°C    8 km/h (g31)\nTue 12:00     5.5      1 cm   sunny  
-          -6°C    8 km/h (g32)\nTue 13:00     5.5      1 cm   sunny       
-     -5°C    8 km/h (g35)\nTue 14:00     5.5      1 cm   sunny           -
- 5°C    9 km/h (g39)\nTue 15:00     5.5      1 cm   sunny           -5°C 
-   10 km/h (g39)\n\nWeather at 1760 m. Snow depth and new snow are the weat
- her model's numbers\, not the resort's own snow report.\nNotes: A gondola 
- climbs to open slopes near 1\,950 m\; only a handful of runs\, far from an
- y town.\nGenerated 2026-12-15 12:00 UTC from Open-Meteo.\n\nFull forecast:
-  https://tutubanas.github.io/surf-calendar-plugin/#spot=transalpina
+UID:f3b14c08fae8fb1b@surf-windows
+DTSTAMP:20261216T000000Z
+DTSTART:20261217T070000Z
+DTEND:20261217T130000Z
+SUMMARY:🤏 Transalpina Ski 5/10 · 34 cm of snow · sunny · 3°C
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nThu 09:00       5      0 cm  
+  sunny            3°C    9 km/h (g29)\nThu 10:00       5      0 cm   sunn
+ y            4°C    9 km/h (g32)\nThu 11:00       5      0 cm   sunny    
+         4°C    9 km/h (g35)\nThu 12:00       5      0 cm   sunny         
+    5°C    9 km/h (g36)\nThu 13:00       5      0 cm   sunny            5
+ °C    8 km/h (g35)\nThu 14:00       5      0 cm   sunny            5°C  
+   9 km/h (g31)\n\nWeather at 1760 m. Snow depth and new snow are the weath
+ er model's numbers\, not the resort's own snow report.\nNotes: A gondola c
+ limbs to open slopes near 1\,950 m\; only a handful of runs\, far from any
+  town.\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://tutubanas.github.io/surf-calendar-plugin/#spot=transalpina
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=transalpina
 LOCATION:Transalpina Ski
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Transalpina Ski 5/10 · 34 cm of snow · sunny · 3°C
+TRIGGER;VALUE=DATE-TIME:20261217T040000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

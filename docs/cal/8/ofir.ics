@@ -9,20 +9,25 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-37e0cd1efdcae1fd@surf-windows
-DTSTAMP:20261215T180000Z
+DTSTAMP:20261216T000000Z
 DTSTART:20261217T080000Z
 DTEND:20261217T110000Z
-SUMMARY:🔥 Ofir 8/10 · 2.6m 14s WNW · 4kn E
-DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: medium. 5 wave models 
- say 2.0 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nThu 08:00       8   2.6m 13.5s WNW   2.6m           4kn (g8)   E glas
- sy\nThu 09:00       8   2.5m 13.5s WNW   2.6m           4kn (g8)   E glass
- y\nThu 10:00       8   2.5m 13.5s WNW   2.6m           6kn (g10)  SE offsh
- ore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/of
- ir/\nGenerated 2026-12-15 18:00 UTC from Open-Meteo.\n\nFull forecast: htt
- ps://tutubanas.github.io/surf-calendar-plugin/#spot=ofir
+SUMMARY:🔥 Ofir 8/10 · 2.6m 13s WNW · 4kn E
+DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: high. 5 wave models sa
+ y 1.9 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nThu 08:00       8   2.6m 13.4s WNW   2.6m           4kn (g8)   E glassy
+ \nThu 09:00       8   2.5m 13.5s WNW   2.6m           5kn (g9)   E glassy\
+ nThu 10:00       8   2.5m 13.5s WNW   2.6m           5kn (g9) ESE offshore
+ \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/ofir/
+ \nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //tutubanas.github.io/surf-calendar-plugin/#spot=ofir
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ofir
 LOCATION:Ofir
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Ofir 8/10 · 2.6m 13s WNW · 4kn E
+TRIGGER;VALUE=DATE-TIME:20261217T060000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR

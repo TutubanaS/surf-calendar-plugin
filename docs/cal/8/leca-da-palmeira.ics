@@ -9,20 +9,26 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-da66a54703c464ec@surf-windows
-DTSTAMP:20261215T180000Z
+DTSTAMP:20261216T000000Z
 DTSTART:20261217T080000Z
-DTEND:20261217T100000Z
-SUMMARY:🔥 Leça da Palmeira 10/10 · 2.4m 14s WNW · 5kn SE
-DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: medium. 4 wave models
-  say 2.1 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  
- wind\nThu 08:00       8   2.4m 13.5s WNW   2.3m           4kn (g7) ESE gla
- ssy\nThu 09:00      10   2.4m 13.5s WNW   2.3m           5kn (g9)  SE offs
- hore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/l
- eca-da-palmeira/\nGenerated 2026-12-15 18:00 UTC from Open-Meteo.\n\nFull 
- forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=leca-da-p
- almeira
+DTEND:20261217T110000Z
+SUMMARY:🔥 Leça da Palmeira 10/10 · 2.3m 13s WNW · 4kn ESE
+DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: high. 4 wave models s
+ ay 2.2 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 08:00      10   2.3m 13.5s WNW   2.3m           4kn (g7) ESE glass
+ y\nThu 09:00      10   2.3m 13.5s WNW   2.3m           5kn (g9)  SE offsho
+ re\nThu 10:00       9   2.3m 13.5s WNW   2.3m           7kn (g12)  SE cros
+ s\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/leca
+ -da-palmeira/\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull for
+ ecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=leca-da-palm
+ eira
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=leca-da-palmeira
 LOCATION:Leça da Palmeira
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Leça da Palmeira 10/10 · 2.3m 13s WNW · 4kn ESE
+TRIGGER;VALUE=DATE-TIME:20261217T060000Z
+END:VALARM
 END:VEVENT
 END:VCALENDAR
