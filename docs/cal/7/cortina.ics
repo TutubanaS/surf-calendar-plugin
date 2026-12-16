@@ -7,4 +7,53 @@ X-WR-CALNAME:Ski: Cortina d'Ampezzo (7/10 and up)
 X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from7-b8b5e4296ec315eb@surf-windows
+DTSTAMP:20261216T120000Z
+DTSTART:20261220T130000Z
+DTEND:20261220T150000Z
+SUMMARY:👍 Cortina d'Ampezzo 7/10 · 21 cm new snow · snowing · -2°C
+DESCRIPTION:Best 7/10 at 14:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nSun 14:00       7     21 cm   
+ snowing         -2°C   11 km/h (g49)\nSun 15:00       7     24 cm   snowi
+ ng         -2°C   12 km/h (g49)\n\nWeather at 2360 m. Snow depth and new 
+ snow are the weather model's numbers\, not the resort's own snow report.\n
+ Notes: Tofana and Faloria\, big views.\nGenerated 2026-12-16 12:00 UTC fro
+ m Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-
+ plugin/#spot=cortina
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cortina
+LOCATION:Cortina d'Ampezzo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Cortina d'Ampezzo 7/10 · 21 cm new snow · snowing · -2
+ °C
+TRIGGER;VALUE=DATE-TIME:20261220T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-2ce3e3219ba33760@surf-windows
+DTSTAMP:20261216T120000Z
+DTSTART:20261221T120000Z
+DTEND:20261221T150000Z
+SUMMARY:👍 Cortina d'Ampezzo 7.5/10 · 30 cm new snow · cloudy · -2°C
+DESCRIPTION:Best 7.5/10 at 13:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nMon 13:00     7.5     30 cm 
+   cloudy          -2°C    8 km/h (g19)\nMon 14:00     7.5     28 cm   sno
+ wing         -3°C    9 km/h (g31)\nMon 15:00     7.5     26 cm   snowing 
+         -3°C    9 km/h (g31)\n\nWeather at 2360 m. Snow depth and new sno
+ w are the weather model's numbers\, not the resort's own snow report.\nNot
+ es: Tofana and Faloria\, big views.\nGenerated 2026-12-16 12:00 UTC from O
+ pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
+ gin/#spot=cortina
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cortina
+LOCATION:Cortina d'Ampezzo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Cortina d'Ampezzo 7.5/10 · 30 cm new snow · cloudy · -2
+ °C
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

@@ -1,0 +1,33 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TutubanaS//surf-windows//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Surf: Razo (8/10 and up)
+X-WR-TIMEZONE:Europe/Madrid
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-ea888eec60b3ad45@surf-windows
+DTSTAMP:20261216T120000Z
+DTSTART:20261217T100000Z
+DTEND:20261217T130000Z
+SUMMARY:🔥 Razo 9/10 · 2.4m 13s WNW · 11kn S
+DESCRIPTION:Best 9/10 at 12:00. Forecast confidence: high. 5 wave models sa
+ y 1.8 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nThu 11:00     8.2   2.4m 12.8s WNW   1.7m          10kn (g19)   S offsh
+ ore\nThu 12:00       9   2.4m 12.8s WNW   1.7m          11kn (g22)   S off
+ shore\nThu 13:00       9   2.4m 12.8s WNW   1.7m          10kn (g22) SSW o
+ ffshore\n\nCheck the webcam before you go: https://www.artsurfcamp.com/web
+ cam/razo/\nGenerated 2026-12-16 12:00 UTC from Open-Meteo.\n\nFull forecas
+ t: https://tutubanas.github.io/surf-calendar-plugin/#spot=razo
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=razo
+LOCATION:Razo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Razo 9/10 · 2.4m 13s WNW · 11kn S
+TRIGGER;VALUE=DATE-TIME:20261217T050000Z
+END:VALARM
+END:VEVENT
+END:VCALENDAR

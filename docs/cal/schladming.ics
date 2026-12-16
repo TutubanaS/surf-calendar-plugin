@@ -8,29 +8,52 @@ X-WR-TIMEZONE:Europe/Vienna
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:f3512ed5d9dd6f90@surf-windows
-DTSTAMP:20261216T050000Z
-DTSTART:20261222T100000Z
+UID:78108e549d1e5c6d@surf-windows
+DTSTAMP:20261216T120000Z
+DTSTART:20261222T130000Z
 DTEND:20261222T150000Z
-SUMMARY:🤏 Schladming 6/10 · 10 cm new snow · sunny · -2°C
-DESCRIPTION:Best 6/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 11:00       6     10 cm   
- sunny           -2°C    2 km/h (g9)\nTue 12:00       6      9 cm   sunny 
-           -1°C    2 km/h (g9)\nTue 13:00       6      8 cm   sunny       
-      0°C    2 km/h (g9)\nTue 14:00       5      7 cm   partly sunny     0
- °C    2 km/h (g9)\nTue 15:00       5      7 cm   partly sunny     0°C   
-  3 km/h (g9)\n\nWeather at 1590 m. Snow depth and new snow are the weather
-  model's numbers\, not the resort's own snow report.\nNotes: Fast groomed 
- runs\, night skiing.\nGenerated 2026-12-16 05:00 UTC from Open-Meteo.\n\nF
- ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=schla
- dming
+SUMMARY:🤏 Schladming 5/10 · 7 cm new snow · partly sunny · 0°C
+DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nTue 14:00       5      7 cm   
+ partly sunny     0°C    2 km/h (g9)\nTue 15:00       5      7 cm   partly
+  sunny     0°C    3 km/h (g9)\n\nWeather at 1590 m. Snow depth and new sn
+ ow are the weather model's numbers\, not the resort's own snow report.\nNo
+ tes: Fast groomed runs\, night skiing.\nGenerated 2026-12-16 12:00 UTC fro
+ m Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-
+ plugin/#spot=schladming
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=schladming
 LOCATION:Schladming
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Schladming 6/10 · 10 cm new snow · sunny · -2°C
+DESCRIPTION:🤏 Schladming 5/10 · 7 cm new snow · partly sunny · 0°C
 TRIGGER;VALUE=DATE-TIME:20261222T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:555c16af243ae66e@surf-windows
+DTSTAMP:20261216T120000Z
+DTSTART:20261223T100000Z
+DTEND:20261223T150000Z
+SUMMARY:🤏 Schladming 5/10 · 8 cm new snow · snowing · -5°C
+DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nWed 11:00       5      8 cm   
+ snowing         -5°C    7 km/h (g25)\nWed 12:00       5      8 cm   snowi
+ ng         -4°C    6 km/h (g23)\nWed 13:00       5      9 cm   snowing   
+       -4°C    5 km/h (g21)\nWed 14:00       5      9 cm   snowing        
+  -3°C    4 km/h (g19)\nWed 15:00       5      9 cm   snowing         -4°
+ C    4 km/h (g19)\n\nWeather at 1590 m. Snow depth and new snow are the we
+ ather model's numbers\, not the resort's own snow report.\nNotes: Fast gro
+ omed runs\, night skiing.\nGenerated 2026-12-16 12:00 UTC from Open-Meteo.
+ \n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=
+ schladming
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=schladming
+LOCATION:Schladming
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Schladming 5/10 · 8 cm new snow · snowing · -5°C
+TRIGGER;VALUE=DATE-TIME:20261223T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

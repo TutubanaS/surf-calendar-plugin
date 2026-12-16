@@ -8,17 +8,18 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-2ce6441a50bc562d@surf-windows
-DTSTAMP:20261216T000000Z
-DTSTART:20261217T080000Z
-DTEND:20261217T100000Z
-SUMMARY:👍 Praia da Rocha (Portimão) 7.7/10 · 1.3m 13s SW · 1kn N
-DESCRIPTION:Best 7.7/10 at 09:00. Forecast confidence: medium. 5 wave model
- s say 0.9 to 1.9 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nThu 08:00       7   1.3m 12.9s  SW   0.8m           1kn (g2)  NW gl
- assy\nThu 09:00     7.7   1.3m 12.8s  SW   0.8m           1kn (g2)   N gla
+UID:from6-accd9cdf6cd40249@surf-windows
+DTSTAMP:20261216T120000Z
+DTSTART:20261217T150000Z
+DTEND:20261217T180000Z
+SUMMARY:👍 Praia da Rocha (Portimão) 7.5/10 · 1.4m 13s WSW · 5kn WNW
+DESCRIPTION:Best 7.5/10 at 16:00. Forecast confidence: medium. 5 wave model
+ s say 1.0 to 1.9 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nThu 15:00     6.3   1.4m 12.6s WSW   0.8m           6kn (g14) WNW c
+ ross\nThu 16:00     7.5   1.4m 12.6s WSW   0.8m           5kn (g12) WNW cr
+ oss\nThu 17:00     7.5   1.4m 12.5s WSW   0.8m           4kn (g10) WNW gla
  ssy\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/pr
- aia-da-rocha/\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull for
+ aia-da-rocha/\nGenerated 2026-12-16 12:00 UTC from Open-Meteo.\n\nFull for
  ecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-roc
  ha
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-rocha
@@ -26,56 +27,33 @@ LOCATION:Praia da Rocha (Portimão)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Praia da Rocha (Portimão) 7.7/10 · 1.3m 13s SW · 1kn N
-TRIGGER;VALUE=DATE-TIME:20261217T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-accd9cdf6cd40249@surf-windows
-DTSTAMP:20261216T000000Z
-DTSTART:20261217T150000Z
-DTEND:20261217T180000Z
-SUMMARY:👍 Praia da Rocha (Portimão) 7.5/10 · 1.4m 13s WSW · 6kn WNW
-DESCRIPTION:Best 7.5/10 at 16:00. Forecast confidence: low. 5 wave models s
- ay 1.0 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nThu 15:00     6.4   1.4m 12.6s WSW   0.9m           8kn (g16) WNW cros
- s\nThu 16:00     7.5   1.4m 12.6s WSW   0.9m           6kn (g15) WNW cross
- \nThu 17:00     7.5   1.4m 12.5s WSW   0.9m           5kn (g12) WNW cross\
- n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-
- da-rocha/\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull forecas
- t: https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-rocha
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-rocha
-LOCATION:Praia da Rocha (Portimão)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Praia da Rocha (Portimão) 7.5/10 · 1.4m 13s WSW · 6kn W
+DESCRIPTION:👍 Praia da Rocha (Portimão) 7.5/10 · 1.4m 13s WSW · 5kn W
  NW
 TRIGGER;VALUE=DATE-TIME:20261217T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-731489d52db6f405@surf-windows
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261216T120000Z
 DTSTART:20261220T080000Z
 DTEND:20261220T180000Z
 SUMMARY:🔥 Praia da Rocha (Portimão) 9.5/10 · 2.9m 14s WNW · 14kn NW
 DESCRIPTION:Best 9.5/10 at 13:00. Forecast confidence: low. 4 wave models s
- ay 1.5 to 4.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nSun 08:00       9   3.1m 13.7s WNW   1.9m           9kn (g18)  NW offs
- hore\nSun 09:00     8.1   3.1m 13.7s WNW   1.9m          10kn (g18)  NW of
- fshore\nSun 10:00     7.7   3.1m 13.7s WNW   1.9m          11kn (g28)  NW 
- offshore\nSun 11:00     7.8   3.0m 13.7s WNW   1.9m          13kn (g28)  N
- W offshore\nSun 12:00     8.5   3.0m 14.4s WNW   1.9m          14kn (g28) 
-  NW offshore\nSun 13:00     9.5   2.9m 14.4s WNW   1.9m          14kn (g30
- )  NW offshore\nSun 14:00     9.5   2.9m 14.3s WNW   1.9m          14kn (g
- 30)  NW offshore\nSun 15:00     8.2   2.8m 14.3s WNW   1.8m          13kn 
- (g30)  NW offshore\nSun 16:00     7.7   2.8m 14.3s WNW   1.8m          13k
- n (g22) NNW offshore\nSun 17:00     7.7   2.7m 14.3s WNW   1.7m          1
- 1kn (g23) NNW offshore\n\nCheck the webcam before you go: https://beachcam
- .meo.pt/livecams/praia-da-rocha/\nGenerated 2026-12-16 00:00 UTC from Open
- -Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin
- /#spot=praia-da-rocha
+ ay 1.5 to 3.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSun 08:00     6.5   3.1m 14.4s WNW   1.9m          10kn (g19)  NW cros
+ s\nSun 09:00     8.1   3.1m 14.4s WNW   1.9m          10kn (g19)  NW offsh
+ ore\nSun 10:00     7.7   3.0m 14.5s WNW   1.8m          11kn (g27)  NW off
+ shore\nSun 11:00     7.8   3.0m 14.5s WNW   1.8m          13kn (g27)  NW o
+ ffshore\nSun 12:00     8.4   2.9m 14.5s WNW   1.8m          14kn (g27)  NW
+  offshore\nSun 13:00     9.5   2.9m 14.5s WNW   1.7m          14kn (g28)  
+ NW offshore\nSun 14:00     9.5   2.8m 14.4s WNW   1.7m          14kn (g28)
+   NW offshore\nSun 15:00     8.2   2.7m 14.4s WNW   1.6m          14kn (g2
+ 8)  NW offshore\nSun 16:00     7.2   2.7m 14.3s WNW   1.6m          12kn (
+ g19)  NW offshore\nSun 17:00     7.2   2.6m 14.2s WNW   1.5m          10kn
+  (g19)  NW offshore\n\nCheck the webcam before you go: https://beachcam.me
+ o.pt/livecams/praia-da-rocha/\nGenerated 2026-12-16 12:00 UTC from Open-Me
+ teo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#s
+ pot=praia-da-rocha
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-rocha
 LOCATION:Praia da Rocha (Portimão)
 TRANSP:TRANSPARENT
@@ -88,41 +66,41 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-1e7c979ffca2afaa@surf-windows
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261216T120000Z
 DTSTART:20261221T080000Z
 DTEND:20261221T110000Z
-SUMMARY:👍 Praia da Rocha (Portimão) 7.5/10 · 1.8m 12s WNW · 2kn NNW
+SUMMARY:👍 Praia da Rocha (Portimão) 7.5/10 · 1.7m 12s WNW · 3kn NW
 DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: low. 4 wave models s
- ay 0.9 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nMon 08:00     7.5   1.8m 11.8s WNW   0.9m           2kn (g5) NNW glass
- y\nMon 09:00     6.9   1.7m 11.7s WNW   0.9m           3kn (g5) NNW glassy
- \nMon 10:00     6.1   1.7m 11.7s WNW   0.9m           5kn (g18) NNW glassy
+ ay 0.8 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nMon 08:00     7.5   1.7m 11.7s WNW   0.9m           3kn (g7)  NW glass
+ y\nMon 09:00       7   1.7m 11.6s WNW   0.9m           3kn (g7)  NW glassy
+ \nMon 10:00     6.1   1.6m 11.5s WNW   0.8m           4kn (g14) NNW glassy
  \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia
- -da-rocha/\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull foreca
+ -da-rocha/\nGenerated 2026-12-16 12:00 UTC from Open-Meteo.\n\nFull foreca
  st: https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-rocha
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-rocha
 LOCATION:Praia da Rocha (Portimão)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Praia da Rocha (Portimão) 7.5/10 · 1.8m 12s WNW · 2kn N
- NW
+DESCRIPTION:👍 Praia da Rocha (Portimão) 7.5/10 · 1.7m 12s WNW · 3kn N
+ W
 TRIGGER;VALUE=DATE-TIME:20261221T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-d5fd73159a74ecdc@surf-windows
-DTSTAMP:20261216T000000Z
-DTSTART:20261221T120000Z
-DTEND:20261221T150000Z
+UID:from6-c6f1505f33301075@surf-windows
+DTSTAMP:20261216T120000Z
+DTSTART:20261221T130000Z
+DTEND:20261221T160000Z
 SUMMARY:👍 Praia da Rocha (Portimão) 7.5/10 · 1.5m 11s WNW · 10kn NNW
 DESCRIPTION:Best 7.5/10 at 14:00. Forecast confidence: low. 4 wave models s
- ay 0.8 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nMon 12:00     6.3   1.6m 13.4s WNW   0.8m          10kn (g18)  NW offs
- hore\nMon 13:00     6.5   1.6m 12.3s WNW   0.8m          10kn (g17) NNW of
- fshore\nMon 14:00     7.5   1.5m 11.0s WNW   0.8m          10kn (g17) NNW 
+ ay 0.8 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nMon 13:00     6.5   1.5m 11.4s WNW   0.8m           9kn (g19) NNW offs
+ hore\nMon 14:00     7.5   1.5m 11.4s WNW   0.8m          10kn (g19) NNW of
+ fshore\nMon 15:00     7.5   1.5m 11.5s WNW   0.8m          10kn (g19) NNW 
  offshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/liveca
- ms/praia-da-rocha/\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFul
+ ms/praia-da-rocha/\nGenerated 2026-12-16 12:00 UTC from Open-Meteo.\n\nFul
  l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-d
  a-rocha
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-rocha

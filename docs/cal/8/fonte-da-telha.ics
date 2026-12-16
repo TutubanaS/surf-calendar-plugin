@@ -9,24 +9,47 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-798db0356d51887d@surf-windows
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261216T120000Z
 DTSTART:20261217T110000Z
-DTEND:20261217T130000Z
-SUMMARY:🔥 Fonte da Telha 9/10 · 2.4m 14s W · 4kn SW
-DESCRIPTION:Best 9/10 at 11:00. Forecast confidence: high. 4 wave models sa
+DTEND:20261217T140000Z
+SUMMARY:🔥 Fonte da Telha 9/10 · 2.3m 13s W · 5kn W
+DESCRIPTION:Best 9/10 at 12:00. Forecast confidence: high. 4 wave models sa
  y 2.0 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nThu 11:00       9   2.4m 13.5s   W   2.1m           4kn (g10)  SW glass
- y\nThu 12:00       9   2.4m 13.5s   W   2.1m           5kn (g13) WSW glass
+ d\nThu 11:00     8.5   2.3m 13.3s   W   2.0m           4kn (g12)   W glass
+ y\nThu 12:00       9   2.3m 13.3s   W   2.0m           5kn (g13)   W glass
+ y\nThu 13:00       9   2.3m 13.3s   W   2.0m           5kn (g13)   W glass
  y\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/font
- e-da-telha/\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull forec
+ e-da-telha/\nGenerated 2026-12-16 12:00 UTC from Open-Meteo.\n\nFull forec
  ast: https://tutubanas.github.io/surf-calendar-plugin/#spot=fonte-da-telha
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=fonte-da-telha
 LOCATION:Fonte da Telha
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Fonte da Telha 9/10 · 2.4m 14s W · 4kn SW
+DESCRIPTION:🔥 Fonte da Telha 9/10 · 2.3m 13s W · 5kn W
 TRIGGER;VALUE=DATE-TIME:20261217T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-9e3792e514ad46b2@surf-windows
+DTSTAMP:20261216T120000Z
+DTSTART:20261221T160000Z
+DTEND:20261221T180000Z
+SUMMARY:🔥 Fonte da Telha 8.5/10 · 2.5m 13s NW · 7kn NNW
+DESCRIPTION:Best 8.5/10 at 16:00. Forecast confidence: low. 3 wave models s
+ ay 2.4 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nMon 16:00     8.5   2.5m 13.3s  NW   2.1m           7kn (g12) NNW cros
+ s\nMon 17:00     8.5   2.5m 13.2s  NW   2.0m           6kn (g12) NNW cross
+ \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/fonte
+ -da-telha/\nGenerated 2026-12-16 12:00 UTC from Open-Meteo.\n\nFull foreca
+ st: https://tutubanas.github.io/surf-calendar-plugin/#spot=fonte-da-telha
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=fonte-da-telha
+LOCATION:Fonte da Telha
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Fonte da Telha 8.5/10 · 2.5m 13s NW · 7kn NNW
+TRIGGER;VALUE=DATE-TIME:20261221T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

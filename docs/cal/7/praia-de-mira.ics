@@ -9,24 +9,46 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-0979f924abd7f47a@surf-windows
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261216T120000Z
 DTSTART:20261217T100000Z
 DTEND:20261217T120000Z
-SUMMARY:👍 Praia de Mira 7.5/10 · 2.5m 14s WNW · 6kn SSE
+SUMMARY:👍 Praia de Mira 7.5/10 · 2.4m 13s WNW · 5kn SSE
 DESCRIPTION:Best 7.5/10 at 10:00. Forecast confidence: high. 5 wave models 
- say 2.2 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nThu 10:00     7.5   2.5m 13.5s WNW   2.6m           6kn (g11) SSE cro
- ss\nThu 11:00     7.5   2.5m 13.5s WNW   2.6m           8kn (g14) SSE cros
- s\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/prai
- a-de-mira/\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull foreca
- st: https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-mira
+ say 2.2 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nThu 10:00     7.5   2.4m 13.1s WNW   2.6m           5kn (g9) SSE cros
+ s\nThu 11:00     7.5   2.4m 13.1s WNW   2.5m           6kn (g11)   S cross
+ \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia
+ -de-mira/\nGenerated 2026-12-16 12:00 UTC from Open-Meteo.\n\nFull forecas
+ t: https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-mira
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-mira
 LOCATION:Praia de Mira
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Praia de Mira 7.5/10 · 2.5m 14s WNW · 6kn SSE
+DESCRIPTION:👍 Praia de Mira 7.5/10 · 2.4m 13s WNW · 5kn SSE
 TRIGGER;VALUE=DATE-TIME:20261217T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-bb28a167b8c43ea0@surf-windows
+DTSTAMP:20261216T120000Z
+DTSTART:20261223T100000Z
+DTEND:20261223T120000Z
+SUMMARY:🔥 Praia de Mira 9/10 · 2.5m 10s NW · 4kn ESE
+DESCRIPTION:Best 9/10 at 10:00. Forecast confidence: low. 3 wave models say
+  2.2 to 3.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 10:00       9   2.5m  9.7s  NW   2.2m           4kn (g10) ESE glassy
+ \nWed 11:00       8   2.4m  9.7s  NW   2.2m           6kn (g13)   S cross\
+ n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-
+ de-mira/\nGenerated 2026-12-16 12:00 UTC from Open-Meteo.\n\nFull forecast
+ : https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-mira
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-mira
+LOCATION:Praia de Mira
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Praia de Mira 9/10 · 2.5m 10s NW · 4kn ESE
+TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

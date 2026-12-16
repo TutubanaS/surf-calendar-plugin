@@ -8,120 +8,96 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-8e03e08acf37e2f8@surf-windows
-DTSTAMP:20261216T000000Z
-DTSTART:20261216T080000Z
-DTEND:20261216T130000Z
-SUMMARY:🔥 Praia de Faro 9/10 · 0.8m 15s SW · 4kn ENE
-DESCRIPTION:Best 9/10 at 09:00. Forecast confidence: medium. 4 wave models 
- say 0.7 to 1.2 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nWed 08:00     7.7   0.9m 14.7s  SW   0.9m           4kn (g6)  NE glas
- sy\nWed 09:00       9   0.8m 14.6s  SW   0.9m           4kn (g7) ENE glass
- y\nWed 10:00       8   0.8m 14.6s  SW   0.9m           4kn (g8)   E glassy
- \nWed 11:00       8   0.9m 14.6s  SW   0.9m           4kn (g9) ESE glassy\
- nWed 12:00       7   0.9m 14.6s  SW   0.9m           5kn (g10) SSE onshore
+UID:from6-0a4f310b7b73a30c@surf-windows
+DTSTAMP:20261216T120000Z
+DTSTART:20261217T080000Z
+DTEND:20261217T130000Z
+SUMMARY:👍 Praia de Faro 7.5/10 · 1.1m 11s WSW · 7kn W
+DESCRIPTION:Best 7.5/10 at 12:00. Forecast confidence: high. 4 wave models 
+ say 1.1 to 1.5 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nThu 08:00       7   1.2m 13.0s WSW   1.2m           2kn (g4) NNE glas
+ sy\nThu 09:00     7.2   1.2m 12.9s WSW   1.1m           2kn (g4) NNE glass
+ y\nThu 10:00     6.5   1.2m 10.2s WSW   1.1m           2kn (g4) WNW glassy
+ \nThu 11:00     6.5   1.1m 10.6s WSW   1.1m           6kn (g12)   W cross\
+ nThu 12:00     7.5   1.1m 11.1s WSW   1.1m           7kn (g13)   W cross\n
+ \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/faro/\n
+ Generated 2026-12-16 12:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-faro
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-faro
+LOCATION:Praia de Faro
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Praia de Faro 7.5/10 · 1.1m 11s WSW · 7kn W
+TRIGGER;VALUE=DATE-TIME:20261217T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-fa830987fa3b79da@surf-windows
+DTSTAMP:20261216T120000Z
+DTSTART:20261217T150000Z
+DTEND:20261217T180000Z
+SUMMARY:👍 Praia de Faro 7.5/10 · 1.2m 13s WSW · 8kn WNW
+DESCRIPTION:Best 7.5/10 at 15:00. Forecast confidence: high. 4 wave models 
+ say 1.0 to 1.5 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nThu 15:00     7.5   1.2m 13.1s WSW   1.0m           8kn (g15) WNW cro
+ ss\nThu 16:00     7.5   1.2m 13.1s WSW   1.0m           7kn (g14) WNW cros
+ s\nThu 17:00     7.4   1.2m 13.1s WSW   1.1m           6kn (g13) WNW cross
  \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/faro/
- \nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ \nGenerated 2026-12-16 12:00 UTC from Open-Meteo.\n\nFull forecast: https:
  //tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-faro
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-faro
 LOCATION:Praia de Faro
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Praia de Faro 9/10 · 0.8m 15s SW · 4kn ENE
-TRIGGER;VALUE=DATE-TIME:20261216T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-0a4f310b7b73a30c@surf-windows
-DTSTAMP:20261216T000000Z
-DTSTART:20261217T080000Z
-DTEND:20261217T120000Z
-SUMMARY:🔥 Praia de Faro 8/10 · 1.1m 13s WSW · 2kn NW
-DESCRIPTION:Best 8/10 at 10:00. Forecast confidence: high. 4 wave models sa
- y 1.1 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nThu 08:00       7   1.2m 13.3s WSW   1.2m           3kn (g6) NNW glassy
- \nThu 09:00     7.7   1.2m 13.2s WSW   1.1m           2kn (g5) NNW glassy\
- nThu 10:00       8   1.1m 13.2s WSW   1.1m           2kn (g4)  NW glassy\n
- Thu 11:00       8   1.1m 13.2s WSW   1.1m           4kn (g8)   W glassy\n\
- nCheck the webcam before you go: https://beachcam.meo.pt/livecams/faro/\nG
- enerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull forecast: https://t
- utubanas.github.io/surf-calendar-plugin/#spot=praia-de-faro
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-faro
-LOCATION:Praia de Faro
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Praia de Faro 8/10 · 1.1m 13s WSW · 2kn NW
+DESCRIPTION:👍 Praia de Faro 7.5/10 · 1.2m 13s WSW · 8kn WNW
 TRIGGER;VALUE=DATE-TIME:20261217T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-86eb575a79e60d9f@surf-windows
-DTSTAMP:20261216T000000Z
-DTSTART:20261217T140000Z
-DTEND:20261217T180000Z
-SUMMARY:👍 Praia de Faro 7.4/10 · 1.3m 13s WSW · 8kn WNW
-DESCRIPTION:Best 7.4/10 at 17:00. Forecast confidence: medium. 4 wave model
- s say 1.0 to 1.5 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nThu 14:00       6   1.2m 13.1s WSW   1.0m           9kn (g17)   W c
- ross\nThu 15:00       6   1.2m 13.1s WSW   1.0m          10kn (g18)   W cr
- oss\nThu 16:00       6   1.2m 13.1s WSW   1.1m           9kn (g18)   W cro
- ss\nThu 17:00     7.4   1.3m 13.1s WSW   1.1m           8kn (g17) WNW cros
- s\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/faro
- /\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull forecast: https
- ://tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-faro
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-faro
-LOCATION:Praia de Faro
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Praia de Faro 7.4/10 · 1.3m 13s WSW · 8kn WNW
-TRIGGER;VALUE=DATE-TIME:20261217T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-fc424b3b82242f65@surf-windows
-DTSTAMP:20261216T000000Z
-DTSTART:20261218T110000Z
-DTEND:20261218T140000Z
-SUMMARY:👍 Praia de Faro 6.5/10 · 1.8m 7s WSW · 5kn NW
-DESCRIPTION:Best 6.5/10 at 11:00. Forecast confidence: medium. 4 wave model
- s say 1.5 to 2.0 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nFri 11:00     6.5   1.8m  7.1s WSW   1.3m           5kn (g10)  NW c
- ross\nFri 12:00     6.5   1.6m  7.5s WSW   1.3m           5kn (g10) WNW cr
- oss\nFri 13:00     6.5   1.6m  7.7s WSW   1.2m           5kn (g10) WNW cro
- ss\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/far
- o/\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull forecast: http
- s://tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-faro
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-faro
-LOCATION:Praia de Faro
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Praia de Faro 6.5/10 · 1.8m 7s WSW · 5kn NW
-TRIGGER;VALUE=DATE-TIME:20261218T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-510e0fbeecdc0e6d@surf-windows
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261216T120000Z
 DTSTART:20261221T080000Z
-DTEND:20261221T100000Z
-SUMMARY:👍 Praia de Faro 7.5/10 · 1.4m 14s WNW · 7kn NW
+DTEND:20261221T120000Z
+SUMMARY:👍 Praia de Faro 7.5/10 · 1.4m 14s WNW · 6kn NW
 DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: low. 3 wave models s
- ay 1.3 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nMon 08:00     7.5   1.4m 14.4s WNW   1.4m           7kn (g12)  NW cros
- s\nMon 09:00       7   1.3m 14.3s WNW   1.4m           7kn (g12)  NW cross
- \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/faro/
- \nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull forecast: https:
- //tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-faro
+ ay 1.1 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nMon 08:00     7.5   1.4m 14.5s WNW   1.3m           6kn (g10)  NW cros
+ s\nMon 09:00       7   1.3m 14.4s WNW   1.3m           6kn (g10)  NW cross
+ \nMon 10:00     6.2   1.3m 14.3s WNW   1.3m           6kn (g16)  NW cross\
+ nMon 11:00       6   1.3m 14.2s WNW   1.2m           8kn (g16)  NW cross\n
+ \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/faro/\n
+ Generated 2026-12-16 12:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-faro
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-faro
 LOCATION:Praia de Faro
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Praia de Faro 7.5/10 · 1.4m 14s WNW · 7kn NW
+DESCRIPTION:👍 Praia de Faro 7.5/10 · 1.4m 14s WNW · 6kn NW
+TRIGGER;VALUE=DATE-TIME:20261221T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-4f8355ad5fb8c126@surf-windows
+DTSTAMP:20261216T120000Z
+DTSTART:20261221T160000Z
+DTEND:20261221T180000Z
+SUMMARY:👍 Praia de Faro 7/10 · 1.1m 13s WNW · 8kn NNW
+DESCRIPTION:Best 7/10 at 16:00. Forecast confidence: low. 3 wave models say
+  1.0 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 16:00       7   1.1m 13.4s WNW   1.0m           8kn (g10) NNW cross\
+ nMon 17:00     6.5   1.1m 13.4s WNW   1.0m           6kn (g10) NNW cross\n
+ \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/faro/\n
+ Generated 2026-12-16 12:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-faro
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-faro
+LOCATION:Praia de Faro
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Praia de Faro 7/10 · 1.1m 13s WNW · 8kn NNW
 TRIGGER;VALUE=DATE-TIME:20261221T060000Z
 END:VALARM
 END:VEVENT

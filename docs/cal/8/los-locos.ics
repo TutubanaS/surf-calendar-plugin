@@ -1,0 +1,33 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TutubanaS//surf-windows//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Surf: Los Locos (Suances) (8/10 and up)
+X-WR-TIMEZONE:Europe/Madrid
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-f94c70b8bb030327@surf-windows
+DTSTAMP:20261216T120000Z
+DTSTART:20261217T140000Z
+DTEND:20261217T170000Z
+SUMMARY:🔥 Los Locos (Suances) 8.5/10 · 1.9m 13s WNW · 1kn WNW
+DESCRIPTION:Best 8.5/10 at 17:00. Forecast confidence: high. 5 wave models 
+ say 1.4 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nThu 15:00       8   2.0m 12.9s WNW   2.3m           4kn (g11) WSW gla
+ ssy\nThu 16:00       8   1.9m 12.9s WNW   2.2m           2kn (g8) WSW glas
+ sy\nThu 17:00     8.5   1.9m 13.0s WNW   2.2m           1kn (g4) WNW glass
+ y\n\nNotes: Swell magnet: usually bigger here than anywhere else in Cantab
+ ria.\nGenerated 2026-12-16 12:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ tps://tutubanas.github.io/surf-calendar-plugin/#spot=los-locos
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=los-locos
+LOCATION:Los Locos (Suances)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Los Locos (Suances) 8.5/10 · 1.9m 13s WNW · 1kn WNW
+TRIGGER;VALUE=DATE-TIME:20261217T050000Z
+END:VALARM
+END:VEVENT
+END:VCALENDAR

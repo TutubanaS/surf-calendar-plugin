@@ -9,75 +9,25 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:20bcbc239ef95b93@surf-windows
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261216T120000Z
 DTSTART:20261217T080000Z
-DTEND:20261217T110000Z
-SUMMARY:🤏 Șureanu 5/10 · 27 cm of snow · sunny · 1°C
+DTEND:20261217T100000Z
+SUMMARY:🤏 Șureanu 5/10 · 22 cm of snow · sunny · 1°C
 DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: high.\n\nHour (local) 
   score  new snow  sky           temp   wind\nThu 10:00       5      0 cm  
-  sunny            1°C    7 km/h (g30)\nThu 11:00       5      0 cm   sunn
- y            2°C    6 km/h (g32)\nThu 12:00       5      0 cm   sunny    
-         3°C    6 km/h (g34)\n\nWeather at 1890 m. Snow depth and new snow
-  are the weather model's numbers\, not the resort's own snow report.\nNote
- s: High and remote: long season\, mostly red runs\, only three lifts.\nGen
- erated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull forecast: https://tut
- ubanas.github.io/surf-calendar-plugin/#spot=sureanu
+  sunny            1°C    6 km/h (g32)\nThu 11:00       5      0 cm   sunn
+ y            2°C    6 km/h (g36)\n\nWeather at 1890 m. Snow depth and new
+  snow are the weather model's numbers\, not the resort's own snow report.\
+ nNotes: High and remote: long season\, mostly red runs\, only three lifts.
+ \nGenerated 2026-12-16 12:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //tutubanas.github.io/surf-calendar-plugin/#spot=sureanu
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sureanu
 LOCATION:Șureanu
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Șureanu 5/10 · 27 cm of snow · sunny · 1°C
+DESCRIPTION:🤏 Șureanu 5/10 · 22 cm of snow · sunny · 1°C
 TRIGGER;VALUE=DATE-TIME:20261217T040000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:9884907cbc8b9857@surf-windows
-DTSTAMP:20261216T000000Z
-DTSTART:20261217T120000Z
-DTEND:20261217T140000Z
-SUMMARY:🤏 Șureanu 5/10 · 25 cm of snow · sunny · 3°C
-DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nThu 14:00       5      0 cm
-    sunny            3°C    7 km/h (g38)\nThu 15:00       5      0 cm   su
- nny            2°C    7 km/h (g37)\n\nWeather at 1890 m. Snow depth and n
- ew snow are the weather model's numbers\, not the resort's own snow report
- .\nNotes: High and remote: long season\, mostly red runs\, only three lift
- s.\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull forecast: http
- s://tutubanas.github.io/surf-calendar-plugin/#spot=sureanu
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sureanu
-LOCATION:Șureanu
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Șureanu 5/10 · 25 cm of snow · sunny · 3°C
-TRIGGER;VALUE=DATE-TIME:20261217T040000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:68545c5a3c7dd318@surf-windows
-DTSTAMP:20261216T000000Z
-DTSTART:20261220T090000Z
-DTEND:20261220T140000Z
-SUMMARY:🤏 Șureanu 5/10 · 19 cm of snow · sunny · 1°C
-DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nSun 11:00       5      0 cm   
- sunny            1°C    6 km/h (g30)\nSun 12:00       5      0 cm   sunny
-             2°C    6 km/h (g33)\nSun 13:00       5      0 cm   sunny     
-        2°C    7 km/h (g33)\nSun 14:00       5      0 cm   sunny          
-   2°C    7 km/h (g33)\nSun 15:00       5      0 cm   sunny            2°
- C    7 km/h (g37)\n\nWeather at 1890 m. Snow depth and new snow are the we
- ather model's numbers\, not the resort's own snow report.\nNotes: High and
-  remote: long season\, mostly red runs\, only three lifts.\nGenerated 2026
- -12-16 00:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.gith
- ub.io/surf-calendar-plugin/#spot=sureanu
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sureanu
-LOCATION:Șureanu
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Șureanu 5/10 · 19 cm of snow · sunny · 1°C
-TRIGGER;VALUE=DATE-TIME:20261220T040000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

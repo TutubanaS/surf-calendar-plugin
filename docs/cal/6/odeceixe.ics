@@ -9,28 +9,82 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-37ac07489c075f13@surf-windows
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261216T120000Z
 DTSTART:20261216T090000Z
 DTEND:20261216T150000Z
-SUMMARY:👍 Odeceixe 7.5/10 · 2.5m 14s WNW · 8kn SSE
-DESCRIPTION:Best 7.5/10 at 10:00. Forecast confidence: high. 5 wave models 
- say 2.3 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nWed 09:00       6   2.5m 14.4s WNW   2.6m           7kn (g12) SSE cro
- ss\nWed 10:00     7.5   2.5m 14.4s WNW   2.6m           8kn (g14) SSE cros
- s\nWed 11:00       6   2.5m 14.3s WNW   2.7m           8kn (g15)   S cross
- \nWed 12:00     7.5   2.6m 14.3s WNW   2.7m           8kn (g14) SSW cross\
- nWed 13:00       6   2.6m 14.2s WNW   2.7m          10kn (g17) SSW cross\n
- Wed 14:00       6   2.6m 14.2s WNW   2.8m          11kn (g20) SSW cross\n\
- nCheck the webcam before you go: https://beachcam.meo.pt/livecams/odeceixe
- /\nGenerated 2026-12-16 00:00 UTC from Open-Meteo.\n\nFull forecast: https
- ://tutubanas.github.io/surf-calendar-plugin/#spot=odeceixe
+SUMMARY:🤏 Odeceixe 6/10 · 2.5m 15s WNW · 7kn SSE
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: high. 5 wave models sa
+ y 2.4 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nWed 09:00       6   2.5m 14.6s WNW   2.6m           7kn (g12) SSE cross
+ \nWed 10:00       6   2.5m 14.4s WNW   2.6m           8kn (g14)   S cross\
+ nWed 11:00       6   2.5m 14.3s WNW   2.6m          11kn (g19)   S cross\n
+ Wed 12:00       6   2.5m 14.3s WNW   2.7m          11kn (g20)   S cross\nW
+ ed 13:00       6   2.6m 14.2s WNW   2.7m          13kn (g22) SSW cross\nWe
+ d 14:00       6   2.6m 14.2s WNW   2.8m          13kn (g23) SSW cross\n\nC
+ heck the webcam before you go: https://beachcam.meo.pt/livecams/odeceixe/\
+ nGenerated 2026-12-16 12:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ /tutubanas.github.io/surf-calendar-plugin/#spot=odeceixe
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=odeceixe
 LOCATION:Odeceixe
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Odeceixe 7.5/10 · 2.5m 14s WNW · 8kn SSE
+DESCRIPTION:🤏 Odeceixe 6/10 · 2.5m 15s WNW · 7kn SSE
 TRIGGER;VALUE=DATE-TIME:20261216T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-02597fafe2831251@surf-windows
+DTSTAMP:20261216T120000Z
+DTSTART:20261222T080000Z
+DTEND:20261222T120000Z
+SUMMARY:🔥 Odeceixe 9/10 · 2.3m 12s NW · 4kn NNE
+DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
+  1.9 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 08:00       9   2.3m 11.7s  NW   2.1m           4kn (g8) NNE glassy\
+ nTue 09:00       8   2.3m 11.6s  NW   2.1m           5kn (g8)   N glassy\n
+ Tue 10:00       7   2.3m 11.8s  NW   2.0m           6kn (g13)   N cross\nT
+ ue 11:00       7   2.2m 11.7s  NW   2.0m           7kn (g13)   N cross\n\n
+ Check the webcam before you go: https://beachcam.meo.pt/livecams/odeceixe/
+ \nGenerated 2026-12-16 12:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //tutubanas.github.io/surf-calendar-plugin/#spot=odeceixe
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=odeceixe
+LOCATION:Odeceixe
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Odeceixe 9/10 · 2.3m 12s NW · 4kn NNE
+TRIGGER;VALUE=DATE-TIME:20261222T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-d11292568f92f63d@surf-windows
+DTSTAMP:20261216T120000Z
+DTSTART:20261223T080000Z
+DTEND:20261223T180000Z
+SUMMARY:🔥 Odeceixe 8/10 · 2.3m 10s NW · 5kn NE
+DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 3 wave models say
+  2.3 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 08:00       8   2.3m  9.8s  NW   1.9m           5kn (g10)  NE cross\
+ nWed 09:00       8   2.3m  9.8s  NW   1.8m           6kn (g10)  NE cross\n
+ Wed 10:00     6.9   2.2m  9.8s  NW   1.8m           6kn (g14)  NE cross\nW
+ ed 11:00       6   2.2m  9.8s  NW   1.7m           7kn (g16) NNE cross\nWe
+ d 12:00       6   2.1m  9.8s  NW   1.7m           7kn (g17) NNE cross\nWed
+  13:00       6   2.1m  9.8s  NW   1.7m           7kn (g19)   N cross\nWed 
+ 14:00       6   2.1m  9.7s  NW   1.6m           6kn (g18)   N cross\nWed 1
+ 5:00       6   2.0m  9.4s  NW   1.6m           6kn (g18)   N cross\nWed 16
+ :00     6.2   2.0m  9.2s  NW   1.6m           6kn (g18)   N cross\nWed 17:
+ 00     7.5   2.0m  9.0s  NW   1.6m           5kn (g17)   N cross\n\nCheck 
+ the webcam before you go: https://beachcam.meo.pt/livecams/odeceixe/\nGene
+ rated 2026-12-16 12:00 UTC from Open-Meteo.\n\nFull forecast: https://tutu
+ banas.github.io/surf-calendar-plugin/#spot=odeceixe
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=odeceixe
+LOCATION:Odeceixe
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Odeceixe 8/10 · 2.3m 10s NW · 5kn NE
+TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
