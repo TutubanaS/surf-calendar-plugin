@@ -28,7 +28,7 @@ UTC = timezone.utc
 INF = float("inf")
 COMPASS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
            "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
-COUNTRIES = {"NL": "Netherlands", "PT": "Portugal", "MA": "Morocco", "TR": "Türkiye"}
+COUNTRIES = {"NL": "Netherlands", "PT": "Portugal", "MA": "Morocco", "TR": "Türkiye", "ES": "Spain"}
 
 MARINE_URL = "https://marine-api.open-meteo.com/v1/marine"
 WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
@@ -54,6 +54,7 @@ TRAINS = ["swell_wave", "secondary_swell_wave", "wind_wave"]
 # The rules are written for peak periods. NOAA's "period" of a train is its peak period (0.97 to 1.03 of
 # DWD's); Meteo-France's is a mean period, 10 to 30 % shorter. This factor brings it back.
 MEAN_PERIOD_MODELS = {"meteofrance_wave"}
+REGIONAL_MODELS = {"ewam"}         # cover Europe's seas only; the others are global
 MEAN_TO_PEAK = 1.18
 
 # Scoring thresholds per kind of coast. "size" and "period" are step tables: (upper limit, points).
@@ -69,7 +70,7 @@ PROFILES = {
         "chop_t": 6, "chop_h": 1.2, "swell_t": 8,
         "ref_t": 8,      # the period of the Dutch sessions the sizes were tuned on
     },
-    # Open-ocean groundswell: Portugal, Morocco. A first guess that has not been checked against real sessions.
+    # Open-ocean groundswell: Portugal, Morocco, Spain's Atlantic coasts. A first guess that has not been checked against real sessions.
     "groundswell": {
         "size": [(0.5, 0.0), (0.8, 1.0), (1.2, 2.0), (1.6, 3.0), (2.3, 3.5), (3.0, 1.5), (INF, 0.5)],
         "period": [(7, 0.0), (9, 0.5), (11, 1.5), (13, 2.5), (INF, 3.0)],
@@ -118,54 +119,158 @@ class QuotaExhausted(Exception):
     """Open-Meteo will not serve more requests for a while; retrying only burns the job's time."""
 
 
-WAIT_BUDGET_S = 480     # total time one run may spend waiting on rate limits (GitHub's runners share their addresses)
-MIN_GAP_S = 0.9         # between request starts: about 65 a minute. At twice that rate a run on GitHub's shared
-                        # runners ran into the per-minute quota and lost 46 of 117 spots
-_waited = 0.0
-_next_slot = 0.0
-_lock = threading.Lock()
+# Open-Meteo's free tier, per public address: 600 weighted calls a minute, 5,000 an hour, 10,000 a day; it works on
+# one request per address at a time, queues the next ones and turns away a sixth ("Too many concurrent requests").
+# GitHub's runners share their addresses with other people's jobs, so a run can be told to wait although it asked
+# for little itself. Every answer says what it cost and what is left (X-RateLimit-*), a refusal how long to wait.
+PER_MINUTE = 300        # weighted calls a minute this bot paces itself to: half the limit, the rest is for the neighbours
+MIN_GAP_S = 0.9         # between request starts, whatever their weight: about 65 a minute
+WAIT_BUDGET_S = 480     # wall-clock time one run may stand still for rate limits and errors, both sides together
+RUN_BUDGET_S = 1500     # no request starts later than this after the first one: the job publishes what it has by then
+TIMEOUT_S = 30          # for one request to answer
+LOW_WATER = 10          # weighted calls left in the minute under which the run waits for the next one by itself
 
 
-def _take_slot() -> None:
-    """Requests run in parallel because each one is slow from GitHub's runners; this keeps their rate legal."""
-    global _next_slot
-    with _lock:
-        now = time.monotonic()
-        at = max(now, _next_slot)
-        _next_slot = at + MIN_GAP_S
-    if at > now:
-        time.sleep(at - now)
+def weight_of(params: dict) -> float:
+    """What Open-Meteo charges for a request, in calls: fields x models / 10, times days / 14 past two weeks,
+    and never less than one (docs/api-rate-limiting.md in their repository)."""
+    def count(key: str) -> int:
+        return len([x for x in str(params.get(key) or "").split(",") if x])
+    fields = (count("hourly") + count("daily")) * max(1, count("models"))
+    days = (params.get("forecast_days") or 7) + (params.get("past_days") or 0)
+    return max(1.0, fields / 10 * max(1.0, days / 14))
+
+
+class Traffic:
+    """The pace of every request of a run, and the count of what happened on the way.
+
+    Requests are spaced by their weight. A pause is one pause for the whole run: whoever is told to wait stops
+    everybody, and workers whose requests were already on the way when it began join it instead of adding
+    their own, so the waiting counted is time on the clock, not time times workers."""
+
+    def __init__(self, clock=time.monotonic, sleep=time.sleep):
+        self.clock, self.sleep = clock, sleep
+        self.lock = threading.Lock()
+        self.next_slot = 0.0        # when the next request may start
+        self.hold_from = -INF       # when the pause in force was called
+        self.hold_until = -INF      # and when it ends
+        self.first = None           # when the first request started
+        self.waited = 0.0           # seconds stood still so far
+        self.pauses = 0
+        self.requests = 0
+        self.weight = 0.0           # weighted calls as this bot reckons them
+        self.charged = 0.0          # and as the answers said (X-RateLimit-Cost)
+        self.troubles: dict[str, int] = {}      # refusals and failures, by what the server said
+        self.least: dict[int, tuple[float, float]] = {}     # per window in seconds: the fewest calls left, and the limit
+
+    def slot(self, weight: float = 1.0) -> float:
+        """Wait for this request's turn; returns the clock at its start."""
+        with self.lock:
+            now = self.clock()
+            if self.first is None:
+                self.first = now
+            if now - self.first > RUN_BUDGET_S:
+                raise QuotaExhausted(f"out of time: {now - self.first:.0f} s of fetching already")
+            at = max(now, self.next_slot, self.hold_until)
+            self.next_slot = at + max(MIN_GAP_S, weight * 60 / PER_MINUTE)
+            self.requests += 1
+            self.weight += weight
+        while True:         # a pause called while this one was waiting for its turn holds it too
+            wait = max(at, self.hold_until) - self.clock()
+            if wait <= 0:
+                return max(at, self.hold_until)
+            self.sleep(wait)
+
+    def pause(self, seconds: float, sent: float, strict: bool = True) -> bool:
+        """Hold every request for `seconds` from now. A request sent before the pause in force was called
+        only joins that one. Raises QuotaExhausted when the run has no waiting left (or, when not strict,
+        returns False)."""
+        with self.lock:
+            now = self.clock()
+            if sent <= self.hold_from and now < self.hold_until + seconds:
+                return True
+            extra = now + seconds - max(now, self.hold_until)
+            if extra <= 0:
+                return True
+            if self.waited + extra > WAIT_BUDGET_S:
+                if strict:
+                    raise QuotaExhausted(f"waited {self.waited:.0f} s on rate limits and errors already")
+                return False
+            self.waited += extra
+            self.pauses += 1
+            self.hold_from, self.hold_until = now, now + seconds
+        return True
+
+    def trouble(self, what: str) -> None:
+        with self.lock:
+            self.troubles[what] = self.troubles.get(what, 0) + 1
+
+    def answered(self, headers, sent: float) -> None:
+        """Read what an answer says about the quota, and wait for the next minute when this one is nearly spent."""
+        try:
+            cost = float(headers.get("X-RateLimit-Cost") or 0)
+            window = int(float(headers.get("X-RateLimit-Window") or 0))
+            left, limit = float(headers.get("X-RateLimit-Remaining")), float(headers.get("X-RateLimit-Limit"))
+            reset = float(headers.get("X-RateLimit-Reset") or 0)
+        except (AttributeError, TypeError, ValueError):
+            return
+        with self.lock:
+            self.charged += cost
+            if window and (window not in self.least or left < self.least[window][0]):
+                self.least[window] = (left, limit)
+        if window == 60 and left < LOW_WATER:
+            self.pause(min(61.0, max(1.0, reset - time.time() + 1)), sent, strict=False)
+
+    def report(self) -> str:
+        """One line for the log: what the run asked for, what it cost and what stood in its way."""
+        names = {60: "a minute", 3600: "an hour", 86400: "a day"}
+        parts = [f"{self.requests} requests, {self.weight:.0f} weighted calls ({self.charged:.0f} charged)",
+                 f"{self.pauses} pause(s), {self.waited:.0f} s waited"]
+        if self.troubles:
+            parts.append("; ".join(f"{n} x {what}" for what, n in sorted(self.troubles.items())))
+        if self.least:
+            parts.append("least left: " + ", ".join(f"{left:.0f} of {limit:.0f} {names.get(w, f'per {w} s')}"
+                                                    for w, (left, limit) in sorted(self.least.items())))
+        return "Open-Meteo: " + " | ".join(parts)
+
+
+NET = Traffic()
 
 
 def get_json(url: str, params: dict, waits=(5, 20, 61)) -> dict:
-    """GET with retries. Open-Meteo answers 429 when a quota is used up: per minute, per hour or per day."""
-    global _waited
+    """GET with retries. Open-Meteo answers 429 when a quota is used up (per minute, per hour or per day) and
+    when too many requests of one address are open at once."""
     full = f"{url}?{urllib.parse.urlencode(params)}"
     req = urllib.request.Request(full, headers={"User-Agent": "surf-windows (github.com/TutubanaS)"})
+    weight = weight_of(params)
     for wait in (*waits, None):
-        _take_slot()
+        sent = NET.slot(weight)
         try:
-            with urllib.request.urlopen(req, timeout=30) as r:
-                return json.load(r)
+            with urllib.request.urlopen(req, timeout=TIMEOUT_S) as r:
+                data = json.load(r)
+                NET.answered(getattr(r, "headers", None), sent)
+                return data
         except urllib.error.HTTPError as e:
-            if e.code == 429:
-                try:
-                    reason = json.load(e).get("reason", "")
-                except Exception:
-                    reason = ""
-                if "inutely" not in reason:          # hourly or daily quota: a minute's wait will not help
-                    raise QuotaExhausted(reason or "rate limited") from e
-                wait = 61 if wait is not None else None
+            try:
+                reason = json.load(e).get("reason", "")
+            except Exception:
+                reason = ""
+            NET.trouble(f"HTTP {e.code} {reason}".strip())
+            if e.code == 429 and "inutely" in reason:
+                if wait is not None:                 # the answer says when the minute is over
+                    try:
+                        wait = min(90.0, float(e.headers.get("Retry-After")) + 1)
+                    except (AttributeError, TypeError, ValueError):
+                        wait = 61
+            elif e.code == 429 and "oncurrent" not in reason:    # hourly or daily quota: a minute's wait will not help
+                raise QuotaExhausted(reason or "rate limited") from e
             if wait is None or e.code not in (429, 500, 502, 503, 504):
                 raise
-        except (urllib.error.URLError, TimeoutError):
+        except (urllib.error.URLError, TimeoutError) as e:
+            NET.trouble(f"no answer ({getattr(e, 'reason', e)})")
             if wait is None:
                 raise
-        with _lock:
-            if _waited + wait > WAIT_BUDGET_S:
-                raise QuotaExhausted(f"waited {_waited:.0f} s on rate limits already")
-            _waited += wait
-        time.sleep(wait)
+        NET.pause(wait, sent)
     raise AssertionError("unreachable")
 
 
@@ -311,27 +416,63 @@ def fetch_marine(spot: dict, days: int) -> dict:
             "hourly": ",".join(names), "models": ",".join(models),
             "forecast_days": days, "past_days": PAST_DAYS, "timezone": "GMT",
         })["hourly"]
+        answering = [model for model in models if model not in REGIONAL_MODELS] if len(models) > 1 else models
+        answering = answering or models
         times = hourly.setdefault("time", part["time"])
         row = {t: i for i, t in enumerate(part["time"])}
         for key, col in part.items():
             if key == "time":
                 continue
-            # a request that names one model answers without the suffix
-            name = key if any(key.endswith("_" + model) for model in models) else f"{key}_{models[0]}"
+            # An answer from one model comes without the suffix. That is also what a request for several gets
+            # where only one of them covers the point: off the Canary Islands "ewam,gwam" is GWAM alone.
+            name = key if any(key.endswith("_" + model) for model in models) else f"{key}_{answering[0]}"
             hourly[name] = col if part["time"] == times else [col[row[t]] if t in row else None for t in times]
     return {"hourly": hourly}
 
 
-def fetch_spot(spot: dict, days: int) -> list[Hour]:
-    marine = fetch_marine(spot, days)
-    weather = get_json(WEATHER_URL, {
-        "latitude": spot["beach"]["lat"], "longitude": spot["beach"]["lon"],
-        "hourly": "wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code,temperature_2m",
-        "daily": "sunrise,sunset",
-        "wind_speed_unit": "kn", "forecast_days": days, "past_days": PAST_DAYS, "timezone": "GMT",
-    })
+def marine_key(spot: dict, days: int) -> dict:
+    """What a kept copy of a spot's wave data has to agree with to be used again."""
+    return {"v": 1, "lat": spot["marine"]["lat"], "lon": spot["marine"]["lon"],
+            "models": {model: list(MODEL_VARS.get(model, DEFAULT_VARS)) for model in ACTIVE_MODELS},
+            "forecast_days": days, "past_days": PAST_DAYS}
+
+
+def read_marine(cache: Path, spot: dict, days: int, now: datetime, max_hours: float) -> dict | None:
+    """A spot's kept wave block ("marine"), tide block ("tide", None when that call had failed) and the time
+    they were fetched ("fetched") from the cache directory, or None when they have to be fetched:
+    no file, a file that cannot be read, one made for other coordinates, models, fields or days, one that is
+    `max_hours` old or older, and one whose hours no longer reach from the first to the last day wanted."""
+    try:
+        kept = json.loads((cache / f"{spot['id']}.json").read_text(encoding="utf-8"))
+        if kept["key"] != marine_key(spot, days) or not 0 <= now.timestamp() - kept["fetched"] < max_hours * 3600:
+            return None
+        times = kept["marine"]["hourly"]["time"]
+        first = (now - timedelta(days=PAST_DAYS)).strftime("%Y-%m-%dT00:00")
+        last = (now + timedelta(days=days - 1)).strftime("%Y-%m-%dT23:00")
+        if not times or times[0] > first or times[-1] < last:
+            return None
+        tide = kept.get("tide")
+        if tide is not None and not isinstance(tide["hourly"]["time"], list):
+            return None
+        return kept
+    except Exception:
+        return None
+
+
+def write_marine(cache: Path, spot: dict, days: int, now: datetime, marine: dict, tide: dict | None,
+                 fetched: float | None = None) -> None:
+    """Keep a spot's wave and tide blocks as they came, with what they were asked for and when."""
+    cache.mkdir(parents=True, exist_ok=True)
+    path = cache / f"{spot['id']}.json"
+    part = path.with_suffix(".part")
+    part.write_text(json.dumps({"key": marine_key(spot, days), "fetched": now.timestamp() if fetched is None else fetched,
+                                "marine": marine, "tide": tide}, separators=(",", ":")), encoding="utf-8")
+    part.replace(path)
+
+
+def fetch_tide(spot: dict, days: int) -> dict | None:
     try:   # tide is a nice-to-have. It needs its own call: the field is empty when wave models are named
-        tide = get_json(MARINE_URL, {
+        return get_json(MARINE_URL, {
             "latitude": spot["marine"]["lat"], "longitude": spot["marine"]["lon"],
             "hourly": "sea_level_height_msl,sea_surface_temperature", "forecast_days": days,
             "past_days": PAST_DAYS, "timezone": "GMT",
@@ -339,7 +480,32 @@ def fetch_spot(spot: dict, days: int) -> list[Hour]:
     except QuotaExhausted:
         raise
     except Exception:
-        tide = None
+        return None
+
+
+def fetch_spot(spot: dict, days: int, cache: Path | None = None, now: datetime | None = None,
+               marine_hours: float = 6) -> list[Hour]:
+    """One spot's hours. The sea (wave models, tide, water temperature) is asked for again only when the copy
+    in `cache` is `marine_hours` old: the wave models run two to four times a day. The wind and the weather
+    are asked for every time. Without a cache directory everything is fetched."""
+    kept = read_marine(cache, spot, days, now, marine_hours) if cache and now else None
+    if kept:
+        marine, tide = kept["marine"], kept.get("tide")
+        if tide is None:            # it failed last time: one more try, and the copy keeps its age
+            tide = fetch_tide(spot, days)
+            if tide is not None:
+                write_marine(cache, spot, days, now, marine, tide, fetched=kept["fetched"])
+    else:
+        marine = fetch_marine(spot, days)
+        tide = fetch_tide(spot, days)
+        if cache and now:
+            write_marine(cache, spot, days, now, marine, tide)
+    weather = get_json(WEATHER_URL, {
+        "latitude": spot["beach"]["lat"], "longitude": spot["beach"]["lon"],
+        "hourly": "wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code,temperature_2m",
+        "daily": "sunrise,sunset",
+        "wind_speed_unit": "kn", "forecast_days": days, "past_days": PAST_DAYS, "timezone": "GMT",
+    })
     return merge(marine, weather, tide, spot)
 
 
@@ -811,6 +977,7 @@ def to_data(cfg: dict, spot_hours: dict[str, tuple[dict, list[Hour]]],
             "cam": spot.get("cam"),                          # a player that may be shown inside the page
             "tide_pref": spot.get("tide") if spot.get("tide") in TIDE["bands"] else None,    # the tide it works at, if it says
             "tide_flow": spot.get("tide_flow") if spot.get("tide") in TIDE["bands"] else None,
+            "at": int(now.timestamp()),                      # the run that fetched this; the next run starts with the oldest
             "t0": int(t0.timestamp()), "t": None if offsets == list(range(len(hours))) else offsets,
             "score": [h.score for h in hours],
             "sf": [h.surf_h for h in hours],                 # size of the surf at the beach
@@ -1100,6 +1267,7 @@ def to_ski_data(cfg: dict, resort_hours: dict[str, tuple[dict, list[SkiHour]]], 
             "lat": r["lat"], "lon": r["lon"], "base": r["base"], "top": r["top"], "elev": r["elev"],
             "notes": r.get("notes"), "webcam": r.get("webcam"), "cam": r.get("cam"),
             "avalanche": r.get("avalanche"),                 # the region's official avalanche bulletin, where there is one
+            "at": int(now.timestamp()),
             "t0": int(t0.timestamp()), "t": None if offsets == list(range(len(hours))) else offsets,
             "score": [h.score for h in hours],
             "sf": [round(x, 1) for x in snow], "rn": [round(x, 1) for x in rain],
@@ -1223,7 +1391,11 @@ def run_ski(cfg: dict, now: datetime, fetch=fetch_resort, out_dir: Path = ROOT) 
     if not resorts:
         return {}
     started = time.monotonic()
-    results, quota = _fetch_all(resorts, fetch, cfg)
+    path = out_dir / "docs" / "ski.js"
+    previous = _read_previous(path, "window.SKI=")
+    results, quota = _fetch_all(oldest_first(resorts, previous), fetch, cfg)
+    place = {r["id"]: i for i, r in enumerate(resorts)}
+    results.sort(key=lambda res: place[res[0]["id"]])           # what is written does not depend on who went first
     resort_hours, by_resort = {}, {}
     for r, hours, err in results:
         if hours is None:
@@ -1234,6 +1406,8 @@ def run_ski(cfg: dict, now: datetime, fetch=fetch_resort, out_dir: Path = ROOT) 
         resort_hours[r["id"]] = (r, hours)
     print(f"fetched {len(resort_hours)} of {len(resorts)} ski resorts in {time.monotonic() - started:.0f} s"
           + (" (API quota exhausted)" if quota else ""), flush=True)
+    if NET.requests:
+        print(NET.report() + " (both sides)", flush=True)
     if not resort_hours:
         return {}
     horizon = (now + timedelta(days=cfg.get("calendar_days", cfg["forecast_days"]))).isoformat()
@@ -1245,11 +1419,19 @@ def run_ski(cfg: dict, now: datetime, fetch=fetch_resort, out_dir: Path = ROOT) 
         (cal / f"{rid}.ics").write_text(to_ics(near, now, f"Ski: {r['name']}", r["tz"], site, cfg.get("calendar_alarm")),
                                         encoding="utf-8", newline="")
         write_strict_feeds(cal, r, resort_hours[rid][1], find_ski_windows, cfg, now, f"Ski: {r['name']}", site)
-    path = out_dir / "docs" / "ski.js"
-    path.write_text(to_ski_data(cfg, resort_hours, by_resort, now, _read_previous(path, "window.SKI=")),
-                    encoding="utf-8")
+    path.write_text(to_ski_data(cfg, resort_hours, by_resort, now, previous), encoding="utf-8")
     write_today(out_dir, cfg, now, "ski", resort_hours, by_resort)
     return by_resort
+
+
+def oldest_first(items: list[dict], previous: dict[str, dict], first: tuple = ()) -> list[dict]:
+    """The order to fetch in, so that a run that cannot finish leaves nobody behind twice: the ids in `first`
+    (the owner's own spots), then the places whose entry in the data file is oldest (one that has none yet
+    before all others), and in the file's order where that says nothing."""
+    def last(item: dict) -> int:
+        entry = previous.get(item["id"])
+        return -1 if entry is None else entry.get("at", entry.get("t0", 0))     # entries from before "at": by their first day
+    return sorted(items, key=lambda item: (item["id"] not in first, 0 if item["id"] in first else last(item)))
 
 
 def _fetch_all(items: list[dict], fetch, cfg: dict):
@@ -1272,7 +1454,9 @@ def _fetch_all(items: list[dict], fetch, cfg: dict):
         except Exception as e:       # this one keeps its old feed if the API hiccups
             return item, None, e
 
-    with ThreadPoolExecutor(max_workers=cfg.get("fetch_workers", 6)) as pool:
+    # Open-Meteo works on one request per address at a time and turns the sixth open one away: three workers
+    # keep the pace when an answer is slow and never get there
+    with ThreadPoolExecutor(max_workers=cfg.get("fetch_workers", 3)) as pool:
         results = list(pool.map(load, items))
     return results, stop.is_set()
 
@@ -1296,8 +1480,11 @@ def merge_history(old: list[dict], new: list[Window], fresh_spots: set[str],
     return [w for w in kept if w.uid not in new_uids] + new
 
 
-def run(cfg: dict, now: datetime, fetch=fetch_spot, out_dir: Path = ROOT) -> list[Window]:
-    """Fetch every spot, write all outputs, return the windows of the main calendar feed."""
+def run(cfg: dict, now: datetime, fetch=fetch_spot, out_dir: Path = ROOT, marine_cache: Path | None = None) -> list[Window]:
+    """Fetch every spot, write all outputs, return the windows of the main calendar feed.
+
+    `marine_cache` is a directory that keeps each spot's wave and tide data between runs (see fetch_spot);
+    without one everything is fetched every time."""
     hist_path = out_dir / "data" / "windows.json"
     old = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else []
     global ACTIVE_MODELS
@@ -1308,7 +1495,16 @@ def run(cfg: dict, now: datetime, fetch=fetch_spot, out_dir: Path = ROOT) -> lis
     # the main feed (surf.ics), its history and FORECAST.md cover these; every spot still gets its own feed
     cal_ids = set(cfg.get("calendar_spots") or [s["id"] for s in spots])
     started = time.monotonic()
-    results, quota = _fetch_all(spots, fetch, cfg)     # once the API quota is gone, the spots not yet asked are skipped
+    data_path = out_dir / "docs" / "data.js"
+    previous = _read_previous(data_path, "window.SURF=")
+    if marine_cache is not None:
+        fetch = functools.partial(fetch, cache=Path(marine_cache), now=now, marine_hours=cfg.get("marine_hours", 6))
+    requests_before = NET.requests
+    # once the API quota is gone, the spots not yet asked are skipped: so the owner's spots go first, then the
+    # ones that have waited longest
+    results, quota = _fetch_all(oldest_first(spots, previous, tuple(cfg.get("calendar_spots") or ())), fetch, cfg)
+    place = {s["id"]: i for i, s in enumerate(spots)}
+    results.sort(key=lambda res: place[res[0]["id"]])           # what is written does not depend on who went first
     spot_hours: dict[str, tuple[dict, list[Hour]]] = {}
     by_spot: dict[str, list[Window]] = {}
     for spot, hours, err in results:
@@ -1322,6 +1518,8 @@ def run(cfg: dict, now: datetime, fetch=fetch_spot, out_dir: Path = ROOT) -> lis
         print(f"[warn] API quota exhausted: only {len(spot_hours)} of {len(spots)} spots fetched; "
               "the others keep their old feeds", file=sys.stderr)
     print(f"fetched {len(spot_hours)} of {len(spots)} spots in {time.monotonic() - started:.0f} s", flush=True)
+    if NET.requests > requests_before:
+        print(NET.report(), flush=True)
     fresh = set(spot_hours)
     if not fresh:
         raise SystemExit("All fetches failed; leaving outputs untouched.")
@@ -1360,9 +1558,7 @@ def run(cfg: dict, now: datetime, fetch=fetch_spot, out_dir: Path = ROOT) -> lis
     (out_dir / "FORECAST.md").write_text(
         to_markdown({sid: v for sid, v in spot_hours.items() if sid in cal_ids}, windows, now, len(spot_hours))
         + "\n", encoding="utf-8")
-    data_path = docs / "data.js"
-    data_path.write_text(to_data(cfg, spot_hours, by_spot, now, _read_previous(data_path, "window.SURF=")),
-                         encoding="utf-8")
+    data_path.write_text(to_data(cfg, spot_hours, by_spot, now, previous), encoding="utf-8")
     write_today(out_dir, cfg, now, "surf", spot_hours, by_spot)
     print(f"{sum(map(len, by_spot.values()))} window(s) at {len(fresh)} of {len(spots)} spots; "
           f"{len(windows)} in the main feed.")
@@ -1370,8 +1566,14 @@ def run(cfg: dict, now: datetime, fetch=fetch_spot, out_dir: Path = ROOT) -> lis
 
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--marine-cache", type=Path, metavar="DIR",
+                        help="keep each spot's wave and tide data here and fetch them again only every "
+                             "`marine_hours` (config.json); without it everything is fetched every time")
+    args = parser.parse_args()
     config, started_at = load_config(), datetime.now(UTC).replace(minute=0, second=0, microsecond=0)
     try:
-        run(config, started_at)
+        run(config, started_at, marine_cache=args.marine_cache)
     finally:                   # the ski side runs even when the surf side gave up
         run_ski(config, started_at)

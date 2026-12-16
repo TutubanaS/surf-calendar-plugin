@@ -1,6 +1,10 @@
+import io
 import json
 import math
 import sys
+import threading
+import urllib.error
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -70,6 +74,20 @@ def test_every_short_period_coast_has_home_water_and_the_ocean_has_none():
         ocean = spot.get("profile", "windswell") == "groundswell"
         assert (spot["bias"] == 0) == ocean, spot["id"]
         assert ocean or spot["bias_why"], spot["id"]        # a coast that is lifted says why
+
+
+def test_a_region_has_home_water_where_its_country_has_none(tmp_path):
+    # Spain is an ocean country with one short-period coast: "ES/Catalonia" in config.json wins over "ES"
+    table = sw.load_config()["bias"]
+    assert table["ES"] == 0 < table["ES/Catalonia"]
+    lines = json.loads((sw.ROOT / "spots.json").read_text(encoding="utf-8"))
+    pair = [{k: v for k, v in s.items() if k != "bias"} for s in lines if s["id"] in ("barceloneta", "mundaka")]
+    (tmp_path / "config.json").write_text(json.dumps({"bias": table}), encoding="utf-8")
+    (tmp_path / "spots.json").write_text(json.dumps(pair), encoding="utf-8")
+    assert {s["id"]: s["bias"] for s in sw.load_config(tmp_path)["spots"]} == {"barceloneta": table["ES/Catalonia"], "mundaka": 0.0}
+    # and what the lines of spots.json carry themselves says the same
+    assert HOME["barceloneta"] == table["ES/Catalonia"] and HOME["mundaka"] == 0
+    assert all(HOME[s["id"]] == table.get(f'{s["country"]}/{s["region"]}', table[s["country"]]) for s in lines), "a line disagrees with config.json"
 
 
 def test_a_home_mountain_lifts_a_small_range_and_no_veto():
@@ -149,7 +167,7 @@ def test_spots_file_is_valid():
         for k in ("marine", "beach"):
             assert -90 <= s[k]["lat"] <= 90 and -180 <= s[k]["lon"] <= 180, s["id"]
         assert 0 <= s["facing_deg"] < 360 and 0 < s.get("exposure", 1) <= 2, s["id"]
-        assert s["name"] and s["tz"].count("/") == 1, s["id"]
+        assert s["name"] and s["tz"].count("/") == 1 and str(sw.zone(s["tz"])) == s["tz"], s["id"]      # a zone that exists
         assert s.get("webcam", "https://").startswith("https://"), s["id"]
         if "cam" in s:                         # a player the page can show itself; the webcam link stays next to it
             assert s["cam"].startswith("https://") and "webcam" in s, s["id"]
@@ -159,6 +177,9 @@ def test_spots_file_is_valid():
             assert len(s["coast"]["reach"]) == 36 and all(0 <= v <= 1 for v in s["coast"]["reach"]), s["id"]
             assert len(s["coast"]["window"]) == 2 and 0 <= s["coast"]["from"] < 360, s["id"]
     assert set(CFG["calendar_spots"]) <= set(ids)
+    # every country that has spots is named for the page, and the Canary Islands keep their own clock
+    assert {s["country"] for s in CFG["spots"]} == set(sw.COUNTRIES)
+    assert all((s["tz"] == "Atlantic/Canary") == (s["region"] == "Canary Islands") for s in CFG["spots"] if s["country"] == "ES")
 
 
 def fake_fetch_factory(start):
@@ -500,6 +521,22 @@ def test_real_coast_open_beach_and_sheltered_corner():
     assert sw.swell_reach(SPOTS["guincho"], 310) >= 0.85
     assert 0.2 <= sw.swell_reach(SPOTS["sao-torpes"], 310) <= 0.5
     assert sw.coast_table(SPOTS["carcavelos"]) is None
+    # the Bay of Biscay: a north-west swell runs into Sopelana, the city bay of Gijon behind its headland gets
+    # under half of it, and Mundaka, a river mouth the swell wraps into, is set by hand
+    assert sw.swell_reach(SPOTS["sopelana"], 310) >= 0.85
+    assert 0.3 <= sw.swell_reach(SPOTS["gijon"], 310) <= 0.5
+    assert sw.coast_table(SPOTS["mundaka"]) is None and sw.swell_reach(SPOTS["mundaka"], 310) == 1 and SPOTS["mundaka"]["exposure"] < 1
+    # an island coast: El Confital looks south-west from behind La Isleta, and a north swell mostly passes it by
+    assert sw.swell_reach(SPOTS["el-confital"], 0) <= 0.45 < 0.65 <= sw.swell_reach(SPOTS["el-confital"], 300)
+
+
+def test_the_port_keeps_a_south_west_sea_out_of_barceloneta():
+    # Barceloneta only breaks on an east to south-east wind swell; a sea from the south-west runs past behind the port
+    beach = SPOTS["barceloneta"]                        # the rules themselves: home water is zeroed for these tests
+    assert beach.get("profile", "windswell") == "windswell" and HOME["barceloneta"] > 0
+    llevant, garbi = hr(1.3, 8, 100, 6, 290), hr(1.3, 8, 215, 6, 290)
+    assert sw.score_hour(llevant, beach) >= 7 > CFG["min_score"] > sw.score_hour(garbi, beach)
+    assert llevant.wind_kind == "offshore"
 
 
 def test_hand_set_window_wins_over_the_coast():
@@ -627,6 +664,391 @@ def test_fetch_marine_groups_models(monkeypatch):
     assert m["wave_peak_period_ecmwf_wam025"] == [1.0] and "wave_peak_period" not in m     # suffixed, lined up by time
     assert m["secondary_swell_wave_height_ncep_gfswave025"] == [1.0]
     assert "secondary_swell_wave_height_ewam" not in m
+
+
+def test_fetch_marine_files_a_lone_answer_under_the_model_that_gave_it(monkeypatch):
+    # off the Canary Islands only GWAM of "ewam,gwam" has data, and Open-Meteo then answers without suffixes
+    def fake(url, params, waits=None):
+        models, names = params["models"].split(","), params["hourly"].split(",")
+        alone = models == ["ewam", "gwam"] or len(models) == 1
+        hourly = {"time": ["2026-12-16T10:00"]}
+        for v in names:
+            for model in (models[:1] if alone else models):
+                hourly[v if alone else f"{v}_{model}"] = [1.0]
+        return {"hourly": hourly}
+
+    monkeypatch.setattr(sw, "get_json", fake)
+    monkeypatch.setattr(sw, "ACTIVE_MODELS", sw.MARINE_MODELS)
+    m = sw.fetch_marine(SCHEV, 3)["hourly"]
+    assert m["wave_height_gwam"] == [1.0] and "wave_height_ewam" not in m and "wave_height" not in m
+    assert sw._model_suffixes(m) == ["_gwam", "_meteofrance_wave", "_ncep_gfswave025", "_ecmwf_wam025"]
+
+
+# --------------------------------------------------------------------------- fetching: pace, pauses, the marine cache
+
+class Clock:
+    """A clock for sw.Traffic that only moves when somebody sleeps."""
+
+    def __init__(self):
+        self.t, self.lock = 0.0, threading.Lock()
+
+    def __call__(self):
+        return self.t
+
+    def sleep(self, seconds):
+        with self.lock:
+            self.t += seconds
+
+
+def refusal(reason, code=429, headers=None):
+    return urllib.error.HTTPError("https://example.invalid", code, "refused", headers or {},
+                                  io.BytesIO(json.dumps({"error": True, "reason": reason}).encode()))
+
+
+class Answer(io.BytesIO):
+    def __init__(self, data, headers=None):
+        super().__init__(json.dumps(data).encode())
+        self.headers = headers or {}
+
+
+MINUTELY = "Minutely API request limit exceeded. Please try again in one minute."
+
+
+def test_a_request_weighs_what_open_meteo_charges_for_it(monkeypatch):
+    seen = []
+    monkeypatch.setattr(sw, "get_json", lambda url, params, waits=None: seen.append(params) or {"hourly": {"time": []}})
+    monkeypatch.setattr(sw, "ACTIVE_MODELS", sw.MARINE_MODELS)
+    monkeypatch.setattr(sw, "PAST_DAYS", 3)
+    sw.fetch_marine(SCHEV, 14)
+    # fields x models / 10, times 17 days / 14, and never under one call
+    assert [round(sw.weight_of(p), 2) for p in seen] == [1.94, 2.67, 1.0]
+    assert sw.weight_of({"hourly": "a,b", "forecast_days": 14, "past_days": 3}) == 1.0                     # the tide
+    assert sw.weight_of({"hourly": "a,b,c,d,e", "daily": "x,y", "forecast_days": 14, "past_days": 3}) == 1.0    # the weather
+    ski = {"hourly": ",".join(sw.SKI_VARS), "daily": "sunrise,sunset", "forecast_days": 14, "past_days": 3}
+    assert round(sw.weight_of(ski), 2) == 1.58
+    assert sw.weight_of({"hourly": ",".join("abcdefghijklmno"), "forecast_days": 7}) == 1.5     # their own example
+
+
+def test_six_workers_told_to_wait_at_once_use_up_one_pause(monkeypatch):
+    net = sw.Traffic()                      # the real clock: one second of this test is the pause itself
+    monkeypatch.setattr(sw, "NET", net)
+    monkeypatch.setattr(sw, "MIN_GAP_S", 0.0)
+    monkeypatch.setattr(sw, "PER_MINUTE", 1e9)
+    together = threading.Barrier(6)
+    calls = []
+
+    def urlopen(req, timeout=None):
+        calls.append(req.full_url)
+        if len(calls) <= 6:
+            together.wait(5)                # all six are on the way before the first is refused
+            raise refusal(MINUTELY, headers={"Retry-After": "0"})       # (the bot adds a second to what it is told)
+        return Answer({"ok": True})
+
+    monkeypatch.setattr(sw.urllib.request, "urlopen", urlopen)
+    started = sw.time.monotonic()
+    with ThreadPoolExecutor(6) as pool:
+        got = list(pool.map(lambda i: sw.get_json("https://example.invalid/", {"i": i}), range(6)))
+    took = sw.time.monotonic() - started
+    assert got == [{"ok": True}] * 6 and len(calls) == 12
+    # one pause on the clock, not six: counted per worker, a minute's wait was 366 s of the 480 s budget and the
+    # next refusal ended the run
+    assert net.pauses == 1 and net.waited == pytest.approx(1.0) and 1.0 <= took < 3.0
+    assert net.troubles == {"HTTP 429 " + MINUTELY: 6}
+
+
+def test_the_wait_budget_is_time_on_the_clock(monkeypatch):
+    clock = Clock()
+    net = sw.Traffic(clock, clock.sleep)
+    sent = [net.slot() for _ in range(6)]
+    for s in sent:
+        net.pause(61, s)                                # six refusals of requests that were on the way together
+    assert (net.pauses, net.waited) == (1, 61)
+    again = net.slot()
+    assert again == pytest.approx(sent[-1] + 61)        # everybody starts again when the pause is over
+    net.pause(61, again)                                # refused once more after it: that is a second pause
+    assert (net.pauses, net.waited) == (2, 122)
+    # a request that was waiting for its turn when a pause was called is held by it too
+    early = sw.Traffic(clock, clock.sleep)
+    first = early.slot()
+    early.sleep = lambda s: (early.pause(30, first) if early.pauses == 0 else None, clock.sleep(s))
+    assert early.slot() == pytest.approx(first + 30) and (early.pauses, early.waited) == (1, 30)
+    for _ in range(5):                                  # seven minutes fit into the budget of 480 s
+        net.pause(61, net.slot())
+    assert net.waited == 7 * 61
+    with pytest.raises(sw.QuotaExhausted, match="waited 427 s"):
+        net.pause(61, net.slot())
+    assert net.pause(61, net.slot(), strict=False) is False
+
+
+def test_requests_are_paced_by_their_weight():
+    clock = Clock()
+    net = sw.Traffic(clock, clock.sleep)
+    weights = [1.94, 2.67, 1.0, 1.0, 1.0] * 60 + [12.0] * 40 + [30.0] * 5      # a marine run's requests, then heavy ones
+    starts = [net.slot(w) for w in weights]
+    gaps = [b - a for a, b in zip(starts, starts[1:])]
+    assert min(gaps) >= sw.MIN_GAP_S - 1e-9
+    for i, t in enumerate(starts):                      # no minute carries more than the pace
+        minute = sum(w for s, w in zip(starts[i:], weights[i:]) if s < t + 60)
+        assert minute <= sw.PER_MINUTE + max(weights)
+    assert sw.PER_MINUTE <= 600 / 2                     # and the pace leaves half of Open-Meteo's 600 to the neighbours
+    assert (net.requests, round(net.weight)) == (len(weights), round(sum(weights)))
+
+
+def test_get_json_tells_the_refusals_apart(monkeypatch):
+    clock = Clock()
+    answers = []
+
+    def urlopen(req, timeout=None):
+        a = answers.pop(0)
+        if isinstance(a, Exception):
+            raise a
+        return a
+
+    monkeypatch.setattr(sw.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(sw, "NET", sw.Traffic(clock, clock.sleep))
+    # too many open requests is not a spent quota: wait a little and ask again
+    answers[:] = [refusal("Too many concurrent requests"), Answer({"n": 1}, {
+        "X-RateLimit-Cost": "2.67", "X-RateLimit-Limit": "600.0", "X-RateLimit-Remaining": "412.0",
+        "X-RateLimit-Window": "60", "X-RateLimit-Reset": "0"})]
+    assert sw.get_json("https://example.invalid/", {}) == {"n": 1}
+    assert (sw.NET.pauses, sw.NET.waited, sw.NET.charged, sw.NET.least) == (1, 5, 2.67, {60: (412.0, 600.0)})
+    # the minute's quota: the answer says how long
+    answers[:] = [refusal(MINUTELY, headers={"Retry-After": "12"}), Answer({"n": 2})]
+    assert sw.get_json("https://example.invalid/", {}) == {"n": 2} and sw.NET.waited == 5 + 13
+    # the hour's and the day's: no waiting helps
+    for reason in ("Hourly API request limit exceeded. Please try again in the next hour.",
+                   "Daily API request limit exceeded. Please try again tomorrow."):
+        answers[:] = [refusal(reason)]
+        with pytest.raises(sw.QuotaExhausted, match=reason[:12]):
+            sw.get_json("https://example.invalid/", {})
+    assert sw.NET.waited == 18
+    # a minute that is nearly spent (by whoever shares the address) is waited out before anyone is refused
+    answers[:] = [Answer({"n": 3}, {"X-RateLimit-Cost": "1.0", "X-RateLimit-Limit": "600.0", "X-RateLimit-Remaining": "3.0",
+                                    "X-RateLimit-Window": "60", "X-RateLimit-Reset": str(sw.time.time() + 20)})]
+    sw.get_json("https://example.invalid/", {})
+    assert sw.NET.pauses == 3 and 18 + 20 < sw.NET.waited <= 18 + 21.5
+    # and no request starts once the run has taken its time
+    clock.sleep(sw.RUN_BUDGET_S)
+    with pytest.raises(sw.QuotaExhausted, match="out of time"):
+        sw.get_json("https://example.invalid/", {})
+    assert "7 requests" in sw.NET.report() and "least left: 3 of 600 a minute" in sw.NET.report()
+
+
+def fake_api(today, calls, wind=7.0, tide_fails=False):
+    """Open-Meteo for fetch_spot: the three wave requests, the tide and the weather, for the days around `today`."""
+    def get(url, params, waits=None):
+        days = [today + timedelta(days=d) for d in range(-params["past_days"], params["forecast_days"])]
+        times = [(d + timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M") for d in days for h in range(24)]
+        n = len(times)
+        if "models" in params:
+            calls.append("waves")
+            models = params["models"].split(",")
+            hourly = {"time": times}
+            for v in params["hourly"].split(","):
+                for model in models:
+                    value = 1.4 if v.endswith("height") else 300 if v.endswith("direction") else 8.0
+                    hourly[v if len(models) == 1 else f"{v}_{model}"] = [value] * n
+            return {"hourly": hourly}
+        if "sea_level_height_msl" in params["hourly"]:
+            calls.append("tide")
+            if tide_fails:
+                raise TimeoutError("no answer")
+            return {"hourly": {"time": times, "sea_level_height_msl": sine_tide(n), "sea_surface_temperature": [9.5] * n}}
+        calls.append("weather")
+        return {"hourly": {"time": times, "wind_speed_10m": [wind] * n, "wind_direction_10m": [110] * n,
+                           "wind_gusts_10m": [wind + 3] * n, "weather_code": [1] * n, "temperature_2m": [6.0] * n},
+                "daily": {"sunrise": [d.strftime("%Y-%m-%dT07:30") for d in days],
+                          "sunset": [d.strftime("%Y-%m-%dT16:00") for d in days]}}
+    return get
+
+
+class Calls(list):
+    serve = None
+
+
+@pytest.fixture
+def sea(monkeypatch):
+    """fetch_spot against the fake API: yields the list of calls made, and a function that swaps the API."""
+    calls = Calls()
+    monkeypatch.setattr(sw, "ACTIVE_MODELS", sw.MARINE_MODELS)
+    monkeypatch.setattr(sw, "PAST_DAYS", 1)
+
+    def serve(today, **how):
+        monkeypatch.setattr(sw, "get_json", fake_api(today, calls, **how))
+    serve(datetime(2026, 12, 16, tzinfo=UTC))
+    calls.serve = serve
+    return calls
+
+
+def test_marine_cache_hit_skips_the_sea_and_gives_the_same_hours(tmp_path, sea):
+    now = datetime(2026, 12, 16, 3, tzinfo=UTC)
+    plain = sw.fetch_spot(SCHEV, 3)
+    assert sea == ["waves"] * 3 + ["tide", "weather"] and not list(tmp_path.iterdir())     # no directory, no cache
+    sea.clear()
+    first = sw.fetch_spot(SCHEV, 3, cache=tmp_path / "sea", now=now)
+    assert sorted(sea) == ["tide", "waves", "waves", "waves", "weather"] and first == plain
+    # the cache is written after a fetch: compact JSON with what it was asked for and when
+    text = (tmp_path / "sea" / "scheveningen.json").read_text(encoding="utf-8")
+    kept = json.loads(text)
+    assert ", " not in text and kept["fetched"] == now.timestamp() and kept["tide"]["hourly"]["sea_surface_temperature"]
+    assert kept["key"] == {"v": 1, "lat": SCHEV["marine"]["lat"], "lon": SCHEV["marine"]["lon"], "forecast_days": 3,
+                           "past_days": 1, "models": {m: sw.MODEL_VARS[m] for m in sw.MARINE_MODELS}}
+    assert "wave_height_ewam" in kept["marine"]["hourly"]
+    # three hours later: only the weather is asked for, and the hours are the same
+    sea.clear()
+    again = sw.fetch_spot(SCHEV, 3, cache=tmp_path / "sea", now=now + timedelta(hours=3))
+    assert sea == ["weather"] and again == plain
+    # with the wind of that hour, on the waves and the tide that were kept
+    sea.clear()
+    sea.serve(datetime(2026, 12, 16, tzinfo=UTC), wind=22.0)
+    windy = sw.fetch_spot(SCHEV, 3, cache=tmp_path / "sea", now=now + timedelta(hours=3))
+    assert sea == ["weather"] and {h.wind_kn for h in windy} == {22.0}
+    assert [(h.time, h.wave_h, h.surf_h, h.wave_t, h.tide, h.sst) for h in windy] == \
+           [(h.time, h.wave_h, h.surf_h, h.wave_t, h.tide, h.sst) for h in plain]
+
+
+def test_marine_cache_that_is_old_different_or_broken_means_fetching(tmp_path, sea, monkeypatch):
+    now = datetime(2026, 12, 16, 9, tzinfo=UTC)
+    cache = tmp_path / "sea"
+    full = ["waves"] * 3 + ["tide", "weather"]
+
+    def asked(spot=SCHEV, days=3, at=now, **more):
+        sea.clear()
+        sw.fetch_spot(spot, days, cache=cache, now=at, **more)
+        return list(sea)
+
+    assert asked() == full and asked() == ["weather"]
+    # younger than marine_hours is kept, at marine_hours it is fetched again
+    assert asked(at=now + timedelta(hours=5)) == ["weather"]
+    assert asked(at=now + timedelta(hours=6)) == full
+    assert asked(at=now + timedelta(hours=9), marine_hours=4) == ["weather"]       # (written at +6)
+    assert asked(at=now + timedelta(hours=10), marine_hours=4) == full
+    assert asked(at=now) == full                                  # a copy from the future is not trusted either
+    # another point at sea, another number of days, other models or fields
+    assert asked() == ["weather"]
+    moved = dict(SCHEV, marine={"lat": SCHEV["marine"]["lat"] + 0.1, "lon": SCHEV["marine"]["lon"]})
+    assert asked(moved) == full and asked(moved) == ["weather"] and asked() == full
+    assert asked(days=4) == full and asked(days=4) == ["weather"] and asked() == full
+    monkeypatch.setattr(sw, "ACTIVE_MODELS", ["ncep_gfswave025"])
+    assert asked() == ["waves", "tide", "weather"] and asked() == ["weather"]
+    monkeypatch.setattr(sw, "ACTIVE_MODELS", sw.MARINE_MODELS)
+    assert asked() == full and asked() == ["weather"]
+    monkeypatch.setitem(sw.MODEL_VARS, "ecmwf_wam025", sw.MODEL_VARS["ecmwf_wam025"] + ["wave_period"])
+    assert asked() == full and asked() == ["weather"]
+    # a file that cannot be read, and one that is not a cache file
+    path = cache / "scheveningen.json"
+    path.write_text(path.read_text(encoding="utf-8")[:500], encoding="utf-8")
+    assert asked() == full and asked() == ["weather"]
+    path.write_text("[]", encoding="utf-8")
+    assert asked() == full and asked() == ["weather"]
+    path.unlink()
+    assert asked() == full
+    # past midnight the kept hours end a day short of what the weather covers: fetch, although the copy is young
+    late = datetime(2026, 12, 16, 22, tzinfo=UTC)
+    assert asked(at=late) == full and asked(at=late) == ["weather"]
+    sea.serve(datetime(2026, 12, 17, tzinfo=UTC))
+    assert asked(at=late + timedelta(hours=3)) == full
+    assert sw.fetch_spot(SCHEV, 3, cache=cache, now=late + timedelta(hours=3))[-1].time == datetime(2026, 12, 19, 23, tzinfo=UTC)
+
+
+def test_a_tide_that_failed_is_asked_for_again_and_the_waves_are_kept(tmp_path, sea):
+    now, today = datetime(2026, 12, 16, 9, tzinfo=UTC), datetime(2026, 12, 16, tzinfo=UTC)
+    sea.serve(today, tide_fails=True)
+    dry = sw.fetch_spot(SCHEV, 3, cache=tmp_path, now=now)
+    assert sea == ["waves"] * 3 + ["tide", "weather"] and all(h.tide is None for h in dry)
+    sea.clear()
+    sea.serve(today)
+    wet = sw.fetch_spot(SCHEV, 3, cache=tmp_path, now=now + timedelta(hours=3))
+    assert sea == ["tide", "weather"] and all(h.tide is not None for h in wet)
+    sea.clear()
+    sw.fetch_spot(SCHEV, 3, cache=tmp_path, now=now + timedelta(hours=5))
+    assert sea == ["weather"]
+    sw.fetch_spot(SCHEV, 3, cache=tmp_path, now=now + timedelta(hours=6))      # the copy kept the age of its waves
+    assert sea == ["weather"] + ["waves"] * 3 + ["tide", "weather"]
+
+
+def test_a_run_with_a_marine_cache_fetches_the_sea_every_six_hours(tmp_path, sea):
+    cfg = dict(CFG, spots=[SCHEV, SPOTS["zandvoort"], SPOTS["mareta"]], forecast_days=3, past_days=1, fetch_workers=1)
+    assert CFG["marine_hours"] == 6
+    now = datetime(2026, 12, 16, 9, tzinfo=UTC)
+    (tmp_path / "plain").mkdir()
+    (tmp_path / "kept").mkdir()
+    # without a cache directory a run is what it always was: everything is asked for, every time, and nothing is kept
+    for _ in range(2):
+        sea.clear()
+        sw.run(cfg, now, out_dir=tmp_path / "plain")
+        assert sorted(sea) == ["tide"] * 3 + ["waves"] * 9 + ["weather"] * 3
+    assert sorted(p.name for p in (tmp_path / "plain").iterdir()) == ["FORECAST.md", "data", "docs"]
+    # with one: the first run fetches and keeps, the run three hours later asks for the weather only
+    cache = tmp_path / "cache"
+    sea.clear()
+    sw.run(cfg, now, out_dir=tmp_path / "kept", marine_cache=cache)
+    assert sorted(sea) == ["tide"] * 3 + ["waves"] * 9 + ["weather"] * 3
+    assert sorted(p.name for p in cache.iterdir()) == ["mareta.json", "scheveningen.json", "zandvoort.json"]
+    assert (tmp_path / "kept" / "docs" / "data.js").read_text() == (tmp_path / "plain" / "docs" / "data.js").read_text()
+    for hours, expected in ((3, ["weather"] * 3), (6, ["tide"] * 3 + ["waves"] * 9 + ["weather"] * 3), (9, ["weather"] * 3)):
+        sea.clear()
+        sw.run(cfg, now + timedelta(hours=hours), out_dir=tmp_path / "kept", marine_cache=cache)
+        assert sorted(sea) == expected
+    # and the forecast is the one a run without a cache writes at that hour
+    sw.run(cfg, now + timedelta(hours=9), out_dir=tmp_path / "plain")
+    for name in ("docs/data.js", "docs/cal/mareta.ics", "docs/cal/6/zandvoort.ics", "docs/today.json"):     # (the main feed has a memory)
+        assert (tmp_path / "kept" / name).read_bytes() == (tmp_path / "plain" / name).read_bytes(), name
+
+
+def test_the_places_that_waited_longest_are_fetched_first(tmp_path):
+    ids = ["zandvoort", "scheveningen", "ribeira-dilhas", "wijk-aan-zee", "mareta", "imsouane-bay"]
+    cfg = dict(CFG, spots=[SPOTS[i] for i in ids], fetch_workers=1)
+    assert cfg["calendar_spots"] == ["scheveningen", "wijk-aan-zee"]
+    start = datetime(2026, 11, 23, tzinfo=UTC)
+    good = fake_fetch_factory(start)
+    asked = []
+
+    def fetch_but(*lost, stop_after=99):
+        def fetch(spot, days):
+            asked.append(spot["id"])
+            if len(asked) > stop_after:
+                raise sw.QuotaExhausted("Hourly API request limit exceeded")
+            if spot["id"] in lost:
+                raise OSError("no answer")
+            return good(spot, days)
+        asked.clear()
+        return fetch
+
+    # nothing is known yet: the owner's spots, then the file's order
+    sw.run(cfg, start + timedelta(hours=3), fetch=fetch_but("mareta", stop_after=4), out_dir=tmp_path)
+    assert asked == ["scheveningen", "wijk-aan-zee", "zandvoort", "ribeira-dilhas", "mareta"]
+    # next run: the owner's spots again, then the two that have nothing yet, then the others
+    sw.run(cfg, start + timedelta(hours=6), fetch=fetch_but("ribeira-dilhas"), out_dir=tmp_path)
+    assert asked == ["scheveningen", "wijk-aan-zee", "mareta", "imsouane-bay", "zandvoort", "ribeira-dilhas"]
+    # then the one whose forecast is from the first run, and the rest in the file's order
+    sw.run(cfg, start + timedelta(hours=9), fetch=fetch_but(stop_after=4), out_dir=tmp_path)
+    assert asked == ["scheveningen", "wijk-aan-zee", "ribeira-dilhas", "zandvoort", "mareta"]
+    data = read_data(tmp_path)
+    assert [s["id"] for s in data["spots"]] == ids                      # the page keeps the file's order
+    at = {s["id"]: (s["at"] - int(start.timestamp())) // 3600 for s in data["spots"]}
+    assert at == {"scheveningen": 9, "wijk-aan-zee": 9, "ribeira-dilhas": 9, "zandvoort": 9, "mareta": 6, "imsouane-bay": 6}
+    sw.run(cfg, start + timedelta(hours=12), fetch=fetch_but(), out_dir=tmp_path)
+    assert asked == ["scheveningen", "wijk-aan-zee", "mareta", "imsouane-bay", "zandvoort", "ribeira-dilhas"]
+    # an entry written before the data file said when: by its first day, and before any that does say
+    old = {"a": {"t0": 5}, "b": {"t0": 3}, "c": {"at": 2, "t0": 1}}
+    assert [i["id"] for i in sw.oldest_first([{"id": x} for x in "dcabe"], dict(old, c={"at": 9, "t0": 1}), ("e",))] == list("edbac")
+    # the mountains go by the same rule
+    resorts = [RESORTS["uludag"], RESORTS["st-anton"]]
+    ski_cfg = dict(CFG, resorts=resorts, fetch_workers=1)
+    snow = fake_ski_factory(start)
+
+    def ski_fetch(resort, days):
+        asked.append(resort["id"])
+        if resort["id"] == "uludag" and len(asked) == 1:
+            raise OSError("no answer")
+        return snow(resort, days)
+    asked.clear()
+    sw.run_ski(ski_cfg, start + timedelta(hours=3), fetch=ski_fetch, out_dir=tmp_path)
+    sw.run_ski(ski_cfg, start + timedelta(hours=6), fetch=ski_fetch, out_dir=tmp_path)
+    sw.run_ski(ski_cfg, start + timedelta(hours=9), fetch=lambda r, d: (_ for _ in ()).throw(OSError("x")) if r["id"] == "uludag" else ski_fetch(r, d), out_dir=tmp_path)
+    sw.run_ski(ski_cfg, start + timedelta(hours=12), fetch=ski_fetch, out_dir=tmp_path)
+    assert asked == ["uludag", "st-anton", "uludag", "st-anton", "st-anton", "uludag", "st-anton"]
 
 
 def test_score_uses_the_surf_at_the_beach():

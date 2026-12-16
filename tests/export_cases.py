@@ -18,7 +18,8 @@ SPOTS = {s["id"]: s for s in CFG["spots"]}
 FAKE = {"id": "fake-table", "facing_deg": 200, "profile": "groundswell", "exposure": 0.8,
         "coast": {"reach": [round(0.15 + 0.8 * abs(((d - 210 + 180) % 360) - 180) / 180, 2) for d in range(0, 360, 10)][::-1],
                   "window": [170, 250], "from": 210}}
-PICK = ["scheveningen", "wijk-aan-zee", "zandvoort", "ribeira-dilhas", "imsouane-bay", "mareta", "carcavelos", "supertubos"]
+PICK = ["scheveningen", "wijk-aan-zee", "zandvoort", "ribeira-dilhas", "imsouane-bay", "mareta", "carcavelos", "supertubos",
+        "barceloneta", "el-confital"]      # a coast table with a blocked arc and home water; a sheltered reef with its own exposure
 TRAIN_SETS = [
     [(0.45, 310, 8)], [(0.6, 310, 8)], [(0.9, 300, 5)], [(1.3, 310, 8)], [(1.8, 310, 7)], [(1.4, 90, 4)],
     [(1.3, 220, 8)], [(2.6, 285, 6.3)], [(0.7, 300, 12)], [(3.0, 300, 12)], [(1.8, 300, 13)], [(5.0, 300, 15)],

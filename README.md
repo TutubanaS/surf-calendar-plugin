@@ -1,9 +1,9 @@
 # Fish Forecast
 
-Finds surfable windows at wave-surfing spots, and good days at ski resorts, for the next two weeks and publishes them as calendar feeds you can subscribe to, plus a forecast page. It updates every 3 hours through GitHub Actions.
+Finds surfable windows at wave-surfing spots, and good days at ski resorts, for the next two weeks and publishes them as calendar feeds you can subscribe to, plus a forecast page. It updates every 3 hours through GitHub Actions: the wind and the weather every time, the waves and the tide every 6 hours, because the wave models themselves only run two to four times a day.
 
-- **Spots:** 117 in the Netherlands, Portugal, Morocco and Türkiye (edit `spots.json`). Coordinates and beach orientation are approximate; fix a spot there if it looks off.
-- **Data:** [Open-Meteo](https://open-meteo.com) Marine API (waves, tide, water temperature) and Forecast API (wind, weather, sunrise/sunset). Free, no API key needed. Wave height is the median of five wave models (DWD EWAM and GWAM, Météo-France, NOAA GFS-Wave, ECMWF), because a single model can be far off this close to the coast.
+- **Spots:** 143 in the Netherlands, Portugal, Morocco, Türkiye and Spain (edit `spots.json`). Coordinates and beach orientation are approximate; fix a spot there if it looks off.
+- **Data:** [Open-Meteo](https://open-meteo.com) Marine API (waves, tide, water temperature) and Forecast API (wind, weather, sunrise/sunset). Free, no API key needed. Wave height is the median of five wave models (DWD EWAM and GWAM, Météo-France, NOAA GFS-Wave, ECMWF), because a single model can be far off this close to the coast. One run asks Open-Meteo for about 1,190 calls when it fetches the waves and about 240 when it does not, some 5,700 a day against the 10,000 the free tier allows; `marine_hours` in `config.json` sets how old the kept wave data may get. If a run cannot finish, the spots that have waited longest come first in the next one.
 - **Ski resorts:** 63 in Türkiye, Austria, Switzerland, France, Italy, Germany, Romania and Bulgaria (edit `resorts.json`). The page has a **Surf / Ski & snowboard** switch at the top.
 - **Output:** `docs/index.html` + `docs/data.js` (forecast page), `docs/ski.js` (the ski side of the page), `docs/today.json` (the next 8 days of every place in a few words, for the iPhone app's widget), `docs/cal/<id>.ics` (one calendar per spot and per resort), `docs/surf.ics` (one calendar for your own spots), `FORECAST.md` (plain table for your own spots), `data/windows.json` (history of what was forecast for them)
 
@@ -49,7 +49,7 @@ The height of the sea a few kilometres out says little about the surf, so the sc
 
 That size, the period, the swell direction and the wind at the beach then go through one of two sets of thresholds (`PROFILES` in `surfwindows.py`):
 
-| Factor | Wind swell (Netherlands, Türkiye) | Groundswell (Portugal, Morocco) |
+| Factor | Wind swell (Netherlands, Türkiye, Barcelona) | Groundswell (Portugal, Morocco, Atlantic Spain) |
 |---|---|---|
 | Size at the beach | <0.5 m flat · 0.5–0.7 m mild (capped at 5, the lowest score that makes a calendar window) · 1–1.5 m decent · 1.5–2.5 m best | <0.5 m nothing · 0.5–0.8 m mild (capped at 5) · 1.6–2.3 m best · 3 m+ too big |
 | Period | peak period: <6 s worthless · 7 s+ needed · 8–10 s+ good | <7 s chop · 11 s+ needed · 13 s+ good |
@@ -67,7 +67,7 @@ A **window** is 2+ consecutive daylight hours scoring ≥ `min_score` (default 5
 
 **Thunderstorms.** An hour with a thunderstorm in the forecast scores 2 at most, however good the waves are, so it never becomes a window. Lightning is a reason to stay out of the water.
 
-**Home water.** Scheveningen will never be Portugal, and a day that is good for the North Sea should read as good there. `bias` in `config.json` adds points to the modest hours of a country (`"NL": 1.0`) or of one region of it (`"NL/Zeeland"`, which wins); a spot in `spots.json` can carry its own `bias`. They are help for a modest day: an hour that reaches 5 by itself is a good one already and gets nothing, and a lifted hour stops at 5. The points also lift the ceiling on short-period surf, which is what such a coast mostly gets; a flat sea, mild surf and waves going the other way stay what they are. `bias_why` holds a sentence on why, shown with the score. The values are first guesses: if a score was not what the day was like, [open an issue](https://github.com/TutubanaS/surf-calendar-plugin/issues/new/choose) with what it was really like.
+**Home water.** Scheveningen will never be Portugal, and a day that is good for the North Sea should read as good there. `bias` in `config.json` adds points to the modest hours of a country (`"NL": 1.0`) or of one region of it (`"ES/Catalonia"`, which wins: Spain's ocean coasts get nothing, its Mediterranean one does); a spot in `spots.json` can carry its own `bias`. They are help for a modest day: an hour that reaches 5 by itself is a good one already and gets nothing, and a lifted hour stops at 5. The points also lift the ceiling on short-period surf, which is what such a coast mostly gets; a flat sea, mild surf and waves going the other way stay what they are. `bias_why` holds a sentence on why, shown with the score. The values are first guesses: if a score was not what the day was like, [open an issue](https://github.com/TutubanaS/surf-calendar-plugin/issues/new/choose) with what it was really like.
 
 ## Ski and snowboard
 
@@ -89,7 +89,7 @@ By default every number is the blend (median) of five wave models. On the page, 
 
 ## iPhone app
 
-`ios/` holds Fish Forecast as a native iPhone app (SwiftUI, iOS 26 or newer). It shows the same forecast as the page, surf and ski: the headline for your own spots, lists ranked for today, this weekend or the next two weeks, the day in words, what to take (the same ranking as the page, with the next best a swipe away), the live camera where the owner offers a player, the map with wind and swell, the table and the charts, and calendar subscriptions from a score of your choice. The days are a wheel under the title: turn it, swipe the charts or swipe the screen, and everything goes to that day together. Under "My gear" you can list the boards, wetsuits, skis and snowboards you own: the app then says which of yours to take, and marks the days at your spots that are made for one of them. At the foot of a place you can log how a session really was, from 0 to 10: it is kept on the phone beside the score the forecast gave that hour, "My gear" shows what your sessions add up to, and you can send them to help tune the scoring.
+`ios/` holds Fish Forecast as a native iPhone app (SwiftUI, iOS 26 or newer). It shows the same forecast as the page, surf and ski: the headline for your own spots, lists ranked for today, this weekend or the next two weeks, the day in words, what to take (the same ranking as the page, with the next best a swipe away), the live camera where the owner offers a player, the map with wind and swell, the table and the charts, and calendar subscriptions from a score of your choice. The days are a wheel under the title: turn it, swipe the charts or swipe the screen, and everything goes to that day together. A tap on the map brings the notes of its hour up over it: what the wind, the swell and the rest are doing, in words. Scrolled down to the table or the charts, a small map stays at the top and follows the hour under your finger. The charts fill their height with the day they rest on, so a day of small waves is not a flat line under the room a big day needs. Under "My gear" you can list the boards, wetsuits, skis and snowboards you own: the app then says which of yours to take, and marks the days at your spots that are made for one of them. At the foot of a place you can log how a session really was, from 0 to 10: it is kept on the phone beside the score the forecast gave that hour, "My gear" shows what your sessions add up to, and you can send them to help tune the scoring.
 
 It reads `docs/data.js`, `docs/ski.js` and the gear rules in `docs/design/` straight from this repository, so it is as fresh as the last bot run, and it keeps the last copy for when you are offline. The app speaks English, Turkish, Dutch, German, French, Spanish, Portuguese and Arabic: it follows the phone, or the language picked in its menu. A camera plays in its owner's own player, once it is in view on today's forecast. A tap on the day's card plays out how its score came about, step by step: what the waves, the wind, the tide (at a spot that names the tide it works at) or the snow added, and which rule held it down, a thunderstorm among them. A widget for the home screen and the lock screen shows which of your places is best today, with its score and its window, and the next three days in its medium size; pick the sport and the places in the widget's own settings (it starts with the forecast's own spots), and tap it to open that place. A resort with an official avalanche bulletin for its region links to it, and on a day with new snow the app asks you to read it before leaving the piste. The calendar menu says when the events' reminder rings, and that iPhone only rings it once "Remove Alarms" is switched off for that calendar.
 
@@ -100,7 +100,8 @@ The app has no account, no analytics and no ads, and what you do in it stays on 
 ## Run locally
 
 ```bash
-python surfwindows.py            # stdlib only; fetches every spot, takes a few minutes
+python surfwindows.py            # stdlib only; fetches every spot, takes about 12 minutes
+python surfwindows.py --marine-cache .cache/marine   # keeps the wave data there: a second run within 6 hours takes 3 minutes
 pytest -q
 node tests/page_parity.mjs       # the page's own scoring, held to surfwindows.py
 node tests/gear_check.mjs        # the hand-edited recommendations in docs/design/
