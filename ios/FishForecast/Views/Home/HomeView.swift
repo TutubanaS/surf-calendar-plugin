@@ -508,16 +508,13 @@ struct ListLead: View {
                     .minimumScaleFactor(0.7)
             }
             Spacer(minLength: 8)
-            Label {
-                Text(span).monospacedDigit()
-            } icon: {
-                Image(systemName: "calendar")
-            }
+            Text(span)
+                .monospacedDigit()
             .font(.caption.weight(.semibold))
             .foregroundStyle(.white)
             .lineLimit(1)
-            .minimumScaleFactor(0.75)
-            .padding(.horizontal, 10)
+            .fixedSize()        // the dates are read whole; the name beside them gives way
+            .padding(.horizontal, 12)
             .frame(height: 30)
             .background(.white.opacity(0.16), in: .capsule)
             .contentTransition(.opacity)
