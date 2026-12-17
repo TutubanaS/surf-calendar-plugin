@@ -9,21 +9,21 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-35f75de0ef839591@surf-windows
-DTSTAMP:20261217T130000Z
+DTSTAMP:20261217T180000Z
 DTSTART:20261220T080000Z
 DTEND:20261220T150000Z
-SUMMARY:🔥 Les Deux Alpes 8.5/10 · 37 cm new snow · snowing · -6°C
+SUMMARY:🔥 Les Deux Alpes 8.5/10 · 39 cm new snow · snowing · -5°C
 DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nSun 09:00     8.5     37 
- cm   snowing         -6°C   14 km/h (g62)\nSun 10:00     8.5     38 cm   
- snowing         -6°C   10 km/h (g63)\nSun 11:00     8.5     39 cm   snowi
- ng         -6°C   10 km/h (g56)\nSun 12:00     8.5     40 cm   snowing   
-       -6°C    9 km/h (g54)\nSun 13:00     8.5     42 cm   snowing        
-  -6°C   14 km/h (g40)\nSun 14:00     8.5     41 cm   snowing         -6°
- C   12 km/h (g38)\nSun 15:00     8.5     41 cm   snowing         -6°C   1
- 0 km/h (g38)\n\nWeather at 2830 m. Snow depth and new snow are the weather
+ al)  score  new snow  sky           temp   wind\nSun 09:00     8.5     39 
+ cm   snowing         -5°C    9 km/h (g44)\nSun 10:00     8.5     40 cm   
+ snowing         -5°C   12 km/h (g44)\nSun 11:00     8.5     42 cm   snowi
+ ng         -5°C   10 km/h (g45)\nSun 12:00     8.5     44 cm   snowing   
+       -5°C   11 km/h (g43)\nSun 13:00     8.5     45 cm   snowing        
+  -6°C   10 km/h (g39)\nSun 14:00     8.5     46 cm   snowing         -6°
+ C    6 km/h (g34)\nSun 15:00     8.5     46 cm   snowing         -6°C    
+ 7 km/h (g29)\n\nWeather at 2830 m. Snow depth and new snow are the weather
   model's numbers\, not the resort's own snow report.\nNotes: Glacier up to
- p\, snow from November.\nGenerated 2026-12-17 13:00 UTC from Open-Meteo.\n
+ p\, snow from November.\nGenerated 2026-12-17 18:00 UTC from Open-Meteo.\n
  \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=le
  s-2-alpes
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=les-2-alpes
@@ -31,9 +31,35 @@ LOCATION:Les Deux Alpes
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Les Deux Alpes 8.5/10 · 37 cm new snow · snowing · -6°
+DESCRIPTION:🔥 Les Deux Alpes 8.5/10 · 39 cm new snow · snowing · -5°
  C
 TRIGGER;VALUE=DATE-TIME:20261220T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-65135633cbe9b142@surf-windows
+DTSTAMP:20261217T180000Z
+DTSTART:20261221T080000Z
+DTEND:20261221T120000Z
+SUMMARY:🔥 Les Deux Alpes 8/10 · 19 cm new snow · partly sunny · -9°C
+DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nMon 09:00       8     19 cm   
+ partly sunny    -9°C   11 km/h (g23)\nMon 10:00       8     17 cm   partl
+ y sunny    -9°C   11 km/h (g23)\nMon 11:00       8     14 cm   partly sun
+ ny    -9°C   11 km/h (g20)\nMon 12:00       8     10 cm   partly sunny   
+  -9°C   11 km/h (g20)\n\nWeather at 2830 m. Snow depth and new snow are t
+ he weather model's numbers\, not the resort's own snow report.\nNotes: Gla
+ cier up top\, snow from November.\nGenerated 2026-12-17 18:00 UTC from Ope
+ n-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugi
+ n/#spot=les-2-alpes
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=les-2-alpes
+LOCATION:Les Deux Alpes
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Les Deux Alpes 8/10 · 19 cm new snow · partly sunny · -
+ 9°C
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -7,4 +7,57 @@ X-WR-CALNAME:Ski: Garmisch-Partenkirchen
 X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:4e2d9796c3546478@surf-windows
+DTSTAMP:20261217T180000Z
+DTSTART:20261221T100000Z
+DTEND:20261221T150000Z
+SUMMARY:🤏 Garmisch-Partenkirchen 5/10 · 10 cm new snow · snowing · -1
+ °C
+DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nMon 11:00       5     10 cm   
+ snowing         -1°C    4 km/h (g16)\nMon 12:00       5     11 cm   snowi
+ ng         -1°C    4 km/h (g16)\nMon 13:00       5     12 cm   snowing   
+       -1°C    4 km/h (g16)\nMon 14:00       5     13 cm   snowing        
+  -1°C    3 km/h (g19)\nMon 15:00       5     13 cm   snowing         -1°
+ C    3 km/h (g19)\n\nWeather at 1620 m. Snow depth and new snow are the we
+ ather model's numbers\, not the resort's own snow report.\nNotes: Kandahar
+  World Cup run.\nGenerated 2026-12-17 18:00 UTC from Open-Meteo.\n\nFull f
+ orecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=garmisch
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=garmisch
+LOCATION:Garmisch-Partenkirchen
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Garmisch-Partenkirchen 5/10 · 10 cm new snow · snowing 
+ · -1°C
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:090e807758146d61@surf-windows
+DTSTAMP:20261217T180000Z
+DTSTART:20261222T110000Z
+DTEND:20261222T150000Z
+SUMMARY:🤏 Garmisch-Partenkirchen 5/10 · 3 cm new snow · sunny · -0°C
+DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nTue 12:00       5      3 cm   
+ sunny           -0°C    8 km/h (g28)\nTue 13:00       5      2 cm   sunny
+             0°C    7 km/h (g28)\nTue 14:00       5      1 cm   sunny     
+        0°C    6 km/h (g19)\nTue 15:00       5      1 cm   sunny          
+   0°C    5 km/h (g19)\n\nWeather at 1620 m. Snow depth and new snow are t
+ he weather model's numbers\, not the resort's own snow report.\nNotes: Kan
+ dahar World Cup run.\nGenerated 2026-12-17 18:00 UTC from Open-Meteo.\n\nF
+ ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=garmi
+ sch
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=garmisch
+LOCATION:Garmisch-Partenkirchen
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Garmisch-Partenkirchen 5/10 · 3 cm new snow · sunny · -
+ 0°C
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

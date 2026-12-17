@@ -9,21 +9,21 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:34687dbe286c749a@surf-windows
-DTSTAMP:20261217T130000Z
+DTSTAMP:20261217T180000Z
 DTSTART:20261218T060000Z
 DTEND:20261218T130000Z
-SUMMARY:🤏 Uludağ 5.5/10 · 63 cm of snow · sunny · -0°C
+SUMMARY:🤏 Uludağ 5.5/10 · 64 cm of snow · sunny · -0°C
 DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: high.\n\nHour (local
  )  score  new snow  sky           temp   wind\nFri 09:00     5.5      0 cm
-    sunny           -0°C    4 km/h (g20)\nFri 10:00     5.5      0 cm   su
- nny            0°C    4 km/h (g19)\nFri 11:00     5.5      0 cm   sunny  
-           1°C    2 km/h (g18)\nFri 12:00     5.5      0 cm   sunny       
-      2°C    2 km/h (g15)\nFri 13:00     5.5      0 cm   sunny            
- 2°C    1 km/h (g14)\nFri 14:00     5.5      0 cm   sunny            2°C 
-    1 km/h (g14)\nFri 15:00     5.5      0 cm   sunny            2°C    2 
- km/h (g16)\n\nWeather at 2280 m. Snow depth and new snow are the weather m
+    sunny           -0°C    4 km/h (g18)\nFri 10:00     5.5      0 cm   su
+ nny            0°C    3 km/h (g18)\nFri 11:00     5.5      0 cm   sunny  
+           1°C    2 km/h (g16)\nFri 12:00     5.5      0 cm   sunny       
+      2°C    1 km/h (g14)\nFri 13:00     5.5      0 cm   sunny            
+ 2°C    1 km/h (g15)\nFri 14:00     5.5      0 cm   sunny            2°C 
+    2 km/h (g14)\nFri 15:00     5.5      0 cm   sunny            2°C    1 
+ km/h (g14)\n\nWeather at 2280 m. Snow depth and new snow are the weather m
  odel's numbers\, not the resort's own snow report.\nNotes: Closest big res
- ort to Istanbul. Busy at weekends.\nGenerated 2026-12-17 13:00 UTC from Op
+ ort to Istanbul. Busy at weekends.\nGenerated 2026-12-17 18:00 UTC from Op
  en-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plug
  in/#spot=uludag
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=uludag
@@ -31,32 +31,35 @@ LOCATION:Uludağ
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Uludağ 5.5/10 · 63 cm of snow · sunny · -0°C
+DESCRIPTION:🤏 Uludağ 5.5/10 · 64 cm of snow · sunny · -0°C
 TRIGGER;VALUE=DATE-TIME:20261218T030000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:476647e7e516c21f@surf-windows
-DTSTAMP:20261217T130000Z
-DTSTART:20261221T090000Z
+UID:ff34e8603053b446@surf-windows
+DTSTAMP:20261217T180000Z
+DTSTART:20261221T060000Z
 DTEND:20261221T130000Z
-SUMMARY:🤏 Uludağ 5/10 · 45 cm of snow · sunny · 1°C
-DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nMon 12:00       5      0 cm   
- sunny            1°C   12 km/h (g37)\nMon 13:00       5      0 cm   sunny
-             1°C   12 km/h (g36)\nMon 14:00       5      0 cm   sunny     
-        1°C   12 km/h (g36)\nMon 15:00       5      0 cm   sunny          
-   1°C   12 km/h (g36)\n\nWeather at 2280 m. Snow depth and new snow are t
- he weather model's numbers\, not the resort's own snow report.\nNotes: Clo
- sest big resort to Istanbul. Busy at weekends.\nGenerated 2026-12-17 13:00
-  UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-c
- alendar-plugin/#spot=uludag
+SUMMARY:🤏 Uludağ 5/10 · 46 cm of snow · sunny · -0°C
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nMon 09:00       5      0 cm   
+ sunny           -0°C   13 km/h (g35)\nMon 10:00       5      0 cm   sunny
+            -0°C   13 km/h (g32)\nMon 11:00       5      0 cm   sunny     
+        0°C   12 km/h (g32)\nMon 12:00       5      0 cm   sunny          
+   0°C   11 km/h (g32)\nMon 13:00       5      0 cm   sunny            1°
+ C   11 km/h (g42)\nMon 14:00       5      0 cm   sunny            1°C   1
+ 1 km/h (g42)\nMon 15:00       5      0 cm   sunny            1°C   11 km/
+ h (g42)\n\nWeather at 2280 m. Snow depth and new snow are the weather mode
+ l's numbers\, not the resort's own snow report.\nNotes: Closest big resort
+  to Istanbul. Busy at weekends.\nGenerated 2026-12-17 18:00 UTC from Open-
+ Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/
+ #spot=uludag
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=uludag
 LOCATION:Uludağ
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Uludağ 5/10 · 45 cm of snow · sunny · 1°C
+DESCRIPTION:🤏 Uludağ 5/10 · 46 cm of snow · sunny · -0°C
 TRIGGER;VALUE=DATE-TIME:20261221T030000Z
 END:VALARM
 END:VEVENT

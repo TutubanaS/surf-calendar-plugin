@@ -7,4 +7,27 @@ X-WR-CALNAME:Surf: Praia de Faro (8/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-2b571a55379a18da@surf-windows
+DTSTAMP:20261217T180000Z
+DTSTART:20261220T130000Z
+DTEND:20261220T160000Z
+SUMMARY:🔥 Praia de Faro 8/10 · 2.2m 17s WSW · 12kn NW
+DESCRIPTION:Best 8/10 at 13:00. Forecast confidence: medium. 4 wave models 
+ say 1.8 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nSun 13:00       8   2.2m 16.8s WSW   2.2m          12kn (g25)  NW cro
+ ss\nSun 14:00       8   2.2m 16.7s WSW   2.2m          12kn (g25)  NW cros
+ s\nSun 15:00       8   2.1m 16.6s WSW   2.1m          12kn (g25)  NW cross
+ \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/faro/
+ \nGenerated 2026-12-17 18:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-faro
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-faro
+LOCATION:Praia de Faro
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Praia de Faro 8/10 · 2.2m 17s WSW · 12kn NW
+TRIGGER;VALUE=DATE-TIME:20261220T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

@@ -9,26 +9,51 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-ac215235ae82c0ef@surf-windows
-DTSTAMP:20261217T130000Z
+DTSTAMP:20261217T180000Z
 DTSTART:20261221T080000Z
 DTEND:20261221T100000Z
-SUMMARY:🔥 Figueira da Foz (Cabedelo) 8/10 · 3.8m 14s NW · 6kn NNW
+SUMMARY:🔥 Figueira da Foz (Cabedelo) 8/10 · 3.9m 14s NW · 3kn NNW
 DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 4 wave models say
-  3.5 to 4.1 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 08:00       8   3.8m 13.5s  NW   2.1m           6kn (g11) NNW onshor
- e\nMon 09:00       8   3.7m 13.5s  NW   2.0m           6kn (g11)  NW onsho
- re\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/fig
- ueira-da-foz-cabedelo/\nGenerated 2026-12-17 13:00 UTC from Open-Meteo.\n\
- nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=fig
- ueira-cabedelo
+  3.6 to 4.1 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 08:00       8   3.9m 13.8s  NW   2.2m           3kn (g10) NNW glassy
+ \nMon 09:00       8   3.8m 13.5s  NW   2.1m           3kn (g10)  NW glassy
+ \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/figue
+ ira-da-foz-cabedelo/\nGenerated 2026-12-17 18:00 UTC from Open-Meteo.\n\nF
+ ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=figue
+ ira-cabedelo
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=figueira-cabedel
  o
 LOCATION:Figueira da Foz (Cabedelo)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Figueira da Foz (Cabedelo) 8/10 · 3.8m 14s NW · 6kn NNW
+DESCRIPTION:🔥 Figueira da Foz (Cabedelo) 8/10 · 3.9m 14s NW · 3kn NNW
 TRIGGER;VALUE=DATE-TIME:20261221T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-631f1b9f72d18f4b@surf-windows
+DTSTAMP:20261217T180000Z
+DTSTART:20261224T090000Z
+DTEND:20261224T120000Z
+SUMMARY:🔥 Figueira da Foz (Cabedelo) 8/10 · 2.1m 15s NW · 5kn N
+DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: low. 4 wave models say
+  1.8 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nThu 09:00       8   2.1m 15.3s  NW   1.3m           5kn (g11)   N cross\
+ nThu 10:00       8   2.1m 15.1s  NW   1.3m           6kn (g16)   N cross\n
+ Thu 11:00       8   2.2m 15.0s  NW   1.4m           7kn (g16)   N cross\n\
+ nCheck the webcam before you go: https://beachcam.meo.pt/livecams/figueira
+ -da-foz-cabedelo/\nGenerated 2026-12-17 18:00 UTC from Open-Meteo.\n\nFull
+  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=figueira
+ -cabedelo
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=figueira-cabedel
+ o
+LOCATION:Figueira da Foz (Cabedelo)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Figueira da Foz (Cabedelo) 8/10 · 2.1m 15s NW · 5kn N
+TRIGGER;VALUE=DATE-TIME:20261224T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

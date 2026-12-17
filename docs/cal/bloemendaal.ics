@@ -8,30 +8,24 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:eec71ceb56128bff@surf-windows
-DTSTAMP:20261217T130000Z
-DTSTART:20261222T080000Z
-DTEND:20261222T160000Z
-SUMMARY:🤏 Bloemendaal aan Zee 5/10 · 0.8m 8s W · 2kn E
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 2 wave models say
-  0.5 to 1.1 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 09:00       5   0.8m  7.8s   W   0.6m           2kn (g7)   E glassy\
- nTue 10:00       5   0.8m  7.8s   W   0.6m           2kn (g7) ESE glassy\n
- Tue 11:00       5   0.7m  7.7s WNW   0.6m           1kn (g6) ESE glassy\nT
- ue 12:00       5   0.7m  7.4s WNW   0.5m           1kn (g5) ESE glassy\nTu
- e 13:00       5   0.6m  7.4s WNW   0.5m           1kn (g4) ESE glassy\nTue
-  14:00       5   0.7m  7.9s WNW   0.5m           2kn (g4)   E glassy\nTue 
- 15:00       5   0.7m  8.6s WNW   0.6m           2kn (g4)   E glassy\nTue 1
- 6:00       5   0.7m  9.1s WNW   0.6m           2kn (g4) ESE glassy\n\nChec
- k the webcam before you go: https://www.strandweer.nu/livestreams/bloemend
- aal/\nGenerated 2026-12-17 13:00 UTC from Open-Meteo.\n\nFull forecast: ht
- tps://tutubanas.github.io/surf-calendar-plugin/#spot=bloemendaal
+UID:6f61f7f76bbe3e59@surf-windows
+DTSTAMP:20261217T180000Z
+DTSTART:20261222T110000Z
+DTEND:20261222T130000Z
+SUMMARY:🤏 Bloemendaal aan Zee 5/10 · 0.5m 10s WNW · 8kn NNE
+DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low. 2 wave models say
+  0.4 to 0.6 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 12:00       5   0.5m  9.6s WNW   0.6m           8kn (g13) NNE cross\
+ nTue 13:00       5   0.5m 10.1s  NW   0.5m           8kn (g12)   N cross\n
+ \nCheck the webcam before you go: https://www.strandweer.nu/livestreams/bl
+ oemendaal/\nGenerated 2026-12-17 18:00 UTC from Open-Meteo.\n\nFull foreca
+ st: https://tutubanas.github.io/surf-calendar-plugin/#spot=bloemendaal
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bloemendaal
 LOCATION:Bloemendaal aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Bloemendaal aan Zee 5/10 · 0.8m 8s W · 2kn E
+DESCRIPTION:🤏 Bloemendaal aan Zee 5/10 · 0.5m 10s WNW · 8kn NNE
 TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT
