@@ -9,60 +9,83 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:5160799c4d43e7e5@surf-windows
-DTSTAMP:20261217T050000Z
+DTSTAMP:20261217T120000Z
 DTSTART:20261217T080000Z
 DTEND:20261217T170000Z
-SUMMARY:🔥 Salinas 9.5/10 · 2.0m 13s NW · 5kn S
+SUMMARY:🔥 Salinas 9.5/10 · 2.0m 13s NW · 4kn S
 DESCRIPTION:Best 9.5/10 at 10:00. Forecast confidence: high. 5 wave models 
  say 1.8 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  w
  ind\nThu 09:00     8.5   2.0m 12.6s  NW   1.9m           4kn (g7) SSW glas
- sy\nThu 10:00     9.5   2.0m 12.6s  NW   1.9m           5kn (g8)   S offsh
- ore\nThu 11:00     9.5   2.0m 12.6s  NW   1.9m           4kn (g8)   S glas
- sy\nThu 12:00     8.5   2.0m 12.7s  NW   1.8m           5kn (g11)  SW cros
- s\nThu 13:00     8.5   1.9m 12.8s  NW   1.8m           5kn (g11)  SW cross
- \nThu 14:00     8.5   1.9m 12.8s  NW   1.8m           5kn (g11)  SW cross\
- nThu 15:00     8.5   1.9m 12.8s  NW   1.8m           4kn (g10) WSW glassy\
- nThu 16:00     8.5   1.9m 12.8s  NW   1.8m           4kn (g9)  SW glassy\n
- Thu 17:00     8.5   1.9m 12.8s  NW   1.7m           3kn (g11) SSW glassy\n
+ sy\nThu 10:00     9.5   2.0m 12.6s  NW   1.9m           4kn (g8)   S glass
+ y\nThu 11:00     9.5   2.0m 12.6s  NW   1.8m           3kn (g7)   S glassy
+ \nThu 12:00     8.5   1.9m 12.7s  NW   1.8m           4kn (g10) SSW glassy
+ \nThu 13:00     8.5   1.9m 12.7s  NW   1.8m           4kn (g8)  SW glassy\
+ nThu 14:00     8.5   1.9m 12.8s  NW   1.8m           5kn (g10)  SW glassy\
+ nThu 15:00       8   1.9m 12.8s  NW   1.8m           2kn (g7)   W glassy\n
+ Thu 16:00     8.5   1.9m 12.8s  NW   1.8m           6kn (g12)  SW cross\nT
+ hu 17:00     9.5   1.9m 12.8s  NW   1.8m           4kn (g10) SSE glassy\n\
+ nCheck the webcam before you go: https://www.rcnauticosalinas.es/\nGenerat
+ ed 2026-12-17 12:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuban
+ as.github.io/surf-calendar-plugin/#spot=salinas
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=salinas
+LOCATION:Salinas
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Salinas 9.5/10 · 2.0m 13s NW · 4kn S
+TRIGGER;VALUE=DATE-TIME:20261217T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a705e7f6381f3f11@surf-windows
+DTSTAMP:20261217T120000Z
+DTSTART:20261218T090000Z
+DTEND:20261218T120000Z
+SUMMARY:🤏 Salinas 5/10 · 3.4m 12s NW · 10kn WSW
+DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: high. 5 wave models sa
+ y 3.0 to 4.2 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nFri 10:00       5   3.4m 12.3s  NW   2.9m          10kn (g26) WSW cross
+ \nFri 11:00       5   3.5m 12.3s  NW   2.9m          12kn (g26) WSW cross\
+ nFri 12:00       5   3.5m 12.3s  NW   2.9m           9kn (g23) WSW cross\n
  \nCheck the webcam before you go: https://www.rcnauticosalinas.es/\nGenera
- ted 2026-12-17 05:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuba
+ ted 2026-12-17 12:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuba
  nas.github.io/surf-calendar-plugin/#spot=salinas
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=salinas
 LOCATION:Salinas
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Salinas 9.5/10 · 2.0m 13s NW · 5kn S
-TRIGGER;VALUE=DATE-TIME:20261217T050000Z
+DESCRIPTION:🤏 Salinas 5/10 · 3.4m 12s NW · 10kn WSW
+TRIGGER;VALUE=DATE-TIME:20261218T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:4210a148e7c158a1@surf-windows
-DTSTAMP:20261217T050000Z
-DTSTART:20261223T080000Z
-DTEND:20261223T170000Z
-SUMMARY:🔥 Salinas 8.5/10 · 2.3m 11s NW · 2kn WSW
-DESCRIPTION:Best 8.5/10 at 17:00. Forecast confidence: low. 4 wave models s
- ay 2.1 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 09:00       6   2.9m 11.6s  NW   2.5m           4kn (g9) WNW glass
- y\nWed 10:00       6   2.8m 11.6s  NW   2.5m           3kn (g9) WNW glassy
- \nWed 11:00       6   2.7m 11.6s  NW   2.4m           3kn (g9) WNW glassy\
- nWed 12:00       6   2.6m 11.5s  NW   2.3m           3kn (g9) WNW glassy\n
- Wed 13:00       8   2.5m 11.5s  NW   2.3m           3kn (g9) WNW glassy\nW
- ed 14:00       8   2.5m 11.4s  NW   2.2m           3kn (g9) WNW glassy\nWe
- d 15:00       8   2.4m 11.4s  NW   2.2m           2kn (g10)   W glassy\nWe
- d 16:00       8   2.4m 11.4s  NW   2.1m           2kn (g10)   W glassy\nWe
- d 17:00     8.5   2.3m 11.3s  NW   2.0m           2kn (g10) WSW glassy\n\n
- Check the webcam before you go: https://www.rcnauticosalinas.es/\nGenerate
- d 2026-12-17 05:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubana
- s.github.io/surf-calendar-plugin/#spot=salinas
+UID:0b909bdc91bd5d3c@surf-windows
+DTSTAMP:20261217T120000Z
+DTSTART:20261224T080000Z
+DTEND:20261224T170000Z
+SUMMARY:🔥 Salinas 9/10 · 2.0m 13s NW · 8kn E
+DESCRIPTION:Best 9/10 at 15:00. Forecast confidence: low. 3 wave models say
+  1.8 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nThu 09:00     7.5   1.8m 10.1s  NW   1.7m           4kn (g9) ENE glassy\
+ nThu 10:00     7.5   1.8m 10.0s WNW   1.7m           5kn (g11)   E glassy\
+ nThu 11:00     7.5   1.8m 10.0s WNW   1.7m           6kn (g13)   E cross\n
+ Thu 12:00     7.5   1.9m 10.2s WNW   1.8m           7kn (g15)   E cross\nT
+ hu 13:00     7.5   1.9m 10.7s WNW   1.8m           7kn (g16)   E cross\nTh
+ u 14:00     8.5   2.0m 11.8s WNW   1.9m           8kn (g16)   E cross\nThu
+  15:00       9   2.0m 13.4s  NW   2.1m           8kn (g17)   E cross\nThu 
+ 16:00       9   2.1m 14.9s  NW   2.3m           7kn (g17)   E cross\nThu 1
+ 7:00       7   2.1m 16.4s  NW   2.4m           7kn (g17)   E cross\n\nChec
+ k the webcam before you go: https://www.rcnauticosalinas.es/\nGenerated 20
+ 26-12-17 12:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.gi
+ thub.io/surf-calendar-plugin/#spot=salinas
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=salinas
 LOCATION:Salinas
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Salinas 8.5/10 · 2.3m 11s NW · 2kn WSW
-TRIGGER;VALUE=DATE-TIME:20261223T050000Z
+DESCRIPTION:🔥 Salinas 9/10 · 2.0m 13s NW · 8kn E
+TRIGGER;VALUE=DATE-TIME:20261224T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

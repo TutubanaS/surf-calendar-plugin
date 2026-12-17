@@ -7,25 +7,4 @@ X-WR-CALNAME:Surf: Sagres (Tonel) (6/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:from6-bb1115363a1836b8@surf-windows
-DTSTAMP:20261217T050000Z
-DTSTART:20261221T140000Z
-DTEND:20261221T160000Z
-SUMMARY:🤏 Sagres (Tonel) 6/10 · 3.1m 14s NW · 11kn NW
-DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: low. 4 wave models say
-  2.9 to 3.5 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 14:00       6   3.1m 13.7s  NW   1.7m          11kn (g22)  NW onshor
- e\nMon 15:00       6   3.1m 13.5s  NW   1.6m          11kn (g22)  NW onsho
- re\n\nGenerated 2026-12-17 05:00 UTC from Open-Meteo.\n\nFull forecast: ht
- tps://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
-LOCATION:Sagres (Tonel)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Sagres (Tonel) 6/10 · 3.1m 14s NW · 11kn NW
-TRIGGER;VALUE=DATE-TIME:20261221T060000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

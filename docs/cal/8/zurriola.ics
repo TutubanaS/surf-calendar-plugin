@@ -8,25 +8,30 @@ X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from8-e4c2f51162beb79d@surf-windows
-DTSTAMP:20261217T050000Z
-DTSTART:20261218T150000Z
-DTEND:20261218T170000Z
-SUMMARY:🔥 San Sebastián (Zurriola) 9/10 · 2.7m 12s NW · 4kn SSW
-DESCRIPTION:Best 9/10 at 17:00. Forecast confidence: medium. 5 wave models 
- say 2.3 to 3.9 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nFri 16:00     8.5   2.6m 12.3s WNW   2.0m           3kn (g16) SSW gla
- ssy\nFri 17:00       9   2.7m 12.3s  NW   2.0m           4kn (g8) SSW glas
- sy\n\nCheck the webcam before you go: https://webcamzurriola.com/\nGenerat
- ed 2026-12-17 05:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuban
- as.github.io/surf-calendar-plugin/#spot=zurriola
+UID:from8-7e1df38ab71fbc9b@surf-windows
+DTSTAMP:20261217T120000Z
+DTSTART:20261223T090000Z
+DTEND:20261223T160000Z
+SUMMARY:🔥 San Sebastián (Zurriola) 10/10 · 2.5m 12s NW · 1kn SSE
+DESCRIPTION:Best 10/10 at 11:00. Forecast confidence: low. 4 wave models sa
+ y 2.1 to 3.3 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nWed 10:00     8.5   2.6m 11.8s  NW   2.1m           1kn (g19) NNW glass
+ y\nWed 11:00      10   2.5m 11.9s  NW   2.1m           1kn (g18) SSE glass
+ y\nWed 12:00      10   2.5m 12.1s  NW   2.1m           4kn (g17) SSE glass
+ y\nWed 13:00     8.9   2.4m 12.2s  NW   2.0m           5kn (g16) SSE glass
+ y\nWed 14:00     8.2   2.4m 12.2s  NW   2.0m           5kn (g15) SSE offsh
+ ore\nWed 15:00       8   2.4m 12.1s  NW   1.9m           5kn (g14)  SE off
+ shore\nWed 16:00       8   2.3m 12.1s  NW   1.9m           5kn (g14)  SE g
+ lassy\n\nCheck the webcam before you go: https://webcamzurriola.com/\nGene
+ rated 2026-12-17 12:00 UTC from Open-Meteo.\n\nFull forecast: https://tutu
+ banas.github.io/surf-calendar-plugin/#spot=zurriola
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zurriola
 LOCATION:San Sebastián (Zurriola)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 San Sebastián (Zurriola) 9/10 · 2.7m 12s NW · 4kn SSW
-TRIGGER;VALUE=DATE-TIME:20261218T050000Z
+DESCRIPTION:🔥 San Sebastián (Zurriola) 10/10 · 2.5m 12s NW · 1kn SSE
+TRIGGER;VALUE=DATE-TIME:20261223T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -9,26 +9,68 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:1c58c699fb793a71@surf-windows
-DTSTAMP:20261217T050000Z
+DTSTAMP:20261217T120000Z
 DTSTART:20261222T080000Z
-DTEND:20261222T120000Z
-SUMMARY:👍 Carrapateira (Amado) 6.7/10 · 2.2m 12s NW · 6kn NW
+DTEND:20261222T100000Z
+SUMMARY:👍 Carrapateira (Amado) 6.7/10 · 2.1m 12s NW · 6kn NW
 DESCRIPTION:Best 6.7/10 at 08:00. Forecast confidence: low. 4 wave models s
- ay 2.0 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 08:00     6.7   2.2m 11.8s  NW   1.8m           6kn (g12)  NW onsh
- ore\nTue 09:00     5.5   2.2m 11.7s  NW   1.8m           6kn (g12)  NW ons
- hore\nTue 10:00       5   2.3m 11.6s  NW   1.8m           7kn (g20)  NW on
- shore\nTue 11:00     5.1   2.3m 11.4s  NW   1.8m           8kn (g20) WNW o
- nshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams
- /praia-do-amado/\nGenerated 2026-12-17 05:00 UTC from Open-Meteo.\n\nFull 
- forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=amado
+ ay 2.1 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 08:00     6.7   2.1m 12.1s  NW   1.8m           6kn (g12)  NW onsh
+ ore\nTue 09:00     5.5   2.1m 11.8s  NW   1.8m           6kn (g12)  NW ons
+ hore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/p
+ raia-do-amado/\nGenerated 2026-12-17 12:00 UTC from Open-Meteo.\n\nFull fo
+ recast: https://tutubanas.github.io/surf-calendar-plugin/#spot=amado
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=amado
 LOCATION:Carrapateira (Amado)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Carrapateira (Amado) 6.7/10 · 2.2m 12s NW · 6kn NW
+DESCRIPTION:👍 Carrapateira (Amado) 6.7/10 · 2.1m 12s NW · 6kn NW
 TRIGGER;VALUE=DATE-TIME:20261222T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:7c57ff8a910fefa8@surf-windows
+DTSTAMP:20261217T120000Z
+DTSTART:20261223T100000Z
+DTEND:20261223T120000Z
+SUMMARY:🤏 Carrapateira (Amado) 5.3/10 · 2.2m 10s NW · 13kn N
+DESCRIPTION:Best 5.3/10 at 11:00. Forecast confidence: low. 4 wave models s
+ ay 2.1 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 10:00       5   2.2m  9.5s  NW   1.6m          12kn (g25) NNW onsh
+ ore\nWed 11:00     5.3   2.2m  9.8s  NW   1.6m          13kn (g25)   N cro
+ ss\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/pra
+ ia-do-amado/\nGenerated 2026-12-17 12:00 UTC from Open-Meteo.\n\nFull fore
+ cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=amado
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=amado
+LOCATION:Carrapateira (Amado)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Carrapateira (Amado) 5.3/10 · 2.2m 10s NW · 13kn N
+TRIGGER;VALUE=DATE-TIME:20261223T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a96ebafde5143366@surf-windows
+DTSTAMP:20261217T120000Z
+DTSTART:20261224T100000Z
+DTEND:20261224T120000Z
+SUMMARY:🤏 Carrapateira (Amado) 5.9/10 · 1.6m 10s NW · 4kn NE
+DESCRIPTION:Best 5.9/10 at 10:00. Forecast confidence: low. 3 wave models s
+ ay 1.5 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 10:00     5.9   1.6m 10.3s  NW   1.1m           4kn (g15)  NE glas
+ sy\nThu 11:00     5.5   1.6m 10.3s  NW   1.1m           5kn (g19)  NE cros
+ s\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/prai
+ a-do-amado/\nGenerated 2026-12-17 12:00 UTC from Open-Meteo.\n\nFull forec
+ ast: https://tutubanas.github.io/surf-calendar-plugin/#spot=amado
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=amado
+LOCATION:Carrapateira (Amado)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Carrapateira (Amado) 5.9/10 · 1.6m 10s NW · 4kn NE
+TRIGGER;VALUE=DATE-TIME:20261224T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

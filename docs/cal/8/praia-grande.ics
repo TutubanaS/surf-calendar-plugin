@@ -7,4 +7,29 @@ X-WR-CALNAME:Surf: Praia Grande (Sintra) (8/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-b1c961ef177ea605@surf-windows
+DTSTAMP:20261217T120000Z
+DTSTART:20261224T080000Z
+DTEND:20261224T130000Z
+SUMMARY:🔥 Praia Grande (Sintra) 9.5/10 · 1.9m 15s NNW · 5kn NE
+DESCRIPTION:Best 9.5/10 at 11:00. Forecast confidence: low. 2 wave models s
+ ay 1.9 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 08:00       8   1.9m 10.3s NNW   1.7m           2kn (g5)  NE glass
+ y\nThu 09:00       9   1.9m 10.3s NNW   1.7m           2kn (g5)  NE glassy
+ \nThu 10:00       8   1.9m 10.0s NNW   1.8m           4kn (g12)  NE glassy
+ \nThu 11:00     9.5   1.9m 15.3s NNW   1.8m           5kn (g17)  NE glassy
+ \nThu 12:00     8.4   1.9m 14.5s NNW   1.8m           5kn (g21) NNE cross\
+ n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-
+ grande/\nGenerated 2026-12-17 12:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-grande
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-grande
+LOCATION:Praia Grande (Sintra)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Praia Grande (Sintra) 9.5/10 · 1.9m 15s NNW · 5kn NE
+TRIGGER;VALUE=DATE-TIME:20261224T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

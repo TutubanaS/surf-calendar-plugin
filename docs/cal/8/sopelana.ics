@@ -8,30 +8,51 @@ X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from8-8a20e612b9d03f18@surf-windows
-DTSTAMP:20261217T050000Z
-DTSTART:20261217T100000Z
+UID:from8-4b7a1696fa381c8c@surf-windows
+DTSTAMP:20261217T120000Z
+DTSTART:20261217T110000Z
 DTEND:20261217T170000Z
-SUMMARY:🔥 Sopelana 9.5/10 · 1.8m 13s NW · 3kn SSE
-DESCRIPTION:Best 9.5/10 at 17:00. Forecast confidence: high. 5 wave models 
+SUMMARY:🔥 Sopelana 9.5/10 · 1.8m 13s NW · 2kn S
+DESCRIPTION:Best 9.5/10 at 16:00. Forecast confidence: high. 5 wave models 
  say 1.3 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nThu 11:00     8.5   1.8m 12.8s  NW   1.8m           8kn (g13) WSW cro
- ss\nThu 12:00     8.5   1.8m 12.7s  NW   1.8m           7kn (g12) WSW cros
- s\nThu 13:00     8.5   1.8m 12.6s  NW   1.8m           7kn (g12) WSW cross
- \nThu 14:00     8.5   1.8m 12.6s  NW   1.8m           8kn (g13) WSW cross\
- nThu 15:00       8   1.8m 12.6s  NW   1.8m           6kn (g13) WSW onshore
- \nThu 16:00       8   1.8m 12.7s  NW   1.8m           4kn (g10)   W glassy
- \nThu 17:00     9.5   1.8m 12.8s  NW   1.8m           3kn (g7) SSE glassy\
- n\nCheck the webcam before you go: https://sopela.eus/webcam-olas/\nGenera
- ted 2026-12-17 05:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuba
- nas.github.io/surf-calendar-plugin/#spot=sopelana
+ ind\nThu 12:00     8.5   1.8m 12.7s  NW   1.8m           5kn (g8) SSW cros
+ s\nThu 13:00     8.5   1.8m 12.6s  NW   1.8m           4kn (g6) SSW glassy
+ \nThu 14:00     8.5   1.8m 12.6s  NW   1.8m           2kn (g5)  SW glassy\
+ nThu 15:00       8   1.8m 12.6s  NW   1.8m           2kn (g5)   W glassy\n
+ Thu 16:00     9.5   1.8m 12.7s  NW   1.8m           2kn (g4)   S glassy\nT
+ hu 17:00     9.5   1.8m 12.8s  NW   1.8m           4kn (g6)  SE glassy\n\n
+ Check the webcam before you go: https://sopela.eus/webcam-olas/\nGenerated
+  2026-12-17 12:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas
+ .github.io/surf-calendar-plugin/#spot=sopelana
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sopelana
 LOCATION:Sopelana
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Sopelana 9.5/10 · 1.8m 13s NW · 3kn SSE
+DESCRIPTION:🔥 Sopelana 9.5/10 · 1.8m 13s NW · 2kn S
 TRIGGER;VALUE=DATE-TIME:20261217T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-00318927127a1ee0@surf-windows
+DTSTAMP:20261217T120000Z
+DTSTART:20261218T080000Z
+DTEND:20261218T100000Z
+SUMMARY:🔥 Sopelana 9.5/10 · 2.1m 12s NW · 7kn S
+DESCRIPTION:Best 9.5/10 at 09:00. Forecast confidence: medium. 5 wave model
+ s say 1.5 to 2.7 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nFri 09:00     9.5   2.1m 12.2s  NW   2.0m           7kn (g12)   S o
+ ffshore\nFri 10:00     8.5   2.4m 12.2s  NW   2.2m           8kn (g15)  SW
+  cross\n\nCheck the webcam before you go: https://sopela.eus/webcam-olas/\
+ nGenerated 2026-12-17 12:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ /tutubanas.github.io/surf-calendar-plugin/#spot=sopelana
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sopelana
+LOCATION:Sopelana
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Sopelana 9.5/10 · 2.1m 12s NW · 7kn S
+TRIGGER;VALUE=DATE-TIME:20261218T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
