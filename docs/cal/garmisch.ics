@@ -7,32 +7,4 @@ X-WR-CALNAME:Ski: Garmisch-Partenkirchen
 X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:02ac1bb65a77e8f4@surf-windows
-DTSTAMP:20261217T050000Z
-DTSTART:20261221T090000Z
-DTEND:20261221T150000Z
-SUMMARY:🤏 Garmisch-Partenkirchen 5/10 · 10 cm new snow · snowing · -1
- °C
-DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nMon 10:00       5     10 cm   
- snowing         -1°C    4 km/h (g13)\nMon 11:00       5     10 cm   snowi
- ng         -1°C    4 km/h (g16)\nMon 12:00       5     10 cm   snowing   
-       -1°C    4 km/h (g16)\nMon 13:00       5     10 cm   snowing        
-  -0°C    3 km/h (g16)\nMon 14:00       5     10 cm   snowing         -0°
- C    2 km/h (g14)\nMon 15:00       5     11 cm   snowing         -0°C    
- 2 km/h (g14)\n\nWeather at 1620 m. Snow depth and new snow are the weather
-  model's numbers\, not the resort's own snow report.\nNotes: Kandahar Worl
- d Cup run.\nGenerated 2026-12-17 05:00 UTC from Open-Meteo.\n\nFull foreca
- st: https://tutubanas.github.io/surf-calendar-plugin/#spot=garmisch
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=garmisch
-LOCATION:Garmisch-Partenkirchen
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Garmisch-Partenkirchen 5/10 · 10 cm new snow · snowing 
- · -1°C
-TRIGGER;VALUE=DATE-TIME:20261221T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

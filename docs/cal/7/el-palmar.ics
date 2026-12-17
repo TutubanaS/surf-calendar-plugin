@@ -7,4 +7,28 @@ X-WR-CALNAME:Surf: El Palmar (7/10 and up)
 X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from7-d89d68a7dd71f252@surf-windows
+DTSTAMP:20261217T130000Z
+DTSTART:20261221T080000Z
+DTEND:20261221T100000Z
+SUMMARY:👍 El Palmar 7.8/10 · 1.5m 12s WNW · 5kn NNW
+DESCRIPTION:Best 7.8/10 at 10:00. Forecast confidence: low. 4 wave models s
+ ay 1.5 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nMon 09:00     7.5   1.6m  9.2s   W   1.6m           5kn (g10) NNW glas
+ sy\nMon 10:00     7.8   1.5m 11.6s WNW   1.5m           5kn (g10) NNW cros
+ s\n\nCheck the webcam before you go: https://www.escueladesurf9pies.com/en
+ /webcam-el-palmar\nNotes: Sits in the swell shadow of Cape St Vincent\; a 
+ strong east wind (levante) spoils it.\nGenerated 2026-12-17 13:00 UTC from
+  Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-p
+ lugin/#spot=el-palmar
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=el-palmar
+LOCATION:El Palmar
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 El Palmar 7.8/10 · 1.5m 12s WNW · 5kn NNW
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

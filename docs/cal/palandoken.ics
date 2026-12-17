@@ -8,22 +8,46 @@ X-WR-TIMEZONE:Europe/Istanbul
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:c274f0b7cad90bdf@surf-windows
+DTSTAMP:20261217T130000Z
+DTSTART:20261218T100000Z
+DTEND:20261218T130000Z
+SUMMARY:🤏 Palandöken 5.5/10 · 46 cm of snow · sunny · -11°C
+DESCRIPTION:Best 5.5/10 at 15:00. Forecast confidence: high.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nFri 13:00       5      1 cm
+    partly sunny   -12°C   11 km/h (g35)\nFri 14:00       5      1 cm   pa
+ rtly sunny   -11°C   10 km/h (g35)\nFri 15:00     5.5      0 cm   sunny  
+         -11°C    9 km/h (g33)\n\nWeather at 2850 m. Snow depth and new sn
+ ow are the weather model's numbers\, not the resort's own snow report.\nNo
+ tes: High and dry: long season\, cold powder.\nGenerated 2026-12-17 13:00 
+ UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-ca
+ lendar-plugin/#spot=palandoken
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=palandoken
+LOCATION:Palandöken
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Palandöken 5.5/10 · 46 cm of snow · sunny · -11°C
+TRIGGER;VALUE=DATE-TIME:20261218T030000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:7b78244140b7d105@surf-windows
-DTSTAMP:20261217T050000Z
+DTSTAMP:20261217T130000Z
 DTSTART:20261219T060000Z
 DTEND:20261219T130000Z
-SUMMARY:🤏 Palandöken 5.5/10 · 47 cm of snow · sunny · -11°C
+SUMMARY:🤏 Palandöken 5.5/10 · 47 cm of snow · sunny · -10°C
 DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
  al)  score  new snow  sky           temp   wind\nSat 09:00     5.5      0 
- cm   sunny          -11°C    9 km/h (g17)\nSat 10:00     5.5      0 cm   
- sunny          -10°C    8 km/h (g17)\nSat 11:00     5.5      0 cm   sunny
-            -9°C    8 km/h (g17)\nSat 12:00     5.5      0 cm   sunny     
-       -8°C    8 km/h (g16)\nSat 13:00     5.5      0 cm   sunny          
-  -7°C    8 km/h (g17)\nSat 14:00     5.5      0 cm   sunny           -6°
- C    8 km/h (g18)\nSat 15:00     5.5      0 cm   sunny           -6°C    
- 8 km/h (g19)\n\nWeather at 2850 m. Snow depth and new snow are the weather
+ cm   sunny          -10°C    9 km/h (g20)\nSat 10:00     5.5      0 cm   
+ sunny          -10°C    9 km/h (g19)\nSat 11:00     5.5      0 cm   sunny
+            -9°C    9 km/h (g18)\nSat 12:00     5.5      0 cm   sunny     
+       -8°C    8 km/h (g17)\nSat 13:00     5.5      0 cm   sunny          
+  -7°C    9 km/h (g17)\nSat 14:00     5.5      0 cm   sunny           -6°
+ C    9 km/h (g19)\nSat 15:00     5.5      0 cm   sunny           -6°C   1
+ 0 km/h (g22)\n\nWeather at 2850 m. Snow depth and new snow are the weather
   model's numbers\, not the resort's own snow report.\nNotes: High and dry:
-  long season\, cold powder.\nGenerated 2026-12-17 05:00 UTC from Open-Mete
+  long season\, cold powder.\nGenerated 2026-12-17 13:00 UTC from Open-Mete
  o.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spo
  t=palandoken
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=palandoken
@@ -31,27 +55,27 @@ LOCATION:Palandöken
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Palandöken 5.5/10 · 47 cm of snow · sunny · -11°C
+DESCRIPTION:🤏 Palandöken 5.5/10 · 47 cm of snow · sunny · -10°C
 TRIGGER;VALUE=DATE-TIME:20261219T030000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:560cb3eacf9fdab4@surf-windows
-DTSTAMP:20261217T050000Z
+DTSTAMP:20261217T130000Z
 DTSTART:20261221T060000Z
 DTEND:20261221T130000Z
-SUMMARY:🤏 Palandöken 5.5/10 · 43 cm of snow · sunny · -8°C
+SUMMARY:🤏 Palandöken 5.5/10 · 44 cm of snow · sunny · -6°C
 DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
    score  new snow  sky           temp   wind\nMon 09:00     5.5      0 cm 
-   sunny           -8°C    9 km/h (g22)\nMon 10:00     5.5      0 cm   sun
- ny           -7°C    8 km/h (g13)\nMon 11:00     5.5      0 cm   sunny   
-         -7°C    8 km/h (g13)\nMon 12:00     5.5      0 cm   sunny        
-    -6°C    7 km/h (g13)\nMon 13:00     5.5      0 cm   sunny           -6
- °C    7 km/h (g15)\nMon 14:00     5.5      0 cm   sunny           -5°C  
-   6 km/h (g15)\nMon 15:00     5.5      0 cm   sunny           -5°C    6 k
- m/h (g15)\n\nWeather at 2850 m. Snow depth and new snow are the weather mo
+   sunny           -6°C    6 km/h (g10)\nMon 10:00     5.5      0 cm   sun
+ ny           -6°C    6 km/h (g11)\nMon 11:00     5.5      0 cm   sunny   
+         -5°C    6 km/h (g11)\nMon 12:00     5.5      0 cm   sunny        
+    -5°C    5 km/h (g11)\nMon 13:00     5.5      0 cm   sunny           -4
+ °C    5 km/h (g12)\nMon 14:00     5.5      0 cm   sunny           -3°C  
+   5 km/h (g12)\nMon 15:00     5.5      0 cm   sunny           -3°C    5 k
+ m/h (g12)\n\nWeather at 2850 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: High and dry: lo
- ng season\, cold powder.\nGenerated 2026-12-17 05:00 UTC from Open-Meteo.\
+ ng season\, cold powder.\nGenerated 2026-12-17 13:00 UTC from Open-Meteo.\
  n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=p
  alandoken
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=palandoken
@@ -59,19 +83,19 @@ LOCATION:Palandöken
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Palandöken 5.5/10 · 43 cm of snow · sunny · -8°C
+DESCRIPTION:🤏 Palandöken 5.5/10 · 44 cm of snow · sunny · -6°C
 TRIGGER;VALUE=DATE-TIME:20261221T030000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:4da0f028531cd729@surf-windows
-DTSTAMP:20261217T050000Z
+DTSTAMP:20261217T130000Z
 DTSTART:20261222T060000Z
 DTEND:20261222T130000Z
-SUMMARY:🤏 Palandöken 5/10 · 17 cm of snow · sunny · -7°C
+SUMMARY:🤏 Palandöken 5/10 · 23 cm of snow · sunny · -8°C
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
  score  new snow  sky           temp   wind\nTue 09:00       5      0 cm   
- sunny           -7°C    9 km/h (g20)\nTue 10:00       5      0 cm   sunny
+ sunny           -8°C    8 km/h (g13)\nTue 10:00       5      0 cm   sunny
             -6°C    8 km/h (g17)\nTue 11:00       5      0 cm   sunny     
        -5°C    6 km/h (g17)\nTue 12:00       5      0 cm   sunny          
   -4°C    5 km/h (g17)\nTue 13:00       5      0 cm   sunny           -3°
@@ -79,7 +103,7 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
  5 km/h (g20)\nTue 15:00       5      0 cm   sunny           -3°C    6 km/
  h (g20)\n\nWeather at 2850 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: High and dry: long
-  season\, cold powder.\nGenerated 2026-12-17 05:00 UTC from Open-Meteo.\n\
+  season\, cold powder.\nGenerated 2026-12-17 13:00 UTC from Open-Meteo.\n\
  nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=pal
  andoken
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=palandoken
@@ -87,7 +111,7 @@ LOCATION:Palandöken
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Palandöken 5/10 · 17 cm of snow · sunny · -7°C
+DESCRIPTION:🤏 Palandöken 5/10 · 23 cm of snow · sunny · -8°C
 TRIGGER;VALUE=DATE-TIME:20261222T030000Z
 END:VALARM
 END:VEVENT
