@@ -9,17 +9,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-ea888eec60b3ad45@surf-windows
-DTSTAMP:20261217T030000Z
+DTSTAMP:20261217T050000Z
 DTSTART:20261217T100000Z
 DTEND:20261217T130000Z
 SUMMARY:🔥 Razo 9/10 · 2.4m 13s WNW · 11kn S
 DESCRIPTION:Best 9/10 at 12:00. Forecast confidence: high. 5 wave models sa
  y 1.9 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nThu 11:00     8.2   2.4m 12.8s WNW   1.7m          11kn (g21)   S offsh
- ore\nThu 12:00       9   2.4m 12.8s WNW   1.7m          11kn (g22)   S off
+ d\nThu 11:00     8.2   2.4m 12.8s WNW   1.7m          10kn (g20)   S offsh
+ ore\nThu 12:00       9   2.4m 12.8s WNW   1.7m          11kn (g21)   S off
  shore\nThu 13:00       9   2.4m 12.7s WNW   1.7m          11kn (g21) SSW o
  ffshore\n\nCheck the webcam before you go: https://www.artsurfcamp.com/web
- cam/razo/\nGenerated 2026-12-17 03:00 UTC from Open-Meteo.\n\nFull forecas
+ cam/razo/\nGenerated 2026-12-17 05:00 UTC from Open-Meteo.\n\nFull forecas
  t: https://tutubanas.github.io/surf-calendar-plugin/#spot=razo
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=razo
 LOCATION:Razo
@@ -28,28 +28,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Razo 9/10 · 2.4m 13s WNW · 11kn S
 TRIGGER;VALUE=DATE-TIME:20261217T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from8-e33c82a1f3b04479@surf-windows
-DTSTAMP:20261217T030000Z
-DTSTART:20261223T100000Z
-DTEND:20261223T120000Z
-SUMMARY:🔥 Razo 9/10 · 2.5m 11s NW · 2kn SSW
-DESCRIPTION:Best 9/10 at 12:00. Forecast confidence: low. 4 wave models say
-  2.0 to 3.2 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 11:00     8.4   2.6m 11.4s  NW   2.2m           3kn (g7) SSW glassy\
- nWed 12:00       9   2.5m 11.4s  NW   2.1m           2kn (g7) SSW glassy\n
- \nCheck the webcam before you go: https://www.artsurfcamp.com/webcam/razo/
- \nGenerated 2026-12-17 03:00 UTC from Open-Meteo.\n\nFull forecast: https:
- //tutubanas.github.io/surf-calendar-plugin/#spot=razo
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=razo
-LOCATION:Razo
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Razo 9/10 · 2.5m 11s NW · 2kn SSW
-TRIGGER;VALUE=DATE-TIME:20261223T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

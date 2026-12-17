@@ -8,44 +8,66 @@ X-WR-TIMEZONE:Africa/Casablanca
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from8-221049703a74f244@surf-windows
-DTSTAMP:20261217T030000Z
-DTSTART:20261218T070000Z
-DTEND:20261218T130000Z
-SUMMARY:🔥 Mohammedia (Sablettes) 9.5/10 · 2.2m 13s NW · 6kn SW
-DESCRIPTION:Best 9.5/10 at 11:00. Forecast confidence: high. 4 wave models 
- say 2.2 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nFri 07:00       9   2.3m 13.2s  NW   2.2m           4kn (g6)   S glas
- sy\nFri 08:00     8.7   2.3m 13.2s  NW   2.1m           4kn (g7)   S glass
- y\nFri 09:00       9   2.3m 13.2s  NW   2.1m           4kn (g9)   S glassy
- \nFri 10:00     8.7   2.2m 13.1s  NW   2.1m           6kn (g12) SSW cross\
- nFri 11:00     9.5   2.2m 13.1s  NW   2.1m           6kn (g12)  SW cross\n
- Fri 12:00       9   2.2m 13.1s  NW   2.1m           6kn (g12)  SW cross\n\
- nGenerated 2026-12-17 03:00 UTC from Open-Meteo.\n\nFull forecast: https:/
- /tutubanas.github.io/surf-calendar-plugin/#spot=mohammedia
+UID:from8-38c7f80351d62e05@surf-windows
+DTSTAMP:20261217T050000Z
+DTSTART:20261217T160000Z
+DTEND:20261217T180000Z
+SUMMARY:🔥 Mohammedia (Sablettes) 9/10 · 2.4m 13s NW · 5kn WNW
+DESCRIPTION:Best 9/10 at 16:00. Forecast confidence: high. 4 wave models sa
+ y 2.3 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nThu 16:00       9   2.4m 13.3s  NW   2.3m           5kn (g11) WNW onsho
+ re\nThu 17:00       9   2.4m 13.2s  NW   2.3m           4kn (g10) WNW glas
+ sy\n\nGenerated 2026-12-17 05:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ tps://tutubanas.github.io/surf-calendar-plugin/#spot=mohammedia
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mohammedia
 LOCATION:Mohammedia (Sablettes)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Mohammedia (Sablettes) 9.5/10 · 2.2m 13s NW · 6kn SW
+DESCRIPTION:🔥 Mohammedia (Sablettes) 9/10 · 2.4m 13s NW · 5kn WNW
+TRIGGER;VALUE=DATE-TIME:20261217T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-221049703a74f244@surf-windows
+DTSTAMP:20261217T050000Z
+DTSTART:20261218T070000Z
+DTEND:20261218T130000Z
+SUMMARY:🔥 Mohammedia (Sablettes) 9.7/10 · 2.2m 13s NW · 7kn S
+DESCRIPTION:Best 9.7/10 at 10:00. Forecast confidence: high. 4 wave models 
+ say 2.2 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nFri 07:00       9   2.3m 13.2s  NW   2.2m           4kn (g7)   S glas
+ sy\nFri 08:00     8.7   2.3m 13.2s  NW   2.1m           4kn (g7)   S glass
+ y\nFri 09:00       9   2.3m 13.2s  NW   2.1m           5kn (g9)   S glassy
+ \nFri 10:00     9.7   2.2m 13.1s  NW   2.1m           7kn (g13)   S offsho
+ re\nFri 11:00     9.5   2.2m 13.1s  NW   2.1m           6kn (g13) SSW cros
+ s\nFri 12:00       9   2.2m 13.1s  NW   2.1m           6kn (g12)  SW cross
+ \n\nGenerated 2026-12-17 05:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://tutubanas.github.io/surf-calendar-plugin/#spot=mohammedia
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mohammedia
+LOCATION:Mohammedia (Sablettes)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Mohammedia (Sablettes) 9.7/10 · 2.2m 13s NW · 7kn S
 TRIGGER;VALUE=DATE-TIME:20261218T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-e5a4040060ac7454@surf-windows
-DTSTAMP:20261217T030000Z
+DTSTAMP:20261217T050000Z
 DTSTART:20261222T070000Z
-DTEND:20261222T110000Z
+DTEND:20261222T120000Z
 SUMMARY:🔥 Mohammedia (Sablettes) 10/10 · 2.1m 13s NW · 4kn SSE
 DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: low. 3 wave models sa
  y 2.0 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nTue 07:00     9.1   2.2m 13.1s  NW   2.0m           4kn (g7)   S glassy
+ d\nTue 07:00     9.1   2.2m 13.1s  NW   2.0m           4kn (g7) SSE glassy
  \nTue 08:00     9.4   2.1m 12.9s  NW   2.0m           4kn (g7) SSE glassy\
  nTue 09:00      10   2.1m 12.8s  NW   1.9m           4kn (g7) SSE glassy\n
- Tue 10:00     9.3   2.0m 12.7s  NW   1.9m           3kn (g6)   S glassy\n\
- nGenerated 2026-12-17 03:00 UTC from Open-Meteo.\n\nFull forecast: https:/
- /tutubanas.github.io/surf-calendar-plugin/#spot=mohammedia
+ Tue 10:00     9.3   2.0m 12.7s  NW   1.9m           2kn (g2) SSE glassy\nT
+ ue 11:00     8.5   2.0m 12.6s  NW   1.8m           1kn (g2) SSE glassy\n\n
+ Generated 2026-12-17 05:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ tutubanas.github.io/surf-calendar-plugin/#spot=mohammedia
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mohammedia
 LOCATION:Mohammedia (Sablettes)
 TRANSP:TRANSPARENT
