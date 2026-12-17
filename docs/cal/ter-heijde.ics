@@ -7,29 +7,4 @@ X-WR-CALNAME:Surf: Ter Heijde
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:53ed301668d8e17f@surf-windows
-DTSTAMP:20261217T180000Z
-DTSTART:20261223T080000Z
-DTEND:20261223T130000Z
-SUMMARY:🤏 Ter Heijde 5/10 · 0.8m 7s NW · 1kn SSW
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 4 wave models say
-  0.4 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 09:00       5   0.8m  6.9s  NW   0.7m           1kn (g5) SSW glassy\
- nWed 10:00       5   0.7m  7.6s  NW   0.7m           2kn (g6)  SW glassy\n
- Wed 11:00       5   0.7m  8.0s  NW   0.7m           2kn (g7)  SW glassy\nW
- ed 12:00       5   0.7m  8.2s  NW   0.7m           3kn (g7)  SW glassy\nWe
- d 13:00       5   0.7m  8.1s  NW   0.7m           3kn (g8) WSW glassy\n\nC
- heck the webcam before you go: https://www.strandweer.nu/livestreams/ter-h
- eijde/\nGenerated 2026-12-17 18:00 UTC from Open-Meteo.\n\nFull forecast: 
- https://tutubanas.github.io/surf-calendar-plugin/#spot=ter-heijde
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ter-heijde
-LOCATION:Ter Heijde
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Ter Heijde 5/10 · 0.8m 7s NW · 1kn SSW
-TRIGGER;VALUE=DATE-TIME:20261223T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

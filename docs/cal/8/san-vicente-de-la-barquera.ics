@@ -9,17 +9,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-7edef4e321fbec9c@surf-windows
-DTSTAMP:20261217T180000Z
+DTSTAMP:20261217T190000Z
 DTSTART:20261218T150000Z
 DTEND:20261218T170000Z
 SUMMARY:🔥 San Vicente de la Barquera 8.5/10 · 2.8m 13s NW · 3kn SE
 DESCRIPTION:Best 8.5/10 at 17:00. Forecast confidence: high. 5 wave models 
  say 2.4 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nFri 16:00       8   2.8m 13.3s  NW   2.7m           3kn (g10)   S gla
- ssy\nFri 17:00     8.5   2.8m 13.4s  NW   2.7m           3kn (g4)  SE glas
- sy\n\nGenerated 2026-12-17 18:00 UTC from Open-Meteo.\n\nFull forecast: ht
- tps://tutubanas.github.io/surf-calendar-plugin/#spot=san-vicente-de-la-bar
- quera
+ ind\nFri 16:00       8   2.8m 13.3s  NW   2.7m           3kn (g9) SSE glas
+ sy\nFri 17:00     8.5   2.8m 13.4s  NW   2.7m           3kn (g4)  SE glass
+ y\n\nGenerated 2026-12-17 19:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://tutubanas.github.io/surf-calendar-plugin/#spot=san-vicente-de-la-barq
+ uera
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=san-vicente-de-l
  a-barquera
 LOCATION:San Vicente de la Barquera
@@ -32,17 +32,17 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-1d367cf82567e2b6@surf-windows
-DTSTAMP:20261217T180000Z
+DTSTAMP:20261217T190000Z
 DTSTART:20261224T100000Z
 DTEND:20261224T140000Z
-SUMMARY:🔥 San Vicente de la Barquera 9.5/10 · 1.6m 15s NW · 6kn ENE
+SUMMARY:🔥 San Vicente de la Barquera 9.5/10 · 1.6m 15s NW · 2kn NE
 DESCRIPTION:Best 9.5/10 at 13:00. Forecast confidence: low. 4 wave models s
  ay 1.2 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nThu 11:00     8.5   1.6m 11.8s  NW   1.5m           6kn (g14)   E cros
- s\nThu 12:00       9   1.6m 13.6s  NW   1.6m           6kn (g14) ENE cross
- \nThu 13:00     9.5   1.6m 15.2s  NW   1.6m           6kn (g14) ENE cross\
- nThu 14:00     8.4   1.7m 16.0s  NW   1.7m           6kn (g15) ENE cross\n
- \nGenerated 2026-12-17 18:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ nd\nThu 11:00     8.5   1.6m 11.8s  NW   1.5m           1kn (g6)  NE glass
+ y\nThu 12:00       9   1.6m 13.6s  NW   1.6m           2kn (g6)  NE glassy
+ \nThu 13:00     9.5   1.6m 15.2s  NW   1.6m           2kn (g7)  NE glassy\
+ nThu 14:00     8.4   1.7m 16.0s  NW   1.7m           2kn (g7)  NE glassy\n
+ \nGenerated 2026-12-17 19:00 UTC from Open-Meteo.\n\nFull forecast: https:
  //tutubanas.github.io/surf-calendar-plugin/#spot=san-vicente-de-la-barquer
  a
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=san-vicente-de-l
@@ -51,8 +51,7 @@ LOCATION:San Vicente de la Barquera
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 San Vicente de la Barquera 9.5/10 · 1.6m 15s NW · 6kn EN
- E
+DESCRIPTION:🔥 San Vicente de la Barquera 9.5/10 · 1.6m 15s NW · 2kn NE
 TRIGGER;VALUE=DATE-TIME:20261224T050000Z
 END:VALARM
 END:VEVENT
