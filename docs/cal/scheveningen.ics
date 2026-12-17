@@ -7,4 +7,33 @@ X-WR-CALNAME:Surf: Scheveningen
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:42dec8725c1235a9@surf-windows
+DTSTAMP:20261217T000000Z
+DTSTART:20261223T080000Z
+DTEND:20261223T160000Z
+SUMMARY:🤏 Scheveningen 5/10 · 0.6m 8s NNW · 2kn SE
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 4 wave models say
+  0.3 to 0.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 09:00       5   0.6m  8.3s NNW   0.6m           2kn (g6)  SE glassy\
+ nWed 10:00       5   0.6m  9.0s NNW   0.6m           2kn (g7) SSE glassy\n
+ Wed 11:00       5   0.6m  9.2s  NW   0.5m           3kn (g8) SSE glassy\nW
+ ed 12:00       5   0.6m  9.0s NNW   0.5m           3kn (g9) SSE glassy\nWe
+ d 13:00       5   0.6m  8.8s NNW   0.6m           4kn (g10)   S glassy\nWe
+ d 14:00       5   0.6m  8.2s  NW   0.6m           4kn (g10)   S glassy\nWe
+ d 15:00       5   0.6m  8.1s  NW   0.6m           4kn (g10)   S glassy\nWe
+ d 16:00       5   0.5m  8.7s  NW   0.6m           4kn (g10)   S glassy\n\n
+ Check the webcam before you go: https://hartbeach.nl/pages/surf-webcam-sch
+ eveningen\nNotes: SW swell blocked by harbour jetty\; SW/SSW wind is cross
+ -shore.\nGenerated 2026-12-17 00:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://tutubanas.github.io/surf-calendar-plugin/#spot=scheveningen
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=scheveningen
+LOCATION:Scheveningen
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Scheveningen 5/10 · 0.6m 8s NNW · 2kn SE
+TRIGGER;VALUE=DATE-TIME:20261223T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

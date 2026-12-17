@@ -8,28 +8,25 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:2a91460781aa4f93@surf-windows
-DTSTAMP:20261216T210000Z
-DTSTART:20261223T090000Z
-DTEND:20261223T150000Z
-SUMMARY:🤏 Cadzand-Bad 5/10 · 0.7m 6s NNW · 3kn ESE
-DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low. 4 wave models say
-  0.4 to 0.9 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 10:00       5   0.7m  6.4s NNW   0.6m           3kn (g7) ESE glassy\
- nWed 11:00       5   0.6m  6.3s NNW   0.6m           3kn (g7) ESE glassy\n
- Wed 12:00       5   0.6m  6.3s NNW   0.5m           2kn (g7)  SE glassy\nW
- ed 13:00       5   0.6m  6.3s NNW   0.5m           3kn (g7)  SE glassy\nWe
- d 14:00       5   0.6m  6.3s NNW   0.5m           3kn (g7) SSE glassy\nWed
-  15:00       5   0.6m  6.3s NNW   0.5m           3kn (g7) SSE glassy\n\nCh
- eck the webcam before you go: https://www.strandweer.nu/livestreams/cadzan
- d-bad/\nGenerated 2026-12-16 21:00 UTC from Open-Meteo.\n\nFull forecast: 
- https://tutubanas.github.io/surf-calendar-plugin/#spot=cadzand
+UID:637544e2172a3845@surf-windows
+DTSTAMP:20261217T000000Z
+DTSTART:20261223T080000Z
+DTEND:20261223T110000Z
+SUMMARY:🤏 Cadzand-Bad 5/10 · 0.6m 9s N · 3kn E
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 4 wave models say
+  0.2 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 09:00       5   0.6m  8.5s   N   0.5m           3kn (g7)   E glassy\
+ nWed 10:00       5   0.6m  8.9s   N   0.5m           3kn (g7) ESE glassy\n
+ Wed 11:00       5   0.6m  9.0s   N   0.5m           3kn (g7) ESE glassy\n\
+ nCheck the webcam before you go: https://www.strandweer.nu/livestreams/cad
+ zand-bad/\nGenerated 2026-12-17 00:00 UTC from Open-Meteo.\n\nFull forecas
+ t: https://tutubanas.github.io/surf-calendar-plugin/#spot=cadzand
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cadzand
 LOCATION:Cadzand-Bad
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Cadzand-Bad 5/10 · 0.7m 6s NNW · 3kn ESE
+DESCRIPTION:🤏 Cadzand-Bad 5/10 · 0.6m 9s N · 3kn E
 TRIGGER;VALUE=DATE-TIME:20261223T050000Z
 END:VALARM
 END:VEVENT

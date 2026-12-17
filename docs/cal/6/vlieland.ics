@@ -7,26 +7,4 @@ X-WR-CALNAME:Surf: Vlieland (6/10 and up)
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:from6-0a1b34acfe9b5eb3@surf-windows
-DTSTAMP:20261216T210000Z
-DTSTART:20261223T080000Z
-DTEND:20261223T100000Z
-SUMMARY:👍 Vlieland 7/10 · 0.6m 12s NW · 6kn WSW
-DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low. 4 wave models say
-  0.4 to 0.9 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 09:00       7   0.6m 11.6s  NW   0.8m           6kn (g9) WSW cross\n
- Wed 10:00       7   0.6m 11.7s  NW   0.8m           7kn (g10) WSW cross\n\
- nCheck the webcam before you go: https://www.badhuys.com/webcam/\nGenerate
- d 2026-12-16 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubana
- s.github.io/surf-calendar-plugin/#spot=vlieland
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=vlieland
-LOCATION:Vlieland
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Vlieland 7/10 · 0.6m 12s NW · 6kn WSW
-TRIGGER;VALUE=DATE-TIME:20261223T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR
