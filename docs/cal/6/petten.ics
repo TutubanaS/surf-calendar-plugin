@@ -8,25 +8,47 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-a771a26a33e3bc6f@surf-windows
-DTSTAMP:20261217T050000Z
-DTSTART:20261221T140000Z
-DTEND:20261221T160000Z
-SUMMARY:🤏 Petten 6/10 · 0.9m 8s NW · 5kn WSW
-DESCRIPTION:Best 6/10 at 15:00. Forecast confidence: low. 4 wave models say
-  0.5 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 15:00       6   0.9m  8.0s  NW   0.8m           5kn (g13) WSW glassy
- \nMon 16:00       6   0.9m  8.1s  NW   0.8m           4kn (g14)  SW glassy
+UID:from6-2992276815e5d4f1@surf-windows
+DTSTAMP:20261217T090000Z
+DTSTART:20261222T080000Z
+DTEND:20261222T100000Z
+SUMMARY:👍 Petten 6.5/10 · 0.8m 7s NNW · 2kn ESE
+DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low. 4 wave models s
+ ay 0.7 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 09:00     6.5   0.8m  7.0s NNW   0.7m           2kn (g6) ESE glass
+ y\nTue 10:00     6.5   0.7m  7.1s NNW   0.7m           1kn (g5) ESE glassy
  \n\nCheck the webcam before you go: https://www.strandweer.nu/livestreams/
- petten/\nGenerated 2026-12-17 05:00 UTC from Open-Meteo.\n\nFull forecast:
+ petten/\nGenerated 2026-12-17 09:00 UTC from Open-Meteo.\n\nFull forecast:
   https://tutubanas.github.io/surf-calendar-plugin/#spot=petten
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=petten
 LOCATION:Petten
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Petten 6/10 · 0.9m 8s NW · 5kn WSW
-TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+DESCRIPTION:👍 Petten 6.5/10 · 0.8m 7s NNW · 2kn ESE
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-ae37ce6f5292c7be@surf-windows
+DTSTAMP:20261217T090000Z
+DTSTART:20261223T100000Z
+DTEND:20261223T120000Z
+SUMMARY:👍 Petten 6.5/10 · 0.7m 9s NNW · 2kn SSW
+DESCRIPTION:Best 6.5/10 at 11:00. Forecast confidence: low. 4 wave models s
+ ay 0.5 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 11:00     6.5   0.7m  8.8s NNW   0.7m           2kn (g6) SSW glass
+ y\nWed 12:00     6.5   0.7m  8.7s NNW   0.7m           2kn (g6) SSW glassy
+ \n\nCheck the webcam before you go: https://www.strandweer.nu/livestreams/
+ petten/\nGenerated 2026-12-17 09:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://tutubanas.github.io/surf-calendar-plugin/#spot=petten
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=petten
+LOCATION:Petten
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Petten 6.5/10 · 0.7m 9s NNW · 2kn SSW
+TRIGGER;VALUE=DATE-TIME:20261223T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

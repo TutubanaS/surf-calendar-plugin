@@ -9,44 +9,23 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-b003699b8b9b138c@surf-windows
-DTSTAMP:20261217T050000Z
+DTSTAMP:20261217T090000Z
 DTSTART:20261217T100000Z
 DTEND:20261217T120000Z
-SUMMARY:🤏 São Lourenço 6/10 · 2.5m 13s WNW · 4kn WNW
+SUMMARY:🤏 São Lourenço 6/10 · 2.5m 13s WNW · 4kn W
 DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: high. 5 wave models sa
- y 2.2 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nThu 10:00       6   2.5m 12.9s WNW   2.5m           4kn (g10) WNW glass
- y\nThu 11:00       6   2.6m 12.9s WNW   2.5m           5kn (g12)   W glass
- y\n\nGenerated 2026-12-17 05:00 UTC from Open-Meteo.\n\nFull forecast: htt
- ps://tutubanas.github.io/surf-calendar-plugin/#spot=sao-lourenco
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sao-lourenco
-LOCATION:São Lourenço
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 São Lourenço 6/10 · 2.5m 13s WNW · 4kn WNW
-TRIGGER;VALUE=DATE-TIME:20261217T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-ffd9d146018eaccd@surf-windows
-DTSTAMP:20261217T050000Z
-DTSTART:20261223T160000Z
-DTEND:20261223T180000Z
-SUMMARY:🤏 São Lourenço 6/10 · 2.2m 11s NW · 11kn N
-DESCRIPTION:Best 6/10 at 16:00. Forecast confidence: low. 4 wave models say
-  2.0 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 16:00       6   2.2m 11.4s  NW   1.8m          11kn (g20)   N onshor
- e\nWed 17:00       6   2.1m 11.4s  NW   1.8m          11kn (g20)   N onsho
- re\n\nGenerated 2026-12-17 05:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ y 2.2 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nThu 10:00       6   2.5m 12.8s WNW   2.6m           4kn (g11)   W glass
+ y\nThu 11:00       6   2.6m 12.8s WNW   2.6m           5kn (g13)   W onsho
+ re\n\nGenerated 2026-12-17 09:00 UTC from Open-Meteo.\n\nFull forecast: ht
  tps://tutubanas.github.io/surf-calendar-plugin/#spot=sao-lourenco
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sao-lourenco
 LOCATION:São Lourenço
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 São Lourenço 6/10 · 2.2m 11s NW · 11kn N
-TRIGGER;VALUE=DATE-TIME:20261223T060000Z
+DESCRIPTION:🤏 São Lourenço 6/10 · 2.5m 13s WNW · 4kn W
+TRIGGER;VALUE=DATE-TIME:20261217T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

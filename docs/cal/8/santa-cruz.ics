@@ -7,4 +7,27 @@ X-WR-CALNAME:Surf: Santa Cruz (8/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-959e702185711f24@surf-windows
+DTSTAMP:20261217T090000Z
+DTSTART:20261224T080000Z
+DTEND:20261224T110000Z
+SUMMARY:🔥 Santa Cruz 8.5/10 · 1.7m 11s NNW · 2kn ENE
+DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 3 wave models s
+ ay 1.7 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 08:00     8.5   1.7m 10.7s NNW   1.5m           2kn (g4) ENE glass
+ y\nThu 09:00     8.5   1.7m 10.8s NNW   1.5m           2kn (g4) ENE glassy
+ \nThu 10:00     8.5   1.7m 10.8s NNW   1.5m           3kn (g7) ENE glassy\
+ n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/santa-
+ cruz/\nGenerated 2026-12-17 09:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ttps://tutubanas.github.io/surf-calendar-plugin/#spot=santa-cruz
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=santa-cruz
+LOCATION:Santa Cruz
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Santa Cruz 8.5/10 · 1.7m 11s NNW · 2kn ENE
+TRIGGER;VALUE=DATE-TIME:20261224T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR
