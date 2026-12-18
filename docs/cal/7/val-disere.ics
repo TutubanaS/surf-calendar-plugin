@@ -8,41 +8,40 @@ X-WR-TIMEZONE:Europe/Paris
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from7-486d01b6c455cbc0@surf-windows
-DTSTAMP:20261218T120000Z
-DTSTART:20261220T080000Z
-DTEND:20261220T110000Z
-SUMMARY:👍 Val d'Isère 7.5/10 · 22 cm new snow · snowing · -7°C
-DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nSun 09:00     7.5     22 
- cm   snowing         -7°C   14 km/h (g33)\nSun 10:00     7.5     21 cm   
- cloudy          -7°C   12 km/h (g30)\nSun 11:00     7.5     20 cm   cloud
- y          -7°C    9 km/h (g25)\n\nWeather at 2920 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: High\, big and snow-sure.\nGenerated 2026-12-18 12:00 UTC from Open
- -Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin
- /#spot=val-disere
+UID:from7-6be792407b9e0331@surf-windows
+DTSTAMP:20261218T170000Z
+DTSTART:20261220T100000Z
+DTEND:20261220T120000Z
+SUMMARY:👍 Val d'Isère 7.5/10 · 23 cm new snow · snowing · -7°C
+DESCRIPTION:Best 7.5/10 at 11:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nSun 11:00     7.5     23 
+ cm   snowing         -7°C    9 km/h (g25)\nSun 12:00     7.5     23 cm   
+ snowing         -7°C    7 km/h (g23)\n\nWeather at 2920 m. Snow depth and
+  new snow are the weather model's numbers\, not the resort's own snow repo
+ rt.\nNotes: High\, big and snow-sure.\nGenerated 2026-12-18 17:00 UTC from
+  Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-p
+ lugin/#spot=val-disere
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=val-disere
 LOCATION:Val d'Isère
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Val d'Isère 7.5/10 · 22 cm new snow · snowing · -7°C
+DESCRIPTION:👍 Val d'Isère 7.5/10 · 23 cm new snow · snowing · -7°C
 TRIGGER;VALUE=DATE-TIME:20261220T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from7-9c5b8ca49ad35255@surf-windows
-DTSTAMP:20261218T120000Z
-DTSTART:20261223T080000Z
-DTEND:20261223T100000Z
-SUMMARY:👍 Val d'Isère 7/10 · 5 cm new snow · sunny · -11°C
-DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nWed 09:00       7      5 cm   
- sunny          -11°C   11 km/h (g22)\nWed 10:00       7      4 cm   sunny
-           -11°C   11 km/h (g22)\n\nWeather at 2920 m. Snow depth and new 
+UID:from7-acb4cfa79e938ac4@surf-windows
+DTSTAMP:20261218T170000Z
+DTSTART:20261222T130000Z
+DTEND:20261222T150000Z
+SUMMARY:👍 Val d'Isère 7/10 · 11 cm new snow · snowing · -11°C
+DESCRIPTION:Best 7/10 at 14:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nTue 14:00       7     11 cm   
+ snowing        -11°C    8 km/h (g23)\nTue 15:00       7     11 cm   snowi
+ ng        -11°C    9 km/h (g23)\n\nWeather at 2920 m. Snow depth and new 
  snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: High\, big and snow-sure.\nGenerated 2026-12-18 12:00 UTC from Open
+ Notes: High\, big and snow-sure.\nGenerated 2026-12-18 17:00 UTC from Open
  -Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin
  /#spot=val-disere
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=val-disere
@@ -50,8 +49,8 @@ LOCATION:Val d'Isère
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Val d'Isère 7/10 · 5 cm new snow · sunny · -11°C
-TRIGGER;VALUE=DATE-TIME:20261223T050000Z
+DESCRIPTION:👍 Val d'Isère 7/10 · 11 cm new snow · snowing · -11°C
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

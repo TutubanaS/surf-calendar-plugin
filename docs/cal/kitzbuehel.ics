@@ -9,18 +9,18 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:989024d605349639@surf-windows
-DTSTAMP:20261218T120000Z
+DTSTAMP:20261218T170000Z
 DTSTART:20261221T110000Z
 DTEND:20261221T150000Z
 SUMMARY:🤏 Kitzbühel 5/10 · 10 cm new snow · snowing · -1°C
 DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: medium.\n\nHour (local
  )  score  new snow  sky           temp   wind\nMon 12:00       5     10 cm
-    snowing         -1°C    4 km/h (g35)\nMon 13:00       5     11 cm   sn
- owing         -1°C    4 km/h (g35)\nMon 14:00       5     11 cm   snowing
-          -1°C    4 km/h (g31)\nMon 15:00       5     12 cm   snowing     
-     -1°C    4 km/h (g31)\n\nWeather at 1600 m. Snow depth and new snow ar
+    snowing         -1°C    4 km/h (g40)\nMon 13:00       5     10 cm   sn
+ owing         -1°C    5 km/h (g41)\nMon 14:00       5     11 cm   snowing
+          -1°C    5 km/h (g39)\nMon 15:00       5     11 cm   cloudy      
+     -1°C    4 km/h (g34)\n\nWeather at 1600 m. Snow depth and new snow ar
  e the weather model's numbers\, not the resort's own snow report.\nNotes: 
- Low for its fame: snow can be thin.\nGenerated 2026-12-18 12:00 UTC from O
+ Low for its fame: snow can be thin.\nGenerated 2026-12-18 17:00 UTC from O
  pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
  gin/#spot=kitzbuehel
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kitzbuehel
@@ -30,31 +30,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🤏 Kitzbühel 5/10 · 10 cm new snow · snowing · -1°C
 TRIGGER;VALUE=DATE-TIME:20261221T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:717560479d89f753@surf-windows
-DTSTAMP:20261218T120000Z
-DTSTART:20261222T080000Z
-DTEND:20261222T120000Z
-SUMMARY:👍 Kitzbühel 6.5/10 · 7 cm new snow · sunny · -4°C
-DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nTue 09:00     6.5      7 cm 
-   sunny           -4°C    6 km/h (g17)\nTue 10:00     6.5      6 cm   sun
- ny           -4°C    5 km/h (g17)\nTue 11:00     6.5      5 cm   sunny   
-         -3°C    4 km/h (g14)\nTue 12:00       5      4 cm   sunny        
-    -1°C    2 km/h (g14)\n\nWeather at 1600 m. Snow depth and new snow are
-  the weather model's numbers\, not the resort's own snow report.\nNotes: L
- ow for its fame: snow can be thin.\nGenerated 2026-12-18 12:00 UTC from Op
- en-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plug
- in/#spot=kitzbuehel
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kitzbuehel
-LOCATION:Kitzbühel
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Kitzbühel 6.5/10 · 7 cm new snow · sunny · -4°C
-TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

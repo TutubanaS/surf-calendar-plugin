@@ -8,8 +8,29 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:from6-bb1115363a1836b8@surf-windows
+DTSTAMP:20261218T170000Z
+DTSTART:20261221T140000Z
+DTEND:20261221T160000Z
+SUMMARY:🤏 Sagres (Tonel) 6/10 · 3.1m 14s NW · 11kn NW
+DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: medium. 4 wave models 
+ say 2.9 to 3.5 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 14:00       6   3.1m 13.7s  NW   1.7m          11kn (g22)  NW ons
+ hore\nMon 15:00       6   3.0m 13.5s  NW   1.6m          11kn (g22) NNW on
+ shore\n\nGenerated 2026-12-18 17:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
+LOCATION:Sagres (Tonel)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Sagres (Tonel) 6/10 · 3.1m 14s NW · 11kn NW
+TRIGGER;VALUE=DATE-TIME:20261221T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from6-595b879eb2cbbaff@surf-windows
-DTSTAMP:20261218T150000Z
+DTSTAMP:20261218T170000Z
 DTSTART:20261224T080000Z
 DTEND:20261224T180000Z
 SUMMARY:🔥 Sagres (Tonel) 9/10 · 2.1m 19s NW · 2kn NE
@@ -25,7 +46,7 @@ DESCRIPTION:Best 9/10 at 10:00. Forecast confidence: low. 4 wave models say
  5:00     7.1   2.3m 16.8s  NW   1.4m           5kn (g9) ENE glassy\nThu 16
  :00     7.9   2.3m 16.6s  NW   1.4m           4kn (g4) ENE glassy\nThu 17:
  00       9   2.3m 16.4s  NW   1.4m           3kn (g4) ENE glassy\n\nGenera
- ted 2026-12-18 15:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuba
+ ted 2026-12-18 17:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuba
  nas.github.io/surf-calendar-plugin/#spot=tonel
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
 LOCATION:Sagres (Tonel)
@@ -38,7 +59,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-ed7c62bc6535e50b@surf-windows
-DTSTAMP:20261218T150000Z
+DTSTAMP:20261218T170000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T160000Z
 SUMMARY:🔥 Sagres (Tonel) 8/10 · 2.0m 14s NW · 6kn E
@@ -52,7 +73,7 @@ DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 3 wave models say
  E glassy\nFri 13:00     6.6   1.9m 13.7s  NW   1.1m           2kn (g8)   E
   glassy\nFri 14:00       6   1.8m 13.6s  NW   1.0m           1kn (g8)   E 
  glassy\nFri 15:00       6   1.8m 13.5s  NW   1.0m           0kn (g8)  NE g
- lassy\n\nGenerated 2026-12-18 15:00 UTC from Open-Meteo.\n\nFull forecast:
+ lassy\n\nGenerated 2026-12-18 17:00 UTC from Open-Meteo.\n\nFull forecast:
   https://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
 LOCATION:Sagres (Tonel)

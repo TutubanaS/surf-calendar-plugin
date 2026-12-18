@@ -9,53 +9,50 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-38e065f774833b07@surf-windows
-DTSTAMP:20261218T120000Z
+DTSTAMP:20261218T170000Z
 DTSTART:20261220T080000Z
-DTEND:20261220T150000Z
-SUMMARY:👍 Tignes 7.5/10 · 26 cm new snow · snowing · -6°C
-DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nSun 09:00     7.5     26 
- cm   snowing         -6°C   12 km/h (g36)\nSun 10:00     7.5     24 cm   
- snowing         -6°C   12 km/h (g37)\nSun 11:00     7.5     24 cm   cloud
- y          -6°C    8 km/h (g33)\nSun 12:00     7.5     23 cm   snowing   
-       -7°C    6 km/h (g28)\nSun 13:00     7.5     22 cm   snowing        
-  -6°C    6 km/h (g22)\nSun 14:00     7.5     22 cm   cloudy          -6°
- C    4 km/h (g21)\nSun 15:00     7.5     22 cm   cloudy          -6°C    
- 6 km/h (g22)\n\nWeather at 2820 m. Snow depth and new snow are the weather
-  model's numbers\, not the resort's own snow report.\nNotes: Glacier on to
- p\, linked with Val d'Isère.\nGenerated 2026-12-18 12:00 UTC from Open-Me
- teo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#s
- pot=tignes
+DTEND:20261220T110000Z
+SUMMARY:🔥 Tignes 8/10 · 27 cm new snow · cloudy · -7°C
+DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nSun 09:00       8     27 cm
+    cloudy          -7°C   10 km/h (g26)\nSun 10:00       8     27 cm   sn
+ owing         -7°C   14 km/h (g31)\nSun 11:00       8     26 cm   snowing
+          -7°C   12 km/h (g41)\n\nWeather at 2820 m. Snow depth and new sn
+ ow are the weather model's numbers\, not the resort's own snow report.\nNo
+ tes: Glacier on top\, linked with Val d'Isère.\nGenerated 2026-12-18 17:0
+ 0 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-
+ calendar-plugin/#spot=tignes
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tignes
 LOCATION:Tignes
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Tignes 7.5/10 · 26 cm new snow · snowing · -6°C
+DESCRIPTION:🔥 Tignes 8/10 · 27 cm new snow · cloudy · -7°C
 TRIGGER;VALUE=DATE-TIME:20261220T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from7-f39e2686ba0c0553@surf-windows
-DTSTAMP:20261218T120000Z
-DTSTART:20261223T080000Z
-DTEND:20261223T100000Z
-SUMMARY:🔥 Tignes 8/10 · 6 cm new snow · sunny · -11°C
-DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nWed 09:00       8      6 cm   
- sunny          -11°C   11 km/h (g22)\nWed 10:00       8      5 cm   sunny
-           -10°C   11 km/h (g22)\n\nWeather at 2820 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Glacier on top\, linked with Val d'Isère.\nGenerated 2026-12-18 12
- :00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/sur
- f-calendar-plugin/#spot=tignes
+UID:from7-9bce958da6acca3f@surf-windows
+DTSTAMP:20261218T170000Z
+DTSTART:20261222T120000Z
+DTEND:20261222T150000Z
+SUMMARY:👍 Tignes 7/10 · 11 cm new snow · snowing · -10°C
+DESCRIPTION:Best 7/10 at 13:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nTue 13:00       7     11 cm   
+ snowing        -10°C    9 km/h (g29)\nTue 14:00       7     12 cm   snowi
+ ng        -10°C    9 km/h (g27)\nTue 15:00       7     13 cm   snowing   
+      -10°C   10 km/h (g27)\n\nWeather at 2820 m. Snow depth and new snow 
+ are the weather model's numbers\, not the resort's own snow report.\nNotes
+ : Glacier on top\, linked with Val d'Isère.\nGenerated 2026-12-18 17:00 U
+ TC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cal
+ endar-plugin/#spot=tignes
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tignes
 LOCATION:Tignes
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Tignes 8/10 · 6 cm new snow · sunny · -11°C
-TRIGGER;VALUE=DATE-TIME:20261223T050000Z
+DESCRIPTION:👍 Tignes 7/10 · 11 cm new snow · snowing · -10°C
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

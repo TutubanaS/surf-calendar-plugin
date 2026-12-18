@@ -7,4 +7,52 @@ X-WR-CALNAME:Surf: El Palmar (6/10 and up)
 X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from6-d89d68a7dd71f252@surf-windows
+DTSTAMP:20261218T170000Z
+DTSTART:20261221T080000Z
+DTEND:20261221T100000Z
+SUMMARY:🔥 El Palmar 9/10 · 1.6m 15s W · 5kn NNW
+DESCRIPTION:Best 9/10 at 09:00. Forecast confidence: medium. 5 wave models 
+ say 1.4 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 09:00       9   1.6m 14.8s   W   1.5m           5kn (g12) NNW cro
+ ss\nMon 10:00     8.3   1.5m 14.8s WSW   1.4m           7kn (g12)  NW cros
+ s\n\nCheck the webcam before you go: https://www.escueladesurf9pies.com/en
+ /webcam-el-palmar\nNotes: Sits in the swell shadow of Cape St Vincent\; a 
+ strong east wind (levante) spoils it.\nGenerated 2026-12-18 17:00 UTC from
+  Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-p
+ lugin/#spot=el-palmar
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=el-palmar
+LOCATION:El Palmar
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 El Palmar 9/10 · 1.6m 15s W · 5kn NNW
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-4c36960c8597cfb7@surf-windows
+DTSTAMP:20261218T170000Z
+DTSTART:20261225T120000Z
+DTEND:20261225T140000Z
+SUMMARY:🔥 El Palmar 9/10 · 1.0m 15s W · 7kn ENE
+DESCRIPTION:Best 9/10 at 13:00. Forecast confidence: low. 4 wave models say
+  0.8 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nFri 13:00       9   1.0m 14.9s   W   0.8m           7kn (g19) ENE offsho
+ re\nFri 14:00     7.8   1.0m 14.8s   W   0.8m           5kn (g17)  NE offs
+ hore\n\nCheck the webcam before you go: https://www.escueladesurf9pies.com
+ /en/webcam-el-palmar\nNotes: Sits in the swell shadow of Cape St Vincent\;
+  a strong east wind (levante) spoils it.\nGenerated 2026-12-18 17:00 UTC f
+ rom Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calenda
+ r-plugin/#spot=el-palmar
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=el-palmar
+LOCATION:El Palmar
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 El Palmar 9/10 · 1.0m 15s W · 7kn ENE
+TRIGGER;VALUE=DATE-TIME:20261225T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR
