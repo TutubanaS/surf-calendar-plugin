@@ -8,26 +8,93 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:ae2dcedc0450818d@surf-windows
-DTSTAMP:20261218T120000Z
-DTSTART:20261223T080000Z
-DTEND:20261223T110000Z
-SUMMARY:🤏 Castricum aan Zee 5/10 · 0.6m 10s NW · 4kn SSW
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 3 wave models say
-  0.6 to 0.8 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 09:00       5   0.6m 10.3s  NW   0.6m           4kn (g9) SSW glassy\
- nWed 10:00       5   0.6m 10.2s   N   0.6m           4kn (g8)  SW glassy\n
- Wed 11:00       5   0.6m 10.1s   N   0.6m           5kn (g9)  SW glassy\n\
- nCheck the webcam before you go: https://deining.nl/webcam/\nGenerated 202
- 6-12-18 12:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.git
- hub.io/surf-calendar-plugin/#spot=castricum
+UID:cf1509bb191f1d7e@surf-windows
+DTSTAMP:20261218T150000Z
+DTSTART:20261221T100000Z
+DTEND:20261221T120000Z
+SUMMARY:🤏 Castricum aan Zee 5/10 · 1.0m 6s WNW · 6kn NW
+DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: low. 3 wave models say
+  0.2 to 1.2 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 11:00       5   1.0m  6.4s WNW   0.9m           6kn (g11)  NW onshor
+ e\nMon 12:00       5   1.0m  6.3s WNW   0.9m           6kn (g10) WNW onsho
+ re\n\nCheck the webcam before you go: https://deining.nl/webcam/\nGenerate
+ d 2026-12-18 15:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubana
+ s.github.io/surf-calendar-plugin/#spot=castricum
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=castricum
 LOCATION:Castricum aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Castricum aan Zee 5/10 · 0.6m 10s NW · 4kn SSW
-TRIGGER;VALUE=DATE-TIME:20261223T050000Z
+DESCRIPTION:🤏 Castricum aan Zee 5/10 · 1.0m 6s WNW · 6kn NW
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a89154cac3986480@surf-windows
+DTSTAMP:20261218T150000Z
+DTSTART:20261222T080000Z
+DTEND:20261222T100000Z
+SUMMARY:🤏 Castricum aan Zee 5/10 · 0.7m 6s NW · 6kn SE
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 3 wave models say
+  0.6 to 0.9 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 09:00       5   0.7m  6.5s  NW   0.5m           6kn (g15)  SE offsho
+ re\nTue 10:00       5   0.6m  6.8s  NW   0.5m           6kn (g14)  SE offs
+ hore\n\nCheck the webcam before you go: https://deining.nl/webcam/\nGenera
+ ted 2026-12-18 15:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuba
+ nas.github.io/surf-calendar-plugin/#spot=castricum
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=castricum
+LOCATION:Castricum aan Zee
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Castricum aan Zee 5/10 · 0.7m 6s NW · 6kn SE
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:caba9d23d7f52e82@surf-windows
+DTSTAMP:20261218T150000Z
+DTSTART:20261222T110000Z
+DTEND:20261222T150000Z
+SUMMARY:🤏 Castricum aan Zee 5/10 · 0.8m 6s NW · 5kn SSE
+DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low. 3 wave models say
+  0.7 to 0.9 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 12:00       5   0.8m  6.3s  NW   0.6m           5kn (g11) SSE glassy
+ \nTue 13:00       5   0.7m  6.0s  NW   0.7m           4kn (g10) SSE glassy
+ \nTue 14:00       5   0.7m  6.0s  NW   0.6m           4kn (g9)   S glassy\
+ nTue 15:00       5   0.7m  6.0s  NW   0.6m           4kn (g8)   S glassy\n
+ \nCheck the webcam before you go: https://deining.nl/webcam/\nGenerated 20
+ 26-12-18 15:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.gi
+ thub.io/surf-calendar-plugin/#spot=castricum
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=castricum
+LOCATION:Castricum aan Zee
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Castricum aan Zee 5/10 · 0.8m 6s NW · 5kn SSE
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:9ddaffb111c5b1a4@surf-windows
+DTSTAMP:20261218T150000Z
+DTSTART:20261225T140000Z
+DTEND:20261225T160000Z
+SUMMARY:🤏 Castricum aan Zee 5/10 · 0.7m 6s NNW · 5kn ENE
+DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: low. 2 wave models say
+  0.6 to 0.9 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nFri 15:00       5   0.7m  6.0s NNW   0.6m           5kn (g12) ENE offsho
+ re\nFri 16:00       5   0.7m  6.2s NNW   0.6m           5kn (g12) ENE offs
+ hore\n\nCheck the webcam before you go: https://deining.nl/webcam/\nGenera
+ ted 2026-12-18 15:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuba
+ nas.github.io/surf-calendar-plugin/#spot=castricum
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=castricum
+LOCATION:Castricum aan Zee
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Castricum aan Zee 5/10 · 0.7m 6s NNW · 5kn ENE
+TRIGGER;VALUE=DATE-TIME:20261225T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

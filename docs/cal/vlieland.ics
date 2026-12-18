@@ -8,72 +8,93 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:ea99183d48ad4bbd@surf-windows
+DTSTAMP:20261218T150000Z
+DTSTART:20261221T140000Z
+DTEND:20261221T160000Z
+SUMMARY:🤏 Vlieland 5/10 · 0.8m 8s NW · 9kn W
+DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: low. 4 wave models say
+  0.3 to 1.1 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 15:00       5   0.8m  8.2s  NW   0.8m           9kn (g12)   W cross\
+ nMon 16:00       5   0.8m  8.1s  NW   0.8m           9kn (g11) WSW cross\n
+ \nCheck the webcam before you go: https://www.badhuys.com/webcam/\nGenerat
+ ed 2026-12-18 15:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuban
+ as.github.io/surf-calendar-plugin/#spot=vlieland
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=vlieland
+LOCATION:Vlieland
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Vlieland 5/10 · 0.8m 8s NW · 9kn W
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:c2fae75ccc526a17@surf-windows
-DTSTAMP:20261218T120000Z
+DTSTAMP:20261218T150000Z
 DTSTART:20261222T080000Z
 DTEND:20261222T110000Z
-SUMMARY:🤏 Vlieland 5/10 · 0.6m 8s NW · 11kn SE
+SUMMARY:🤏 Vlieland 5/10 · 0.6m 8s NW · 15kn SE
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 4 wave models say
   0.5 to 0.8 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 09:00       5   0.6m  8.4s  NW   0.5m          11kn (g20)  SE offsho
- re\nTue 10:00       5   0.6m  8.7s  NW   0.5m           9kn (g19)  SE offs
- hore\nTue 11:00       5   0.6m  8.8s  NW   0.5m           6kn (g17)  SE of
+ \nTue 09:00       5   0.6m  8.4s  NW   0.5m          15kn (g22)  SE offsho
+ re\nTue 10:00       5   0.6m  8.7s  NW   0.5m          14kn (g21)  SE offs
+ hore\nTue 11:00       5   0.6m  8.8s  NW   0.5m          14kn (g20) SSE of
  fshore\n\nCheck the webcam before you go: https://www.badhuys.com/webcam/\
- nGenerated 2026-12-18 12:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ nGenerated 2026-12-18 15:00 UTC from Open-Meteo.\n\nFull forecast: https:/
  /tutubanas.github.io/surf-calendar-plugin/#spot=vlieland
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=vlieland
 LOCATION:Vlieland
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Vlieland 5/10 · 0.6m 8s NW · 11kn SE
+DESCRIPTION:🤏 Vlieland 5/10 · 0.6m 8s NW · 15kn SE
 TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:6baec644e9af4a5d@surf-windows
-DTSTAMP:20261218T120000Z
+DTSTAMP:20261218T150000Z
 DTSTART:20261222T130000Z
 DTEND:20261222T160000Z
-SUMMARY:🤏 Vlieland 5/10 · 0.5m 8s NNW · 2kn W
+SUMMARY:🤏 Vlieland 5/10 · 0.5m 8s NNW · 10kn SSE
 DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: low. 4 wave models say
   0.4 to 0.7 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 14:00       5   0.5m  8.4s NNW   0.5m           2kn (g10)   W glassy
- \nTue 15:00       5   0.5m  8.3s NNW   0.5m           4kn (g8)   W glassy\
- nTue 16:00       5   0.5m  8.4s NNW   0.5m           6kn (g8)   W onshore\
- n\nCheck the webcam before you go: https://www.badhuys.com/webcam/\nGenera
- ted 2026-12-18 12:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuba
- nas.github.io/surf-calendar-plugin/#spot=vlieland
+ \nTue 14:00       5   0.5m  8.4s NNW   0.5m          10kn (g18) SSE offsho
+ re\nTue 15:00       5   0.5m  8.3s NNW   0.5m           9kn (g17)   S offs
+ hore\nTue 16:00       5   0.5m  8.4s NNW   0.5m           8kn (g16) SSW of
+ fshore\n\nCheck the webcam before you go: https://www.badhuys.com/webcam/\
+ nGenerated 2026-12-18 15:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ /tutubanas.github.io/surf-calendar-plugin/#spot=vlieland
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=vlieland
 LOCATION:Vlieland
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Vlieland 5/10 · 0.5m 8s NNW · 2kn W
+DESCRIPTION:🤏 Vlieland 5/10 · 0.5m 8s NNW · 10kn SSE
 TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:0a1b34acfe9b5eb3@surf-windows
-DTSTAMP:20261218T120000Z
+DTSTAMP:20261218T150000Z
 DTSTART:20261223T080000Z
-DTEND:20261223T120000Z
-SUMMARY:🤏 Vlieland 5/10 · 0.6m 11s NW · 11kn SW
+DTEND:20261223T110000Z
+SUMMARY:🤏 Vlieland 5/10 · 0.6m 11s NW · 11kn WNW
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 4 wave models say
   0.4 to 0.8 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 09:00       5   0.6m 11.5s  NW   0.6m          11kn (g17)  SW cross\
- nWed 10:00       5   0.6m 11.5s  NW   0.6m          11kn (g16)  SW cross\n
- Wed 11:00       5   0.6m 11.7s  NW   0.6m          12kn (g16) WSW cross\nW
- ed 12:00       5   0.6m 11.8s  NW   0.6m          13kn (g17) WSW cross\n\n
- Check the webcam before you go: https://www.badhuys.com/webcam/\nGenerated
-  2026-12-18 12:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas
- .github.io/surf-calendar-plugin/#spot=vlieland
+ \nWed 09:00       5   0.6m 11.5s  NW   0.6m          11kn (g16) WNW onshor
+ e\nWed 10:00       5   0.6m 11.5s  NW   0.6m          11kn (g16) WNW onsho
+ re\nWed 11:00       5   0.6m 11.7s  NW   0.6m          12kn (g16) WNW onsh
+ ore\n\nCheck the webcam before you go: https://www.badhuys.com/webcam/\nGe
+ nerated 2026-12-18 15:00 UTC from Open-Meteo.\n\nFull forecast: https://tu
+ tubanas.github.io/surf-calendar-plugin/#spot=vlieland
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=vlieland
 LOCATION:Vlieland
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Vlieland 5/10 · 0.6m 11s NW · 11kn SW
+DESCRIPTION:🤏 Vlieland 5/10 · 0.6m 11s NW · 11kn WNW
 TRIGGER;VALUE=DATE-TIME:20261223T050000Z
 END:VALARM
 END:VEVENT

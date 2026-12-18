@@ -9,52 +9,96 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:22009fbb2cf6ab7c@surf-windows
-DTSTAMP:20261218T120000Z
+DTSTAMP:20261218T150000Z
 DTSTART:20261221T100000Z
 DTEND:20261221T140000Z
-SUMMARY:🤏 Langevelderslag 5/10 · 1.2m 6s WNW · 10kn WNW
+SUMMARY:🤏 Langevelderslag 5/10 · 1.2m 6s WNW · 6kn NW
 DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: medium. 2 wave models 
  say 0.9 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 11:00       5   1.2m  6.3s WNW   1.0m          10kn (g19) WNW ons
- hore\nMon 12:00       5   1.2m  6.5s WNW   1.1m          11kn (g20) WNW on
- shore\nMon 13:00       5   1.2m  6.6s WNW   1.1m          10kn (g24)   W o
- nshore\nMon 14:00       5   1.1m  6.6s WNW   1.0m           9kn (g22)   W 
- onshore\n\nGenerated 2026-12-18 12:00 UTC from Open-Meteo.\n\nFull forecas
+ ind\nMon 11:00       5   1.2m  6.3s WNW   1.0m           6kn (g12)  NW ons
+ hore\nMon 12:00       5   1.2m  6.5s WNW   1.1m           6kn (g12) WNW on
+ shore\nMon 13:00       5   1.2m  6.6s WNW   1.1m           6kn (g12) WNW o
+ nshore\nMon 14:00       5   1.1m  6.6s WNW   1.0m           6kn (g14)   W 
+ onshore\n\nGenerated 2026-12-18 15:00 UTC from Open-Meteo.\n\nFull forecas
  t: https://tutubanas.github.io/surf-calendar-plugin/#spot=langevelderslag
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=langevelderslag
 LOCATION:Langevelderslag
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Langevelderslag 5/10 · 1.2m 6s WNW · 10kn WNW
+DESCRIPTION:🤏 Langevelderslag 5/10 · 1.2m 6s WNW · 6kn NW
 TRIGGER;VALUE=DATE-TIME:20261221T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ad175f25c48f3248@surf-windows
-DTSTAMP:20261218T120000Z
-DTSTART:20261223T080000Z
-DTEND:20261223T160000Z
-SUMMARY:🤏 Langevelderslag 5/10 · 0.6m 9s NW · 3kn SSW
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 2 wave models say
-  0.4 to 0.9 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 09:00       5   0.6m  8.7s  NW   0.6m           3kn (g10) SSW glassy
- \nWed 10:00       5   0.6m  8.6s  NW   0.6m           3kn (g8)  SW glassy\
- nWed 11:00       5   0.7m  8.6s  NW   0.6m           4kn (g10) WSW glassy\
- nWed 12:00       5   0.7m  8.6s  NW   0.6m           7kn (g13) WSW onshore
- \nWed 13:00       5   0.7m  8.6s  NW   0.6m           8kn (g16) WSW onshor
- e\nWed 14:00       5   0.7m  8.6s  NW   0.6m           9kn (g18) WSW onsho
- re\nWed 15:00       5   0.7m  8.5s WNW   0.6m           9kn (g19) WSW onsh
- ore\nWed 16:00       5   0.7m  8.5s WNW   0.6m          10kn (g21)  SW ons
- hore\n\nGenerated 2026-12-18 12:00 UTC from Open-Meteo.\n\nFull forecast: 
- https://tutubanas.github.io/surf-calendar-plugin/#spot=langevelderslag
+UID:26657c88fc2d9759@surf-windows
+DTSTAMP:20261218T150000Z
+DTSTART:20261222T100000Z
+DTEND:20261222T160000Z
+SUMMARY:🤏 Langevelderslag 6/10 · 1.0m 6s WNW · 6kn SE
+DESCRIPTION:Best 6/10 at 11:00. Forecast confidence: low. 2 wave models say
+  0.5 to 1.5 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 11:00       6   1.0m  6.1s WNW   0.9m           6kn (g14)  SE offsho
+ re\nTue 12:00       6   1.1m  6.2s WNW   0.9m           4kn (g13) SSE glas
+ sy\nTue 13:00       5   1.1m  6.2s WNW   1.0m           3kn (g12) SSE glas
+ sy\nTue 14:00       5   1.1m  6.3s WNW   1.0m           3kn (g10)   S glas
+ sy\nTue 15:00       5   1.1m  6.2s  NW   0.9m           3kn (g8) SSW glass
+ y\nTue 16:00       5   1.1m  6.2s  NW   0.9m           3kn (g8)  SW glassy
+ \n\nGenerated 2026-12-18 15:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://tutubanas.github.io/surf-calendar-plugin/#spot=langevelderslag
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=langevelderslag
 LOCATION:Langevelderslag
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Langevelderslag 5/10 · 0.6m 9s NW · 3kn SSW
+DESCRIPTION:🤏 Langevelderslag 6/10 · 1.0m 6s WNW · 6kn SE
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:845bf88781f71919@surf-windows
+DTSTAMP:20261218T150000Z
+DTSTART:20261223T110000Z
+DTEND:20261223T160000Z
+SUMMARY:🤏 Langevelderslag 5/10 · 0.7m 9s NW · 11kn WNW
+DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low. 2 wave models say
+  0.4 to 0.9 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 12:00       5   0.7m  8.6s  NW   0.6m          11kn (g21) WNW onshor
+ e\nWed 13:00       5   0.7m  8.6s  NW   0.6m          11kn (g22) WNW onsho
+ re\nWed 14:00       5   0.7m  8.6s  NW   0.6m          10kn (g22) WNW onsh
+ ore\nWed 15:00       5   0.7m  8.5s WNW   0.6m           9kn (g23) WNW ons
+ hore\nWed 16:00       5   0.7m  8.5s WNW   0.6m           8kn (g22) WNW on
+ shore\n\nGenerated 2026-12-18 15:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://tutubanas.github.io/surf-calendar-plugin/#spot=langevelderslag
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=langevelderslag
+LOCATION:Langevelderslag
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Langevelderslag 5/10 · 0.7m 9s NW · 11kn WNW
 TRIGGER;VALUE=DATE-TIME:20261223T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:721dc86ddd2c1ea6@surf-windows
+DTSTAMP:20261218T150000Z
+DTSTART:20261225T130000Z
+DTEND:20261225T160000Z
+SUMMARY:🤏 Langevelderslag 5/10 · 0.8m 6s NNW · 4kn NE
+DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: low.\n\nHour (local)  
+ score  at sea           at the beach  wind\nFri 14:00       5   0.8m  6.4s
+  NNW   0.6m           4kn (g11)  NE glassy\nFri 15:00       5   0.7m  6.4s
+  NNW   0.6m           4kn (g11)  NE glassy\nFri 16:00       5   0.7m  6.4s
+  NNW   0.6m           4kn (g11) ENE glassy\n\nGenerated 2026-12-18 15:00 U
+ TC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cal
+ endar-plugin/#spot=langevelderslag
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=langevelderslag
+LOCATION:Langevelderslag
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Langevelderslag 5/10 · 0.8m 6s NNW · 4kn NE
+TRIGGER;VALUE=DATE-TIME:20261225T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
