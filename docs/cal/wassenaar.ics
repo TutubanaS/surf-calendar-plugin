@@ -7,4 +7,29 @@ X-WR-CALNAME:Surf: Wassenaarse Slag
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:c3042f3721386e07@surf-windows
+DTSTAMP:20261218T120000Z
+DTSTART:20261219T080000Z
+DTEND:20261219T120000Z
+SUMMARY:🤏 Wassenaarse Slag 5/10 · 1.2m 6s WSW · 15kn SSE
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high. 5 wave models sa
+ y 0.8 to 1.3 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nSat 09:00       5   1.2m  6.2s WSW   0.6m          15kn (g27) SSE offsh
+ ore\nSat 10:00       5   1.2m  6.2s WSW   0.6m          16kn (g27) SSE off
+ shore\nSat 11:00       5   1.2m  6.2s  SW   0.6m          15kn (g27) SSE o
+ ffshore\nSat 12:00       5   1.2m  6.2s  SW   0.6m          14kn (g27) SSE
+  offshore\n\nCheck the webcam before you go: https://www.strandweer.nu/liv
+ estreams/wassenaar/\nGenerated 2026-12-18 12:00 UTC from Open-Meteo.\n\nFu
+ ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=wassen
+ aar
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=wassenaar
+LOCATION:Wassenaarse Slag
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Wassenaarse Slag 5/10 · 1.2m 6s WSW · 15kn SSE
+TRIGGER;VALUE=DATE-TIME:20261219T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

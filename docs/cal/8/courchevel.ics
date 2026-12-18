@@ -7,28 +7,4 @@ X-WR-CALNAME:Ski: Courchevel (8/10 and up)
 X-WR-TIMEZONE:Europe/Paris
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:from8-d5a337099144df34@surf-windows
-DTSTAMP:20261218T030000Z
-DTSTART:20261220T110000Z
-DTEND:20261220T130000Z
-SUMMARY:🔥 Courchevel 8.5/10 · 25 cm new snow · partly sunny · -2°C
-DESCRIPTION:Best 8.5/10 at 13:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nSun 12:00       8     26 
- cm   cloudy          -2°C    5 km/h (g16)\nSun 13:00     8.5     25 cm   
- partly sunny    -2°C    6 km/h (g15)\n\nWeather at 2260 m. Snow depth and
-  new snow are the weather model's numbers\, not the resort's own snow repo
- rt.\nNotes: Perfect grooming\, part of the 3 Vallées.\nGenerated 2026-12-
- 18 03:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.i
- o/surf-calendar-plugin/#spot=courchevel
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=courchevel
-LOCATION:Courchevel
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Courchevel 8.5/10 · 25 cm new snow · partly sunny · -2
- °C
-TRIGGER;VALUE=DATE-TIME:20261220T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

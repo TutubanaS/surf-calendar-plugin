@@ -9,45 +9,22 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-53a12b5eed334ee6@surf-windows
-DTSTAMP:20261218T090000Z
+DTSTAMP:20261218T120000Z
 DTSTART:20261221T080000Z
-DTEND:20261221T110000Z
+DTEND:20261221T100000Z
 SUMMARY:🔥 Zavial 9.5/10 · 3.6m 14s NW · 5kn NNW
 DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: medium. 4 wave model
  s say 3.4 to 3.8 m.\n\nHour (local)  score  at sea           at the beach 
   wind\nMon 08:00     9.5   3.6m 14.4s  NW   2.0m           5kn (g12) NNW o
- ffshore\nMon 09:00     9.5   3.5m 14.4s  NW   1.9m           5kn (g12)   N
-  offshore\nMon 10:00     8.1   3.5m 14.2s  NW   1.9m           6kn (g17) N
- NW offshore\n\nGenerated 2026-12-18 09:00 UTC from Open-Meteo.\n\nFull for
- ecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=zavial
+ ffshore\nMon 09:00     9.5   3.5m 14.4s  NW   1.9m           6kn (g11) NNW
+  offshore\n\nGenerated 2026-12-18 12:00 UTC from Open-Meteo.\n\nFull forec
+ ast: https://tutubanas.github.io/surf-calendar-plugin/#spot=zavial
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zavial
 LOCATION:Zavial
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Zavial 9.5/10 · 3.6m 14s NW · 5kn NNW
-TRIGGER;VALUE=DATE-TIME:20261221T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from8-402db27494b2f236@surf-windows
-DTSTAMP:20261218T090000Z
-DTSTART:20261221T130000Z
-DTEND:20261221T160000Z
-SUMMARY:🔥 Zavial 9.5/10 · 3.1m 14s NW · 10kn NNW
-DESCRIPTION:Best 9.5/10 at 14:00. Forecast confidence: low. 4 wave models s
- ay 2.9 to 3.2 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nMon 13:00     8.5   3.2m 13.8s  NW   1.8m          10kn (g22) NNW offs
- hore\nMon 14:00     9.5   3.1m 13.7s  NW   1.7m          10kn (g22) NNW of
- fshore\nMon 15:00     9.5   3.0m 13.5s  NW   1.6m          10kn (g22) NNW 
- offshore\n\nGenerated 2026-12-18 09:00 UTC from Open-Meteo.\n\nFull foreca
- st: https://tutubanas.github.io/surf-calendar-plugin/#spot=zavial
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zavial
-LOCATION:Zavial
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Zavial 9.5/10 · 3.1m 14s NW · 10kn NNW
 TRIGGER;VALUE=DATE-TIME:20261221T060000Z
 END:VALARM
 END:VEVENT

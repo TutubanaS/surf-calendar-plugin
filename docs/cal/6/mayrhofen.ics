@@ -8,48 +8,55 @@ X-WR-TIMEZONE:Europe/Vienna
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-42ce14bf676d7fb0@surf-windows
-DTSTAMP:20261218T030000Z
-DTSTART:20261221T130000Z
+UID:from6-289bd98ff6610930@surf-windows
+DTSTAMP:20261218T120000Z
+DTSTART:20261221T110000Z
 DTEND:20261221T150000Z
-SUMMARY:🤏 Mayrhofen 6/10 · 13 cm new snow · snowing · -2°C
-DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nMon 14:00       6     13 cm   
- snowing         -2°C    6 km/h (g25)\nMon 15:00       6     13 cm   snowi
- ng         -2°C    6 km/h (g25)\n\nWeather at 1880 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Penken park and the Harakiri run.\nGenerated 2026-12-18 03:00 UTC f
- rom Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calenda
- r-plugin/#spot=mayrhofen
+SUMMARY:👍 Mayrhofen 6.5/10 · 11 cm new snow · snowing · -3°C
+DESCRIPTION:Best 6.5/10 at 12:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nMon 12:00     6.5     11 
+ cm   snowing         -3°C    5 km/h (g31)\nMon 13:00     6.5     11 cm   
+ snowing         -2°C    5 km/h (g30)\nMon 14:00     6.5     12 cm   snowi
+ ng         -2°C    5 km/h (g24)\nMon 15:00     6.5     12 cm   snowing   
+       -3°C    6 km/h (g24)\n\nWeather at 1880 m. Snow depth and new snow 
+ are the weather model's numbers\, not the resort's own snow report.\nNotes
+ : Penken park and the Harakiri run.\nGenerated 2026-12-18 12:00 UTC from O
+ pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
+ gin/#spot=mayrhofen
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mayrhofen
 LOCATION:Mayrhofen
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Mayrhofen 6/10 · 13 cm new snow · snowing · -2°C
+DESCRIPTION:👍 Mayrhofen 6.5/10 · 11 cm new snow · snowing · -3°C
 TRIGGER;VALUE=DATE-TIME:20261221T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-0b8995c2739cf5cc@surf-windows
-DTSTAMP:20261218T030000Z
+DTSTAMP:20261218T120000Z
 DTSTART:20261222T080000Z
-DTEND:20261222T100000Z
-SUMMARY:👍 Mayrhofen 7/10 · 5 cm new snow · sunny · -5°C
-DESCRIPTION:Best 7/10 at 10:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 09:00       6      6 cm   
- partly sunny    -5°C    1 km/h (g15)\nTue 10:00       7      5 cm   sunny
-            -5°C    1 km/h (g15)\n\nWeather at 1880 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Penken park and the Harakiri run.\nGenerated 2026-12-18 03:00 UTC f
- rom Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calenda
- r-plugin/#spot=mayrhofen
+DTEND:20261222T150000Z
+SUMMARY:👍 Mayrhofen 7.5/10 · 5 cm new snow · sunny · -5°C
+DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nTue 09:00     7.5      5 cm 
+   sunny           -5°C    7 km/h (g19)\nTue 10:00     6.5      4 cm   sun
+ ny           -4°C    7 km/h (g19)\nTue 11:00     6.5      3 cm   sunny   
+         -4°C    6 km/h (g12)\nTue 12:00     6.5      2 cm   sunny        
+    -3°C    5 km/h (g12)\nTue 13:00       6      2 cm   sunny           -3
+ °C    4 km/h (g12)\nTue 14:00       6      2 cm   sunny           -3°C  
+   2 km/h (g13)\nTue 15:00       6      1 cm   sunny           -3°C    3 k
+ m/h (g13)\n\nWeather at 1880 m. Snow depth and new snow are the weather mo
+ del's numbers\, not the resort's own snow report.\nNotes: Penken park and 
+ the Harakiri run.\nGenerated 2026-12-18 12:00 UTC from Open-Meteo.\n\nFull
+  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mayrhofe
+ n
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mayrhofen
 LOCATION:Mayrhofen
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Mayrhofen 7/10 · 5 cm new snow · sunny · -5°C
+DESCRIPTION:👍 Mayrhofen 7.5/10 · 5 cm new snow · sunny · -5°C
 TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT

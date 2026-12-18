@@ -7,4 +7,33 @@ X-WR-CALNAME:Ski: Saalbach-Hinterglemm
 X-WR-TIMEZONE:Europe/Vienna
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:dd3c5f2ece7c1d5c@surf-windows
+DTSTAMP:20261218T120000Z
+DTSTART:20261221T090000Z
+DTEND:20261221T150000Z
+SUMMARY:🤏 Saalbach-Hinterglemm 5/10 · 10 cm new snow · snowing · -2°
+ C
+DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nMon 10:00       5     10 cm
+    snowing         -2°C    5 km/h (g27)\nMon 11:00       5     11 cm   sn
+ owing         -2°C    4 km/h (g28)\nMon 12:00       5     12 cm   snowing
+          -2°C    3 km/h (g29)\nMon 13:00       5     12 cm   snowing     
+     -2°C    3 km/h (g32)\nMon 14:00       5     13 cm   snowing         -
+ 2°C    3 km/h (g32)\nMon 15:00       5     13 cm   snowing         -2°C 
+    3 km/h (g32)\n\nWeather at 1730 m. Snow depth and new snow are the weat
+ her model's numbers\, not the resort's own snow report.\nNotes: Huge circu
+ it of mostly cruising runs.\nGenerated 2026-12-18 12:00 UTC from Open-Mete
+ o.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spo
+ t=saalbach
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saalbach
+LOCATION:Saalbach-Hinterglemm
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Saalbach-Hinterglemm 5/10 · 10 cm new snow · snowing · 
+ -2°C
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

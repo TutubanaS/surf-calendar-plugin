@@ -9,21 +9,21 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-91aa80847c02c704@surf-windows
-DTSTAMP:20261218T030000Z
+DTSTAMP:20261218T120000Z
 DTSTART:20261220T080000Z
 DTEND:20261220T150000Z
-SUMMARY:👍 Avoriaz 7.5/10 · 31 cm new snow · cloudy · -3°C
-DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nSun 09:00     7.5     31 
- cm   cloudy          -3°C    7 km/h (g31)\nSun 10:00     7.5     29 cm   
- snowing         -3°C    6 km/h (g34)\nSun 11:00     7.5     26 cm   snowi
- ng         -4°C    7 km/h (g21)\nSun 12:00     7.5     24 cm   cloudy    
-       -3°C    8 km/h (g23)\nSun 13:00     7.5     23 cm   cloudy         
-  -3°C    7 km/h (g24)\nSun 14:00     7.5     23 cm   cloudy          -3°
- C    6 km/h (g26)\nSun 15:00     7.5     22 cm   cloudy          -3°C    
- 5 km/h (g24)\n\nWeather at 2240 m. Snow depth and new snow are the weather
+SUMMARY:👍 Avoriaz 7.8/10 · 24 cm new snow · partly sunny · -2°C
+DESCRIPTION:Best 7.8/10 at 12:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nSun 09:00     7.5     26 
+ cm   snowing         -4°C   14 km/h (g46)\nSun 10:00     7.5     25 cm   
+ snowing         -4°C   14 km/h (g42)\nSun 11:00     7.5     24 cm   cloud
+ y          -3°C   13 km/h (g39)\nSun 12:00     7.8     24 cm   partly sun
+ ny    -2°C   15 km/h (g41)\nSun 13:00     7.5     23 cm   cloudy         
+  -2°C   15 km/h (g41)\nSun 14:00     7.5     22 cm   cloudy          -2°
+ C   11 km/h (g40)\nSun 15:00     7.5     21 cm   snowing         -3°C   1
+ 2 km/h (g52)\n\nWeather at 2240 m. Snow depth and new snow are the weather
   model's numbers\, not the resort's own snow report.\nNotes: Car-free vill
- age in the Portes du Soleil.\nGenerated 2026-12-18 03:00 UTC from Open-Met
+ age in the Portes du Soleil.\nGenerated 2026-12-18 12:00 UTC from Open-Met
  eo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#sp
  ot=avoriaz
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=avoriaz
@@ -31,34 +31,60 @@ LOCATION:Avoriaz
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Avoriaz 7.5/10 · 31 cm new snow · cloudy · -3°C
+DESCRIPTION:👍 Avoriaz 7.8/10 · 24 cm new snow · partly sunny · -2°C
 TRIGGER;VALUE=DATE-TIME:20261220T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-acc5c06a6dfcaa27@surf-windows
-DTSTAMP:20261218T030000Z
-DTSTART:20261222T100000Z
-DTEND:20261222T150000Z
-SUMMARY:👍 Avoriaz 6.5/10 · 10 cm new snow · snowing · -6°C
-DESCRIPTION:Best 6.5/10 at 11:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nTue 11:00     6.5     10 cm 
-   snowing         -6°C    4 km/h (g20)\nTue 12:00     6.5     12 cm   sno
- wing         -6°C    5 km/h (g20)\nTue 13:00     6.5     14 cm   snowing 
-         -6°C    7 km/h (g20)\nTue 14:00     6.5     15 cm   snowing      
-    -6°C    8 km/h (g30)\nTue 15:00     6.5     15 cm   snowing         -6
- °C    8 km/h (g30)\n\nWeather at 2240 m. Snow depth and new snow are the 
- weather model's numbers\, not the resort's own snow report.\nNotes: Car-fr
- ee village in the Portes du Soleil.\nGenerated 2026-12-18 03:00 UTC from O
- pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
- gin/#spot=avoriaz
+UID:from6-bd2e05bfcf447300@surf-windows
+DTSTAMP:20261218T120000Z
+DTSTART:20261221T080000Z
+DTEND:20261221T150000Z
+SUMMARY:👍 Avoriaz 6.5/10 · 12 cm new snow · snowing · -6°C
+DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nMon 09:00     6.5     12 
+ cm   snowing         -6°C    6 km/h (g20)\nMon 10:00     6.5     13 cm   
+ snowing         -6°C    5 km/h (g18)\nMon 11:00     6.5     14 cm   snowi
+ ng         -6°C    4 km/h (g17)\nMon 12:00     6.5     14 cm   snowing   
+       -6°C    6 km/h (g17)\nMon 13:00     6.5     14 cm   snowing        
+  -6°C    6 km/h (g19)\nMon 14:00     6.5     15 cm   snowing         -6°
+ C    6 km/h (g9)\nMon 15:00     6.5     15 cm   snowing         -6°C    5
+  km/h (g9)\n\nWeather at 2240 m. Snow depth and new snow are the weather m
+ odel's numbers\, not the resort's own snow report.\nNotes: Car-free villag
+ e in the Portes du Soleil.\nGenerated 2026-12-18 12:00 UTC from Open-Meteo
+ .\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot
+ =avoriaz
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=avoriaz
 LOCATION:Avoriaz
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Avoriaz 6.5/10 · 10 cm new snow · snowing · -6°C
-TRIGGER;VALUE=DATE-TIME:20261222T050000Z
+DESCRIPTION:👍 Avoriaz 6.5/10 · 12 cm new snow · snowing · -6°C
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-3d84c6088749cc97@surf-windows
+DTSTAMP:20261218T120000Z
+DTSTART:20261224T080000Z
+DTEND:20261224T110000Z
+SUMMARY:🤏 Avoriaz 6/10 · 109 cm of snow · sunny · -8°C
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nThu 09:00       6      0 cm   
+ sunny           -8°C    9 km/h (g60)\nThu 10:00       6      0 cm   sunny
+            -7°C    9 km/h (g60)\nThu 11:00       6      0 cm   sunny     
+       -6°C    8 km/h (g58)\n\nWeather at 2240 m. Snow depth and new snow 
+ are the weather model's numbers\, not the resort's own snow report.\nNotes
+ : Car-free village in the Portes du Soleil.\nGenerated 2026-12-18 12:00 UT
+ C from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cale
+ ndar-plugin/#spot=avoriaz
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=avoriaz
+LOCATION:Avoriaz
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Avoriaz 6/10 · 109 cm of snow · sunny · -8°C
+TRIGGER;VALUE=DATE-TIME:20261224T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

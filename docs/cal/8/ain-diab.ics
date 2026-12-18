@@ -9,20 +9,20 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-333f3af1b02b4e4d@surf-windows
-DTSTAMP:20261218T090000Z
+DTSTAMP:20261218T120000Z
 DTSTART:20261218T070000Z
 DTEND:20261218T130000Z
 SUMMARY:🔥 Casablanca (Aïn Diab) 8.5/10 · 2.2m 12s NW · 5kn SSW
 DESCRIPTION:Best 8.5/10 at 07:00. Forecast confidence: high. 5 wave models 
  say 2.1 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  w
  ind\nFri 07:00     8.5   2.2m 12.3s  NW   2.3m           5kn (g11) SSW cro
- ss\nFri 08:00     8.5   2.2m 12.3s  NW   2.2m           5kn (g10) SSW glas
- sy\nFri 09:00     8.5   2.2m 12.3s  NW   2.2m           5kn (g11) SSW cros
- s\nFri 10:00     8.5   2.2m 12.4s  NW   2.2m           6kn (g13)   S cross
- \nFri 11:00     8.5   2.2m 12.4s  NW   2.2m           6kn (g13) SSW cross\
- nFri 12:00     8.5   2.2m 12.5s  NW   2.2m           6kn (g14) WSW cross\n
- \nGenerated 2026-12-18 09:00 UTC from Open-Meteo.\n\nFull forecast: https:
- //tutubanas.github.io/surf-calendar-plugin/#spot=ain-diab
+ ss\nFri 08:00     8.5   2.2m 12.3s  NW   2.2m           5kn (g11) SSW cros
+ s\nFri 09:00     8.5   2.2m 12.3s  NW   2.2m           6kn (g11) SSW cross
+ \nFri 10:00     8.5   2.2m 12.4s  NW   2.2m           6kn (g13) SSW cross\
+ nFri 11:00     8.5   2.2m 12.4s  NW   2.2m           5kn (g13) SSW cross\n
+ Fri 12:00     8.5   2.2m 12.5s  NW   2.2m           6kn (g13) WSW cross\n\
+ nGenerated 2026-12-18 12:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ /tutubanas.github.io/surf-calendar-plugin/#spot=ain-diab
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ain-diab
 LOCATION:Casablanca (Aïn Diab)
 TRANSP:TRANSPARENT
@@ -33,25 +33,46 @@ TRIGGER;VALUE=DATE-TIME:20261218T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:from8-854e07abcda5f8b0@surf-windows
+DTSTAMP:20261218T120000Z
+DTSTART:20261218T140000Z
+DTEND:20261218T160000Z
+SUMMARY:🔥 Casablanca (Aïn Diab) 8.5/10 · 2.1m 12s NW · 7kn WSW
+DESCRIPTION:Best 8.5/10 at 14:00. Forecast confidence: high. 5 wave models 
+ say 2.1 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nFri 14:00     8.5   2.1m 12.5s  NW   2.2m           7kn (g15) WSW cro
+ ss\nFri 15:00     8.5   2.1m 12.4s  NW   2.2m           6kn (g15)  SW cros
+ s\n\nGenerated 2026-12-18 12:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://tutubanas.github.io/surf-calendar-plugin/#spot=ain-diab
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ain-diab
+LOCATION:Casablanca (Aïn Diab)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Casablanca (Aïn Diab) 8.5/10 · 2.1m 12s NW · 7kn WSW
+TRIGGER;VALUE=DATE-TIME:20261218T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from8-76621a6de42fbdce@surf-windows
-DTSTAMP:20261218T090000Z
+DTSTAMP:20261218T120000Z
 DTSTART:20261222T080000Z
 DTEND:20261222T180000Z
 SUMMARY:🔥 Casablanca (Aïn Diab) 9.5/10 · 2.1m 13s NW · 3kn SSE
 DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: low. 4 wave models s
  ay 2.0 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 08:00     9.5   2.1m 12.8s  NW   2.1m           3kn (g6) SSE glass
- y\nTue 09:00     9.5   2.1m 12.7s  NW   2.1m           2kn (g6) SSE glassy
- \nTue 10:00     9.5   2.0m 12.6s  NW   2.0m           2kn (g6)  SE glassy\
- nTue 11:00     8.5   2.0m 12.6s  NW   1.9m           1kn (g6)   E glassy\n
- Tue 12:00     8.5   1.9m 12.5s  NW   1.9m           2kn (g6)  NE glassy\nT
- ue 13:00       8   1.9m 12.4s  NW   1.9m           3kn (g13) NNE glassy\nT
- ue 14:00       8   1.9m 12.3s  NW   1.8m           5kn (g13) NNE glassy\nT
- ue 15:00       8   1.8m 12.1s  NW   1.8m           6kn (g13) NNE onshore\n
- Tue 16:00       8   1.8m 12.0s  NW   1.7m           5kn (g11) NNE onshore\
- nTue 17:00     8.5   1.7m 11.9s  NW   1.7m           4kn (g11)  NE glassy\
- n\nGenerated 2026-12-18 09:00 UTC from Open-Meteo.\n\nFull forecast: https
- ://tutubanas.github.io/surf-calendar-plugin/#spot=ain-diab
+ nd\nTue 08:00     9.5   2.1m 12.8s  NW   2.1m           3kn (g4) SSE glass
+ y\nTue 09:00     9.5   2.1m 12.7s  NW   2.1m           2kn (g4) SSE glassy
+ \nTue 10:00     9.5   2.0m 12.6s  NW   2.0m           1kn (g6)  SE glassy\
+ nTue 11:00       8   2.0m 12.6s  NW   1.9m           1kn (g6)   N glassy\n
+ Tue 12:00       8   1.9m 12.5s  NW   1.9m           2kn (g6)   N glassy\nT
+ ue 13:00       8   1.9m 12.4s  NW   1.9m           3kn (g10)   N glassy\nT
+ ue 14:00       8   1.9m 12.3s  NW   1.8m           4kn (g10) NNE glassy\nT
+ ue 15:00       8   1.8m 12.1s  NW   1.8m           4kn (g10) NNE glassy\nT
+ ue 16:00       8   1.8m 12.0s  NW   1.7m           4kn (g6) NNE glassy\nTu
+ e 17:00       8   1.7m 11.9s  NW   1.7m           3kn (g6) NNE glassy\n\nG
+ enerated 2026-12-18 12:00 UTC from Open-Meteo.\n\nFull forecast: https://t
+ utubanas.github.io/surf-calendar-plugin/#spot=ain-diab
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ain-diab
 LOCATION:Casablanca (Aïn Diab)
 TRANSP:TRANSPARENT
@@ -63,7 +84,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-63a9008fb4b4df9d@surf-windows
-DTSTAMP:20261218T090000Z
+DTSTAMP:20261218T120000Z
 DTSTART:20261223T080000Z
 DTEND:20261223T110000Z
 SUMMARY:🔥 Casablanca (Aïn Diab) 8/10 · 1.6m 11s NW · 3kn SSE
@@ -72,7 +93,7 @@ DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 4 wave models say
  \nWed 08:00       8   1.6m 10.8s  NW   1.5m           3kn (g6) SSE glassy\
  nWed 09:00       8   1.6m 10.6s  NW   1.5m           3kn (g6) SSE glassy\n
  Wed 10:00       8   1.6m 10.3s  NW   1.4m           1kn (g6) SSE glassy\n\
- nGenerated 2026-12-18 09:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ nGenerated 2026-12-18 12:00 UTC from Open-Meteo.\n\nFull forecast: https:/
  /tutubanas.github.io/surf-calendar-plugin/#spot=ain-diab
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ain-diab
 LOCATION:Casablanca (Aïn Diab)
@@ -85,7 +106,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-e8152c8f2d66a11c@surf-windows
-DTSTAMP:20261218T090000Z
+DTSTAMP:20261218T120000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T180000Z
 SUMMARY:🔥 Casablanca (Aïn Diab) 10/10 · 1.6m 15s NW · 3kn SSE
@@ -101,7 +122,7 @@ DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 3 wave models sa
   15:00       8   1.4m 14.2s  NW   1.4m           2kn (g10) NNW glassy\nFri
   16:00       8   1.4m 14.2s  NW   1.4m           2kn (g11) NNW glassy\nFri
   17:00       8   1.4m 14.1s  NW   1.4m           2kn (g12)  NW glassy\n\nG
- enerated 2026-12-18 09:00 UTC from Open-Meteo.\n\nFull forecast: https://t
+ enerated 2026-12-18 12:00 UTC from Open-Meteo.\n\nFull forecast: https://t
  utubanas.github.io/surf-calendar-plugin/#spot=ain-diab
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ain-diab
 LOCATION:Casablanca (Aïn Diab)
