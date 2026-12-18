@@ -126,8 +126,8 @@ class QuotaExhausted(Exception):
 PER_MINUTE = 300        # weighted calls a minute this bot paces itself to: half the limit, the rest is for the neighbours
 MIN_GAP_S = 0.9         # between request starts, whatever their weight: about 65 a minute
 WAIT_BUDGET_S = 480     # wall-clock time one run may stand still for rate limits and errors, both sides together
-RUN_BUDGET_S = 1500     # no request starts later than this after the first one: the job publishes what it has by then
-TIMEOUT_S = 30          # for one request to answer
+RUN_BUDGET_S = 2400     # no request starts later than this after the first one: the job publishes what it has by then
+TIMEOUT_S = 10          # for one request to answer: on a bad address one in four never does, and the wait is the run's time
 LOW_WATER = 10          # weighted calls left in the minute under which the run waits for the next one by itself
 
 
@@ -437,18 +437,19 @@ def marine_key(spot: dict, days: int) -> dict:
             "forecast_days": days, "past_days": PAST_DAYS}
 
 
-def read_marine(cache: Path, spot: dict, days: int, now: datetime, max_hours: float) -> dict | None:
+def read_marine(cache: Path, spot: dict, days: int, now: datetime, max_hours: float, short: bool = False) -> dict | None:
     """A spot's kept wave block ("marine"), tide block ("tide", None when that call had failed) and the time
     they were fetched ("fetched") from the cache directory, or None when they have to be fetched:
     no file, a file that cannot be read, one made for other coordinates, models, fields or days, one that is
-    `max_hours` old or older, and one whose hours no longer reach from the first to the last day wanted."""
+    `max_hours` old or older, and one whose hours no longer reach from the first to the last day wanted
+    (with `short`, to the day before the last: a copy from before midnight, for a spot whose turn is the next run)."""
     try:
         kept = json.loads((cache / f"{spot['id']}.json").read_text(encoding="utf-8"))
         if kept["key"] != marine_key(spot, days) or not 0 <= now.timestamp() - kept["fetched"] < max_hours * 3600:
             return None
         times = kept["marine"]["hourly"]["time"]
         first = (now - timedelta(days=PAST_DAYS)).strftime("%Y-%m-%dT00:00")
-        last = (now + timedelta(days=days - 1)).strftime("%Y-%m-%dT23:00")
+        last = (now + timedelta(days=days - (2 if short else 1))).strftime("%Y-%m-%dT23:00")
         if not times or times[0] > first or times[-1] < last:
             return None
         tide = kept.get("tide")
@@ -483,12 +484,35 @@ def fetch_tide(spot: dict, days: int) -> dict | None:
         return None
 
 
+def sea_turns(spots: list[dict], cache: Path, days: int, now: datetime, marine_hours: float, share: float) -> set[str]:
+    """The ids of the spots whose sea waits for the next run, so that no run fetches every spot's sea at once.
+
+    A run asks for the sea of at most `share` of the spots. First come the ones that have no copy to go on
+    with (none, one for other models or days, one twice `marine_hours` old); then, oldest copy first, the
+    ones whose copy is `marine_hours` old or ends a day short since midnight. The rest go on with their copy."""
+    must, old = 0, []
+    for place, spot in enumerate(spots):
+        if read_marine(cache, spot, days, now, marine_hours):
+            continue
+        kept = read_marine(cache, spot, days, now, 2 * marine_hours, short=True)
+        if kept:
+            old.append((kept["fetched"], place, spot["id"]))
+        else:
+            must += 1
+    room = max(0, math.ceil(share * len(spots)) - must)
+    return {sid for _, _, sid in sorted(old)[room:]}
+
+
 def fetch_spot(spot: dict, days: int, cache: Path | None = None, now: datetime | None = None,
-               marine_hours: float = 6) -> list[Hour]:
+               marine_hours: float = 6, wait: bool = False) -> list[Hour]:
     """One spot's hours. The sea (wave models, tide, water temperature) is asked for again only when the copy
     in `cache` is `marine_hours` old: the wave models run two to four times a day. The wind and the weather
-    are asked for every time. Without a cache directory everything is fetched."""
-    kept = read_marine(cache, spot, days, now, marine_hours) if cache and now else None
+    are asked for every time. Without a cache directory everything is fetched. With `wait` the sea is another
+    run's turn (see sea_turns) and the copy does until it is twice that old, even if it ends a day short."""
+    if cache and now:
+        kept = read_marine(cache, spot, days, now, marine_hours * (2 if wait else 1), short=wait)
+    else:
+        kept = None
     if kept:
         marine, tide = kept["marine"], kept.get("tide")
         if tide is None:            # it failed last time: one more try, and the copy keeps its age
@@ -1484,7 +1508,8 @@ def run(cfg: dict, now: datetime, fetch=fetch_spot, out_dir: Path = ROOT, marine
     """Fetch every spot, write all outputs, return the windows of the main calendar feed.
 
     `marine_cache` is a directory that keeps each spot's wave and tide data between runs (see fetch_spot);
-    without one everything is fetched every time."""
+    without one everything is fetched every time. With one, a run fetches the sea of at most `marine_share`
+    of the spots (see sea_turns)."""
     hist_path = out_dir / "data" / "windows.json"
     old = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else []
     global ACTIVE_MODELS
@@ -1498,7 +1523,12 @@ def run(cfg: dict, now: datetime, fetch=fetch_spot, out_dir: Path = ROOT, marine
     data_path = out_dir / "docs" / "data.js"
     previous = _read_previous(data_path, "window.SURF=")
     if marine_cache is not None:
-        fetch = functools.partial(fetch, cache=Path(marine_cache), now=now, marine_hours=cfg.get("marine_hours", 6))
+        sea_hours, with_cache = cfg.get("marine_hours", 6), fetch
+        waiting = sea_turns(spots, Path(marine_cache), cfg["forecast_days"], now, sea_hours, cfg.get("marine_share", 1))
+
+        def fetch(spot: dict, days: int) -> list[Hour]:
+            return with_cache(spot, days, cache=Path(marine_cache), now=now, marine_hours=sea_hours,
+                              wait=spot["id"] in waiting)
     requests_before = NET.requests
     # once the API quota is gone, the spots not yet asked are skipped: so the owner's spots go first, then the
     # ones that have waited longest

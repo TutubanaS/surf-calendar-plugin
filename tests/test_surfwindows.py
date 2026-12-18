@@ -968,7 +968,8 @@ def test_a_tide_that_failed_is_asked_for_again_and_the_waves_are_kept(tmp_path, 
 
 
 def test_a_run_with_a_marine_cache_fetches_the_sea_every_six_hours(tmp_path, sea):
-    cfg = dict(CFG, spots=[SCHEV, SPOTS["zandvoort"], SPOTS["mareta"]], forecast_days=3, past_days=1, fetch_workers=1)
+    cfg = dict(CFG, spots=[SCHEV, SPOTS["zandvoort"], SPOTS["mareta"]], forecast_days=3, past_days=1, fetch_workers=1,
+               marine_share=1)
     assert CFG["marine_hours"] == 6
     now = datetime(2026, 12, 16, 9, tzinfo=UTC)
     (tmp_path / "plain").mkdir()
@@ -994,6 +995,60 @@ def test_a_run_with_a_marine_cache_fetches_the_sea_every_six_hours(tmp_path, sea
     sw.run(cfg, now + timedelta(hours=9), out_dir=tmp_path / "plain")
     for name in ("docs/data.js", "docs/cal/mareta.ics", "docs/cal/6/zandvoort.ics", "docs/today.json"):     # (the main feed has a memory)
         assert (tmp_path / "kept" / name).read_bytes() == (tmp_path / "plain" / name).read_bytes(), name
+
+
+def test_a_run_fetches_the_sea_of_half_the_spots_and_the_other_half_the_next_time(tmp_path, sea):
+    """The bot's runs did not finish: on a runner whose address Open-Meteo answers badly a quarter of the
+    requests time out, and a run that asked every spot for its sea (778 requests) got through 60 of 143 spots
+    (17 and 18 December 2026). Every run is now the same size: everybody's weather, and the sea in turns."""
+    assert CFG["marine_share"] == 0.5 and CFG["marine_hours"] == 6
+    ids = ["scheveningen", "zandvoort", "mareta", "ribeira-dilhas"]
+    cfg = dict(CFG, spots=[SPOTS[i] for i in ids], forecast_days=3, past_days=1, fetch_workers=1)
+    start = datetime(2026, 12, 16, 9, tzinfo=UTC)
+    cache, out = tmp_path / "cache", tmp_path / "out"
+    out.mkdir()
+
+    def run(hours):
+        """The ids whose sea a run `hours` after the first one fetched, and how many requests it made."""
+        now = start + timedelta(hours=hours)
+        sea.clear()
+        sea.serve(now.replace(hour=0))
+        sw.run(cfg, now, out_dir=out, marine_cache=cache)
+        assert sea.count("weather") == 4 and sea.count("waves") == 3 * sea.count("tide")
+        return [i for i in ids if json.loads((cache / f"{i}.json").read_text(encoding="utf-8"))["fetched"] == now.timestamp()]
+
+    def last_hour(spot_id):
+        entry = next(s for s in sw._read_previous(out / "docs" / "data.js", "window.SURF=").values() if s["id"] == spot_id)
+        return datetime.fromtimestamp(entry["t0"], UTC) + timedelta(hours=entry["off"][-1] if "off" in entry else len(entry["score"]) - 1)
+
+    assert run(0) == ids                        # nothing kept yet: everybody
+    assert run(3) == []
+    assert run(6) == ids[:2]                    # all four are six hours old: half now,
+    assert run(9) == ids[2:]                    # the other half three hours later, at nine hours
+    assert run(12) == ids[:2] and run(15) == ids[2:]        # and from then on each every six hours (15 h is midnight)
+    # past midnight every copy ends a day short. The older half was fetched; the other goes on with its copy
+    # and is a day short at the far end until its turn, three hours later
+    assert last_hour("mareta") == datetime(2026, 12, 19, 23, tzinfo=UTC)
+    assert last_hour("scheveningen") == datetime(2026, 12, 18, 23, tzinfo=UTC)
+    assert run(18) == ids[:2] and last_hour("scheveningen") == datetime(2026, 12, 19, 23, tzinfo=UTC)
+    assert run(21) == ids[2:]
+    assert run(24) == ids[:2]                   # 09:00 on the 17th
+    # runs that did not happen: a copy twice marine_hours old does not wait, whatever the share
+    assert run(24 + 12) == ids
+
+
+def test_past_midnight_a_waiting_spot_goes_on_with_a_copy_that_ends_a_day_short(tmp_path, sea):
+    late = datetime(2026, 12, 16, 22, tzinfo=UTC)
+    sw.fetch_spot(SCHEV, 3, cache=tmp_path, now=late)
+    sea.clear()
+    sea.serve(datetime(2026, 12, 17, tzinfo=UTC))
+    hours = sw.fetch_spot(SCHEV, 3, cache=tmp_path, now=late + timedelta(hours=3), wait=True)
+    assert sea == ["weather"] and hours[-1].time == datetime(2026, 12, 18, 23, tzinfo=UTC)
+    # its turn, or a copy twice marine_hours old: the sea is fetched and the last day is back
+    sea.clear()
+    assert sw.fetch_spot(SCHEV, 3, cache=tmp_path, now=late + timedelta(hours=12), wait=True)[-1].time \
+        == datetime(2026, 12, 19, 23, tzinfo=UTC)
+    assert sorted(sea) == ["tide"] + ["waves"] * 3 + ["weather"]
 
 
 def test_the_places_that_waited_longest_are_fetched_first(tmp_path):
