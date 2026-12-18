@@ -15,8 +15,8 @@ DTEND:20261221T100000Z
 SUMMARY:🔥 El Palmar 9/10 · 1.6m 15s W · 5kn NNW
 DESCRIPTION:Best 9/10 at 09:00. Forecast confidence: medium. 5 wave models 
  say 1.4 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 09:00       9   1.6m 14.8s   W   1.5m           5kn (g12) NNW cro
- ss\nMon 10:00     8.3   1.5m 14.8s WSW   1.4m           7kn (g12)  NW cros
+ ind\nMon 09:00       9   1.6m 14.8s   W   1.5m           5kn (g9) NNW glas
+ sy\nMon 10:00     8.3   1.5m 14.8s WSW   1.4m           7kn (g11)  NW cros
  s\n\nCheck the webcam before you go: https://www.escueladesurf9pies.com/en
  /webcam-el-palmar\nNotes: Sits in the swell shadow of Cape St Vincent\; a 
  strong east wind (levante) spoils it.\nGenerated 2026-12-18 21:00 UTC from
@@ -28,6 +28,30 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 El Palmar 9/10 · 1.6m 15s W · 5kn NNW
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-41a754529a3fe861@surf-windows
+DTSTAMP:20261218T210000Z
+DTSTART:20261221T130000Z
+DTEND:20261221T150000Z
+SUMMARY:👍 El Palmar 7.5/10 · 1.4m 14s WSW · 12kn NW
+DESCRIPTION:Best 7.5/10 at 15:00. Forecast confidence: medium. 5 wave model
+ s say 1.3 to 1.6 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nMon 14:00     6.6   1.4m 14.3s WSW   1.4m          13kn (g23)  NW c
+ ross\nMon 15:00     7.5   1.4m 14.3s WSW   1.3m          12kn (g23)  NW cr
+ oss\n\nCheck the webcam before you go: https://www.escueladesurf9pies.com/
+ en/webcam-el-palmar\nNotes: Sits in the swell shadow of Cape St Vincent\; 
+ a strong east wind (levante) spoils it.\nGenerated 2026-12-18 21:00 UTC fr
+ om Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar
+ -plugin/#spot=el-palmar
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=el-palmar
+LOCATION:El Palmar
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 El Palmar 7.5/10 · 1.4m 14s WSW · 12kn NW
 TRIGGER;VALUE=DATE-TIME:20261221T050000Z
 END:VALARM
 END:VEVENT

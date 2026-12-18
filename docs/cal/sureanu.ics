@@ -8,31 +8,6 @@ X-WR-TIMEZONE:Europe/Bucharest
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:be25dd1742353dfc@surf-windows
-DTSTAMP:20261218T210000Z
-DTSTART:20261223T100000Z
-DTEND:20261223T140000Z
-SUMMARY:🤏 Șureanu 5/10 · 10 cm of snow · sunny · -0°C
-DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nWed 12:00       5      0 cm   
- sunny           -0°C    1 km/h (g10)\nWed 13:00       5      0 cm   sunny
-             0°C    1 km/h (g10)\nWed 14:00       5      0 cm   sunny     
-        0°C    2 km/h (g9)\nWed 15:00       5      0 cm   sunny           
- -0°C    2 km/h (g8)\n\nWeather at 1890 m. Snow depth and new snow are the
-  weather model's numbers\, not the resort's own snow report.\nNotes: High 
- and remote: long season\, mostly red runs\, only three lifts.\nGenerated 2
- 026-12-18 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.g
- ithub.io/surf-calendar-plugin/#spot=sureanu
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sureanu
-LOCATION:Șureanu
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Șureanu 5/10 · 10 cm of snow · sunny · -0°C
-TRIGGER;VALUE=DATE-TIME:20261223T040000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:2a702332a0e28c4b@surf-windows
 DTSTAMP:20261218T210000Z
 DTSTART:20261224T070000Z

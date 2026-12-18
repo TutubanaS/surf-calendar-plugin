@@ -16,8 +16,8 @@ SUMMARY:🤏 Zermatt 5.8/10 · 20 cm new snow · cloudy · -10°C
 DESCRIPTION:Best 5.8/10 at 09:00. Forecast confidence: high.\n\nHour (local
  )  score  new snow  sky           temp   wind\nSun 09:00     5.8     20 cm
     cloudy         -10°C   24 km/h (g38)\nSun 10:00     5.8     20 cm   sn
- owing        -10°C   27 km/h (g41)\nSun 11:00     5.8     19 cm   snowing
-         -10°C   24 km/h (g41)\nSun 12:00     5.8     19 cm   snowing     
+ owing        -10°C   27 km/h (g41)\nSun 11:00     5.8     20 cm   snowing
+         -10°C   24 km/h (g41)\nSun 12:00     5.8     20 cm   snowing     
      -9°C   22 km/h (g37)\n\nWeather at 3120 m. Snow depth and new snow ar
  e the weather model's numbers\, not the resort's own snow report.\nNotes: 
  Under the Matterhorn\, glacier skiing up to 3\,883 m.\nGenerated 2026-12-1
@@ -33,15 +33,66 @@ TRIGGER;VALUE=DATE-TIME:20261220T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:9f673d08a693ac44@surf-windows
+DTSTAMP:20261218T210000Z
+DTSTART:20261222T130000Z
+DTEND:20261222T150000Z
+SUMMARY:🤏 Zermatt 5/10 · 2 cm new snow · snowing · -12°C
+DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nTue 14:00       5      2 cm   
+ snowing        -12°C    4 km/h (g17)\nTue 15:00       5      3 cm   snowi
+ ng        -12°C    7 km/h (g17)\n\nWeather at 3120 m. Snow depth and new 
+ snow are the weather model's numbers\, not the resort's own snow report.\n
+ Notes: Under the Matterhorn\, glacier skiing up to 3\,883 m.\nGenerated 20
+ 26-12-18 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.gi
+ thub.io/surf-calendar-plugin/#spot=zermatt
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zermatt
+LOCATION:Zermatt
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Zermatt 5/10 · 2 cm new snow · snowing · -12°C
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:60b52777bfde7371@surf-windows
+DTSTAMP:20261218T210000Z
+DTSTART:20261223T080000Z
+DTEND:20261223T150000Z
+SUMMARY:🤏 Zermatt 6/10 · 6 cm new snow · snowing · -10°C
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nWed 09:00       6      6 cm   
+ snowing        -10°C   10 km/h (g45)\nWed 10:00       6      6 cm   snowi
+ ng        -10°C   11 km/h (g45)\nWed 11:00       6      6 cm   snowing   
+      -10°C   11 km/h (g50)\nWed 12:00       6      6 cm   snowing        
+  -9°C   10 km/h (g50)\nWed 13:00       6      7 cm   snowing         -9°
+ C   10 km/h (g50)\nWed 14:00       6      6 cm   snowing         -9°C    
+ 9 km/h (g34)\nWed 15:00       6      6 cm   snowing         -9°C    8 km/
+ h (g34)\n\nWeather at 3120 m. Snow depth and new snow are the weather mode
+ l's numbers\, not the resort's own snow report.\nNotes: Under the Matterho
+ rn\, glacier skiing up to 3\,883 m.\nGenerated 2026-12-18 21:00 UTC from O
+ pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
+ gin/#spot=zermatt
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zermatt
+LOCATION:Zermatt
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Zermatt 6/10 · 6 cm new snow · snowing · -10°C
+TRIGGER;VALUE=DATE-TIME:20261223T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:a7a056c97d00afec@surf-windows
 DTSTAMP:20261218T210000Z
 DTSTART:20261224T080000Z
 DTEND:20261224T130000Z
 SUMMARY:🤏 Zermatt 6/10 · 98 cm of snow · sunny · -8°C
 DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nThu 09:00       6      0 cm   
- sunny           -8°C   15 km/h (g60)\nThu 10:00     5.2      0 cm   sunny
-            -8°C   15 km/h (g60)\nThu 11:00     5.2      0 cm   sunny     
+ score  new snow  sky           temp   wind\nThu 09:00       6      1 cm   
+ sunny           -8°C   15 km/h (g60)\nThu 10:00     5.2      1 cm   sunny
+            -8°C   15 km/h (g60)\nThu 11:00     5.2      1 cm   sunny     
        -8°C   16 km/h (g68)\nThu 12:00     5.2      0 cm   sunny          
   -7°C   18 km/h (g68)\nThu 13:00     5.2      0 cm   sunny           -7°
  C   19 km/h (g68)\n\nWeather at 3120 m. Snow depth and new snow are the we

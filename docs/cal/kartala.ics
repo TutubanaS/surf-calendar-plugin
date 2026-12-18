@@ -7,29 +7,4 @@ X-WR-CALNAME:Ski: Kartala
 X-WR-TIMEZONE:Europe/Sofia
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:527052e82b195c80@surf-windows
-DTSTAMP:20261218T210000Z
-DTSTART:20261221T070000Z
-DTEND:20261221T110000Z
-SUMMARY:🤏 Kartala 5/10 · 19 cm of snow · sunny · -0°C
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nMon 09:00       5      0 cm
-    sunny           -0°C    3 km/h (g34)\nMon 10:00       5      0 cm   su
- nny            1°C    4 km/h (g37)\nMon 11:00       5      0 cm   sunny  
-           2°C    5 km/h (g39)\nMon 12:00       5      0 cm   sunny       
-      3°C    4 km/h (g39)\n\nWeather at 1980 m. Snow depth and new snow ar
- e the weather model's numbers\, not the resort's own snow report.\nNotes: 
- One gondola above Blagoevgrad and a 4.8 km run with 800 m of drop.\nGenera
- ted 2026-12-18 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuba
- nas.github.io/surf-calendar-plugin/#spot=kartala
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartala
-LOCATION:Kartala
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Kartala 5/10 · 19 cm of snow · sunny · -0°C
-TRIGGER;VALUE=DATE-TIME:20261221T040000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

@@ -11,29 +11,46 @@ BEGIN:VEVENT
 UID:cf446e7a1d23710b@surf-windows
 DTSTAMP:20261218T210000Z
 DTSTART:20261221T080000Z
-DTEND:20261221T180000Z
-SUMMARY:👍 Costa Nova 7/10 · 3.1m 13s NW · 5kn NW
+DTEND:20261221T130000Z
+SUMMARY:👍 Costa Nova 7/10 · 3.1m 13s NW · 4kn NW
 DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: medium. 4 wave models 
  say 2.5 to 3.6 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 08:00       7   3.1m 13.5s  NW   3.0m           5kn (g13)  NW ons
- hore\nMon 09:00     5.5   3.0m 13.5s  NW   2.9m           3kn (g10)  NW gl
- assy\nMon 10:00       5   3.0m 13.5s  NW   2.8m           3kn (g10)  NW gl
- assy\nMon 11:00       5   2.9m 13.5s  NW   2.8m           4kn (g12)  NW gl
- assy\nMon 12:00       5   2.8m 13.4s  NW   2.7m           5kn (g13)  NW gl
- assy\nMon 13:00       5   2.8m 13.3s  NW   2.6m           6kn (g13)  NW on
- shore\nMon 14:00       5   2.7m 13.2s  NW   2.5m           5kn (g14)  NW o
- nshore\nMon 15:00       6   2.6m 13.2s  NW   2.5m           4kn (g12)  NW 
- glassy\nMon 16:00     6.5   2.6m 12.9s  NW   2.5m           3kn (g11)   W 
- glassy\nMon 17:00     6.5   2.5m 12.6s  NW   2.4m           2kn (g7)   W g
- lassy\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/
- costa-nova/\nGenerated 2026-12-18 21:00 UTC from Open-Meteo.\n\nFull forec
- ast: https://tutubanas.github.io/surf-calendar-plugin/#spot=costa-nova
+ ind\nMon 08:00       7   3.1m 13.5s  NW   3.0m           4kn (g10)  NW gla
+ ssy\nMon 09:00     5.5   3.0m 13.5s  NW   2.9m           4kn (g8)  NW glas
+ sy\nMon 10:00       5   3.0m 13.5s  NW   2.8m           3kn (g8)  NW glass
+ y\nMon 11:00       5   2.9m 13.5s  NW   2.8m           4kn (g9) NNW glassy
+ \nMon 12:00       5   2.8m 13.4s  NW   2.7m           5kn (g10)  NW onshor
+ e\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/cost
+ a-nova/\nGenerated 2026-12-18 21:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://tutubanas.github.io/surf-calendar-plugin/#spot=costa-nova
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=costa-nova
 LOCATION:Costa Nova
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Costa Nova 7/10 · 3.1m 13s NW · 5kn NW
+DESCRIPTION:👍 Costa Nova 7/10 · 3.1m 13s NW · 4kn NW
+TRIGGER;VALUE=DATE-TIME:20261221T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a30e0ab851e76f25@surf-windows
+DTSTAMP:20261218T210000Z
+DTSTART:20261221T160000Z
+DTEND:20261221T180000Z
+SUMMARY:👍 Costa Nova 6.5/10 · 2.6m 13s NW · 4kn W
+DESCRIPTION:Best 6.5/10 at 16:00. Forecast confidence: medium. 4 wave model
+ s say 2.0 to 3.0 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nMon 16:00     6.5   2.6m 12.9s  NW   2.5m           4kn (g13)   W g
+ lassy\nMon 17:00     6.5   2.5m 12.6s  NW   2.4m           5kn (g10) WNW o
+ nshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams
+ /costa-nova/\nGenerated 2026-12-18 21:00 UTC from Open-Meteo.\n\nFull fore
+ cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=costa-nova
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=costa-nova
+LOCATION:Costa Nova
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Costa Nova 6.5/10 · 2.6m 13s NW · 4kn W
 TRIGGER;VALUE=DATE-TIME:20261221T060000Z
 END:VALARM
 END:VEVENT
@@ -42,11 +59,11 @@ UID:661d92d88edeafb3@surf-windows
 DTSTAMP:20261218T210000Z
 DTSTART:20261222T080000Z
 DTEND:20261222T100000Z
-SUMMARY:🤏 Costa Nova 5.5/10 · 2.4m 11s WNW · 10kn NW
+SUMMARY:🤏 Costa Nova 5.5/10 · 2.4m 11s WNW · 7kn NNW
 DESCRIPTION:Best 5.5/10 at 08:00. Forecast confidence: low. 3 wave models s
  ay 1.9 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 08:00     5.5   2.4m 10.7s WNW   2.0m          10kn (g21)  NW onsh
- ore\nTue 09:00     5.5   2.4m 10.7s WNW   2.0m          10kn (g21) NNW ons
+ nd\nTue 08:00     5.5   2.4m 10.7s WNW   2.0m           7kn (g20) NNW onsh
+ ore\nTue 09:00     5.5   2.4m 10.7s WNW   2.0m           7kn (g20) NNW ons
  hore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/c
  osta-nova/\nGenerated 2026-12-18 21:00 UTC from Open-Meteo.\n\nFull foreca
  st: https://tutubanas.github.io/surf-calendar-plugin/#spot=costa-nova
@@ -55,7 +72,7 @@ LOCATION:Costa Nova
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Costa Nova 5.5/10 · 2.4m 11s WNW · 10kn NW
+DESCRIPTION:🤏 Costa Nova 5.5/10 · 2.4m 11s WNW · 7kn NNW
 TRIGGER;VALUE=DATE-TIME:20261222T060000Z
 END:VALARM
 END:VEVENT
@@ -64,28 +81,28 @@ UID:90f252c1f42b86e0@surf-windows
 DTSTAMP:20261218T210000Z
 DTSTART:20261223T080000Z
 DTEND:20261223T180000Z
-SUMMARY:🔥 Costa Nova 8.5/10 · 1.8m 13s NW · 4kn N
-DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 3 wave models s
+SUMMARY:🔥 Costa Nova 9.5/10 · 1.8m 13s NW · 2kn ENE
+DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: low. 3 wave models s
  ay 1.7 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 08:00     8.5   1.8m 12.9s  NW   1.6m           4kn (g8)   N glass
- y\nWed 09:00     8.5   1.8m 12.8s  NW   1.6m           4kn (g8)   N glassy
- \nWed 10:00     7.9   1.8m 12.8s  NW   1.5m           4kn (g11)   N glassy
- \nWed 11:00     6.3   1.7m 12.6s  NW   1.5m           4kn (g10) NNW glassy
- \nWed 12:00       6   1.7m 12.4s  NW   1.5m           5kn (g10) NNW glassy
- \nWed 13:00       6   1.7m 12.3s  NW   1.5m           5kn (g12) NNW onshor
- e\nWed 14:00       6   1.6m 12.2s  NW   1.4m           5kn (g12) NNW onsho
- re\nWed 15:00       6   1.6m 12.0s  NW   1.4m           6kn (g12) NNW onsh
- ore\nWed 16:00     6.2   1.6m 11.8s  NW   1.4m           5kn (g9) NNW onsh
- ore\nWed 17:00     7.8   1.6m 11.7s  NW   1.4m           5kn (g9) NNW glas
- sy\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/cos
- ta-nova/\nGenerated 2026-12-18 21:00 UTC from Open-Meteo.\n\nFull forecast
- : https://tutubanas.github.io/surf-calendar-plugin/#spot=costa-nova
+ nd\nWed 08:00     9.5   1.8m 12.9s  NW   1.6m           2kn (g4) ENE glass
+ y\nWed 09:00     8.5   1.8m 12.8s  NW   1.6m           2kn (g4)  NE glassy
+ \nWed 10:00     7.9   1.8m 12.8s  NW   1.5m           2kn (g8) NNE glassy\
+ nWed 11:00     6.3   1.7m 12.6s  NW   1.5m           2kn (g8) NNW glassy\n
+ Wed 12:00       6   1.7m 12.4s  NW   1.5m           3kn (g8) NNW glassy\nW
+ ed 13:00       6   1.7m 12.3s  NW   1.5m           4kn (g13) NNW glassy\nW
+ ed 14:00       6   1.6m 12.2s  NW   1.4m           5kn (g13) NNW glassy\nW
+ ed 15:00       6   1.6m 12.0s  NW   1.4m           5kn (g13) NNW onshore\n
+ Wed 16:00     6.2   1.6m 11.8s  NW   1.4m           5kn (g11) NNW onshore\
+ nWed 17:00     7.3   1.6m 11.7s  NW   1.4m           5kn (g10) NNW glassy\
+ n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/costa-
+ nova/\nGenerated 2026-12-18 21:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ttps://tutubanas.github.io/surf-calendar-plugin/#spot=costa-nova
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=costa-nova
 LOCATION:Costa Nova
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Costa Nova 8.5/10 · 1.8m 13s NW · 4kn N
+DESCRIPTION:🔥 Costa Nova 9.5/10 · 1.8m 13s NW · 2kn ENE
 TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT
