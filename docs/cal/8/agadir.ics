@@ -9,17 +9,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-75f3865fe61903b0@surf-windows
-DTSTAMP:20261218T030000Z
+DTSTAMP:20261218T090000Z
 DTSTART:20261218T070000Z
 DTEND:20261218T110000Z
 SUMMARY:🔥 Agadir 8.5/10 · 1.4m 12s WNW · 3kn ENE
 DESCRIPTION:Best 8.5/10 at 07:00. Forecast confidence: medium. 5 wave model
- s say 1.3 to 2.1 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nFri 07:00     8.5   1.4m 12.4s WNW   0.9m           3kn (g6) ENE gl
- assy\nFri 08:00     8.5   1.4m 12.4s WNW   0.9m           3kn (g8)   E gla
- ssy\nFri 09:00     8.5   1.4m 12.4s WNW   0.9m           3kn (g8) ESE glas
- sy\nFri 10:00     8.5   1.4m 12.4s WNW   0.9m           5kn (g12) ESE glas
- sy\n\nGenerated 2026-12-18 03:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ s say 1.2 to 2.1 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nFri 07:00     8.5   1.4m 12.5s WNW   1.0m           3kn (g7) ENE gl
+ assy\nFri 08:00     8.5   1.4m 12.4s WNW   0.9m           3kn (g7) ENE gla
+ ssy\nFri 09:00     8.5   1.4m 12.4s WNW   0.9m           3kn (g7)   E glas
+ sy\nFri 10:00     8.5   1.4m 12.4s WNW   0.9m           4kn (g10) ESE glas
+ sy\n\nGenerated 2026-12-18 09:00 UTC from Open-Meteo.\n\nFull forecast: ht
  tps://tutubanas.github.io/surf-calendar-plugin/#spot=agadir
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=agadir
 LOCATION:Agadir
@@ -32,16 +32,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-5ba13ca5340717b4@surf-windows
-DTSTAMP:20261218T030000Z
+DTSTAMP:20261218T090000Z
 DTSTART:20261219T070000Z
 DTEND:20261219T100000Z
 SUMMARY:🔥 Agadir 8.5/10 · 1.4m 12s WNW · 3kn ENE
 DESCRIPTION:Best 8.5/10 at 07:00. Forecast confidence: medium. 5 wave model
  s say 1.0 to 2.1 m.\n\nHour (local)  score  at sea           at the beach 
   wind\nSat 07:00     8.5   1.4m 12.3s WNW   1.0m           3kn (g7) ENE gl
- assy\nSat 08:00     8.5   1.4m 12.4s WNW   1.0m           2kn (g7) ENE gla
- ssy\nSat 09:00     8.5   1.5m 12.8s WNW   1.0m           2kn (g6)   E glas
- sy\n\nGenerated 2026-12-18 03:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ assy\nSat 08:00     8.5   1.4m 12.4s WNW   1.0m           3kn (g7) ENE gla
+ ssy\nSat 09:00     8.5   1.5m 12.8s WNW   1.0m           3kn (g7)   E glas
+ sy\n\nGenerated 2026-12-18 09:00 UTC from Open-Meteo.\n\nFull forecast: ht
  tps://tutubanas.github.io/surf-calendar-plugin/#spot=agadir
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=agadir
 LOCATION:Agadir
@@ -53,60 +53,102 @@ TRIGGER;VALUE=DATE-TIME:20261219T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from8-f121394328af93c7@surf-windows
-DTSTAMP:20261218T030000Z
-DTSTART:20261220T070000Z
-DTEND:20261220T180000Z
-SUMMARY:🔥 Agadir 10/10 · 1.6m 14s NW · 2kn ESE
-DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: low. 5 wave models sa
- y 1.4 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nSun 07:00       9   1.4m 13.0s WNW   1.0m           2kn (g4) ENE glassy
- \nSun 08:00       9   1.5m 13.5s WNW   1.1m           2kn (g4)   E glassy\
- nSun 09:00      10   1.6m 14.4s  NW   1.2m           2kn (g5) ESE glassy\n
- Sun 10:00       9   1.7m 15.8s  NW   1.4m           3kn (g8) SSE glassy\nS
- un 11:00       9   1.9m 19.4s WNW   1.6m           3kn (g9) SSE glassy\nSu
- n 12:00     9.5   2.0m 19.1s WNW   1.8m           3kn (g9)   S glassy\nSun
-  13:00     9.5   2.2m 18.9s WNW   1.9m           4kn (g11) SSE glassy\nSun
-  14:00     8.3   2.3m 18.6s WNW   2.0m           4kn (g11)  SE glassy\nSun
-  15:00     8.6   2.4m 18.0s WNW   2.1m           3kn (g10) ESE glassy\nSun
-  16:00     8.5   2.5m 17.9s WNW   2.1m           4kn (g9) ESE glassy\nSun 
- 17:00     8.5   2.5m 17.9s WNW   2.1m           4kn (g10) ESE glassy\n\nGe
- nerated 2026-12-18 03:00 UTC from Open-Meteo.\n\nFull forecast: https://tu
- tubanas.github.io/surf-calendar-plugin/#spot=agadir
+UID:from8-b3ed0c01c57583ff@surf-windows
+DTSTAMP:20261218T090000Z
+DTSTART:20261219T110000Z
+DTEND:20261219T130000Z
+SUMMARY:🔥 Agadir 8/10 · 1.5m 14s WNW · 2kn SE
+DESCRIPTION:Best 8/10 at 11:00. Forecast confidence: medium. 5 wave models 
+ say 1.1 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nSat 11:00       8   1.5m 13.5s WNW   1.1m           2kn (g7)  SE glas
+ sy\nSat 12:00       8   1.5m 13.5s WNW   1.1m           2kn (g7)   S glass
+ y\n\nGenerated 2026-12-18 09:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://tutubanas.github.io/surf-calendar-plugin/#spot=agadir
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=agadir
 LOCATION:Agadir
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Agadir 10/10 · 1.6m 14s NW · 2kn ESE
+DESCRIPTION:🔥 Agadir 8/10 · 1.5m 14s WNW · 2kn SE
+TRIGGER;VALUE=DATE-TIME:20261219T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-f121394328af93c7@surf-windows
+DTSTAMP:20261218T090000Z
+DTSTART:20261220T070000Z
+DTEND:20261220T180000Z
+SUMMARY:🔥 Agadir 10/10 · 1.6m 14s NW · 1kn ESE
+DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: low. 5 wave models sa
+ y 1.3 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nSun 07:00       9   1.4m 13.0s WNW   1.0m           2kn (g5) ENE glassy
+ \nSun 08:00       9   1.5m 13.5s WNW   1.1m           2kn (g5) ENE glassy\
+ nSun 09:00      10   1.6m 14.3s  NW   1.2m           1kn (g4) ESE glassy\n
+ Sun 10:00       9   1.7m 16.1s  NW   1.4m           2kn (g6) SSE glassy\nS
+ un 11:00       9   1.8m 19.4s WNW   1.6m           4kn (g10)   S glassy\nS
+ un 12:00     9.5   2.0m 19.1s WNW   1.7m           5kn (g12)   S glassy\nS
+ un 13:00     9.5   2.1m 18.9s WNW   1.9m           4kn (g12)   S glassy\nS
+ un 14:00     8.3   2.3m 18.6s WNW   2.0m           2kn (g9) SSE glassy\nSu
+ n 15:00     8.6   2.4m 18.4s WNW   2.1m           2kn (g7) ESE glassy\nSun
+  16:00     8.5   2.5m 18.1s WNW   2.1m           4kn (g9)   E glassy\nSun 
+ 17:00     8.5   2.5m 17.9s WNW   2.1m           4kn (g9) ESE glassy\n\nGen
+ erated 2026-12-18 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tut
+ ubanas.github.io/surf-calendar-plugin/#spot=agadir
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=agadir
+LOCATION:Agadir
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Agadir 10/10 · 1.6m 14s NW · 1kn ESE
 TRIGGER;VALUE=DATE-TIME:20261220T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-6b9696bc07660a48@surf-windows
-DTSTAMP:20261218T030000Z
+DTSTAMP:20261218T090000Z
 DTSTART:20261221T070000Z
 DTEND:20261221T150000Z
-SUMMARY:🔥 Agadir 10/10 · 2.4m 15s NNW · 3kn NE
+SUMMARY:🔥 Agadir 10/10 · 2.4m 15s NNW · 3kn ENE
 DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
  y 2.0 to 4.0 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nMon 07:00     9.7   2.4m 15.6s NNW   1.9m           3kn (g6)  NE glassy
- \nMon 08:00      10   2.4m 15.4s NNW   1.9m           3kn (g6)  NE glassy\
- nMon 09:00      10   2.3m 15.4s NNW   2.0m           2kn (g6) ENE glassy\n
- Mon 10:00      10   2.3m 15.2s NNW   1.8m           1kn (g6)   E glassy\nM
- on 11:00       9   2.3m 15.1s NNW   1.8m           1kn (g6)   S glassy\nMo
- n 12:00       9   2.2m 14.9s NNW   1.7m           2kn (g6)  SW glassy\nMon
-  13:00       9   2.2m 14.8s NNW   1.8m           3kn (g15) WSW glassy\nMon
-  14:00       9   2.1m 14.8s NNW   1.8m           5kn (g15)   W glassy\n\nG
- enerated 2026-12-18 03:00 UTC from Open-Meteo.\n\nFull forecast: https://t
- utubanas.github.io/surf-calendar-plugin/#spot=agadir
+ d\nMon 07:00     9.7   2.4m 15.6s NNW   1.9m           3kn (g7)  NE glassy
+ \nMon 08:00      10   2.4m 15.4s NNW   1.9m           3kn (g7) ENE glassy\
+ nMon 09:00      10   2.3m 15.4s NNW   1.8m           3kn (g7) ENE glassy\n
+ Mon 10:00      10   2.2m 15.2s NNW   1.8m           1kn (g8)  NE glassy\nM
+ on 11:00       9   2.2m 15.1s NNW   1.7m           1kn (g8)   W glassy\nMo
+ n 12:00       9   2.2m 14.9s NNW   1.7m           3kn (g8)   W glassy\nMon
+  13:00       9   2.1m 14.8s NNW   1.6m           4kn (g15)   W glassy\nMon
+  14:00       9   2.1m 14.8s NNW   1.6m           5kn (g15)   W onshore\n\n
+ Generated 2026-12-18 09:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ tutubanas.github.io/surf-calendar-plugin/#spot=agadir
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=agadir
 LOCATION:Agadir
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Agadir 10/10 · 2.4m 15s NNW · 3kn NE
+DESCRIPTION:🔥 Agadir 10/10 · 2.4m 15s NNW · 3kn ENE
 TRIGGER;VALUE=DATE-TIME:20261221T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-3d8efa2a87d40de6@surf-windows
+DTSTAMP:20261218T090000Z
+DTSTART:20261222T090000Z
+DTEND:20261222T110000Z
+SUMMARY:🔥 Agadir 8.5/10 · 1.4m 12s NNW · 2kn ENE
+DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: low. 4 wave models s
+ ay 1.2 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 09:00     8.5   1.4m 12.0s NNW   1.1m           2kn (g6) ENE glass
+ y\nTue 10:00     8.5   1.4m 11.9s NNW   1.0m           1kn (g7)   E glassy
+ \n\nGenerated 2026-12-18 09:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://tutubanas.github.io/surf-calendar-plugin/#spot=agadir
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=agadir
+LOCATION:Agadir
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Agadir 8.5/10 · 1.4m 12s NNW · 2kn ENE
+TRIGGER;VALUE=DATE-TIME:20261222T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

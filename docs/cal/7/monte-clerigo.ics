@@ -8,27 +8,84 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from7-fd53a43479ebdfeb@surf-windows
-DTSTAMP:20261218T030000Z
-DTSTART:20261224T080000Z
-DTEND:20261224T120000Z
-SUMMARY:🔥 Monte Clérigo 8/10 · 1.6m 13s NW · 11kn NNE
-DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: low. 4 wave models say
-  1.4 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 08:00       7   1.6m 12.4s  NW   1.5m          11kn (g18) NNE cross\
- nThu 09:00       8   1.6m 13.2s  NW   1.6m          11kn (g18) NNE cross\n
- Thu 10:00       8   1.7m 15.2s  NW   1.8m          11kn (g18) NNE cross\nT
- hu 11:00       8   1.7m 18.7s  NW   1.9m          11kn (g18) NNE cross\n\n
- Check the webcam before you go: https://beachcam.meo.pt/livecams/monte-cle
- rigo/\nGenerated 2026-12-18 03:00 UTC from Open-Meteo.\n\nFull forecast: h
- ttps://tutubanas.github.io/surf-calendar-plugin/#spot=monte-clerigo
+UID:from7-57d66edf4bafbc59@surf-windows
+DTSTAMP:20261218T090000Z
+DTSTART:20261223T080000Z
+DTEND:20261223T110000Z
+SUMMARY:👍 Monte Clérigo 7.5/10 · 2.0m 11s NW · 11kn N
+DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: low. 4 wave models s
+ ay 1.9 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 08:00     7.5   2.0m 11.2s  NW   1.8m          11kn (g17)   N cros
+ s\nWed 09:00     7.5   1.9m 11.2s  NW   1.8m          10kn (g17)   N cross
+ \nWed 10:00     7.5   1.9m 11.2s  NW   1.8m          11kn (g20)   N cross\
+ n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/monte-
+ clerigo/\nGenerated 2026-12-18 09:00 UTC from Open-Meteo.\n\nFull forecast
+ : https://tutubanas.github.io/surf-calendar-plugin/#spot=monte-clerigo
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=monte-clerigo
 LOCATION:Monte Clérigo
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Monte Clérigo 8/10 · 1.6m 13s NW · 11kn NNE
+DESCRIPTION:👍 Monte Clérigo 7.5/10 · 2.0m 11s NW · 11kn N
+TRIGGER;VALUE=DATE-TIME:20261223T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-fd53a43479ebdfeb@surf-windows
+DTSTAMP:20261218T090000Z
+DTSTART:20261224T080000Z
+DTEND:20261224T180000Z
+SUMMARY:🔥 Monte Clérigo 9.5/10 · 1.7m 17s WNW · 8kn NNE
+DESCRIPTION:Best 9.5/10 at 09:00. Forecast confidence: low. 4 wave models s
+ ay 1.5 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 08:00       8   1.7m 17.2s  NW   1.8m           8kn (g14) NNE cros
+ s\nThu 09:00     9.5   1.7m 17.2s WNW   1.9m           8kn (g14) NNE cross
+ \nThu 10:00     9.5   1.8m 17.5s WNW   2.0m           7kn (g11) NNE cross\
+ nThu 11:00     9.5   1.8m 19.0s  NW   2.1m           6kn (g11) NNE cross\n
+ Thu 12:00     8.3   1.8m 20.1s  NW   2.1m           5kn (g11) NNE cross\nT
+ hu 13:00     7.5   1.9m 18.4s  NW   2.2m           4kn (g7) NNE glassy\nTh
+ u 14:00     7.5   1.9m 18.3s  NW   2.2m           4kn (g7) NNE glassy\nThu
+  15:00     7.6   1.9m 18.3s  NW   2.3m           4kn (g7) NNE glassy\nThu 
+ 16:00     8.4   2.0m 17.7s  NW   2.3m           3kn (g4) NNE glassy\nThu 1
+ 7:00       9   2.0m 16.6s  NW   2.2m           3kn (g4) NNE glassy\n\nChec
+ k the webcam before you go: https://beachcam.meo.pt/livecams/monte-clerigo
+ /\nGenerated 2026-12-18 09:00 UTC from Open-Meteo.\n\nFull forecast: https
+ ://tutubanas.github.io/surf-calendar-plugin/#spot=monte-clerigo
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=monte-clerigo
+LOCATION:Monte Clérigo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Monte Clérigo 9.5/10 · 1.7m 17s WNW · 8kn NNE
 TRIGGER;VALUE=DATE-TIME:20261224T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-c7d54b317a912a6c@surf-windows
+DTSTAMP:20261218T090000Z
+DTSTART:20261225T080000Z
+DTEND:20261225T160000Z
+SUMMARY:🔥 Monte Clérigo 10/10 · 1.7m 14s NW · 3kn ENE
+DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 3 wave models sa
+ y 1.7 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nFri 08:00      10   1.7m 14.2s  NW   1.8m           3kn (g6) ENE glassy
+ \nFri 09:00      10   1.7m 14.1s  NW   1.8m           3kn (g6) ENE glassy\
+ nFri 10:00      10   1.7m 13.9s  NW   1.8m           3kn (g9)  SE glassy\n
+ Fri 11:00     9.5   1.7m 13.9s  NW   1.7m           3kn (g8)   S glassy\nF
+ ri 12:00       9   1.6m 13.8s  NW   1.7m           3kn (g7) WSW glassy\nFr
+ i 13:00     7.6   1.6m 13.7s  NW   1.7m           2kn (g7) WNW glassy\nFri
+  14:00       7   1.6m 13.7s WNW   1.6m           2kn (g8)  NW glassy\nFri 
+ 15:00       7   1.6m 13.6s WNW   1.6m           2kn (g9)  NW glassy\n\nChe
+ ck the webcam before you go: https://beachcam.meo.pt/livecams/monte-clerig
+ o/\nGenerated 2026-12-18 09:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://tutubanas.github.io/surf-calendar-plugin/#spot=monte-clerigo
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=monte-clerigo
+LOCATION:Monte Clérigo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Monte Clérigo 10/10 · 1.7m 14s NW · 3kn ENE
+TRIGGER;VALUE=DATE-TIME:20261225T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
