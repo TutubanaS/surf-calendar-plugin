@@ -9,21 +9,21 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-422dc0384169f842@surf-windows
-DTSTAMP:20261218T210000Z
+DTSTAMP:20261218T230000Z
 DTSTART:20261220T080000Z
 DTEND:20261220T150000Z
-SUMMARY:🔥 Courchevel 8/10 · 25 cm new snow · cloudy · -3°C
-DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: high.\n\nHour (local) 
-  score  new snow  sky           temp   wind\nSun 09:00       8     25 cm  
-  cloudy          -3°C    4 km/h (g17)\nSun 10:00       8     25 cm   snow
- ing         -3°C    4 km/h (g17)\nSun 11:00       8     24 cm   snowing  
-        -3°C    5 km/h (g15)\nSun 12:00       8     23 cm   cloudy        
-   -3°C    4 km/h (g14)\nSun 13:00       8     22 cm   snowing         -3
- °C    2 km/h (g15)\nSun 14:00       8     22 cm   cloudy          -3°C  
-   4 km/h (g13)\nSun 15:00       8     21 cm   snowing         -4°C    6 k
- m/h (g32)\n\nWeather at 2260 m. Snow depth and new snow are the weather mo
+SUMMARY:🔥 Courchevel 10/10 · 27 cm new snow · sunny · -3°C
+DESCRIPTION:Best 10/10 at 11:00. Forecast confidence: high.\n\nHour (local)
+   score  new snow  sky           temp   wind\nSun 09:00       9     29 cm 
+   partly sunny    -3°C    4 km/h (g17)\nSun 10:00       9     28 cm   par
+ tly sunny    -3°C    5 km/h (g19)\nSun 11:00      10     27 cm   sunny   
+         -3°C    4 km/h (g18)\nSun 12:00       8     27 cm   cloudy       
+    -3°C    4 km/h (g17)\nSun 13:00       8     26 cm   cloudy          -3
+ °C    6 km/h (g19)\nSun 14:00       8     25 cm   snowing         -4°C  
+   4 km/h (g22)\nSun 15:00       8     25 cm   snowing         -4°C    5 k
+ m/h (g30)\n\nWeather at 2260 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Perfect grooming
- \, part of the 3 Vallées.\nGenerated 2026-12-18 21:00 UTC from Open-Meteo
+ \, part of the 3 Vallées.\nGenerated 2026-12-18 23:00 UTC from Open-Meteo
  .\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot
  =courchevel
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=courchevel
@@ -31,13 +31,13 @@ LOCATION:Courchevel
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Courchevel 8/10 · 25 cm new snow · cloudy · -3°C
+DESCRIPTION:🔥 Courchevel 10/10 · 27 cm new snow · sunny · -3°C
 TRIGGER;VALUE=DATE-TIME:20261220T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-30c17590a0fc087d@surf-windows
-DTSTAMP:20261218T210000Z
+DTSTAMP:20261218T230000Z
 DTSTART:20261221T080000Z
 DTEND:20261221T130000Z
 SUMMARY:👍 Courchevel 7/10 · 14 cm new snow · snowing · -7°C
@@ -45,11 +45,11 @@ DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: medium.\n\nHour (local
  )  score  new snow  sky           temp   wind\nMon 09:00       7     14 cm
     snowing         -7°C    9 km/h (g24)\nMon 10:00       7     14 cm   sn
  owing         -6°C    9 km/h (g24)\nMon 11:00       7     14 cm   snowing
-          -6°C    9 km/h (g23)\nMon 12:00       7     14 cm   snowing     
+          -6°C    9 km/h (g23)\nMon 12:00       7     15 cm   snowing     
      -6°C    8 km/h (g23)\nMon 13:00       7     15 cm   snowing         -
  6°C    7 km/h (g20)\n\nWeather at 2260 m. Snow depth and new snow are the
   weather model's numbers\, not the resort's own snow report.\nNotes: Perfe
- ct grooming\, part of the 3 Vallées.\nGenerated 2026-12-18 21:00 UTC from
+ ct grooming\, part of the 3 Vallées.\nGenerated 2026-12-18 23:00 UTC from
   Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-p
  lugin/#spot=courchevel
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=courchevel
@@ -63,7 +63,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-b9a8a514954e41ac@surf-windows
-DTSTAMP:20261218T210000Z
+DTSTAMP:20261218T230000Z
 DTSTART:20261222T090000Z
 DTEND:20261222T150000Z
 SUMMARY:🤏 Courchevel 6/10 · 5 cm new snow · snowing · -7°C
@@ -76,7 +76,7 @@ DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: low.\n\nHour (local)
  C   10 km/h (g22)\nTue 15:00       6      9 cm   snowing         -7°C   1
  0 km/h (g22)\n\nWeather at 2260 m. Snow depth and new snow are the weather
   model's numbers\, not the resort's own snow report.\nNotes: Perfect groom
- ing\, part of the 3 Vallées.\nGenerated 2026-12-18 21:00 UTC from Open-Me
+ ing\, part of the 3 Vallées.\nGenerated 2026-12-18 23:00 UTC from Open-Me
  teo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#s
  pot=courchevel
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=courchevel
@@ -90,7 +90,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-05d056e3d8d044e9@surf-windows
-DTSTAMP:20261218T210000Z
+DTSTAMP:20261218T230000Z
 DTSTART:20261224T080000Z
 DTEND:20261224T150000Z
 SUMMARY:👍 Courchevel 6.5/10 · 140 cm of snow · sunny · -6°C
@@ -104,7 +104,7 @@ DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
    5 km/h (g58)\nThu 15:00     6.5      0 cm   sunny           -4°C    5 k
  m/h (g58)\n\nWeather at 2260 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Perfect grooming
- \, part of the 3 Vallées.\nGenerated 2026-12-18 21:00 UTC from Open-Meteo
+ \, part of the 3 Vallées.\nGenerated 2026-12-18 23:00 UTC from Open-Meteo
  .\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot
  =courchevel
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=courchevel
@@ -118,7 +118,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-dfa280ed93eb362e@surf-windows
-DTSTAMP:20261218T210000Z
+DTSTAMP:20261218T230000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T150000Z
 SUMMARY:🤏 Courchevel 6/10 · 139 cm of snow · sunny · -0°C
@@ -132,7 +132,7 @@ DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)
  0 km/h (g37)\nFri 15:00       6      0 cm   sunny            1°C    7 km/
  h (g37)\n\nWeather at 2260 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Perfect grooming\,
-  part of the 3 Vallées.\nGenerated 2026-12-18 21:00 UTC from Open-Meteo.\
+  part of the 3 Vallées.\nGenerated 2026-12-18 23:00 UTC from Open-Meteo.\
  n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=c
  ourchevel
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=courchevel
