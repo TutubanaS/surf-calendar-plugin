@@ -8,23 +8,24 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from7-0f1204162c5b99b2@surf-windows
-DTSTAMP:20261217T190000Z
-DTSTART:20261223T160000Z
-DTEND:20261223T180000Z
-SUMMARY:👍 Carrapateira (Bordeira) 7/10 · 2.0m 10s NW · 5kn N
-DESCRIPTION:Best 7/10 at 16:00. Forecast confidence: low. 4 wave models say
-  1.9 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 16:00       7   2.0m  9.8s  NW   1.7m           5kn (g9)   N onshore
- \nWed 17:00       7   1.9m 10.3s  NW   1.8m           4kn (g9)   N glassy\
- n\nGenerated 2026-12-17 19:00 UTC from Open-Meteo.\n\nFull forecast: https
+UID:from7-d97523865bdb6440@surf-windows
+DTSTAMP:20261218T030000Z
+DTSTART:20261223T120000Z
+DTEND:20261223T150000Z
+SUMMARY:👍 Carrapateira (Bordeira) 7.5/10 · 1.9m 11s NW · 7kn N
+DESCRIPTION:Best 7.5/10 at 12:00. Forecast confidence: low. 4 wave models s
+ ay 1.7 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 12:00     7.5   1.9m 10.6s  NW   1.6m           7kn (g14)   N cros
+ s\nWed 13:00       7   1.9m 10.7s  NW   1.5m           7kn (g11)   N cross
+ \nWed 14:00       7   1.9m 10.7s  NW   1.5m           7kn (g11)   N cross\
+ n\nGenerated 2026-12-18 03:00 UTC from Open-Meteo.\n\nFull forecast: https
  ://tutubanas.github.io/surf-calendar-plugin/#spot=bordeira
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bordeira
 LOCATION:Carrapateira (Bordeira)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Carrapateira (Bordeira) 7/10 · 2.0m 10s NW · 5kn N
+DESCRIPTION:👍 Carrapateira (Bordeira) 7.5/10 · 1.9m 11s NW · 7kn N
 TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT

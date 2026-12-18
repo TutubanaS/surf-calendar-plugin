@@ -9,18 +9,19 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:3f071a5f230acced@surf-windows
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261218T030000Z
 DTSTART:20261219T090000Z
-DTEND:20261219T120000Z
+DTEND:20261219T130000Z
 SUMMARY:🤏 Katwijk aan Zee 5/10 · 1.2m 6s SW · 17kn SSE
 DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: high. 5 wave models sa
  y 0.9 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nSat 10:00       5   1.2m  6.2s  SW   0.6m          17kn (g30) SSE offsh
- ore\nSat 11:00       5   1.2m  6.3s  SW   0.6m          18kn (g31) SSE off
- shore\nSat 12:00       5   1.2m  6.3s  SW   0.6m          17kn (g30) SSE o
- ffshore\n\nCheck the webcam before you go: https://www.strandweer.nu/lives
- treams/katwijk/\nGenerated 2026-12-18 00:00 UTC from Open-Meteo.\n\nFull f
- orecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=katwijk
+ d\nSat 10:00       5   1.2m  6.2s  SW   0.6m          17kn (g29) SSE offsh
+ ore\nSat 11:00       5   1.2m  6.3s  SW   0.6m          17kn (g30) SSE off
+ shore\nSat 12:00       5   1.2m  6.3s  SW   0.6m          16kn (g29) SSE o
+ ffshore\nSat 13:00       5   1.2m  6.3s  SW   0.6m          14kn (g27) SSE
+  offshore\n\nCheck the webcam before you go: https://www.strandweer.nu/liv
+ estreams/katwijk/\nGenerated 2026-12-18 03:00 UTC from Open-Meteo.\n\nFull
+  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=katwijk
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=katwijk
 LOCATION:Katwijk aan Zee
 TRANSP:TRANSPARENT
@@ -31,26 +32,48 @@ TRIGGER;VALUE=DATE-TIME:20261219T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:f881cccf3b2184c0@surf-windows
-DTSTAMP:20261218T000000Z
-DTSTART:20261222T120000Z
+UID:5210ea472c078ca7@surf-windows
+DTSTAMP:20261218T030000Z
+DTSTART:20261221T110000Z
+DTEND:20261221T140000Z
+SUMMARY:🤏 Katwijk aan Zee 6/10 · 1.2m 6s NW · 5kn SW
+DESCRIPTION:Best 6/10 at 13:00. Forecast confidence: low. 4 wave models say
+  0.2 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 12:00       5   1.1m  6.0s WNW   1.0m           4kn (g9) SSW glassy\
+ nMon 13:00       6   1.2m  6.3s  NW   1.1m           5kn (g11)  SW cross\n
+ Mon 14:00     5.5   1.2m  6.7s WNW   1.0m           6kn (g12)  SW onshore\
+ n\nCheck the webcam before you go: https://www.strandweer.nu/livestreams/k
+ atwijk/\nGenerated 2026-12-18 03:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://tutubanas.github.io/surf-calendar-plugin/#spot=katwijk
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=katwijk
+LOCATION:Katwijk aan Zee
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Katwijk aan Zee 6/10 · 1.2m 6s NW · 5kn SW
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d05353771822ee76@surf-windows
+DTSTAMP:20261218T030000Z
+DTSTART:20261222T130000Z
 DTEND:20261222T160000Z
-SUMMARY:🤏 Katwijk aan Zee 5.5/10 · 0.9m 6s WNW · 4kn E
-DESCRIPTION:Best 5.5/10 at 13:00. Forecast confidence: low. 4 wave models s
- ay 0.5 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 13:00     5.5   0.9m  6.1s WNW   0.7m           4kn (g10)   E glas
- sy\nTue 14:00       5   0.9m  6.2s WNW   0.8m           3kn (g10) ENE glas
- sy\nTue 15:00       5   0.9m  6.2s WNW   0.8m           2kn (g10)  NE glas
- sy\nTue 16:00       5   0.9m  6.1s WNW   0.8m           2kn (g9)   N glass
+SUMMARY:🤏 Katwijk aan Zee 5/10 · 0.9m 6s WNW · 5kn N
+DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: low. 4 wave models say
+  0.4 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 14:00       5   0.9m  6.2s WNW   0.8m           5kn (g15)   N onshor
+ e\nTue 15:00       5   0.9m  6.2s WNW   0.8m           4kn (g15)   N glass
+ y\nTue 16:00       5   0.9m  6.1s WNW   0.8m           3kn (g14) NNW glass
  y\n\nCheck the webcam before you go: https://www.strandweer.nu/livestreams
- /katwijk/\nGenerated 2026-12-18 00:00 UTC from Open-Meteo.\n\nFull forecas
+ /katwijk/\nGenerated 2026-12-18 03:00 UTC from Open-Meteo.\n\nFull forecas
  t: https://tutubanas.github.io/surf-calendar-plugin/#spot=katwijk
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=katwijk
 LOCATION:Katwijk aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Katwijk aan Zee 5.5/10 · 0.9m 6s WNW · 4kn E
+DESCRIPTION:🤏 Katwijk aan Zee 5/10 · 0.9m 6s WNW · 5kn N
 TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT

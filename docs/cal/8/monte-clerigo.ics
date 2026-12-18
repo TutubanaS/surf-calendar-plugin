@@ -7,4 +7,27 @@ X-WR-CALNAME:Surf: Monte Clérigo (8/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-b10318653054bc59@surf-windows
+DTSTAMP:20261218T030000Z
+DTSTART:20261224T090000Z
+DTEND:20261224T120000Z
+SUMMARY:🔥 Monte Clérigo 8/10 · 1.6m 13s NW · 11kn NNE
+DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: low. 4 wave models say
+  1.4 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nThu 09:00       8   1.6m 13.2s  NW   1.6m          11kn (g18) NNE cross\
+ nThu 10:00       8   1.7m 15.2s  NW   1.8m          11kn (g18) NNE cross\n
+ Thu 11:00       8   1.7m 18.7s  NW   1.9m          11kn (g18) NNE cross\n\
+ nCheck the webcam before you go: https://beachcam.meo.pt/livecams/monte-cl
+ erigo/\nGenerated 2026-12-18 03:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://tutubanas.github.io/surf-calendar-plugin/#spot=monte-clerigo
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=monte-clerigo
+LOCATION:Monte Clérigo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Monte Clérigo 8/10 · 1.6m 13s NW · 11kn NNE
+TRIGGER;VALUE=DATE-TIME:20261224T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

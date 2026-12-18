@@ -9,17 +9,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:74d42e7cc27b892f@surf-windows
-DTSTAMP:20261217T190000Z
+DTSTAMP:20261218T030000Z
 DTSTART:20261218T100000Z
 DTEND:20261218T130000Z
 SUMMARY:🤏 Sagres (Mareta) 6/10 · 2.7m 12s WNW · 10kn WSW
 DESCRIPTION:Best 6/10 at 11:00. Forecast confidence: high. 5 wave models sa
  y 2.6 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nFri 10:00       5   2.7m 12.1s WNW   1.4m          10kn (g19) WSW cross
+ d\nFri 10:00       5   2.7m 12.0s WNW   1.4m          10kn (g20) WSW cross
  \nFri 11:00       6   2.7m 12.0s WNW   1.4m          10kn (g19) WSW cross\
- nFri 12:00       6   2.7m 12.2s WNW   1.5m          10kn (g20) WSW cross\n
+ nFri 12:00       6   2.7m 12.1s WNW   1.5m           9kn (g19) WSW cross\n
  \nCheck the webcam before you go: https://www.camsecure.co.uk/mareta_portu
- gal_webcam.html\nGenerated 2026-12-17 19:00 UTC from Open-Meteo.\n\nFull f
+ gal_webcam.html\nGenerated 2026-12-18 03:00 UTC from Open-Meteo.\n\nFull f
  orecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mareta
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mareta
 LOCATION:Sagres (Mareta)
@@ -31,25 +31,47 @@ TRIGGER;VALUE=DATE-TIME:20261218T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:9b44e2b4372b3988@surf-windows
+DTSTAMP:20261218T030000Z
+DTSTART:20261218T160000Z
+DTEND:20261218T180000Z
+SUMMARY:👍 Sagres (Mareta) 7.5/10 · 2.8m 12s WNW · 6kn W
+DESCRIPTION:Best 7.5/10 at 17:00. Forecast confidence: high. 5 wave models 
+ say 2.6 to 3.1 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nFri 16:00     6.2   2.8m 12.2s WNW   1.4m           8kn (g16) WNW cro
+ ss\nFri 17:00     7.5   2.8m 12.2s WNW   1.4m           6kn (g14)   W cros
+ s\n\nCheck the webcam before you go: https://www.camsecure.co.uk/mareta_po
+ rtugal_webcam.html\nGenerated 2026-12-18 03:00 UTC from Open-Meteo.\n\nFul
+ l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mareta
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mareta
+LOCATION:Sagres (Mareta)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Sagres (Mareta) 7.5/10 · 2.8m 12s WNW · 6kn W
+TRIGGER;VALUE=DATE-TIME:20261218T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:21e467405ce5d3e6@surf-windows
-DTSTAMP:20261217T190000Z
+DTSTAMP:20261218T030000Z
 DTSTART:20261220T080000Z
 DTEND:20261220T180000Z
-SUMMARY:🔥 Sagres (Mareta) 9.5/10 · 6.0m 16s NW · 18kn NNW
+SUMMARY:🔥 Sagres (Mareta) 9.5/10 · 5.9m 16s NW · 16kn NNW
 DESCRIPTION:Best 9.5/10 at 14:00. Forecast confidence: medium. 5 wave model
- s say 5.7 to 6.5 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nSun 08:00       7   6.9m 17.8s  NW   2.7m          19kn (g38) NNW o
- ffshore\nSun 09:00     6.1   6.8m 17.7s  NW   2.7m          19kn (g39) NNW
-  offshore\nSun 10:00     5.7   6.6m 17.5s  NW   2.6m          18kn (g36) N
- NW offshore\nSun 11:00     5.8   6.5m 17.1s  NW   2.5m          18kn (g34)
-  NNW offshore\nSun 12:00     6.4   6.3m 16.4s  NW   2.4m          18kn (g3
- 5) NNW offshore\nSun 13:00     7.5   6.1m 16.4s  NW   2.3m          18kn (
- g35) NNW offshore\nSun 14:00     9.5   6.0m 16.4s  NW   2.3m          18kn
-  (g35) NNW offshore\nSun 15:00     8.3   5.8m 16.4s  NW   2.2m          18
- kn (g34) NNW offshore\nSun 16:00     7.8   5.6m 16.4s  NW   2.2m          
- 17kn (g34) NNW offshore\nSun 17:00     7.7   5.5m 16.4s  NW   2.1m        
-   17kn (g33) NNW offshore\n\nCheck the webcam before you go: https://www.c
- amsecure.co.uk/mareta_portugal_webcam.html\nGenerated 2026-12-17 19:00 UTC
+ s say 5.6 to 6.4 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nSun 08:00       7   6.8m 17.6s  NW   2.7m          17kn (g34) NNW o
+ ffshore\nSun 09:00     6.1   6.7m 17.6s  NW   2.7m          16kn (g33) NNW
+  offshore\nSun 10:00     5.7   6.5m 17.5s  NW   2.6m          16kn (g32) N
+ NW offshore\nSun 11:00     5.8   6.4m 17.1s  NW   2.5m          16kn (g31)
+  NNW offshore\nSun 12:00     6.4   6.2m 16.4s  NW   2.4m          16kn (g3
+ 1) NNW offshore\nSun 13:00     7.5   6.0m 16.4s  NW   2.3m          16kn (
+ g31) NNW offshore\nSun 14:00     9.5   5.9m 16.4s  NW   2.3m          16kn
+  (g32) NNW offshore\nSun 15:00     8.3   5.7m 16.4s  NW   2.2m          15
+ kn (g30) NNW offshore\nSun 16:00     7.8   5.6m 16.4s  NW   2.2m          
+ 15kn (g29) NNW offshore\nSun 17:00     7.7   5.5m 16.3s  NW   2.1m        
+   14kn (g29) NNW offshore\n\nCheck the webcam before you go: https://www.c
+ amsecure.co.uk/mareta_portugal_webcam.html\nGenerated 2026-12-18 03:00 UTC
   from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calen
  dar-plugin/#spot=mareta
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mareta
@@ -57,30 +79,30 @@ LOCATION:Sagres (Mareta)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Sagres (Mareta) 9.5/10 · 6.0m 16s NW · 18kn NNW
+DESCRIPTION:🔥 Sagres (Mareta) 9.5/10 · 5.9m 16s NW · 16kn NNW
 TRIGGER;VALUE=DATE-TIME:20261220T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:7d16dddf613d049b@surf-windows
-DTSTAMP:20261217T190000Z
+DTSTAMP:20261218T030000Z
 DTSTART:20261221T080000Z
 DTEND:20261221T180000Z
-SUMMARY:🔥 Sagres (Mareta) 9/10 · 3.7m 14s NW · 14kn NNW
+SUMMARY:🔥 Sagres (Mareta) 9/10 · 3.7m 14s NW · 9kn NW
 DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
   3.4 to 4.0 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 08:00       9   3.7m 14.5s  NW   1.2m          14kn (g25) NNW offsho
- re\nMon 09:00     7.5   3.6m 14.4s  NW   1.2m          14kn (g25) NNW offs
- hore\nMon 10:00     6.6   3.5m 14.2s  NW   1.2m          13kn (g21) NNW of
- fshore\nMon 11:00     6.2   3.4m 14.2s  NW   1.2m          12kn (g21) NNW 
- offshore\nMon 12:00     6.3   3.3m 14.0s  NW   1.1m          12kn (g21)  N
- W offshore\nMon 13:00       7   3.2m 13.8s  NW   1.1m          11kn (g22) 
-  NW offshore\nMon 14:00       8   3.2m 13.7s  NW   1.1m          11kn (g22
- )  NW offshore\nMon 15:00       8   3.1m 13.5s  NW   1.1m          10kn (g
- 22)  NW offshore\nMon 16:00     6.7   3.0m 13.4s  NW   1.0m          10kn 
- (g20)  NW offshore\nMon 17:00     6.2   2.9m 13.4s  NW   1.0m          10k
- n (g20)  NW offshore\n\nCheck the webcam before you go: https://www.camsec
- ure.co.uk/mareta_portugal_webcam.html\nGenerated 2026-12-17 19:00 UTC from
+ \nMon 08:00       9   3.7m 14.4s  NW   1.2m           9kn (g21)  NW offsho
+ re\nMon 09:00     7.5   3.6m 14.4s  NW   1.2m           9kn (g21)  NW offs
+ hore\nMon 10:00     6.6   3.5m 14.2s  NW   1.1m          10kn (g22)  NW of
+ fshore\nMon 11:00     6.2   3.4m 14.2s  NW   1.2m          11kn (g22)  NW 
+ offshore\nMon 12:00     6.3   3.3m 14.0s  NW   1.1m          12kn (g22)  N
+ W offshore\nMon 13:00       7   3.2m 13.8s  NW   1.1m          12kn (g24) 
+  NW offshore\nMon 14:00       8   3.2m 13.7s  NW   1.1m          12kn (g24
+ )  NW offshore\nMon 15:00       8   3.1m 13.5s  NW   1.1m          12kn (g
+ 24)  NW offshore\nMon 16:00     6.7   3.0m 13.4s  NW   1.0m          12kn 
+ (g20) NNW offshore\nMon 17:00     6.2   2.9m 13.4s  NW   1.0m          12k
+ n (g20) NNW offshore\n\nCheck the webcam before you go: https://www.camsec
+ ure.co.uk/mareta_portugal_webcam.html\nGenerated 2026-12-18 03:00 UTC from
   Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-p
  lugin/#spot=mareta
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mareta
@@ -88,24 +110,24 @@ LOCATION:Sagres (Mareta)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Sagres (Mareta) 9/10 · 3.7m 14s NW · 14kn NNW
+DESCRIPTION:🔥 Sagres (Mareta) 9/10 · 3.7m 14s NW · 9kn NW
 TRIGGER;VALUE=DATE-TIME:20261221T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:311d4dfaf403c9b5@surf-windows
-DTSTAMP:20261217T190000Z
+DTSTAMP:20261218T030000Z
 DTSTART:20261222T080000Z
 DTEND:20261222T120000Z
-SUMMARY:🤏 Sagres (Mareta) 5/10 · 2.1m 12s NW · 12kn NW
+SUMMARY:🤏 Sagres (Mareta) 5/10 · 2.0m 12s NW · 9kn NW
 DESCRIPTION:Best 5/10 at 08:00. Forecast confidence: low. 4 wave models say
   1.8 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 08:00       5   2.1m 11.8s  NW   0.8m          12kn (g24)  NW offsho
- re\nTue 09:00       5   2.1m 11.7s  NW   0.8m          12kn (g24)  NW offs
- hore\nTue 10:00       5   2.0m 11.7s  NW   0.8m          13kn (g30)  NW of
- fshore\nTue 11:00       5   2.0m 11.6s  NW   0.7m          14kn (g30)  NW 
+ \nTue 08:00       5   2.0m 11.8s  NW   0.8m           9kn (g18)  NW offsho
+ re\nTue 09:00       5   2.0m 11.7s  NW   0.8m          10kn (g18)  NW offs
+ hore\nTue 10:00       5   2.0m 11.6s  NW   0.8m          11kn (g22)  NW of
+ fshore\nTue 11:00       5   1.9m 11.6s  NW   0.7m          11kn (g22)  NW 
  offshore\n\nCheck the webcam before you go: https://www.camsecure.co.uk/ma
- reta_portugal_webcam.html\nGenerated 2026-12-17 19:00 UTC from Open-Meteo.
+ reta_portugal_webcam.html\nGenerated 2026-12-18 03:00 UTC from Open-Meteo.
  \n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=
  mareta
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mareta
@@ -113,52 +135,51 @@ LOCATION:Sagres (Mareta)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Sagres (Mareta) 5/10 · 2.1m 12s NW · 12kn NW
+DESCRIPTION:🤏 Sagres (Mareta) 5/10 · 2.0m 12s NW · 9kn NW
 TRIGGER;VALUE=DATE-TIME:20261222T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c63544d385b95c01@surf-windows
-DTSTAMP:20261217T190000Z
+DTSTAMP:20261218T030000Z
 DTSTART:20261222T140000Z
-DTEND:20261222T180000Z
-SUMMARY:🤏 Sagres (Mareta) 5/10 · 2.0m 12s NW · 15kn NW
+DTEND:20261222T170000Z
+SUMMARY:🤏 Sagres (Mareta) 5/10 · 1.9m 11s NW · 13kn NW
 DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: low. 4 wave models say
-  1.6 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 14:00       5   2.0m 11.7s  NW   0.8m          15kn (g28)  NW offsho
- re\nTue 15:00       5   2.0m 11.4s  NW   0.7m          15kn (g28)  NW offs
- hore\nTue 16:00       5   2.0m 11.3s  NW   0.7m          14kn (g27)  NW of
- fshore\nTue 17:00       5   2.0m 11.2s  NW   0.7m          14kn (g27) NNW 
- offshore\n\nCheck the webcam before you go: https://www.camsecure.co.uk/ma
- reta_portugal_webcam.html\nGenerated 2026-12-17 19:00 UTC from Open-Meteo.
- \n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=
- mareta
+  1.7 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 14:00       5   1.9m 11.2s  NW   0.7m          13kn (g25)  NW offsho
+ re\nTue 15:00       5   1.9m 11.0s  NW   0.7m          13kn (g25)  NW offs
+ hore\nTue 16:00       5   2.0m 10.8s  NW   0.7m          13kn (g24)  NW of
+ fshore\n\nCheck the webcam before you go: https://www.camsecure.co.uk/mare
+ ta_portugal_webcam.html\nGenerated 2026-12-18 03:00 UTC from Open-Meteo.\n
+ \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ma
+ reta
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mareta
 LOCATION:Sagres (Mareta)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Sagres (Mareta) 5/10 · 2.0m 12s NW · 15kn NW
+DESCRIPTION:🤏 Sagres (Mareta) 5/10 · 1.9m 11s NW · 13kn NW
 TRIGGER;VALUE=DATE-TIME:20261222T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:a948edb6e862f330@surf-windows
-DTSTAMP:20261217T190000Z
+DTSTAMP:20261218T030000Z
 DTSTART:20261224T110000Z
 DTEND:20261224T180000Z
-SUMMARY:🔥 Sagres (Mareta) 8/10 · 1.9m 15s NW · 7kn NNW
+SUMMARY:🔥 Sagres (Mareta) 8/10 · 2.0m 18s NW · 7kn NNW
 DESCRIPTION:Best 8/10 at 17:00. Forecast confidence: low. 4 wave models say
-  1.2 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 11:00       5   1.8m 13.8s  NW   0.6m           8kn (g16)   N offsho
- re\nThu 12:00       5   1.7m 15.2s  NW   0.6m           9kn (g16)   N offs
- hore\nThu 13:00       5   1.8m 15.5s  NW   0.7m           9kn (g16)   N of
- fshore\nThu 14:00       5   1.8m 15.1s  NW   0.7m           9kn (g16)   N 
- offshore\nThu 15:00       5   1.8m 14.7s  NW   0.7m           8kn (g16)   
- N offshore\nThu 16:00       5   1.8m 14.6s  NW   0.8m           8kn (g15) 
- NNW offshore\nThu 17:00       8   1.9m 14.6s  NW   0.8m           7kn (g15
+  1.5 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nThu 11:00       5   1.7m 16.5s  NW   0.6m           8kn (g16)   N offsho
+ re\nThu 12:00       5   1.7m 17.2s WNW   0.6m           9kn (g16)   N offs
+ hore\nThu 13:00       5   1.8m 20.1s  NW   0.7m           9kn (g16)   N of
+ fshore\nThu 14:00       5   1.8m 19.5s  NW   0.8m           9kn (g16)   N 
+ offshore\nThu 15:00     6.6   1.9m 18.8s  NW   0.8m           8kn (g16)   
+ N offshore\nThu 16:00     7.4   1.9m 18.1s  NW   0.9m           8kn (g15) 
+ NNW offshore\nThu 17:00       8   2.0m 18.1s  NW   0.9m           7kn (g15
  ) NNW offshore\n\nCheck the webcam before you go: https://www.camsecure.co
- .uk/mareta_portugal_webcam.html\nGenerated 2026-12-17 19:00 UTC from Open-
+ .uk/mareta_portugal_webcam.html\nGenerated 2026-12-18 03:00 UTC from Open-
  Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/
  #spot=mareta
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mareta
@@ -166,7 +187,7 @@ LOCATION:Sagres (Mareta)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Sagres (Mareta) 8/10 · 1.9m 15s NW · 7kn NNW
+DESCRIPTION:🔥 Sagres (Mareta) 8/10 · 2.0m 18s NW · 7kn NNW
 TRIGGER;VALUE=DATE-TIME:20261224T060000Z
 END:VALARM
 END:VEVENT
