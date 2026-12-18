@@ -7,26 +7,4 @@ X-WR-CALNAME:Surf: Moledo (8/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:from8-dc3d21ad3a8b615d@surf-windows
-DTSTAMP:20261217T190000Z
-DTSTART:20261223T110000Z
-DTEND:20261223T130000Z
-SUMMARY:🔥 Moledo 8.5/10 · 2.2m 11s NW · 1kn NW
-DESCRIPTION:Best 8.5/10 at 12:00. Forecast confidence: low. 4 wave models s
- ay 1.7 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 11:00     8.3   2.2m 11.3s  NW   1.9m           1kn (g4)   N glass
- y\nWed 12:00     8.5   2.2m 11.2s  NW   1.8m           1kn (g4)  NW glassy
- \n\nCheck the webcam before you go: https://www.surftotal.com/camaras-repo
- rt/minho/moledo\nGenerated 2026-12-17 19:00 UTC from Open-Meteo.\n\nFull f
- orecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=moledo
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=moledo
-LOCATION:Moledo
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Moledo 8.5/10 · 2.2m 11s NW · 1kn NW
-TRIGGER;VALUE=DATE-TIME:20261223T060000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

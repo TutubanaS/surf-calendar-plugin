@@ -7,4 +7,25 @@ X-WR-CALNAME:Surf: Langevelderslag
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:e243faaca0be467a@surf-windows
+DTSTAMP:20261218T000000Z
+DTSTART:20261222T140000Z
+DTEND:20261222T160000Z
+SUMMARY:🤏 Langevelderslag 5/10 · 0.6m 8s SW · 2kn NE
+DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: low. 2 wave models say
+  0.3 to 0.9 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 15:00       5   0.6m  7.8s  SW   0.5m           2kn (g10)  NE glassy
+ \nTue 16:00       5   0.6m  9.2s  SW   0.6m           2kn (g9)   N glassy\
+ n\nGenerated 2026-12-18 00:00 UTC from Open-Meteo.\n\nFull forecast: https
+ ://tutubanas.github.io/surf-calendar-plugin/#spot=langevelderslag
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=langevelderslag
+LOCATION:Langevelderslag
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Langevelderslag 5/10 · 0.6m 8s SW · 2kn NE
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR
