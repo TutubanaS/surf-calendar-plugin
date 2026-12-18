@@ -7,4 +7,49 @@ X-WR-CALNAME:Surf: Ribeira d'Ilhas (7/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from7-2d47c2496adb0501@surf-windows
+DTSTAMP:20261218T060000Z
+DTSTART:20261224T080000Z
+DTEND:20261224T100000Z
+SUMMARY:🔥 Ribeira d'Ilhas 8/10 · 2.1m 17s WNW · 5kn NNE
+DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: low. 4 wave models say
+  1.7 to 3.3 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nThu 08:00     7.7   2.1m 16.5s WNW   2.1m           7kn (g12) NNE cross\
+ nThu 09:00       8   2.1m 17.0s WNW   2.2m           5kn (g12) NNE cross\n
+ \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/ribeira
+ -dilhas/\nGenerated 2026-12-18 06:00 UTC from Open-Meteo.\n\nFull forecast
+ : https://tutubanas.github.io/surf-calendar-plugin/#spot=ribeira-dilhas
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ribeira-dilhas
+LOCATION:Ribeira d'Ilhas
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Ribeira d'Ilhas 8/10 · 2.1m 17s WNW · 5kn NNE
+TRIGGER;VALUE=DATE-TIME:20261224T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-bb0d81e0301b4ccf@surf-windows
+DTSTAMP:20261218T060000Z
+DTSTART:20261224T160000Z
+DTEND:20261224T180000Z
+SUMMARY:🔥 Ribeira d'Ilhas 8.5/10 · 2.3m 17s NW · 4kn ENE
+DESCRIPTION:Best 8.5/10 at 17:00. Forecast confidence: low. 4 wave models s
+ ay 2.0 to 3.7 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 16:00     7.6   2.3m 17.4s  NW   2.5m           5kn (g7) ENE offsh
+ ore\nThu 17:00     8.5   2.3m 17.0s  NW   2.4m           4kn (g7) ENE glas
+ sy\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/rib
+ eira-dilhas/\nGenerated 2026-12-18 06:00 UTC from Open-Meteo.\n\nFull fore
+ cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ribeira-dilha
+ s
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ribeira-dilhas
+LOCATION:Ribeira d'Ilhas
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Ribeira d'Ilhas 8.5/10 · 2.3m 17s NW · 4kn ENE
+TRIGGER;VALUE=DATE-TIME:20261224T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

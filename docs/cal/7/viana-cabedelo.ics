@@ -9,42 +9,20 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-aa6b06b4c979c0f8@surf-windows
-DTSTAMP:20261218T030000Z
+DTSTAMP:20261218T060000Z
 DTSTART:20261218T120000Z
-DTEND:20261218T150000Z
-SUMMARY:👍 Viana do Castelo (Cabedelo) 7.5/10 · 3.3m 12s WNW · 4kn SW
-DESCRIPTION:Best 7.5/10 at 12:00. Forecast confidence: high. 5 wave models 
- say 2.7 to 4.0 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nFri 12:00     7.5   3.3m 12.3s WNW   1.8m           4kn (g11)  SW gla
- ssy\nFri 13:00     7.5   3.4m 12.7s WNW   1.8m           6kn (g11) WSW ons
- hore\nFri 14:00     7.5   3.4m 12.9s WNW   1.8m           4kn (g12)  SW gl
- assy\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/v
- iana-do-castelo-cabedelo/\nGenerated 2026-12-18 03:00 UTC from Open-Meteo.
- \n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=
- viana-cabedelo
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=viana-cabedelo
-LOCATION:Viana do Castelo (Cabedelo)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Viana do Castelo (Cabedelo) 7.5/10 · 3.3m 12s WNW · 4kn 
- SW
-TRIGGER;VALUE=DATE-TIME:20261218T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from7-77d1fea218c9786a@surf-windows
-DTSTAMP:20261218T030000Z
-DTSTART:20261221T080000Z
-DTEND:20261221T110000Z
-SUMMARY:🔥 Viana do Castelo (Cabedelo) 8.5/10 · 3.4m 13s NW · 2kn E
-DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 4 wave models s
- ay 2.3 to 3.6 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nMon 08:00     8.5   3.4m 13.4s  NW   1.3m           2kn (g6)   E glass
- y\nMon 09:00     8.5   3.3m 13.3s  NW   1.3m           2kn (g6)   E glassy
- \nMon 10:00     7.6   3.2m 13.2s  NW   1.3m           1kn (g4)   E glassy\
+DTEND:20261218T180000Z
+SUMMARY:🔥 Viana do Castelo (Cabedelo) 8/10 · 3.4m 13s WNW · 5kn SW
+DESCRIPTION:Best 8/10 at 14:00. Forecast confidence: high. 5 wave models sa
+ y 2.8 to 4.1 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nFri 12:00     7.5   3.4m 12.3s WNW   1.8m           4kn (g8)  SW glassy
+ \nFri 13:00     7.5   3.4m 12.7s WNW   1.8m           4kn (g9)  SW glassy\
+ nFri 14:00       8   3.4m 13.0s WNW   1.9m           5kn (g10)  SW onshore
+ \nFri 15:00     7.5   3.4m 13.1s WNW   1.9m           5kn (g12)  SW glassy
+ \nFri 16:00     7.5   3.4m 13.2s WNW   1.9m           5kn (g9) SSW glassy\
+ nFri 17:00     7.5   3.4m 13.3s WNW   1.9m           5kn (g10) SSW glassy\
  n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/viana-
- do-castelo-cabedelo/\nGenerated 2026-12-18 03:00 UTC from Open-Meteo.\n\nF
+ do-castelo-cabedelo/\nGenerated 2026-12-18 06:00 UTC from Open-Meteo.\n\nF
  ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=viana
  -cabedelo
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=viana-cabedelo
@@ -52,22 +30,76 @@ LOCATION:Viana do Castelo (Cabedelo)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Viana do Castelo (Cabedelo) 8.5/10 · 3.4m 13s NW · 2kn E
+DESCRIPTION:🔥 Viana do Castelo (Cabedelo) 8/10 · 3.4m 13s WNW · 5kn SW
+TRIGGER;VALUE=DATE-TIME:20261218T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-77d1fea218c9786a@surf-windows
+DTSTAMP:20261218T060000Z
+DTSTART:20261221T080000Z
+DTEND:20261221T110000Z
+SUMMARY:🔥 Viana do Castelo (Cabedelo) 8.5/10 · 3.4m 13s NW · 2kn NE
+DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 4 wave models s
+ ay 2.3 to 3.6 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nMon 08:00     8.5   3.4m 13.4s  NW   1.4m           2kn (g5)  NE glass
+ y\nMon 09:00     8.5   3.3m 13.3s  NW   1.3m           2kn (g5)  NE glassy
+ \nMon 10:00     7.6   3.2m 13.1s  NW   1.3m           1kn (g5) NNE glassy\
+ n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/viana-
+ do-castelo-cabedelo/\nGenerated 2026-12-18 06:00 UTC from Open-Meteo.\n\nF
+ ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=viana
+ -cabedelo
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=viana-cabedelo
+LOCATION:Viana do Castelo (Cabedelo)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Viana do Castelo (Cabedelo) 8.5/10 · 3.4m 13s NW · 2kn N
+ E
 TRIGGER;VALUE=DATE-TIME:20261221T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from7-5f955f6f83470995@surf-windows
-DTSTAMP:20261218T030000Z
-DTSTART:20261224T090000Z
-DTEND:20261224T110000Z
-SUMMARY:👍 Viana do Castelo (Cabedelo) 7.5/10 · 2.4m 19s NW · 7kn N
-DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low. 4 wave models s
- ay 1.5 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nThu 09:00     7.5   2.4m 19.2s  NW   1.2m           7kn (g15)   N cros
- s\nThu 10:00     7.5   2.5m 19.1s  NW   1.3m           8kn (g17) NNW cross
+UID:from7-20711d5d4a71cb04@surf-windows
+DTSTAMP:20261218T060000Z
+DTSTART:20261224T080000Z
+DTEND:20261224T150000Z
+SUMMARY:🔥 Viana do Castelo (Cabedelo) 8.5/10 · 2.5m 19s WNW · 4kn NE
+DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 4 wave models s
+ ay 1.5 to 3.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 08:00     8.5   2.5m 19.0s WNW   1.4m           4kn (g7)  NE glass
+ y\nThu 09:00     8.5   2.5m 18.8s WNW   1.5m           3kn (g7)  NE glassy
+ \nThu 10:00     8.5   2.6m 18.5s WNW   1.5m           3kn (g4)  NE glassy\
+ nThu 11:00     8.5   2.6m 18.1s WNW   1.5m           2kn (g4) ENE glassy\n
+ Thu 12:00     8.2   2.7m 17.8s WNW   1.5m           1kn (g4) ENE glassy\nT
+ hu 13:00     7.3   2.6m 17.5s WNW   1.5m           1kn (g6)   E glassy\nTh
+ u 14:00       7   2.6m 17.6s WNW   1.5m           0kn (g6)   E glassy\n\nC
+ heck the webcam before you go: https://beachcam.meo.pt/livecams/viana-do-c
+ astelo-cabedelo/\nGenerated 2026-12-18 06:00 UTC from Open-Meteo.\n\nFull 
+ forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=viana-cab
+ edelo
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=viana-cabedelo
+LOCATION:Viana do Castelo (Cabedelo)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Viana do Castelo (Cabedelo) 8.5/10 · 2.5m 19s WNW · 4kn 
+ NE
+TRIGGER;VALUE=DATE-TIME:20261224T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-c825e493906eda21@surf-windows
+DTSTAMP:20261218T060000Z
+DTSTART:20261224T160000Z
+DTEND:20261224T180000Z
+SUMMARY:🔥 Viana do Castelo (Cabedelo) 8.3/10 · 2.5m 16s WNW · 2kn NNE
+DESCRIPTION:Best 8.3/10 at 17:00. Forecast confidence: low. 4 wave models s
+ ay 1.7 to 4.1 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 16:00     7.3   2.6m 16.6s WNW   1.4m           1kn (g6) NNE glass
+ y\nThu 17:00     8.3   2.5m 16.3s WNW   1.4m           2kn (g6) NNE glassy
  \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/viana
- -do-castelo-cabedelo/\nGenerated 2026-12-18 03:00 UTC from Open-Meteo.\n\n
+ -do-castelo-cabedelo/\nGenerated 2026-12-18 06:00 UTC from Open-Meteo.\n\n
  Full forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=vian
  a-cabedelo
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=viana-cabedelo
@@ -75,7 +107,8 @@ LOCATION:Viana do Castelo (Cabedelo)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Viana do Castelo (Cabedelo) 7.5/10 · 2.4m 19s NW · 7kn N
+DESCRIPTION:🔥 Viana do Castelo (Cabedelo) 8.3/10 · 2.5m 16s WNW · 2kn 
+ NNE
 TRIGGER;VALUE=DATE-TIME:20261224T060000Z
 END:VALARM
 END:VEVENT
