@@ -9,16 +9,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-bb1115363a1836b8@surf-windows
-DTSTAMP:20261218T170000Z
+DTSTAMP:20261218T210000Z
 DTSTART:20261221T140000Z
-DTEND:20261221T160000Z
+DTEND:20261221T170000Z
 SUMMARY:🤏 Sagres (Tonel) 6/10 · 3.1m 14s NW · 11kn NW
-DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: medium. 4 wave models 
+DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: medium. 5 wave models 
  say 2.9 to 3.5 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 14:00       6   3.1m 13.7s  NW   1.7m          11kn (g22)  NW ons
+ ind\nMon 14:00       6   3.1m 13.6s  NW   1.7m          11kn (g22)  NW ons
  hore\nMon 15:00       6   3.0m 13.5s  NW   1.6m          11kn (g22) NNW on
- shore\n\nGenerated 2026-12-18 17:00 UTC from Open-Meteo.\n\nFull forecast:
-  https://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
+ shore\nMon 16:00       6   3.0m 13.4s  NW   1.6m          11kn (g20) NNW o
+ nshore\n\nGenerated 2026-12-18 21:00 UTC from Open-Meteo.\n\nFull forecast
+ : https://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
 LOCATION:Sagres (Tonel)
 TRANSP:TRANSPARENT
@@ -29,58 +30,81 @@ TRIGGER;VALUE=DATE-TIME:20261221T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:from6-ab05449996ad1322@surf-windows
+DTSTAMP:20261218T210000Z
+DTSTART:20261223T160000Z
+DTEND:20261223T180000Z
+SUMMARY:👍 Sagres (Tonel) 6.5/10 · 1.8m 12s NNW · 7kn N
+DESCRIPTION:Best 6.5/10 at 16:00. Forecast confidence: low. 4 wave models s
+ ay 1.6 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 16:00     6.5   1.8m 11.5s NNW   0.9m           7kn (g10)   N cros
+ s\nWed 17:00     6.5   1.8m 11.4s  NW   0.8m           5kn (g10)   N cross
+ \n\nGenerated 2026-12-18 21:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
+LOCATION:Sagres (Tonel)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Sagres (Tonel) 6.5/10 · 1.8m 12s NNW · 7kn N
+TRIGGER;VALUE=DATE-TIME:20261223T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from6-595b879eb2cbbaff@surf-windows
-DTSTAMP:20261218T170000Z
+DTSTAMP:20261218T210000Z
 DTSTART:20261224T080000Z
 DTEND:20261224T180000Z
-SUMMARY:🔥 Sagres (Tonel) 9/10 · 2.1m 19s NW · 2kn NE
-DESCRIPTION:Best 9/10 at 10:00. Forecast confidence: low. 4 wave models say
-  1.3 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 08:00       7   2.0m 16.9s  NW   1.1m           3kn (g6)   N glassy\
- nThu 09:00       8   2.0m 18.8s  NW   1.3m           2kn (g6) NNE glassy\n
- Thu 10:00       9   2.1m 18.5s  NW   1.4m           2kn (g7)  NE glassy\nT
- hu 11:00       9   2.1m 18.2s  NW   1.4m           3kn (g7) ENE glassy\nTh
- u 12:00     7.7   2.2m 17.8s  NW   1.4m           3kn (g7) ENE glassy\nThu
-  13:00       7   2.3m 17.1s  NW   1.4m           4kn (g9) ENE glassy\nThu 
- 14:00       7   2.3m 16.9s  NW   1.4m           5kn (g9) ENE glassy\nThu 1
- 5:00     7.1   2.3m 16.8s  NW   1.4m           5kn (g9) ENE glassy\nThu 16
- :00     7.9   2.3m 16.6s  NW   1.4m           4kn (g4) ENE glassy\nThu 17:
- 00       9   2.3m 16.4s  NW   1.4m           3kn (g4) ENE glassy\n\nGenera
- ted 2026-12-18 17:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuba
+SUMMARY:🔥 Sagres (Tonel) 8/10 · 2.0m 19s NW · 2kn NNE
+DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: low. 4 wave models say
+  1.4 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nThu 08:00       7   1.9m 19.7s  NW   1.2m           2kn (g4) NNE glassy\
+ nThu 09:00       8   2.0m 19.1s  NW   1.3m           2kn (g4) NNE glassy\n
+ Thu 10:00       8   2.0m 19.2s  NW   1.3m           2kn (g5) NNE glassy\nT
+ hu 11:00       8   2.0m 19.4s  NW   1.4m           2kn (g5) NNE glassy\nTh
+ u 12:00     6.7   2.1m 19.4s  NW   1.4m           2kn (g5)   N glassy\nThu
+  13:00       6   2.1m 19.3s  NW   1.4m           1kn (g3) NNE glassy\nThu 
+ 14:00       7   2.1m 19.1s  NW   1.4m           1kn (g3) ESE glassy\nThu 1
+ 5:00     6.1   2.2m 18.8s  NW   1.5m           1kn (g3)  SE glassy\nThu 16
+ :00     6.4   2.2m 18.4s  NW   1.4m           0kn (g4) SSW glassy\nThu 17:
+ 00     7.5   2.2m 17.9s  NW   1.4m           1kn (g4) WNW glassy\n\nGenera
+ ted 2026-12-18 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuba
  nas.github.io/surf-calendar-plugin/#spot=tonel
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
 LOCATION:Sagres (Tonel)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Sagres (Tonel) 9/10 · 2.1m 19s NW · 2kn NE
+DESCRIPTION:🔥 Sagres (Tonel) 8/10 · 2.0m 19s NW · 2kn NNE
 TRIGGER;VALUE=DATE-TIME:20261224T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-ed7c62bc6535e50b@surf-windows
-DTSTAMP:20261218T170000Z
+DTSTAMP:20261218T210000Z
 DTSTART:20261225T080000Z
-DTEND:20261225T160000Z
-SUMMARY:🔥 Sagres (Tonel) 8/10 · 2.0m 14s NW · 6kn E
-DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 3 wave models say
-  1.7 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nFri 08:00       8   2.0m 14.1s  NW   1.1m           6kn (g12)   E offsho
- re\nFri 09:00       8   2.0m 14.0s  NW   1.1m           7kn (g12)   E offs
- hore\nFri 10:00       8   2.0m 13.9s  NW   1.1m           7kn (g17)   E of
- fshore\nFri 11:00       8   1.9m 13.8s  NW   1.1m           6kn (g14)   E 
- offshore\nFri 12:00       8   1.9m 13.9s  NW   1.1m           4kn (g11)   
- E glassy\nFri 13:00     6.6   1.9m 13.7s  NW   1.1m           2kn (g8)   E
-  glassy\nFri 14:00       6   1.8m 13.6s  NW   1.0m           1kn (g8)   E 
- glassy\nFri 15:00       6   1.8m 13.5s  NW   1.0m           0kn (g8)  NE g
- lassy\n\nGenerated 2026-12-18 17:00 UTC from Open-Meteo.\n\nFull forecast:
-  https://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
+DTEND:20261225T180000Z
+SUMMARY:🔥 Sagres (Tonel) 9/10 · 2.1m 15s WNW · 3kn ENE
+DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
+  2.0 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nFri 08:00       9   2.1m 15.0s WNW   1.4m           3kn (g7) ENE glassy\
+ nFri 09:00       9   2.1m 14.8s WNW   1.3m           3kn (g7) ENE glassy\n
+ Fri 10:00       9   2.1m 14.7s WNW   1.3m           5kn (g16)   E glassy\n
+ Fri 11:00       9   2.1m 14.5s WNW   1.3m           7kn (g16)   E offshore
+ \nFri 12:00       9   2.1m 14.4s WNW   1.2m           8kn (g16)   E offsho
+ re\nFri 13:00     7.6   2.1m 14.3s WNW   1.2m           9kn (g15)   E offs
+ hore\nFri 14:00       7   2.0m 14.2s WNW   1.2m           8kn (g15) ESE of
+ fshore\nFri 15:00       6   2.0m 14.1s WNW   1.2m           7kn (g15) ESE 
+ offshore\nFri 16:00     6.2   1.9m 13.9s WNW   1.2m           6kn (g8)   E
+  offshore\nFri 17:00     7.1   1.9m 13.8s WNW   1.2m           4kn (g8)   
+ E glassy\n\nGenerated 2026-12-18 21:00 UTC from Open-Meteo.\n\nFull foreca
+ st: https://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
 LOCATION:Sagres (Tonel)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Sagres (Tonel) 8/10 · 2.0m 14s NW · 6kn E
+DESCRIPTION:🔥 Sagres (Tonel) 9/10 · 2.1m 15s WNW · 3kn ENE
 TRIGGER;VALUE=DATE-TIME:20261225T060000Z
 END:VALARM
 END:VEVENT

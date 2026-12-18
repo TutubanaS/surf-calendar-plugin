@@ -9,73 +9,25 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:f5c208169deb0ebf@surf-windows
-DTSTAMP:20261218T170000Z
+DTSTAMP:20261218T210000Z
 DTSTART:20261221T140000Z
 DTEND:20261221T160000Z
-SUMMARY:🤏 Ouddorp 5/10 · 1.0m 6s NW · 8kn WSW
-DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: medium. 4 wave models 
- say 0.7 to 1.1 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 15:00       5   1.0m  6.1s  NW   0.8m           8kn (g14) WSW cro
- ss\nMon 16:00       5   0.9m  6.2s  NW   0.8m           6kn (g13)  SW cros
- s\n\nCheck the webcam before you go: https://www.natural-high.nl/webcam-br
- ouwersdam/#webcamouddorpduin\nGenerated 2026-12-18 17:00 UTC from Open-Met
- eo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#sp
- ot=ouddorp
+SUMMARY:🤏 Ouddorp 5/10 · 0.9m 7s NW · 6kn WSW
+DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: low. 5 wave models say
+  0.6 to 1.2 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 15:00       5   0.9m  6.9s  NW   0.8m           6kn (g12) WSW cross\
+ nMon 16:00       5   0.9m  7.0s  NW   0.8m           4kn (g10)  SW glassy\
+ n\nCheck the webcam before you go: https://www.natural-high.nl/webcam-brou
+ wersdam/#webcamouddorpduin\nGenerated 2026-12-18 21:00 UTC from Open-Meteo
+ .\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot
+ =ouddorp
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ouddorp
 LOCATION:Ouddorp
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Ouddorp 5/10 · 1.0m 6s NW · 8kn WSW
+DESCRIPTION:🤏 Ouddorp 5/10 · 0.9m 7s NW · 6kn WSW
 TRIGGER;VALUE=DATE-TIME:20261221T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c767fb0312ac7ab4@surf-windows
-DTSTAMP:20261218T170000Z
-DTSTART:20261222T080000Z
-DTEND:20261222T120000Z
-SUMMARY:👍 Ouddorp 7.5/10 · 1.5m 6s NW · 5kn SE
-DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low. 4 wave models s
- ay 0.6 to 1.5 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 09:00     7.5   1.5m  6.2s  NW   1.2m           5kn (g13)  SE offs
- hore\nTue 10:00     7.5   1.5m  6.3s  NW   1.4m           4kn (g11) ESE gl
- assy\nTue 11:00     5.8   1.5m  6.3s  NW   1.3m           3kn (g9) ESE gla
- ssy\nTue 12:00     5.5   1.4m  6.1s  NW   1.3m           2kn (g8) ESE glas
- sy\n\nCheck the webcam before you go: https://www.natural-high.nl/webcam-b
- rouwersdam/#webcamouddorpduin\nGenerated 2026-12-18 17:00 UTC from Open-Me
- teo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#s
- pot=ouddorp
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ouddorp
-LOCATION:Ouddorp
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Ouddorp 7.5/10 · 1.5m 6s NW · 5kn SE
-TRIGGER;VALUE=DATE-TIME:20261222T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:625940cb8444e519@surf-windows
-DTSTAMP:20261218T170000Z
-DTSTART:20261225T110000Z
-DTEND:20261225T130000Z
-SUMMARY:🤏 Ouddorp 5/10 · 0.6m 7s NNW · 6kn NE
-DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low. 3 wave models say
-  0.3 to 0.7 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nFri 12:00       5   0.6m  6.5s NNW   0.5m           6kn (g11)  NE cross\
- nFri 13:00       5   0.6m  6.5s NNW   0.5m           6kn (g11)  NE cross\n
- \nCheck the webcam before you go: https://www.natural-high.nl/webcam-brouw
- ersdam/#webcamouddorpduin\nGenerated 2026-12-18 17:00 UTC from Open-Meteo.
- \n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=
- ouddorp
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ouddorp
-LOCATION:Ouddorp
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Ouddorp 5/10 · 0.6m 7s NNW · 6kn NE
-TRIGGER;VALUE=DATE-TIME:20261225T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

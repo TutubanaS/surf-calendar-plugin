@@ -7,4 +7,30 @@ X-WR-CALNAME:Ski: Muntele Mic
 X-WR-TIMEZONE:Europe/Bucharest
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:f19ddafdcfa706cf@surf-windows
+DTSTAMP:20261218T210000Z
+DTSTART:20261223T070000Z
+DTEND:20261223T120000Z
+SUMMARY:🤏 Muntele Mic 5/10 · 20 cm of snow · sunny · -2°C
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nWed 09:00       5      0 cm   
+ sunny           -2°C    5 km/h (g14)\nWed 10:00       5      0 cm   sunny
+            -0°C    4 km/h (g14)\nWed 11:00       5      0 cm   sunny     
+        0°C    3 km/h (g14)\nWed 12:00       5      0 cm   sunny          
+   1°C    2 km/h (g18)\nWed 13:00       5      0 cm   sunny            2°
+ C    3 km/h (g19)\n\nWeather at 1670 m. Snow depth and new snow are the we
+ ather model's numbers\, not the resort's own snow report.\nNotes: Six-seat
+  chairlift and 380 m of vertical\; the biggest ski area in Banat.\nGenerat
+ ed 2026-12-18 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuban
+ as.github.io/surf-calendar-plugin/#spot=muntele-mic
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=muntele-mic
+LOCATION:Muntele Mic
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Muntele Mic 5/10 · 20 cm of snow · sunny · -2°C
+TRIGGER;VALUE=DATE-TIME:20261223T040000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR
