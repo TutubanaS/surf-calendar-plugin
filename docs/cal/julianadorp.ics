@@ -9,15 +9,15 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:65849ae1c0cba386@surf-windows
-DTSTAMP:20261218T230000Z
+DTSTAMP:20261219T030000Z
 DTSTART:20261219T090000Z
 DTEND:20261219T110000Z
 SUMMARY:👍 Julianadorp aan Zee 7/10 · 1.7m 6s SW · 15kn SE
 DESCRIPTION:Best 7/10 at 10:00. Forecast confidence: high. 5 wave models sa
  y 1.2 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nSat 10:00       7   1.7m  6.3s  SW   1.1m          15kn (g25)  SE offsh
+ d\nSat 10:00       7   1.7m  6.3s  SW   1.1m          15kn (g24)  SE offsh
  ore\nSat 11:00     5.5   1.7m  6.7s  SW   1.0m          17kn (g28)  SE off
- shore\n\nGenerated 2026-12-18 23:00 UTC from Open-Meteo.\n\nFull forecast:
+ shore\n\nGenerated 2026-12-19 03:00 UTC from Open-Meteo.\n\nFull forecast:
   https://tutubanas.github.io/surf-calendar-plugin/#spot=julianadorp
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=julianadorp
 LOCATION:Julianadorp aan Zee
@@ -29,49 +29,111 @@ TRIGGER;VALUE=DATE-TIME:20261219T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ab9384ed25cb3613@surf-windows
-DTSTAMP:20261218T230000Z
-DTSTART:20261221T100000Z
-DTEND:20261221T160000Z
-SUMMARY:👍 Julianadorp aan Zee 6.5/10 · 1.4m 7s WNW · 6kn WSW
-DESCRIPTION:Best 6.5/10 at 14:00. Forecast confidence: medium. 5 wave model
- s say 1.0 to 1.6 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nMon 11:00     5.5   1.1m  7.0s WNW   1.0m           4kn (g7) WNW gl
- assy\nMon 12:00     5.5   1.3m  6.8s WNW   1.1m           4kn (g9)   W gla
- ssy\nMon 13:00     5.5   1.4m  7.0s WNW   1.2m           5kn (g10)   W gla
- ssy\nMon 14:00     6.5   1.4m  7.1s WNW   1.2m           6kn (g10) WSW ons
- hore\nMon 15:00       5   1.4m  7.3s WNW   1.1m           6kn (g12) WSW on
- shore\nMon 16:00       5   1.4m  7.7s WNW   1.1m           6kn (g12)  SW o
- nshore\n\nGenerated 2026-12-18 23:00 UTC from Open-Meteo.\n\nFull forecast
- : https://tutubanas.github.io/surf-calendar-plugin/#spot=julianadorp
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=julianadorp
-LOCATION:Julianadorp aan Zee
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Julianadorp aan Zee 6.5/10 · 1.4m 7s WNW · 6kn WSW
-TRIGGER;VALUE=DATE-TIME:20261221T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:8f3b1c4e9c6d16d1@surf-windows
-DTSTAMP:20261218T230000Z
-DTSTART:20261225T090000Z
-DTEND:20261225T120000Z
-SUMMARY:🤏 Julianadorp aan Zee 5/10 · 0.9m 7s NNW · 4kn WSW
-DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low. 4 wave models say
-  0.8 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nFri 10:00       5   0.9m  7.0s NNW   0.8m           4kn (g14) WSW glassy
- \nFri 11:00       5   0.9m  7.0s NNW   0.8m           5kn (g13)  SW glassy
- \nFri 12:00       5   0.9m  7.1s  NW   0.8m           6kn (g13)  SW onshor
- e\n\nGenerated 2026-12-18 23:00 UTC from Open-Meteo.\n\nFull forecast: htt
+UID:70a468237ab693ff@surf-windows
+DTSTAMP:20261219T030000Z
+DTSTART:20261219T140000Z
+DTEND:20261219T160000Z
+SUMMARY:🤏 Julianadorp aan Zee 5/10 · 1.6m 6s SW · 13kn SSE
+DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: medium. 5 wave models 
+ say 1.0 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nSat 15:00       5   1.6m  6.2s  SW   1.0m          13kn (g24) SSE cro
+ ss\nSat 16:00       5   1.5m  7.0s  SW   1.1m          12kn (g20) SSE cros
+ s\n\nGenerated 2026-12-19 03:00 UTC from Open-Meteo.\n\nFull forecast: htt
  ps://tutubanas.github.io/surf-calendar-plugin/#spot=julianadorp
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=julianadorp
 LOCATION:Julianadorp aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Julianadorp aan Zee 5/10 · 0.9m 7s NNW · 4kn WSW
+DESCRIPTION:🤏 Julianadorp aan Zee 5/10 · 1.6m 6s SW · 13kn SSE
+TRIGGER;VALUE=DATE-TIME:20261219T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:5f520823c1a26484@surf-windows
+DTSTAMP:20261219T030000Z
+DTSTART:20261221T120000Z
+DTEND:20261221T160000Z
+SUMMARY:👍 Julianadorp aan Zee 6.5/10 · 1.2m 7s WNW · 5kn WSW
+DESCRIPTION:Best 6.5/10 at 14:00. Forecast confidence: medium. 5 wave model
+ s say 1.0 to 1.6 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nMon 13:00     5.5   1.3m  7.0s WNW   1.1m           6kn (g12)   W o
+ nshore\nMon 14:00     6.5   1.2m  7.1s WNW   1.1m           5kn (g10) WSW 
+ glassy\nMon 15:00     6.5   1.2m  7.3s WNW   1.0m           5kn (g10) WSW 
+ glassy\nMon 16:00     6.5   1.2m  7.7s WNW   1.0m           5kn (g9)  SW g
+ lassy\n\nGenerated 2026-12-19 03:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://tutubanas.github.io/surf-calendar-plugin/#spot=julianadorp
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=julianadorp
+LOCATION:Julianadorp aan Zee
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Julianadorp aan Zee 6.5/10 · 1.2m 7s WNW · 5kn WSW
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:256c31e3810e727e@surf-windows
+DTSTAMP:20261219T030000Z
+DTSTART:20261222T080000Z
+DTEND:20261222T100000Z
+SUMMARY:🤏 Julianadorp aan Zee 5.5/10 · 1.0m 6s SW · 5kn SE
+DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low. 4 wave models s
+ ay 0.9 to 1.2 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 09:00     5.5   1.0m  6.0s  SW   0.9m           5kn (g9)  SE offsh
+ ore\nTue 10:00       5   1.0m  6.0s  SW   0.8m           6kn (g10)  SE off
+ shore\n\nGenerated 2026-12-19 03:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://tutubanas.github.io/surf-calendar-plugin/#spot=julianadorp
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=julianadorp
+LOCATION:Julianadorp aan Zee
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Julianadorp aan Zee 5.5/10 · 1.0m 6s SW · 5kn SE
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f18c203f0c374d63@surf-windows
+DTSTAMP:20261219T030000Z
+DTSTART:20261222T140000Z
+DTEND:20261222T160000Z
+SUMMARY:🤏 Julianadorp aan Zee 5/10 · 1.1m 6s WNW · 2kn WNW
+DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: low. 4 wave models say
+  0.9 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 15:00       5   1.1m  6.1s WNW   0.9m           2kn (g5) WNW glassy\
+ nTue 16:00       5   1.1m  6.2s WNW   1.0m           3kn (g6)  NW glassy\n
+ \nGenerated 2026-12-19 03:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //tutubanas.github.io/surf-calendar-plugin/#spot=julianadorp
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=julianadorp
+LOCATION:Julianadorp aan Zee
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Julianadorp aan Zee 5/10 · 1.1m 6s WNW · 2kn WNW
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:996aac73f793758e@surf-windows
+DTSTAMP:20261219T030000Z
+DTSTART:20261225T080000Z
+DTEND:20261225T120000Z
+SUMMARY:🤏 Julianadorp aan Zee 5/10 · 1.1m 7s NNW · 3kn WSW
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 4 wave models say
+  0.8 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nFri 09:00       5   1.1m  7.1s NNW   0.9m           3kn (g15) WSW glassy
+ \nFri 10:00       5   1.1m  7.2s NNW   0.9m           4kn (g14) WSW glassy
+ \nFri 11:00       5   1.1m  7.2s NNW   0.8m           5kn (g13)  SW glassy
+ \nFri 12:00       5   1.1m  7.2s NNW   0.8m           6kn (g13)  SW onshor
+ e\n\nGenerated 2026-12-19 03:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://tutubanas.github.io/surf-calendar-plugin/#spot=julianadorp
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=julianadorp
+LOCATION:Julianadorp aan Zee
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Julianadorp aan Zee 5/10 · 1.1m 7s NNW · 3kn WSW
 TRIGGER;VALUE=DATE-TIME:20261225T050000Z
 END:VALARM
 END:VEVENT

@@ -8,58 +8,31 @@ X-WR-TIMEZONE:Europe/Vienna
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:fd2260554f7c627c@surf-windows
-DTSTAMP:20261218T230000Z
-DTSTART:20261220T080000Z
-DTEND:20261220T150000Z
-SUMMARY:🤏 Lech Zürs 5/10 · 5 cm new snow · snowing · -1°C
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high.\n\nHour (local) 
-  score  new snow  sky           temp   wind\nSun 09:00       5      5 cm  
-  snowing         -1°C    8 km/h (g38)\nSun 10:00       5      5 cm   snow
- ing         -1°C    8 km/h (g42)\nSun 11:00       5      5 cm   snowing  
-        -1°C    7 km/h (g41)\nSun 12:00       5      5 cm   cloudy        
-   -1°C    9 km/h (g30)\nSun 13:00       5      5 cm   snowing         -1
- °C    8 km/h (g37)\nSun 14:00       5      5 cm   cloudy          -1°C  
-   8 km/h (g29)\nSun 15:00       5      5 cm   cloudy          -0°C    9 k
- m/h (g30)\n\nWeather at 2110 m. Snow depth and new snow are the weather mo
- del's numbers\, not the resort's own snow report.\nNotes: Lots of snow\, q
- uiet and upmarket.\nGenerated 2026-12-18 23:00 UTC from Open-Meteo.\n\nFul
- l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=lech
+UID:bf2ce0c61c849271@surf-windows
+DTSTAMP:20261219T030000Z
+DTSTART:20261221T130000Z
+DTEND:20261221T150000Z
+SUMMARY:🤏 Lech Zürs 5.5/10 · 5 cm new snow · snowing · -4°C
+DESCRIPTION:Best 5.5/10 at 14:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nMon 14:00     5.5      5 
+ cm   snowing         -4°C    9 km/h (g24)\nMon 15:00     5.5      6 cm   
+ snowing         -4°C    8 km/h (g24)\n\nWeather at 2110 m. Snow depth and
+  new snow are the weather model's numbers\, not the resort's own snow repo
+ rt.\nNotes: Lots of snow\, quiet and upmarket.\nGenerated 2026-12-19 03:00
+  UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-c
+ alendar-plugin/#spot=lech
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=lech
 LOCATION:Lech Zürs
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Lech Zürs 5/10 · 5 cm new snow · snowing · -1°C
-TRIGGER;VALUE=DATE-TIME:20261220T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:91dce746ba7b3ef6@surf-windows
-DTSTAMP:20261218T230000Z
-DTSTART:20261224T110000Z
-DTEND:20261224T130000Z
-SUMMARY:🤏 Lech Zürs 5/10 · 68 cm of snow · partly sunny · -8°C
-DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nThu 12:00       5      0 cm   
- partly sunny    -8°C    0 km/h (g23)\nThu 13:00       5      0 cm   partl
- y sunny    -8°C    0 km/h (g23)\n\nWeather at 2110 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Lots of snow\, quiet and upmarket.\nGenerated 2026-12-18 23:00 UTC 
- from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calend
- ar-plugin/#spot=lech
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=lech
-LOCATION:Lech Zürs
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Lech Zürs 5/10 · 68 cm of snow · partly sunny · -8°C
-TRIGGER;VALUE=DATE-TIME:20261224T050000Z
+DESCRIPTION:🤏 Lech Zürs 5.5/10 · 5 cm new snow · snowing · -4°C
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:acaa6bd745a90f38@surf-windows
-DTSTAMP:20261218T230000Z
+DTSTAMP:20261219T030000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T150000Z
 SUMMARY:🤏 Lech Zürs 6/10 · 68 cm of snow · sunny · -8°C
@@ -73,7 +46,7 @@ DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)
  6 km/h (g35)\nFri 15:00       6      0 cm   sunny           -5°C    6 km/
  h (g35)\n\nWeather at 2110 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Lots of snow\, qui
- et and upmarket.\nGenerated 2026-12-18 23:00 UTC from Open-Meteo.\n\nFull 
+ et and upmarket.\nGenerated 2026-12-19 03:00 UTC from Open-Meteo.\n\nFull 
  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=lech
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=lech
 LOCATION:Lech Zürs
