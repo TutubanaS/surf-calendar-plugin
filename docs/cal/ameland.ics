@@ -8,105 +8,125 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:9bf813c353a24a93@surf-windows
-DTSTAMP:20261219T120000Z
-DTSTART:20261221T100000Z
-DTEND:20261221T160000Z
-SUMMARY:🔥 Ameland (Nes) 8/10 · 0.9m 9s NW · 2kn SW
-DESCRIPTION:Best 8/10 at 15:00. Forecast confidence: medium. 5 wave models 
- say 0.7 to 0.9 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 11:00       5   0.6m  9.3s  NW   0.7m           7kn (g13)   W cro
- ss\nMon 12:00       5   0.7m  9.3s  NW   0.7m           6kn (g12)   W cros
- s\nMon 13:00       5   0.8m  9.2s  NW   0.8m           5kn (g12)  NW onsho
- re\nMon 14:00     6.4   0.9m  9.2s  NW   0.8m           2kn (g9)   W glass
- y\nMon 15:00       8   0.9m  9.2s  NW   0.9m           2kn (g4)  SW glassy
- \nMon 16:00       8   0.9m  9.2s  NW   0.9m           4kn (g5) SSW glassy\
- n\nCheck the webcam before you go: https://www.strandweer.nu/livestreams/a
- meland/\nGenerated 2026-12-19 12:00 UTC from Open-Meteo.\n\nFull forecast:
-  https://tutubanas.github.io/surf-calendar-plugin/#spot=ameland
+UID:49a6ec78c6d05b02@surf-windows
+DTSTAMP:20261219T150000Z
+DTSTART:20261221T090000Z
+DTEND:20261221T130000Z
+SUMMARY:🤏 Ameland (Nes) 6/10 · 0.6m 10s NW · 6kn SW
+DESCRIPTION:Best 6/10 at 12:00. Forecast confidence: medium. 5 wave models 
+ say 0.5 to 0.8 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 10:00       5   0.5m 10.2s NNW   0.5m           5kn (g10) WSW gla
+ ssy\nMon 11:00       5   0.5m  9.9s  NW   0.7m           4kn (g7)  SW glas
+ sy\nMon 12:00       6   0.6m  9.8s  NW   0.8m           6kn (g10)  SW offs
+ hore\nMon 13:00       5   0.8m  9.6s  NW   0.8m           5kn (g9) WNW ons
+ hore\n\nCheck the webcam before you go: https://www.strandweer.nu/livestre
+ ams/ameland/\nGenerated 2026-12-19 15:00 UTC from Open-Meteo.\n\nFull fore
+ cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ameland
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ameland
 LOCATION:Ameland (Nes)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Ameland (Nes) 8/10 · 0.9m 9s NW · 2kn SW
+DESCRIPTION:🤏 Ameland (Nes) 6/10 · 0.6m 10s NW · 6kn SW
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:3f307984383e5e7d@surf-windows
+DTSTAMP:20261219T150000Z
+DTSTART:20261221T140000Z
+DTEND:20261221T160000Z
+SUMMARY:🔥 Ameland (Nes) 8/10 · 0.9m 9s NW · 3kn SW
+DESCRIPTION:Best 8/10 at 16:00. Forecast confidence: medium. 5 wave models 
+ say 0.8 to 1.1 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 15:00     6.5   0.9m  9.2s  NW   0.9m           3kn (g12)  NW gla
+ ssy\nMon 16:00       8   0.9m  9.2s  NW   0.9m           3kn (g6)  SW glas
+ sy\n\nCheck the webcam before you go: https://www.strandweer.nu/livestream
+ s/ameland/\nGenerated 2026-12-19 15:00 UTC from Open-Meteo.\n\nFull foreca
+ st: https://tutubanas.github.io/surf-calendar-plugin/#spot=ameland
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ameland
+LOCATION:Ameland (Nes)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Ameland (Nes) 8/10 · 0.9m 9s NW · 3kn SW
 TRIGGER;VALUE=DATE-TIME:20261221T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e4a52d434a0655f2@surf-windows
-DTSTAMP:20261219T120000Z
+DTSTAMP:20261219T150000Z
 DTSTART:20261222T080000Z
 DTEND:20261222T160000Z
-SUMMARY:👍 Ameland (Nes) 7.5/10 · 0.7m 10s NNW · 6kn S
-DESCRIPTION:Best 7.5/10 at 15:00. Forecast confidence: medium. 4 wave model
- s say 0.5 to 0.7 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nTue 09:00       5   0.8m  8.6s  NW   0.6m           9kn (g16) SSE o
- ffshore\nTue 10:00       5   0.7m  8.6s  NW   0.7m           9kn (g15) SSE
-  offshore\nTue 11:00       5   0.7m  8.8s  NW   0.7m           8kn (g14) S
- SE offshore\nTue 12:00       5   0.7m  9.1s NNW   0.7m           8kn (g15)
-  SSE offshore\nTue 13:00       6   0.7m  9.2s NNW   0.7m           7kn (g1
- 4)   S offshore\nTue 14:00     6.3   0.7m  9.5s NNW   0.7m           6kn (
- g12)   S offshore\nTue 15:00     7.5   0.7m  9.9s NNW   0.7m           6kn
-  (g12)   S offshore\nTue 16:00       5   0.7m 10.3s NNW   0.7m           5
- kn (g10)   S offshore\n\nCheck the webcam before you go: https://www.stran
- dweer.nu/livestreams/ameland/\nGenerated 2026-12-19 12:00 UTC from Open-Me
- teo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#s
- pot=ameland
+SUMMARY:🤏 Ameland (Nes) 5/10 · 0.7m 9s NW · 8kn SE
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium. 4 wave models 
+ say 0.6 to 0.8 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nTue 09:00       5   0.7m  8.6s  NW   0.6m           8kn (g14)  SE off
+ shore\nTue 10:00       5   0.7m  8.6s  NW   0.6m           8kn (g14)  SE o
+ ffshore\nTue 11:00       5   0.7m  8.9s  NW   0.7m           8kn (g14)  SE
+  offshore\nTue 12:00       5   0.6m  9.1s NNW   0.7m           7kn (g14)  
+ SE offshore\nTue 13:00       5   0.6m  9.4s NNW   0.6m           7kn (g14)
+   SE offshore\nTue 14:00       5   0.6m  9.7s NNW   0.6m           7kn (g1
+ 3)  SE offshore\nTue 15:00       5   0.6m 10.0s NNW   0.6m           6kn (
+ g12)  SE offshore\nTue 16:00       5   0.6m 10.2s NNW   0.6m           4kn
+  (g9) ESE glassy\n\nCheck the webcam before you go: https://www.strandweer
+ .nu/livestreams/ameland/\nGenerated 2026-12-19 15:00 UTC from Open-Meteo.\
+ n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=a
+ meland
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ameland
 LOCATION:Ameland (Nes)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Ameland (Nes) 7.5/10 · 0.7m 10s NNW · 6kn S
+DESCRIPTION:🤏 Ameland (Nes) 5/10 · 0.7m 9s NW · 8kn SE
 TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:f9b8ba4f61fe6019@surf-windows
-DTSTAMP:20261219T120000Z
+DTSTAMP:20261219T150000Z
 DTSTART:20261223T080000Z
 DTEND:20261223T130000Z
-SUMMARY:🤏 Ameland (Nes) 5/10 · 0.8m 8s NW · 11kn SW
+SUMMARY:🤏 Ameland (Nes) 5/10 · 0.8m 9s NW · 11kn SW
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 4 wave models say
-  0.6 to 1.1 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 09:00       5   0.8m  8.3s  NW   0.7m          11kn (g18)  SW cross\
- nWed 10:00       5   0.8m  8.3s  NW   0.7m          12kn (g19)  SW cross\n
- Wed 11:00       5   0.8m  8.3s  NW   0.6m          13kn (g21)  SW cross\nW
- ed 12:00       5   0.8m  8.3s  NW   0.6m          14kn (g22)  SW offshore\
- nWed 13:00       5   0.9m  8.3s  NW   0.6m          14kn (g24)  SW offshor
- e\n\nCheck the webcam before you go: https://www.strandweer.nu/livestreams
- /ameland/\nGenerated 2026-12-19 12:00 UTC from Open-Meteo.\n\nFull forecas
- t: https://tutubanas.github.io/surf-calendar-plugin/#spot=ameland
+  0.5 to 0.9 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 09:00       5   0.8m  8.6s  NW   0.6m          11kn (g18)  SW cross\
+ nWed 10:00       5   0.8m  8.3s  NW   0.6m          12kn (g19)  SW cross\n
+ Wed 11:00       5   0.8m  8.3s  NW   0.6m          13kn (g21)  SW offshore
+ \nWed 12:00       5   0.8m  8.3s  NW   0.6m          14kn (g22)  SW offsho
+ re\nWed 13:00       5   0.8m  8.3s  NW   0.6m          15kn (g24)  SW offs
+ hore\n\nCheck the webcam before you go: https://www.strandweer.nu/livestre
+ ams/ameland/\nGenerated 2026-12-19 15:00 UTC from Open-Meteo.\n\nFull fore
+ cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ameland
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ameland
 LOCATION:Ameland (Nes)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Ameland (Nes) 5/10 · 0.8m 8s NW · 11kn SW
+DESCRIPTION:🤏 Ameland (Nes) 5/10 · 0.8m 9s NW · 11kn SW
 TRIGGER;VALUE=DATE-TIME:20261223T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:f48c242ca0ccf41a@surf-windows
-DTSTAMP:20261219T120000Z
+DTSTAMP:20261219T150000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T110000Z
-SUMMARY:🤏 Ameland (Nes) 5.5/10 · 1.1m 9s NNW · 13kn WSW
-DESCRIPTION:Best 5.5/10 at 10:00. Forecast confidence: low. 4 wave models s
- ay 0.8 to 1.1 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nFri 09:00       5   1.1m 10.1s WNW   0.9m          12kn (g22) WSW cros
- s\nFri 10:00     5.5   1.1m  8.6s NNW   0.9m          13kn (g23) WSW cross
- \nFri 11:00       5   1.0m  7.0s NNW   0.8m          14kn (g24) WSW cross\
- n\nCheck the webcam before you go: https://www.strandweer.nu/livestreams/a
- meland/\nGenerated 2026-12-19 12:00 UTC from Open-Meteo.\n\nFull forecast:
-  https://tutubanas.github.io/surf-calendar-plugin/#spot=ameland
+SUMMARY:🤏 Ameland (Nes) 5/10 · 1.0m 7s NW · 12kn WSW
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 4 wave models say
+  0.9 to 1.1 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nFri 09:00       5   1.0m  7.2s  NW   0.8m          12kn (g22) WSW cross\
+ nFri 10:00       5   1.1m  7.2s  NW   0.8m          13kn (g23) WSW cross\n
+ Fri 11:00       5   1.1m  7.1s  NW   0.8m          14kn (g24) WSW cross\n\
+ nCheck the webcam before you go: https://www.strandweer.nu/livestreams/ame
+ land/\nGenerated 2026-12-19 15:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ttps://tutubanas.github.io/surf-calendar-plugin/#spot=ameland
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ameland
 LOCATION:Ameland (Nes)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Ameland (Nes) 5.5/10 · 1.1m 9s NNW · 13kn WSW
+DESCRIPTION:🤏 Ameland (Nes) 5/10 · 1.0m 7s NW · 12kn WSW
 TRIGGER;VALUE=DATE-TIME:20261225T050000Z
 END:VALARM
 END:VEVENT
