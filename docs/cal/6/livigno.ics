@@ -8,42 +8,19 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-3170279a3f0466d1@surf-windows
-DTSTAMP:20261219T050000Z
-DTSTART:20261220T130000Z
-DTEND:20261220T150000Z
-SUMMARY:👍 Livigno 7.5/10 · 21 cm new snow · snowing · -3°C
-DESCRIPTION:Best 7.5/10 at 14:00. Forecast confidence: high.\n\nHour (local
- )  score  new snow  sky           temp   wind\nSun 14:00     7.5     21 cm
-    snowing         -3°C   11 km/h (g42)\nSun 15:00     7.5     22 cm   sn
- owing         -3°C    7 km/h (g32)\n\nWeather at 2470 m. Snow depth and n
- ew snow are the weather model's numbers\, not the resort's own snow report
- .\nNotes: High and cold\, good parks.\nGenerated 2026-12-19 05:00 UTC from
-  Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-p
- lugin/#spot=livigno
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=livigno
-LOCATION:Livigno
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Livigno 7.5/10 · 21 cm new snow · snowing · -3°C
-TRIGGER;VALUE=DATE-TIME:20261220T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-92f720325a6123ba@surf-windows
-DTSTAMP:20261219T050000Z
-DTSTART:20261225T080000Z
-DTEND:20261225T120000Z
-SUMMARY:🤏 Livigno 6/10 · 84 cm of snow · sunny · -9°C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nFri 09:00       6      0 cm   
- sunny           -9°C    6 km/h (g32)\nFri 10:00       6      0 cm   sunny
-            -8°C    6 km/h (g32)\nFri 11:00       6      0 cm   sunny     
-       -8°C    6 km/h (g28)\nFri 12:00       6      0 cm   sunny          
-  -7°C    6 km/h (g28)\n\nWeather at 2470 m. Snow depth and new snow are t
+UID:from6-5658c2dc1374a5b9@surf-windows
+DTSTAMP:20261219T090000Z
+DTSTART:20261224T110000Z
+DTEND:20261224T150000Z
+SUMMARY:🤏 Livigno 6/10 · 80 cm of snow · sunny · -7°C
+DESCRIPTION:Best 6/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nThu 12:00       6      2 cm   
+ sunny           -7°C    1 km/h (g20)\nThu 13:00       6      2 cm   sunny
+            -6°C    0 km/h (g20)\nThu 14:00       6      2 cm   sunny     
+       -6°C    1 km/h (g23)\nThu 15:00       6      2 cm   sunny          
+  -6°C    2 km/h (g23)\n\nWeather at 2470 m. Snow depth and new snow are t
  he weather model's numbers\, not the resort's own snow report.\nNotes: Hig
- h and cold\, good parks.\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\
+ h and cold\, good parks.\nGenerated 2026-12-19 09:00 UTC from Open-Meteo.\
  n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=l
  ivigno
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=livigno
@@ -51,8 +28,32 @@ LOCATION:Livigno
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Livigno 6/10 · 84 cm of snow · sunny · -9°C
-TRIGGER;VALUE=DATE-TIME:20261225T050000Z
+DESCRIPTION:🤏 Livigno 6/10 · 80 cm of snow · sunny · -7°C
+TRIGGER;VALUE=DATE-TIME:20261224T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-0bcc137322acd209@surf-windows
+DTSTAMP:20261219T090000Z
+DTSTART:20261226T080000Z
+DTEND:20261226T110000Z
+SUMMARY:🤏 Livigno 6/10 · 80 cm of snow · sunny · -4°C
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nSat 09:00       6      0 cm   
+ sunny           -4°C    6 km/h (g23)\nSat 10:00       6      0 cm   sunny
+            -5°C    8 km/h (g23)\nSat 11:00       6      0 cm   sunny     
+       -3°C    7 km/h (g23)\n\nWeather at 2470 m. Snow depth and new snow 
+ are the weather model's numbers\, not the resort's own snow report.\nNotes
+ : High and cold\, good parks.\nGenerated 2026-12-19 09:00 UTC from Open-Me
+ teo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#s
+ pot=livigno
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=livigno
+LOCATION:Livigno
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Livigno 6/10 · 80 cm of snow · sunny · -4°C
+TRIGGER;VALUE=DATE-TIME:20261226T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

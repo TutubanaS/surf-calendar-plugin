@@ -9,22 +9,23 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-fca7d0bbfcdd9a55@surf-windows
-DTSTAMP:20261219T050000Z
+DTSTAMP:20261219T090000Z
 DTSTART:20261219T070000Z
-DTEND:20261219T150000Z
+DTEND:20261219T160000Z
 SUMMARY:🔥 Tifnit 9/10 · 2.1m 13s NW · 4kn E
 DESCRIPTION:Best 9/10 at 10:00. Forecast confidence: high. 5 wave models sa
  y 1.7 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nSat 07:00     8.5   2.0m 12.3s  NW   1.5m           4kn (g7)   E glassy
+ d\nSat 07:00     8.5   2.0m 12.3s  NW   1.5m           4kn (g6)   E glassy
  \nSat 08:00     8.5   2.0m 12.3s  NW   1.5m           4kn (g7)   E glassy\
  nSat 09:00       8   2.0m 12.6s  NW   1.6m           4kn (g7)   E glassy\n
  Sat 10:00       9   2.1m 13.0s  NW   1.6m           4kn (g7)   E glassy\nS
  at 11:00       9   2.1m 13.1s  NW   1.6m           4kn (g7)   E glassy\nSa
  t 12:00       8   2.1m 13.5s  NW   1.7m           1kn (g7)  NE glassy\nSat
   13:00     6.8   2.2m 13.3s  NW   1.7m           4kn (g7)   W glassy\nSat 
- 14:00     6.1   2.2m 13.5s  NW   1.7m           6kn (g10)   W onshore\n\nG
- enerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull forecast: https://t
- utubanas.github.io/surf-calendar-plugin/#spot=tifnit
+ 14:00     6.1   2.2m 13.5s  NW   1.7m           5kn (g10)   W onshore\nSat
+  15:00       6   2.3m 13.5s  NW   1.8m           6kn (g10)   W onshore\n\n
+ Generated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ tutubanas.github.io/surf-calendar-plugin/#spot=tifnit
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tifnit
 LOCATION:Tifnit
 TRANSP:TRANSPARENT
@@ -36,31 +37,31 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-10dd8b86fa50ff2b@surf-windows
-DTSTAMP:20261219T050000Z
+DTSTAMP:20261219T090000Z
 DTSTART:20261220T070000Z
 DTEND:20261220T120000Z
-SUMMARY:🔥 Tifnit 9.5/10 · 2.4m 13s NW · 3kn E
+SUMMARY:🔥 Tifnit 9.5/10 · 2.4m 13s NW · 3kn ENE
 DESCRIPTION:Best 9.5/10 at 09:00. Forecast confidence: high. 5 wave models 
  say 2.0 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSun 07:00       9   2.2m 12.7s  NW   1.7m           3kn (g5) ESE glas
- sy\nSun 08:00       9   2.3m 12.7s  NW   1.8m           3kn (g5) ESE glass
- y\nSun 09:00     9.5   2.4m 13.2s  NW   1.8m           3kn (g4)   E glassy
+ ind\nSun 07:00       9   2.2m 12.7s  NW   1.7m           4kn (g5) ESE glas
+ sy\nSun 08:00       9   2.3m 12.7s  NW   1.8m           3kn (g5)   E glass
+ y\nSun 09:00     9.5   2.4m 13.2s  NW   1.8m           3kn (g4) ENE glassy
  \nSun 10:00       9   2.7m 14.3s  NW   2.0m           3kn (g5) ENE glassy\
  nSun 11:00       6   2.9m 17.6s  NW   2.3m           1kn (g5)   N glassy\n
- \nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ \nGenerated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull forecast: https:
  //tutubanas.github.io/surf-calendar-plugin/#spot=tifnit
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tifnit
 LOCATION:Tifnit
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Tifnit 9.5/10 · 2.4m 13s NW · 3kn E
+DESCRIPTION:🔥 Tifnit 9.5/10 · 2.4m 13s NW · 3kn ENE
 TRIGGER;VALUE=DATE-TIME:20261220T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-f1ff2381b23e87e9@surf-windows
-DTSTAMP:20261219T050000Z
+DTSTAMP:20261219T090000Z
 DTSTART:20261221T070000Z
 DTEND:20261221T130000Z
 SUMMARY:👍 Tifnit 7.5/10 · 3.4m 16s NW · 4kn E
@@ -72,7 +73,7 @@ DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: medium. 5 wave model
  sy\nMon 10:00     7.5   3.2m 15.6s  NW   2.5m           3kn (g6)   E glass
  y\nMon 11:00       7   3.2m 15.1s  NW   2.5m           2kn (g6)   E glassy
  \nMon 12:00     7.5   3.1m 15.0s  NW   2.3m           3kn (g6)  NW glassy\
- n\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull forecast: https
+ n\nGenerated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull forecast: https
  ://tutubanas.github.io/surf-calendar-plugin/#spot=tifnit
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tifnit
 LOCATION:Tifnit
@@ -85,21 +86,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-abe881fbffdd0302@surf-windows
-DTSTAMP:20261219T050000Z
+DTSTAMP:20261219T090000Z
 DTSTART:20261222T080000Z
 DTEND:20261222T150000Z
 SUMMARY:🔥 Tifnit 9/10 · 2.1m 13s NNW · 3kn ESE
-DESCRIPTION:Best 9/10 at 09:00. Forecast confidence: low. 4 wave models say
-  1.7 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 08:00     8.3   2.1m 13.2s NNW   1.5m           4kn (g5) ESE glassy\
- nTue 09:00       9   2.1m 13.1s NNW   1.5m           3kn (g5) ESE glassy\n
- Tue 10:00       9   2.0m 13.2s NNW   1.4m           2kn (g6) ESE glassy\nT
- ue 11:00     7.5   2.0m 13.1s NNW   1.4m           1kn (g6) WNW glassy\nTu
- e 12:00     6.5   1.9m 12.9s NNW   1.4m           3kn (g6) WNW glassy\nTue
-  13:00     6.5   1.9m 12.9s NNW   1.3m           4kn (g10) WNW glassy\nTue
-  14:00     6.5   1.9m 12.8s NNW   1.3m           6kn (g10) WNW onshore\n\n
- Generated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull forecast: https://
- tutubanas.github.io/surf-calendar-plugin/#spot=tifnit
+DESCRIPTION:Best 9/10 at 09:00. Forecast confidence: medium. 4 wave models 
+ say 1.7 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nTue 08:00     8.3   2.1m 13.2s NNW   1.5m           4kn (g5) ESE glas
+ sy\nTue 09:00       9   2.1m 13.1s NNW   1.5m           3kn (g5) ESE glass
+ y\nTue 10:00       9   2.0m 13.2s NNW   1.4m           2kn (g6) ESE glassy
+ \nTue 11:00     7.5   2.0m 13.1s NNW   1.4m           1kn (g6) WNW glassy\
+ nTue 12:00     6.5   1.9m 12.9s NNW   1.4m           3kn (g6) WNW glassy\n
+ Tue 13:00     6.5   1.9m 12.9s NNW   1.3m           4kn (g10) WNW glassy\n
+ Tue 14:00     6.5   1.9m 12.8s NNW   1.3m           6kn (g10) WNW onshore\
+ n\nGenerated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull forecast: https
+ ://tutubanas.github.io/surf-calendar-plugin/#spot=tifnit
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tifnit
 LOCATION:Tifnit
 TRANSP:TRANSPARENT
@@ -111,52 +112,78 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-dcf3190a68f3eb55@surf-windows
-DTSTAMP:20261219T050000Z
+DTSTAMP:20261219T090000Z
 DTSTART:20261224T120000Z
 DTEND:20261224T140000Z
-SUMMARY:🤏 Tifnit 6/10 · 1.2m 13s NNW · 3kn WNW
+SUMMARY:🤏 Tifnit 6/10 · 1.2m 13s NNW · 3kn W
 DESCRIPTION:Best 6/10 at 12:00. Forecast confidence: low. 4 wave models say
   1.1 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 12:00       6   1.2m 12.8s NNW   0.8m           3kn (g6) WNW glassy\
- nThu 13:00       6   1.2m 14.1s NNW   0.8m           5kn (g14) WNW onshore
- \n\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull forecast: http
- s://tutubanas.github.io/surf-calendar-plugin/#spot=tifnit
+ \nThu 12:00       6   1.2m 12.8s NNW   0.8m           3kn (g6)   W glassy\
+ nThu 13:00       6   1.2m 14.1s NNW   0.8m           5kn (g12) WNW glassy\
+ n\nGenerated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull forecast: https
+ ://tutubanas.github.io/surf-calendar-plugin/#spot=tifnit
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tifnit
 LOCATION:Tifnit
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Tifnit 6/10 · 1.2m 13s NNW · 3kn WNW
+DESCRIPTION:🤏 Tifnit 6/10 · 1.2m 13s NNW · 3kn W
 TRIGGER;VALUE=DATE-TIME:20261224T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-067dd36cacdbfc7a@surf-windows
-DTSTAMP:20261219T050000Z
+DTSTAMP:20261219T090000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T180000Z
-SUMMARY:🔥 Tifnit 9/10 · 1.3m 15s NW · 8kn E
+SUMMARY:🔥 Tifnit 9/10 · 1.3m 15s NW · 6kn E
 DESCRIPTION:Best 9/10 at 11:00. Forecast confidence: low. 4 wave models say
   1.2 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nFri 08:00       7   1.3m 16.4s  NW   1.2m           5kn (g8)   E glassy\
- nFri 09:00       7   1.3m 16.2s  NW   1.2m           5kn (g8)   E offshore
- \nFri 10:00     7.8   1.3m 15.9s  NW   1.2m           6kn (g13)   E offsho
- re\nFri 11:00       9   1.3m 15.4s  NW   1.2m           8kn (g13)   E offs
- hore\nFri 12:00       9   1.3m 15.2s  NW   1.2m           7kn (g13) ENE of
- fshore\nFri 13:00       8   1.3m 15.1s  NW   1.2m           4kn (g9) ENE g
- lassy\nFri 14:00       6   1.3m 14.9s  NW   1.2m           2kn (g9)  NW gl
- assy\nFri 15:00       6   1.3m 14.8s  NW   1.2m           5kn (g9) WNW ons
- hore\nFri 16:00       6   1.3m 14.7s  NW   1.2m           6kn (g9) WNW ons
- hore\nFri 17:00       6   1.3m 14.6s  NW   1.2m           5kn (g9) WNW ons
- hore\n\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull forecast: 
- https://tutubanas.github.io/surf-calendar-plugin/#spot=tifnit
+ \nFri 08:00       7   1.3m 16.4s  NW   1.2m           4kn (g7)   E glassy\
+ nFri 09:00       7   1.3m 16.2s  NW   1.2m           4kn (g7)   E glassy\n
+ Fri 10:00     7.8   1.3m 15.9s  NW   1.2m           5kn (g10)   E glassy\n
+ Fri 11:00       9   1.3m 15.4s  NW   1.2m           6kn (g10)   E offshore
+ \nFri 12:00       9   1.3m 15.2s  NW   1.2m           5kn (g10)   E offsho
+ re\nFri 13:00       7   1.3m 15.1s  NW   1.2m           2kn (g9)  NE glass
+ y\nFri 14:00       6   1.3m 14.9s  NW   1.2m           3kn (g9) WNW glassy
+ \nFri 15:00       6   1.3m 14.8s  NW   1.2m           6kn (g9) WNW onshore
+ \nFri 16:00       6   1.3m 14.7s  NW   1.2m           6kn (g7) WNW onshore
+ \nFri 17:00       6   1.3m 14.6s  NW   1.2m           4kn (g7) WNW glassy\
+ n\nGenerated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull forecast: https
+ ://tutubanas.github.io/surf-calendar-plugin/#spot=tifnit
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tifnit
 LOCATION:Tifnit
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Tifnit 9/10 · 1.3m 15s NW · 8kn E
+DESCRIPTION:🔥 Tifnit 9/10 · 1.3m 15s NW · 6kn E
 TRIGGER;VALUE=DATE-TIME:20261225T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-1b1f4cbf959bfb59@surf-windows
+DTSTAMP:20261219T090000Z
+DTSTART:20261226T080000Z
+DTEND:20261226T150000Z
+SUMMARY:👍 Tifnit 7/10 · 1.0m 13s NW · 7kn NE
+DESCRIPTION:Best 7/10 at 12:00. Forecast confidence: low. 3 wave models say
+  1.0 to 1.1 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSat 08:00       6   1.1m 13.3s WNW   1.0m           5kn (g7)   E glassy\
+ nSat 09:00       6   1.0m 13.2s WNW   0.9m           5kn (g7)   E glassy\n
+ Sat 10:00     6.1   1.0m 13.2s  NW   0.9m           5kn (g11)   E offshore
+ \nSat 11:00     6.9   1.0m 13.1s  NW   0.9m           6kn (g12) ENE offsho
+ re\nSat 12:00       7   1.0m 13.0s  NW   0.9m           7kn (g14)  NE cros
+ s\nSat 13:00     6.5   1.0m 12.9s  NW   0.9m           7kn (g17) NNE cross
+ \nSat 14:00     6.5   1.0m 12.9s  NW   0.9m           8kn (g19)   N cross\
+ n\nGenerated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull forecast: https
+ ://tutubanas.github.io/surf-calendar-plugin/#spot=tifnit
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tifnit
+LOCATION:Tifnit
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Tifnit 7/10 · 1.0m 13s NW · 7kn NE
+TRIGGER;VALUE=DATE-TIME:20261226T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

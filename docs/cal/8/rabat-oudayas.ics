@@ -9,20 +9,20 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-cec720053c974874@surf-windows
-DTSTAMP:20261219T050000Z
+DTSTAMP:20261219T090000Z
 DTSTART:20261222T070000Z
 DTEND:20261222T130000Z
 SUMMARY:🔥 Rabat (Oudayas) 9.5/10 · 2.0m 13s NW · 2kn SE
-DESCRIPTION:Best 9.5/10 at 07:00. Forecast confidence: low. 4 wave models s
- ay 1.9 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 07:00     9.5   2.0m 12.9s  NW   1.8m           2kn (g6)  SE glass
- y\nTue 08:00     9.5   2.0m 12.8s  NW   1.8m           2kn (g6) SSE glassy
- \nTue 09:00     9.5   1.9m 12.8s  NW   1.7m           2kn (g6) SSE glassy\
- nTue 10:00     9.5   1.9m 12.7s  NW   1.7m           2kn (g7)   S glassy\n
- Tue 11:00     8.5   1.9m 12.6s  NW   1.6m           2kn (g7)  SW glassy\nT
- ue 12:00       8   1.8m 12.5s  NW   1.6m           3kn (g7)   W glassy\n\n
- Generated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull forecast: https://
- tutubanas.github.io/surf-calendar-plugin/#spot=rabat-oudayas
+DESCRIPTION:Best 9.5/10 at 07:00. Forecast confidence: medium. 4 wave model
+ s say 1.9 to 2.2 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nTue 07:00     9.5   2.0m 12.9s  NW   1.8m           2kn (g6)  SE gl
+ assy\nTue 08:00     9.5   2.0m 12.8s  NW   1.8m           2kn (g6) SSE gla
+ ssy\nTue 09:00     9.5   1.9m 12.8s  NW   1.7m           2kn (g6) SSE glas
+ sy\nTue 10:00     9.5   1.9m 12.7s  NW   1.7m           2kn (g7)   S glass
+ y\nTue 11:00     8.5   1.9m 12.6s  NW   1.6m           2kn (g7)  SW glassy
+ \nTue 12:00       8   1.8m 12.5s  NW   1.6m           3kn (g7)   W glassy\
+ n\nGenerated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull forecast: https
+ ://tutubanas.github.io/surf-calendar-plugin/#spot=rabat-oudayas
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=rabat-oudayas
 LOCATION:Rabat (Oudayas)
 TRANSP:TRANSPARENT
@@ -33,54 +33,103 @@ TRIGGER;VALUE=DATE-TIME:20261222T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from8-9431278b91260714@surf-windows
-DTSTAMP:20261219T050000Z
-DTSTART:20261224T120000Z
-DTEND:20261224T140000Z
-SUMMARY:🔥 Rabat (Oudayas) 8.5/10 · 1.5m 21s NW · 5kn NE
-DESCRIPTION:Best 8.5/10 at 12:00. Forecast confidence: low. 4 wave models s
- ay 1.4 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nThu 12:00     8.5   1.5m 21.4s  NW   1.3m           5kn (g12)  NE cros
- s\nThu 13:00     8.5   1.5m 21.5s  NW   1.4m           6kn (g17) NNE cross
- \n\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull forecast: http
- s://tutubanas.github.io/surf-calendar-plugin/#spot=rabat-oudayas
+UID:from8-42cad50b034f5da7@surf-windows
+DTSTAMP:20261219T090000Z
+DTSTART:20261224T080000Z
+DTEND:20261224T100000Z
+SUMMARY:🔥 Rabat (Oudayas) 8/10 · 1.4m 12s NW · 2kn SE
+DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 4 wave models say
+  1.4 to 1.5 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nThu 08:00       8   1.4m 11.6s  NW   1.0m           2kn (g5)  SE glassy\
+ nThu 09:00       8   1.5m 12.5s  NW   1.0m           2kn (g5)  SE glassy\n
+ \nGenerated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //tutubanas.github.io/surf-calendar-plugin/#spot=rabat-oudayas
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=rabat-oudayas
 LOCATION:Rabat (Oudayas)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Rabat (Oudayas) 8.5/10 · 1.5m 21s NW · 5kn NE
+DESCRIPTION:🔥 Rabat (Oudayas) 8/10 · 1.4m 12s NW · 2kn SE
+TRIGGER;VALUE=DATE-TIME:20261224T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-9431278b91260714@surf-windows
+DTSTAMP:20261219T090000Z
+DTSTART:20261224T120000Z
+DTEND:20261224T180000Z
+SUMMARY:🔥 Rabat (Oudayas) 8.5/10 · 1.6m 20s NW · 5kn N
+DESCRIPTION:Best 8.5/10 at 16:00. Forecast confidence: low. 4 wave models s
+ ay 1.4 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 12:00       8   1.5m 21.4s  NW   1.3m           4kn (g9) NNE glass
+ y\nThu 13:00       8   1.5m 21.5s  NW   1.4m           4kn (g13) NNE glass
+ y\nThu 14:00       8   1.5m 20.7s  NW   1.5m           5kn (g13)   N onsho
+ re\nThu 15:00       8   1.6m 19.9s  NW   1.6m           5kn (g13)   N onsh
+ ore\nThu 16:00     8.5   1.6m 19.6s  NW   1.6m           5kn (g10)   N ons
+ hore\nThu 17:00     8.5   1.7m 19.5s  NW   1.7m           4kn (g10)   N gl
+ assy\n\nGenerated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://tutubanas.github.io/surf-calendar-plugin/#spot=rabat-oudayas
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=rabat-oudayas
+LOCATION:Rabat (Oudayas)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Rabat (Oudayas) 8.5/10 · 1.6m 20s NW · 5kn N
 TRIGGER;VALUE=DATE-TIME:20261224T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-75c9174a8f2c0948@surf-windows
-DTSTAMP:20261219T050000Z
+DTSTAMP:20261219T090000Z
 DTSTART:20261225T070000Z
 DTEND:20261225T180000Z
-SUMMARY:🔥 Rabat (Oudayas) 10/10 · 1.8m 16s NW · 3kn SE
+SUMMARY:🔥 Rabat (Oudayas) 10/10 · 1.8m 16s NW · 2kn SE
 DESCRIPTION:Best 10/10 at 07:00. Forecast confidence: low. 4 wave models sa
  y 1.7 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nFri 07:00      10   1.8m 16.4s  NW   1.8m           3kn (g6)  SE glassy
- \nFri 08:00      10   1.8m 16.2s  NW   1.8m           3kn (g6)  SE glassy\
- nFri 09:00      10   1.8m 15.9s  NW   1.8m           3kn (g6)  SE glassy\n
- Fri 10:00      10   1.8m 15.7s  NW   1.8m           2kn (g4) ESE glassy\nF
- ri 11:00       9   1.7m 15.3s  NW   1.8m           1kn (g4)   E glassy\nFr
- i 12:00     8.5   1.7m 15.0s  NW   1.8m           1kn (g4) NNE glassy\nFri
-  13:00     8.5   1.7m 14.9s  NW   1.7m           2kn (g10)   N glassy\nFri
-  14:00     8.5   1.7m 14.9s  NW   1.7m           4kn (g10)   N glassy\nFri
-  15:00     8.5   1.6m 14.8s  NW   1.7m           4kn (g10)   N glassy\nFri
-  16:00     8.5   1.6m 14.8s  NW   1.6m           4kn (g6)   N glassy\nFri 
- 17:00       8   1.6m 14.7s  NW   1.6m           3kn (g6)   N glassy\n\nGen
- erated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull forecast: https://tut
+ d\nFri 07:00      10   1.8m 16.4s  NW   1.8m           2kn (g5)  SE glassy
+ \nFri 08:00      10   1.8m 16.2s  NW   1.8m           2kn (g5)  SE glassy\
+ nFri 09:00      10   1.8m 15.9s  NW   1.8m           2kn (g5) ESE glassy\n
+ Fri 10:00       9   1.8m 15.7s  NW   1.8m           2kn (g10)   E glassy\n
+ Fri 11:00       9   1.7m 15.3s  NW   1.8m           3kn (g10) ENE glassy\n
+ Fri 12:00       9   1.7m 15.0s  NW   1.8m           4kn (g10)  NE glassy\n
+ Fri 13:00       9   1.7m 14.9s  NW   1.7m           5kn (g15)  NE cross\nF
+ ri 14:00       9   1.7m 14.9s  NW   1.7m           6kn (g15)  NE cross\nFr
+ i 15:00       9   1.6m 14.8s  NW   1.7m           7kn (g15)  NE cross\nFri
+  16:00       9   1.6m 14.8s  NW   1.6m           6kn (g13)  NE cross\nFri 
+ 17:00     8.5   1.6m 14.7s  NW   1.6m           6kn (g13)  NE cross\n\nGen
+ erated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tut
  ubanas.github.io/surf-calendar-plugin/#spot=rabat-oudayas
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=rabat-oudayas
 LOCATION:Rabat (Oudayas)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Rabat (Oudayas) 10/10 · 1.8m 16s NW · 3kn SE
+DESCRIPTION:🔥 Rabat (Oudayas) 10/10 · 1.8m 16s NW · 2kn SE
 TRIGGER;VALUE=DATE-TIME:20261225T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-e2a385225b6da826@surf-windows
+DTSTAMP:20261219T090000Z
+DTSTART:20261226T070000Z
+DTEND:20261226T120000Z
+SUMMARY:🔥 Rabat (Oudayas) 9.5/10 · 1.3m 13s NW · 3kn ESE
+DESCRIPTION:Best 9.5/10 at 07:00. Forecast confidence: low. 3 wave models s
+ ay 1.2 to 1.3 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSat 07:00     9.5   1.3m 13.2s  NW   1.2m           3kn (g6) ESE glass
+ y\nSat 08:00     8.5   1.3m 13.2s  NW   1.2m           3kn (g6) ESE glassy
+ \nSat 09:00     8.5   1.2m 13.2s  NW   1.2m           3kn (g6) ESE glassy\
+ nSat 10:00     8.5   1.2m 13.1s  NW   1.2m           2kn (g9)  SE glassy\n
+ Sat 11:00       8   1.2m 12.9s  NW   1.2m           2kn (g10)   S glassy\n
+ \nGenerated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //tutubanas.github.io/surf-calendar-plugin/#spot=rabat-oudayas
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=rabat-oudayas
+LOCATION:Rabat (Oudayas)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Rabat (Oudayas) 9.5/10 · 1.3m 13s NW · 3kn ESE
+TRIGGER;VALUE=DATE-TIME:20261226T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

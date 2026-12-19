@@ -9,28 +9,52 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-71629e797d6c0a34@surf-windows
-DTSTAMP:20261219T050000Z
+DTSTAMP:20261219T090000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T140000Z
-SUMMARY:🔥 Pantín 9.5/10 · 2.5m 14s WNW · 5kn SE
+SUMMARY:🔥 Pantín 9.5/10 · 2.5m 14s WNW · 4kn SE
 DESCRIPTION:Best 9.5/10 at 09:00. Forecast confidence: low. 4 wave models s
  ay 2.5 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nFri 09:00     9.5   2.5m 14.2s WNW   2.2m           5kn (g10)  SE glas
- sy\nFri 10:00     9.5   2.5m 14.1s WNW   2.1m           4kn (g10)  SE glas
- sy\nFri 11:00     9.5   2.4m 13.9s WNW   2.0m           4kn (g7)  SE glass
- y\nFri 12:00     9.5   2.3m 13.8s WNW   1.9m           3kn (g7) SSE glassy
- \nFri 13:00     9.5   2.3m 13.7s WNW   1.9m           2kn (g7)   S glassy\
- nFri 14:00     8.5   2.3m 13.5s WNW   1.9m           2kn (g5) SSW glassy\n
- \nCheck the webcam before you go: https://www.concellodevaldovino.com/\nGe
- nerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull forecast: https://tu
- tubanas.github.io/surf-calendar-plugin/#spot=pantin
+ nd\nFri 09:00     9.5   2.5m 14.2s WNW   2.2m           4kn (g9)  SE glass
+ y\nFri 10:00     9.5   2.5m 14.1s WNW   2.1m           4kn (g9)  SE glassy
+ \nFri 11:00     9.5   2.4m 13.9s WNW   2.0m           4kn (g8)  SE glassy\
+ nFri 12:00     9.5   2.3m 13.8s WNW   1.9m           3kn (g8) SSE glassy\n
+ Fri 13:00     9.5   2.3m 13.7s WNW   1.9m           3kn (g8)   S glassy\nF
+ ri 14:00     9.5   2.3m 13.5s WNW   1.9m           2kn (g6)   S glassy\n\n
+ Check the webcam before you go: https://www.concellodevaldovino.com/\nGene
+ rated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tutu
+ banas.github.io/surf-calendar-plugin/#spot=pantin
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=pantin
 LOCATION:Pantín
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Pantín 9.5/10 · 2.5m 14s WNW · 5kn SE
+DESCRIPTION:🔥 Pantín 9.5/10 · 2.5m 14s WNW · 4kn SE
 TRIGGER;VALUE=DATE-TIME:20261225T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-8be3d164df0d8b43@surf-windows
+DTSTAMP:20261219T090000Z
+DTSTART:20261226T080000Z
+DTEND:20261226T120000Z
+SUMMARY:🔥 Pantín 9/10 · 2.4m 12s WNW · 5kn SE
+DESCRIPTION:Best 9/10 at 09:00. Forecast confidence: low. 3 wave models say
+  1.9 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSat 09:00       9   2.4m 12.1s WNW   2.0m           5kn (g12)  SE glassy
+ \nSat 10:00       9   2.5m 11.9s WNW   2.1m           5kn (g12)  SE glassy
+ \nSat 11:00       9   2.5m 11.8s WNW   2.1m           4kn (g12)   S glassy
+ \nSat 12:00       8   2.5m 11.8s WNW   2.1m           3kn (g11)  SW glassy
+ \n\nCheck the webcam before you go: https://www.concellodevaldovino.com/\n
+ Generated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ tutubanas.github.io/surf-calendar-plugin/#spot=pantin
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=pantin
+LOCATION:Pantín
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Pantín 9/10 · 2.4m 12s WNW · 5kn SE
+TRIGGER;VALUE=DATE-TIME:20261226T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

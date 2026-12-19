@@ -9,17 +9,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:c581f70c224c92c6@surf-windows
-DTSTAMP:20261219T050000Z
+DTSTAMP:20261219T090000Z
 DTSTART:20261219T110000Z
 DTEND:20261219T140000Z
-SUMMARY:🤏 Barcelona (Barceloneta) 5/10 · 1.6m 8s SSW · 3kn WSW
+SUMMARY:🤏 Barcelona (Barceloneta) 5/10 · 1.6m 8s SSW · 3kn W
 DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: high. 5 wave models sa
  y 1.4 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nSat 12:00       5   1.6m  7.5s SSW   1.0m           3kn (g6) WSW glassy
- \nSat 13:00       5   1.6m  7.6s SSW   1.0m           4kn (g7) WSW glassy\
- nSat 14:00       5   1.7m  7.7s SSW   1.1m           5kn (g8)  SW cross\n\
+ d\nSat 12:00       5   1.6m  7.5s SSW   1.0m           3kn (g5)   W glassy
+ \nSat 13:00       5   1.6m  7.6s SSW   1.0m           4kn (g6) WSW glassy\
+ nSat 14:00       5   1.7m  7.7s SSW   1.1m           5kn (g8) SSW cross\n\
  nNotes: Only breaks on an east to south-east wind swell (llevant)\, mostly
-  October to April.\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFul
+  October to April.\nGenerated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFul
  l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=barcelo
  neta
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=barceloneta
@@ -27,36 +27,13 @@ LOCATION:Barcelona (Barceloneta)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Barcelona (Barceloneta) 5/10 · 1.6m 8s SSW · 3kn WSW
-TRIGGER;VALUE=DATE-TIME:20261219T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:d485735fbe3b4e0d@surf-windows
-DTSTAMP:20261219T050000Z
-DTSTART:20261219T150000Z
-DTEND:20261219T170000Z
-SUMMARY:🤏 Barcelona (Barceloneta) 5/10 · 1.9m 8s SSW · 8kn SSW
-DESCRIPTION:Best 5/10 at 16:00. Forecast confidence: high. 5 wave models sa
- y 1.6 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nSat 16:00       5   1.9m  7.9s SSW   1.2m           8kn (g14) SSW cross
- \nSat 17:00       5   2.0m  8.0s SSW   1.3m           7kn (g13)  SW cross\
- n\nNotes: Only breaks on an east to south-east wind swell (llevant)\, most
- ly October to April.\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nF
- ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=barce
- loneta
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=barceloneta
-LOCATION:Barcelona (Barceloneta)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Barcelona (Barceloneta) 5/10 · 1.9m 8s SSW · 8kn SSW
+DESCRIPTION:🤏 Barcelona (Barceloneta) 5/10 · 1.6m 8s SSW · 3kn W
 TRIGGER;VALUE=DATE-TIME:20261219T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:108a1e5ccdda2624@surf-windows
-DTSTAMP:20261219T050000Z
+DTSTAMP:20261219T090000Z
 DTSTART:20261223T070000Z
 DTEND:20261223T170000Z
 SUMMARY:👍 Barcelona (Barceloneta) 6.5/10 · 1.2m 8s ENE · 5kn NW
@@ -73,7 +50,7 @@ DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: low. 4 wave models s
  16:00       5   1.0m  8.6s  NE   0.9m           3kn (g4) ESE glassy\nWed 1
  7:00       5   1.0m  8.7s  NE   0.9m           2kn (g3) ESE glassy\n\nNote
  s: Only breaks on an east to south-east wind swell (llevant)\, mostly Octo
- ber to April.\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull for
+ ber to April.\nGenerated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull for
  ecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=barceloneta
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=barceloneta
 LOCATION:Barcelona (Barceloneta)
@@ -86,21 +63,20 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:b75f3a9732f1be75@surf-windows
-DTSTAMP:20261219T050000Z
+DTSTAMP:20261219T090000Z
 DTSTART:20261224T070000Z
-DTEND:20261224T120000Z
+DTEND:20261224T110000Z
 SUMMARY:🤏 Barcelona (Barceloneta) 5/10 · 0.7m 7s ENE · 3kn NW
 DESCRIPTION:Best 5/10 at 08:00. Forecast confidence: low. 4 wave models say
   0.4 to 0.9 m.\n\nHour (local)  score  at sea           at the beach  wind
  \nThu 08:00       5   0.7m  7.1s ENE   0.6m           3kn (g8)  NW glassy\
  nThu 09:00       5   0.7m  7.2s ENE   0.6m           3kn (g8)  NW glassy\n
- Thu 10:00       5   0.7m  7.1s ENE   0.6m           3kn (g8)  NW glassy\nT
- hu 11:00       5   0.7m  6.9s ENE   0.5m           3kn (g9)  NW glassy\nTh
- u 12:00       5   0.7m  6.7s ENE   0.5m           3kn (g9)  NW glassy\n\nN
- otes: Only breaks on an east to south-east wind swell (llevant)\, mostly O
- ctober to April.\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull 
- forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=barcelone
- ta
+ Thu 10:00       5   0.7m  7.1s ENE   0.6m           2kn (g8) WNW glassy\nT
+ hu 11:00       5   0.7m  6.9s ENE   0.5m           1kn (g5)  NW glassy\n\n
+ Notes: Only breaks on an east to south-east wind swell (llevant)\, mostly 
+ October to April.\nGenerated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull
+  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=barcelon
+ eta
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=barceloneta
 LOCATION:Barcelona (Barceloneta)
 TRANSP:TRANSPARENT

@@ -7,48 +7,4 @@ X-WR-CALNAME:Surf: Katwijk aan Zee
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:3f071a5f230acced@surf-windows
-DTSTAMP:20261219T050000Z
-DTSTART:20261219T090000Z
-DTEND:20261219T110000Z
-SUMMARY:🤏 Katwijk aan Zee 5/10 · 1.3m 6s SW · 17kn SE
-DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: high. 5 wave models sa
- y 1.0 to 1.3 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nSat 10:00       5   1.3m  6.2s  SW   0.5m          17kn (g29)  SE offsh
- ore\nSat 11:00       5   1.2m  6.2s  SW   0.5m          17kn (g29) SSE off
- shore\n\nCheck the webcam before you go: https://www.strandweer.nu/livestr
- eams/katwijk/\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull for
- ecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=katwijk
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=katwijk
-LOCATION:Katwijk aan Zee
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Katwijk aan Zee 5/10 · 1.3m 6s SW · 17kn SE
-TRIGGER;VALUE=DATE-TIME:20261219T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:f6b661e73412474b@surf-windows
-DTSTAMP:20261219T050000Z
-DTSTART:20261225T130000Z
-DTEND:20261225T150000Z
-SUMMARY:🤏 Katwijk aan Zee 5/10 · 0.8m 7s NNW · 4kn SSW
-DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: low. 4 wave models say
-  0.6 to 0.9 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nFri 14:00       5   0.8m  7.0s NNW   0.6m           4kn (g9) SSW glassy\
- nFri 15:00       5   0.8m  6.1s WSW   0.6m           4kn (g10) SSW glassy\
- n\nCheck the webcam before you go: https://www.strandweer.nu/livestreams/k
- atwijk/\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull forecast:
-  https://tutubanas.github.io/surf-calendar-plugin/#spot=katwijk
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=katwijk
-LOCATION:Katwijk aan Zee
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Katwijk aan Zee 5/10 · 0.8m 7s NNW · 4kn SSW
-TRIGGER;VALUE=DATE-TIME:20261225T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

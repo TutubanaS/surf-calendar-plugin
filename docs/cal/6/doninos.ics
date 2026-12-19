@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-85fac99ca725a45d@surf-windows
-DTSTAMP:20261219T050000Z
+DTSTAMP:20261219T090000Z
 DTSTART:20261223T080000Z
 DTEND:20261223T130000Z
 SUMMARY:🔥 Doniños 8/10 · 2.8m 13s NW · 4kn S
@@ -20,7 +20,7 @@ DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: low. 4 wave models say
  \nWed 11:00       8   2.6m 12.6s  NW   2.0m           4kn (g10)   S glassy
  \nWed 12:00       8   2.6m 12.4s  NW   2.0m           4kn (g10)   S glassy
  \nWed 13:00     6.8   2.5m 12.3s  NW   2.0m           3kn (g10) SSW glassy
- \n\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull forecast: http
+ \n\nGenerated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull forecast: http
  s://tutubanas.github.io/surf-calendar-plugin/#spot=doninos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=doninos
 LOCATION:Doniños
@@ -33,23 +33,23 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-71fd307e572bf5ee@surf-windows
-DTSTAMP:20261219T050000Z
+DTSTAMP:20261219T090000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T180000Z
 SUMMARY:🔥 Doniños 10/10 · 2.4m 14s WNW · 4kn ESE
 DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: low. 4 wave models sa
  y 2.0 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nFri 09:00      10   2.4m 14.2s WNW   2.2m           4kn (g9) ESE glassy
- \nFri 10:00      10   2.3m 14.1s WNW   2.2m           4kn (g9) ESE glassy\
- nFri 11:00      10   2.3m 13.9s WNW   2.1m           4kn (g7) ESE glassy\n
+ d\nFri 09:00      10   2.4m 14.2s WNW   2.2m           4kn (g7) ESE glassy
+ \nFri 10:00      10   2.3m 14.1s WNW   2.2m           4kn (g7) ESE glassy\
+ nFri 11:00      10   2.3m 13.9s WNW   2.1m           3kn (g7) ESE glassy\n
  Fri 12:00      10   2.2m 13.8s WNW   2.0m           3kn (g7)  SE glassy\nF
- ri 13:00      10   2.2m 13.6s WNW   2.0m           2kn (g7)  SE glassy\nFr
- i 14:00     9.5   2.1m 13.4s WNW   1.9m           2kn (g4) SSE glassy\nFri
-  15:00     8.1   2.1m 13.3s WNW   1.9m           1kn (g4)   S glassy\nFri 
- 16:00       7   2.1m 13.2s WNW   1.9m           1kn (g4)  SW glassy\nFri 1
- 7:00     7.5   2.0m 13.1s WNW   1.8m           0kn (g4)   N glassy\nFri 18
- :00     7.7   2.0m 13.1s WNW   1.8m           2kn (g4)  NE glassy\n\nGener
- ated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull forecast: https://tutub
+ ri 13:00     9.5   2.2m 13.6s WNW   2.0m           3kn (g7)  SE glassy\nFr
+ i 14:00     9.5   2.1m 13.4s WNW   1.9m           2kn (g7) SSE glassy\nFri
+  15:00     8.1   2.1m 13.3s WNW   1.9m           2kn (g7)   S glassy\nFri 
+ 16:00     7.5   2.1m 13.2s WNW   1.9m           2kn (g7)   S glassy\nFri 1
+ 7:00     8.5   2.0m 13.1s WNW   1.8m           2kn (g5)  SE glassy\nFri 18
+ :00     8.7   2.0m 13.1s WNW   1.8m           2kn (g5) ESE glassy\n\nGener
+ ated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tutub
  anas.github.io/surf-calendar-plugin/#spot=doninos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=doninos
 LOCATION:Doniños
@@ -58,6 +58,32 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Doniños 10/10 · 2.4m 14s WNW · 4kn ESE
 TRIGGER;VALUE=DATE-TIME:20261225T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-c261145155ee6b25@surf-windows
+DTSTAMP:20261219T090000Z
+DTSTART:20261226T080000Z
+DTEND:20261226T150000Z
+SUMMARY:🔥 Doniños 10/10 · 2.3m 12s WNW · 4kn ESE
+DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: low. 3 wave models sa
+ y 1.5 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nSat 09:00      10   2.3m 12.1s WNW   2.2m           4kn (g10) ESE glass
+ y\nSat 10:00      10   2.4m 11.9s WNW   2.3m           4kn (g10)  SE glass
+ y\nSat 11:00       8   2.4m 11.8s WNW   2.3m           4kn (g11)  SE glass
+ y\nSat 12:00     6.5   2.4m 11.8s WNW   2.3m           3kn (g10) WSW glass
+ y\nSat 13:00     6.5   2.4m 11.8s WNW   2.4m           3kn (g10) WNW glass
+ y\nSat 14:00       7   2.4m 11.8s WNW   2.3m           3kn (g10)   N glass
+ y\nSat 15:00     6.3   2.4m 11.7s WNW   2.4m           5kn (g13) NNE glass
+ y\n\nGenerated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://tutubanas.github.io/surf-calendar-plugin/#spot=doninos
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=doninos
+LOCATION:Doniños
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Doniños 10/10 · 2.3m 12s WNW · 4kn ESE
+TRIGGER;VALUE=DATE-TIME:20261226T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
