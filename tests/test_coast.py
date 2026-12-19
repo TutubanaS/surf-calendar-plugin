@@ -127,6 +127,57 @@ def test_sea_side_at_a_sharp_corner():
     assert coast._at_sea((-1.0, 1.0), corner) and not coast._at_sea((1.0, -1.0), corner)
 
 
+def unpack(field):
+    import re
+    return "".join(kind * int(n, 36) for kind, n in re.findall(r"([.#=])([0-9a-z]+)", field["runs"]))
+
+
+def test_sea_field_is_sea_west_of_a_straight_coast_and_knows_the_wall():
+    wall = [(0.0, 0.6), (-1.0, 0.6)]                    # a 1 km mole, 600 m north of the beach
+    field = coast.sea_field(SPOT, [way(STRAIGHT[0], natural="coastline"), way(wall, man_made="breakwater")], 270)
+    w, h = field["w"], field["h"]
+    cells = unpack(field)
+    assert (field["z"], field["cell"], w, h, len(cells)) == (14, 4, 900, 480, 900 * 480)
+    km = 156543.03392 * 0.7660444431 / 2 ** 14 * 4 / 1000            # one cell at 40 degrees north
+
+    def at_km(east, north):
+        return cells[int(h / 2 - north / km) * w + int(w / 2 + east / km)]
+
+    assert at_km(-1.0, 0.0) == "." and at_km(-3.0, -2.0) == "." and at_km(-0.5, 1.0) == "."      # the sea, also beyond the wall
+    assert at_km(1.0, 0.0) == "#" and at_km(2.0, 3.0) == "#"                                    # the land
+    assert at_km(-0.5, 0.6) == "=" and at_km(-1.3, 0.6) == "."                                  # the wall and its end
+    assert 0.45 < cells.count(".") / len(cells) < 0.55
+    # the lines themselves, for the edge the page draws: the coast runs down the middle from north to south
+    (coastline,), (mole,) = field["shore"], field["walls"]
+    assert len(coastline) == 4 and coastline[0] == coastline[2] == pytest.approx(w / 2) and coastline[1] < 0 and coastline[3] > h
+    assert mole[0] == pytest.approx(w / 2) and mole[2] == pytest.approx(w / 2 - 1.0 / km, abs=0.1) and mole[1] == mole[3] == pytest.approx(h / 2 - 0.6 / km, abs=0.3)
+
+
+def test_sea_field_joins_the_ways_of_a_coast_into_one_line():
+    north, south = [(0.0, 60.0), (0.0, 0.0)], [(0.0, 0.0), (0.3, -60.0)]
+    field = coast.sea_field(SPOT, [way(south, natural="coastline"), way(north, natural="coastline")], 270)
+    (line,) = field["shore"]
+    assert len(line) == 6 and line[2:4] == [450.0, 240.0] and line[1] < 0 and line[5] > 480
+
+
+def test_sea_field_needs_open_water():
+    pond = [(-1.0, 1.0), (1.0, 1.0), (1.0, -1.0), (-1.0, -1.0), (-1.0, 1.0)]         # water 2 km across, shut in on all sides
+    with pytest.raises(ValueError, match="harbour or a pond"):
+        coast.sea_field(SPOT, [way(pond, natural="coastline")], 0)
+
+
+def test_the_tool_writes_a_wave_map_per_spot_and_removes_those_of_spots_that_are_gone(tmp_path, monkeypatch):
+    import json
+    (tmp_path / "spots.json").write_text(json.dumps([dict(SPOT, id="a")]), encoding="utf-8")
+    (tmp_path / "docs" / "sea").mkdir(parents=True)
+    (tmp_path / "docs" / "sea" / "gone.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(coast, "ROOT", tmp_path)
+    monkeypatch.setattr(coast, "fetch_ways", lambda spot, refresh=False: [way(STRAIGHT[0], natural="coastline")])
+    assert coast.main([]) == 0
+    assert [p.name for p in (tmp_path / "docs" / "sea").iterdir()] == ["a.json"]
+    assert json.loads((tmp_path / "docs" / "sea" / "a.json").read_text(encoding="utf-8"))["w"] == 900
+
+
 def test_a_failed_download_keeps_the_old_entry(tmp_path, monkeypatch):
     import json
     (tmp_path / "spots.json").write_text(json.dumps([dict(SPOT, id="a"), dict(SPOT, id="b")]), encoding="utf-8")

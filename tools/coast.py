@@ -10,6 +10,10 @@ just off the beach in every direction, and writes down which bearings are open w
 derives a table: of a swell from direction D, which share of the height gets in.
 
 Output: coast.json next to spots.json, read by surfwindows.py. Standard library only.
+
+It also writes docs/sea/<spot>.json for the page: the same coastline and breakwaters as a grid of sea, land
+and wall around the spot (`sea_field`), on which the page works out how the swell of the hour bends and
+wraps on its way in.
 """
 from __future__ import annotations
 
@@ -42,6 +46,11 @@ SHARE_KM = 25.0   # download this much more, so one request also serves the neig
 ODD_DEG = 45      # the nearest coast faces this far from the spot's facing_deg: the beach point is off
 ODD_BEST = 0.85   # or no direction gets in well: it sits in a river mouth or a harbour
 GOOD = 0.9        # the "works on" window: directions that let in at least this share of the best direction
+# the page's wave map: a grid in web-map pixels of FIELD_Z, FIELD_CELL of them to a cell, the spot in the middle.
+# 900 by 480 cells of 4 pixels are about 21 by 11 km in the Netherlands and 30 by 16 km in Morocco: all the page's
+# map shows at its widest and zoom 12, and far enough out for the swell to arrive from water as deep as the wave
+# model's point
+FIELD_Z, FIELD_CELL, FIELD_W, FIELD_H = 14, 4, 900, 480
 
 
 def to_xy(lat: float, lon: float, lat0: float, lon0: float) -> tuple[float, float]:
@@ -245,6 +254,152 @@ def analyse(spot: dict, ways: list[dict]) -> dict:
             "coast_km": round(away, 2), "start": start}
 
 
+def _pixel(lat: float, lon: float) -> tuple[float, float]:
+    """Web-map pixels at FIELD_Z (the tiles' own projection, so the grid lies exactly on the map)."""
+    n = 256 * 2 ** FIELD_Z
+    return (lon + 180) / 360 * n, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n
+
+
+def _thin(line: list[tuple[float, float]], slack: float) -> list[tuple[float, float]]:
+    """The line without the points that lie within `slack` of the line between their neighbours (Douglas and Peucker)."""
+    if len(line) < 3:
+        return line
+    keep, stack = {0, len(line) - 1}, [(0, len(line) - 1)]
+    while stack:
+        a, b = stack.pop()
+        (ax, ay), (bx, by) = line[a], line[b]
+        length = math.hypot(bx - ax, by - ay) or 1e-12
+        far, at = 0.0, None
+        for i in range(a + 1, b):
+            d = abs((bx - ax) * (line[i][1] - ay) - (by - ay) * (line[i][0] - ax)) / length if length > 1e-9 \
+                else math.hypot(line[i][0] - ax, line[i][1] - ay)
+            if d > far:
+                far, at = d, i
+        if at is not None and far > slack:
+            keep.add(at)
+            stack += [(a, at), (at, b)]
+    return [line[i] for i in sorted(keep)]
+
+
+def _inside_runs(line: list[tuple[float, float]], w: int, h: int, pad: float = 3.0) -> list[list[tuple[float, float]]]:
+    """The stretches of a line that cross the grid, each with the point before and after it."""
+    cross = [max(a[0], b[0]) >= -pad and min(a[0], b[0]) <= w + pad and max(a[1], b[1]) >= -pad and min(a[1], b[1]) <= h + pad
+             for a, b in zip(line, line[1:])]
+    runs, run = [], []
+    for i, p in enumerate(line):
+        if (i and cross[i - 1]) or (i < len(cross) and cross[i]):
+            run.append(p)
+        elif run:
+            runs.append(run)
+            run = []
+    if run:
+        runs.append(run)
+    return [r for r in runs if len(r) > 1]
+
+
+def sea_field(spot: dict, ways: list[dict], normal: float) -> dict:
+    """Sea, land and walls around a spot as a grid, for the page's wave map.
+
+    Coastlines and breakwaters (the ones `analyse` counts: no islets, no groynes) are drawn into the grid
+    as lines; the sea is every cell that can be reached from a point off the beach, towards `normal`,
+    without crossing one. The rest is land. Returned as run lengths along the rows: "." sea, "#" land,
+    "=" wall, each followed by its length in base 36. "shore" and "walls" are the lines themselves in cells
+    (x, y, x, y, ... from the grid's top left corner; OpenStreetMap keeps the sea on a coastline's right), thinned
+    to 0.12 of a cell, which is about three metres."""
+    lat0, lon0 = spot["beach"]["lat"], spot["beach"]["lon"]
+    x0, y0 = _pixel(lat0, lon0)
+    w, h = FIELD_W, FIELD_H
+    grid = bytearray(w * h)                         # 0 open, 1 coastline, 2 wall
+    shore, walls = [], []                           # the same lines as they are, in cells: the page draws the sea's edge along them
+    coastlines = []
+    for way in ways:
+        geo = way.get("geometry") or []
+        line = [to_xy(p["lat"], p["lon"], lat0, lon0) for p in geo]
+        if len(line) < 2:
+            continue
+        xs, ys = [p[0] for p in line], [p[1] for p in line]
+        if (way.get("tags") or {}).get("natural") == "coastline":
+            if line[0] == line[-1] and math.hypot(max(xs) - min(xs), max(ys) - min(ys)) < ISLET_KM:
+                continue
+            kind = 1
+        elif sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(line, line[1:])) >= WALL_KM:
+            kind = 2
+        else:
+            continue
+        cells = [((_pixel(p["lat"], p["lon"])[0] - x0) / FIELD_CELL + w / 2, (_pixel(p["lat"], p["lon"])[1] - y0) / FIELD_CELL + h / 2)
+                 for p in geo]
+        if kind == 1:
+            coastlines.append(cells)
+        else:
+            walls += [[round(v, 1) for point in _thin(run, 0.12) for v in point] for run in _inside_runs(cells, w, h)]
+        for (ax, ay), (bx, by) in zip(cells, cells[1:]):
+            if max(ax, bx) < 0 or max(ay, by) < 0 or min(ax, bx) >= w or min(ay, by) >= h:
+                continue
+            steps = max(1, int(math.hypot(bx - ax, by - ay) / 0.3))
+            for i in range(steps + 1):
+                cx, cy = math.floor(ax + (bx - ax) * i / steps), math.floor(ay + (by - ay) * i / steps)
+                if 0 <= cx < w and 0 <= cy < h and grid[cy * w + cx] != 1:
+                    grid[cy * w + cx] = kind
+    # OpenStreetMap cuts a coast into ways that meet end to start: joined, a corner where two meet is a corner of one line
+    starts = {line[0]: line for line in coastlines if line[0] != line[-1]}
+    used = set()
+    for line in coastlines:
+        if id(line) in used or (line[0] != line[-1] and any(other[-1] == line[0] and other is not line for other in coastlines
+                                                              if other[0] != other[-1])):
+            continue                                # (a way that follows another is picked up from that one)
+        chain, last = list(line), line
+        used.add(id(line))
+        while chain[0] != chain[-1] and chain[-1] in starts and id(starts[chain[-1]]) not in used:
+            last = starts[chain[-1]]
+            used.add(id(last))
+            chain += last[1:]
+        shore += [[round(v, 1) for point in _thin(run, 0.12) for v in point] for run in _inside_runs(chain, w, h)]
+    for line in coastlines:                         # (a ring of ways without a first one)
+        if id(line) not in used:
+            used.add(id(line))
+            shore += [[round(v, 1) for point in _thin(run, 0.12) for v in point] for run in _inside_runs(line, w, h)]
+    metres = 156543.03392 * math.cos(math.radians(lat0)) / 2 ** FIELD_Z * FIELD_CELL       # one cell
+    seed = None
+    for off in (400, 250, 700, 1000, 150, 1500, 2500):
+        cx = int(w / 2 + off / metres * math.sin(math.radians(normal)))
+        cy = int(h / 2 - off / metres * math.cos(math.radians(normal)))
+        if 0 <= cx < w and 0 <= cy < h and not grid[cy * w + cx]:
+            seed = cy * w + cx
+            break
+    if seed is None:
+        raise ValueError("no open water off the beach point for the wave map")
+    sea = bytearray(w * h)
+    sea[seed] = 1
+    stack = [seed]
+    while stack:
+        i = stack.pop()
+        x = i % w
+        for j in (i - 1 if x else -1, i + 1 if x < w - 1 else -1, i - w, i + w):
+            if 0 <= j < w * h and not grid[j] and not sea[j]:
+                sea[j] = 1
+                stack.append(j)
+    if sum(sea) < 0.05 * w * h:
+        raise ValueError("the water off the beach point is a harbour or a pond: no wave map")
+    digits = "0123456789abcdefghijklmnopqrstuvwxyz"
+
+    def b36(n: int) -> str:
+        out = ""
+        while n:
+            n, r = divmod(n, 36)
+            out = digits[r] + out
+        return out
+    runs, last, count = [], None, 0
+    for i in range(w * h):
+        kind = "." if sea[i] else "=" if grid[i] == 2 else "#"
+        if kind != last:
+            if last:
+                runs.append(last + b36(count))
+            last, count = kind, 0
+        count += 1
+    runs.append(last + b36(count))
+    return {"z": FIELD_Z, "cell": FIELD_CELL, "w": w, "h": h, "runs": "".join(runs), "shore": shore, "walls": walls}
+
+
 def _along(facing: float, coast, reach: float = 5.0, step: float = 0.05):
     """The first point from the beach point towards `facing` that is at sea and OFF_KM clear of the land."""
     th = math.radians(facing)
@@ -313,21 +468,31 @@ def main(argv: list[str]) -> int:
     out_path = ROOT / "coast.json"
     result = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {}
     failed = []
+    sea_dir = ROOT / "docs" / "sea"
     print(f"{'spot':26} {'coast':>6} {'normal':>6} {'facing':>6} {'diff':>5}  {'window':>10} {'best':>5}  hand-set", flush=True)
     for spot in spots:
         sid = spot["id"]
         if only and sid not in only:
             continue
         try:
-            entry = analyse(spot, fetch_ways(spot, refresh))
+            ways = fetch_ways(spot, refresh)
+            entry = analyse(spot, ways)
         except RuntimeError as e:              # no download: what was known about the spot still holds
             failed.append(f"{sid}: {e}")
             continue
         except ValueError as e:
             failed.append(f"{sid}: {e}")
             result.pop(sid, None)
+            (sea_dir / f"{sid}.json").unlink(missing_ok=True)
             continue
         result[sid] = entry
+        try:                                   # the page's wave map of this spot
+            field = sea_field(spot, ways, entry["normal"])
+            sea_dir.mkdir(parents=True, exist_ok=True)
+            (sea_dir / f"{sid}.json").write_text(json.dumps(field, separators=(",", ":")), encoding="utf-8")
+        except ValueError as e:
+            (sea_dir / f"{sid}.json").unlink(missing_ok=True)
+            print(f"{sid}: {e}", flush=True)
         hand = spot.get("good_swell_dir") or (f"from {spot['swell_from']}" if "swell_from" in spot else "")
         diff = ang(entry["normal"], spot["facing_deg"])
         print(f"{sid:26} {entry['coast_km']:6.2f} {entry['normal']:6d} {spot['facing_deg']:6d} {diff:5.0f}{'!' if diff > 45 else ' '} "
@@ -335,6 +500,10 @@ def main(argv: list[str]) -> int:
     order = [s["id"] for s in spots if s["id"] in result]
     lines = [f'"{sid}": {json.dumps(result[sid], separators=(", ", ": "))}' for sid in order]
     out_path.write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")
+    if not only and sea_dir.exists():           # a spot that is gone takes its wave map with it
+        for path in sea_dir.glob("*.json"):
+            if path.stem not in result:
+                path.unlink()
     print(f"\n{len(order)} spots written to {out_path.name}")
     for f in failed:
         print("FAILED", f)

@@ -67,7 +67,8 @@ border-radius:.5rem;padding:0 .75rem}
 .search input::placeholder{color:var(--muted)}
 /* the open menu hangs over the spot panel, whose animated cards would otherwise paint on top of it */
 .tabs{position:relative;z-index:30;margin-top:.85rem}
-.side:has(.dd.open){position:relative;z-index:30}
+.side{position:relative}
+.side:has(.dd.open){z-index:30}
 .ddbar{display:grid;grid-template-columns:1fr 1fr;border-radius:.85rem;background:color-mix(in srgb,#fff 72%,transparent);
 box-shadow:0 0 0 1px color-mix(in srgb,var(--sea) 13%,transparent),0 .15rem .5rem rgba(13,38,48,.05)}
 .dd{position:relative;min-width:0}
@@ -181,18 +182,22 @@ text-decoration:none;font-weight:700;font-size:.875rem}
 .whead .hd{margin:0 0 .25rem}
 .whead .wtime{margin-bottom:.7rem}
 .map{position:relative;margin:0;border-radius:.75rem;overflow:hidden;height:22rem;background:#AAD3DF}
-.tiles{position:absolute;left:50%;top:50%;width:1280px;height:768px}
+.tiles{position:absolute;left:50%;top:50%;width:0;height:0}
+.mapin{position:absolute;inset:0}
+.map{touch-action:pan-y;cursor:grab}
+.map.held{cursor:grabbing}
+.map.held .mapin{transition:none}
 .tiles img{position:absolute;width:256px;height:256px}
 .sketch{position:absolute;inset:0;width:100%;height:100%}
 .sketch text{font:600 12px Archivo,system-ui,sans-serif;fill:#5F7A80;text-anchor:middle}
 .arm{position:absolute;left:50%;top:50%;width:0;height:0;color:var(--ink);--w:4px;--head:14px;--tip:17px;--tail:120px;
 transition:transform .65s cubic-bezier(.3,.7,.2,1),opacity .3s ease}
-.a-wind{color:var(--c,#5B6B73);--w:3px;--head:11px}
+.a-wind{color:var(--c,#5B6B73);filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1.5px #fff)}
 .shaft{position:absolute;left:calc(var(--w) / -2);bottom:var(--tip);width:var(--w);height:calc(var(--tail) - var(--tip));
 border-radius:99px;background:linear-gradient(to bottom,transparent,currentColor 26%);transition:height .65s cubic-bezier(.3,.7,.2,1)}
 .head{position:absolute;left:calc(var(--head) / -2);bottom:var(--tip);box-sizing:border-box;width:var(--head);height:var(--head);
 border:solid currentColor;border-width:0 var(--w) var(--w) 0;border-radius:1px;transform:translateY(-20.7%) rotate(45deg)}
-.a-wind .shaft{background:repeating-linear-gradient(to bottom,currentColor 0 7px,transparent 7px 11px);
+.a-wind .shaft{background:repeating-linear-gradient(to bottom,currentColor 0 11px,transparent 11px 15px);
 -webkit-mask-image:linear-gradient(to bottom,transparent,#000 28%);mask-image:linear-gradient(to bottom,transparent,#000 28%)}
 .pin{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;box-sizing:border-box;border-radius:50%;
 background:var(--fire);border:3px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
@@ -207,6 +212,21 @@ transition:transform .65s cubic-bezier(.3,.7,.2,1),opacity .3s ease}
 .north::before{content:"";display:block;margin:0 auto .15rem;width:0;border:solid transparent;border-width:0 .26rem .42rem;border-bottom-color:var(--ink)}
 .attr{position:absolute;bottom:.25rem;right:.3rem;z-index:1;font-size:.6rem;color:var(--sea);background:rgba(255,255,255,.75);padding:0 .3rem;border-radius:3px}
 .attr a{color:inherit}
+.wavemap{position:absolute;left:-240px;top:-220px;width:calc(100% + 480px);height:calc(100% + 440px);pointer-events:none}
+.map{overscroll-behavior:contain}
+.map.live{touch-action:none}
+.mapctl{position:absolute;left:.5rem;bottom:.5rem;z-index:2;display:flex;gap:.4rem}
+.mapctl div{display:flex;border-radius:.5rem;overflow:hidden;background:rgba(255,255,255,.96);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.mapctl button{appearance:none;border:0;background:none;color:#12303A;font:700 .78rem/1 Archivo,system-ui,sans-serif;min-width:2rem;height:2rem;padding:0 .6rem;cursor:pointer}
+.mapctl button+button{border-left:1px solid rgba(18,48,58,.15)}
+.mapctl button[aria-pressed="true"]{background:#12303A;color:#fff}
+.mapctl button:disabled{opacity:.35;cursor:default}
+.mapctl .mz button{font-size:1.05rem;padding:0}
+.map.sat{background:#1B2B33}
+.map.sat .arm{filter:drop-shadow(0 0 1.5px rgba(0,0,0,.9))}
+.map.sat .a-swell,.map.sat .north{color:#fff}
+.map.sat .north::before{border-bottom-color:#fff}
+.map.sat .north{text-shadow:0 0 3px #000}
 /* fixed to the map's height, so the charts below never move while the text changes with the hovered hour */
 .winfo{height:12.5rem;overflow:hidden;margin-top:1rem}
 .wtime{margin:0 0 .8rem;color:var(--muted);font-size:.8125rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2002,6 +2022,24 @@ const camKind = s => hasCam(s) ? 'play' : s.webcam ? 'link' : null;       // a p
 // in the list: a camera that plays here, a yellow one that plays on its own site, nothing when there is none
 const camMark = s => { const k = camKind(s); return k ? `<i class="lcam ${k}" title="${k === 'play' ? 'Live camera' : 'Camera on its own site'}">${CAMICON}</i>` : ''; };
 const camSrc = u => /youtube/.test(u) ? u + (u.includes('?') ? '&' : '?') + 'autoplay=1&mute=1&playsinline=1&rel=0' : u;
+// Table or Charts: only what sits under the switch is redrawn. The name, the day buttons, the card, the camera and the map stay as they are.
+function swapView() {
+  const root = el('detail'), bar = root.querySelector('.viewbar'), foot = root.querySelector('footer');
+  if (!bar || !foot || bar.parentNode !== foot.parentNode) return renderDetail();
+  const s = cur(), day = curDay();
+  closeGuide(); hideTip();
+  while (bar.nextSibling && bar.nextSibling !== foot) bar.nextSibling.remove();
+  bar.remove();
+  foot.insertAdjacentHTML('beforebegin', viewbarHTML(s) + (view === 'table' ? tableHTML(s) : chartsHTML(s, day) + hourlyHTML(s, day)));
+  root.querySelectorAll('.daytab').forEach(t => { const on = (view === 'table' || state.zoom) && t.dataset.day === state.day; t.classList.toggle('on', on); t.setAttribute('aria-pressed', on); });
+  rescale();
+  const wrap = root.querySelector('.wgwrap');
+  if (wrap) {
+    wrap.addEventListener('scroll', onTableScroll, {passive: true});
+    scrollTableTo(state.day, false);
+    onTableScroll();
+  } else syncTabs(false);
+}
 // redrawing the panel must not move the page: the named element is back where it was on the screen afterwards
 function keepPlace(sel, draw) {
   const a = document.querySelector(sel), y = a ? a.getBoundingClientRect().top : null;
@@ -2183,23 +2221,433 @@ const WIND_WORDS = {
 const WIND_COL = {offshore: '#5FB3A1', glassy: '#5FB3A1', cross: '#C9D3D3', onshore: '#E8825F'};     // on the dark page
 const MAP_COL = {offshore: '#1E8A6E', glassy: '#1E8A6E', cross: '#5B6B73', onshore: '#D4532A'};      // on the light map
 const KIND_WORD = {offshore: 'offshore', onshore: 'onshore', cross: 'cross-shore', glassy: 'calm'};
-function tilesHTML(base, z, x, y) {      // five tiles by three around the spot: enough for the widest map, with the spot in the middle
+// How close the map is and what it is made of: kept per side, changed with the buttons on the map.
+const MAP_KEY = 'surfwindows.map', MAP_Z = {surf: [12, 14, 18], ski: [12, 13, 17]};      // nearest out, at first, nearest in
+const GROUNDS = {
+  map: {url: (z, x, y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`, attr: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'},
+  sat: {url: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`, attr: 'Imagery © <a href="https://www.esri.com">Esri</a>, Maxar, Earthstar Geographics'},
+  topo: {url: (z, x, y) => `https://tile.opentopomap.org/${z}/${x}/${y}.png`, attr: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM | <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'},
+};
+let mapSet = {};
+try { mapSet = JSON.parse(localStorage.getItem(MAP_KEY)) || {}; } catch (err) { /* not fatal */ }
+if (hash.map) mapSet.look = hash.map;                    // #map=sat and #mapz=16: for screenshots
+if (hash.mapz) mapSet.surf = mapSet.ski = +hash.mapz;
+const mapSide = s => s.ski ? 'ski' : 'surf';
+const mapLook = s => s.ski ? 'topo' : mapSet.look === 'sat' ? 'sat' : 'map';
+const mapZ = s => { const [lo, first, hi] = MAP_Z[mapSide(s)], z = mapSet[mapSide(s)]; return Number.isInteger(z) ? Math.max(lo, Math.min(hi, z)) : first; };
+function groundHTML(s) {            // the tiles around the spot
+  const z = mapZ(s), n = Math.pow(2, z), rad = s.lat * Math.PI / 180;
+  return tilesHTML(GROUNDS[mapLook(s)].url, z, (s.lon + 180) / 360 * n, (1 - Math.asinh(Math.tan(rad)) / Math.PI) / 2 * n, mapLook(s));
+}
+function mapCtlHTML(s) {            // the buttons and the credit
+  const z = mapZ(s), g = GROUNDS[mapLook(s)], [lo, , hi] = MAP_Z[mapSide(s)];
+  return `<div class="mapctl"><div class="mz"><button type="button" data-mapz="-1" aria-label="Zoom out"${z <= lo ? ' disabled' : ''}>−</button><button type="button" data-mapz="1" aria-label="Zoom in"${z >= hi ? ' disabled' : ''}>+</button></div>`
+    + (s.ski ? '' : `<div><button type="button" data-maplook="map" aria-pressed="${mapLook(s) === 'map'}">Map</button><button type="button" data-maplook="sat" aria-pressed="${mapLook(s) === 'sat'}">Satellite</button></div>`)
+    + `</div><small class="attr">${g.attr}</small>`;
+}
+function setMap(change, mx = 0, my = 0) {       // a button, the wheel or two fingers: only the ground is drawn again, the arrows stay
+  const s = cur(), map = document.querySelector('.map');
+  if (!map || location.protocol === 'file:') return;
+  const was = mapZ(s);
+  if (change.look) mapSet.look = change.look;
+  if (change.z) mapSet[mapSide(s)] = was + change.z;
+  const z = mapZ(s);
+  if (change.z && z === was) return;
+  try { localStorage.setItem(MAP_KEY, JSON.stringify(mapSet)); } catch (err) { /* not fatal */ }
+  const again = document.activeElement && map.contains(document.activeElement) && document.activeElement.dataset;
+  map.querySelectorAll('.tiles img,.mapctl,.attr').forEach(n => n.remove());
+  map.insertAdjacentHTML('beforeend', mapCtlHTML(s));
+  map.classList.toggle('sat', mapLook(s) === 'sat');
+  if (again) {                      // the pressed button is a new element: the keyboard stays on it
+    const b = map.querySelector(again.mapz ? `[data-mapz="${again.mapz}"]` : `[data-maplook="${again.maplook}"]`);
+    if (b && !b.disabled) b.focus({preventScroll: true});
+  }
+  // the point under the pointer (or the middle of the map) stays where it is
+  const f = Math.pow(2, z - was);
+  panMap(map, mx - (mx - (map.panX || 0)) * f, my - (my - (map.panY || 0)) * f, true);
+}
+/* ---- the wave map: how the swell of the hour bends and wraps on its way in ----
+   docs/sea/<spot>.json (tools/coast.py) is a grid of sea, land and walls around the spot. On it the page works out
+   - when each crest gets where: the eikonal equation |grad T| = 1 / speed, solved by sweeping the grid. The speed is the
+     wave's own for its period and the depth under it, so the crests turn towards shallow water (refraction), and the
+     first arrival goes around the end of a wall (which is what diffraction looks like);
+   - how much of the height gets where: the share of the swell's directions with a clear line to the open sea
+     (Goda's angular spreading method; a wind sea comes from a wide fan of directions, a far swell from a narrow one).
+   There is no chart of the sea floor fine enough for every coast, so the depth is that of a sandy beach in balance
+   (Dean: 0.1 x^(2/3) metres at x metres from the land), no deeper than 20 m. */
+const SEA_KS = 4, SEA_KW = 120, SEA_KH = 64, SEA_INF = 1e30;      // heights: every fourth cell, on the middle of the grid
+const seaFields = new Map();                                      // spot id -> a promise of its field, or of null
+let seaWant = null, seaNow = null, seaTimer = 0, seaLoop = 0;
+function seaField(s) {
+  if (!seaFields.has(s.id)) {
+    if (seaFields.size > 3) seaFields.delete(seaFields.keys().next().value);
+    seaFields.set(s.id, fetch(`sea/${s.id}.json`).then(r => r.ok ? r.json() : null).then(j => j && seaUnpack(j, s)).catch(() => null));
+  }
+  return seaFields.get(s.id);
+}
+function seaUnpack(j, s) {
+  const w = j.w, h = j.h, mask = new Uint8Array(w * h), cm = j.cell * 156543.03392 * Math.cos(s.lat * Math.PI / 180) / Math.pow(2, j.z);
+  let at = 0;
+  for (const m of j.runs.matchAll(/([.#=])([0-9a-z]+)/g)) { const n = parseInt(m[2], 36); if (m[1] !== '.') mask.fill(m[1] === '#' ? 1 : 2, at, at + n); at += n; }
+  // metres to the nearest land (a wall has deep water beside it): two passes, 1 for a step and 1.414 for a diagonal one
+  const dist = new Float32Array(w * h).fill(SEA_INF);
+  for (let i = 0; i < mask.length; i++) if (mask[i] === 1) dist[i] = 0;
+  const relax = (i, x, y, dx, dy, step) => { const nx = x + dx, ny = y + dy; if (nx >= 0 && nx < w && ny >= 0 && ny < h) { const v = dist[ny * w + nx] + step; if (v < dist[i]) dist[i] = v; } };
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; relax(i, x, y, -1, 0, 1); relax(i, x, y, 0, -1, 1); relax(i, x, y, -1, -1, 1.414); relax(i, x, y, 1, -1, 1.414); }
+  for (let y = h - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--) { const i = y * w + x; relax(i, x, y, 1, 0, 1); relax(i, x, y, 0, 1, 1); relax(i, x, y, 1, 1, 1.414); relax(i, x, y, -1, 1, 1.414); }
+  const depth = new Float32Array(w * h);
+  for (let i = 0; i < depth.length; i++) depth[i] = Math.min(20, 0.1 * Math.pow(dist[i] * cm, 2 / 3)) + 0.3;
+  // the coast and the walls as they are drawn on the map (in cells): the sea's edge is cut along them, not along the grid
+  const seg = [], prev = [], next = [];
+  for (const line of j.shore || []) {
+    const first = seg.length / 4, n = line.length / 2 - 1, ring = n > 2 && line[0] === line[2 * n] && line[1] === line[2 * n + 1];
+    for (let i = 0; i < n; i++) { seg.push(line[2 * i], line[2 * i + 1], line[2 * i + 2], line[2 * i + 3]); prev.push(i ? first + i - 1 : ring ? first + n - 1 : -1); next.push(i < n - 1 ? first + i + 1 : ring ? first : -1); }
+  }
+  const moles = (j.walls || []).filter(l => l.length > 6 && l[0] === l[l.length - 2] && l[1] === l[l.length - 1]);
+  return {w, h, z: j.z, cell: j.cell, cm, mask, depth, seg, prev, next, moles, edges: new Map(), sols: new Map()};
+}
+function seaSolve(F, dir, per) {
+  const {w, h, mask, depth, cm} = F, L0 = 9.81 * per * per / (2 * Math.PI), cost = new Float32Array(w * h), speed = new Float32Array(w * h);
+  let cmax = 0;
+  for (let i = 0; i < depth.length; i++) {
+    if (mask[i]) continue;
+    speed[i] = L0 * Math.pow(Math.tanh(Math.pow(2 * Math.PI * depth[i] / L0, 0.75)), 2 / 3) / per;     // Fenton and McKee's wavelength, over the period
+    cost[i] = cm / speed[i];
+    if (speed[i] > cmax) cmax = speed[i];
+  }
+  // the swell comes in as straight crests over the deep water at the edges it enters by
+  const a = dir * Math.PI / 180, px = -Math.sin(a), py = Math.cos(a), T = new Float32Array(w * h).fill(SEA_INF), fixed = new Uint8Array(w * h);
+  const enter = (x, y) => { const i = y * w + x; if (!mask[i] && speed[i] >= 0.97 * cmax) { T[i] = (x * px + y * py) * cm / cmax; fixed[i] = 1; } };
+  for (let y = 0; y < h; y++) { if (px > 0.05) enter(0, y); if (px < -0.05) enter(w - 1, y); }
+  for (let x = 0; x < w; x++) { if (py > 0.05) enter(x, 0); if (py < -0.05) enter(x, h - 1); }
+  const sweep = (xa, xb, dx, ya, yb, dy) => {
+    let moved = 0;
+    for (let y = ya; y !== yb; y += dy) for (let x = xa; x !== xb; x += dx) {
+      const i = y * w + x;
+      if (mask[i] || fixed[i]) continue;
+      const u = Math.min(x > 0 ? T[i - 1] : SEA_INF, x < w - 1 ? T[i + 1] : SEA_INF), v = Math.min(y > 0 ? T[i - w] : SEA_INF, y < h - 1 ? T[i + w] : SEA_INF);
+      const lo = Math.min(u, v), hi = Math.max(u, v);
+      if (lo >= SEA_INF) continue;
+      const f = cost[i], t = hi - lo >= f ? lo + f : (lo + hi + Math.sqrt(2 * f * f - (hi - lo) * (hi - lo))) / 2;
+      if (t < T[i] - 1e-3) { moved = Math.max(moved, T[i] >= SEA_INF ? 1 : T[i] - t); T[i] = t; }
+    }
+    return moved;
+  };
+  for (let round = 0; round < 24; round++) {
+    if (Math.max(sweep(0, w, 1, 0, h, 1), sweep(w - 1, -1, -1, 0, h, 1), sweep(w - 1, -1, -1, h - 1, -1, -1), sweep(0, w, 1, h - 1, -1, -1)) < 0.05) break;
+  }
+  // heights: which of the directions the swell comes from are open, weighted by how much of it comes from each
+  const spread = per < 7.5 ? 10 : per < 10.5 ? 25 : 75, rays = [], E = new Float32Array(SEA_KW * SEA_KH), x0 = w / 2 - SEA_KW * SEA_KS / 2, y0 = h / 2 - SEA_KH * SEA_KS / 2;
+  let total = 0;
+  for (let j = -9; j <= 9; j++) { const wgt = Math.pow(Math.cos(j * 7.5 * Math.PI / 360), 2 * spread), th = (dir + j * 7.5) * Math.PI / 180; if (wgt > 1e-3) { rays.push([Math.sin(th) * 1.5, -Math.cos(th) * 1.5, wgt]); total += wgt; } }
+  for (let j = 0; j < SEA_KH; j++) for (let i = 0; i < SEA_KW; i++) {
+    const cx = x0 + SEA_KS * i + 2, cy = y0 + SEA_KS * j + 2;
+    if (mask[cy * w + cx]) { E[j * SEA_KW + i] = -1; continue; }
+    let sum = 0;
+    for (const [dx, dy, wgt] of rays) {
+      let x = cx + 0.5, y = cy + 0.5, open = true;
+      for (;;) { x += dx; y += dy; if (x < 0 || y < 0 || x >= w || y >= h) break; if (mask[(y | 0) * w + (x | 0)]) { open = false; break; } }
+      if (open) sum += wgt;
+    }
+    E[j * SEA_KW + i] = sum / total;
+  }
+  // a wave bends about a wavelength into a shadow: soften its edge by that much
+  const r = Math.max(1, Math.min(3, Math.round(cmax * per / (2 * SEA_KS * cm)))), B = new Float32Array(E.length), K = new Float32Array(E.length);
+  for (let pass = 0; pass < 2; pass++) {
+    const src = pass ? B : E, dst = pass ? K : B;
+    for (let j = 0; j < SEA_KH; j++) for (let i = 0; i < SEA_KW; i++) {
+      const o = j * SEA_KW + i;
+      let sum = 0, n = 0;
+      for (let k = -r; k <= r; k++) { const ii = pass ? i : i + k, jj = pass ? j + k : j; if (ii >= 0 && ii < SEA_KW && jj >= 0 && jj < SEA_KH && E[jj * SEA_KW + ii] >= 0) { sum += src[jj * SEA_KW + ii]; n++; } }
+      dst[o] = n ? sum / n : 0;
+    }
+  }
+  for (let i = 0; i < K.length; i++) K[i] = Math.sqrt(Math.max(0, K[i]));          // energy to height
+  return {T, K, cmax};
+}
+function seaShow(s, h) {
+  const cv = document.querySelector('.map .wavemap');
+  if (!cv) return;
+  const map = cv.closest('.map'), px = map.paintX || 0, py = map.paintY || 0;
+  // drawn points per CSS pixel: the screen's own, up to 1.5 and up to a million points in all (the work per view grows with them)
+  const res = Math.max(0.5, Math.min(1.5, window.devicePixelRatio || 1, Math.sqrt(1.05e6 / Math.max(1, cv.clientWidth * cv.clientHeight))));
+  const z = mapZ(s), cw = Math.ceil(cv.clientWidth * res), ch = Math.ceil(cv.clientHeight * res);
+  if (s.ski || !h || h.wd == null || !(h.wt > 0) || !(h.wh > 0) || z < 12 || !cw || location.protocol === 'file:') {
+    seaWant = seaNow = null;
+    cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
+    return;
+  }
+  const dir = Math.round(h.wd / 5) * 5 % 360, per = Math.max(3, Math.min(20, Math.round(h.wt))), high = Math.round(h.wh * 5) / 5, key = [s.id, dir, per, z, cw, ch, high, px, py].join('|');
+  if (seaWant && seaWant.key === key && seaWant.cv === cv) return;
+  const want = seaWant = {key, cv, z, cw, ch, res, per, high, px, py, lat: s.lat};
+  seaField(s).then(F => {
+    if (seaWant !== want) return;
+    if (!F) { seaNow = null; cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); return; }
+    const name = dir + '|' + per, have = F.sols.get(name);
+    clearTimeout(seaTimer);
+    if (have) return seaPaint(F, have, want);
+    seaTimer = setTimeout(() => {           // while the pointer runs over the hours, only the hour it rests on is worked out
+      if (seaWant !== want) return;
+      const sol = seaSolve(F, dir, per);
+      if (F.sols.size > 11) F.sols.delete(F.sols.keys().next().value);
+      F.sols.set(name, sol);
+      seaPaint(F, sol, want);
+    }, seaNow && seaNow.cv === cv ? 140 : 0);
+  });
+}
+// Which drawn points are sea, and how close to the shore (for a soft edge). Far from any shore the grid says it; near one
+// the coastline itself does: OpenStreetMap keeps the sea on its right, and at a corner both sides that meet there have a
+// say (around the tip of a spit the sea is right of either, in the corner of a bay right of both; tools/coast.py's rule).
+function seaEdge(F, z, cw, ch, W, H, scale, px, py, res) {
+  const name = [z, cw, ch, px, py].join('|'), WX = W / 2 + px, HY = H / 2 + py;
+  if (F.edges.has(name)) return F.edges.get(name);
+  const {w, h, mask, seg, prev, next} = F, on = new Uint8Array(cw * ch), soft = new Float32Array(cw * ch);
+  const x0 = -WX / scale + w / 2 - 3, x1 = (cw / res - WX) / scale + w / 2 + 3, y0 = -HY / scale + h / 2 - 3, y1 = (ch / res - HY) / scale + h / 2 + 3;
+  const near = [], inView = (ax, ay, bx, by) => Math.max(ax, bx) >= x0 && Math.min(ax, bx) <= x1 && Math.max(ay, by) >= y0 && Math.min(ay, by) <= y1;
+  for (let i = 0; i < seg.length; i += 4) if (inView(seg[i], seg[i + 1], seg[i + 2], seg[i + 3])) near.push(i / 4);
+  const moles = F.moles.filter(m => { let any = false; for (let i = 0; i + 3 < m.length; i += 2) any = any || inView(m[i], m[i + 1], m[i + 2], m[i + 3]); return any; });
+  const right = (i, px, py) => (seg[4 * i + 2] - seg[4 * i]) * (py - seg[4 * i + 1]) - (seg[4 * i + 3] - seg[4 * i + 1]) * (px - seg[4 * i]) > 0;
+  const shore = (px, py) => {             // cells to the nearest coastline: more than zero at sea, less on land
+    let best = 1e18, bi = -1, bu = 0;
+    for (const i of near) {
+      const ax = seg[4 * i], ay = seg[4 * i + 1], ex = seg[4 * i + 2] - ax, ey = seg[4 * i + 3] - ay, l2 = ex * ex + ey * ey;
+      const u = l2 ? Math.max(0, Math.min(1, ((px - ax) * ex + (py - ay) * ey) / l2)) : 0, dx = px - ax - u * ex, dy = py - ay - u * ey, d = dx * dx + dy * dy;
+      if (d < best) { best = d; bi = i; bu = u; }
+    }
+    if (bi < 0) return null;
+    let sea = right(bi, px, py);
+    const other = bu <= 0 ? prev[bi] : bu >= 1 ? next[bi] : -1;
+    if (other >= 0) {
+      const a = bu <= 0 ? other : bi, b = bu <= 0 ? bi : other;
+      const turn = (seg[4 * a + 2] - seg[4 * a]) * (seg[4 * b + 3] - seg[4 * b + 1]) - (seg[4 * a + 3] - seg[4 * a + 1]) * (seg[4 * b + 2] - seg[4 * b]);
+      sea = turn > 0 ? right(a, px, py) && right(b, px, py) : right(a, px, py) || right(b, px, py);       // (y runs down here: a right turn is positive)
+    }
+    return sea ? Math.sqrt(best) : -Math.sqrt(best);
+  };
+  const mole = (px, py) => {              // inside a breakwater that is drawn as an area: cells to its edge, else nothing
+    for (const m of moles) {
+      let inside = false, d = 1e18;
+      for (let i = 0; i + 3 < m.length; i += 2) {
+        const ax = m[i], ay = m[i + 1], bx = m[i + 2], by = m[i + 3];
+        if ((ay > py) !== (by > py) && px < ax + (py - ay) / (by - ay) * (bx - ax)) inside = !inside;
+        const ex = bx - ax, ey = by - ay, l2 = ex * ex + ey * ey, u = l2 ? Math.max(0, Math.min(1, ((px - ax) * ex + (py - ay) * ey) / l2)) : 0;
+        d = Math.min(d, Math.hypot(px - ax - u * ex, py - ay - u * ey));
+      }
+      if (inside) return d;
+    }
+    return 0;
+  };
+  for (let v = 0; v < ch; v++) for (let u = 0; u < cw; u++) {
+    const gx = ((u + 0.5) / res - WX) / scale + w / 2 - 0.5, gy = ((v + 0.5) / res - HY) / scale + h / 2 - 0.5, cx = Math.round(gx), cy = Math.round(gy);
+    if (cx < 0 || cy < 0 || cx >= w || cy >= h) continue;
+    let sea = 0, all = 0;
+    for (let j = cy - 1; j <= cy + 1; j++) for (let i = cx - 1; i <= cx + 1; i++) if (i >= 0 && j >= 0 && i < w && j < h) { all++; if (!mask[j * w + i]) sea++; }
+    const o = v * cw + u;
+    if (sea === all) { on[o] = 1; soft[o] = 1; continue; }
+    if (!sea) continue;
+    const d = near.length ? shore(gx + 0.5, gy + 0.5) : null;
+    if (d == null) { if (!mask[cy * w + cx]) { on[o] = 1; soft[o] = 1; } continue; }
+    if (d <= 0) continue;
+    const m = mole(gx + 0.5, gy + 0.5);
+    if (m) continue;
+    on[o] = 1;
+    soft[o] = Math.min(1, d * scale / 1.5);             // sharp to within a pixel or two of the line
+  }
+  if (F.edges.size > 3) F.edges.delete(F.edges.keys().next().value);
+  F.edges.set(name, {on, soft});
+  return F.edges.get(name);
+}
+function seaPaint(F, sol, want) {           // what a frame needs per drawn point: when the crests pass, how high, sea or not
+  const {cv, cw, ch, z, per, px, py, res} = want, {w, h, mask, depth} = F, {T, K} = sol, scale = F.cell * Math.pow(2, z - F.z);
+  if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+  const W = cv.clientWidth, H = cv.clientHeight, Tp = new Float32Array(cw * ch), Kp = new Float32Array(cw * ch), Lp = new Float32Array(cw * ch), on = new Uint8Array(cw * ch), edge = seaEdge(F, z, cw, ch, W, H, scale, px, py, res), Ep = edge.soft, WX = W / 2 + px, HY = H / 2 + py;
+  // The arrival times carried a few cells into the land (each land cell takes the mean of its neighbours that have one),
+  // so a drawn point beside the shore reads between whole cells like any other and the crests do not come out in blocks.
+  if (!sol.Tx) {
+    const Tx = sol.Tx = Float32Array.from(T);
+    for (let i = 0; i < Tx.length; i++) if (mask[i]) Tx[i] = SEA_INF;
+    let rim = [];
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (Tx[j * w + i] >= SEA_INF) rim.push(j * w + i);
+    for (let pass = 0; pass < 4 && rim.length; pass++) {
+      const got = [], rest = [];
+      for (const c of rim) {
+        const i = c % w, j = (c - i) / w;
+        let sum = 0, n = 0;
+        for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
+          const x = i + di, y = j + dj;
+          if (x < 0 || y < 0 || x >= w || y >= h || Tx[y * w + x] >= SEA_INF) continue;
+          const wgt = di && dj ? 0.7 : 1; sum += Tx[y * w + x] * wgt; n += wgt;
+        }
+        if (n) got.push(c, sum / n); else rest.push(c);
+      }
+      for (let k = 0; k < got.length; k += 2) Tx[got[k]] = got[k + 1];
+      rim = rest;
+    }
+  }
+  const Tx = sol.Tx;
+  const kx0 = w / 2 - SEA_KW * SEA_KS / 2, ky0 = h / 2 - SEA_KH * SEA_KS / 2, lim = (v, hi) => v < 0 ? 0 : v > hi ? hi : v;
+  for (let v = 0; v < ch; v++) for (let u = 0; u < cw; u++) {
+    const gx = ((u + 0.5) / res - WX) / scale + w / 2 - 0.5, gy = ((v + 0.5) / res - HY) / scale + h / 2 - 0.5, cx = Math.round(gx), cy = Math.round(gy);
+    if (!edge.on[v * cw + u]) continue;
+    const x0 = lim(Math.floor(gx), w - 2), y0 = lim(Math.floor(gy), h - 2), ax = lim(gx - x0, 1), ay = lim(gy - y0, 1), i0c = y0 * w + x0;
+    const t00 = Tx[i0c], t10 = Tx[i0c + 1], t01 = Tx[i0c + w], t11 = Tx[i0c + w + 1];
+    if (t00 >= SEA_INF || t10 >= SEA_INF || t01 >= SEA_INF || t11 >= SEA_INF) {       // deep inside land by the grid, sea by the coastline: what the water that is there says
+      let sum = 0, wt = 0;
+      for (const [t, part] of [[t00, (1 - ax) * (1 - ay)], [t10, ax * (1 - ay)], [t01, (1 - ax) * ay], [t11, ax * ay]]) if (t < SEA_INF) { sum += t * part; wt += part; }
+      if (wt < 1e-6) continue;
+      Tp[v * cw + u] = sum / wt;
+    } else Tp[v * cw + u] = (t00 * (1 - ax) + t10 * ax) * (1 - ay) + (t01 * (1 - ax) + t11 * ax) * ay;
+    const deepHere = (depth[i0c] * (1 - ax) + depth[i0c + 1] * ax) * (1 - ay) + (depth[i0c + w] * (1 - ax) + depth[i0c + w + 1] * ax) * ay;
+    const o = v * cw + u, kx = (gx + 0.5 - kx0) / SEA_KS - 0.5, ky = (gy + 0.5 - ky0) / SEA_KS - 0.5, i0 = lim(Math.floor(kx), SEA_KW - 2), j0 = lim(Math.floor(ky), SEA_KH - 2), bx = lim(kx - i0, 1), by = lim(ky - j0, 1);
+    on[o] = 1;
+    Kp[o] = (K[j0 * SEA_KW + i0] * (1 - bx) + K[j0 * SEA_KW + i0 + 1] * bx) * (1 - by) + (K[(j0 + 1) * SEA_KW + i0] * (1 - bx) + K[(j0 + 1) * SEA_KW + i0 + 1] * bx) * by;
+    // a wave breaks where the water is about 1.3 times as deep as the wave is high, and is spent by the shore:
+    // its lines die away over that stretch (and are faint anyway where little of the swell arrives)
+    const breaks = Math.max(0.4, Kp[o] * want.high / 0.78), deep = deepHere - 0.3, left = lim((deep - 0.25 * breaks) / (1.35 * breaks), 1);
+    Lp[o] = Kp[o] * left * (2 - left);
+  }
+  // crests closer than 22 px would be a grey haze: then one line stands for two or three waves
+  const apart = sol.cmax * per / (156543.03392 * Math.cos(want.lat * Math.PI / 180) / Math.pow(2, z));
+  seaNow = {cv, cw, ch, res, px, py, Tp, Kp, Lp, Ep, on, beat: per * Math.max(1, Math.ceil(22 / apart)), drawn: false};
+  cv.style.left = -WAVE_PAD[0] - px + 'px';           // the drawing lies around what the map shows now
+  cv.style.top = -WAVE_PAD[1] - py + 'px';
+  seaDraw(performance.now());
+  if (!seaLoop) seaLoop = requestAnimationFrame(seaFrame);
+}
+function seaFrame(now) {
+  const S = seaNow, cv = S && S.cv;
+  if (!cv || !cv.isConnected) { seaNow = null; seaLoop = 0; return; }
+  seaLoop = requestAnimationFrame(seaFrame);
+  const box = cv.getBoundingClientRect(), calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (box.bottom < 0 || box.top > innerHeight || (S.drawn && calm)) return;      // out of sight, or still
+  if (S.drawn && (S.skip = !S.skip)) return;          // the crests: every other frame
+  seaDraw(now);
+}
+function seaDraw(now) {                  // one frame, and only the part of the drawing the map shows now (with a little around it)
+  const S = seaNow, cv = S.cv, map = cv.closest('.map'), calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const left = WAVE_PAD[0] + S.px - (map.panX || 0), top = WAVE_PAD[1] + S.py - (map.panY || 0), lim = (v, hi) => v < 0 ? 0 : v > hi ? hi : v;
+  const u0 = lim(Math.floor((left - 40) * S.res), S.cw), u1 = lim(Math.ceil((left + map.clientWidth + 40) * S.res), S.cw), v0 = lim(Math.floor((top - 40) * S.res), S.ch), v1 = lim(Math.ceil((top + map.clientHeight + 40) * S.res), S.ch);
+  S.drawn = true;
+  if (u1 <= u0 || v1 <= v0) return;
+  const ctx = cv.getContext('2d'), img = ctx.createImageData(u1 - u0, v1 - v0), d = img.data, sat = map.classList.contains('sat');
+  const ink = sat ? 255 : 18, ink2 = sat ? 255 : 48, ink3 = sat ? 255 : 58, t = calm ? 0 : now / 2600, {Tp, Kp, Lp, Ep, on} = S, tau = 2 * Math.PI / S.beat, turn = 2 * Math.PI * t;
+  for (let v = v0, q = 0; v < v1; v++) for (let u = u0, o = v * S.cw + u0; u < u1; u++, o++, q += 4) {
+    if (!on[o]) continue;
+    const k = Kp[o], live = Lp[o], wave = 0.5 + 0.5 * Math.cos(tau * Tp[o] - turn), w2 = wave * wave, w4 = w2 * w2, w8 = w4 * w4;
+    // a crest is a line with an edge, not a glow: full over its middle, gone a little way out
+    const core = w8 < 0.42 ? 0 : w8 > 0.72 ? 1 : (w8 - 0.42) / 0.3, line = core * 0.9 * live * live, shade = (1 - k) * (sat ? 0.38 : 0.3), al = line + shade * (1 - line);
+    if (al < 0.004) continue;
+    d[q] = (ink * line + 12 * shade * (1 - line)) / al; d[q + 1] = (ink2 * line + 30 * shade * (1 - line)) / al; d[q + 2] = (ink3 * line + 38 * shade * (1 - line)) / al;
+    d[q + 3] = 255 * al * Ep[o];
+  }
+  ctx.putImageData(img, u0, v0);
+}
+// The map can be dragged and zoomed inside a field around its spot: MAP_FIELD web-map pixels of zoom 14 to either
+// side, which is the field the wave map is worked out for (tools/coast.py: 900 by 480 cells of 4). Nearer in, the same
+// field is more pixels, so there is more room to move in.
+const MAP_FIELD = [1800, 960], WAVE_PAD = [240, 220];
+function panMap(map, x, y, redraw) {
+  const s = cur(), inner = map.querySelector('.mapin'), k = Math.pow(2, mapZ(s) - 14);
+  const lx = Math.max(0, MAP_FIELD[0] * k - map.clientWidth / 2), ly = Math.max(0, MAP_FIELD[1] * k - map.clientHeight / 2);
+  map.panX = Math.round(Math.max(-lx, Math.min(lx, x)));
+  map.panY = Math.round(Math.max(-ly, Math.min(ly, y)));
+  if (inner) inner.style.transform = `translate(${map.panX}px,${map.panY}px)`;
+  mapTiles(map, s);
+  // the waves are drawn a little wider than the map shows: again once that is used up, or when asked
+  if (redraw || Math.abs(map.panX - (map.paintX || 0)) > WAVE_PAD[0] - 30 || Math.abs(map.panY - (map.paintY || 0)) > WAVE_PAD[1] - 30) {
+    map.paintX = map.panX; map.paintY = map.panY;
+    seaShow(s, state.mapH);
+  }
+}
+function mapTiles(map, s) {             // the tiles the map shows now, and one more around them
+  const box = map.querySelector('.tiles');
+  if (!box) return;
+  const z = mapZ(s), n = Math.pow(2, z), url = GROUNDS[mapLook(s)].url, X = (s.lon + 180) / 360 * n * 256, Y = (1 - Math.asinh(Math.tan(s.lat * Math.PI / 180)) / Math.PI) / 2 * n * 256;
+  const px = map.panX || 0, py = map.panY || 0, W = map.clientWidth || 1280, H = map.clientHeight || 400;
+  const x0 = Math.floor((X - W / 2 - px) / 256) - 1, x1 = Math.floor((X + W / 2 - px) / 256) + 1, y0 = Math.floor((Y - H / 2 - py) / 256) - 1, y1 = Math.floor((Y + H / 2 - py) / 256) + 1;
+  const have = new Set();
+  for (const im of [...box.children]) {
+    const [tz, tx, ty] = im.dataset.k.split('/').map(Number);
+    if (tz !== z || im.dataset.g !== mapLook(s) || tx < x0 - 1 || tx > x1 + 1 || ty < y0 - 1 || ty > y1 + 1) im.remove(); else have.add(im.dataset.k);
+  }
+  for (let ty = Math.max(0, y0); ty <= Math.min(n - 1, y1); ty++) for (let tx = x0; tx <= x1; tx++) {
+    const k = `${z}/${tx}/${ty}`;
+    if (have.has(k)) continue;
+    const im = new Image();
+    im.alt = ''; im.draggable = false; im.dataset.k = k; im.dataset.g = mapLook(s);
+    im.style.left = Math.round(tx * 256 - X) + 'px'; im.style.top = Math.round(ty * 256 - Y) + 'px';
+    im.src = url(z, (tx % n + n) % n, ty);
+    box.appendChild(im);
+  }
+}
+{
+  const held = new Map();               // the fingers (or the mouse button) on the map
+  let pinch = 0;
+  const at = (map, e) => { const r = map.getBoundingClientRect(); return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2]; };
+  document.addEventListener('pointerdown', e => {
+    const map = e.target.closest('.map');
+    document.querySelectorAll('.map.live').forEach(m => { if (m !== map) m.classList.remove('live'); });
+    if (!map || e.button || e.target.closest('button,a') || !map.querySelector('.tiles')) return;
+    map.classList.add('live');          // from the first touch until the pointer leaves (or a finger lands elsewhere), the wheel and every stroke belong to the map
+    held.set(e.pointerId, {x: e.clientX, y: e.clientY, map});
+    pinch = 0;
+    if (e.pointerType === 'mouse') e.preventDefault();
+  });
+  addEventListener('pointermove', e => {
+    const p = held.get(e.pointerId);
+    if (!p) return;
+    const map = p.map, dx = e.clientX - p.x, dy = e.clientY - p.y;
+    p.x = e.clientX; p.y = e.clientY;
+    if (held.size === 1) { map.classList.add('held'); panMap(map, (map.panX || 0) + dx, (map.panY || 0) + dy); return; }
+    const [a, b] = [...held.values()], far = Math.hypot(a.x - b.x, a.y - b.y);
+    if (!pinch) pinch = far;
+    else if (far > pinch * 1.45 || far < pinch / 1.45) {         // two fingers apart or together: one step, about the point between them
+      const r = map.getBoundingClientRect();
+      setMap({z: far > pinch ? 1 : -1}, (a.x + b.x) / 2 - r.left - r.width / 2, (a.y + b.y) / 2 - r.top - r.height / 2);
+      pinch = far;
+    }
+  });
+  const up = e => {
+    const p = held.get(e.pointerId);
+    if (!p) return;
+    held.delete(e.pointerId);
+    pinch = 0;
+    if (!held.size) { p.map.classList.remove('held'); panMap(p.map, p.map.panX || 0, p.map.panY || 0, p.map.panX !== p.map.paintX || p.map.panY !== p.map.paintY); }
+  };
+  addEventListener('pointerup', up);
+  addEventListener('pointercancel', up);
+  document.addEventListener('pointerout', e => { const map = e.target.closest && e.target.closest('.map'); if (map && e.pointerType === 'mouse' && !map.contains(e.relatedTarget)) map.classList.remove('live'); });
+  let turned = 0;
+  document.addEventListener('wheel', e => {       // the wheel zooms once the map has been touched, or with Ctrl (which is also a pinch on a trackpad); else it scrolls the page
+    const map = e.target.closest('.map');
+    if (!map || !(map.classList.contains('live') || e.ctrlKey) || !map.querySelector('.tiles')) return;
+    e.preventDefault();
+    turned += e.deltaY;
+    if (Math.abs(turned) < (e.ctrlKey ? 12 : 50)) return;
+    setMap({z: turned < 0 ? 1 : -1}, ...at(map, e));
+    turned = 0;
+  }, {passive: false});
+  document.addEventListener('dblclick', e => {
+    const map = e.target.closest('.map');
+    if (map && !e.target.closest('button,a') && map.querySelector('.tiles')) setMap({z: 1}, ...at(map, e));
+  });
+}
+function tilesHTML(url, z, x, y, look) {      // the tiles around the spot the map opens with, before it has a size: seven by five
   const tx = Math.floor(x), ty = Math.floor(y), n = Math.pow(2, z);
   let out = '';
-  for (let dy = -1; dy <= 1; dy++) for (let dx = -2; dx <= 2; dx++) {
+  for (let dy = -2; dy <= 2; dy++) for (let dx = -3; dx <= 3; dx++) {
     if (ty + dy < 0 || ty + dy >= n) continue;
-    out += `<img alt="" loading="lazy" src="${base}${z}/${((tx + dx) % n + n) % n}/${ty + dy}.png" style="left:${(dx + 2) * 256}px;top:${(dy + 1) * 256}px">`;
+    out += `<img alt="" loading="lazy" draggable="false" data-k="${z}/${tx + dx}/${ty + dy}" data-g="${look}" src="${url(z, ((tx + dx) % n + n) % n, ty + dy)}" style="left:${Math.round((tx + dx - x) * 256)}px;top:${Math.round((ty + dy - y) * 256)}px">`;
   }
-  return `<div class="tiles" style="margin-left:${(-(512 + (x - tx) * 256)).toFixed(0)}px;margin-top:${(-(256 + (y - ty) * 256)).toFixed(0)}px">${out}</div>`;
+  return `<div class="tiles">${out}</div>`;
 }
 function mapHTML(s) {
   if (s.lat == null) return '';
   if (s.ski) return skiMapHTML(s);
-  const z = 11, n = Math.pow(2, z), rad = s.lat * Math.PI / 180, online = location.protocol !== 'file:';
-  const x = (s.lon + 180) / 360 * n, y = (1 - Math.asinh(Math.tan(rad)) / Math.PI) / 2 * n, tx = Math.floor(x), ty = Math.floor(y);
+  const online = location.protocol !== 'file:';
   let ground = '';
   if (online) {
-    ground = tilesHTML('https://tile.openstreetmap.org/', z, x, y);
+    ground = groundHTML(s);
   } else {            // opened straight from disk the tile server refuses us: sketch the land behind the beach instead
     const at = (deg, r) => [r * Math.sin(deg * Math.PI / 180), -r * Math.cos(deg * Math.PI / 180)];
     const a = at(s.facing + 90, 600), b = at(s.facing - 90, 600), back = at(s.facing + 180, 600), sea = at(s.facing, 118), land = at(s.facing + 180, 118);
@@ -2208,10 +2656,10 @@ function mapHTML(s) {
       + `<text x="${sea[0].toFixed(0)}" y="${(sea[1] + 4).toFixed(0)}">sea</text><text x="${land[0].toFixed(0)}" y="${(land[1] + 4).toFixed(0)}">land</text></svg>`;
   }
   // each arrow is an arm that turns around the spot itself, so it always aims at the pin
-  return `<section class="where"><div class="whead"></div><figure class="map" aria-label="Map of ${esc(s.name)} with wind and swell direction">${ground}`
+  return `<section class="where"><div class="whead"></div><figure class="map${online && mapLook(s) === 'sat' ? ' sat' : ''}" aria-label="Map of ${esc(s.name)} with wind and swell direction"><div class="mapin">${ground}<canvas class="wavemap" aria-hidden="true"></canvas>`
     + '<div class="arm a-swell"><span class="shaft"></span><span class="head"></span></div><div class="arm a-wind"><span class="shaft"></span><span class="head"></span></div><span class="pin"></span>'
-    + '<div class="tag t-swell"></div><div class="tag t-wind"></div><span class="north" aria-hidden="true">N</span>'
-    + (online ? '<small class="attr">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</small>' : '')
+    + '<div class="tag t-swell"></div><div class="tag t-wind"></div></div><span class="north" aria-hidden="true">N</span>'
+    + (online ? mapCtlHTML(s) : '')
     + '</figure><div class="winfo"></div></section>';
 }
 // which hour the map shows when nothing is hovered: now on today, otherwise the day's best hour
@@ -2271,8 +2719,11 @@ function updateMap(s, h, instant) {
     if (oy <= ox) { const k = (oy + 4) / 2 * (A.y <= B.y ? -1 : 1); A.y += k; B.y -= k; }
     else { const k = (ox + 4) / 2 * (A.x <= B.x ? -1 : 1); A.x += k; B.x -= k; }
   }
+  const ctl = map.querySelector('.mapctl'), cw = ctl ? ctl.offsetLeft + ctl.offsetWidth + 6 : 0, ct = ctl ? ctl.offsetTop - 6 : H;
   [A, B].forEach(o => {
-    const x = Math.max(6, Math.min(o.x, W - o.w - 6)), y = Math.max(6, Math.min(o.y, H - o.h - 6));
+    const x = Math.max(6, Math.min(o.x, W - o.w - 6));
+    let y = Math.max(6, Math.min(o.y, H - o.h - 6));
+    if (x < cw && y + o.h > ct) y = ct - o.h;          // not under the map's buttons
     o.tag.style.transform = `translate(${x.toFixed(0)}px,${y.toFixed(0)}px)`;
   });
   if (fresh) {
@@ -2280,6 +2731,7 @@ function updateMap(s, h, instant) {
     map.classList.remove('noanim');
     map.dataset.ready = '1';
   }
+  seaShow(s, h);
 
   const light = WIND_COL[h.kind] || WIND_COL.cross;
   const out = inArc(h.wd, s.good) ? 0 : Math.min(angDiff(h.wd, s.good[0]), angDiff(h.wd, s.good[1]));
@@ -2433,6 +2885,7 @@ const GUIDES = {
     read: [
       'The thick line is wind speed in knots. The thin line is gusts.',
       'On the map, the solid dark arrow is the swell and the dashed coloured one is the wind. Each comes from where it is drawn and points at the spot, with its numbers beside it, for the hour you point at.',
+      'The moving lines on the map are the crests of that hour\'s swell. They turn towards the shore as the water gets shallow and wrap around a breakwater or a headland. Where they fade and the water is shaded, less of the swell arrives. The depth is a guess from the distance to the shore, so sandbanks and reefs are not in it.',
       'Under the chart, small arrows show where the wind is blowing to. Green is offshore or nearly calm: clean wave faces. Grey is cross-shore. Coral is onshore: bumpy.',
     ],
     tips: ['Under 5 kn any direction works. Offshore is good up to about 20 kn. Onshore above 12 kn ruins most days.'],
@@ -2855,18 +3308,17 @@ const SKY_SKI_WORD = {clear: 'sunny', partly: 'sun and cloud', overcast: 'grey',
 
 /* the map for a resort: topographic tiles, one arrow for the wind */
 function skiMapHTML(s) {
-  const z = 12, n = Math.pow(2, z), rad = s.lat * Math.PI / 180, online = location.protocol !== 'file:';
-  const x = (s.lon + 180) / 360 * n, y = (1 - Math.asinh(Math.tan(rad)) / Math.PI) / 2 * n, tx = Math.floor(x), ty = Math.floor(y);
+  const online = location.protocol !== 'file:';
   let ground = '';
   if (online) {
-    ground = tilesHTML('https://tile.opentopomap.org/', z, x, y);
+    ground = groundHTML(s);
   } else {
     ground = `<svg class="sketch" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="${FAR}" transform="translate(-450 120) scale(1)" fill="#C9D2E2"/><text x="150" y="70">mountains</text></svg>`;
   }
-  return `<section class="where"><div class="whead"></div><figure class="map" aria-label="Map of ${esc(s.name)} with the wind direction">${ground}`
+  return `<section class="where"><div class="whead"></div><figure class="map" aria-label="Map of ${esc(s.name)} with the wind direction"><div class="mapin">${ground}`
     + '<div class="arm a-wind"><span class="shaft"></span><span class="head"></span></div><span class="pin"></span>'
-    + '<div class="tag t-wind"></div><span class="north" aria-hidden="true">N</span>'
-    + (online ? '<small class="attr">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM | <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)</small>' : '')
+    + '<div class="tag t-wind"></div></div><span class="north" aria-hidden="true">N</span>'
+    + (online ? mapCtlHTML(s) : '')
     + '</figure><div class="winfo"></div></section>';
 }
 const windKind = ws => ws < 15 ? 'light' : ws < 30 ? 'breezy' : 'strong';
@@ -3084,7 +3536,7 @@ function toggleFav(id) {
   renderDetail();
 }
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-guide],[data-pick],[data-fav],[data-day],[data-tab],[data-copy],[data-pan],[data-view],[data-up],[data-menu],[data-go],[data-search],[data-mode],[data-sub],[data-home],[data-calmin],[data-subclose],[data-dd],[data-when],[data-modestep],[data-gear],[data-geargroup]');
+  const t = e.target.closest('[data-guide],[data-pick],[data-fav],[data-day],[data-tab],[data-copy],[data-pan],[data-view],[data-up],[data-menu],[data-go],[data-search],[data-mode],[data-sub],[data-home],[data-calmin],[data-subclose],[data-dd],[data-when],[data-modestep],[data-gear],[data-geargroup],[data-mapz],[data-maplook]');
   const cell = !t && e.target.closest('.wg [data-i]');
   if (cell) { closeGuide(); pickHour(+cell.dataset.i); return; }
   if (!t) {
@@ -3106,8 +3558,10 @@ document.addEventListener('click', e => {
   else if (t.dataset.fav) toggleFav(t.dataset.fav);
   else if (t.dataset.day) setDay(t.dataset.day);
   else if (t.dataset.pan) stepTabs(+t.dataset.pan);
-  else if (t.dataset.view) { view = t.dataset.view; try { localStorage.setItem(VIEW_KEY, view); } catch (err) { /* not fatal */ } state.zoom = false; keepPlace('.viewbar', renderDetail); }
+  else if (t.dataset.view) { view = t.dataset.view; try { localStorage.setItem(VIEW_KEY, view); } catch (err) { /* not fatal */ } state.zoom = false; keepPlace('.viewbar', swapView); }
   else if (t.dataset.up) el('detail').scrollIntoView({behavior: 'smooth'});
+  else if (t.dataset.mapz) setMap({z: +t.dataset.mapz});
+  else if (t.dataset.maplook) setMap({look: t.dataset.maplook});
   else if (t.dataset.sub) openSub();
   else if (t.dataset.calmin) setCalMin(+t.dataset.calmin);
   else if (t.dataset.subclose) subdlg.close();

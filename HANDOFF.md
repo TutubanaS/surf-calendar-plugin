@@ -1,16 +1,21 @@
 # Handoff
 
-Where the work stands, for picking it up on another computer or in a new session. Written 18 December 2026. `CLAUDE.md` is the rulebook for the code; this file is only the state of the work. Update it when something here is done or changes; delete it when it is no longer needed.
+Where the work stands, for picking it up on another computer or in a new session. Written 18 December 2026, last changed 19 December. `CLAUDE.md` is the rulebook for the code; this file is only the state of the work. Update it when something here is done or changes; delete it when it is no longer needed.
 
 ## State right now
 
-- Everything is committed and pushed to `main`; nothing is waiting in a working tree.
+- Everything is committed and pushed to `main`, except `infra/trigger.yml` (untracked on the Windows computer) and a stash there with old `CLAUDE.md` and `README.md` lines about it.
 - The bot publishes 143 surf spots (NL 32, PT 48, MA 26, TR 11, ES 26) and 63 resorts.
 - The iPhone app on the owner's phone and on the "iPhone 17" simulator is the build of 16 December (the list's title bar without the calendar mark). Nothing newer exists.
 - App version 1.0; `docs/app.json` has `minimum` 1.0 and no notes.
 
 ## Done in the last days (newest first)
 
+- **The page only, from a Windows computer (19 December).** The app was not touched and does not have any of this.
+  - **Wave map.** On the surf map moving lines show the hour's swell bending towards the shore and wrapping around breakwaters and headlands, fading where less arrives and where the waves break. This took the place of the fan that was open as item 1: the owner saw three mocks and chose this one. `tools/coast.py` writes `docs/sea/<spot>.json` (sea, land and walls on a grid, plus the coastline and the walls as lines) for every spot in the same run as `coast.json`, so a new spot gets its wave map from the command that is run for it anyway; all 143 are in. The page works out the rest for the hour shown (`seaSolve`, `seaEdge`, `seaPaint`, `seaDraw`; see "The wave map" in `CLAUDE.md`). The depth is a guess from the distance to land, the guide card says so, and the score does not use any of it.
+  - **The map** can be dragged and zoomed inside a fixed field around the spot (about 21 by 11 km; nearer in there is more room to move): drag, double-click, wheel (once the map was touched, or with Ctrl), two fingers, and the buttons. Map / Satellite on the surf side. The wind arrow is as heavy as the swell arrow.
+  - **Fixed:** the left column jumped up when a picker opened while the page was scrolled (the open menu took its `sticky` away).
+- **Fetching (18 December).** A request waits 10 s instead of 30, a run has 40 minutes, and the sea is fetched for half the spots a run (`marine_share`), so every run is about 500 requests. The four runs since, the first after midnight UTC among them, all finished green and ran both sides, with a fifth to a quarter of the requests timing out and tried again (the first was checked to have all 143 spots and 63 resorts; the others were not counted).
 - The bot's commit step rebases onto a push that landed during its run, so a push no longer wastes a run.
 - Spain: 26 spots, with coast tables, tide preferences from surf guides and cameras where the owner offers one.
 - Fetching: waiting is counted once on the clock (it was counted per worker and ended most runs after a third of the list), requests are paced by weight, the place that waited longest goes first. Wave models, tide and water temperature are reused for 6 hours from a cache kept by the workflow (`marine_hours`); weather every 3 hours. About 5,700 weighted calls a day of 10,000.
@@ -23,9 +28,9 @@ Where the work stands, for picking it up on another computer or in a new session
 
 ## Open, in the order I would take them
 
-1. **Wave window on the map** (asked for, mock shown, waiting for the owner's go-ahead). Draw each spot's coast table (`rt`, 36 values) as a fan from the beach: petals as long as the share of the swell that gets in, under the arrows, faded at the shore; for hand-set spots (no `rt`: Mundaka and the like) the hand-set arc instead. No labels on the map; one sentence in the map's guide. Surf side only. The mock was a throwaway image and is not in the repository.
+1. **Look at the wave map and the map on a real phone.** Touch was written but never tried with a finger: the first vertical stroke on the map scrolls the page; once touched, every stroke is the map's until a finger lands elsewhere. Also not looked at: 320 px. Known flaws: a notch or two in the crests right beside a wall; a long drag recomputes the drawing (60 to 240 ms on a desktop); thin breakwaters drawn as lines are not cut out of the sea; the satellite picture's waterline can differ from OpenStreetMap's. Ideas left: heights along the bent paths (they use straight lines of sight now, so Imsouane's bay reads as nearly nothing), real depths (EMODnet has them for Europe), tying it to the score. Esri's terms for the satellite tiles were not checked for permanent use. `README.md` does not mention the wave map yet.
 2. **Spacing on the place screen.** The home screen has one spacing value now (`HomeList.gap`); the place screen (day card, camera, what to take, map, forecast) was asked for in the same breath and is not done.
-3. **Check the bot's runs.** On 17 and 18 December 5 of 13 runs did not finish (60 to 133 of 143 spots, no resorts): on some runners a quarter of the requests time out in the TLS handshake, and a run that fetched every spot's sea ran out of its 25 minutes. Since then (19 December) a request waits 10 s instead of 30, a run has 40 minutes, and the sea is fetched for half the spots a run (`marine_share`), so every run is about 500 requests. Read the `Open-Meteo:` line in a few workflow logs (`gh run view <id> --log | grep "Open-Meteo:"`) to see whether runs finish now. If they do not, the next step is fetching from an address of our own (a small server) instead of GitHub's shared ones. A scheduled run that queues behind a dispatched one can still fail at the push ("could not apply … forecast update"): not looked into.
+3. **The bot's runs** finish now (see above). Still open: GitHub's own schedule starts some runs hours late, and two overlapping runs once failed on the push. `infra/trigger.yml` lies untracked on the Windows computer and was not looked at.
 4. **One ski hour whose sum does not add up**: Kitzbühel, the retold sum was 2.0 against the bot's 0.5 (one of 7,497 lift hours on 16 December). Not looked into.
 5. **France and Belgium** were dropped for now by the owner. There is room: about 50 more spots fit with a reserve. Research notes from the dropped survey were scratch files and are gone.
 6. **Scale ease after a swipe** starts about 1.4 s after the finger lifts (0.9 s until the track calls it rest, plus the asked-for 0.5 s). Shorten if it feels late on the phone.
@@ -52,7 +57,9 @@ Where the work stands, for picking it up on another computer or in a new session
 - Working rules the owner has set, which live in the assistant's memory on the first computer and not in the repository:
   - Answer in Turkish; everything in the repository stays English.
   - Commits and pull requests carry no assistant attribution lines.
-  - Commit and push when asked; pull first, the bot commits every few hours.
+  - Commit and push when asked; pull first, the bot commits every few hours. Show a page change locally first.
+  - Look at page changes at phone width too (390 and 320 px).
+  - On Windows: tests run with `PYTHONUTF8=1` (two fail on the encoding without it); a local preview of the page shows the forecast of the last `git pull`.
   - "Island" is the owner's word for the big top card: `SceneCard` on a place, `HeroCard` at home.
   - Every change in the app is animated; judge motion with the trace, not with screenshots.
   - After any change to a screen, look at a screenshot of it on the surf side and on the ski side before calling it done.
