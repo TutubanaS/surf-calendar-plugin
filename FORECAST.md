@@ -1,11 +1,12 @@
 # Fish Forecast
 
-_Updated 2026-12-19 09:00 UTC. Calendar spots only; the forecast page has all 143._
+_Updated 2026-12-19 12:00 UTC. Calendar spots only; the forecast page has all 143._
 
 ## Upcoming windows
 
 | When (local) | Spot | Best | Conditions |
 |---|---|---|---|
+| Mon 21 Dec 14:00–16:00 | Scheveningen | 5/10 | 1.0m 6s NW · 4kn WSW |
 | Tue 22 Dec 09:00–12:00 | Wijk aan Zee | 5/10 | 0.7m 9s W · 7kn SSE |
 
 ## Daily best score (daylight hours)
@@ -17,9 +18,9 @@ _Updated 2026-12-19 09:00 UTC. Calendar spots only; the forecast page has all 14
 | Wed 16 Dec | 2.3 | 11:00 | 1.3m 6s W | 13kn SSW (cross) |
 | Thu 17 Dec | 3 | 10:00 | 0.7m 5s W | 5kn W (glassy) |
 | Fri 18 Dec | 1 | 09:00 | 0.7m 5s SW | 11kn SSE (offshore) |
-| Sat 19 Dec | 1 | 09:00 | 1.1m 6s WSW | 15kn SE (offshore) |
-| Sun 20 Dec | 1 | 09:00 | 0.6m 5s SW | 6kn ESE (offshore) |
-| Mon 21 Dec | 3 | 14:00 | 1.0m 6s NW | 12kn W (onshore) |
+| Sat 19 Dec | 1 | 09:00 | 1.1m 6s WSW | 15kn SSE (offshore) |
+| Sun 20 Dec | 1 | 09:00 | 0.6m 5s SW | 7kn SE (offshore) |
+| Mon 21 Dec | 5 | 14:00 | 1.0m 6s NW | 4kn WSW (glassy) |
 | Tue 22 Dec | 3 | 10:00 | 0.8m 5s WNW | 5kn SSE (glassy) |
 | Wed 23 Dec | 3.1 | 11:00 | 1.0m 6s NNW | 12kn SW (cross) |
 | Thu 24 Dec | 2.5 | 13:00 | 1.4m 6s WNW | 15kn WSW (onshore) |
@@ -39,9 +40,9 @@ _Updated 2026-12-19 09:00 UTC. Calendar spots only; the forecast page has all 14
 | Wed 16 Dec | 3.5 | 14:00 | 1.7m 6s SW | 14kn SSW (cross) |
 | Thu 17 Dec | 3 | 11:00 | 0.7m 5s WSW | 6kn WSW (onshore) |
 | Fri 18 Dec | 1.2 | 16:00 | 0.9m 6s WSW | 12kn S (cross) |
-| Sat 19 Dec | 2.5 | 15:00 | 1.1m 7s SW | 11kn SSE (cross) |
+| Sat 19 Dec | 2.5 | 14:00 | 1.1m 7s SW | 13kn SSE (cross) |
 | Sun 20 Dec | 1 | 09:00 | 0.6m 6s SW | 7kn SE (offshore) |
-| Mon 21 Dec | 4 | 16:00 | 1.0m 7s NW | 11kn WSW (onshore) |
+| Mon 21 Dec | 5.5 | 16:00 | 1.0m 7s NW | 4kn S (glassy) |
 | Tue 22 Dec | 5 | 09:00 | 0.7m 9s W | 7kn SSE (cross) |
 | Wed 23 Dec | 0.7 | 09:00 | 0.8m 5s WSW | 10kn SW (onshore) |
 | Thu 24 Dec | 2 | 14:00 | 1.2m 6s W | 15kn WSW (onshore) |

@@ -8,24 +8,27 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:46e9b6735db69e9f@surf-windows
-DTSTAMP:20261219T090000Z
-DTSTART:20261221T080000Z
-DTEND:20261221T100000Z
-SUMMARY:🤏 Callantsoog 6/10 · 0.8m 8s WNW · 2kn W
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low. 5 wave models say
-  0.5 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 09:00       6   0.8m  8.2s WNW   0.8m           2kn (g3)   W glassy\
- nMon 10:00     5.5   0.9m  7.9s WNW   0.9m           4kn (g5) WSW glassy\n
- \nCheck the webcam before you go: https://www.strandpaviljoendetoko.nl/web
- cam/\nGenerated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull forecast: ht
- tps://tutubanas.github.io/surf-calendar-plugin/#spot=callantsoog
+UID:3e4f8877849ba6ec@surf-windows
+DTSTAMP:20261219T120000Z
+DTSTART:20261221T110000Z
+DTEND:20261221T160000Z
+SUMMARY:🤏 Callantsoog 6/10 · 1.0m 8s WNW · 5kn NW
+DESCRIPTION:Best 6/10 at 12:00. Forecast confidence: medium. 5 wave models 
+ say 0.9 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 12:00       6   1.0m  7.8s WNW   1.0m           5kn (g15)  NW ons
+ hore\nMon 13:00       5   1.1m  7.7s  NW   1.1m           3kn (g9)  NW gla
+ ssy\nMon 14:00       5   1.1m  7.0s  NW   1.0m           2kn (g5)  SW glas
+ sy\nMon 15:00       5   1.1m  7.0s  NW   1.1m           4kn (g6)   S glass
+ y\nMon 16:00       5   1.1m  7.0s  NW   1.1m           4kn (g7) SSE glassy
+ \n\nCheck the webcam before you go: https://www.strandpaviljoendetoko.nl/w
+ ebcam/\nGenerated 2026-12-19 12:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://tutubanas.github.io/surf-calendar-plugin/#spot=callantsoog
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=callantsoog
 LOCATION:Callantsoog
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Callantsoog 6/10 · 0.8m 8s WNW · 2kn W
+DESCRIPTION:🤏 Callantsoog 6/10 · 1.0m 8s WNW · 5kn NW
 TRIGGER;VALUE=DATE-TIME:20261221T050000Z
 END:VALARM
 END:VEVENT

@@ -9,25 +9,49 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-ef19fff7c2f09e35@surf-windows
-DTSTAMP:20261219T090000Z
+DTSTAMP:20261219T120000Z
 DTSTART:20261219T080000Z
 DTEND:20261219T190000Z
-SUMMARY:🔥 La Cícer (Gran Canaria) 9/10 · 2.2m 13s NNW · 5kn W
+SUMMARY:🔥 La Cícer (Gran Canaria) 9/10 · 2.2m 13s NNW · 6kn W
 DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: high. 4 wave models sa
  y 1.8 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nSat 08:00       9   2.2m 13.3s NNW   1.9m           5kn (g10)   W cross
- \nSat 09:00     8.5   2.2m 13.4s NNW   1.9m           4kn (g9) WNW glassy\
- nSat 10:00     8.5   2.2m 13.4s NNW   1.9m           5kn (g9)  NW glassy\n
- Sat 11:00     8.5   2.2m 13.3s NNW   1.9m           6kn (g11) NNW onshore\
- nSat 12:00     6.5   2.2m 13.3s NNW   1.9m           6kn (g13)   N onshore
- \nSat 13:00     6.5   2.2m 13.2s NNW   1.9m           7kn (g14)   N onshor
- e\nSat 14:00     6.5   2.2m 13.1s NNW   1.9m           8kn (g16)   N onsho
- re\nSat 15:00     6.5   2.2m 13.0s NNW   1.9m           8kn (g16)   N onsh
- ore\nSat 16:00       6   2.2m 12.9s NNW   1.9m           9kn (g17) NNW ons
- hore\nSat 17:00       6   2.1m 12.9s NNW   1.9m           8kn (g17) NNW on
- shore\nSat 18:00       6   2.1m 12.8s NNW   1.8m           7kn (g16) NNW o
+ d\nSat 08:00       9   2.2m 13.4s NNW   2.0m           6kn (g10)   W cross
+ \nSat 09:00     8.5   2.2m 13.4s NNW   2.0m           5kn (g10)   W onshor
+ e\nSat 10:00     8.5   2.2m 13.4s NNW   2.0m           5kn (g10)  NW onsho
+ re\nSat 11:00     8.5   2.2m 13.3s NNW   2.0m           6kn (g11) NNW onsh
+ ore\nSat 12:00     6.5   2.2m 13.3s NNW   2.0m           7kn (g13) NNW ons
+ hore\nSat 13:00     6.5   2.2m 13.2s NNW   2.0m           7kn (g14) NNW on
+ shore\nSat 14:00     6.5   2.2m 13.1s NNW   1.9m           8kn (g16) NNW o
+ nshore\nSat 15:00     6.5   2.2m 13.0s NNW   1.9m           9kn (g17) NNW 
+ onshore\nSat 16:00       6   2.2m 12.9s NNW   1.9m           9kn (g17) NNW
+  onshore\nSat 17:00       6   2.1m 12.8s NNW   1.9m           8kn (g17) NN
+ W onshore\nSat 18:00       6   2.1m 12.8s NNW   1.9m           7kn (g16) N
+ NW onshore\n\nCheck the webcam before you go: https://www.oceansidegrancan
+ aria.com/webcam-las-canteras-beach-la-cicer-beach\nGenerated 2026-12-19 12
+ :00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/sur
+ f-calendar-plugin/#spot=la-cicer
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=la-cicer
+LOCATION:La Cícer (Gran Canaria)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 La Cícer (Gran Canaria) 9/10 · 2.2m 13s NNW · 6kn W
+TRIGGER;VALUE=DATE-TIME:20261219T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-ceb1d1fdec16a6df@surf-windows
+DTSTAMP:20261219T120000Z
+DTSTART:20261220T080000Z
+DTEND:20261220T110000Z
+SUMMARY:👍 La Cícer (Gran Canaria) 6.5/10 · 2.3m 17s NNW · 8kn NNE
+DESCRIPTION:Best 6.5/10 at 10:00. Forecast confidence: high. 4 wave models 
+ say 2.0 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nSun 08:00       6   2.1m 12.4s NNW   1.8m           7kn (g13)   N ons
+ hore\nSun 09:00       6   2.1m 12.7s NNW   1.9m           8kn (g15) NNE on
+ shore\nSun 10:00     6.5   2.3m 16.9s NNW   2.1m           8kn (g16) NNE o
  nshore\n\nCheck the webcam before you go: https://www.oceansidegrancanaria
- .com/webcam-las-canteras-beach-la-cicer-beach\nGenerated 2026-12-19 09:00 
+ .com/webcam-las-canteras-beach-la-cicer-beach\nGenerated 2026-12-19 12:00 
  UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-ca
  lendar-plugin/#spot=la-cicer
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=la-cicer
@@ -35,86 +59,62 @@ LOCATION:La Cícer (Gran Canaria)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 La Cícer (Gran Canaria) 9/10 · 2.2m 13s NNW · 5kn W
-TRIGGER;VALUE=DATE-TIME:20261219T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-ceb1d1fdec16a6df@surf-windows
-DTSTAMP:20261219T090000Z
-DTSTART:20261220T080000Z
-DTEND:20261220T110000Z
-SUMMARY:🔥 La Cícer (Gran Canaria) 8/10 · 2.1m 12s NNW · 6kn N
-DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: high. 4 wave models sa
- y 1.8 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nSun 08:00       8   2.1m 12.5s NNW   1.9m           6kn (g10)   N onsho
- re\nSun 09:00     6.5   2.2m 16.1s NNW   2.0m           7kn (g13) NNE onsh
- ore\nSun 10:00     6.5   2.4m 17.0s NNW   2.2m           8kn (g14) NNE ons
- hore\n\nCheck the webcam before you go: https://www.oceansidegrancanaria.c
- om/webcam-las-canteras-beach-la-cicer-beach\nGenerated 2026-12-19 09:00 UT
- C from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cale
- ndar-plugin/#spot=la-cicer
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=la-cicer
-LOCATION:La Cícer (Gran Canaria)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 La Cícer (Gran Canaria) 8/10 · 2.1m 12s NNW · 6kn N
+DESCRIPTION:👍 La Cícer (Gran Canaria) 6.5/10 · 2.3m 17s NNW · 8kn NNE
 TRIGGER;VALUE=DATE-TIME:20261220T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-27867a8370bfb1b1@surf-windows
-DTSTAMP:20261219T090000Z
-DTSTART:20261223T080000Z
-DTEND:20261223T100000Z
-SUMMARY:👍 La Cícer (Gran Canaria) 6.5/10 · 2.1m 11s NNE · 6kn N
-DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: low. 4 wave models s
- ay 1.9 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 08:00     6.5   2.1m 11.4s NNE   1.5m           6kn (g12)   N onsh
- ore\nWed 09:00     6.5   2.1m 11.3s NNE   1.4m           6kn (g12)   N ons
- hore\n\nCheck the webcam before you go: https://www.oceansidegrancanaria.c
- om/webcam-las-canteras-beach-la-cicer-beach\nGenerated 2026-12-19 09:00 UT
- C from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cale
- ndar-plugin/#spot=la-cicer
+UID:from6-77511ab11dd82328@surf-windows
+DTSTAMP:20261219T120000Z
+DTSTART:20261224T170000Z
+DTEND:20261224T190000Z
+SUMMARY:🔥 La Cícer (Gran Canaria) 9/10 · 2.0m 12s N · 4kn ESE
+DESCRIPTION:Best 9/10 at 18:00. Forecast confidence: low. 4 wave models say
+  1.8 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nThu 17:00       7   2.1m 12.4s   N   1.2m           5kn (g10) ESE cross\
+ nThu 18:00       9   2.0m 12.3s   N   1.2m           4kn (g10) ESE glassy\
+ n\nCheck the webcam before you go: https://www.oceansidegrancanaria.com/we
+ bcam-las-canteras-beach-la-cicer-beach\nGenerated 2026-12-19 12:00 UTC fro
+ m Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-
+ plugin/#spot=la-cicer
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=la-cicer
 LOCATION:La Cícer (Gran Canaria)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 La Cícer (Gran Canaria) 6.5/10 · 2.1m 11s NNE · 6kn N
-TRIGGER;VALUE=DATE-TIME:20261223T060000Z
+DESCRIPTION:🔥 La Cícer (Gran Canaria) 9/10 · 2.0m 12s N · 4kn ESE
+TRIGGER;VALUE=DATE-TIME:20261224T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-4df11fed77cc2a95@surf-windows
-DTSTAMP:20261219T090000Z
+DTSTAMP:20261219T120000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T190000Z
-SUMMARY:🔥 La Cícer (Gran Canaria) 8.5/10 · 1.6m 14s NNW · 4kn SSW
-DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: low. 4 wave models s
+SUMMARY:🔥 La Cícer (Gran Canaria) 9.5/10 · 1.6m 14s NNW · 4kn SSW
+DESCRIPTION:Best 9.5/10 at 09:00. Forecast confidence: low. 4 wave models s
  ay 1.4 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nFri 08:00     7.5   1.6m 14.2s NNW   1.1m           4kn (g9)  SW glass
- y\nFri 09:00     8.5   1.6m 14.2s NNW   1.1m           4kn (g9) SSW glassy
- \nFri 10:00     8.5   1.6m 13.4s NNW   1.1m           5kn (g16)   S glassy
- \nFri 11:00     8.5   1.5m 14.8s NNW   1.1m           6kn (g16) SSE offsho
- re\nFri 12:00     8.5   1.5m 14.6s NNW   1.1m           8kn (g16)  SE offs
- hore\nFri 13:00     8.5   1.5m 13.9s NNW   1.1m           9kn (g20)  SE of
- fshore\nFri 14:00     8.5   1.5m 13.4s NNW   1.1m          10kn (g20)  SE 
- offshore\nFri 15:00       8   1.5m 12.2s NNW   1.1m          10kn (g20)  S
- E offshore\nFri 16:00       8   1.4m 12.5s NNW   1.1m           9kn (g15) 
-  SE offshore\nFri 17:00       8   1.4m 12.8s NNW   1.1m           8kn (g15
- )  SE offshore\nFri 18:00       8   1.4m 12.9s NNW   1.0m           6kn (g
+ nd\nFri 08:00     8.5   1.6m 14.2s NNW   1.2m           4kn (g9)  SW glass
+ y\nFri 09:00     9.5   1.6m 14.2s NNW   1.2m           4kn (g9) SSW glassy
+ \nFri 10:00     9.5   1.6m 14.2s NNW   1.2m           5kn (g16)   S glassy
+ \nFri 11:00     9.5   1.6m 14.2s NNW   1.2m           6kn (g16) SSE offsho
+ re\nFri 12:00     8.5   1.6m 14.1s NNW   1.1m           8kn (g16)  SE offs
+ hore\nFri 13:00     8.5   1.5m 13.6s NNW   1.1m           9kn (g20)  SE of
+ fshore\nFri 14:00       8   1.5m 12.1s NNW   1.2m          10kn (g20)  SE 
+ offshore\nFri 15:00       8   1.5m 12.9s NNW   1.1m          10kn (g20)  S
+ E offshore\nFri 16:00       8   1.5m 12.3s NNW   1.1m           9kn (g15) 
+  SE offshore\nFri 17:00       8   1.5m 12.8s NNW   1.1m           8kn (g15
+ )  SE offshore\nFri 18:00     8.5   1.5m 13.5s NNW   1.1m           6kn (g
  15) SSE offshore\n\nCheck the webcam before you go: https://www.oceansideg
  rancanaria.com/webcam-las-canteras-beach-la-cicer-beach\nGenerated 2026-12
- -19 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.
+ -19 12:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.
  io/surf-calendar-plugin/#spot=la-cicer
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=la-cicer
 LOCATION:La Cícer (Gran Canaria)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 La Cícer (Gran Canaria) 8.5/10 · 1.6m 14s NNW · 4kn SSW
+DESCRIPTION:🔥 La Cícer (Gran Canaria) 9.5/10 · 1.6m 14s NNW · 4kn SSW
 TRIGGER;VALUE=DATE-TIME:20261225T060000Z
 END:VALARM
 END:VEVENT

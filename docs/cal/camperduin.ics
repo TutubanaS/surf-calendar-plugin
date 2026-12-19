@@ -9,23 +9,28 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:eba80f4634262610@surf-windows
-DTSTAMP:20261219T090000Z
+DTSTAMP:20261219T120000Z
 DTSTART:20261221T080000Z
-DTEND:20261221T110000Z
-SUMMARY:👍 Camperduin 6.5/10 · 0.8m 8s WNW · 4kn WNW
-DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low. 5 wave models s
- ay 0.4 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nMon 09:00     6.5   0.8m  8.2s WNW   0.9m           4kn (g12) WNW glas
- sy\nMon 10:00     5.5   0.9m  7.9s WNW   1.0m           5kn (g9) WSW glass
- y\nMon 11:00       5   1.0m  7.9s  NW   1.0m           8kn (g16) WNW onsho
- re\n\nGenerated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull forecast: ht
- tps://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
+DTEND:20261221T160000Z
+SUMMARY:👍 Camperduin 7/10 · 1.0m 8s NW · 4kn WNW
+DESCRIPTION:Best 7/10 at 11:00. Forecast confidence: low. 5 wave models say
+  0.7 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 09:00     6.5   0.8m  8.2s WNW   0.9m           5kn (g15)  NW onshor
+ e\nMon 10:00     5.5   0.9m  7.9s WNW   1.0m           3kn (g10)  NW glass
+ y\nMon 11:00       7   1.0m  7.9s  NW   1.0m           4kn (g8) WNW glassy
+ \nMon 12:00     5.6   1.0m  7.8s  NW   1.0m           4kn (g10)  NW glassy
+ \nMon 13:00       5   1.1m  7.7s  NW   1.1m           2kn (g8)   W glassy\
+ nMon 14:00     5.1   1.1m  7.0s  NW   1.1m           2kn (g5)  SW glassy\n
+ Mon 15:00       5   1.1m  7.0s  NW   1.1m           2kn (g5) SSW glassy\nM
+ on 16:00     5.2   1.1m  7.0s  NW   1.1m           3kn (g6) SSE glassy\n\n
+ Generated 2026-12-19 12:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
 LOCATION:Camperduin
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Camperduin 6.5/10 · 0.8m 8s WNW · 4kn WNW
+DESCRIPTION:👍 Camperduin 7/10 · 1.0m 8s NW · 4kn WNW
 TRIGGER;VALUE=DATE-TIME:20261221T050000Z
 END:VALARM
 END:VEVENT

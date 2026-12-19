@@ -8,8 +8,31 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:from8-8b9e765a3011c826@surf-windows
+DTSTAMP:20261219T120000Z
+DTSTART:20261223T100000Z
+DTEND:20261223T130000Z
+SUMMARY:🔥 Ofir 9/10 · 2.1m 12s NW · 1kn SE
+DESCRIPTION:Best 9/10 at 11:00. Forecast confidence: low. 4 wave models say
+  1.6 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 10:00     8.3   2.2m 11.7s  NW   1.9m           1kn (g3) ESE glassy\
+ nWed 11:00       9   2.1m 11.6s  NW   1.8m           1kn (g3)  SE glassy\n
+ Wed 12:00       9   2.1m 11.5s  NW   1.8m           0kn (g3)  SE glassy\n\
+ nCheck the webcam before you go: https://beachcam.meo.pt/livecams/ofir/\nG
+ enerated 2026-12-19 12:00 UTC from Open-Meteo.\n\nFull forecast: https://t
+ utubanas.github.io/surf-calendar-plugin/#spot=ofir
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ofir
+LOCATION:Ofir
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Ofir 9/10 · 2.1m 12s NW · 1kn SE
+TRIGGER;VALUE=DATE-TIME:20261223T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from8-a19e4fd1d647fd8a@surf-windows
-DTSTAMP:20261219T090000Z
+DTSTAMP:20261219T120000Z
 DTSTART:20261225T090000Z
 DTEND:20261225T180000Z
 SUMMARY:🔥 Ofir 10/10 · 2.0m 14s WNW · 3kn E
@@ -25,7 +48,7 @@ DESCRIPTION:Best 10/10 at 12:00. Forecast confidence: low. 4 wave models sa
  16:00      10   1.9m 13.4s WNW   1.9m           3kn (g6)   E glassy\nFri 1
  7:00      10   1.9m 13.3s WNW   1.9m           3kn (g6)   E glassy\n\nChec
  k the webcam before you go: https://beachcam.meo.pt/livecams/ofir/\nGenera
- ted 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuba
+ ted 2026-12-19 12:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuba
  nas.github.io/surf-calendar-plugin/#spot=ofir
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ofir
 LOCATION:Ofir
@@ -38,7 +61,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-503e03c2e90479a1@surf-windows
-DTSTAMP:20261219T090000Z
+DTSTAMP:20261219T120000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T180000Z
 SUMMARY:🔥 Ofir 10/10 · 1.7m 12s WNW · 2kn NE
@@ -55,7 +78,7 @@ DESCRIPTION:Best 10/10 at 13:00. Forecast confidence: low. 3 wave models sa
  nSat 16:00     8.5   1.7m 11.7s WNW   1.7m           4kn (g10) NNE glassy\
  nSat 17:00     8.5   1.8m 11.6s WNW   1.7m           5kn (g10) NNE cross\n
  \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/ofir/\n
- Generated 2026-12-19 09:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ Generated 2026-12-19 12:00 UTC from Open-Meteo.\n\nFull forecast: https://
  tutubanas.github.io/surf-calendar-plugin/#spot=ofir
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ofir
 LOCATION:Ofir
