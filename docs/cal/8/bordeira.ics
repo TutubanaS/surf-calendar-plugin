@@ -8,8 +8,29 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:from8-6eae984a173c32b3@surf-windows
+DTSTAMP:20261219T050000Z
+DTSTART:20261223T090000Z
+DTEND:20261223T110000Z
+SUMMARY:🔥 Carrapateira (Bordeira) 8.5/10 · 2.0m 11s NW · 6kn N
+DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: low. 4 wave models s
+ ay 2.0 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 09:00     8.5   2.0m 11.0s  NW   1.8m           6kn (g12)   N cros
+ s\nWed 10:00     8.5   2.0m 11.1s  NW   1.8m           6kn (g15)   N cross
+ \n\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://tutubanas.github.io/surf-calendar-plugin/#spot=bordeira
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bordeira
+LOCATION:Carrapateira (Bordeira)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Carrapateira (Bordeira) 8.5/10 · 2.0m 11s NW · 6kn N
+TRIGGER;VALUE=DATE-TIME:20261223T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from8-8745d9ebf94f9731@surf-windows
-DTSTAMP:20261219T030000Z
+DTSTAMP:20261219T050000Z
 DTSTART:20261224T080000Z
 DTEND:20261224T110000Z
 SUMMARY:🔥 Carrapateira (Bordeira) 9/10 · 1.9m 20s NW · 2kn NNE
@@ -18,7 +39,7 @@ DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
  \nThu 08:00       9   1.9m 19.9s  NW   2.1m           2kn (g4) NNE glassy\
  nThu 09:00       9   1.9m 20.0s  NW   2.2m           2kn (g4) NNE glassy\n
  Thu 10:00       9   2.0m 19.8s  NW   2.3m           2kn (g5) NNE glassy\n\
- nGenerated 2026-12-19 03:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull forecast: https:/
  /tutubanas.github.io/surf-calendar-plugin/#spot=bordeira
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bordeira
 LOCATION:Carrapateira (Bordeira)
@@ -31,7 +52,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-0c7ea09df69aeb1f@surf-windows
-DTSTAMP:20261219T030000Z
+DTSTAMP:20261219T050000Z
 DTSTART:20261224T140000Z
 DTEND:20261224T160000Z
 SUMMARY:🔥 Carrapateira (Bordeira) 8/10 · 2.2m 18s NW · 1kn ESE
@@ -39,7 +60,7 @@ DESCRIPTION:Best 8/10 at 14:00. Forecast confidence: low. 4 wave models say
   1.8 to 3.1 m.\n\nHour (local)  score  at sea           at the beach  wind
  \nThu 14:00       8   2.2m 18.2s  NW   2.6m           1kn (g3) ESE glassy\
  nThu 15:00       8   2.3m 18.4s  NW   2.6m           1kn (g3)  SE glassy\n
- \nGenerated 2026-12-19 03:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ \nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull forecast: https:
  //tutubanas.github.io/surf-calendar-plugin/#spot=bordeira
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bordeira
 LOCATION:Carrapateira (Bordeira)
@@ -52,7 +73,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-dc7fe4850491b17e@surf-windows
-DTSTAMP:20261219T030000Z
+DTSTAMP:20261219T050000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T180000Z
 SUMMARY:🔥 Carrapateira (Bordeira) 10/10 · 2.1m 15s NW · 3kn ENE
@@ -68,7 +89,7 @@ DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
  ffshore\nFri 15:00      10   1.9m 14.1s WNW   1.8m           7kn (g15) ESE
   offshore\nFri 16:00      10   1.9m 13.9s WNW   1.7m           6kn (g8)   
  E offshore\nFri 17:00      10   1.8m 13.8s WNW   1.6m           4kn (g8)  
-  E glassy\n\nGenerated 2026-12-19 03:00 UTC from Open-Meteo.\n\nFull forec
+  E glassy\n\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull forec
  ast: https://tutubanas.github.io/surf-calendar-plugin/#spot=bordeira
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bordeira
 LOCATION:Carrapateira (Bordeira)

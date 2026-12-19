@@ -9,16 +9,16 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:257fbc5eda18a4a3@surf-windows
-DTSTAMP:20261219T030000Z
+DTSTAMP:20261219T050000Z
 DTSTART:20261219T080000Z
 DTEND:20261219T100000Z
-SUMMARY:🤏 Texel (Paal 17) 6/10 · 1.5m 7s SW · 15kn SSE
+SUMMARY:🤏 Texel (Paal 17) 6/10 · 1.5m 7s SW · 15kn SE
 DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: medium. 5 wave models 
  say 0.8 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSat 09:00       5   1.5m  6.7s  SW   0.8m          14kn (g27) SSE off
- shore\nSat 10:00       6   1.5m  6.8s  SW   0.9m          15kn (g28) SSE o
+ ind\nSat 09:00       5   1.5m  6.7s  SW   0.8m          15kn (g27) SSE off
+ shore\nSat 10:00       6   1.5m  6.8s  SW   0.9m          15kn (g28)  SE o
  ffshore\n\nCheck the webcam before you go: https://texelinformatie.nl/webc
- ams-texel/webcam-paal-17/\nGenerated 2026-12-19 03:00 UTC from Open-Meteo.
+ ams-texel/webcam-paal-17/\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.
  \n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=
  texel-paal-17
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=texel-paal-17
@@ -26,39 +26,36 @@ LOCATION:Texel (Paal 17)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Texel (Paal 17) 6/10 · 1.5m 7s SW · 15kn SSE
+DESCRIPTION:🤏 Texel (Paal 17) 6/10 · 1.5m 7s SW · 15kn SE
 TRIGGER;VALUE=DATE-TIME:20261219T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:3c0731cc5fe4b017@surf-windows
-DTSTAMP:20261219T030000Z
+DTSTAMP:20261219T050000Z
 DTSTART:20261221T110000Z
-DTEND:20261221T160000Z
-SUMMARY:🤏 Texel (Paal 17) 6.1/10 · 1.2m 7s NW · 6kn W
-DESCRIPTION:Best 6.1/10 at 13:00. Forecast confidence: low. 5 wave models s
- ay 0.6 to 1.5 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nMon 12:00       5   1.1m  7.2s  NW   1.0m           9kn (g16)  NW onsh
- ore\nMon 13:00     6.1   1.2m  7.2s  NW   1.1m           6kn (g12)   W ons
- hore\nMon 14:00     5.8   1.2m  7.3s  NW   1.1m           5kn (g10) WSW on
- shore\nMon 15:00     5.8   1.2m  7.4s  NW   1.1m           6kn (g10) WSW o
- nshore\nMon 16:00     5.3   1.2m  7.4s  NW   1.2m           5kn (g9)  SW o
- nshore\n\nCheck the webcam before you go: https://texelinformatie.nl/webca
- ms-texel/webcam-paal-17/\nGenerated 2026-12-19 03:00 UTC from Open-Meteo.\
- n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=t
- exel-paal-17
+DTEND:20261221T130000Z
+SUMMARY:🤏 Texel (Paal 17) 5/10 · 1.1m 7s NW · 10kn W
+DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low. 5 wave models say
+  0.5 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 12:00       5   1.1m  7.2s  NW   1.0m          10kn (g16)   W onshor
+ e\nMon 13:00       5   1.2m  7.2s  NW   1.1m           9kn (g16) WSW onsho
+ re\n\nCheck the webcam before you go: https://texelinformatie.nl/webcams-t
+ exel/webcam-paal-17/\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nF
+ ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=texel
+ -paal-17
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=texel-paal-17
 LOCATION:Texel (Paal 17)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Texel (Paal 17) 6.1/10 · 1.2m 7s NW · 6kn W
+DESCRIPTION:🤏 Texel (Paal 17) 5/10 · 1.1m 7s NW · 10kn W
 TRIGGER;VALUE=DATE-TIME:20261221T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:9aafa8121e74df71@surf-windows
-DTSTAMP:20261219T030000Z
+DTSTAMP:20261219T050000Z
 DTSTART:20261225T090000Z
 DTEND:20261225T130000Z
 SUMMARY:🤏 Texel (Paal 17) 5/10 · 0.7m 7s NNW · 4kn WSW
@@ -69,7 +66,7 @@ DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low. 4 wave models say
  \nFri 12:00       5   0.7m  7.1s NNW   0.7m           6kn (g12)  SW onshor
  e\nFri 13:00       5   0.7m  7.2s NNW   0.7m           6kn (g12)  SW cross
  \n\nCheck the webcam before you go: https://texelinformatie.nl/webcams-tex
- el/webcam-paal-17/\nGenerated 2026-12-19 03:00 UTC from Open-Meteo.\n\nFul
+ el/webcam-paal-17/\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFul
  l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=texel-p
  aal-17
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=texel-paal-17
@@ -83,7 +80,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:f86a2ee7cc8a6b6a@surf-windows
-DTSTAMP:20261219T030000Z
+DTSTAMP:20261219T050000Z
 DTSTART:20261225T140000Z
 DTEND:20261225T160000Z
 SUMMARY:🤏 Texel (Paal 17) 5/10 · 0.8m 7s NNW · 7kn SSW
@@ -92,7 +89,7 @@ DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: low. 4 wave models say
  \nFri 15:00       5   0.8m  7.5s NNW   0.7m           7kn (g12) SSW cross\
  nFri 16:00       5   0.8m  7.6s NNW   0.6m           8kn (g12) SSW cross\n
  \nCheck the webcam before you go: https://texelinformatie.nl/webcams-texel
- /webcam-paal-17/\nGenerated 2026-12-19 03:00 UTC from Open-Meteo.\n\nFull 
+ /webcam-paal-17/\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull 
  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=texel-paa
  l-17
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=texel-paal-17

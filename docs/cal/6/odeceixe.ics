@@ -9,19 +9,22 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-d11292568f92f63d@surf-windows
-DTSTAMP:20261219T030000Z
+DTSTAMP:20261219T050000Z
 DTSTART:20261223T080000Z
-DTEND:20261223T120000Z
+DTEND:20261223T150000Z
 SUMMARY:🔥 Odeceixe 9/10 · 2.0m 11s NW · 3kn NNE
 DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
   1.9 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wind
  \nWed 08:00       9   2.0m 11.0s  NW   1.8m           3kn (g7) NNE glassy\
- nWed 09:00       9   2.0m 11.2s  NW   1.8m           3kn (g7) NNE glassy\n
- Wed 10:00     7.9   2.0m 11.1s  NW   1.7m           4kn (g16)   N glassy\n
- Wed 11:00       7   1.9m 11.0s  NW   1.7m           7kn (g16)   N cross\n\
- nCheck the webcam before you go: https://beachcam.meo.pt/livecams/odeceixe
- /\nGenerated 2026-12-19 03:00 UTC from Open-Meteo.\n\nFull forecast: https
- ://tutubanas.github.io/surf-calendar-plugin/#spot=odeceixe
+ nWed 09:00       9   2.0m 11.2s  NW   1.8m           3kn (g7)  NE glassy\n
+ Wed 10:00     7.9   2.0m 11.1s  NW   1.7m           4kn (g12)  NE glassy\n
+ Wed 11:00       7   1.9m 11.0s  NW   1.7m           6kn (g12) NNE cross\nW
+ ed 12:00       7   1.9m 11.1s  NW   1.7m           7kn (g12) NNE cross\nWe
+ d 13:00       7   1.9m 11.3s  NW   1.7m           7kn (g14) NNE cross\nWed
+  14:00       7   1.9m 11.2s  NW   1.8m           8kn (g14)   N cross\n\nCh
+ eck the webcam before you go: https://beachcam.meo.pt/livecams/odeceixe/\n
+ Generated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ tutubanas.github.io/surf-calendar-plugin/#spot=odeceixe
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=odeceixe
 LOCATION:Odeceixe
 TRANSP:TRANSPARENT
@@ -32,8 +35,30 @@ TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:from6-edb7480a1de4a6a9@surf-windows
+DTSTAMP:20261219T050000Z
+DTSTART:20261223T160000Z
+DTEND:20261223T180000Z
+SUMMARY:🔥 Odeceixe 9/10 · 1.8m 11s NW · 6kn N
+DESCRIPTION:Best 9/10 at 17:00. Forecast confidence: low. 4 wave models say
+  1.8 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 16:00     7.7   1.8m 11.2s  NW   1.7m           8kn (g12)   N cross\
+ nWed 17:00       9   1.8m 11.1s  NW   1.6m           6kn (g12)   N cross\n
+ \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/odeceix
+ e/\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://tutubanas.github.io/surf-calendar-plugin/#spot=odeceixe
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=odeceixe
+LOCATION:Odeceixe
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Odeceixe 9/10 · 1.8m 11s NW · 6kn N
+TRIGGER;VALUE=DATE-TIME:20261223T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from6-b5c26cec56b0a8c1@surf-windows
-DTSTAMP:20261219T030000Z
+DTSTAMP:20261219T050000Z
 DTSTART:20261224T080000Z
 DTEND:20261224T120000Z
 SUMMARY:🔥 Odeceixe 10/10 · 1.9m 20s NW · 4kn E
@@ -44,7 +69,7 @@ DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
  nThu 10:00     8.5   2.0m 19.4s  NW   2.3m           4kn (g8) ENE glassy\n
  Thu 11:00     7.3   2.1m 19.0s  NW   2.4m           4kn (g8)  NE glassy\n\
  nCheck the webcam before you go: https://beachcam.meo.pt/livecams/odeceixe
- /\nGenerated 2026-12-19 03:00 UTC from Open-Meteo.\n\nFull forecast: https
+ /\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull forecast: https
  ://tutubanas.github.io/surf-calendar-plugin/#spot=odeceixe
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=odeceixe
 LOCATION:Odeceixe
@@ -57,7 +82,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-73d1f8c00f134328@surf-windows
-DTSTAMP:20261219T030000Z
+DTSTAMP:20261219T050000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T180000Z
 SUMMARY:🔥 Odeceixe 10/10 · 2.0m 15s WNW · 4kn E
@@ -74,7 +99,7 @@ DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
  6:00     8.5   1.7m 13.8s WNW   1.8m           4kn (g5)   E glassy\nFri 17
  :00     8.5   1.7m 13.7s WNW   1.7m           3kn (g5)   E glassy\n\nCheck
   the webcam before you go: https://beachcam.meo.pt/livecams/odeceixe/\nGen
- erated 2026-12-19 03:00 UTC from Open-Meteo.\n\nFull forecast: https://tut
+ erated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull forecast: https://tut
  ubanas.github.io/surf-calendar-plugin/#spot=odeceixe
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=odeceixe
 LOCATION:Odeceixe

@@ -7,4 +7,34 @@ X-WR-CALNAME:Surf: Cádiz (Santa María del Mar)
 X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:38b2ae35b3352156@surf-windows
+DTSTAMP:20261219T050000Z
+DTSTART:20261225T080000Z
+DTEND:20261225T150000Z
+SUMMARY:🤏 Cádiz (Santa María del Mar) 5/10 · 1.0m 15s WSW · 2kn NE
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 4 wave models say
+  0.3 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nFri 09:00       5   1.0m 15.4s WSW   0.5m           2kn (g4)  NE glassy\
+ nFri 10:00       5   1.0m 15.1s WSW   0.5m           2kn (g4) ENE glassy\n
+ Fri 11:00       5   1.1m 15.0s WSW   0.5m           3kn (g10) ENE glassy\n
+ Fri 12:00       5   1.1m 15.0s   W   0.5m           4kn (g10)   E glassy\n
+ Fri 13:00       5   1.1m 14.9s   W   0.6m           5kn (g10)   E offshore
+ \nFri 14:00       5   1.1m 14.9s   W   0.5m           7kn (g18)   E offsho
+ re\nFri 15:00       5   1.1m 14.8s WSW   0.5m           9kn (g18)   E offs
+ hore\n\nCheck the webcam before you go: https://www.lacostadecadiz.com/web
+ cam-santa-maria-del-mar-cadiz/\nNotes: Small city beach between two breakw
+ aters that needs a strong west to south-west swell.\nGenerated 2026-12-19 
+ 05:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/s
+ urf-calendar-plugin/#spot=cadiz
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cadiz
+LOCATION:Cádiz (Santa María del Mar)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Cádiz (Santa María del Mar) 5/10 · 1.0m 15s WSW · 2kn 
+ NE
+TRIGGER;VALUE=DATE-TIME:20261225T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

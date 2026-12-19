@@ -9,16 +9,16 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-9e8cecb7607c2247@surf-windows
-DTSTAMP:20261219T030000Z
+DTSTAMP:20261219T050000Z
 DTSTART:20261221T080000Z
 DTEND:20261221T100000Z
 SUMMARY:👍 Figueira da Foz (Buarcos) 7.5/10 · 3.7m 14s WNW · 4kn NW
 DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: medium. 5 wave model
  s say 2.3 to 4.0 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nMon 08:00     7.5   3.7m 13.5s WNW   3.0m           4kn (g11)  NW g
- lassy\nMon 09:00       7   3.6m 13.5s WNW   2.9m           5kn (g10)  NW g
+  wind\nMon 08:00     7.5   3.7m 13.5s WNW   3.0m           4kn (g13)  NW g
+ lassy\nMon 09:00       7   3.6m 13.5s WNW   2.9m           4kn (g11)  NW g
  lassy\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/
- figueira-da-foz-tamargueira/\nGenerated 2026-12-19 03:00 UTC from Open-Met
+ figueira-da-foz-tamargueira/\nGenerated 2026-12-19 05:00 UTC from Open-Met
  eo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#sp
  ot=buarcos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=buarcos
@@ -31,38 +31,61 @@ TRIGGER;VALUE=DATE-TIME:20261221T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from7-190d1b9812292ee4@surf-windows
-DTSTAMP:20261219T030000Z
-DTSTART:20261223T080000Z
-DTEND:20261223T180000Z
-SUMMARY:🔥 Figueira da Foz (Buarcos) 9/10 · 2.3m 12s NW · 1kn N
-DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
-  2.3 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 08:00       9   2.3m 12.1s  NW   1.9m           1kn (g2)   N glassy\
- nWed 09:00       9   2.3m 12.4s  NW   1.8m           1kn (g2) NNW glassy\n
- Wed 10:00       9   2.3m 12.3s  NW   1.8m           2kn (g6) NNW glassy\nW
- ed 11:00     8.2   2.2m 12.1s  NW   1.8m           2kn (g6) NNW glassy\nWe
- d 12:00     7.3   2.2m 11.9s  NW   1.8m           2kn (g6) NNW glassy\nWed
-  13:00       7   2.2m 11.8s  NW   1.8m           4kn (g18) NNW glassy\nWed
-  14:00       7   2.2m 11.7s  NW   1.7m           6kn (g18) NNW cross\nWed 
- 15:00     7.3   2.1m 12.3s  NW   1.7m           8kn (g18) NNW cross\nWed 1
- 6:00     8.3   2.1m 12.1s  NW   1.6m           8kn (g13) NNW cross\nWed 17
- :00     8.5   2.0m 11.9s  NW   1.6m           7kn (g12) NNW cross\n\nCheck
-  the webcam before you go: https://beachcam.meo.pt/livecams/figueira-da-fo
- z-tamargueira/\nGenerated 2026-12-19 03:00 UTC from Open-Meteo.\n\nFull fo
- recast: https://tutubanas.github.io/surf-calendar-plugin/#spot=buarcos
+UID:from7-1d5c30475aa19879@surf-windows
+DTSTAMP:20261219T050000Z
+DTSTART:20261221T160000Z
+DTEND:20261221T180000Z
+SUMMARY:🔥 Figueira da Foz (Buarcos) 9/10 · 3.0m 13s WNW · 3kn NW
+DESCRIPTION:Best 9/10 at 17:00. Forecast confidence: medium. 5 wave models 
+ say 1.8 to 3.2 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 16:00       7   3.0m 12.8s WNW   2.3m           5kn (g15)  NW gla
+ ssy\nMon 17:00       9   3.0m 12.6s WNW   2.3m           3kn (g10)  NW gla
+ ssy\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/fi
+ gueira-da-foz-tamargueira/\nGenerated 2026-12-19 05:00 UTC from Open-Meteo
+ .\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot
+ =buarcos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=buarcos
 LOCATION:Figueira da Foz (Buarcos)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Figueira da Foz (Buarcos) 9/10 · 2.3m 12s NW · 1kn N
+DESCRIPTION:🔥 Figueira da Foz (Buarcos) 9/10 · 3.0m 13s WNW · 3kn NW
+TRIGGER;VALUE=DATE-TIME:20261221T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-190d1b9812292ee4@surf-windows
+DTSTAMP:20261219T050000Z
+DTSTART:20261223T080000Z
+DTEND:20261223T180000Z
+SUMMARY:🔥 Figueira da Foz (Buarcos) 10/10 · 2.3m 12s NW · 1kn ENE
+DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
+ y 2.3 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nWed 08:00      10   2.3m 12.1s  NW   1.9m           1kn (g3) ENE glassy
+ \nWed 09:00      10   2.3m 12.4s  NW   1.8m           2kn (g3)  NE glassy\
+ nWed 10:00       9   2.3m 12.3s  NW   1.8m           2kn (g10)   N glassy\
+ nWed 11:00     8.2   2.2m 12.1s  NW   1.8m           3kn (g10)   N glassy\
+ nWed 12:00     7.3   2.2m 11.9s  NW   1.8m           4kn (g10) NNW glassy\
+ nWed 13:00       7   2.2m 11.8s  NW   1.8m           5kn (g16) NNW cross\n
+ Wed 14:00       7   2.2m 11.7s  NW   1.7m           6kn (g16)   N cross\nW
+ ed 15:00     7.3   2.1m 12.3s  NW   1.7m           7kn (g16)   N cross\nWe
+ d 16:00     8.3   2.1m 12.1s  NW   1.6m           6kn (g13)   N cross\nWed
+  17:00     8.5   2.0m 11.9s  NW   1.6m           5kn (g13)   N cross\n\nCh
+ eck the webcam before you go: https://beachcam.meo.pt/livecams/figueira-da
+ -foz-tamargueira/\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull
+  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=buarcos
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=buarcos
+LOCATION:Figueira da Foz (Buarcos)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Figueira da Foz (Buarcos) 10/10 · 2.3m 12s NW · 1kn ENE
 TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-00924c1eb079e6fd@surf-windows
-DTSTAMP:20261219T030000Z
+DTSTAMP:20261219T050000Z
 DTSTART:20261224T080000Z
 DTEND:20261224T130000Z
 SUMMARY:🔥 Figueira da Foz (Buarcos) 8.5/10 · 2.6m 20s NW · 2kn NE
@@ -74,7 +97,7 @@ DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 4 wave models s
  \nThu 11:00     8.5   2.7m 18.1s  NW   2.7m           4kn (g11) NNE glassy
  \nThu 12:00     7.6   2.8m 18.2s  NW   2.8m           4kn (g11) NNE glassy
  \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/figue
- ira-da-foz-tamargueira/\nGenerated 2026-12-19 03:00 UTC from Open-Meteo.\n
+ ira-da-foz-tamargueira/\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n
  \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=bu
  arcos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=buarcos
@@ -88,7 +111,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-a8abccae8e48e053@surf-windows
-DTSTAMP:20261219T030000Z
+DTSTAMP:20261219T050000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T180000Z
 SUMMARY:🔥 Figueira da Foz (Buarcos) 10/10 · 2.2m 14s WNW · 2kn E
@@ -105,7 +128,7 @@ DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
  6:00       7   1.8m 13.5s WNW   1.5m           3kn (g3) ESE glassy\nFri 17
  :00     8.7   1.8m 13.4s WNW   1.5m           2kn (g3) ESE glassy\n\nCheck
   the webcam before you go: https://beachcam.meo.pt/livecams/figueira-da-fo
- z-tamargueira/\nGenerated 2026-12-19 03:00 UTC from Open-Meteo.\n\nFull fo
+ z-tamargueira/\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\nFull fo
  recast: https://tutubanas.github.io/surf-calendar-plugin/#spot=buarcos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=buarcos
 LOCATION:Figueira da Foz (Buarcos)

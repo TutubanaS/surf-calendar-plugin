@@ -9,21 +9,21 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:51c44dda7566183b@surf-windows
-DTSTAMP:20261219T030000Z
+DTSTAMP:20261219T050000Z
 DTSTART:20261219T060000Z
 DTEND:20261219T130000Z
-SUMMARY:🤏 Sarıkamış 5/10 · 26 cm of snow · sunny · -10°C
+SUMMARY:🤏 Sarıkamış 5/10 · 26 cm of snow · sunny · -11°C
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high.\n\nHour (local) 
   score  new snow  sky           temp   wind\nSat 09:00       5      0 cm  
-  sunny          -10°C    8 km/h (g17)\nSat 10:00       5      0 cm   sunn
- y           -8°C    8 km/h (g17)\nSat 11:00       5      0 cm   sunny    
-        -7°C    9 km/h (g18)\nSat 12:00       5      0 cm   sunny         
-   -6°C    9 km/h (g20)\nSat 13:00       5      0 cm   sunny           -4
+  sunny          -11°C    8 km/h (g14)\nSat 10:00       5      0 cm   sunn
+ y           -9°C    8 km/h (g15)\nSat 11:00       5      0 cm   sunny    
+        -8°C    9 km/h (g17)\nSat 12:00       5      0 cm   sunny         
+   -6°C    9 km/h (g18)\nSat 13:00       5      0 cm   sunny           -5
  °C    9 km/h (g20)\nSat 14:00       5      0 cm   sunny           -4°C  
-   9 km/h (g20)\nSat 15:00       5      0 cm   sunny           -4°C    9 k
- m/h (g21)\n\nWeather at 2490 m. Snow depth and new snow are the weather mo
+   9 km/h (g20)\nSat 15:00       5      0 cm   sunny           -5°C    9 k
+ m/h (g20)\n\nWeather at 2490 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Pine forest and 
- famously dry\, crystal snow.\nGenerated 2026-12-19 03:00 UTC from Open-Met
+ famously dry\, crystal snow.\nGenerated 2026-12-19 05:00 UTC from Open-Met
  eo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#sp
  ot=sarikamis
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sarikamis
@@ -31,13 +31,13 @@ LOCATION:Sarıkamış
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Sarıkamış 5/10 · 26 cm of snow · sunny · -10°C
+DESCRIPTION:🤏 Sarıkamış 5/10 · 26 cm of snow · sunny · -11°C
 TRIGGER;VALUE=DATE-TIME:20261219T030000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:7badffd1bc0b1869@surf-windows
-DTSTAMP:20261219T030000Z
+DTSTAMP:20261219T050000Z
 DTSTART:20261220T060000Z
 DTEND:20261220T090000Z
 SUMMARY:🤏 Sarıkamış 5/10 · 26 cm of snow · sunny · -7°C
@@ -45,9 +45,9 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high.\n\nHour (local)
   score  new snow  sky           temp   wind\nSun 09:00       5      0 cm  
   sunny           -7°C    8 km/h (g16)\nSun 10:00       5      0 cm   sunn
  y           -6°C    8 km/h (g15)\nSun 11:00       5      0 cm   sunny    
-        -5°C    7 km/h (g15)\n\nWeather at 2490 m. Snow depth and new snow
+        -5°C    8 km/h (g14)\n\nWeather at 2490 m. Snow depth and new snow
   are the weather model's numbers\, not the resort's own snow report.\nNote
- s: Pine forest and famously dry\, crystal snow.\nGenerated 2026-12-19 03:0
+ s: Pine forest and famously dry\, crystal snow.\nGenerated 2026-12-19 05:0
  0 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-
  calendar-plugin/#spot=sarikamis
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sarikamis
@@ -60,77 +60,83 @@ TRIGGER;VALUE=DATE-TIME:20261220T030000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:c2dd37843b390141@surf-windows
-DTSTAMP:20261219T030000Z
-DTSTART:20261221T090000Z
+UID:5d9e4a37627a5a82@surf-windows
+DTSTAMP:20261219T050000Z
+DTSTART:20261221T060000Z
 DTEND:20261221T130000Z
-SUMMARY:🤏 Sarıkamış 5/10 · 24 cm of snow · sunny · -1°C
-DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nMon 12:00       5      0 cm
-    sunny           -1°C    1 km/h (g3)\nMon 13:00       5      0 cm   sun
- ny           -1°C    0 km/h (g3)\nMon 14:00       5      0 cm   sunny    
-        -0°C    1 km/h (g3)\nMon 15:00       5      0 cm   sunny          
-  -0°C    1 km/h (g4)\n\nWeather at 2490 m. Snow depth and new snow are th
- e weather model's numbers\, not the resort's own snow report.\nNotes: Pine
-  forest and famously dry\, crystal snow.\nGenerated 2026-12-19 03:00 UTC f
- rom Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calenda
- r-plugin/#spot=sarikamis
+SUMMARY:🤏 Sarıkamış 5/10 · 25 cm of snow · sunny · -6°C
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nMon 09:00       5      0 cm
+    sunny           -6°C    4 km/h (g7)\nMon 10:00       5      0 cm   sun
+ ny           -5°C    3 km/h (g6)\nMon 11:00       5      0 cm   sunny    
+        -3°C    2 km/h (g5)\nMon 12:00       5      0 cm   sunny          
+  -2°C    2 km/h (g6)\nMon 13:00       5      0 cm   sunny           -1°C
+     4 km/h (g9)\nMon 14:00       5      0 cm   sunny           -1°C    3 
+ km/h (g9)\nMon 15:00       5      0 cm   sunny           -1°C    2 km/h (
+ g8)\n\nWeather at 2490 m. Snow depth and new snow are the weather model's 
+ numbers\, not the resort's own snow report.\nNotes: Pine forest and famous
+ ly dry\, crystal snow.\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n\
+ nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=sar
+ ikamis
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sarikamis
 LOCATION:Sarıkamış
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Sarıkamış 5/10 · 24 cm of snow · sunny · -1°C
+DESCRIPTION:🤏 Sarıkamış 5/10 · 25 cm of snow · sunny · -6°C
 TRIGGER;VALUE=DATE-TIME:20261221T030000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2c6078bb59770765@surf-windows
-DTSTAMP:20261219T030000Z
+DTSTAMP:20261219T050000Z
 DTSTART:20261222T060000Z
-DTEND:20261222T080000Z
-SUMMARY:🤏 Sarıkamış 5/10 · 23 cm of snow · sunny · -8°C
+DTEND:20261222T100000Z
+SUMMARY:🤏 Sarıkamış 5/10 · 24 cm of snow · sunny · -9°C
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
  score  new snow  sky           temp   wind\nTue 09:00       5      0 cm   
- sunny           -8°C    4 km/h (g16)\nTue 10:00       5      0 cm   sunny
-            -7°C    4 km/h (g20)\n\nWeather at 2490 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Pine forest and famously dry\, crystal snow.\nGenerated 2026-12-19 
- 03:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/s
- urf-calendar-plugin/#spot=sarikamis
+ sunny           -9°C    4 km/h (g15)\nTue 10:00       5      0 cm   sunny
+            -8°C    4 km/h (g18)\nTue 11:00       5      0 cm   sunny     
+       -6°C    4 km/h (g18)\nTue 12:00       5      0 cm   sunny          
+  -4°C    4 km/h (g18)\n\nWeather at 2490 m. Snow depth and new snow are t
+ he weather model's numbers\, not the resort's own snow report.\nNotes: Pin
+ e forest and famously dry\, crystal snow.\nGenerated 2026-12-19 05:00 UTC 
+ from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calend
+ ar-plugin/#spot=sarikamis
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sarikamis
 LOCATION:Sarıkamış
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Sarıkamış 5/10 · 23 cm of snow · sunny · -8°C
+DESCRIPTION:🤏 Sarıkamış 5/10 · 24 cm of snow · sunny · -9°C
 TRIGGER;VALUE=DATE-TIME:20261222T030000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:079d398861f7f281@surf-windows
-DTSTAMP:20261219T030000Z
-DTSTART:20261223T070000Z
+UID:1f152146c101ec0a@surf-windows
+DTSTAMP:20261219T050000Z
+DTSTART:20261223T060000Z
 DTEND:20261223T130000Z
-SUMMARY:🤏 Sarıkamış 5/10 · 22 cm of snow · sunny · -3°C
-DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nWed 10:00       5      0 cm   
- sunny           -3°C    5 km/h (g10)\nWed 11:00       5      0 cm   sunny
-            -1°C    4 km/h (g10)\nWed 12:00       5      0 cm   sunny     
-       -0°C    3 km/h (g10)\nWed 13:00       5      0 cm   sunny          
-   0°C    3 km/h (g12)\nWed 14:00       5      0 cm   sunny            0°
- C    4 km/h (g12)\nWed 15:00       5      0 cm   sunny           -0°C    
- 4 km/h (g12)\n\nWeather at 2490 m. Snow depth and new snow are the weather
-  model's numbers\, not the resort's own snow report.\nNotes: Pine forest a
- nd famously dry\, crystal snow.\nGenerated 2026-12-19 03:00 UTC from Open-
- Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/
- #spot=sarikamis
+SUMMARY:🤏 Sarıkamış 5/10 · 23 cm of snow · sunny · -5°C
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nWed 09:00       5      0 cm   
+ sunny           -5°C    7 km/h (g14)\nWed 10:00       5      0 cm   sunny
+            -4°C    7 km/h (g14)\nWed 11:00       5      0 cm   sunny     
+       -2°C    6 km/h (g14)\nWed 12:00       5      0 cm   sunny          
+  -1°C    5 km/h (g14)\nWed 13:00       5      0 cm   sunny           -0°
+ C    3 km/h (g8)\nWed 14:00       5      0 cm   sunny            0°C    2
+  km/h (g8)\nWed 15:00       5      0 cm   sunny            0°C    2 km/h 
+ (g8)\n\nWeather at 2490 m. Snow depth and new snow are the weather model's
+  numbers\, not the resort's own snow report.\nNotes: Pine forest and famou
+ sly dry\, crystal snow.\nGenerated 2026-12-19 05:00 UTC from Open-Meteo.\n
+ \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=sa
+ rikamis
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sarikamis
 LOCATION:Sarıkamış
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Sarıkamış 5/10 · 22 cm of snow · sunny · -3°C
+DESCRIPTION:🤏 Sarıkamış 5/10 · 23 cm of snow · sunny · -5°C
 TRIGGER;VALUE=DATE-TIME:20261223T030000Z
 END:VALARM
 END:VEVENT
