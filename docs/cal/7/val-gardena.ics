@@ -7,4 +7,27 @@ X-WR-CALNAME:Ski: Val Gardena (7/10 and up)
 X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from7-d2653041c9dec966@surf-windows
+DTSTAMP:20261219T210000Z
+DTSTART:20261222T080000Z
+DTEND:20261222T100000Z
+SUMMARY:👍 Val Gardena 7.5/10 · 6 cm new snow · sunny · -7°C
+DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nTue 09:00     7.5      6 
+ cm   sunny           -7°C    3 km/h (g13)\nTue 10:00     7.5      5 cm   
+ sunny           -7°C    2 km/h (g12)\n\nWeather at 2090 m. Snow depth and
+  new snow are the weather model's numbers\, not the resort's own snow repo
+ rt.\nNotes: Dolomiti Superski\, Sella Ronda.\nGenerated 2026-12-19 21:00 U
+ TC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cal
+ endar-plugin/#spot=val-gardena
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=val-gardena
+LOCATION:Val Gardena
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Val Gardena 7.5/10 · 6 cm new snow · sunny · -7°C
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

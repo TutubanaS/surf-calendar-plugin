@@ -7,28 +7,4 @@ X-WR-CALNAME:Ski: Kartalkaya
 X-WR-TIMEZONE:Europe/Istanbul
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:3eb003a3537abb44@surf-windows
-DTSTAMP:20261219T170000Z
-DTSTART:20261226T100000Z
-DTEND:20261226T130000Z
-SUMMARY:🤏 Kartalkaya 5.5/10 · 10 cm new snow · snowing · -4°C
-DESCRIPTION:Best 5.5/10 at 13:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nSat 13:00     5.5     10 cm 
-   snowing         -4°C    8 km/h (g29)\nSat 14:00     5.5     11 cm   sno
- wing         -3°C    7 km/h (g24)\nSat 15:00     5.5     11 cm   snowing 
-         -3°C    6 km/h (g19)\n\nWeather at 2100 m. Snow depth and new sno
- w are the weather model's numbers\, not the resort's own snow report.\nNot
- es: Forest runs\, wet Black Sea snow.\nGenerated 2026-12-19 17:00 UTC from
-  Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-p
- lugin/#spot=kartalkaya
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartalkaya
-LOCATION:Kartalkaya
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Kartalkaya 5.5/10 · 10 cm new snow · snowing · -4°C
-TRIGGER;VALUE=DATE-TIME:20261226T030000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

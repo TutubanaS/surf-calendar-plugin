@@ -9,80 +9,84 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-f1f1d21643ff555a@surf-windows
-DTSTAMP:20261219T170000Z
+DTSTAMP:20261219T210000Z
 DTSTART:20261224T080000Z
-DTEND:20261224T120000Z
-SUMMARY:🔥 Arrifana 9/10 · 2.0m 20s NW · 3kn ESE
+DTEND:20261224T180000Z
+SUMMARY:🔥 Arrifana 9.5/10 · 2.4m 18s NW · 2kn ENE
+DESCRIPTION:Best 9.5/10 at 17:00. Forecast confidence: low. 4 wave models s
+ ay 2.1 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 08:00       9   2.0m 20.4s  NW   1.4m           3kn (g7) ESE glass
+ y\nThu 09:00       9   2.1m 19.9s  NW   1.4m           3kn (g7) ESE glassy
+ \nThu 10:00       9   2.2m 19.5s  NW   1.5m           4kn (g11) ESE glassy
+ \nThu 11:00       9   2.2m 19.1s  NW   1.6m           5kn (g10) ESE glassy
+ \nThu 12:00     8.3   2.3m 18.7s  NW   1.6m           5kn (g9) ESE offshor
+ e\nThu 13:00     7.5   2.3m 18.3s  NW   1.7m           5kn (g7) ESE glassy
+ \nThu 14:00     7.5   2.4m 18.1s  NW   1.7m           4kn (g7) ESE glassy\
+ nThu 15:00     7.6   2.4m 18.1s  NW   1.8m           4kn (g7)  SE glassy\n
+ Thu 16:00     8.4   2.4m 17.9s  NW   1.8m           3kn (g4) ESE glassy\nT
+ hu 17:00     9.5   2.4m 17.5s  NW   1.8m           2kn (g4) ENE glassy\n\n
+ Check the webcam before you go: https://beachcam.meo.pt/livecams/arrifana/
+ \nGenerated 2026-12-19 21:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //tutubanas.github.io/surf-calendar-plugin/#spot=arrifana
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=arrifana
+LOCATION:Arrifana
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Arrifana 9.5/10 · 2.4m 18s NW · 2kn ENE
+TRIGGER;VALUE=DATE-TIME:20261224T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-e6b78b8c146ef093@surf-windows
+DTSTAMP:20261219T210000Z
+DTSTART:20261225T080000Z
+DTEND:20261225T180000Z
+SUMMARY:🔥 Arrifana 9/10 · 2.2m 15s NW · 4kn ENE
 DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
-  1.6 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 08:00       9   2.0m 20.4s  NW   1.4m           3kn (g7) ESE glassy\
- nThu 09:00       9   2.1m 19.9s  NW   1.4m           3kn (g7) ESE glassy\n
- Thu 10:00       9   2.2m 19.5s  NW   1.5m           4kn (g11)   E glassy\n
- Thu 11:00     7.5   2.2m 19.1s  NW   1.6m           5kn (g11) WSW onshore\
+  2.0 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nFri 08:00       9   2.2m 14.9s  NW   1.5m           4kn (g6) ENE glassy\
+ nFri 09:00       9   2.2m 14.8s  NW   1.4m           4kn (g6) ENE glassy\n
+ Fri 10:00       9   2.1m 14.8s  NW   1.4m           5kn (g14)   E glassy\n
+ Fri 11:00       9   2.1m 14.6s WNW   1.4m           6kn (g14) ESE offshore
+ \nFri 12:00       9   2.1m 14.5s WNW   1.4m           8kn (g14) ESE offsho
+ re\nFri 13:00     7.6   2.0m 14.4s WNW   1.3m          10kn (g19) ESE offs
+ hore\nFri 14:00       7   2.0m 14.3s WNW   1.3m          11kn (g19) ESE of
+ fshore\nFri 15:00       7   2.0m 14.2s WNW   1.3m          12kn (g19) ESE 
+ offshore\nFri 16:00     7.2   1.9m 14.1s WNW   1.3m          10kn (g13) ES
+ E offshore\nFri 17:00     8.1   1.9m 14.0s WNW   1.3m           8kn (g13) 
+ ESE offshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/li
+ vecams/arrifana/\nGenerated 2026-12-19 21:00 UTC from Open-Meteo.\n\nFull 
+ forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=arrifana
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=arrifana
+LOCATION:Arrifana
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Arrifana 9/10 · 2.2m 15s NW · 4kn ENE
+TRIGGER;VALUE=DATE-TIME:20261225T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-ae332e9b39efa16a@surf-windows
+DTSTAMP:20261219T210000Z
+DTSTART:20261226T080000Z
+DTEND:20261226T110000Z
+SUMMARY:👍 Arrifana 7.5/10 · 1.5m 13s WNW · 3kn E
+DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: low. 3 wave models s
+ ay 1.4 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSat 08:00     7.5   1.5m 12.7s WNW   0.9m           3kn (g5)   E glass
+ y\nSat 09:00     7.5   1.5m 12.6s WNW   0.9m           3kn (g5)   E glassy
+ \nSat 10:00     7.5   1.5m 12.6s WNW   0.9m           2kn (g6) ENE glassy\
  n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/arrifa
- na/\nGenerated 2026-12-19 17:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ na/\nGenerated 2026-12-19 21:00 UTC from Open-Meteo.\n\nFull forecast: htt
  ps://tutubanas.github.io/surf-calendar-plugin/#spot=arrifana
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=arrifana
 LOCATION:Arrifana
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Arrifana 9/10 · 2.0m 20s NW · 3kn ESE
-TRIGGER;VALUE=DATE-TIME:20261224T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from7-e6b78b8c146ef093@surf-windows
-DTSTAMP:20261219T170000Z
-DTSTART:20261225T080000Z
-DTEND:20261225T180000Z
-SUMMARY:🔥 Arrifana 9/10 · 2.2m 15s NW · 4kn ESE
-DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
-  2.0 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nFri 08:00       9   2.2m 14.9s  NW   1.5m           4kn (g8) ESE glassy\
- nFri 09:00       9   2.2m 14.8s  NW   1.4m           5kn (g8) ESE glassy\n
- Fri 10:00       9   2.1m 14.8s  NW   1.4m           7kn (g20)  SE offshore
- \nFri 11:00       9   2.1m 14.6s WNW   1.4m          10kn (g20)  SE offsho
- re\nFri 12:00       9   2.1m 14.5s WNW   1.4m          12kn (g20)  SE offs
- hore\nFri 13:00     7.6   2.0m 14.4s WNW   1.3m          12kn (g18)  SE of
- fshore\nFri 14:00       7   2.0m 14.3s WNW   1.3m          12kn (g18)  SE 
- offshore\nFri 15:00       7   2.0m 14.2s WNW   1.3m          11kn (g18) ES
- E offshore\nFri 16:00     7.2   1.9m 14.1s WNW   1.3m          10kn (g14) 
- ESE offshore\nFri 17:00     8.1   1.9m 14.0s WNW   1.3m           8kn (g14
- ) ESE offshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/
- livecams/arrifana/\nGenerated 2026-12-19 17:00 UTC from Open-Meteo.\n\nFul
- l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=arrifan
- a
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=arrifana
-LOCATION:Arrifana
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Arrifana 9/10 · 2.2m 15s NW · 4kn ESE
-TRIGGER;VALUE=DATE-TIME:20261225T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from7-ae332e9b39efa16a@surf-windows
-DTSTAMP:20261219T170000Z
-DTSTART:20261226T080000Z
-DTEND:20261226T120000Z
-SUMMARY:👍 Arrifana 7.5/10 · 1.5m 13s WNW · 6kn ESE
-DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: low. 3 wave models s
- ay 1.4 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nSat 08:00     7.5   1.5m 12.7s WNW   0.9m           6kn (g12) ESE offs
- hore\nSat 09:00     7.5   1.5m 12.6s WNW   0.9m           7kn (g12) ESE of
- fshore\nSat 10:00     7.5   1.5m 12.6s WNW   0.9m           8kn (g20)   E 
- offshore\nSat 11:00     7.5   1.4m 12.5s WNW   0.9m           8kn (g17) EN
- E offshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/live
- cams/arrifana/\nGenerated 2026-12-19 17:00 UTC from Open-Meteo.\n\nFull fo
- recast: https://tutubanas.github.io/surf-calendar-plugin/#spot=arrifana
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=arrifana
-LOCATION:Arrifana
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Arrifana 7.5/10 · 1.5m 13s WNW · 6kn ESE
+DESCRIPTION:👍 Arrifana 7.5/10 · 1.5m 13s WNW · 3kn E
 TRIGGER;VALUE=DATE-TIME:20261226T060000Z
 END:VALARM
 END:VEVENT

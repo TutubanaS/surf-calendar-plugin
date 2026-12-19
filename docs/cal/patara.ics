@@ -7,26 +7,4 @@ X-WR-CALNAME:Surf: Patara
 X-WR-TIMEZONE:Europe/Istanbul
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:4b19bce4dfadf2c0@surf-windows
-DTSTAMP:20261219T170000Z
-DTSTART:20261224T050000Z
-DTEND:20261224T080000Z
-SUMMARY:🤏 Patara 5/10 · 1.5m 6s SE · 3kn NNE
-DESCRIPTION:Best 5/10 at 08:00. Forecast confidence: low. 4 wave models say
-  1.2 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 08:00       5   1.5m  6.2s  SE   0.8m           3kn (g5) NNE glassy\
- nThu 09:00       5   1.5m  6.3s  SE   0.8m           3kn (g5) NNE glassy\n
- Thu 10:00       5   1.6m  6.0s  SE   0.8m           2kn (g5)   N glassy\n\
- nGenerated 2026-12-19 17:00 UTC from Open-Meteo.\n\nFull forecast: https:/
- /tutubanas.github.io/surf-calendar-plugin/#spot=patara
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=patara
-LOCATION:Patara
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Patara 5/10 · 1.5m 6s SE · 3kn NNE
-TRIGGER;VALUE=DATE-TIME:20261224T030000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

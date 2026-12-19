@@ -8,25 +8,25 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:b8f96ef162942f82@surf-windows
-DTSTAMP:20261219T170000Z
-DTSTART:20261222T140000Z
-DTEND:20261222T160000Z
-SUMMARY:🤏 Ter Heijde 5/10 · 1.1m 6s WNW · 4kn SW
-DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: low. 4 wave models say
-  0.4 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 15:00       5   1.1m  6.2s WNW   0.9m           4kn (g14)  SW glassy
- \nTue 16:00       5   1.2m  6.3s WNW   1.0m           4kn (g7) NNW glassy\
- n\nCheck the webcam before you go: https://www.strandweer.nu/livestreams/t
- er-heijde/\nGenerated 2026-12-19 17:00 UTC from Open-Meteo.\n\nFull foreca
- st: https://tutubanas.github.io/surf-calendar-plugin/#spot=ter-heijde
+UID:146b5571269059ac@surf-windows
+DTSTAMP:20261219T210000Z
+DTSTART:20261226T120000Z
+DTEND:20261226T140000Z
+SUMMARY:🤏 Ter Heijde 5/10 · 1.6m 6s W · 11kn W
+DESCRIPTION:Best 5/10 at 13:00. Forecast confidence: low. 3 wave models say
+  0.4 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSat 13:00       5   1.6m  6.3s   W   1.2m          11kn (g36)   W onshor
+ e\nSat 14:00       5   1.7m  6.4s   W   1.3m          11kn (g35)   W onsho
+ re\n\nCheck the webcam before you go: https://www.strandweer.nu/livestream
+ s/ter-heijde/\nGenerated 2026-12-19 21:00 UTC from Open-Meteo.\n\nFull for
+ ecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ter-heijde
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ter-heijde
 LOCATION:Ter Heijde
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Ter Heijde 5/10 · 1.1m 6s WNW · 4kn SW
-TRIGGER;VALUE=DATE-TIME:20261222T050000Z
+DESCRIPTION:🤏 Ter Heijde 5/10 · 1.6m 6s W · 11kn W
+TRIGGER;VALUE=DATE-TIME:20261226T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

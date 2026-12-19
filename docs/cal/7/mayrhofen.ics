@@ -7,4 +7,27 @@ X-WR-CALNAME:Ski: Mayrhofen (7/10 and up)
 X-WR-TIMEZONE:Europe/Vienna
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from7-0b8995c2739cf5cc@surf-windows
+DTSTAMP:20261219T210000Z
+DTSTART:20261222T080000Z
+DTEND:20261222T100000Z
+SUMMARY:👍 Mayrhofen 7.5/10 · 6 cm new snow · sunny · -5°C
+DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nTue 09:00     7.5      6 
+ cm   sunny           -5°C    8 km/h (g29)\nTue 10:00     7.5      5 cm   
+ sunny           -4°C    7 km/h (g25)\n\nWeather at 1880 m. Snow depth and
+  new snow are the weather model's numbers\, not the resort's own snow repo
+ rt.\nNotes: Penken park and the Harakiri run.\nGenerated 2026-12-19 21:00 
+ UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-ca
+ lendar-plugin/#spot=mayrhofen
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mayrhofen
+LOCATION:Mayrhofen
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Mayrhofen 7.5/10 · 6 cm new snow · sunny · -5°C
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR
