@@ -9,30 +9,52 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-fcced8069bf84eba@surf-windows
-DTSTAMP:20261219T150000Z
+DTSTAMP:20261219T170000Z
 DTSTART:20261223T080000Z
-DTEND:20261223T120000Z
-SUMMARY:🔥 São Lourenço 9.1/10 · 2.5m 12s NNW · 2kn E
-DESCRIPTION:Best 9.1/10 at 09:00. Forecast confidence: low. 4 wave models s
+DTEND:20261223T130000Z
+SUMMARY:👍 São Lourenço 7.6/10 · 2.5m 12s NNW · 5kn N
+DESCRIPTION:Best 7.6/10 at 09:00. Forecast confidence: low. 4 wave models s
  ay 2.3 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 08:00     8.4   2.5m 12.3s NNW   2.2m           1kn (g4)   E glass
- y\nWed 09:00     9.1   2.5m 12.1s NNW   2.2m           2kn (g4)   E glassy
- \nWed 10:00       9   2.5m 12.2s NNW   2.1m           2kn (g15) NNE glassy
- \nWed 11:00     8.5   2.4m 11.8s NNW   2.1m           6kn (g15)   N onshor
- e\n\nGenerated 2026-12-19 15:00 UTC from Open-Meteo.\n\nFull forecast: htt
- ps://tutubanas.github.io/surf-calendar-plugin/#spot=sao-lourenco
+ nd\nWed 08:00     6.9   2.5m 12.3s NNW   2.2m           4kn (g13)   N glas
+ sy\nWed 09:00     7.6   2.5m 12.1s NNW   2.2m           5kn (g13)   N onsh
+ ore\nWed 10:00     6.5   2.5m 12.2s NNW   2.1m           7kn (g17)   N ons
+ hore\nWed 11:00     6.5   2.4m 11.8s NNW   2.1m           8kn (g17)   N on
+ shore\nWed 12:00     6.1   2.4m 11.7s NNW   2.0m           9kn (g17)   N c
+ ross\n\nGenerated 2026-12-19 17:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://tutubanas.github.io/surf-calendar-plugin/#spot=sao-lourenco
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sao-lourenco
 LOCATION:São Lourenço
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 São Lourenço 9.1/10 · 2.5m 12s NNW · 2kn E
+DESCRIPTION:👍 São Lourenço 7.6/10 · 2.5m 12s NNW · 5kn N
+TRIGGER;VALUE=DATE-TIME:20261223T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-ffd9d146018eaccd@surf-windows
+DTSTAMP:20261219T170000Z
+DTSTART:20261223T160000Z
+DTEND:20261223T180000Z
+SUMMARY:👍 São Lourenço 7.5/10 · 2.1m 11s NNW · 7kn NNE
+DESCRIPTION:Best 7.5/10 at 17:00. Forecast confidence: low. 4 wave models s
+ ay 1.8 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 16:00       6   2.2m 11.6s NNW   1.9m           8kn (g14) NNE cros
+ s\nWed 17:00     7.5   2.1m 11.4s NNW   1.9m           7kn (g14) NNE cross
+ \n\nGenerated 2026-12-19 17:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://tutubanas.github.io/surf-calendar-plugin/#spot=sao-lourenco
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sao-lourenco
+LOCATION:São Lourenço
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 São Lourenço 7.5/10 · 2.1m 11s NNW · 7kn NNE
 TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-4466a4691f7bc78b@surf-windows
-DTSTAMP:20261219T150000Z
+DTSTAMP:20261219T170000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T180000Z
 SUMMARY:🔥 São Lourenço 10/10 · 1.9m 14s NW · 8kn ESE
@@ -48,7 +70,7 @@ DESCRIPTION:Best 10/10 at 12:00. Forecast confidence: low. 4 wave models sa
    SE offshore\nFri 15:00     8.7   1.9m 13.8s WNW   1.9m           7kn (g1
  5)  SE offshore\nFri 16:00       9   1.8m 13.7s WNW   1.9m           6kn (
  g7)  SE offshore\nFri 17:00     9.8   1.8m 13.6s WNW   1.9m           4kn 
- (g7)  SE glassy\n\nGenerated 2026-12-19 15:00 UTC from Open-Meteo.\n\nFull
+ (g7)  SE glassy\n\nGenerated 2026-12-19 17:00 UTC from Open-Meteo.\n\nFull
   forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=sao-lour
  enco
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sao-lourenco
@@ -62,7 +84,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-98bb4ea1d30a226b@surf-windows
-DTSTAMP:20261219T150000Z
+DTSTAMP:20261219T170000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T150000Z
 SUMMARY:🔥 São Lourenço 8.4/10 · 1.6m 12s WNW · 5kn ESE
@@ -75,7 +97,7 @@ DESCRIPTION:Best 8.4/10 at 08:00. Forecast confidence: low. 3 wave models s
  cross\nSat 12:00       7   1.6m 12.3s WNW   1.5m           8kn (g16)  NE c
  ross\nSat 13:00       7   1.6m 12.3s WNW   1.5m           9kn (g16)   N cr
  oss\nSat 14:00     6.1   1.6m 12.2s WNW   1.5m           9kn (g17)   N cro
- ss\n\nGenerated 2026-12-19 15:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ ss\n\nGenerated 2026-12-19 17:00 UTC from Open-Meteo.\n\nFull forecast: ht
  tps://tutubanas.github.io/surf-calendar-plugin/#spot=sao-lourenco
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sao-lourenco
 LOCATION:São Lourenço

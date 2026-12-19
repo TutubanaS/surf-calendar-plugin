@@ -8,8 +8,36 @@ X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:from8-1689236cccd426ce@surf-windows
+DTSTAMP:20261219T170000Z
+DTSTART:20261223T100000Z
+DTEND:20261223T170000Z
+SUMMARY:🔥 Zarautz 9.5/10 · 2.6m 13s NW · 6kn SSW
+DESCRIPTION:Best 9.5/10 at 12:00. Forecast confidence: low. 4 wave models s
+ ay 2.0 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 11:00     8.3   2.6m 13.5s  NW   2.1m           5kn (g6) SSW offsh
+ ore\nWed 12:00     9.5   2.6m 13.1s  NW   2.0m           6kn (g8) SSW offs
+ hore\nWed 13:00     9.5   2.5m 13.0s  NW   1.9m           6kn (g8) SSW off
+ shore\nWed 14:00       9   2.5m 12.9s  NW   1.9m           5kn (g8)   S of
+ fshore\nWed 15:00       9   2.4m 12.9s  NW   1.8m           4kn (g7) SSW g
+ lassy\nWed 16:00       8   2.3m 12.9s  NW   1.8m           4kn (g9) WSW gl
+ assy\nWed 17:00       8   2.3m 12.7s  NW   1.7m           2kn (g7) WSW gla
+ ssy\n\nCheck the webcam before you go: https://www.gipuzkoa.eus/es/web/hon
+ dartzak/webcams/zarautz\nGenerated 2026-12-19 17:00 UTC from Open-Meteo.\n
+ \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=za
+ rautz
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zarautz
+LOCATION:Zarautz
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Zarautz 9.5/10 · 2.6m 13s NW · 6kn SSW
+TRIGGER;VALUE=DATE-TIME:20261223T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from8-08d9addd557ecab7@surf-windows
-DTSTAMP:20261219T150000Z
+DTSTAMP:20261219T170000Z
 DTSTART:20261224T120000Z
 DTEND:20261224T170000Z
 SUMMARY:🔥 Zarautz 8/10 · 2.3m 20s WNW · 2kn NE
@@ -21,7 +49,7 @@ DESCRIPTION:Best 8/10 at 13:00. Forecast confidence: low. 4 wave models say
  hu 16:00       8   2.4m 19.2s WNW   2.0m           3kn (g8) NNE glassy\nTh
  u 17:00       8   2.5m 18.9s WNW   2.0m           2kn (g8)  NE glassy\n\nC
  heck the webcam before you go: https://www.gipuzkoa.eus/es/web/hondartzak/
- webcams/zarautz\nGenerated 2026-12-19 15:00 UTC from Open-Meteo.\n\nFull f
+ webcams/zarautz\nGenerated 2026-12-19 17:00 UTC from Open-Meteo.\n\nFull f
  orecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=zarautz
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zarautz
 LOCATION:Zarautz

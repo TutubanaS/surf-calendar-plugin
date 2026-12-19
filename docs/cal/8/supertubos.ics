@@ -9,30 +9,56 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-d15a48b22987ccb4@surf-windows
-DTSTAMP:20261219T150000Z
+DTSTAMP:20261219T170000Z
 DTSTART:20261223T100000Z
 DTEND:20261223T120000Z
-SUMMARY:🔥 Peniche (Supertubos) 8/10 · 2.5m 12s NNW · 4kn N
+SUMMARY:🔥 Peniche (Supertubos) 8/10 · 2.5m 12s NNW · 8kn NNE
 DESCRIPTION:Best 8/10 at 10:00. Forecast confidence: low. 4 wave models say
   2.2 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 10:00       8   2.5m 11.8s NNW   2.5m           4kn (g13)   N glassy
- \nWed 11:00       8   2.5m 11.8s NNW   2.4m           6kn (g13)   N offsho
- re\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/pen
- iche-supertubos/\nNotes: Heavy\, hollow beach break.\nGenerated 2026-12-19
-  15:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/
- surf-calendar-plugin/#spot=supertubos
+ \nWed 10:00       8   2.5m 11.8s NNW   2.5m           8kn (g15) NNE offsho
+ re\nWed 11:00       8   2.5m 11.8s NNW   2.4m           9kn (g15) NNE offs
+ hore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/p
+ eniche-supertubos/\nNotes: Heavy\, hollow beach break.\nGenerated 2026-12-
+ 19 17:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.i
+ o/surf-calendar-plugin/#spot=supertubos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=supertubos
 LOCATION:Peniche (Supertubos)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Peniche (Supertubos) 8/10 · 2.5m 12s NNW · 4kn N
+DESCRIPTION:🔥 Peniche (Supertubos) 8/10 · 2.5m 12s NNW · 8kn NNE
+TRIGGER;VALUE=DATE-TIME:20261223T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-e34cfb2b2e35c818@surf-windows
+DTSTAMP:20261219T170000Z
+DTSTART:20261223T130000Z
+DTEND:20261223T180000Z
+SUMMARY:🔥 Peniche (Supertubos) 10/10 · 2.2m 11s NW · 9kn NNE
+DESCRIPTION:Best 10/10 at 16:00. Forecast confidence: low. 4 wave models sa
+ y 1.9 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nWed 13:00     8.2   2.4m 11.6s NNW   2.3m          10kn (g16) NNE offsh
+ ore\nWed 14:00     8.3   2.3m 11.6s NNW   2.2m          10kn (g16) NNE off
+ shore\nWed 15:00     8.9   2.3m 11.5s  NW   2.2m           9kn (g16) NNE o
+ ffshore\nWed 16:00      10   2.2m 11.4s  NW   2.1m           9kn (g13) NNE
+  offshore\nWed 17:00      10   2.2m 11.4s  NW   2.1m           9kn (g13) N
+ NE offshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/liv
+ ecams/peniche-supertubos/\nNotes: Heavy\, hollow beach break.\nGenerated 2
+ 026-12-19 17:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.g
+ ithub.io/surf-calendar-plugin/#spot=supertubos
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=supertubos
+LOCATION:Peniche (Supertubos)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Peniche (Supertubos) 10/10 · 2.2m 11s NW · 9kn NNE
 TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-459f99b9e90627a9@surf-windows
-DTSTAMP:20261219T150000Z
+DTSTAMP:20261219T170000Z
 DTSTART:20261226T110000Z
 DTEND:20261226T150000Z
 SUMMARY:🔥 Peniche (Supertubos) 9.5/10 · 1.6m 12s WNW · 12kn N
@@ -44,7 +70,7 @@ DESCRIPTION:Best 9.5/10 at 13:00. Forecast confidence: low. 3 wave models s
  offshore\nSat 14:00     8.7   1.6m 12.2s WNW   1.6m          12kn (g22)   
  N offshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/live
  cams/peniche-supertubos/\nNotes: Heavy\, hollow beach break.\nGenerated 20
- 26-12-19 15:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.gi
+ 26-12-19 17:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.gi
  thub.io/surf-calendar-plugin/#spot=supertubos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=supertubos
 LOCATION:Peniche (Supertubos)
@@ -52,6 +78,29 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Peniche (Supertubos) 9.5/10 · 1.6m 12s WNW · 12kn N
+TRIGGER;VALUE=DATE-TIME:20261226T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-67880c8d42ff97ce@surf-windows
+DTSTAMP:20261219T170000Z
+DTSTART:20261226T160000Z
+DTEND:20261226T180000Z
+SUMMARY:🔥 Peniche (Supertubos) 8.5/10 · 1.7m 12s WNW · 12kn N
+DESCRIPTION:Best 8.5/10 at 17:00. Forecast confidence: low. 3 wave models s
+ ay 1.4 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSat 16:00     8.2   1.7m 12.1s WNW   1.6m          12kn (g22)   N offs
+ hore\nSat 17:00     8.5   1.7m 12.0s WNW   1.6m          12kn (g22)   N of
+ fshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams
+ /peniche-supertubos/\nNotes: Heavy\, hollow beach break.\nGenerated 2026-1
+ 2-19 17:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github
+ .io/surf-calendar-plugin/#spot=supertubos
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=supertubos
+LOCATION:Peniche (Supertubos)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Peniche (Supertubos) 8.5/10 · 1.7m 12s WNW · 12kn N
 TRIGGER;VALUE=DATE-TIME:20261226T060000Z
 END:VALARM
 END:VEVENT

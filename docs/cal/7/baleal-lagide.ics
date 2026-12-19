@@ -8,8 +8,32 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:from7-ec93e242b8edf722@surf-windows
+DTSTAMP:20261219T170000Z
+DTSTART:20261224T080000Z
+DTEND:20261224T120000Z
+SUMMARY:🔥 Baleal (Lagide) 8.5/10 · 2.7m 18s NW · 7kn ENE
+DESCRIPTION:Best 8.5/10 at 11:00. Forecast confidence: low. 4 wave models s
+ ay 2.3 to 3.4 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 08:00     7.7   2.6m 19.1s  NW   2.0m           5kn (g8) ESE glass
+ y\nThu 09:00     7.9   2.6m 19.1s  NW   2.0m           5kn (g8) ESE offsho
+ re\nThu 10:00     7.7   2.7m 18.3s  NW   2.1m           6kn (g13)   E cros
+ s\nThu 11:00     8.5   2.7m 18.0s  NW   2.1m           7kn (g14) ENE cross
+ \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/lagid
+ e/\nGenerated 2026-12-19 17:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://tutubanas.github.io/surf-calendar-plugin/#spot=baleal-lagide
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=baleal-lagide
+LOCATION:Baleal (Lagide)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Baleal (Lagide) 8.5/10 · 2.7m 18s NW · 7kn ENE
+TRIGGER;VALUE=DATE-TIME:20261224T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from7-1f07267ad36f48fa@surf-windows
-DTSTAMP:20261219T150000Z
+DTSTAMP:20261219T170000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T140000Z
 SUMMARY:🔥 Baleal (Lagide) 8.3/10 · 2.0m 14s WNW · 8kn SE
@@ -22,7 +46,7 @@ DESCRIPTION:Best 8.3/10 at 11:00. Forecast confidence: low. 4 wave models s
  hore\nFri 12:00       8   1.9m 14.2s WNW   1.2m           9kn (g20)  SE of
  fshore\nFri 13:00     7.4   1.9m 14.1s WNW   1.1m           9kn (g17)  SE 
  offshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/liveca
- ms/lagide/\nGenerated 2026-12-19 15:00 UTC from Open-Meteo.\n\nFull foreca
+ ms/lagide/\nGenerated 2026-12-19 17:00 UTC from Open-Meteo.\n\nFull foreca
  st: https://tutubanas.github.io/surf-calendar-plugin/#spot=baleal-lagide
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=baleal-lagide
 LOCATION:Baleal (Lagide)
