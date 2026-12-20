@@ -9,29 +9,76 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-1689236cccd426ce@surf-windows
-DTSTAMP:20261220T090000Z
+DTSTAMP:20261220T120000Z
 DTSTART:20261223T100000Z
 DTEND:20261223T170000Z
-SUMMARY:🔥 Zarautz 9.5/10 · 2.4m 13s NW · 3kn SSW
-DESCRIPTION:Best 9.5/10 at 12:00. Forecast confidence: low. 4 wave models s
- ay 1.9 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 11:00     8.3   2.5m 13.1s  NW   1.9m           3kn (g4)   S glass
- y\nWed 12:00     9.5   2.4m 13.1s  NW   1.8m           3kn (g4) SSW glassy
- \nWed 13:00       9   2.3m 12.9s  NW   1.8m           4kn (g4) SSW glassy\
- nWed 14:00       9   2.3m 12.9s  NW   1.7m           4kn (g6)   S glassy\n
- Wed 15:00       9   2.2m 12.8s  NW   1.7m           3kn (g6)   S glassy\nW
- ed 16:00       9   2.1m 12.7s  NW   1.6m           2kn (g4) SSE glassy\nWe
- d 17:00     8.5   2.1m 12.6s  NW   1.6m           2kn (g3) SSE glassy\n\nC
- heck the webcam before you go: https://www.gipuzkoa.eus/es/web/hondartzak/
- webcams/zarautz\nGenerated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull f
- orecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=zarautz
+SUMMARY:🔥 Zarautz 9/10 · 2.5m 13s NW · 3kn SSE
+DESCRIPTION:Best 9/10 at 12:00. Forecast confidence: medium. 4 wave models 
+ say 2.0 to 3.1 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nWed 11:00     8.3   2.6m 13.1s  NW   2.0m           4kn (g5)   S glas
+ sy\nWed 12:00       9   2.5m 13.0s  NW   1.9m           3kn (g6) SSE glass
+ y\nWed 13:00       8   2.4m 12.8s  NW   1.9m           3kn (g6) ESE glassy
+ \nWed 14:00       8   2.4m 12.7s  NW   1.8m           2kn (g6)   E glassy\
+ nWed 15:00       8   2.3m 12.6s  NW   1.7m           2kn (g5)   E glassy\n
+ Wed 16:00       8   2.2m 12.5s  NW   1.7m           3kn (g6)   E glassy\nW
+ ed 17:00       8   2.2m 12.5s  NW   1.6m           4kn (g5) ESE glassy\n\n
+ Check the webcam before you go: https://www.gipuzkoa.eus/es/web/hondartzak
+ /webcams/zarautz\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull 
+ forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=zarautz
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zarautz
 LOCATION:Zarautz
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Zarautz 9.5/10 · 2.4m 13s NW · 3kn SSW
+DESCRIPTION:🔥 Zarautz 9/10 · 2.5m 13s NW · 3kn SSE
 TRIGGER;VALUE=DATE-TIME:20261223T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-910c5018385a8f22@surf-windows
+DTSTAMP:20261220T120000Z
+DTSTART:20261224T110000Z
+DTEND:20261224T140000Z
+SUMMARY:🔥 Zarautz 9.5/10 · 2.8m 19s WNW · 2kn SSE
+DESCRIPTION:Best 9.5/10 at 14:00. Forecast confidence: low. 4 wave models s
+ ay 1.6 to 3.9 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 12:00     8.5   2.7m 20.0s WNW   2.3m           2kn (g6) SSW glass
+ y\nThu 13:00     8.5   2.8m 19.5s WNW   2.3m           2kn (g6)  SW glassy
+ \nThu 14:00     9.5   2.8m 19.3s WNW   2.3m           2kn (g7) SSE glassy\
+ n\nCheck the webcam before you go: https://www.gipuzkoa.eus/es/web/hondart
+ zak/webcams/zarautz\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFu
+ ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=zaraut
+ z
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zarautz
+LOCATION:Zarautz
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Zarautz 9.5/10 · 2.8m 19s WNW · 2kn SSE
+TRIGGER;VALUE=DATE-TIME:20261224T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-540fd34b456ac97a@surf-windows
+DTSTAMP:20261220T120000Z
+DTSTART:20261224T150000Z
+DTEND:20261224T170000Z
+SUMMARY:🔥 Zarautz 8.5/10 · 2.9m 19s WNW · 3kn E
+DESCRIPTION:Best 8.5/10 at 16:00. Forecast confidence: low. 4 wave models s
+ ay 1.7 to 4.0 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 16:00     8.5   2.9m 18.8s WNW   2.2m           3kn (g8)   E glass
+ y\nThu 17:00     8.5   2.9m 18.5s WNW   2.2m           3kn (g8)   E glassy
+ \n\nCheck the webcam before you go: https://www.gipuzkoa.eus/es/web/hondar
+ tzak/webcams/zarautz\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nF
+ ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=zarau
+ tz
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zarautz
+LOCATION:Zarautz
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Zarautz 8.5/10 · 2.9m 19s WNW · 3kn E
+TRIGGER;VALUE=DATE-TIME:20261224T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

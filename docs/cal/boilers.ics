@@ -9,108 +9,92 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:6cc0c1c9badf48d7@surf-windows
-DTSTAMP:20261220T090000Z
+DTSTAMP:20261220T120000Z
 DTSTART:20261222T100000Z
 DTEND:20261222T180000Z
-SUMMARY:👍 Boilers 7.5/10 · 2.7m 13s NNW · 4kn NW
+SUMMARY:👍 Boilers 7.5/10 · 2.7m 13s NNW · 6kn NNW
 DESCRIPTION:Best 7.5/10 at 15:00. Forecast confidence: medium. 5 wave model
  s say 2.5 to 2.9 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nTue 10:00     5.5   2.8m 13.4s NNW   3.0m           1kn (g5) SSW gl
- assy\nTue 11:00       5   2.8m 13.3s NNW   2.9m           1kn (g5)   W gla
- ssy\nTue 12:00       5   2.7m 13.2s NNW   2.8m           3kn (g6)   W glas
- sy\nTue 13:00     5.2   2.6m 13.2s NNW   2.8m           4kn (g9) WNW glass
- y\nTue 14:00     6.2   2.6m 13.2s NNW   2.8m           4kn (g10)  NW glass
- y\nTue 15:00     7.5   2.7m 13.0s NNW   2.8m           4kn (g11)  NW glass
- y\nTue 16:00       7   2.8m 12.7s  NW   2.8m           5kn (g14)   N glass
- y\nTue 17:00       7   2.9m 12.4s NNW   2.6m           6kn (g16)   N cross
- \n\nGenerated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecast: http
+  wind\nTue 10:00       6   2.8m 13.4s NNW   3.0m           2kn (g5)   S gl
+ assy\nTue 11:00       5   2.8m 13.3s NNW   2.9m           2kn (g5)  SW gla
+ ssy\nTue 12:00       5   2.7m 13.2s NNW   2.8m           4kn (g7) WNW glas
+ sy\nTue 13:00     5.2   2.6m 13.2s NNW   2.8m           5kn (g11)  NW onsh
+ ore\nTue 14:00     6.2   2.6m 13.2s NNW   2.8m           4kn (g13)  NW gla
+ ssy\nTue 15:00     7.5   2.7m 13.0s NNW   2.8m           6kn (g16) NNW cro
+ ss\nTue 16:00     5.5   2.8m 12.7s  NW   2.8m          10kn (g22)   N cros
+ s\nTue 17:00     5.5   2.9m 12.4s NNW   2.6m          14kn (g30)   N cross
+ \n\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecast: http
  s://tutubanas.github.io/surf-calendar-plugin/#spot=boilers
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=boilers
 LOCATION:Boilers
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Boilers 7.5/10 · 2.7m 13s NNW · 4kn NW
+DESCRIPTION:👍 Boilers 7.5/10 · 2.7m 13s NNW · 6kn NNW
 TRIGGER;VALUE=DATE-TIME:20261222T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:a751d2950a2ebb25@surf-windows
-DTSTAMP:20261220T090000Z
+DTSTAMP:20261220T120000Z
 DTSTART:20261223T080000Z
-DTEND:20261223T110000Z
-SUMMARY:👍 Boilers 6.5/10 · 2.5m 7s NNW · 4kn SSE
-DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: medium. 4 wave model
- s say 2.2 to 2.8 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nWed 08:00     6.5   2.5m  7.5s NNW   2.0m           4kn (g10) SSE g
- lassy\nWed 09:00     6.5   2.4m  7.4s NNW   1.9m           5kn (g10) SSE g
- lassy\nWed 10:00     5.8   2.4m  7.3s NNW   1.8m           4kn (g10)   S g
- lassy\n\nGenerated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecast:
-  https://tutubanas.github.io/surf-calendar-plugin/#spot=boilers
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=boilers
-LOCATION:Boilers
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Boilers 6.5/10 · 2.5m 7s NNW · 4kn SSE
-TRIGGER;VALUE=DATE-TIME:20261223T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:f85b5c3afc1a33cb@surf-windows
-DTSTAMP:20261220T090000Z
-DTSTART:20261223T140000Z
 DTEND:20261223T180000Z
-SUMMARY:👍 Boilers 7/10 · 2.5m 8s NNW · 6kn SSE
-DESCRIPTION:Best 7/10 at 16:00. Forecast confidence: low. 4 wave models say
-  2.1 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 14:00     5.3   2.4m  7.3s NNW   1.9m           6kn (g13)   S cross\
- nWed 15:00     6.3   2.5m  7.4s NNW   1.9m           6kn (g13)   S cross\n
- Wed 16:00       7   2.5m  7.5s NNW   1.8m           6kn (g12) SSE cross\nW
- ed 17:00       7   2.5m  7.7s NNW   1.8m           6kn (g12) SSE cross\n\n
- Generated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecast: https://
- tutubanas.github.io/surf-calendar-plugin/#spot=boilers
+SUMMARY:👍 Boilers 7/10 · 2.5m 8s NNW · 5kn SSE
+DESCRIPTION:Best 7/10 at 16:00. Forecast confidence: medium. 4 wave models 
+ say 2.1 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nWed 08:00     6.5   2.5m  7.5s NNW   2.0m           4kn (g12) SSE gla
+ ssy\nWed 09:00     6.5   2.4m  7.4s NNW   1.9m           3kn (g11) SSE gla
+ ssy\nWed 10:00     6.3   2.4m  7.3s NNW   1.8m           1kn (g9) SSE glas
+ sy\nWed 11:00     5.4   2.3m  7.3s NNW   1.8m           1kn (g9)   N glass
+ y\nWed 12:00       5   2.3m  7.2s NNW   1.8m           3kn (g12)   N glass
+ y\nWed 13:00       5   2.4m  7.3s NNW   1.8m           1kn (g13)   N glass
+ y\nWed 14:00     5.3   2.4m  7.3s NNW   1.9m           1kn (g13) SSE glass
+ y\nWed 15:00     6.3   2.5m  7.4s NNW   1.9m           4kn (g13) SSE glass
+ y\nWed 16:00       7   2.5m  7.5s NNW   1.8m           5kn (g17) SSE cross
+ \nWed 17:00       7   2.5m  7.7s NNW   1.8m           6kn (g17) SSE cross\
+ n\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecast: https
+ ://tutubanas.github.io/surf-calendar-plugin/#spot=boilers
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=boilers
 LOCATION:Boilers
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Boilers 7/10 · 2.5m 8s NNW · 6kn SSE
+DESCRIPTION:👍 Boilers 7/10 · 2.5m 8s NNW · 5kn SSE
 TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:1f5cc0f9a62254fd@surf-windows
-DTSTAMP:20261220T090000Z
+DTSTAMP:20261220T120000Z
 DTSTART:20261224T080000Z
 DTEND:20261224T180000Z
-SUMMARY:🔥 Boilers 10/10 · 2.0m 16s NNW · 1kn E
-DESCRIPTION:Best 10/10 at 10:00. Forecast confidence: low. 4 wave models sa
- y 1.9 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nThu 08:00     9.5   2.0m 12.0s NNW   2.0m           3kn (g10)   E glass
- y\nThu 09:00     9.5   2.0m 12.3s NNW   2.0m           2kn (g10)   E glass
- y\nThu 10:00      10   2.0m 15.8s NNW   2.1m           1kn (g12)   E glass
- y\nThu 11:00     8.2   2.0m 16.2s WNW   2.1m           1kn (g12)  SW glass
- y\nThu 12:00     7.3   2.0m 16.8s WNW   2.2m           2kn (g12)   W glass
- y\nThu 13:00       7   2.0m 15.3s NNW   2.3m           3kn (g11)  NW glass
- y\nThu 14:00     7.5   2.0m 17.3s  NW   2.2m           5kn (g11) NNW glass
- y\nThu 15:00       8   2.0m 18.8s  NW   2.2m           6kn (g11) NNW cross
- \nThu 16:00     7.5   2.0m 19.3s  NW   2.3m           7kn (g14)   N cross\
- nThu 17:00     7.5   2.0m 19.1s  NW   2.4m           7kn (g14)   N cross\n
- \nGenerated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecast: https:
- //tutubanas.github.io/surf-calendar-plugin/#spot=boilers
+SUMMARY:🔥 Boilers 9.5/10 · 2.0m 12s NNW · 3kn E
+DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: low. 4 wave models s
+ ay 1.8 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 08:00     9.5   2.0m 12.0s NNW   2.0m           3kn (g11)   E glas
+ sy\nThu 09:00     9.5   2.0m 12.3s NNW   2.0m           3kn (g11) ENE glas
+ sy\nThu 10:00       9   2.0m 15.8s NNW   2.1m           2kn (g12) ESE glas
+ sy\nThu 11:00     8.2   2.0m 16.2s WNW   2.1m           3kn (g12)   S glas
+ sy\nThu 12:00     7.3   2.0m 16.8s WNW   2.2m           4kn (g12) SSW glas
+ sy\nThu 13:00       7   2.0m 15.3s NNW   2.3m           2kn (g14)  SW glas
+ sy\nThu 14:00     7.5   2.0m 17.3s  NW   2.2m           4kn (g14)  NW glas
+ sy\nThu 15:00       8   2.0m 18.8s  NW   2.2m           6kn (g14) NNW cros
+ s\nThu 16:00     7.5   2.0m 19.3s  NW   2.3m           7kn (g13)   N cross
+ \nThu 17:00     7.5   2.0m 19.1s  NW   2.4m           7kn (g13)   N cross\
+ n\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecast: https
+ ://tutubanas.github.io/surf-calendar-plugin/#spot=boilers
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=boilers
 LOCATION:Boilers
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Boilers 10/10 · 2.0m 16s NNW · 1kn E
+DESCRIPTION:🔥 Boilers 9.5/10 · 2.0m 12s NNW · 3kn E
 TRIGGER;VALUE=DATE-TIME:20261224T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:bb3755eb583740a6@surf-windows
-DTSTAMP:20261220T090000Z
+DTSTAMP:20261220T120000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T180000Z
 SUMMARY:🔥 Boilers 10/10 · 1.9m 16s NW · 5kn E
@@ -126,7 +110,7 @@ DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
  ri 15:00     7.5   1.7m 15.0s  NW   1.9m           6kn (g10) NNW cross\nFr
  i 16:00     8.1   1.7m 14.9s  NW   1.9m           7kn (g13) NNW cross\nFri
   17:00       8   1.6m 14.7s  NW   1.8m           8kn (g13)   N cross\n\nGe
- nerated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tu
+ nerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecast: https://tu
  tubanas.github.io/surf-calendar-plugin/#spot=boilers
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=boilers
 LOCATION:Boilers
@@ -139,7 +123,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:512d25f111628b20@surf-windows
-DTSTAMP:20261220T090000Z
+DTSTAMP:20261220T120000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T180000Z
 SUMMARY:🔥 Boilers 10/10 · 1.3m 13s NW · 5kn E
@@ -155,7 +139,7 @@ DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
  at 15:00       5   1.1m 12.7s  NW   1.2m           6kn (g9)  NW onshore\nS
  at 16:00     5.5   1.1m 12.7s  NW   1.1m           6kn (g8)  NW cross\nSat
   17:00     6.3   1.1m 12.7s  NW   1.1m           6kn (g8) NNW cross\n\nGen
- erated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tut
+ erated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecast: https://tut
  ubanas.github.io/surf-calendar-plugin/#spot=boilers
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=boilers
 LOCATION:Boilers
@@ -168,7 +152,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:60d33f2e1cc50b6f@surf-windows
-DTSTAMP:20261220T090000Z
+DTSTAMP:20261220T120000Z
 DTSTART:20261227T080000Z
 DTEND:20261227T180000Z
 SUMMARY:🔥 Boilers 8.5/10 · 1.1m 12s NW · 4kn E
@@ -184,7 +168,7 @@ DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 3 wave models s
  n 15:00     6.5   1.2m 11.8s  NW   1.2m           8kn (g15)   N cross\nSun
   16:00       5   1.2m 12.9s  NW   1.3m           8kn (g15)   N cross\nSun 
  17:00     5.6   1.2m 14.9s  NW   1.4m           8kn (g16)   N cross\n\nGen
- erated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tut
+ erated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecast: https://tut
  ubanas.github.io/surf-calendar-plugin/#spot=boilers
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=boilers
 LOCATION:Boilers

@@ -9,17 +9,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-c6e2ca8a8dd4cfe6@surf-windows
-DTSTAMP:20261220T090000Z
+DTSTAMP:20261220T120000Z
 DTSTART:20261221T100000Z
 DTEND:20261221T120000Z
 SUMMARY:👍 Moledo 7/10 · 3.1m 13s WNW · 4kn W
 DESCRIPTION:Best 7/10 at 10:00. Forecast confidence: high. 5 wave models sa
  y 2.6 to 3.5 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nMon 10:00       7   3.1m 13.2s WNW   2.8m           4kn (g13)   W glass
- y\nMon 11:00       7   3.1m 13.1s WNW   2.7m           5kn (g13) WNW onsho
- re\n\nCheck the webcam before you go: https://www.surftotal.com/camaras-re
- port/minho/moledo\nGenerated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull
-  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=moledo
+ d\nMon 10:00       7   3.1m 13.2s WNW   2.8m           4kn (g11)   W glass
+ y\nMon 11:00       7   3.1m 13.1s WNW   2.7m           2kn (g9)   W glassy
+ \n\nCheck the webcam before you go: https://www.surftotal.com/camaras-repo
+ rt/minho/moledo\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull f
+ orecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=moledo
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=moledo
 LOCATION:Moledo
 TRANSP:TRANSPARENT
@@ -30,37 +30,59 @@ TRIGGER;VALUE=DATE-TIME:20261221T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:from7-3f6ea7f066c82b8b@surf-windows
+DTSTAMP:20261220T120000Z
+DTSTART:20261222T110000Z
+DTEND:20261222T130000Z
+SUMMARY:👍 Moledo 7/10 · 2.7m 11s WNW · 5kn NNE
+DESCRIPTION:Best 7/10 at 11:00. Forecast confidence: medium. 5 wave models 
+ say 2.0 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nTue 11:00       7   2.7m 11.2s WNW   2.4m           5kn (g11) NNE gla
+ ssy\nTue 12:00       7   2.7m 11.2s WNW   2.3m           6kn (g13)   N cro
+ ss\n\nCheck the webcam before you go: https://www.surftotal.com/camaras-re
+ port/minho/moledo\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull
+  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=moledo
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=moledo
+LOCATION:Moledo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Moledo 7/10 · 2.7m 11s WNW · 5kn NNE
+TRIGGER;VALUE=DATE-TIME:20261222T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from7-3b623c2896b03ff8@surf-windows
-DTSTAMP:20261220T090000Z
+DTSTAMP:20261220T120000Z
 DTSTART:20261223T080000Z
 DTEND:20261223T170000Z
-SUMMARY:🔥 Moledo 8/10 · 2.2m 11s NW · 2kn N
+SUMMARY:🔥 Moledo 8/10 · 2.2m 11s NW · 3kn NE
 DESCRIPTION:Best 8/10 at 12:00. Forecast confidence: medium. 4 wave models 
  say 1.8 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nWed 08:00       7   2.4m 11.9s  NW   2.1m           2kn (g6)   E glas
- sy\nWed 09:00       7   2.4m 11.8s  NW   2.0m           2kn (g6)   E glass
- y\nWed 10:00     7.3   2.3m 11.7s  NW   2.0m           2kn (g7) ENE glassy
+ ind\nWed 08:00       7   2.4m 11.9s  NW   2.1m           3kn (g6)   E glas
+ sy\nWed 09:00       7   2.4m 11.8s  NW   2.0m           2kn (g7)   E glass
+ y\nWed 10:00     7.3   2.3m 11.7s  NW   2.0m           2kn (g6) ENE glassy
  \nWed 11:00     7.3   2.2m 11.6s  NW   1.9m           2kn (g7)  NE glassy\
- nWed 12:00       8   2.2m 11.4s  NW   1.9m           2kn (g7)   N glassy\n
- Wed 13:00       8   2.1m 11.3s  NW   1.8m           2kn (g8)   N glassy\nW
- ed 14:00     7.5   2.1m 11.2s  NW   1.8m           3kn (g8)   N glassy\nWe
- d 15:00     7.5   2.1m 11.6s  NW   1.8m           3kn (g8)   N glassy\nWed
-  16:00       7   2.0m 10.8s  NW   1.7m           2kn (g4)   N glassy\n\nCh
+ nWed 12:00       8   2.2m 11.4s  NW   1.9m           3kn (g9)  NE glassy\n
+ Wed 13:00       8   2.1m 11.3s  NW   1.8m           3kn (g8)  NE glassy\nW
+ ed 14:00       8   2.1m 11.2s  NW   1.8m           3kn (g8)  NE glassy\nWe
+ d 15:00       8   2.1m 11.6s  NW   1.8m           2kn (g8)  NE glassy\nWed
+  16:00       8   2.0m 10.8s  NW   1.7m           2kn (g6)  NE glassy\n\nCh
  eck the webcam before you go: https://www.surftotal.com/camaras-report/min
- ho/moledo\nGenerated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecas
+ ho/moledo\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecas
  t: https://tutubanas.github.io/surf-calendar-plugin/#spot=moledo
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=moledo
 LOCATION:Moledo
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Moledo 8/10 · 2.2m 11s NW · 2kn N
+DESCRIPTION:🔥 Moledo 8/10 · 2.2m 11s NW · 3kn NE
 TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-5ae3019b5d522e42@surf-windows
-DTSTAMP:20261220T090000Z
+DTSTAMP:20261220T120000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T180000Z
 SUMMARY:🔥 Moledo 10/10 · 2.0m 14s WNW · 2kn ESE
@@ -77,7 +99,7 @@ DESCRIPTION:Best 10/10 at 13:00. Forecast confidence: low. 4 wave models sa
  6:00      10   1.9m 13.6s WNW   2.0m           2kn (g4)   E glassy\nFri 17
  :00      10   1.9m 13.5s WNW   1.9m           2kn (g4)   E glassy\n\nCheck
   the webcam before you go: https://www.surftotal.com/camaras-report/minho/
- moledo\nGenerated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecast: 
+ moledo\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecast: 
  https://tutubanas.github.io/surf-calendar-plugin/#spot=moledo
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=moledo
 LOCATION:Moledo
@@ -90,7 +112,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-7f68e2376528c603@surf-windows
-DTSTAMP:20261220T090000Z
+DTSTAMP:20261220T120000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T180000Z
 SUMMARY:🔥 Moledo 8.5/10 · 1.7m 12s WNW · 1kn W
@@ -107,7 +129,7 @@ DESCRIPTION:Best 8.5/10 at 14:00. Forecast confidence: low. 4 wave models s
  16:00     8.5   1.8m 11.9s WNW   1.6m           2kn (g5)  NW glassy\nSat 1
  7:00     8.5   1.8m 11.9s WNW   1.6m           2kn (g5) NNW glassy\n\nChec
  k the webcam before you go: https://www.surftotal.com/camaras-report/minho
- /moledo\nGenerated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecast:
+ /moledo\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecast:
   https://tutubanas.github.io/surf-calendar-plugin/#spot=moledo
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=moledo
 LOCATION:Moledo

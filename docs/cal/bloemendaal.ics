@@ -8,27 +8,52 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:96e903e7beab4624@surf-windows
-DTSTAMP:20261220T090000Z
-DTSTART:20261222T100000Z
-DTEND:20261222T140000Z
-SUMMARY:🤏 Bloemendaal aan Zee 5/10 · 0.5m 8s NNW · 8kn SE
-DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: medium. 3 wave models 
- say 0.4 to 0.8 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nTue 11:00       5   0.5m  7.7s NNW   0.5m           8kn (g16)  SE off
- shore\nTue 12:00       5   0.5m  7.7s NNW   0.6m           7kn (g15)  SE o
- ffshore\nTue 13:00       5   0.5m  7.7s NNW   0.6m           6kn (g13)  SE
-  offshore\nTue 14:00       5   0.5m  7.7s NNW   0.6m           4kn (g12) S
- SE glassy\n\nCheck the webcam before you go: https://www.strandweer.nu/liv
- estreams/bloemendaal/\nGenerated 2026-12-20 09:00 UTC from Open-Meteo.\n\n
- Full forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=bloe
- mendaal
+UID:9387a9d95fa1eba9@surf-windows
+DTSTAMP:20261220T120000Z
+DTSTART:20261221T140000Z
+DTEND:20261221T160000Z
+SUMMARY:🤏 Bloemendaal aan Zee 5/10 · 0.6m 8s NW · 5kn WNW
+DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: medium. 3 wave models 
+ say 0.6 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 15:00       5   0.6m  8.4s  NW   0.6m           5kn (g13) WNW ons
+ hore\nMon 16:00       5   0.6m  8.4s  NW   0.6m           2kn (g9)   S gla
+ ssy\n\nCheck the webcam before you go: https://www.strandweer.nu/livestrea
+ ms/bloemendaal/\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull f
+ orecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=bloemendaa
+ l
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bloemendaal
 LOCATION:Bloemendaal aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Bloemendaal aan Zee 5/10 · 0.5m 8s NNW · 8kn SE
+DESCRIPTION:🤏 Bloemendaal aan Zee 5/10 · 0.6m 8s NW · 5kn WNW
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:96e903e7beab4624@surf-windows
+DTSTAMP:20261220T120000Z
+DTSTART:20261222T100000Z
+DTEND:20261222T160000Z
+SUMMARY:🤏 Bloemendaal aan Zee 5/10 · 0.5m 8s NNW · 7kn SE
+DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: medium. 3 wave models 
+ say 0.4 to 0.8 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nTue 11:00       5   0.5m  7.7s NNW   0.5m           7kn (g15)  SE off
+ shore\nTue 12:00       5   0.5m  7.7s NNW   0.6m           6kn (g14)  SE c
+ ross\nTue 13:00       5   0.5m  7.7s NNW   0.6m           6kn (g12)  SE of
+ fshore\nTue 14:00       5   0.5m  7.7s NNW   0.6m           4kn (g12)  SE 
+ glassy\nTue 15:00       5   0.5m  7.7s NNW   0.5m           3kn (g9)  SE g
+ lassy\nTue 16:00       5   0.5m  7.7s NNW   0.5m           3kn (g6) ESE gl
+ assy\n\nCheck the webcam before you go: https://www.strandweer.nu/livestre
+ ams/bloemendaal/\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull 
+ forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=bloemenda
+ al
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bloemendaal
+LOCATION:Bloemendaal aan Zee
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Bloemendaal aan Zee 5/10 · 0.5m 8s NNW · 7kn SE
 TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT

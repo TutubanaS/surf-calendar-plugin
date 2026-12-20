@@ -9,54 +9,49 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:dcbf7798d8dabca1@surf-windows
-DTSTAMP:20261220T090000Z
+DTSTAMP:20261220T120000Z
 DTSTART:20261221T090000Z
-DTEND:20261221T160000Z
-SUMMARY:🤏 Camperduin 5.6/10 · 0.9m 8s NW · 2kn W
-DESCRIPTION:Best 5.6/10 at 16:00. Forecast confidence: high. 5 wave models 
- say 0.7 to 1.1 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 10:00       5   0.5m  9.8s  NW   0.5m           4kn (g6) WSW glas
- sy\nMon 11:00       5   0.6m  9.1s  NW   0.6m           4kn (g10)   W glas
- sy\nMon 12:00       5   0.7m  8.6s  NW   0.7m           3kn (g8)   W glass
- y\nMon 13:00       5   0.8m  8.2s  NW   0.8m           3kn (g7) WSW glassy
- \nMon 14:00       5   0.8m  8.0s  NW   0.8m           2kn (g7)  SW glassy\
- nMon 15:00       5   0.8m  7.8s  NW   0.8m           1kn (g3) SSW glassy\n
- Mon 16:00     5.6   0.9m  8.4s  NW   0.9m           2kn (g3)   W glassy\n\
- nGenerated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecast: https:/
- /tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
+DTEND:20261221T110000Z
+SUMMARY:🤏 Camperduin 5/10 · 0.6m 9s NW · 7kn WNW
+DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: medium. 5 wave models 
+ say 0.3 to 0.8 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 10:00       5   0.6m  9.1s  NW   0.6m           7kn (g14) WNW ons
+ hore\nMon 11:00       5   0.8m  8.3s  NW   0.7m           8kn (g16) WNW on
+ shore\n\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
 LOCATION:Camperduin
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Camperduin 5.6/10 · 0.9m 8s NW · 2kn W
+DESCRIPTION:🤏 Camperduin 5/10 · 0.6m 9s NW · 7kn WNW
 TRIGGER;VALUE=DATE-TIME:20261221T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ad0ddb1124a34e40@surf-windows
-DTSTAMP:20261220T090000Z
+DTSTAMP:20261220T120000Z
 DTSTART:20261222T080000Z
 DTEND:20261222T160000Z
-SUMMARY:👍 Camperduin 7/10 · 0.8m 8s WNW · 6kn SE
+SUMMARY:👍 Camperduin 7/10 · 0.8m 8s WNW · 8kn SE
 DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low. 5 wave models say
   0.6 to 1.1 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 09:00       7   0.8m  7.6s WNW   0.8m           6kn (g15)  SE offsho
- re\nTue 10:00       7   0.8m  7.7s WNW   0.8m           7kn (g15)  SE offs
- hore\nTue 11:00       7   0.8m  7.7s  NW   0.8m           7kn (g15)  SE of
- fshore\nTue 12:00       7   0.8m  7.7s  NW   0.8m           6kn (g14)  SE 
- offshore\nTue 13:00     5.4   0.8m  7.7s  NW   0.7m           4kn (g12)  S
- E glassy\nTue 14:00       5   0.7m  7.7s  NW   0.7m           3kn (g10) ES
- E glassy\nTue 15:00     5.2   0.7m  7.7s  NW   0.7m           2kn (g6) ENE
-  glassy\nTue 16:00       5   0.7m  7.7s  NW   0.6m           3kn (g5) NNE 
- glassy\n\nGenerated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecast
- : https://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
+ \nTue 09:00       7   0.8m  7.7s WNW   0.8m           8kn (g16)  SE offsho
+ re\nTue 10:00       7   0.8m  7.7s WNW   0.8m           7kn (g16)  SE offs
+ hore\nTue 11:00       7   0.8m  7.7s  NW   0.8m           6kn (g15)  SE of
+ fshore\nTue 12:00       6   0.8m  7.7s  NW   0.8m           6kn (g14) SSE 
+ cross\nTue 13:00       5   0.8m  7.7s  NW   0.8m           5kn (g12) SSE c
+ ross\nTue 14:00       5   0.7m  7.7s  NW   0.7m           2kn (g12) SSE gl
+ assy\nTue 15:00       5   0.7m  7.7s  NW   0.7m           4kn (g8)   E gla
+ ssy\nTue 16:00       5   0.7m  7.7s  NW   0.7m           4kn (g10) ESE gla
+ ssy\n\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ttps://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
 LOCATION:Camperduin
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Camperduin 7/10 · 0.8m 8s WNW · 6kn SE
+DESCRIPTION:👍 Camperduin 7/10 · 0.8m 8s WNW · 8kn SE
 TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT

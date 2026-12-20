@@ -9,52 +9,51 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-d6407bde344cd118@surf-windows
-DTSTAMP:20261220T090000Z
+DTSTAMP:20261220T120000Z
 DTSTART:20261222T070000Z
 DTEND:20261222T110000Z
-SUMMARY:🔥 Bouznika 10/10 · 2.1m 13s NW · 3kn SSE
+SUMMARY:🔥 Bouznika 10/10 · 2.1m 13s NW · 4kn SSE
 DESCRIPTION:Best 10/10 at 07:00. Forecast confidence: medium. 4 wave models
   say 2.1 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  
- wind\nTue 07:00      10   2.1m 13.3s  NW   2.2m           3kn (g6) SSE gla
- ssy\nTue 08:00      10   2.1m 13.2s  NW   2.1m           3kn (g6) SSE glas
- sy\nTue 09:00      10   2.0m 13.2s  NW   2.1m           4kn (g7) SSE glass
- y\nTue 10:00     8.4   2.0m 13.1s  NW   2.0m           4kn (g10) SSW glass
- y\n\nGenerated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecast: htt
- ps://tutubanas.github.io/surf-calendar-plugin/#spot=bouznika
+ wind\nTue 07:00      10   2.1m 13.3s  NW   2.2m           4kn (g7) SSE gla
+ ssy\nTue 08:00      10   2.1m 13.2s  NW   2.1m           4kn (g8) SSE glas
+ sy\nTue 09:00      10   2.0m 13.2s  NW   2.1m           4kn (g8)   S glass
+ y\nTue 10:00     8.4   2.0m 13.1s  NW   2.0m           4kn (g8) SSW glassy
+ \n\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://tutubanas.github.io/surf-calendar-plugin/#spot=bouznika
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bouznika
 LOCATION:Bouznika
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Bouznika 10/10 · 2.1m 13s NW · 3kn SSE
+DESCRIPTION:🔥 Bouznika 10/10 · 2.1m 13s NW · 4kn SSE
 TRIGGER;VALUE=DATE-TIME:20261222T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from8-5b86d5accb7dc8aa@surf-windows
-DTSTAMP:20261220T090000Z
-DTSTART:20261222T150000Z
-DTEND:20261222T180000Z
-SUMMARY:🔥 Bouznika 9/10 · 1.7m 12s NW · 5kn WSW
-DESCRIPTION:Best 9/10 at 17:00. Forecast confidence: medium. 4 wave models 
- say 1.7 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nTue 15:00     8.5   1.8m 12.2s  NW   1.8m           6kn (g13)   W ons
- hore\nTue 16:00     8.5   1.8m 12.1s  NW   1.7m           6kn (g12)   W on
- shore\nTue 17:00       9   1.7m 12.1s  NW   1.7m           5kn (g12) WSW c
- ross\n\nGenerated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecast: 
- https://tutubanas.github.io/surf-calendar-plugin/#spot=bouznika
+UID:from8-68e3ce0f1ab8913d@surf-windows
+DTSTAMP:20261220T120000Z
+DTSTART:20261224T080000Z
+DTEND:20261224T100000Z
+SUMMARY:🔥 Bouznika 8.5/10 · 1.9m 16s NNW · 3kn E
+DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 3 wave models s
+ ay 1.6 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 08:00     8.5   1.9m 15.9s NNW   2.3m           3kn (g6)   E glass
+ y\nThu 09:00     8.5   1.8m 21.8s NNW   2.5m           3kn (g6) ESE glassy
+ \n\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://tutubanas.github.io/surf-calendar-plugin/#spot=bouznika
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bouznika
 LOCATION:Bouznika
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Bouznika 9/10 · 1.7m 12s NW · 5kn WSW
-TRIGGER;VALUE=DATE-TIME:20261222T060000Z
+DESCRIPTION:🔥 Bouznika 8.5/10 · 1.9m 16s NNW · 3kn E
+TRIGGER;VALUE=DATE-TIME:20261224T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-c5adfa22e4d48e11@surf-windows
-DTSTAMP:20261220T090000Z
+DTSTAMP:20261220T120000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T130000Z
 SUMMARY:🔥 Bouznika 10/10 · 2.0m 16s NW · 4kn SSE
@@ -65,7 +64,7 @@ DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 3 wave models sa
  nFri 10:00      10   1.9m 15.4s  NW   2.1m           2kn (g6) SSE glassy\n
  Fri 11:00       9   1.9m 15.3s  NW   2.1m           1kn (g6) NNW glassy\nF
  ri 12:00     8.4   1.9m 15.2s  NW   2.0m           3kn (g6) NNW glassy\n\n
- Generated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ Generated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecast: https://
  tutubanas.github.io/surf-calendar-plugin/#spot=bouznika
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bouznika
 LOCATION:Bouznika
@@ -78,7 +77,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-9abed26590abc25b@surf-windows
-DTSTAMP:20261220T090000Z
+DTSTAMP:20261220T120000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T130000Z
 SUMMARY:🔥 Bouznika 10/10 · 1.3m 13s NW · 5kn SSE
@@ -89,7 +88,7 @@ DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 3 wave models sa
  nSat 10:00     9.5   1.3m 12.9s  NW   1.3m           3kn (g5)   S glassy\n
  Sat 11:00     8.5   1.3m 12.9s  NW   1.3m           2kn (g5)  SW glassy\nS
  at 12:00       8   1.2m 12.8s  NW   1.2m           2kn (g5) WNW glassy\n\n
- Generated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ Generated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecast: https://
  tutubanas.github.io/surf-calendar-plugin/#spot=bouznika
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bouznika
 LOCATION:Bouznika
@@ -102,7 +101,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-d722d0e23993ab9f@surf-windows
-DTSTAMP:20261220T090000Z
+DTSTAMP:20261220T120000Z
 DTSTART:20261227T080000Z
 DTEND:20261227T100000Z
 SUMMARY:🔥 Bouznika 8.5/10 · 1.1m 12s NW · 6kn SSE
@@ -110,7 +109,7 @@ DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 2 wave models s
  ay 1.1 to 1.1 m.\n\nHour (local)  score  at sea           at the beach  wi
  nd\nSun 08:00     8.5   1.1m 12.0s  NW   1.1m           6kn (g9) SSE offsh
  ore\nSun 09:00     8.5   1.1m 12.0s  NW   1.1m           5kn (g9) SSE offs
- hore\n\nGenerated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecast: 
+ hore\n\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecast: 
  https://tutubanas.github.io/surf-calendar-plugin/#spot=bouznika
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bouznika
 LOCATION:Bouznika
@@ -118,6 +117,29 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Bouznika 8.5/10 · 1.1m 12s NW · 6kn SSE
+TRIGGER;VALUE=DATE-TIME:20261227T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-45a3f47745766c5c@surf-windows
+DTSTAMP:20261220T120000Z
+DTSTART:20261227T110000Z
+DTEND:20261227T150000Z
+SUMMARY:🔥 Bouznika 8.5/10 · 1.2m 12s NW · 4kn SW
+DESCRIPTION:Best 8.5/10 at 11:00. Forecast confidence: low. 2 wave models s
+ ay 1.2 to 1.2 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSun 11:00     8.5   1.2m 12.0s  NW   1.2m           4kn (g11)  SW glas
+ sy\nSun 12:00     8.5   1.2m 12.1s  NW   1.3m           4kn (g12)  SW glas
+ sy\nSun 13:00     8.5   1.2m 12.2s  NW   1.3m           4kn (g12) WSW glas
+ sy\nSun 14:00     8.1   1.3m 15.4s  NW   1.4m           3kn (g13) WSW glas
+ sy\n\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ tps://tutubanas.github.io/surf-calendar-plugin/#spot=bouznika
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bouznika
+LOCATION:Bouznika
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Bouznika 8.5/10 · 1.2m 12s NW · 4kn SW
 TRIGGER;VALUE=DATE-TIME:20261227T060000Z
 END:VALARM
 END:VEVENT

@@ -7,26 +7,4 @@ X-WR-CALNAME:Surf: Egmond aan Zee (6/10 and up)
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:from6-c234c6fd3492b581@surf-windows
-DTSTAMP:20261220T090000Z
-DTSTART:20261221T140000Z
-DTEND:20261221T160000Z
-SUMMARY:🤏 Egmond aan Zee 6/10 · 0.7m 8s NW · 5kn WNW
-DESCRIPTION:Best 6/10 at 15:00. Forecast confidence: high. 4 wave models sa
- y 0.6 to 0.8 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nMon 15:00       6   0.7m  8.1s  NW   0.7m           5kn (g10) WNW onsho
- re\nMon 16:00       6   0.8m  8.0s  NW   0.8m           4kn (g9) WNW glass
- y\n\nCheck the webcam before you go: https://www.strandweer.nu/livestreams
- /egmond-aan-zee/\nGenerated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull 
- forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=egmond
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=egmond
-LOCATION:Egmond aan Zee
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Egmond aan Zee 6/10 · 0.7m 8s NW · 5kn WNW
-TRIGGER;VALUE=DATE-TIME:20261221T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

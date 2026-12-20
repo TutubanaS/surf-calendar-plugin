@@ -9,16 +9,16 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-8f7fa7eb7d4cd60b@surf-windows
-DTSTAMP:20261220T090000Z
+DTSTAMP:20261220T120000Z
 DTSTART:20261222T080000Z
 DTEND:20261222T100000Z
 SUMMARY:👍 Coxos 6.5/10 · 2.5m 12s NW · 11kn NW
 DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: medium. 5 wave model
  s say 2.4 to 2.8 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nTue 08:00     6.5   2.5m 11.5s  NW   2.3m          11kn (g25)  NW o
- nshore\nTue 09:00     6.5   2.6m 11.3s  NW   2.3m          10kn (g21) NNW 
+  wind\nTue 08:00     6.5   2.5m 11.5s  NW   2.3m          11kn (g21)  NW o
+ nshore\nTue 09:00     6.5   2.6m 11.3s  NW   2.3m           8kn (g21) NNW 
  onshore\n\nNotes: Powerful right point for experienced surfers.\nGenerated
-  2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas
+  2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas
  .github.io/surf-calendar-plugin/#spot=coxos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=coxos
 LOCATION:Coxos
@@ -30,54 +30,77 @@ TRIGGER;VALUE=DATE-TIME:20261222T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-b52ffdb778e816a4@surf-windows
-DTSTAMP:20261220T090000Z
-DTSTART:20261223T080000Z
-DTEND:20261223T110000Z
-SUMMARY:🔥 Coxos 8/10 · 2.6m 12s NNW · 5kn NNE
-DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: medium. 4 wave models 
- say 2.3 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nWed 08:00       8   2.6m 12.2s NNW   2.2m           5kn (g12) NNE cro
- ss\nWed 09:00       8   2.6m 12.1s NNW   2.2m           6kn (g12) NNE cros
- s\nWed 10:00       8   2.5m 12.0s NNW   2.1m           7kn (g18) NNE cross
- \n\nNotes: Powerful right point for experienced surfers.\nGenerated 2026-1
- 2-20 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github
- .io/surf-calendar-plugin/#spot=coxos
+UID:from6-958e890acd8d82d0@surf-windows
+DTSTAMP:20261220T120000Z
+DTSTART:20261222T160000Z
+DTEND:20261222T180000Z
+SUMMARY:🤏 Coxos 6/10 · 2.4m 11s NW · 11kn NNW
+DESCRIPTION:Best 6/10 at 16:00. Forecast confidence: medium. 5 wave models 
+ say 2.3 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nTue 16:00       6   2.4m 11.0s  NW   2.1m          11kn (g23) NNW ons
+ hore\nTue 17:00       6   2.4m 11.0s  NW   2.0m          11kn (g22) NNW on
+ shore\n\nNotes: Powerful right point for experienced surfers.\nGenerated 2
+ 026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.g
+ ithub.io/surf-calendar-plugin/#spot=coxos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=coxos
 LOCATION:Coxos
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Coxos 8/10 · 2.6m 12s NNW · 5kn NNE
+DESCRIPTION:🤏 Coxos 6/10 · 2.4m 11s NW · 11kn NNW
+TRIGGER;VALUE=DATE-TIME:20261222T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-b52ffdb778e816a4@surf-windows
+DTSTAMP:20261220T120000Z
+DTSTART:20261223T080000Z
+DTEND:20261223T110000Z
+SUMMARY:🔥 Coxos 8/10 · 2.6m 12s NNW · 4kn NNE
+DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: medium. 4 wave models 
+ say 2.3 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nWed 08:00       8   2.6m 12.2s NNW   2.2m           4kn (g12) NNE gla
+ ssy\nWed 09:00       8   2.6m 12.1s NNW   2.2m           5kn (g11) NNE cro
+ ss\nWed 10:00       8   2.5m 12.0s NNW   2.1m           6kn (g13) NNE cros
+ s\n\nNotes: Powerful right point for experienced surfers.\nGenerated 2026-
+ 12-20 12:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.githu
+ b.io/surf-calendar-plugin/#spot=coxos
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=coxos
+LOCATION:Coxos
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Coxos 8/10 · 2.6m 12s NNW · 4kn NNE
 TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-663eeaa0d1e3afbd@surf-windows
-DTSTAMP:20261220T090000Z
-DTSTART:20261223T150000Z
+UID:from6-bfd4abedb489529d@surf-windows
+DTSTAMP:20261220T120000Z
+DTSTART:20261223T140000Z
 DTEND:20261223T180000Z
-SUMMARY:👍 Coxos 7.5/10 · 2.2m 11s NNW · 6kn NNE
+SUMMARY:👍 Coxos 7.5/10 · 2.2m 11s NNW · 5kn NNE
 DESCRIPTION:Best 7.5/10 at 16:00. Forecast confidence: low. 4 wave models s
  ay 1.9 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 15:00     6.5   2.3m 11.6s NNW   1.9m           7kn (g16) NNE cros
- s\nWed 16:00     7.5   2.2m 11.5s NNW   1.9m           6kn (g7) NNE cross\
- nWed 17:00     7.5   2.1m 11.4s NNW   1.8m           4kn (g7) NNE glassy\n
- \nNotes: Powerful right point for experienced surfers.\nGenerated 2026-12-
- 20 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.i
- o/surf-calendar-plugin/#spot=coxos
+ nd\nWed 14:00       6   2.3m 11.6s NNW   1.9m           8kn (g14) NNE cros
+ s\nWed 15:00     6.5   2.3m 11.6s NNW   1.9m           6kn (g14) NNE cross
+ \nWed 16:00     7.5   2.2m 11.5s NNW   1.9m           5kn (g9) NNE cross\n
+ Wed 17:00     7.5   2.1m 11.4s NNW   1.8m           4kn (g9)  NE glassy\n\
+ nNotes: Powerful right point for experienced surfers.\nGenerated 2026-12-2
+ 0 12:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io
+ /surf-calendar-plugin/#spot=coxos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=coxos
 LOCATION:Coxos
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Coxos 7.5/10 · 2.2m 11s NNW · 6kn NNE
+DESCRIPTION:👍 Coxos 7.5/10 · 2.2m 11s NNW · 5kn NNE
 TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-49287378a64d3fab@surf-windows
-DTSTAMP:20261220T090000Z
+DTSTAMP:20261220T120000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T180000Z
 SUMMARY:🔥 Coxos 10/10 · 2.1m 15s WNW · 5kn ESE
@@ -94,7 +117,7 @@ DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
  g13)   E offshore\nFri 16:00     8.5   1.8m 13.9s WNW   1.9m           5kn
   (g7)   E offshore\nFri 17:00     9.4   1.8m 13.8s WNW   1.9m           4k
  n (g7)   E glassy\n\nNotes: Powerful right point for experienced surfers.\
- nGenerated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecast: https:/
  /tutubanas.github.io/surf-calendar-plugin/#spot=coxos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=coxos
 LOCATION:Coxos
@@ -107,7 +130,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-47fea3881366727a@surf-windows
-DTSTAMP:20261220T090000Z
+DTSTAMP:20261220T120000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T180000Z
 SUMMARY:🔥 Coxos 9.5/10 · 1.6m 12s WNW · 3kn ESE
@@ -123,7 +146,7 @@ DESCRIPTION:Best 9.5/10 at 10:00. Forecast confidence: low. 4 wave models s
   15:00       6   1.5m 12.1s WNW   1.5m           3kn (g6) NNW glassy\nSat 
  16:00       6   1.6m 12.1s WNW   1.5m           3kn (g3) NNW glassy\nSat 1
  7:00     6.2   1.6m 12.1s WNW   1.5m           2kn (g3) NNW glassy\n\nNote
- s: Powerful right point for experienced surfers.\nGenerated 2026-12-20 09:
+ s: Powerful right point for experienced surfers.\nGenerated 2026-12-20 12:
  00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf
  -calendar-plugin/#spot=coxos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=coxos
@@ -137,7 +160,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-1a154b4a6932a510@surf-windows
-DTSTAMP:20261220T090000Z
+DTSTAMP:20261220T120000Z
 DTSTART:20261227T080000Z
 DTEND:20261227T150000Z
 SUMMARY:🔥 Coxos 8.5/10 · 2.3m 14s NW · 4kn N
@@ -151,7 +174,7 @@ DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 3 wave models s
  re\nSun 13:00       6   2.6m 16.2s  NW   2.6m           9kn (g18)  NE cros
  s\nSun 14:00       6   2.6m 16.1s  NW   2.7m           9kn (g18)  NE cross
  \n\nNotes: Powerful right point for experienced surfers.\nGenerated 2026-1
- 2-20 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github
+ 2-20 12:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github
  .io/surf-calendar-plugin/#spot=coxos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=coxos
 LOCATION:Coxos
