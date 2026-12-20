@@ -7,4 +7,25 @@ X-WR-CALNAME:Surf: Neeltje Jans
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:ab7de63f3cddd1b7@surf-windows
+DTSTAMP:20261220T090000Z
+DTSTART:20261221T140000Z
+DTEND:20261221T160000Z
+SUMMARY:🤏 Neeltje Jans 5/10 · 0.7m 8s NW · 6kn SSW
+DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: medium. 5 wave models 
+ say 0.5 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 15:00       5   0.7m  8.3s  NW   0.5m           6kn (g11) SSW cro
+ ss\nMon 16:00       5   0.8m  7.7s  NW   0.6m           6kn (g9) SSW cross
+ \n\nGenerated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://tutubanas.github.io/surf-calendar-plugin/#spot=neeltje-jans
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=neeltje-jans
+LOCATION:Neeltje Jans
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Neeltje Jans 5/10 · 0.7m 8s NW · 6kn SSW
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

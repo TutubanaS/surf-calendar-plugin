@@ -9,43 +9,46 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:c68415c38cf0dbeb@surf-windows
-DTSTAMP:20261220T040000Z
+DTSTAMP:20261220T090000Z
 DTSTART:20261221T130000Z
-DTEND:20261221T150000Z
-SUMMARY:🤏 Langevelderslag 5/10 · 0.5m 8s NW · 7kn SW
+DTEND:20261221T160000Z
+SUMMARY:🤏 Langevelderslag 5/10 · 0.5m 8s NW · 9kn W
 DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: medium. 3 wave models 
  say 0.4 to 0.9 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 14:00       5   0.5m  8.4s  NW   0.5m           7kn (g12)  SW cro
- ss\nMon 15:00       5   0.6m  8.4s  NW   0.6m           9kn (g16) SSW cros
- s\n\nGenerated 2026-12-20 04:00 UTC from Open-Meteo.\n\nFull forecast: htt
- ps://tutubanas.github.io/surf-calendar-plugin/#spot=langevelderslag
+ ind\nMon 14:00       5   0.5m  8.4s  NW   0.5m           9kn (g16)   W ons
+ hore\nMon 15:00       5   0.6m  8.4s  NW   0.6m           7kn (g16)   W on
+ shore\nMon 16:00       5   0.7m  8.4s  NW   0.7m           2kn (g11)   W g
+ lassy\n\nGenerated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://tutubanas.github.io/surf-calendar-plugin/#spot=langevelderslag
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=langevelderslag
 LOCATION:Langevelderslag
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Langevelderslag 5/10 · 0.5m 8s NW · 7kn SW
+DESCRIPTION:🤏 Langevelderslag 5/10 · 0.5m 8s NW · 9kn W
 TRIGGER;VALUE=DATE-TIME:20261221T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:b9cc21b246308d0f@surf-windows
-DTSTAMP:20261220T040000Z
-DTSTART:20261224T140000Z
+UID:30e3e870ce1a800d@surf-windows
+DTSTAMP:20261220T090000Z
+DTSTART:20261224T120000Z
 DTEND:20261224T160000Z
-SUMMARY:🤏 Langevelderslag 5/10 · 1.4m 6s W · 12kn WNW
-DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: low. 2 wave models say
-  1.1 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 15:00       5   1.4m  6.2s   W   1.3m          12kn (g29) WNW onshor
- e\nThu 16:00       5   1.4m  6.2s   W   1.2m          11kn (g28) WNW onsho
- re\n\nGenerated 2026-12-20 04:00 UTC from Open-Meteo.\n\nFull forecast: ht
- tps://tutubanas.github.io/surf-calendar-plugin/#spot=langevelderslag
+SUMMARY:🤏 Langevelderslag 5/10 · 1.6m 6s W · 12kn WNW
+DESCRIPTION:Best 5/10 at 13:00. Forecast confidence: low. 2 wave models say
+  1.2 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nThu 13:00       5   1.6m  6.3s   W   1.4m          12kn (g29) WNW onshor
+ e\nThu 14:00       5   1.5m  6.3s   W   1.3m          11kn (g28) WNW onsho
+ re\nThu 15:00       5   1.4m  6.2s   W   1.3m          11kn (g27) WNW onsh
+ ore\nThu 16:00       5   1.4m  6.2s   W   1.2m          11kn (g26) WNW ons
+ hore\n\nGenerated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://tutubanas.github.io/surf-calendar-plugin/#spot=langevelderslag
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=langevelderslag
 LOCATION:Langevelderslag
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Langevelderslag 5/10 · 1.4m 6s W · 12kn WNW
+DESCRIPTION:🤏 Langevelderslag 5/10 · 1.6m 6s W · 12kn WNW
 TRIGGER;VALUE=DATE-TIME:20261224T050000Z
 END:VALARM
 END:VEVENT

@@ -9,24 +9,46 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:d9f404b52555bc53@surf-windows
-DTSTAMP:20261220T040000Z
+DTSTAMP:20261220T090000Z
 DTSTART:20261221T140000Z
 DTEND:20261221T160000Z
-SUMMARY:🤏 Kijkduin 5.5/10 · 0.7m 8s NW · 8kn SW
-DESCRIPTION:Best 5.5/10 at 16:00. Forecast confidence: medium. 5 wave model
+SUMMARY:👍 Kijkduin 6.5/10 · 0.7m 8s NW · 5kn WSW
+DESCRIPTION:Best 6.5/10 at 16:00. Forecast confidence: medium. 5 wave model
  s say 0.6 to 1.0 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nMon 15:00       5   0.7m  7.7s  NW   0.7m           8kn (g15) SSW c
- ross\nMon 16:00     5.5   0.7m  8.4s  NW   0.7m           8kn (g13)  SW cr
- oss\n\nCheck the webcam before you go: https://www.strandweer.nu/livestrea
- ms/kijkduin/\nGenerated 2026-12-20 04:00 UTC from Open-Meteo.\n\nFull fore
- cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=kijkduin
+  wind\nMon 15:00       5   0.7m  7.7s  NW   0.7m           4kn (g11)   W g
+ lassy\nMon 16:00     6.5   0.7m  8.4s  NW   0.7m           5kn (g11) WSW o
+ nshore\n\nCheck the webcam before you go: https://www.strandweer.nu/livest
+ reams/kijkduin/\nGenerated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull f
+ orecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=kijkduin
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kijkduin
 LOCATION:Kijkduin
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Kijkduin 5.5/10 · 0.7m 8s NW · 8kn SW
+DESCRIPTION:👍 Kijkduin 6.5/10 · 0.7m 8s NW · 5kn WSW
 TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:502d4d939599a36a@surf-windows
+DTSTAMP:20261220T090000Z
+DTSTART:20261224T100000Z
+DTEND:20261224T120000Z
+SUMMARY:🤏 Kijkduin 5/10 · 1.5m 6s WNW · 10kn WNW
+DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: low. 4 wave models say
+  1.4 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nThu 11:00       5   1.5m  6.1s WNW   1.3m          10kn (g24) WNW onshor
+ e\nThu 12:00       5   1.5m  6.2s WNW   1.2m          10kn (g23) WNW onsho
+ re\n\nCheck the webcam before you go: https://www.strandweer.nu/livestream
+ s/kijkduin/\nGenerated 2026-12-20 09:00 UTC from Open-Meteo.\n\nFull forec
+ ast: https://tutubanas.github.io/surf-calendar-plugin/#spot=kijkduin
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kijkduin
+LOCATION:Kijkduin
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Kijkduin 5/10 · 1.5m 6s WNW · 10kn WNW
+TRIGGER;VALUE=DATE-TIME:20261224T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
