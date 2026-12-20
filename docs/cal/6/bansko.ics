@@ -7,28 +7,4 @@ X-WR-CALNAME:Ski: Bansko (6/10 and up)
 X-WR-TIMEZONE:Europe/Sofia
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:from6-b5b86859d9c25490@surf-windows
-DTSTAMP:20261220T150000Z
-DTSTART:20261222T070000Z
-DTEND:20261222T090000Z
-SUMMARY:👍 Bansko 6.5/10 · 21 cm new snow · snowing · 0°C
-DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nTue 09:00     6.5     21 
- cm   snowing          0°C   14 km/h (g49)\nTue 10:00     6.5     21 cm   
- snowing          0°C   13 km/h (g50)\n\nWeather at 2020 m. Snow depth and
-  new snow are the weather model's numbers\, not the resort's own snow repo
- rt.\nNotes: Bulgaria's biggest: 1\,500 m of vertical\, but one gondola fro
- m town and a queue for it.\nGenerated 2026-12-20 15:00 UTC from Open-Meteo
- .\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot
- =bansko
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bansko
-LOCATION:Bansko
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Bansko 6.5/10 · 21 cm new snow · snowing · 0°C
-TRIGGER;VALUE=DATE-TIME:20261222T040000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

@@ -8,26 +8,75 @@ X-WR-TIMEZONE:Europe/Vienna
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:1c4900c0a8a862da@surf-windows
-DTSTAMP:20261220T150000Z
-DTSTART:20261225T080000Z
-DTEND:20261225T100000Z
-SUMMARY:🤏 Kitzbühel 5/10 · 12 cm new snow · snowing · -0°C
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nFri 09:00       5     12 cm   
- snowing         -0°C    7 km/h (g52)\nFri 10:00       5     14 cm   snowi
- ng          0°C    7 km/h (g52)\n\nWeather at 1600 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Low for its fame: snow can be thin.\nGenerated 2026-12-20 15:00 UTC
-  from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calen
- dar-plugin/#spot=kitzbuehel
+UID:7fbdebfa7da1ee2f@surf-windows
+DTSTAMP:20261220T170000Z
+DTSTART:20261223T090000Z
+DTEND:20261223T110000Z
+SUMMARY:🤏 Kitzbühel 5/10 · 16 cm of snow · sunny · -5°C
+DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nWed 10:00       5      0 cm
+    sunny           -5°C    2 km/h (g13)\nWed 11:00       5      0 cm   su
+ nny           -4°C    3 km/h (g18)\n\nWeather at 1600 m. Snow depth and n
+ ew snow are the weather model's numbers\, not the resort's own snow report
+ .\nNotes: Low for its fame: snow can be thin.\nGenerated 2026-12-20 17:00 
+ UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-ca
+ lendar-plugin/#spot=kitzbuehel
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kitzbuehel
 LOCATION:Kitzbühel
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Kitzbühel 5/10 · 12 cm new snow · snowing · -0°C
+DESCRIPTION:🤏 Kitzbühel 5/10 · 16 cm of snow · sunny · -5°C
+TRIGGER;VALUE=DATE-TIME:20261223T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:1c4900c0a8a862da@surf-windows
+DTSTAMP:20261220T170000Z
+DTSTART:20261225T080000Z
+DTEND:20261225T110000Z
+SUMMARY:👍 Kitzbühel 7/10 · 36 cm new snow · snowing · -0°C
+DESCRIPTION:Best 7/10 at 10:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nFri 09:00     6.5     32 cm   
+ snowing         -0°C    8 km/h (g60)\nFri 10:00       7     36 cm   snowi
+ ng         -0°C    8 km/h (g60)\nFri 11:00       7     39 cm   snowing   
+        0°C    8 km/h (g59)\n\nWeather at 1600 m. Snow depth and new snow 
+ are the weather model's numbers\, not the resort's own snow report.\nNotes
+ : Low for its fame: snow can be thin.\nGenerated 2026-12-20 17:00 UTC from
+  Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-p
+ lugin/#spot=kitzbuehel
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kitzbuehel
+LOCATION:Kitzbühel
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Kitzbühel 7/10 · 36 cm new snow · snowing · -0°C
 TRIGGER;VALUE=DATE-TIME:20261225T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:759128320861da3e@surf-windows
+DTSTAMP:20261220T170000Z
+DTSTART:20261226T080000Z
+DTEND:20261226T120000Z
+SUMMARY:🤏 Kitzbühel 5.5/10 · 13 cm new snow · cloudy · 3°C
+DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nSat 09:00     5.5     13 cm 
+   cloudy           3°C    4 km/h (g27)\nSat 10:00     5.5      9 cm   par
+ tly sunny     3°C    5 km/h (g27)\nSat 11:00       5      6 cm   partly s
+ unny     4°C    5 km/h (g25)\nSat 12:00       5      2 cm   sunny        
+     5°C    4 km/h (g25)\n\nWeather at 1600 m. Snow depth and new snow are
+  the weather model's numbers\, not the resort's own snow report.\nNotes: L
+ ow for its fame: snow can be thin.\nGenerated 2026-12-20 17:00 UTC from Op
+ en-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plug
+ in/#spot=kitzbuehel
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kitzbuehel
+LOCATION:Kitzbühel
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Kitzbühel 5.5/10 · 13 cm new snow · cloudy · 3°C
+TRIGGER;VALUE=DATE-TIME:20261226T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
