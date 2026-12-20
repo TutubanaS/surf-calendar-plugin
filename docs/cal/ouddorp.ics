@@ -7,4 +7,27 @@ X-WR-CALNAME:Surf: Ouddorp
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:f5c208169deb0ebf@surf-windows
+DTSTAMP:20261220T210000Z
+DTSTART:20261221T140000Z
+DTEND:20261221T160000Z
+SUMMARY:🤏 Ouddorp 5.5/10 · 0.8m 7s NW · 5kn SW
+DESCRIPTION:Best 5.5/10 at 15:00. Forecast confidence: medium. 5 wave model
+ s say 0.5 to 0.9 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nMon 15:00     5.5   0.8m  7.2s  NW   0.7m           5kn (g8)  SW cr
+ oss\nMon 16:00       5   0.8m  7.5s  NW   0.7m           4kn (g8)   S glas
+ sy\n\nCheck the webcam before you go: https://www.natural-high.nl/webcam-b
+ rouwersdam/#webcamouddorpduin\nGenerated 2026-12-20 21:00 UTC from Open-Me
+ teo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#s
+ pot=ouddorp
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ouddorp
+LOCATION:Ouddorp
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Ouddorp 5.5/10 · 0.8m 7s NW · 5kn SW
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR
