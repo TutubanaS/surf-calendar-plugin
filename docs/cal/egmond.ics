@@ -8,75 +8,52 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:34a00b88bc1d2c47@surf-windows
-DTSTAMP:20261220T030000Z
-DTSTART:20261221T120000Z
+UID:c234c6fd3492b581@surf-windows
+DTSTAMP:20261220T040000Z
+DTSTART:20261221T140000Z
 DTEND:20261221T160000Z
-SUMMARY:🤏 Egmond aan Zee 5.5/10 · 1.1m 7s NW · 4kn WNW
-DESCRIPTION:Best 5.5/10 at 13:00. Forecast confidence: medium. 4 wave model
- s say 0.7 to 1.4 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nMon 13:00     5.5   1.1m  7.0s  NW   1.0m           4kn (g11) WNW g
- lassy\nMon 14:00       5   1.1m  6.9s  NW   1.0m           2kn (g7)  SW gl
- assy\nMon 15:00       5   1.0m  6.9s  NW   0.9m           3kn (g5) SSW gla
- ssy\nMon 16:00       5   1.0m  7.0s  NW   0.9m           3kn (g6)   S glas
- sy\n\nCheck the webcam before you go: https://www.strandweer.nu/livestream
- s/egmond-aan-zee/\nGenerated 2026-12-20 03:00 UTC from Open-Meteo.\n\nFull
-  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=egmond
+SUMMARY:🤏 Egmond aan Zee 5/10 · 0.7m 8s NW · 8kn SSW
+DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: high. 4 wave models sa
+ y 0.6 to 0.8 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nMon 15:00       5   0.7m  8.1s  NW   0.7m           8kn (g14) SSW onsho
+ re\nMon 16:00       5   0.8m  8.0s  NW   0.8m           9kn (g16) SSW cros
+ s\n\nCheck the webcam before you go: https://www.strandweer.nu/livestreams
+ /egmond-aan-zee/\nGenerated 2026-12-20 04:00 UTC from Open-Meteo.\n\nFull 
+ forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=egmond
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=egmond
 LOCATION:Egmond aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Egmond aan Zee 5.5/10 · 1.1m 7s NW · 4kn WNW
+DESCRIPTION:🤏 Egmond aan Zee 5/10 · 0.7m 8s NW · 8kn SSW
 TRIGGER;VALUE=DATE-TIME:20261221T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:909f0b998b6759f1@surf-windows
-DTSTAMP:20261220T030000Z
+DTSTAMP:20261220T040000Z
 DTSTART:20261222T080000Z
-DTEND:20261222T100000Z
-SUMMARY:🤏 Egmond aan Zee 5/10 · 0.7m 8s W · 9kn SE
+DTEND:20261222T150000Z
+SUMMARY:🤏 Egmond aan Zee 5/10 · 0.7m 8s WNW · 9kn SE
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium. 4 wave models 
  say 0.5 to 0.9 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nTue 09:00       5   0.7m  8.1s   W   0.6m           9kn (g16)  SE off
- shore\nTue 10:00       5   0.7m  8.4s   W   0.6m           9kn (g16)  SE o
- ffshore\n\nCheck the webcam before you go: https://www.strandweer.nu/lives
- treams/egmond-aan-zee/\nGenerated 2026-12-20 03:00 UTC from Open-Meteo.\n\
- nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=egm
- ond
+ ind\nTue 09:00       5   0.7m  7.6s WNW   0.5m           9kn (g16)  SE off
+ shore\nTue 10:00       5   0.6m  7.7s WNW   0.5m           9kn (g16)  SE o
+ ffshore\nTue 11:00       5   0.6m  7.7s WNW   0.5m          10kn (g18)  SE
+  offshore\nTue 12:00       5   0.6m  7.7s  NW   0.5m           9kn (g18)  
+ SE offshore\nTue 13:00       5   0.6m  7.7s  NW   0.5m           7kn (g16)
+   SE cross\nTue 14:00       5   0.5m  7.8s  NW   0.5m           7kn (g14) 
+  SE offshore\nTue 15:00       5   0.5m  7.8s  NW   0.5m           5kn (g14
+ )  SE offshore\n\nCheck the webcam before you go: https://www.strandweer.n
+ u/livestreams/egmond-aan-zee/\nGenerated 2026-12-20 04:00 UTC from Open-Me
+ teo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#s
+ pot=egmond
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=egmond
 LOCATION:Egmond aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Egmond aan Zee 5/10 · 0.7m 8s W · 9kn SE
-TRIGGER;VALUE=DATE-TIME:20261222T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:06c91b2122dc9ba0@surf-windows
-DTSTAMP:20261220T030000Z
-DTSTART:20261222T110000Z
-DTEND:20261222T160000Z
-SUMMARY:🤏 Egmond aan Zee 5/10 · 0.7m 8s WNW · 7kn SE
-DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: medium. 4 wave models 
- say 0.5 to 0.8 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nTue 12:00       5   0.7m  7.7s WNW   0.6m           7kn (g17)  SE off
- shore\nTue 13:00       5   0.7m  7.2s WNW   0.6m           7kn (g15)  SE c
- ross\nTue 14:00       5   0.6m  7.0s WNW   0.6m           8kn (g16)  SE cr
- oss\nTue 15:00       5   0.6m  6.8s WNW   0.5m           5kn (g15)  SE off
- shore\nTue 16:00       5   0.6m  6.8s WNW   0.5m           4kn (g10)  SE g
- lassy\n\nCheck the webcam before you go: https://www.strandweer.nu/livestr
- eams/egmond-aan-zee/\nGenerated 2026-12-20 03:00 UTC from Open-Meteo.\n\nF
- ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=egmon
- d
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=egmond
-LOCATION:Egmond aan Zee
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Egmond aan Zee 5/10 · 0.7m 8s WNW · 7kn SE
+DESCRIPTION:🤏 Egmond aan Zee 5/10 · 0.7m 8s WNW · 9kn SE
 TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT

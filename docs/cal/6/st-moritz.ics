@@ -8,48 +8,73 @@ X-WR-TIMEZONE:Europe/Zurich
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-2b46e779db2d3f9e@surf-windows
-DTSTAMP:20261220T030000Z
-DTSTART:20261220T130000Z
-DTEND:20261220T150000Z
-SUMMARY:👍 St. Moritz 7.2/10 · 41 cm new snow · snowing · -4°C
-DESCRIPTION:Best 7.2/10 at 14:00. Forecast confidence: high.\n\nHour (local
- )  score  new snow  sky           temp   wind\nSun 14:00     7.2     41 cm
-    snowing         -4°C   28 km/h (g65)\nSun 15:00     7.2     41 cm   sn
- owing         -5°C   22 km/h (g42)\n\nWeather at 2650 m. Snow depth and n
- ew snow are the weather model's numbers\, not the resort's own snow report
- .\nNotes: Sunny\, dry and cold Engadin.\nGenerated 2026-12-20 03:00 UTC fr
- om Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar
- -plugin/#spot=st-moritz
+UID:from6-fbc2f774a28a57e5@surf-windows
+DTSTAMP:20261220T040000Z
+DTSTART:20261220T100000Z
+DTEND:20261220T130000Z
+SUMMARY:👍 St. Moritz 7.2/10 · 38 cm new snow · snowing · -3°C
+DESCRIPTION:Best 7.2/10 at 11:00. Forecast confidence: high.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nSun 11:00     7.2     38 cm
+    snowing         -3°C   24 km/h (g54)\nSun 12:00     7.2     41 cm   sn
+ owing         -3°C   29 km/h (g45)\nSun 13:00     7.2     42 cm   snowing
+          -4°C   28 km/h (g57)\n\nWeather at 2650 m. Snow depth and new sn
+ ow are the weather model's numbers\, not the resort's own snow report.\nNo
+ tes: Sunny\, dry and cold Engadin.\nGenerated 2026-12-20 04:00 UTC from Op
+ en-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plug
+ in/#spot=st-moritz
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=st-moritz
 LOCATION:St. Moritz
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 St. Moritz 7.2/10 · 41 cm new snow · snowing · -4°C
+DESCRIPTION:👍 St. Moritz 7.2/10 · 38 cm new snow · snowing · -3°C
 TRIGGER;VALUE=DATE-TIME:20261220T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-3d033e2552508ec7@surf-windows
-DTSTAMP:20261220T030000Z
-DTSTART:20261224T130000Z
-DTEND:20261224T150000Z
-SUMMARY:🤏 St. Moritz 6/10 · 83 cm of snow · sunny · -4°C
-DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nThu 14:00       6      1 cm   
- sunny           -4°C   10 km/h (g37)\nThu 15:00       6      1 cm   sunny
-            -4°C   10 km/h (g37)\n\nWeather at 2650 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Sunny\, dry and cold Engadin.\nGenerated 2026-12-20 03:00 UTC from 
- Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-pl
- ugin/#spot=st-moritz
+UID:from6-baccc9aad98d1dcc@surf-windows
+DTSTAMP:20261220T040000Z
+DTSTART:20261221T080000Z
+DTEND:20261221T110000Z
+SUMMARY:👍 St. Moritz 6.5/10 · 18 cm new snow · snowing · -9°C
+DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: high.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nMon 09:00     6.5     18 cm
+    snowing         -9°C   14 km/h (g31)\nMon 10:00     6.5     15 cm   sn
+ owing         -9°C   14 km/h (g30)\nMon 11:00     6.5     12 cm   snowing
+          -9°C   14 km/h (g30)\n\nWeather at 2650 m. Snow depth and new sn
+ ow are the weather model's numbers\, not the resort's own snow report.\nNo
+ tes: Sunny\, dry and cold Engadin.\nGenerated 2026-12-20 04:00 UTC from Op
+ en-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plug
+ in/#spot=st-moritz
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=st-moritz
 LOCATION:St. Moritz
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 St. Moritz 6/10 · 83 cm of snow · sunny · -4°C
+DESCRIPTION:👍 St. Moritz 6.5/10 · 18 cm new snow · snowing · -9°C
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-3d033e2552508ec7@surf-windows
+DTSTAMP:20261220T040000Z
+DTSTART:20261224T130000Z
+DTEND:20261224T150000Z
+SUMMARY:👍 St. Moritz 6.8/10 · 5 cm new snow · sunny · -3°C
+DESCRIPTION:Best 6.8/10 at 14:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nThu 14:00     6.8      5 cm 
+   sunny           -3°C   18 km/h (g46)\nThu 15:00     6.8      5 cm   sun
+ ny           -4°C   18 km/h (g46)\n\nWeather at 2650 m. Snow depth and ne
+ w snow are the weather model's numbers\, not the resort's own snow report.
+ \nNotes: Sunny\, dry and cold Engadin.\nGenerated 2026-12-20 04:00 UTC fro
+ m Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-
+ plugin/#spot=st-moritz
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=st-moritz
+LOCATION:St. Moritz
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 St. Moritz 6.8/10 · 5 cm new snow · sunny · -3°C
 TRIGGER;VALUE=DATE-TIME:20261224T050000Z
 END:VALARM
 END:VEVENT

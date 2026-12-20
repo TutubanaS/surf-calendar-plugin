@@ -8,25 +8,31 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-a771a26a33e3bc6f@surf-windows
-DTSTAMP:20261220T030000Z
-DTSTART:20261221T140000Z
-DTEND:20261221T160000Z
-SUMMARY:🤏 Petten 6/10 · 1.2m 7s NW · 2kn SSW
-DESCRIPTION:Best 6/10 at 15:00. Forecast confidence: high. 5 wave models sa
- y 0.9 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nMon 15:00       6   1.2m  7.0s  NW   1.1m           2kn (g6) SSW glassy
- \nMon 16:00       6   1.1m  7.0s  NW   1.1m           3kn (g5) SSW glassy\
- n\nCheck the webcam before you go: https://www.strandweer.nu/livestreams/p
- etten/\nGenerated 2026-12-20 03:00 UTC from Open-Meteo.\n\nFull forecast: 
- https://tutubanas.github.io/surf-calendar-plugin/#spot=petten
+UID:from6-2992276815e5d4f1@surf-windows
+DTSTAMP:20261220T040000Z
+DTSTART:20261222T080000Z
+DTEND:20261222T150000Z
+SUMMARY:👍 Petten 6.5/10 · 0.8m 7s WNW · 9kn SE
+DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low. 5 wave models s
+ ay 0.6 to 1.1 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 09:00     6.5   0.8m  7.3s WNW   0.8m           9kn (g16)  SE offs
+ hore\nTue 10:00     6.5   0.8m  7.7s WNW   0.8m           9kn (g14)  SE of
+ fshore\nTue 11:00     6.5   0.8m  7.7s WNW   0.8m           9kn (g15)  SE 
+ offshore\nTue 12:00     6.5   0.8m  7.7s WNW   0.7m           8kn (g15)  S
+ E offshore\nTue 13:00     6.5   0.8m  7.7s  NW   0.7m           7kn (g14) 
+  SE offshore\nTue 14:00     6.5   0.7m  7.7s  NW   0.7m           7kn (g13
+ )  SE offshore\nTue 15:00     6.5   0.7m  7.7s  NW   0.7m           6kn (g
+ 13)  SE offshore\n\nCheck the webcam before you go: https://www.strandweer
+ .nu/livestreams/petten/\nGenerated 2026-12-20 04:00 UTC from Open-Meteo.\n
+ \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=pe
+ tten
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=petten
 LOCATION:Petten
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Petten 6/10 · 1.2m 7s NW · 2kn SSW
-TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+DESCRIPTION:👍 Petten 6.5/10 · 0.8m 7s WNW · 9kn SE
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

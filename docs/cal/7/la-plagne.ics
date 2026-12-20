@@ -8,25 +8,28 @@ X-WR-TIMEZONE:Europe/Paris
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from7-aba461e3bbdb759e@surf-windows
-DTSTAMP:20261220T030000Z
-DTSTART:20261220T130000Z
+UID:from7-aeb148e3b576c4d1@surf-windows
+DTSTAMP:20261220T040000Z
+DTSTART:20261220T100000Z
 DTEND:20261220T150000Z
-SUMMARY:👍 La Plagne 7/10 · 16 cm new snow · cloudy · -6°C
-DESCRIPTION:Best 7/10 at 14:00. Forecast confidence: high.\n\nHour (local) 
-  score  new snow  sky           temp   wind\nSun 14:00       7     16 cm  
-  cloudy          -6°C    9 km/h (g25)\nSun 15:00       7     16 cm   clou
- dy          -6°C   10 km/h (g26)\n\nWeather at 2580 m. Snow depth and new
-  snow are the weather model's numbers\, not the resort's own snow report.\
- nNotes: Huge and family-friendly.\nGenerated 2026-12-20 03:00 UTC from Ope
- n-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugi
- n/#spot=la-plagne
+SUMMARY:🔥 La Plagne 8/10 · 17 cm new snow · partly sunny · -6°C
+DESCRIPTION:Best 8/10 at 12:00. Forecast confidence: high.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nSun 11:00       7     17 cm  
+  cloudy          -6°C    9 km/h (g25)\nSun 12:00       8     17 cm   part
+ ly sunny    -6°C    9 km/h (g24)\nSun 13:00       8     17 cm   partly su
+ nny    -6°C   10 km/h (g24)\nSun 14:00       7     17 cm   cloudy        
+   -6°C   11 km/h (g28)\nSun 15:00       7     17 cm   cloudy          -6
+ °C   10 km/h (g28)\n\nWeather at 2580 m. Snow depth and new snow are the 
+ weather model's numbers\, not the resort's own snow report.\nNotes: Huge a
+ nd family-friendly.\nGenerated 2026-12-20 04:00 UTC from Open-Meteo.\n\nFu
+ ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=la-pla
+ gne
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=la-plagne
 LOCATION:La Plagne
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 La Plagne 7/10 · 16 cm new snow · cloudy · -6°C
+DESCRIPTION:🔥 La Plagne 8/10 · 17 cm new snow · partly sunny · -6°C
 TRIGGER;VALUE=DATE-TIME:20261220T050000Z
 END:VALARM
 END:VEVENT

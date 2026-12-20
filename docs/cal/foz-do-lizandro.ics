@@ -9,16 +9,18 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:e1675fd9e8891279@surf-windows
-DTSTAMP:20261220T030000Z
+DTSTAMP:20261220T040000Z
 DTSTART:20261222T080000Z
-DTEND:20261222T100000Z
-SUMMARY:👍 Foz do Lizandro 6.5/10 · 2.6m 11s NW · 12kn NW
-DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: medium. 5 wave model
+DTEND:20261222T120000Z
+SUMMARY:👍 Foz do Lizandro 6.5/10 · 2.6m 11s NW · 11kn NNW
+DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: medium. 5 wave model
  s say 2.4 to 2.9 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nTue 08:00     6.5   2.6m 11.2s  NW   2.2m          12kn (g24)  NW o
- nshore\nTue 09:00     6.5   2.6m 11.1s  NW   2.2m          12kn (g25) NNW 
- onshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecam
- s/foz-do-lizandro/\nGenerated 2026-12-20 03:00 UTC from Open-Meteo.\n\nFul
+  wind\nTue 08:00       5   2.6m 11.2s  NW   2.2m          12kn (g25)  NW o
+ nshore\nTue 09:00     6.5   2.6m 11.1s  NW   2.2m          11kn (g23) NNW 
+ onshore\nTue 10:00     5.7   2.6m 11.1s  NW   2.1m          10kn (g21) NNW
+  onshore\nTue 11:00     5.8   2.6m 11.0s  NW   2.1m          13kn (g22) NN
+ W cross\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecam
+ s/foz-do-lizandro/\nGenerated 2026-12-20 04:00 UTC from Open-Meteo.\n\nFul
  l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=foz-do-
  lizandro
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=foz-do-lizandro
@@ -26,37 +28,36 @@ LOCATION:Foz do Lizandro
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Foz do Lizandro 6.5/10 · 2.6m 11s NW · 12kn NW
+DESCRIPTION:👍 Foz do Lizandro 6.5/10 · 2.6m 11s NW · 11kn NNW
 TRIGGER;VALUE=DATE-TIME:20261222T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:c562245477d21c17@surf-windows
-DTSTAMP:20261220T030000Z
-DTSTART:20261222T150000Z
+UID:70c16444cbeb6240@surf-windows
+DTSTAMP:20261220T040000Z
+DTSTART:20261222T160000Z
 DTEND:20261222T180000Z
-SUMMARY:👍 Foz do Lizandro 7/10 · 2.5m 11s NW · 13kn NNW
-DESCRIPTION:Best 7/10 at 16:00. Forecast confidence: medium. 5 wave models 
+SUMMARY:🤏 Foz do Lizandro 6/10 · 2.5m 11s NW · 14kn NNW
+DESCRIPTION:Best 6/10 at 17:00. Forecast confidence: medium. 5 wave models 
  say 2.3 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nTue 15:00     5.9   2.5m 10.9s  NW   2.0m          14kn (g26) NNW cro
- ss\nTue 16:00       7   2.5m 11.0s  NW   2.0m          13kn (g24) NNW cros
- s\nTue 17:00       6   2.5m 10.9s  NW   2.0m          14kn (g24) NNW cross
- \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/foz-d
- o-lizandro/\nGenerated 2026-12-20 03:00 UTC from Open-Meteo.\n\nFull forec
- ast: https://tutubanas.github.io/surf-calendar-plugin/#spot=foz-do-lizandr
- o
+ ind\nTue 16:00       5   2.5m 11.0s  NW   2.0m          15kn (g25) NNW cro
+ ss\nTue 17:00       6   2.5m 10.9s  NW   2.0m          14kn (g25) NNW cros
+ s\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/foz-
+ do-lizandro/\nGenerated 2026-12-20 04:00 UTC from Open-Meteo.\n\nFull fore
+ cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=foz-do-lizand
+ ro
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=foz-do-lizandro
 LOCATION:Foz do Lizandro
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Foz do Lizandro 7/10 · 2.5m 11s NW · 13kn NNW
+DESCRIPTION:🤏 Foz do Lizandro 6/10 · 2.5m 11s NW · 14kn NNW
 TRIGGER;VALUE=DATE-TIME:20261222T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e3bd2d106600a725@surf-windows
-DTSTAMP:20261220T030000Z
+DTSTAMP:20261220T040000Z
 DTSTART:20261223T080000Z
 DTEND:20261223T120000Z
 SUMMARY:🔥 Foz do Lizandro 8/10 · 2.5m 12s NNW · 7kn NNE
@@ -64,10 +65,10 @@ DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 4 wave models say
   2.2 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wind
  \nWed 08:00       8   2.5m 12.3s NNW   2.1m           7kn (g12) NNE cross\
  nWed 09:00       8   2.5m 12.4s NNW   2.1m           7kn (g12) NNE cross\n
- Wed 10:00       8   2.4m 12.2s NNW   2.1m           7kn (g16) NNE cross\nW
- ed 11:00     5.6   2.4m 11.9s NNW   2.0m           8kn (g16) NNE cross\n\n
+ Wed 10:00       8   2.4m 12.2s NNW   2.1m           8kn (g18) NNE cross\nW
+ ed 11:00     5.6   2.4m 11.9s NNW   2.0m           9kn (g18) NNE cross\n\n
  Check the webcam before you go: https://beachcam.meo.pt/livecams/foz-do-li
- zandro/\nGenerated 2026-12-20 03:00 UTC from Open-Meteo.\n\nFull forecast:
+ zandro/\nGenerated 2026-12-20 04:00 UTC from Open-Meteo.\n\nFull forecast:
   https://tutubanas.github.io/surf-calendar-plugin/#spot=foz-do-lizandro
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=foz-do-lizandro
 LOCATION:Foz do Lizandro
@@ -79,32 +80,31 @@ TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:a9164c33a13bbd19@surf-windows
-DTSTAMP:20261220T030000Z
-DTSTART:20261223T140000Z
+UID:de929c6173f88c75@surf-windows
+DTSTAMP:20261220T040000Z
+DTSTART:20261223T150000Z
 DTEND:20261223T180000Z
-SUMMARY:👍 Foz do Lizandro 6.6/10 · 2.2m 12s NW · 6kn NNE
+SUMMARY:👍 Foz do Lizandro 6.6/10 · 2.2m 12s NW · 7kn NNE
 DESCRIPTION:Best 6.6/10 at 15:00. Forecast confidence: low. 4 wave models s
  ay 1.9 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 14:00       6   2.3m 11.7s NNW   1.9m           7kn (g10) NNE cros
- s\nWed 15:00     6.6   2.2m 11.6s  NW   1.9m           6kn (g10) NNE cross
- \nWed 16:00     6.5   2.2m 10.7s  NW   1.8m           5kn (g7) NNE glassy\
- nWed 17:00     6.5   2.2m 10.5s NNW   1.6m           4kn (g7) NNE glassy\n
+ nd\nWed 15:00     6.6   2.2m 11.6s  NW   1.9m           7kn (g16) NNE cros
+ s\nWed 16:00     6.5   2.2m 10.7s  NW   1.8m           6kn (g6) NNE cross\
+ nWed 17:00     6.5   2.2m 10.5s NNW   1.6m           4kn (g6) NNE glassy\n
  \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/foz-do-
- lizandro/\nGenerated 2026-12-20 03:00 UTC from Open-Meteo.\n\nFull forecas
+ lizandro/\nGenerated 2026-12-20 04:00 UTC from Open-Meteo.\n\nFull forecas
  t: https://tutubanas.github.io/surf-calendar-plugin/#spot=foz-do-lizandro
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=foz-do-lizandro
 LOCATION:Foz do Lizandro
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Foz do Lizandro 6.6/10 · 2.2m 12s NW · 6kn NNE
+DESCRIPTION:👍 Foz do Lizandro 6.6/10 · 2.2m 12s NW · 7kn NNE
 TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:1b703fa7d0fa4abd@surf-windows
-DTSTAMP:20261220T030000Z
+DTSTAMP:20261220T040000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T180000Z
 SUMMARY:🔥 Foz do Lizandro 10/10 · 2.1m 15s WNW · 6kn ESE
@@ -121,7 +121,7 @@ DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
  g12) ESE offshore\nFri 16:00     8.5   1.8m 13.9s WNW   1.9m           6kn
   (g8) ESE offshore\nFri 17:00     9.4   1.8m 13.7s WNW   1.9m           5k
  n (g8) ESE offshore\n\nCheck the webcam before you go: https://beachcam.me
- o.pt/livecams/foz-do-lizandro/\nGenerated 2026-12-20 03:00 UTC from Open-M
+ o.pt/livecams/foz-do-lizandro/\nGenerated 2026-12-20 04:00 UTC from Open-M
  eteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#
  spot=foz-do-lizandro
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=foz-do-lizandro
@@ -135,7 +135,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:b81b56290f7ff8ed@surf-windows
-DTSTAMP:20261220T030000Z
+DTSTAMP:20261220T040000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T180000Z
 SUMMARY:🔥 Foz do Lizandro 9.5/10 · 1.6m 12s WNW · 3kn E
@@ -152,7 +152,7 @@ DESCRIPTION:Best 9.5/10 at 10:00. Forecast confidence: low. 4 wave models s
  16:00     6.5   1.7m 12.1s WNW   1.6m           4kn (g6) NNW glassy\nSat 1
  7:00     6.7   1.8m 12.1s WNW   1.6m           4kn (g6)   N glassy\n\nChec
  k the webcam before you go: https://beachcam.meo.pt/livecams/foz-do-lizand
- ro/\nGenerated 2026-12-20 03:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ro/\nGenerated 2026-12-20 04:00 UTC from Open-Meteo.\n\nFull forecast: htt
  ps://tutubanas.github.io/surf-calendar-plugin/#spot=foz-do-lizandro
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=foz-do-lizandro
 LOCATION:Foz do Lizandro
