@@ -8,30 +8,26 @@ X-WR-TIMEZONE:Europe/Vienna
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:717560479d89f753@surf-windows
-DTSTAMP:20261219T230000Z
-DTSTART:20261222T080000Z
-DTEND:20261222T150000Z
-SUMMARY:👍 Kitzbühel 6.5/10 · 6 cm new snow · sunny · -3°C
-DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nTue 09:00     6.5      6 
- cm   sunny           -3°C    7 km/h (g24)\nTue 10:00       6      6 cm   
- sunny           -1°C    6 km/h (g22)\nTue 11:00       6      6 cm   sunny
-            -0°C    5 km/h (g20)\nTue 12:00       6      6 cm   sunny     
-        0°C    4 km/h (g20)\nTue 13:00       6      6 cm   sunny          
-   1°C    3 km/h (g18)\nTue 14:00       6      5 cm   sunny            1°
- C    1 km/h (g16)\nTue 15:00       5      4 cm   sunny            1°C    
- 1 km/h (g13)\n\nWeather at 1600 m. Snow depth and new snow are the weather
-  model's numbers\, not the resort's own snow report.\nNotes: Low for its f
- ame: snow can be thin.\nGenerated 2026-12-19 23:00 UTC from Open-Meteo.\n\
- nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=kit
- zbuehel
+UID:3ebc820e4e745da9@surf-windows
+DTSTAMP:20261220T030000Z
+DTSTART:20261222T090000Z
+DTEND:20261222T120000Z
+SUMMARY:🤏 Kitzbühel 5/10 · 2 cm new snow · sunny · -1°C
+DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nTue 10:00       5      2 cm
+    sunny           -1°C    6 km/h (g22)\nTue 11:00       5      2 cm   su
+ nny           -0°C    5 km/h (g20)\nTue 12:00       5      2 cm   sunny  
+           0°C    4 km/h (g20)\n\nWeather at 1600 m. Snow depth and new sn
+ ow are the weather model's numbers\, not the resort's own snow report.\nNo
+ tes: Low for its fame: snow can be thin.\nGenerated 2026-12-20 03:00 UTC f
+ rom Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calenda
+ r-plugin/#spot=kitzbuehel
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kitzbuehel
 LOCATION:Kitzbühel
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Kitzbühel 6.5/10 · 6 cm new snow · sunny · -3°C
+DESCRIPTION:🤏 Kitzbühel 5/10 · 2 cm new snow · sunny · -1°C
 TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT

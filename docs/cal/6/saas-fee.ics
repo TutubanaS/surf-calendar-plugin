@@ -7,4 +7,29 @@ X-WR-CALNAME:Ski: Saas-Fee (6/10 and up)
 X-WR-TIMEZONE:Europe/Zurich
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from6-7d823ef2531c0177@surf-windows
+DTSTAMP:20261220T030000Z
+DTSTART:20261220T110000Z
+DTEND:20261220T150000Z
+SUMMARY:👍 Saas-Fee 7.5/10 · 6 cm new snow · sunny · -7°C
+DESCRIPTION:Best 7.5/10 at 12:00. Forecast confidence: high.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nSun 12:00     7.5      6 cm
+    sunny           -7°C   10 km/h (g23)\nSun 13:00     7.5      6 cm   su
+ nny           -7°C    7 km/h (g18)\nSun 14:00     7.5      6 cm   sunny  
+          -7°C    6 km/h (g14)\nSun 15:00     7.5      6 cm   sunny       
+     -8°C    5 km/h (g13)\n\nWeather at 3000 m. Snow depth and new snow ar
+ e the weather model's numbers\, not the resort's own snow report.\nNotes: 
+ Glacier resort\, snow-sure.\nGenerated 2026-12-20 03:00 UTC from Open-Mete
+ o.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spo
+ t=saas-fee
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saas-fee
+LOCATION:Saas-Fee
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Saas-Fee 7.5/10 · 6 cm new snow · sunny · -7°C
+TRIGGER;VALUE=DATE-TIME:20261220T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

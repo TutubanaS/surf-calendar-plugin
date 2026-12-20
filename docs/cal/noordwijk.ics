@@ -9,16 +9,21 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:a3ec513fa71550d6@surf-windows
-DTSTAMP:20261219T230000Z
+DTSTAMP:20261220T030000Z
 DTSTART:20261221T090000Z
-DTEND:20261221T110000Z
-SUMMARY:🤏 Noordwijk aan Zee 5/10 · 0.8m 8s NW · 5kn SSW
-DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: medium. 4 wave models 
- say 0.3 to 1.1 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 10:00       5   0.8m  7.6s  NW   0.7m           5kn (g7) SSW glas
- sy\nMon 11:00       5   0.8m  6.4s  NW   0.7m           4kn (g7) WSW glass
+DTEND:20261221T160000Z
+SUMMARY:🤏 Noordwijk aan Zee 5.5/10 · 0.9m 7s NW · 6kn SW
+DESCRIPTION:Best 5.5/10 at 14:00. Forecast confidence: medium. 4 wave model
+ s say 0.7 to 1.2 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nMon 10:00       5   0.8m  7.6s  NW   0.7m           6kn (g12)   W o
+ nshore\nMon 11:00       5   0.8m  6.4s  NW   0.7m           4kn (g9) WSW g
+ lassy\nMon 12:00       5   0.8m  6.5s  NW   0.8m           4kn (g7) WSW gl
+ assy\nMon 13:00       5   0.8m  7.2s  NW   0.8m           5kn (g9) WSW gla
+ ssy\nMon 14:00     5.5   0.9m  7.4s  NW   0.8m           6kn (g10)  SW cro
+ ss\nMon 15:00     5.5   0.9m  7.3s  NW   0.8m           5kn (g10) SSW glas
+ sy\nMon 16:00       5   0.9m  7.3s  NW   0.9m           4kn (g8)   S glass
  y\n\nCheck the webcam before you go: https://www.strandweer.nu/livestreams
- /noordwijk-noord/\nGenerated 2026-12-19 23:00 UTC from Open-Meteo.\n\nFull
+ /noordwijk-noord/\nGenerated 2026-12-20 03:00 UTC from Open-Meteo.\n\nFull
   forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=noordwij
  k
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=noordwijk
@@ -26,60 +31,35 @@ LOCATION:Noordwijk aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Noordwijk aan Zee 5/10 · 0.8m 8s NW · 5kn SSW
-TRIGGER;VALUE=DATE-TIME:20261221T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:7324a8df290bb4f4@surf-windows
-DTSTAMP:20261219T230000Z
-DTSTART:20261221T120000Z
-DTEND:20261221T160000Z
-SUMMARY:🤏 Noordwijk aan Zee 5/10 · 0.8m 7s NW · 5kn W
-DESCRIPTION:Best 5/10 at 13:00. Forecast confidence: low. 4 wave models say
-  0.6 to 1.2 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 13:00       5   0.8m  7.2s  NW   0.8m           5kn (g10)   W onshor
- e\nMon 14:00       5   0.9m  7.4s  NW   0.8m           4kn (g9) WSW glassy
- \nMon 15:00       5   0.9m  7.3s  NW   0.8m           4kn (g8) WSW glassy\
- nMon 16:00       5   0.9m  7.3s  NW   0.9m           3kn (g6) SSW glassy\n
- \nCheck the webcam before you go: https://www.strandweer.nu/livestreams/no
- ordwijk-noord/\nGenerated 2026-12-19 23:00 UTC from Open-Meteo.\n\nFull fo
- recast: https://tutubanas.github.io/surf-calendar-plugin/#spot=noordwijk
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=noordwijk
-LOCATION:Noordwijk aan Zee
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Noordwijk aan Zee 5/10 · 0.8m 7s NW · 5kn W
+DESCRIPTION:🤏 Noordwijk aan Zee 5.5/10 · 0.9m 7s NW · 6kn SW
 TRIGGER;VALUE=DATE-TIME:20261221T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:0c63eefc8f51c704@surf-windows
-DTSTAMP:20261219T230000Z
+DTSTAMP:20261220T030000Z
 DTSTART:20261222T080000Z
-DTEND:20261222T160000Z
-SUMMARY:🤏 Noordwijk aan Zee 5/10 · 0.7m 7s WNW · 8kn ESE
+DTEND:20261222T150000Z
+SUMMARY:🤏 Noordwijk aan Zee 5/10 · 0.7m 7s WNW · 10kn SE
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium. 4 wave models 
  say 0.5 to 0.9 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nTue 09:00       5   0.7m  7.2s WNW   0.6m           8kn (g17) ESE off
- shore\nTue 10:00       5   0.7m  7.2s WNW   0.6m           8kn (g16) ESE o
- ffshore\nTue 11:00       5   0.6m  7.2s WNW   0.6m           8kn (g16) ESE
-  offshore\nTue 12:00       5   0.6m  7.2s  NW   0.6m           8kn (g17) E
+ ind\nTue 09:00       5   0.7m  7.2s WNW   0.6m          10kn (g18)  SE off
+ shore\nTue 10:00       5   0.7m  7.2s WNW   0.6m           8kn (g16)  SE o
+ ffshore\nTue 11:00       5   0.6m  7.2s WNW   0.6m           9kn (g16)  SE
+  offshore\nTue 12:00       5   0.6m  7.2s  NW   0.6m           8kn (g18)  
  SE offshore\nTue 13:00       5   0.6m  8.0s  NW   0.6m           8kn (g17)
-  ESE offshore\nTue 14:00       5   0.6m  7.2s  NW   0.6m           7kn (g1
- 6) ESE offshore\nTue 15:00       5   0.5m  7.2s  NW   0.6m           6kn (
- g13) ESE offshore\nTue 16:00       5   0.5m  7.2s  NW   0.5m           4kn
-  (g10) ENE glassy\n\nCheck the webcam before you go: https://www.strandwee
- r.nu/livestreams/noordwijk-noord/\nGenerated 2026-12-19 23:00 UTC from Ope
- n-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugi
- n/#spot=noordwijk
+  SSE offshore\nTue 14:00       5   0.6m  7.2s  NW   0.6m           8kn (g1
+ 7) SSE offshore\nTue 15:00       5   0.5m  7.2s  NW   0.6m           6kn (
+ g17) SSW cross\n\nCheck the webcam before you go: https://www.strandweer.n
+ u/livestreams/noordwijk-noord/\nGenerated 2026-12-20 03:00 UTC from Open-M
+ eteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#
+ spot=noordwijk
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=noordwijk
 LOCATION:Noordwijk aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Noordwijk aan Zee 5/10 · 0.7m 7s WNW · 8kn ESE
+DESCRIPTION:🤏 Noordwijk aan Zee 5/10 · 0.7m 7s WNW · 10kn SE
 TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT
