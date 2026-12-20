@@ -8,48 +8,66 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:0f0fd67965d68dbb@surf-windows
-DTSTAMP:20261219T210000Z
-DTSTART:20261221T080000Z
-DTEND:20261221T160000Z
-SUMMARY:🔥 Bergen aan Zee 8.5/10 · 1.1m 8s NW · 4kn SSE
-DESCRIPTION:Best 8.5/10 at 16:00. Forecast confidence: high. 5 wave models 
- say 1.0 to 1.3 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 09:00       5   0.8m  9.2s WNW   0.7m           5kn (g7) WSW glas
- sy\nMon 10:00       5   0.9m  9.2s WNW   0.9m           5kn (g8)   W onsho
- re\nMon 11:00       5   1.0m  7.2s WNW   1.0m           4kn (g8)   W glass
- y\nMon 12:00       6   1.0m  7.3s  NW   1.0m           3kn (g8) WSW glassy
- \nMon 13:00     5.2   1.1m  7.4s  NW   1.1m           4kn (g8)  SW glassy\
- nMon 14:00     5.7   1.1m  7.5s  NW   1.1m           5kn (g8)  SW onshore\
- nMon 15:00     6.1   1.1m  7.6s  NW   1.1m           3kn (g9) WSW glassy\n
- Mon 16:00     8.5   1.1m  8.4s  NW   1.1m           4kn (g6) SSE glassy\n\
- nCheck the webcam before you go: https://www.strandweer.nu/livestreams/ber
- gen-aan-zee/\nGenerated 2026-12-19 21:00 UTC from Open-Meteo.\n\nFull fore
- cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=bergen
+UID:8e5d0ce2e2c645f6@surf-windows
+DTSTAMP:20261219T230000Z
+DTSTART:20261221T100000Z
+DTEND:20261221T120000Z
+SUMMARY:🤏 Bergen aan Zee 5.5/10 · 1.2m 7s NW · 5kn SW
+DESCRIPTION:Best 5.5/10 at 11:00. Forecast confidence: medium. 5 wave model
+ s say 0.6 to 1.4 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nMon 11:00     5.5   1.2m  6.8s  NW   1.1m           5kn (g8)  SW on
+ shore\nMon 12:00       5   1.3m  7.0s  NW   1.2m           4kn (g8)   W gl
+ assy\n\nCheck the webcam before you go: https://www.strandweer.nu/livestre
+ ams/bergen-aan-zee/\nGenerated 2026-12-19 23:00 UTC from Open-Meteo.\n\nFu
+ ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=bergen
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bergen
 LOCATION:Bergen aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Bergen aan Zee 8.5/10 · 1.1m 8s NW · 4kn SSE
+DESCRIPTION:🤏 Bergen aan Zee 5.5/10 · 1.2m 7s NW · 5kn SW
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:8cbb9776406c4d90@surf-windows
+DTSTAMP:20261219T230000Z
+DTSTART:20261221T130000Z
+DTEND:20261221T160000Z
+SUMMARY:👍 Bergen aan Zee 6.5/10 · 1.1m 7s NW · 2kn SSE
+DESCRIPTION:Best 6.5/10 at 16:00. Forecast confidence: medium. 5 wave model
+ s say 0.9 to 1.3 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nMon 14:00       5   1.3m  7.0s  NW   1.1m           6kn (g11)   W o
+ nshore\nMon 15:00     5.1   1.2m  7.0s  NW   1.1m           5kn (g9)   W o
+ nshore\nMon 16:00     6.5   1.1m  7.0s  NW   1.1m           2kn (g8) SSE g
+ lassy\n\nCheck the webcam before you go: https://www.strandweer.nu/livestr
+ eams/bergen-aan-zee/\nGenerated 2026-12-19 23:00 UTC from Open-Meteo.\n\nF
+ ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=berge
+ n
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bergen
+LOCATION:Bergen aan Zee
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Bergen aan Zee 6.5/10 · 1.1m 7s NW · 2kn SSE
 TRIGGER;VALUE=DATE-TIME:20261221T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2368c623a3c5bc1c@surf-windows
-DTSTAMP:20261219T210000Z
+DTSTAMP:20261219T230000Z
 DTSTART:20261222T080000Z
 DTEND:20261222T130000Z
-SUMMARY:👍 Bergen aan Zee 6.5/10 · 0.8m 8s WNW · 7kn SE
-DESCRIPTION:Best 6.5/10 at 11:00. Forecast confidence: medium. 4 wave model
- s say 0.7 to 1.0 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nTue 09:00       5   0.9m  6.8s   W   0.8m           9kn (g18)  SE o
- ffshore\nTue 10:00     5.2   0.8m  7.0s WNW   0.7m           8kn (g17)  SE
-  offshore\nTue 11:00     6.5   0.8m  8.1s WNW   0.7m           7kn (g15)  
- SE offshore\nTue 12:00       5   0.8m  7.5s WNW   0.7m           6kn (g14)
-   SE offshore\nTue 13:00       5   0.8m  6.7s WNW   0.7m           6kn (g1
+SUMMARY:👍 Bergen aan Zee 6.6/10 · 0.8m 8s W · 8kn ESE
+DESCRIPTION:Best 6.6/10 at 09:00. Forecast confidence: medium. 5 wave model
+ s say 0.7 to 1.1 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nTue 09:00     6.6   0.8m  8.0s   W   0.8m           8kn (g15) ESE o
+ ffshore\nTue 10:00     6.2   0.8m  8.4s   W   0.8m           8kn (g15) ESE
+  offshore\nTue 11:00     6.5   0.8m  8.1s   W   0.8m           7kn (g15)  
+ SE offshore\nTue 12:00     6.5   0.8m  7.0s WNW   0.7m           6kn (g14)
+   SE offshore\nTue 13:00       5   0.8m  6.2s WNW   0.7m           6kn (g1
  3)  SE offshore\n\nCheck the webcam before you go: https://www.strandweer.
- nu/livestreams/bergen-aan-zee/\nGenerated 2026-12-19 21:00 UTC from Open-M
+ nu/livestreams/bergen-aan-zee/\nGenerated 2026-12-19 23:00 UTC from Open-M
  eteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#
  spot=bergen
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bergen
@@ -57,29 +75,7 @@ LOCATION:Bergen aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Bergen aan Zee 6.5/10 · 0.8m 8s WNW · 7kn SE
-TRIGGER;VALUE=DATE-TIME:20261222T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e2cd4bdc094e1d53@surf-windows
-DTSTAMP:20261219T210000Z
-DTSTART:20261222T140000Z
-DTEND:20261222T160000Z
-SUMMARY:🤏 Bergen aan Zee 5/10 · 0.8m 6s WNW · 4kn E
-DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: medium. 4 wave models 
- say 0.6 to 0.9 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nTue 15:00       5   0.8m  6.1s WNW   0.7m           4kn (g11)   E gla
- ssy\nTue 16:00       5   0.8m  6.6s NNW   0.8m           4kn (g8)  NE glas
- sy\n\nCheck the webcam before you go: https://www.strandweer.nu/livestream
- s/bergen-aan-zee/\nGenerated 2026-12-19 21:00 UTC from Open-Meteo.\n\nFull
-  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=bergen
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bergen
-LOCATION:Bergen aan Zee
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Bergen aan Zee 5/10 · 0.8m 6s WNW · 4kn E
+DESCRIPTION:👍 Bergen aan Zee 6.6/10 · 0.8m 8s W · 8kn ESE
 TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT

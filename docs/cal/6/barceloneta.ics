@@ -9,27 +9,29 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-0391bc8f670f90c2@surf-windows
-DTSTAMP:20261219T210000Z
+DTSTAMP:20261219T230000Z
 DTSTART:20261223T100000Z
-DTEND:20261223T150000Z
-SUMMARY:👍 Barcelona (Barceloneta) 7.5/10 · 1.1m 8s E · 2kn NNW
+DTEND:20261223T170000Z
+SUMMARY:👍 Barcelona (Barceloneta) 7.5/10 · 1.1m 8s E · 4kn WNW
 DESCRIPTION:Best 7.5/10 at 14:00. Forecast confidence: low. 4 wave models s
  ay 0.8 to 1.5 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 11:00     6.5   1.2m  7.8s   E   0.9m           5kn (g7)  NW glass
- y\nWed 12:00     6.5   1.1m  7.8s   E   0.9m           4kn (g7)  NW glassy
- \nWed 13:00     6.5   1.1m  8.0s ESE   0.9m           3kn (g7) NNW glassy\
- nWed 14:00     7.5   1.1m  8.0s   E   0.9m           2kn (g2) NNW glassy\n
- Wed 15:00     7.5   1.1m  8.1s   E   0.9m           0kn (g2) NNW glassy\n\
- nNotes: Only breaks on an east to south-east wind swell (llevant)\, mostly
-  October to April.\nGenerated 2026-12-19 21:00 UTC from Open-Meteo.\n\nFul
- l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=barcelo
- neta
+ nd\nWed 11:00     6.5   1.2m  7.8s   E   0.9m           4kn (g9)  NW glass
+ y\nWed 12:00     6.5   1.1m  7.8s   E   0.9m           5kn (g9) WNW offsho
+ re\nWed 13:00     6.5   1.1m  8.0s ESE   0.9m           5kn (g9) WNW offsh
+ ore\nWed 14:00     7.5   1.1m  8.0s   E   0.9m           4kn (g6) WNW glas
+ sy\nWed 15:00     7.5   1.1m  8.1s   E   0.9m           2kn (g6) WNW glass
+ y\nWed 16:00     6.5   1.1m  8.2s ENE   0.9m           1kn (g6)  NW glassy
+ \nWed 17:00     6.5   1.1m  8.1s ENE   0.9m           1kn (g4)  NW glassy\
+ n\nNotes: Only breaks on an east to south-east wind swell (llevant)\, most
+ ly October to April.\nGenerated 2026-12-19 23:00 UTC from Open-Meteo.\n\nF
+ ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=barce
+ loneta
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=barceloneta
 LOCATION:Barcelona (Barceloneta)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Barcelona (Barceloneta) 7.5/10 · 1.1m 8s E · 2kn NNW
+DESCRIPTION:👍 Barcelona (Barceloneta) 7.5/10 · 1.1m 8s E · 4kn WNW
 TRIGGER;VALUE=DATE-TIME:20261223T050000Z
 END:VALARM
 END:VEVENT

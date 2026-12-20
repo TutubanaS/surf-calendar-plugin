@@ -8,25 +8,28 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-19a9ad23c1d0d338@surf-windows
-DTSTAMP:20261219T210000Z
-DTSTART:20261221T140000Z
-DTEND:20261221T160000Z
-SUMMARY:🔥 Bergen aan Zee 8.5/10 · 1.1m 8s NW · 4kn SSE
-DESCRIPTION:Best 8.5/10 at 16:00. Forecast confidence: medium. 5 wave model
- s say 1.0 to 1.3 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nMon 15:00     6.1   1.1m  7.6s  NW   1.1m           3kn (g9) WSW gl
- assy\nMon 16:00     8.5   1.1m  8.4s  NW   1.1m           4kn (g6) SSE gla
- ssy\n\nCheck the webcam before you go: https://www.strandweer.nu/livestrea
- ms/bergen-aan-zee/\nGenerated 2026-12-19 21:00 UTC from Open-Meteo.\n\nFul
- l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=bergen
+UID:from6-2368c623a3c5bc1c@surf-windows
+DTSTAMP:20261219T230000Z
+DTSTART:20261222T080000Z
+DTEND:20261222T120000Z
+SUMMARY:👍 Bergen aan Zee 6.6/10 · 0.8m 8s W · 8kn ESE
+DESCRIPTION:Best 6.6/10 at 09:00. Forecast confidence: medium. 5 wave model
+ s say 0.7 to 1.1 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nTue 09:00     6.6   0.8m  8.0s   W   0.8m           8kn (g15) ESE o
+ ffshore\nTue 10:00     6.2   0.8m  8.4s   W   0.8m           8kn (g15) ESE
+  offshore\nTue 11:00     6.5   0.8m  8.1s   W   0.8m           7kn (g15)  
+ SE offshore\nTue 12:00     6.5   0.8m  7.0s WNW   0.7m           6kn (g14)
+   SE offshore\n\nCheck the webcam before you go: https://www.strandweer.nu
+ /livestreams/bergen-aan-zee/\nGenerated 2026-12-19 23:00 UTC from Open-Met
+ eo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#sp
+ ot=bergen
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bergen
 LOCATION:Bergen aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Bergen aan Zee 8.5/10 · 1.1m 8s NW · 4kn SSE
-TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+DESCRIPTION:👍 Bergen aan Zee 6.6/10 · 0.8m 8s W · 8kn ESE
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

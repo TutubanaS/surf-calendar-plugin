@@ -7,4 +7,35 @@ X-WR-CALNAME:Surf: São Torpes (Sines) (8/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-d87db948c82e5476@surf-windows
+DTSTAMP:20261219T230000Z
+DTSTART:20261224T080000Z
+DTEND:20261224T180000Z
+SUMMARY:🔥 São Torpes (Sines) 8.5/10 · 2.5m 20s WNW · 7kn E
+DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 4 wave models s
+ ay 1.8 to 3.1 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 08:00     8.5   2.5m 20.2s WNW   1.2m           7kn (g13)   E offs
+ hore\nThu 09:00     8.5   2.5m 19.6s WNW   1.2m           7kn (g13)   E of
+ fshore\nThu 10:00     8.5   2.5m 19.0s WNW   1.2m           8kn (g18)   E 
+ offshore\nThu 11:00     8.5   2.6m 18.5s WNW   1.3m          10kn (g18)   
+ E offshore\nThu 12:00     8.5   2.6m 18.2s WNW   1.3m          10kn (g18) 
+   E offshore\nThu 13:00     8.5   2.6m 18.0s WNW   1.3m          10kn (g15
+ )   E offshore\nThu 14:00     8.5   2.6m 17.9s WNW   1.3m           9kn (g
+ 15)   E offshore\nThu 15:00     8.5   2.6m 17.7s WNW   1.3m           8kn 
+ (g15) ENE offshore\nThu 16:00     8.5   2.6m 17.4s WNW   1.3m           7k
+ n (g8) ENE offshore\nThu 17:00     8.5   2.6m 17.1s WNW   1.3m           6
+ kn (g9) ENE offshore\n\nCheck the webcam before you go: https://beachcam.m
+ eo.pt/livecams/praia-de-sao-torpes/\nGenerated 2026-12-19 23:00 UTC from O
+ pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
+ gin/#spot=sao-torpes
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sao-torpes
+LOCATION:São Torpes (Sines)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 São Torpes (Sines) 8.5/10 · 2.5m 20s WNW · 7kn E
+TRIGGER;VALUE=DATE-TIME:20261224T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

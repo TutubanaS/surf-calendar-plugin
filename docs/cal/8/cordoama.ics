@@ -9,29 +9,52 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-4249e7948d6806da@surf-windows
-DTSTAMP:20261219T210000Z
+DTSTAMP:20261219T230000Z
 DTSTART:20261223T080000Z
-DTEND:20261223T100000Z
-SUMMARY:🔥 Cordoama 9/10 · 2.0m 11s NW · 7kn N
+DTEND:20261223T110000Z
+SUMMARY:🔥 Cordoama 9/10 · 2.0m 11s NW · 8kn NNE
 DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
   1.8 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 08:00       9   2.0m 11.1s  NW   1.9m           7kn (g15)   N cross\
- nWed 09:00       9   1.9m 11.4s  NW   1.9m           8kn (g15)   N cross\n
+ \nWed 08:00       9   2.0m 11.1s  NW   1.9m           8kn (g15) NNE cross\
+ nWed 09:00       9   1.9m 11.4s  NW   1.9m           6kn (g15) NNE cross\n
+ Wed 10:00       9   1.9m 11.6s  NW   1.9m           5kn (g12) NNE cross\n\
+ nCheck the webcam before you go: https://beachcam.meo.pt/livecams/cordoama
+ /\nGenerated 2026-12-19 23:00 UTC from Open-Meteo.\n\nFull forecast: https
+ ://tutubanas.github.io/surf-calendar-plugin/#spot=cordoama
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cordoama
+LOCATION:Cordoama
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Cordoama 9/10 · 2.0m 11s NW · 8kn NNE
+TRIGGER;VALUE=DATE-TIME:20261223T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-2abe64c4ead05491@surf-windows
+DTSTAMP:20261219T230000Z
+DTSTART:20261223T160000Z
+DTEND:20261223T180000Z
+SUMMARY:🔥 Cordoama 9/10 · 1.8m 12s NNW · 3kn NE
+DESCRIPTION:Best 9/10 at 16:00. Forecast confidence: low. 4 wave models say
+  1.6 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 16:00       9   1.8m 11.6s NNW   1.8m           3kn (g6)  NE glassy\
+ nWed 17:00       9   1.8m 11.5s NNW   1.7m           3kn (g6)  NE glassy\n
  \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/cordoam
- a/\nGenerated 2026-12-19 21:00 UTC from Open-Meteo.\n\nFull forecast: http
+ a/\nGenerated 2026-12-19 23:00 UTC from Open-Meteo.\n\nFull forecast: http
  s://tutubanas.github.io/surf-calendar-plugin/#spot=cordoama
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cordoama
 LOCATION:Cordoama
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Cordoama 9/10 · 2.0m 11s NW · 7kn N
+DESCRIPTION:🔥 Cordoama 9/10 · 1.8m 12s NNW · 3kn NE
 TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-b48d9d19ea8673ab@surf-windows
-DTSTAMP:20261219T210000Z
+DTSTAMP:20261219T230000Z
 DTSTART:20261225T090000Z
 DTEND:20261225T180000Z
 SUMMARY:🔥 Cordoama 10/10 · 2.7m 15s WNW · 4kn ENE
@@ -47,7 +70,7 @@ DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: low. 4 wave models sa
  ESE offshore\nFri 16:00     8.7   2.3m 14.1s WNW   1.9m          12kn (g18
  ) ESE offshore\nFri 17:00     9.6   2.2m 13.9s WNW   1.9m          10kn (g
  18) ESE offshore\n\nCheck the webcam before you go: https://beachcam.meo.p
- t/livecams/cordoama/\nGenerated 2026-12-19 21:00 UTC from Open-Meteo.\n\nF
+ t/livecams/cordoama/\nGenerated 2026-12-19 23:00 UTC from Open-Meteo.\n\nF
  ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=cordo
  ama
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cordoama
@@ -61,7 +84,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-38f5ffde278cbd2b@surf-windows
-DTSTAMP:20261219T210000Z
+DTSTAMP:20261219T230000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T140000Z
 SUMMARY:🔥 Cordoama 9.5/10 · 1.9m 13s WSW · 4kn E
@@ -74,7 +97,7 @@ DESCRIPTION:Best 9.5/10 at 09:00. Forecast confidence: low. 4 wave models s
  hore\nSat 12:00     9.5   1.8m 12.4s   W   1.4m           5kn (g12)   E of
  fshore\nSat 13:00     8.9   1.8m 12.2s   W   1.3m           4kn (g6) ENE g
  lassy\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/
- cordoama/\nGenerated 2026-12-19 21:00 UTC from Open-Meteo.\n\nFull forecas
+ cordoama/\nGenerated 2026-12-19 23:00 UTC from Open-Meteo.\n\nFull forecas
  t: https://tutubanas.github.io/surf-calendar-plugin/#spot=cordoama
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cordoama
 LOCATION:Cordoama

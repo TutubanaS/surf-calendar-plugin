@@ -8,8 +8,31 @@ X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:from6-b3a27c58b35285c8@surf-windows
+DTSTAMP:20261219T230000Z
+DTSTART:20261223T100000Z
+DTEND:20261223T130000Z
+SUMMARY:🔥 Liencres (Valdearenas) 8/10 · 2.6m 12s NW · 4kn S
+DESCRIPTION:Best 8/10 at 12:00. Forecast confidence: low. 4 wave models say
+  2.5 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 11:00     6.2   2.7m 12.4s  NW   2.6m           3kn (g11) WSW glassy
+ \nWed 12:00       8   2.6m 12.4s  NW   2.5m           4kn (g6)   S glassy\
+ nWed 13:00     6.4   2.5m 12.3s  NW   2.4m           4kn (g6) SSW glassy\n
+ \nCheck the webcam before you go: https://www.surfcam.io/liencres/\nGenera
+ ted 2026-12-19 23:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuba
+ nas.github.io/surf-calendar-plugin/#spot=liencres
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=liencres
+LOCATION:Liencres (Valdearenas)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Liencres (Valdearenas) 8/10 · 2.6m 12s NW · 4kn S
+TRIGGER;VALUE=DATE-TIME:20261223T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from6-40c6a849d7db81ce@surf-windows
-DTSTAMP:20261219T210000Z
+DTSTAMP:20261219T230000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T170000Z
 SUMMARY:🔥 Liencres (Valdearenas) 9.5/10 · 1.9m 15s WNW · 2kn NE
@@ -25,7 +48,7 @@ DESCRIPTION:Best 9.5/10 at 13:00. Forecast confidence: low. 4 wave models s
   16:00       8   1.8m 14.1s WNW   1.7m           1kn (g8)  NE glassy\nFri 
  17:00     7.7   1.7m 13.9s WNW   1.6m           1kn (g8)  NE glassy\n\nChe
  ck the webcam before you go: https://www.surfcam.io/liencres/\nGenerated 2
- 026-12-19 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.g
+ 026-12-19 23:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.g
  ithub.io/surf-calendar-plugin/#spot=liencres
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=liencres
 LOCATION:Liencres (Valdearenas)
@@ -38,7 +61,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-59648b2978260a62@surf-windows
-DTSTAMP:20261219T210000Z
+DTSTAMP:20261219T230000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T150000Z
 SUMMARY:🔥 Liencres (Valdearenas) 8.5/10 · 1.6m 13s WNW · 5kn SW
@@ -52,7 +75,7 @@ DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: low. 4 wave models s
  Sat 14:00       6   1.7m 12.7s WNW   1.5m           6kn (g20) WSW onshore\
  nSat 15:00       6   1.7m 12.5s WNW   1.5m           7kn (g21)   W onshore
  \n\nCheck the webcam before you go: https://www.surfcam.io/liencres/\nGene
- rated 2026-12-19 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutu
+ rated 2026-12-19 23:00 UTC from Open-Meteo.\n\nFull forecast: https://tutu
  banas.github.io/surf-calendar-plugin/#spot=liencres
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=liencres
 LOCATION:Liencres (Valdearenas)
