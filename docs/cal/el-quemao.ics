@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:617c19f86dd57d3e@surf-windows
-DTSTAMP:20261220T120000Z
+DTSTAMP:20261220T150000Z
 DTSTART:20261222T090000Z
 DTEND:20261222T130000Z
 SUMMARY:🤏 El Quemao (Lanzarote) 5.5/10 · 3.3m 13s N · 14kn NE
@@ -20,7 +20,7 @@ DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: medium. 4 wave model
  onshore\nTue 11:00       5   3.1m 13.3s   N   2.0m          14kn (g26) NNE
   onshore\nTue 12:00       5   3.0m 13.2s   N   2.0m          15kn (g27) NN
  E onshore\n\nNotes: Heavy\, shallow lava-reef left for experts only\; need
- s a real north-west groundswell.\nGenerated 2026-12-20 12:00 UTC from Open
+ s a real north-west groundswell.\nGenerated 2026-12-20 15:00 UTC from Open
  -Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin
  /#spot=el-quemao
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=el-quemao
@@ -34,7 +34,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:f82b1d79cfb4b1e9@surf-windows
-DTSTAMP:20261220T120000Z
+DTSTAMP:20261220T150000Z
 DTSTART:20261224T090000Z
 DTEND:20261224T190000Z
 SUMMARY:🔥 El Quemao (Lanzarote) 10/10 · 2.5m 14s N · 12kn SE
@@ -51,7 +51,7 @@ DESCRIPTION:Best 10/10 at 11:00. Forecast confidence: low. 4 wave models sa
  )  SE offshore\nThu 17:00     8.5   2.3m 14.1s NNW   1.6m          10kn (g
  15)  SE offshore\nThu 18:00       8   2.3m 16.6s NNW   1.6m           7kn 
  (g15) ESE offshore\n\nNotes: Heavy\, shallow lava-reef left for experts on
- ly\; needs a real north-west groundswell.\nGenerated 2026-12-20 12:00 UTC 
+ ly\; needs a real north-west groundswell.\nGenerated 2026-12-20 15:00 UTC 
  from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calend
  ar-plugin/#spot=el-quemao
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=el-quemao
@@ -65,7 +65,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:1171704baaee3e7e@surf-windows
-DTSTAMP:20261220T120000Z
+DTSTAMP:20261220T150000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T190000Z
 SUMMARY:🔥 El Quemao (Lanzarote) 9.5/10 · 1.9m 14s NW · 18kn SE
@@ -83,7 +83,7 @@ DESCRIPTION:Best 9.5/10 at 15:00. Forecast confidence: low. 4 wave models s
  n (g22) ESE offshore\nFri 17:00     8.7   1.8m 14.1s NNW   1.2m          1
  2kn (g22) ESE offshore\nFri 18:00       7   1.7m 14.0s NNW   1.2m         
   10kn (g22) ESE offshore\n\nNotes: Heavy\, shallow lava-reef left for expe
- rts only\; needs a real north-west groundswell.\nGenerated 2026-12-20 12:0
+ rts only\; needs a real north-west groundswell.\nGenerated 2026-12-20 15:0
  0 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-
  calendar-plugin/#spot=el-quemao
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=el-quemao
@@ -97,7 +97,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:7dde0be0f82a4d7d@surf-windows
-DTSTAMP:20261220T120000Z
+DTSTAMP:20261220T150000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T160000Z
 SUMMARY:🔥 El Quemao (Lanzarote) 8.5/10 · 1.6m 13s N · 17kn ESE
@@ -112,7 +112,7 @@ DESCRIPTION:Best 8.5/10 at 13:00. Forecast confidence: low. 4 wave models s
  ) ESE offshore\nSat 14:00     8.5   1.6m 12.6s   N   0.8m          17kn (g
  25) ESE offshore\nSat 15:00       5   1.5m 12.5s   N   0.8m          16kn 
  (g25) ESE offshore\n\nNotes: Heavy\, shallow lava-reef left for experts on
- ly\; needs a real north-west groundswell.\nGenerated 2026-12-20 12:00 UTC 
+ ly\; needs a real north-west groundswell.\nGenerated 2026-12-20 15:00 UTC 
  from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calend
  ar-plugin/#spot=el-quemao
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=el-quemao
@@ -122,6 +122,32 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 El Quemao (Lanzarote) 8.5/10 · 1.6m 13s N · 17kn ESE
 TRIGGER;VALUE=DATE-TIME:20261226T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:1f55e2d6ac10ec57@surf-windows
+DTSTAMP:20261220T150000Z
+DTSTART:20261227T140000Z
+DTEND:20261227T190000Z
+SUMMARY:🤏 El Quemao (Lanzarote) 5/10 · 1.2m 13s NW · 12kn E
+DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: low. 3 wave models say
+  1.2 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSun 14:00       5   1.2m 12.5s  NW   0.6m          12kn (g24)   E cross\
+ nSun 15:00       5   1.2m 13.2s NNW   0.6m          11kn (g24)   E cross\n
+ Sun 16:00       5   1.2m 13.8s NNW   0.6m          10kn (g24)   E cross\nS
+ un 17:00       5   1.2m 14.3s NNW   0.7m           9kn (g23)   E cross\nSu
+ n 18:00       5   1.2m 14.7s NNW   0.7m           8kn (g22) ENE cross\n\nN
+ otes: Heavy\, shallow lava-reef left for experts only\; needs a real north
+ -west groundswell.\nGenerated 2026-12-20 15:00 UTC from Open-Meteo.\n\nFul
+ l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=el-quem
+ ao
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=el-quemao
+LOCATION:El Quemao (Lanzarote)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 El Quemao (Lanzarote) 5/10 · 1.2m 13s NW · 12kn E
+TRIGGER;VALUE=DATE-TIME:20261227T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

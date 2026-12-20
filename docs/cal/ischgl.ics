@@ -8,46 +8,42 @@ X-WR-TIMEZONE:Europe/Vienna
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:308dda9425978899@surf-windows
-DTSTAMP:20261220T120000Z
-DTSTART:20261220T130000Z
-DTEND:20261220T150000Z
-SUMMARY:🤏 Ischgl 5/10 · 6 cm new snow · snowing · -2°C
-DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: high.\n\nHour (local) 
-  score  new snow  sky           temp   wind\nSun 14:00       5      6 cm  
-  snowing         -2°C   12 km/h (g42)\nSun 15:00       5      6 cm   snow
- ing         -2°C    8 km/h (g30)\n\nWeather at 2370 m. Snow depth and new
-  snow are the weather model's numbers\, not the resort's own snow report.\
- nNotes: High\, snow-sure\, links to Samnaun.\nGenerated 2026-12-20 12:00 U
- TC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cal
- endar-plugin/#spot=ischgl
+UID:33f7b1560ee3eba2@surf-windows
+DTSTAMP:20261220T150000Z
+DTSTART:20261221T080000Z
+DTEND:20261221T100000Z
+SUMMARY:🤏 Ischgl 5.5/10 · 8 cm new snow · snowing · -7°C
+DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: high.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nMon 09:00     5.5      8 cm
+    snowing         -7°C    5 km/h (g18)\nMon 10:00     5.5      7 cm   sn
+ owing         -7°C    4 km/h (g16)\n\nWeather at 2370 m. Snow depth and n
+ ew snow are the weather model's numbers\, not the resort's own snow report
+ .\nNotes: High\, snow-sure\, links to Samnaun.\nGenerated 2026-12-20 15:00
+  UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-c
+ alendar-plugin/#spot=ischgl
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ischgl
 LOCATION:Ischgl
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Ischgl 5/10 · 6 cm new snow · snowing · -2°C
-TRIGGER;VALUE=DATE-TIME:20261220T050000Z
+DESCRIPTION:🤏 Ischgl 5.5/10 · 8 cm new snow · snowing · -7°C
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:33f7b1560ee3eba2@surf-windows
-DTSTAMP:20261220T120000Z
-DTSTART:20261221T080000Z
+UID:efe24f5d44fa01e9@surf-windows
+DTSTAMP:20261220T150000Z
+DTSTART:20261221T120000Z
 DTEND:20261221T140000Z
 SUMMARY:🤏 Ischgl 5.5/10 · 6 cm new snow · snowing · -7°C
-DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: high.\n\nHour (local
- )  score  new snow  sky           temp   wind\nMon 09:00     5.5      6 cm
-    snowing         -7°C    6 km/h (g19)\nMon 10:00     5.5      6 cm   sn
- owing         -7°C    6 km/h (g18)\nMon 11:00     5.5      6 cm   snowing
-          -7°C    7 km/h (g18)\nMon 12:00     5.5      6 cm   snowing     
-     -7°C    7 km/h (g16)\nMon 13:00     5.5      6 cm   snowing         -
- 7°C    6 km/h (g13)\nMon 14:00     5.5      6 cm   snowing         -7°C 
-    4 km/h (g9)\n\nWeather at 2370 m. Snow depth and new snow are the weath
- er model's numbers\, not the resort's own snow report.\nNotes: High\, snow
- -sure\, links to Samnaun.\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.
- \n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=
- ischgl
+DESCRIPTION:Best 5.5/10 at 13:00. Forecast confidence: high.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nMon 13:00     5.5      6 cm
+    snowing         -7°C    7 km/h (g11)\nMon 14:00     5.5      6 cm   sn
+ owing         -7°C    6 km/h (g12)\n\nWeather at 2370 m. Snow depth and n
+ ew snow are the weather model's numbers\, not the resort's own snow report
+ .\nNotes: High\, snow-sure\, links to Samnaun.\nGenerated 2026-12-20 15:00
+  UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-c
+ alendar-plugin/#spot=ischgl
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ischgl
 LOCATION:Ischgl
 TRANSP:TRANSPARENT
@@ -59,20 +55,23 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:3d793cba1c6a166d@surf-windows
-DTSTAMP:20261220T120000Z
+DTSTAMP:20261220T150000Z
 DTSTART:20261224T080000Z
-DTEND:20261224T120000Z
+DTEND:20261224T150000Z
 SUMMARY:👍 Ischgl 6.5/10 · 6 cm new snow · partly sunny · -6°C
 DESCRIPTION:Best 6.5/10 at 10:00. Forecast confidence: low.\n\nHour (local)
    score  new snow  sky           temp   wind\nThu 09:00     5.5      6 cm 
    cloudy          -7°C    7 km/h (g34)\nThu 10:00     6.5      6 cm   par
  tly sunny    -6°C    6 km/h (g34)\nThu 11:00     6.5      6 cm   partly s
  unny    -6°C    7 km/h (g35)\nThu 12:00     6.5      6 cm   partly sunny 
-    -5°C    9 km/h (g35)\n\nWeather at 2370 m. Snow depth and new snow are
-  the weather model's numbers\, not the resort's own snow report.\nNotes: H
- igh\, snow-sure\, links to Samnaun.\nGenerated 2026-12-20 12:00 UTC from O
- pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
- gin/#spot=ischgl
+    -5°C    9 km/h (g35)\nThu 13:00     6.5      6 cm   partly sunny    -4
+ °C   11 km/h (g35)\nThu 14:00     6.5      6 cm   partly sunny    -3°C  
+  11 km/h (g41)\nThu 15:00     6.5      6 cm   partly sunny    -3°C   11 k
+ m/h (g41)\n\nWeather at 2370 m. Snow depth and new snow are the weather mo
+ del's numbers\, not the resort's own snow report.\nNotes: High\, snow-sure
+ \, links to Samnaun.\nGenerated 2026-12-20 15:00 UTC from Open-Meteo.\n\nF
+ ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ischg
+ l
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ischgl
 LOCATION:Ischgl
 TRANSP:TRANSPARENT
@@ -84,7 +83,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:1ef4d295bc060b98@surf-windows
-DTSTAMP:20261220T120000Z
+DTSTAMP:20261220T150000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T150000Z
 SUMMARY:🤏 Ischgl 6/10 · 10 cm new snow · snowing · -1°C
@@ -98,7 +97,7 @@ DESCRIPTION:Best 6/10 at 11:00. Forecast confidence: low.\n\nHour (local)
  4 km/h (g57)\nFri 15:00       6     12 cm   cloudy           1°C   14 km/
  h (g57)\n\nWeather at 2370 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: High\, snow-sure\,
-  links to Samnaun.\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFul
+  links to Samnaun.\nGenerated 2026-12-20 15:00 UTC from Open-Meteo.\n\nFul
  l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ischgl
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ischgl
 LOCATION:Ischgl
@@ -111,7 +110,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:5b06c84fde2bd92e@surf-windows
-DTSTAMP:20261220T120000Z
+DTSTAMP:20261220T150000Z
 DTSTART:20261226T130000Z
 DTEND:20261226T150000Z
 SUMMARY:🤏 Ischgl 5/10 · 84 cm of snow · sunny · 3°C
@@ -120,7 +119,7 @@ DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: low.\n\nHour (local)
  sunny            3°C    8 km/h (g28)\nSat 15:00       5      0 cm   sunny
              4°C    8 km/h (g28)\n\nWeather at 2370 m. Snow depth and new 
  snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: High\, snow-sure\, links to Samnaun.\nGenerated 2026-12-20 12:00 UT
+ Notes: High\, snow-sure\, links to Samnaun.\nGenerated 2026-12-20 15:00 UT
  C from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cale
  ndar-plugin/#spot=ischgl
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ischgl

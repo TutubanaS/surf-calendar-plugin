@@ -8,41 +8,65 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:7d68f61ee75b3d0a@surf-windows
-DTSTAMP:20261220T120000Z
-DTSTART:20261223T080000Z
-DTEND:20261223T120000Z
-SUMMARY:👍 Areia Branca 7.5/10 · 2.5m 13s NNW · 6kn NNE
-DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: medium. 4 wave model
- s say 2.2 to 2.8 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nWed 08:00     6.9   2.6m 13.1s NNW   1.8m           6kn (g13) NNE c
- ross\nWed 09:00     7.5   2.5m 13.0s NNW   1.7m           6kn (g12) NNE cr
- oss\nWed 10:00     6.5   2.5m 12.9s NNW   1.7m           8kn (g15) NNE cro
- ss\nWed 11:00     6.5   2.4m 11.8s NNW   1.6m           8kn (g16) NNE cros
- s\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/arei
- a-branca/\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecas
- t: https://tutubanas.github.io/surf-calendar-plugin/#spot=areia-branca
+UID:b480f22bb7924586@surf-windows
+DTSTAMP:20261220T150000Z
+DTSTART:20261222T080000Z
+DTEND:20261222T110000Z
+SUMMARY:🤏 Areia Branca 5.5/10 · 2.7m 11s NW · 10kn NNW
+DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: medium. 5 wave model
+ s say 2.3 to 2.8 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nTue 08:00     5.4   2.7m 11.3s  NW   2.1m          10kn (g19) NNW o
+ nshore\nTue 09:00     5.5   2.7m 11.2s  NW   2.0m          10kn (g20) NNW 
+ onshore\nTue 10:00     5.5   2.6m 11.2s  NW   1.9m          10kn (g18) NNW
+  onshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/liveca
+ ms/areia-branca/\nGenerated 2026-12-20 15:00 UTC from Open-Meteo.\n\nFull 
+ forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=areia-bra
+ nca
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=areia-branca
 LOCATION:Areia Branca
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Areia Branca 7.5/10 · 2.5m 13s NNW · 6kn NNE
+DESCRIPTION:🤏 Areia Branca 5.5/10 · 2.7m 11s NW · 10kn NNW
+TRIGGER;VALUE=DATE-TIME:20261222T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:7d68f61ee75b3d0a@surf-windows
+DTSTAMP:20261220T150000Z
+DTSTART:20261223T080000Z
+DTEND:20261223T120000Z
+SUMMARY:👍 Areia Branca 7/10 · 2.6m 13s NNW · 6kn NNE
+DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: medium. 4 wave models 
+ say 2.3 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nWed 08:00     6.4   2.6m 11.9s NNW   1.7m           6kn (g13) NNE cro
+ ss\nWed 09:00       7   2.6m 12.9s NNW   1.7m           6kn (g12) NNE cros
+ s\nWed 10:00     6.5   2.5m 11.8s NNW   1.7m           8kn (g15) NNE cross
+ \nWed 11:00     6.5   2.4m 11.7s NNW   1.6m           8kn (g16) NNE cross\
+ n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/areia-
+ branca/\nGenerated 2026-12-20 15:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://tutubanas.github.io/surf-calendar-plugin/#spot=areia-branca
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=areia-branca
+LOCATION:Areia Branca
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Areia Branca 7/10 · 2.6m 13s NNW · 6kn NNE
 TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:9a4b6196f39c312d@surf-windows
-DTSTAMP:20261220T120000Z
+DTSTAMP:20261220T150000Z
 DTSTART:20261223T160000Z
 DTEND:20261223T180000Z
 SUMMARY:👍 Areia Branca 7.5/10 · 2.1m 11s NW · 7kn NNE
 DESCRIPTION:Best 7.5/10 at 16:00. Forecast confidence: low. 4 wave models s
  ay 1.9 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wi
  nd\nWed 16:00     7.5   2.1m 11.3s  NW   1.5m           7kn (g11) NNE cros
- s\nWed 17:00     7.5   2.1m 12.1s  NW   1.4m           5kn (g11) NNE glass
+ s\nWed 17:00     7.5   2.1m 11.3s  NW   1.4m           5kn (g11) NNE glass
  y\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/arei
- a-branca/\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecas
+ a-branca/\nGenerated 2026-12-20 15:00 UTC from Open-Meteo.\n\nFull forecas
  t: https://tutubanas.github.io/surf-calendar-plugin/#spot=areia-branca
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=areia-branca
 LOCATION:Areia Branca
@@ -55,18 +79,18 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ab930a3ff12ee06c@surf-windows
-DTSTAMP:20261220T120000Z
+DTSTAMP:20261220T150000Z
 DTSTART:20261224T140000Z
 DTEND:20261224T180000Z
 SUMMARY:🔥 Areia Branca 8.5/10 · 2.8m 17s WNW · 4kn E
 DESCRIPTION:Best 8.5/10 at 17:00. Forecast confidence: low. 4 wave models s
- ay 2.6 to 4.2 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nThu 14:00     6.7   2.9m 17.3s WNW   3.0m           7kn (g14)   E offs
+ ay 2.7 to 4.2 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 14:00     6.7   2.9m 17.2s WNW   3.0m           7kn (g14)   E offs
  hore\nThu 15:00     6.8   2.8m 17.0s WNW   3.0m           7kn (g14)   E of
- fshore\nThu 16:00     7.5   2.8m 16.8s WNW   2.9m           6kn (g8)   E o
+ fshore\nThu 16:00     7.5   2.8m 16.9s WNW   2.9m           6kn (g8)   E o
  ffshore\nThu 17:00     8.5   2.8m 16.7s WNW   2.9m           4kn (g8)   E 
  glassy\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams
- /areia-branca/\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull fo
+ /areia-branca/\nGenerated 2026-12-20 15:00 UTC from Open-Meteo.\n\nFull fo
  recast: https://tutubanas.github.io/surf-calendar-plugin/#spot=areia-branc
  a
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=areia-branca
@@ -80,24 +104,24 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:0084484d61d1ad8a@surf-windows
-DTSTAMP:20261220T120000Z
+DTSTAMP:20261220T150000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T180000Z
 SUMMARY:🔥 Areia Branca 10/10 · 1.8m 14s WNW · 10kn ESE
 DESCRIPTION:Best 10/10 at 12:00. Forecast confidence: low. 4 wave models sa
  y 1.7 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nFri 08:00     8.9   2.0m 14.6s WNW   2.0m           6kn (g15) ESE offsh
- ore\nFri 09:00     8.7   1.9m 14.5s WNW   1.9m           7kn (g15) ESE off
+ d\nFri 08:00     8.9   2.0m 14.7s WNW   2.0m           6kn (g15) ESE offsh
+ ore\nFri 09:00     8.7   2.0m 14.5s WNW   1.9m           7kn (g15) ESE off
  shore\nFri 10:00       9   1.9m 14.4s WNW   1.9m           8kn (g18) ESE o
  ffshore\nFri 11:00     9.8   1.9m 14.3s WNW   1.8m           9kn (g18) ESE
   offshore\nFri 12:00      10   1.8m 14.2s WNW   1.8m          10kn (g18) E
- SE offshore\nFri 13:00     9.8   1.8m 14.1s WNW   1.8m          10kn (g17)
-  ESE offshore\nFri 14:00     9.1   1.8m 14.1s WNW   1.7m           9kn (g1
- 7) ESE offshore\nFri 15:00     8.7   1.7m 14.0s WNW   1.7m           8kn (
- g17) ESE offshore\nFri 16:00     8.9   1.7m 13.9s WNW   1.6m           7kn
-  (g9) ESE offshore\nFri 17:00     9.7   1.7m 13.7s WNW   1.6m           5k
+ SE offshore\nFri 13:00     9.8   1.8m 14.1s WNW   1.7m          10kn (g17)
+  ESE offshore\nFri 14:00       9   1.7m 14.0s WNW   1.7m           9kn (g1
+ 7) ESE offshore\nFri 15:00     8.7   1.7m 13.9s WNW   1.7m           8kn (
+ g17) ESE offshore\nFri 16:00     8.9   1.7m 13.8s WNW   1.6m           7kn
+  (g9) ESE offshore\nFri 17:00     9.7   1.7m 13.6s WNW   1.6m           5k
  n (g9)   E offshore\n\nCheck the webcam before you go: https://beachcam.me
- o.pt/livecams/areia-branca/\nGenerated 2026-12-20 12:00 UTC from Open-Mete
+ o.pt/livecams/areia-branca/\nGenerated 2026-12-20 15:00 UTC from Open-Mete
  o.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spo
  t=areia-branca
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=areia-branca
@@ -111,61 +135,61 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:4bb7029ae4eb78ab@surf-windows
-DTSTAMP:20261220T120000Z
+DTSTAMP:20261220T150000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T180000Z
-SUMMARY:🔥 Areia Branca 9/10 · 1.5m 12s WNW · 1kn ENE
+SUMMARY:🔥 Areia Branca 9/10 · 1.6m 12s WNW · 1kn ENE
 DESCRIPTION:Best 9/10 at 12:00. Forecast confidence: low. 4 wave models say
   1.4 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  wind
  \nSat 08:00     8.4   1.5m 12.5s WNW   1.4m           3kn (g6)   E glassy\
  nSat 09:00     7.8   1.5m 12.4s WNW   1.4m           3kn (g6)   E glassy\n
- Sat 10:00     7.7   1.5m 12.4s WNW   1.4m           2kn (g4)   E glassy\nS
- at 11:00     8.1   1.5m 12.3s WNW   1.3m           2kn (g4)   E glassy\nSa
- t 12:00       9   1.5m 12.2s WNW   1.3m           1kn (g4) ENE glassy\nSat
+ Sat 10:00     7.7   1.5m 12.4s WNW   1.3m           2kn (g4)   E glassy\nS
+ at 11:00     8.1   1.6m 12.3s WNW   1.3m           2kn (g4)   E glassy\nSa
+ t 12:00       9   1.6m 12.2s WNW   1.3m           1kn (g4) ENE glassy\nSat
   13:00       8   1.6m 12.1s WNW   1.3m           2kn (g8)   N glassy\nSat 
  14:00     7.2   1.6m 12.1s WNW   1.3m           3kn (g8) NNW glassy\nSat 1
  5:00     6.4   1.6m 12.0s WNW   1.3m           4kn (g8) NNW glassy\nSat 16
  :00     6.2   1.6m 11.9s WNW   1.3m           4kn (g4) NNW glassy\nSat 17:
- 00     6.5   1.6m 11.9s WNW   1.3m           2kn (g4) NNW glassy\n\nCheck 
+ 00     6.5   1.6m 11.8s WNW   1.3m           2kn (g4) NNW glassy\n\nCheck 
  the webcam before you go: https://beachcam.meo.pt/livecams/areia-branca/\n
- Generated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ Generated 2026-12-20 15:00 UTC from Open-Meteo.\n\nFull forecast: https://
  tutubanas.github.io/surf-calendar-plugin/#spot=areia-branca
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=areia-branca
 LOCATION:Areia Branca
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Areia Branca 9/10 · 1.5m 12s WNW · 1kn ENE
+DESCRIPTION:🔥 Areia Branca 9/10 · 1.6m 12s WNW · 1kn ENE
 TRIGGER;VALUE=DATE-TIME:20261226T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:683f383e8b95b82a@surf-windows
-DTSTAMP:20261220T120000Z
+DTSTAMP:20261220T150000Z
 DTSTART:20261227T080000Z
 DTEND:20261227T180000Z
-SUMMARY:🔥 Areia Branca 8.5/10 · 2.5m 16s NW · 5kn NE
+SUMMARY:🔥 Areia Branca 8.5/10 · 2.5m 15s NW · 5kn NE
 DESCRIPTION:Best 8.5/10 at 13:00. Forecast confidence: low. 3 wave models s
- ay 2.1 to 3.1 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nSun 08:00       8   2.2m 14.2s  NW   1.8m           3kn (g8)   N glass
- y\nSun 09:00     7.3   2.3m 14.6s  NW   1.9m           2kn (g8)   N glassy
- \nSun 10:00     6.3   2.3m 14.6s  NW   1.9m           4kn (g16)   W glassy
- \nSun 11:00     6.7   2.4m 15.0s  NW   2.0m           6kn (g14) SSW cross\
- nSun 12:00     8.1   2.4m 16.1s  NW   2.0m           6kn (g12) ESE offshor
- e\nSun 13:00     8.5   2.5m 16.1s  NW   2.1m           5kn (g11)  NE cross
- \nSun 14:00     8.5   2.6m 16.0s  NW   2.1m           5kn (g11) NNE cross\
- nSun 15:00     7.5   2.6m 15.7s  NW   2.1m           5kn (g12) NNE cross\n
- Sun 16:00     6.9   2.7m 15.6s  NW   2.2m           5kn (g12) NNE cross\nS
- un 17:00     6.7   2.8m 15.4s  NW   2.2m           6kn (g13) NNE cross\n\n
+ ay 2.1 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSun 08:00       8   2.2m 13.7s  NW   1.7m           3kn (g8)   N glass
+ y\nSun 09:00     7.3   2.3m 14.6s  NW   1.8m           2kn (g8)   N glassy
+ \nSun 10:00     6.3   2.3m 14.8s  NW   1.9m           4kn (g16)   W glassy
+ \nSun 11:00     6.7   2.4m 14.6s  NW   1.9m           6kn (g14) SSW cross\
+ nSun 12:00     8.1   2.4m 14.9s  NW   2.0m           6kn (g12) ESE offshor
+ e\nSun 13:00     8.5   2.5m 15.1s  NW   2.1m           5kn (g11)  NE cross
+ \nSun 14:00     8.5   2.6m 14.8s  NW   2.1m           5kn (g11) NNE cross\
+ nSun 15:00     7.5   2.6m 14.6s  NW   2.1m           5kn (g12) NNE cross\n
+ Sun 16:00     6.8   2.7m 14.6s  NW   2.2m           5kn (g12) NNE cross\nS
+ un 17:00     6.7   2.8m 14.7s  NW   2.2m           6kn (g13) NNE cross\n\n
  Check the webcam before you go: https://beachcam.meo.pt/livecams/areia-bra
- nca/\nGenerated 2026-12-20 12:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ nca/\nGenerated 2026-12-20 15:00 UTC from Open-Meteo.\n\nFull forecast: ht
  tps://tutubanas.github.io/surf-calendar-plugin/#spot=areia-branca
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=areia-branca
 LOCATION:Areia Branca
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Areia Branca 8.5/10 · 2.5m 16s NW · 5kn NE
+DESCRIPTION:🔥 Areia Branca 8.5/10 · 2.5m 15s NW · 5kn NE
 TRIGGER;VALUE=DATE-TIME:20261227T060000Z
 END:VALARM
 END:VEVENT
