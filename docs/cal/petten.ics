@@ -8,50 +8,25 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:2992276815e5d4f1@surf-windows
-DTSTAMP:20261221T180000Z
-DTSTART:20261222T080000Z
-DTEND:20261222T110000Z
-SUMMARY:🤏 Petten 5/10 · 1.0m 6s SW · 6kn SSE
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium. 5 wave models 
- say 0.8 to 1.3 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nTue 09:00       5   1.0m  6.1s  SW   0.8m           6kn (g11) SSE cro
- ss\nTue 10:00       5   1.0m  6.3s  SW   0.7m           6kn (g10) SSE cros
- s\nTue 11:00       5   0.9m  6.0s  SW   0.7m           5kn (g9) SSE glassy
- \n\nCheck the webcam before you go: https://www.strandweer.nu/livestreams/
- petten/\nGenerated 2026-12-21 18:00 UTC from Open-Meteo.\n\nFull forecast:
-  https://tutubanas.github.io/surf-calendar-plugin/#spot=petten
+UID:a5315de90536eeb0@surf-windows
+DTSTAMP:20261221T210000Z
+DTSTART:20261224T090000Z
+DTEND:20261224T120000Z
+SUMMARY:🤏 Petten 5/10 · 1.9m 6s W · 11kn W
+DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: medium. 5 wave models 
+ say 1.8 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nThu 10:00       5   1.9m  6.3s   W   1.7m          11kn (g20)   W ons
+ hore\nThu 11:00       5   1.8m  6.2s WNW   1.7m          10kn (g18)   W on
+ shore\nThu 12:00       5   1.7m  6.0s WNW   1.6m           9kn (g17) WSW o
+ nshore\n\nCheck the webcam before you go: https://www.strandweer.nu/livest
+ reams/petten/\nGenerated 2026-12-21 21:00 UTC from Open-Meteo.\n\nFull for
+ ecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=petten
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=petten
 LOCATION:Petten
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Petten 5/10 · 1.0m 6s SW · 6kn SSE
-TRIGGER;VALUE=DATE-TIME:20261222T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:154d135cb65a959e@surf-windows
-DTSTAMP:20261221T180000Z
-DTSTART:20261224T110000Z
-DTEND:20261224T160000Z
-SUMMARY:🤏 Petten 5/10 · 1.8m 6s NW · 11kn W
-DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low. 4 wave models say
-  1.7 to 3.3 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 12:00       5   1.8m  6.3s  NW   1.6m          11kn (g23)   W onshor
- e\nThu 13:00       5   1.7m  6.2s   W   1.6m          10kn (g19)   W onsho
- re\nThu 14:00       5   1.7m  6.2s   W   1.6m          10kn (g18)   W onsh
- ore\nThu 15:00       5   1.7m  6.4s  NW   1.5m          11kn (g20)   W ons
- hore\nThu 16:00       5   1.7m  6.3s  NW   1.6m          11kn (g19)   W on
- shore\n\nCheck the webcam before you go: https://www.strandweer.nu/livestr
- eams/petten/\nGenerated 2026-12-21 18:00 UTC from Open-Meteo.\n\nFull fore
- cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=petten
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=petten
-LOCATION:Petten
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Petten 5/10 · 1.8m 6s NW · 11kn W
+DESCRIPTION:🤏 Petten 5/10 · 1.9m 6s W · 11kn W
 TRIGGER;VALUE=DATE-TIME:20261224T050000Z
 END:VALARM
 END:VEVENT

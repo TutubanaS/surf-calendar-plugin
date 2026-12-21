@@ -9,23 +9,23 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:6dc85c4eba950051@surf-windows
-DTSTAMP:20261221T180000Z
+DTSTAMP:20261221T210000Z
 DTSTART:20261222T080000Z
 DTEND:20261222T160000Z
-SUMMARY:🔥 Terschelling (Midsland aan Zee) 8.5/10 · 0.9m 12s NNW · 8kn 
+SUMMARY:🔥 Terschelling (Midsland aan Zee) 8.5/10 · 0.9m 12s NNW · 7kn 
  S
-DESCRIPTION:Best 8.5/10 at 15:00. Forecast confidence: high. 5 wave models 
- say 0.7 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nTue 09:00     7.5   1.0m  8.2s NNW   0.7m           9kn (g17) SSE off
- shore\nTue 10:00       5   1.0m  8.4s NNW   0.7m          10kn (g17) SSE o
- ffshore\nTue 11:00       5   1.0m  9.2s NNW   0.7m           9kn (g17) SSE
-  offshore\nTue 12:00       5   0.9m  9.2s NNW   0.7m           9kn (g16) S
- SE offshore\nTue 13:00       5   0.9m  9.2s NNW   0.7m           9kn (g15)
-  SSE offshore\nTue 14:00       5   0.9m  9.4s NNW   0.7m           8kn (g1
- 5)   S offshore\nTue 15:00     8.5   0.9m 11.7s NNW   0.8m           8kn (
- g14)   S offshore\nTue 16:00     8.5   0.8m 11.7s NNW   0.8m           7kn
-  (g13)   S offshore\n\nCheck the webcam before you go: https://strandpavil
- joendebranding.nl/webcam/\nGenerated 2026-12-21 18:00 UTC from Open-Meteo.
+DESCRIPTION:Best 8.5/10 at 14:00. Forecast confidence: high. 5 wave models 
+ say 0.7 to 0.9 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nTue 09:00       5   1.0m  8.0s  NW   0.7m           9kn (g18) SSE off
+ shore\nTue 10:00     6.2   1.0m  8.0s  NW   0.7m           9kn (g16) SSE o
+ ffshore\nTue 11:00       5   1.0m  9.2s  NW   0.7m           9kn (g15) SSE
+  offshore\nTue 12:00       6   0.9m  9.2s NNW   0.7m           9kn (g16) S
+ SE offshore\nTue 13:00     6.2   0.9m  9.2s NNW   0.7m           9kn (g16)
+    S offshore\nTue 14:00     8.5   0.9m 11.6s NNW   0.8m           7kn (g1
+ 5)   S offshore\nTue 15:00     8.5   0.9m 11.8s NNW   0.8m           8kn (
+ g13)   S offshore\nTue 16:00     8.5   0.8m 11.9s NNW   0.8m           7kn
+  (g13) SSW offshore\n\nCheck the webcam before you go: https://strandpavil
+ joendebranding.nl/webcam/\nGenerated 2026-12-21 21:00 UTC from Open-Meteo.
  \n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=
  terschelling
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=terschelling
@@ -34,8 +34,34 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Terschelling (Midsland aan Zee) 8.5/10 · 0.9m 12s NNW · 
- 8kn S
+ 7kn S
 TRIGGER;VALUE=DATE-TIME:20261222T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d3e66220ddfb3649@surf-windows
+DTSTAMP:20261221T210000Z
+DTSTART:20261228T080000Z
+DTEND:20261228T120000Z
+SUMMARY:🤏 Terschelling (Midsland aan Zee) 5/10 · 2.1m 7s WNW · 22kn WS
+ W
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 4 wave models say
+  1.1 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 09:00       5   2.1m  6.8s WNW   1.8m          22kn (g29) WSW cross\
+ nMon 10:00       5   2.1m  7.0s WNW   1.8m          22kn (g29) WSW cross\n
+ Mon 11:00       5   2.1m  7.0s WNW   1.8m          23kn (g29) WSW cross\nM
+ on 12:00       5   2.1m  7.0s WNW   1.8m          23kn (g29) WSW cross\n\n
+ Check the webcam before you go: https://strandpaviljoendebranding.nl/webca
+ m/\nGenerated 2026-12-21 21:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://tutubanas.github.io/surf-calendar-plugin/#spot=terschelling
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=terschelling
+LOCATION:Terschelling (Midsland aan Zee)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Terschelling (Midsland aan Zee) 5/10 · 2.1m 7s WNW · 22k
+ n WSW
+TRIGGER;VALUE=DATE-TIME:20261228T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

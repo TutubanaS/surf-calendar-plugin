@@ -9,34 +9,34 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-ea6f1d36ed63eaa4@surf-windows
-DTSTAMP:20261221T180000Z
+DTSTAMP:20261221T210000Z
 DTSTART:20261223T080000Z
 DTEND:20261223T130000Z
-SUMMARY:🔥 Rodiles 9.5/10 · 2.8m 13s NW · 5kn SW
-DESCRIPTION:Best 9.5/10 at 09:00. Forecast confidence: medium. 5 wave model
- s say 1.9 to 3.3 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nWed 09:00     9.5   2.8m 13.1s  NW   1.9m           5kn (g10)  SW g
- lassy\nWed 10:00       9   2.7m 12.9s  NW   1.9m           6kn (g10)  SW o
- ffshore\nWed 11:00       9   2.6m 12.8s  NW   1.8m           4kn (g10)  SW
-  glassy\nWed 12:00     7.9   2.6m 12.6s  NW   1.7m           3kn (g8) SSW 
- glassy\nWed 13:00       6   2.5m 12.4s  NW   1.7m           4kn (g8) WSW g
- lassy\n\nCheck the webcam before you go: https://www.webcamsdeasturias.com
- /asturias/comarca-de-la-sidra/villaviciosa/rodiles/rodiles-surf-hd/120/\nN
- otes: River-mouth left that only works for about two hours either side of 
- low tide.\nGenerated 2026-12-21 18:00 UTC from Open-Meteo.\n\nFull forecas
- t: https://tutubanas.github.io/surf-calendar-plugin/#spot=rodiles
+SUMMARY:🔥 Rodiles 9.5/10 · 2.8m 13s NW · 6kn SW
+DESCRIPTION:Best 9.5/10 at 09:00. Forecast confidence: high. 5 wave models 
+ say 1.9 to 3.3 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nWed 09:00     9.5   2.8m 13.1s  NW   1.9m           6kn (g10)  SW off
+ shore\nWed 10:00       9   2.7m 12.9s  NW   1.9m           5kn (g10)  SW o
+ ffshore\nWed 11:00       9   2.6m 12.8s  NW   1.8m           4kn (g9)  SW 
+ glassy\nWed 12:00     7.9   2.6m 12.6s  NW   1.7m           3kn (g7) SSW g
+ lassy\nWed 13:00       6   2.5m 12.4s  NW   1.7m           3kn (g7) WSW gl
+ assy\n\nCheck the webcam before you go: https://www.webcamsdeasturias.com/
+ asturias/comarca-de-la-sidra/villaviciosa/rodiles/rodiles-surf-hd/120/\nNo
+ tes: River-mouth left that only works for about two hours either side of l
+ ow tide.\nGenerated 2026-12-21 21:00 UTC from Open-Meteo.\n\nFull forecast
+ : https://tutubanas.github.io/surf-calendar-plugin/#spot=rodiles
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=rodiles
 LOCATION:Rodiles
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Rodiles 9.5/10 · 2.8m 13s NW · 5kn SW
+DESCRIPTION:🔥 Rodiles 9.5/10 · 2.8m 13s NW · 6kn SW
 TRIGGER;VALUE=DATE-TIME:20261223T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-6d85e2b6d0ea0db6@surf-windows
-DTSTAMP:20261221T180000Z
+DTSTAMP:20261221T210000Z
 DTSTART:20261224T080000Z
 DTEND:20261224T170000Z
 SUMMARY:🔥 Rodiles 9.5/10 · 3.1m 20s NW · 4kn S
@@ -54,7 +54,7 @@ DESCRIPTION:Best 9.5/10 at 10:00. Forecast confidence: medium. 5 wave model
  Check the webcam before you go: https://www.webcamsdeasturias.com/asturias
  /comarca-de-la-sidra/villaviciosa/rodiles/rodiles-surf-hd/120/\nNotes: Riv
  er-mouth left that only works for about two hours either side of low tide.
- \nGenerated 2026-12-21 18:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ \nGenerated 2026-12-21 21:00 UTC from Open-Meteo.\n\nFull forecast: https:
  //tutubanas.github.io/surf-calendar-plugin/#spot=rodiles
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=rodiles
 LOCATION:Rodiles
@@ -67,7 +67,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-d568710707621d16@surf-windows
-DTSTAMP:20261221T180000Z
+DTSTAMP:20261221T210000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T130000Z
 SUMMARY:🔥 Rodiles 8/10 · 1.8m 15s NW · 6kn S
@@ -81,7 +81,7 @@ DESCRIPTION:Best 8/10 at 11:00. Forecast confidence: low. 4 wave models say
  y\n\nCheck the webcam before you go: https://www.webcamsdeasturias.com/ast
  urias/comarca-de-la-sidra/villaviciosa/rodiles/rodiles-surf-hd/120/\nNotes
  : River-mouth left that only works for about two hours either side of low 
- tide.\nGenerated 2026-12-21 18:00 UTC from Open-Meteo.\n\nFull forecast: h
+ tide.\nGenerated 2026-12-21 21:00 UTC from Open-Meteo.\n\nFull forecast: h
  ttps://tutubanas.github.io/surf-calendar-plugin/#spot=rodiles
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=rodiles
 LOCATION:Rodiles
@@ -94,59 +94,60 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-b386684ccc4497f9@surf-windows
-DTSTAMP:20261221T180000Z
+DTSTAMP:20261221T210000Z
 DTSTART:20261227T080000Z
 DTEND:20261227T140000Z
-SUMMARY:🔥 Rodiles 8/10 · 2.7m 13s NW · 1kn E
-DESCRIPTION:Best 8/10 at 10:00. Forecast confidence: low. 4 wave models say
-  1.6 to 3.4 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 09:00     7.1   2.6m 13.4s NNW   2.0m           1kn (g6) ESE glassy\
- nSun 10:00       8   2.7m 13.4s  NW   2.1m           1kn (g6)   E glassy\n
- Sun 11:00       8   2.8m 13.3s  NW   2.2m           2kn (g6)   E glassy\nS
- un 12:00       8   2.8m 13.3s  NW   2.2m           2kn (g6)   E glassy\nSu
- n 13:00       8   2.9m 13.4s  NW   2.3m           2kn (g6)   E glassy\nSun
-  14:00       6   2.9m 14.5s NNW   2.4m           2kn (g6)   E glassy\n\nCh
- eck the webcam before you go: https://www.webcamsdeasturias.com/asturias/c
- omarca-de-la-sidra/villaviciosa/rodiles/rodiles-surf-hd/120/\nNotes: River
- -mouth left that only works for about two hours either side of low tide.\n
- Generated 2026-12-21 18:00 UTC from Open-Meteo.\n\nFull forecast: https://
- tutubanas.github.io/surf-calendar-plugin/#spot=rodiles
+SUMMARY:🔥 Rodiles 8.5/10 · 2.8m 13s NW · 4kn SE
+DESCRIPTION:Best 8.5/10 at 12:00. Forecast confidence: low. 4 wave models s
+ ay 1.7 to 3.6 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSun 09:00     6.6   2.6m 13.4s NNW   2.0m           4kn (g13)  NE glas
+ sy\nSun 10:00     7.5   2.7m 13.4s  NW   2.1m           4kn (g12) ENE glas
+ sy\nSun 11:00       8   2.8m 13.3s  NW   2.2m           3kn (g14) ESE glas
+ sy\nSun 12:00     8.5   2.8m 13.3s  NW   2.2m           4kn (g14)  SE glas
+ sy\nSun 13:00     8.5   2.9m 13.4s  NW   2.3m           5kn (g14)  SE glas
+ sy\nSun 14:00     6.5   2.9m 14.5s NNW   2.4m           5kn (g13)  SE glas
+ sy\n\nCheck the webcam before you go: https://www.webcamsdeasturias.com/as
+ turias/comarca-de-la-sidra/villaviciosa/rodiles/rodiles-surf-hd/120/\nNote
+ s: River-mouth left that only works for about two hours either side of low
+  tide.\nGenerated 2026-12-21 21:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://tutubanas.github.io/surf-calendar-plugin/#spot=rodiles
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=rodiles
 LOCATION:Rodiles
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Rodiles 8/10 · 2.7m 13s NW · 1kn E
+DESCRIPTION:🔥 Rodiles 8.5/10 · 2.8m 13s NW · 4kn SE
 TRIGGER;VALUE=DATE-TIME:20261227T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-75422cde118009d9@surf-windows
-DTSTAMP:20261221T180000Z
+DTSTAMP:20261221T210000Z
 DTSTART:20261228T080000Z
-DTEND:20261228T160000Z
-SUMMARY:🔥 Rodiles 8/10 · 2.5m 13s NNW · 3kn NE
-DESCRIPTION:Best 8/10 at 13:00. Forecast confidence: low. 4 wave models say
-  1.7 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 09:00     6.5   2.6m 13.2s NNW   1.9m           1kn (g6)  SE glassy\
- nMon 10:00     6.8   2.6m 13.2s NNW   1.9m           1kn (g7) ENE glassy\n
- Mon 11:00     7.5   2.6m 13.1s NNW   1.9m           2kn (g8)  NE glassy\nM
- on 12:00     7.5   2.5m 13.1s NNW   1.9m           3kn (g8)  NE glassy\nMo
- n 13:00       8   2.5m 13.0s NNW   1.9m           3kn (g9)  NE glassy\nMon
-  14:00     7.5   2.5m 12.9s NNW   1.9m           3kn (g9)  NE glassy\nMon 
- 15:00     7.5   2.5m 12.6s NNW   1.9m           3kn (g9)  NE glassy\nMon 1
- 6:00     6.6   2.4m 12.5s NNW   1.9m           3kn (g9)  NE glassy\n\nChec
- k the webcam before you go: https://www.webcamsdeasturias.com/asturias/com
- arca-de-la-sidra/villaviciosa/rodiles/rodiles-surf-hd/120/\nNotes: River-m
- outh left that only works for about two hours either side of low tide.\nGe
- nerated 2026-12-21 18:00 UTC from Open-Meteo.\n\nFull forecast: https://tu
- tubanas.github.io/surf-calendar-plugin/#spot=rodiles
+DTEND:20261228T170000Z
+SUMMARY:🔥 Rodiles 9.5/10 · 2.5m 13s NNW · 3kn SW
+DESCRIPTION:Best 9.5/10 at 13:00. Forecast confidence: low. 4 wave models s
+ ay 1.7 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nMon 09:00     6.5   2.6m 13.2s NNW   1.9m           3kn (g9) WSW glass
+ y\nMon 10:00     7.3   2.6m 13.2s NNW   1.9m           3kn (g9) WSW glassy
+ \nMon 11:00       9   2.6m 13.1s NNW   1.9m           3kn (g8) WSW glassy\
+ nMon 12:00       9   2.5m 13.1s NNW   1.9m           3kn (g8)  SW glassy\n
+ Mon 13:00     9.5   2.5m 13.0s NNW   1.9m           3kn (g8)  SW glassy\nM
+ on 14:00       9   2.5m 12.9s NNW   1.9m           3kn (g8)  SW glassy\nMo
+ n 15:00       9   2.5m 12.6s NNW   1.9m           2kn (g8)  SW glassy\nMon
+  16:00     8.1   2.4m 12.5s NNW   1.9m           2kn (g9)  SW glassy\nMon 
+ 17:00     7.1   2.4m 12.4s NNW   1.8m           2kn (g9) WSW glassy\n\nChe
+ ck the webcam before you go: https://www.webcamsdeasturias.com/asturias/co
+ marca-de-la-sidra/villaviciosa/rodiles/rodiles-surf-hd/120/\nNotes: River-
+ mouth left that only works for about two hours either side of low tide.\nG
+ enerated 2026-12-21 21:00 UTC from Open-Meteo.\n\nFull forecast: https://t
+ utubanas.github.io/surf-calendar-plugin/#spot=rodiles
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=rodiles
 LOCATION:Rodiles
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Rodiles 8/10 · 2.5m 13s NNW · 3kn NE
+DESCRIPTION:🔥 Rodiles 9.5/10 · 2.5m 13s NNW · 3kn SW
 TRIGGER;VALUE=DATE-TIME:20261228T050000Z
 END:VALARM
 END:VEVENT
