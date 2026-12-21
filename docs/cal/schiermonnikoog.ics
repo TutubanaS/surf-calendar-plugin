@@ -8,24 +8,31 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:e1e434b82ab63dc5@surf-windows
+UID:2824ab7bee45f55d@surf-windows
 DTSTAMP:20261221T210000Z
-DTSTART:20261228T090000Z
-DTEND:20261228T110000Z
-SUMMARY:🤏 Schiermonnikoog 5/10 · 1.5m 8s NW · 24kn WSW
-DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low. 4 wave models say
-  0.6 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 10:00       5   1.5m  7.5s  NW   1.2m          24kn (g30) WSW cross\
- nMon 11:00       5   1.4m  8.2s  NW   1.2m          24kn (g30) WSW cross\n
- \nGenerated 2026-12-21 21:00 UTC from Open-Meteo.\n\nFull forecast: https:
- //tutubanas.github.io/surf-calendar-plugin/#spot=schiermonnikoog
+DTSTART:20261222T080000Z
+DTEND:20261222T160000Z
+SUMMARY:🤏 Schiermonnikoog 5/10 · 0.5m 9s NNW · 12kn SSE
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high. 5 wave models sa
+ y 0.5 to 0.7 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nTue 09:00       5   0.5m  9.2s NNW   0.5m          12kn (g16) SSE offsh
+ ore\nTue 10:00       5   0.5m  9.2s NNW   0.6m          11kn (g16) SSE off
+ shore\nTue 11:00       5   0.5m 10.2s NNW   0.6m          11kn (g15) SSE o
+ ffshore\nTue 12:00       5   0.5m 10.7s NNW   0.6m          10kn (g14) SSE
+  offshore\nTue 13:00       5   0.5m 11.1s NNW   0.6m          10kn (g14) S
+ SE offshore\nTue 14:00       5   0.5m 11.4s NNW   0.5m           9kn (g13)
+  SSE offshore\nTue 15:00       5   0.5m 11.7s NNW   0.5m           8kn (g1
+ 2)   S offshore\nTue 16:00       5   0.4m 11.8s NNW   0.5m           7kn (
+ g11)   S offshore\n\nGenerated 2026-12-21 21:00 UTC from Open-Meteo.\n\nFu
+ ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=schier
+ monnikoog
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=schiermonnikoog
 LOCATION:Schiermonnikoog
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Schiermonnikoog 5/10 · 1.5m 8s NW · 24kn WSW
-TRIGGER;VALUE=DATE-TIME:20261228T050000Z
+DESCRIPTION:🤏 Schiermonnikoog 5/10 · 0.5m 9s NNW · 12kn SSE
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

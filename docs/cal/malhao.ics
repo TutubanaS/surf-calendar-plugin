@@ -8,54 +8,62 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:2d5daa0bc9e31a55@surf-windows
-DTSTAMP:20261221T210000Z
-DTSTART:20261222T150000Z
-DTEND:20261222T180000Z
-SUMMARY:🤏 Malhão (Milfontes) 6/10 · 2.2m 11s WNW · 12kn NNW
-DESCRIPTION:Best 6/10 at 15:00. Forecast confidence: high. 5 wave models sa
- y 2.1 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nTue 15:00       6   2.2m 11.2s WNW   1.9m          12kn (g25) NNW onsho
- re\nTue 16:00       6   2.2m 11.1s WNW   1.9m          10kn (g21) NNW onsh
- ore\nTue 17:00       6   2.2m 11.1s WNW   1.9m           8kn (g18) NNW ons
- hore\n\nGenerated 2026-12-21 21:00 UTC from Open-Meteo.\n\nFull forecast: 
- https://tutubanas.github.io/surf-calendar-plugin/#spot=malhao
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=malhao
-LOCATION:Malhão (Milfontes)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Malhão (Milfontes) 6/10 · 2.2m 11s WNW · 12kn NNW
-TRIGGER;VALUE=DATE-TIME:20261222T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:ac1c9a17f4f59462@surf-windows
 DTSTAMP:20261221T210000Z
 DTSTART:20261223T080000Z
 DTEND:20261223T180000Z
-SUMMARY:🔥 Malhão (Milfontes) 9.5/10 · 2.0m 11s NW · 5kn ENE
-DESCRIPTION:Best 9.5/10 at 09:00. Forecast confidence: high. 5 wave models 
- say 1.8 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nWed 08:00     8.5   2.0m 11.3s  NW   1.8m           5kn (g11)  NE cro
- ss\nWed 09:00     9.5   2.0m 11.2s  NW   1.8m           5kn (g9) ENE glass
- y\nWed 10:00     9.5   1.9m 11.2s  NW   1.7m           6kn (g10) ENE offsh
- ore\nWed 11:00     9.5   1.9m 11.2s  NW   1.7m           7kn (g13) ENE off
- shore\nWed 12:00     9.5   1.8m 11.2s  NW   1.7m           8kn (g14) ENE o
- ffshore\nWed 13:00     9.5   1.8m 11.2s  NW   1.6m           8kn (g14)  NE
-  offshore\nWed 14:00       9   1.8m 11.2s  NW   1.6m           9kn (g16) E
- NE offshore\nWed 15:00       9   1.7m 12.3s  NW   1.6m           8kn (g16)
-  ENE offshore\nWed 16:00       9   1.7m 12.2s  NW   1.5m           7kn (g1
- 4)  NE offshore\nWed 17:00       8   1.7m 12.2s  NW   1.5m           6kn (
- g12)  NE cross\n\nGenerated 2026-12-21 21:00 UTC from Open-Meteo.\n\nFull 
- forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=malhao
+SUMMARY:🔥 Malhão (Milfontes) 9/10 · 1.9m 11s NW · 8kn NE
+DESCRIPTION:Best 9/10 at 10:00. Forecast confidence: high. 5 wave models sa
+ y 1.8 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nWed 08:00     6.5   2.0m 11.3s  NW   1.5m          11kn (g17)  NE cross
+ \nWed 09:00     6.5   2.0m 11.2s  NW   1.5m          10kn (g15)  NE cross\
+ nWed 10:00       9   1.9m 11.2s  NW   1.5m           8kn (g13)  NE offshor
+ e\nWed 11:00     6.5   1.9m 11.2s  NW   1.5m           9kn (g13)  NE cross
+ \nWed 12:00     6.5   1.8m 11.2s  NW   1.4m           9kn (g13)  NE cross\
+ nWed 13:00     6.5   1.8m 11.2s  NW   1.4m           9kn (g12)  NE cross\n
+ Wed 14:00     6.5   1.8m 11.2s  NW   1.4m           8kn (g13)  NE cross\nW
+ ed 15:00     6.5   1.7m 12.3s  NW   1.4m           8kn (g13)  NE cross\nWe
+ d 16:00       9   1.7m 12.2s  NW   1.3m           8kn (g12)  NE offshore\n
+ Wed 17:00       9   1.7m 12.2s  NW   1.3m           8kn (g11)  NE offshore
+ \n\nGenerated 2026-12-21 21:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://tutubanas.github.io/surf-calendar-plugin/#spot=malhao
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=malhao
 LOCATION:Malhão (Milfontes)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Malhão (Milfontes) 9.5/10 · 2.0m 11s NW · 5kn ENE
+DESCRIPTION:🔥 Malhão (Milfontes) 9/10 · 1.9m 11s NW · 8kn NE
 TRIGGER;VALUE=DATE-TIME:20261223T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:8606e1ce7ebfaec3@surf-windows
+DTSTAMP:20261221T210000Z
+DTSTART:20261224T080000Z
+DTEND:20261224T180000Z
+SUMMARY:🔥 Malhão (Milfontes) 8/10 · 2.2m 20s WNW · 10kn ENE
+DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 5 wave models say
+  1.9 to 3.5 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nThu 08:00       8   2.2m 20.1s WNW   2.4m          10kn (g14) ENE offsho
+ re\nThu 09:00       8   2.3m 19.8s WNW   2.5m          11kn (g15) ENE offs
+ hore\nThu 10:00       8   2.4m 19.4s WNW   2.6m          11kn (g16) ENE of
+ fshore\nThu 11:00       8   2.4m 18.9s WNW   2.6m          10kn (g15) ENE 
+ offshore\nThu 12:00       8   2.5m 18.6s WNW   2.7m          10kn (g14) EN
+ E offshore\nThu 13:00       8   2.5m 18.2s WNW   2.7m           9kn (g14) 
+ ENE offshore\nThu 14:00       8   2.6m 18.0s WNW   2.7m           9kn (g14
+ ) ENE offshore\nThu 15:00       8   2.6m 17.7s WNW   2.8m           9kn (g
+ 13) ENE offshore\nThu 16:00       8   2.6m 17.4s WNW   2.8m           9kn 
+ (g13) ENE offshore\nThu 17:00       8   2.6m 17.2s WNW   2.8m           8k
+ n (g12) ENE offshore\n\nGenerated 2026-12-21 21:00 UTC from Open-Meteo.\n\
+ nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mal
+ hao
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=malhao
+LOCATION:Malhão (Milfontes)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Malhão (Milfontes) 8/10 · 2.2m 20s WNW · 10kn ENE
+TRIGGER;VALUE=DATE-TIME:20261224T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -63,20 +71,20 @@ UID:e8412c9364477b8e@surf-windows
 DTSTAMP:20261221T210000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T180000Z
-SUMMARY:🔥 Malhão (Milfontes) 10/10 · 2.1m 15s WNW · 8kn E
-DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: low. 4 wave models sa
- y 2.0 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nFri 08:00       8   2.2m 15.0s WNW   2.4m           7kn (g15)   E offsh
- ore\nFri 09:00      10   2.1m 14.9s WNW   2.3m           8kn (g15)   E off
- shore\nFri 10:00      10   2.1m 14.8s WNW   2.2m           9kn (g20)   E o
- ffshore\nFri 11:00      10   2.0m 14.7s WNW   2.2m          10kn (g20)   E
-  offshore\nFri 12:00      10   2.0m 14.5s WNW   2.1m          11kn (g20)  
-  E offshore\nFri 13:00      10   1.9m 14.4s WNW   2.0m          11kn (g19)
-    E offshore\nFri 14:00      10   1.9m 14.3s WNW   2.0m          10kn (g1
- 9)   E offshore\nFri 15:00      10   1.9m 14.3s WNW   1.9m           9kn (
- g19)   E offshore\nFri 16:00      10   1.8m 14.2s WNW   1.9m           7kn
-  (g9)   E offshore\nFri 17:00      10   1.8m 14.2s WNW   1.8m           5k
- n (g9)   E offshore\n\nGenerated 2026-12-21 21:00 UTC from Open-Meteo.\n\n
+SUMMARY:🔥 Malhão (Milfontes) 10/10 · 2.2m 15s WNW · 13kn E
+DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
+ y 2.0 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nFri 08:00      10   2.2m 15.0s WNW   2.2m          13kn (g15)   E offsh
+ ore\nFri 09:00      10   2.1m 14.9s WNW   2.1m          13kn (g15)   E off
+ shore\nFri 10:00      10   2.1m 14.8s WNW   2.1m          12kn (g16)   E o
+ ffshore\nFri 11:00      10   2.0m 14.7s WNW   2.0m          11kn (g16)   E
+  offshore\nFri 12:00      10   2.0m 14.5s WNW   2.0m          10kn (g16)  
+  E offshore\nFri 13:00      10   1.9m 14.4s WNW   1.9m           8kn (g14)
+    E offshore\nFri 14:00      10   1.9m 14.3s WNW   1.9m           8kn (g1
+ 4)   E offshore\nFri 15:00      10   1.8m 14.3s WNW   1.8m           6kn (
+ g13)   E offshore\nFri 16:00      10   1.8m 14.2s WNW   1.8m           6kn
+  (g8)   E offshore\nFri 17:00      10   1.7m 14.2s WNW   1.7m           6k
+ n (g8)   E offshore\n\nGenerated 2026-12-21 21:00 UTC from Open-Meteo.\n\n
  Full forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=malh
  ao
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=malhao
@@ -84,7 +92,7 @@ LOCATION:Malhão (Milfontes)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Malhão (Milfontes) 10/10 · 2.1m 15s WNW · 8kn E
+DESCRIPTION:🔥 Malhão (Milfontes) 10/10 · 2.2m 15s WNW · 13kn E
 TRIGGER;VALUE=DATE-TIME:20261225T060000Z
 END:VALARM
 END:VEVENT
@@ -93,27 +101,27 @@ UID:03f491603fa9963e@surf-windows
 DTSTAMP:20261221T210000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T180000Z
-SUMMARY:🔥 Malhão (Milfontes) 9/10 · 1.5m 13s WNW · 4kn ENE
+SUMMARY:🔥 Malhão (Milfontes) 9/10 · 1.6m 13s WNW · 4kn ENE
 DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
   1.4 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSat 08:00       9   1.5m 12.8s WNW   1.5m           4kn (g7) ENE glassy\
- nSat 09:00       9   1.5m 12.7s WNW   1.5m           4kn (g7) ENE glassy\n
- Sat 10:00       9   1.5m 12.7s WNW   1.5m           3kn (g7) ENE glassy\nS
- at 11:00       9   1.5m 12.7s WNW   1.4m           3kn (g8)  NE glassy\nSa
- t 12:00       8   1.5m 12.7s WNW   1.4m           4kn (g8)  NE glassy\nSat
-  13:00       8   1.5m 12.7s WNW   1.4m           4kn (g10)  NE glassy\nSat
-  14:00       8   1.5m 12.5s WNW   1.4m           5kn (g10) NNE glassy\nSat
-  15:00       8   1.5m 12.3s WNW   1.4m           5kn (g10) NNE cross\nSat 
- 16:00       8   1.5m 12.2s WNW   1.4m           5kn (g6) NNE glassy\nSat 1
- 7:00       8   1.5m 12.2s WNW   1.4m           3kn (g6) NNE glassy\n\nGene
- rated 2026-12-21 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutu
- banas.github.io/surf-calendar-plugin/#spot=malhao
+ \nSat 08:00       9   1.6m 12.8s WNW   1.5m           4kn (g5) ENE glassy\
+ nSat 09:00       9   1.5m 12.7s WNW   1.4m           4kn (g5) ENE glassy\n
+ Sat 10:00       9   1.5m 12.7s WNW   1.4m           4kn (g6)  NE glassy\nS
+ at 11:00       8   1.5m 12.7s WNW   1.4m           4kn (g6)  NE glassy\nSa
+ t 12:00       8   1.5m 12.7s WNW   1.4m           4kn (g6) NNE glassy\nSat
+  13:00       8   1.5m 12.7s WNW   1.4m           4kn (g6)   N glassy\nSat 
+ 14:00       8   1.5m 12.5s WNW   1.4m           6kn (g7)   N cross\nSat 15
+ :00     6.5   1.6m 12.3s WNW   1.4m           9kn (g9)   N cross\nSat 16:0
+ 0     5.5   1.6m 12.2s WNW   1.4m          10kn (g10)  NW onshore\nSat 17:
+ 00     6.5   1.6m 12.2s WNW   1.4m          11kn (g12)   N cross\n\nGenera
+ ted 2026-12-21 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuba
+ nas.github.io/surf-calendar-plugin/#spot=malhao
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=malhao
 LOCATION:Malhão (Milfontes)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Malhão (Milfontes) 9/10 · 1.5m 13s WNW · 4kn ENE
+DESCRIPTION:🔥 Malhão (Milfontes) 9/10 · 1.6m 13s WNW · 4kn ENE
 TRIGGER;VALUE=DATE-TIME:20261226T060000Z
 END:VALARM
 END:VEVENT
@@ -122,27 +130,27 @@ UID:c398c3dec39aaf5c@surf-windows
 DTSTAMP:20261221T210000Z
 DTSTART:20261227T080000Z
 DTEND:20261227T180000Z
-SUMMARY:🔥 Malhão (Milfontes) 9/10 · 1.9m 15s NW · 4kn N
-DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
-  1.7 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 08:00       9   1.9m 14.6s  NW   1.8m           4kn (g13)   N glassy
- \nSun 09:00       9   1.9m 15.1s  NW   1.9m           5kn (g13)   N cross\
- nSun 10:00       9   1.9m 13.7s WNW   1.9m           7kn (g18)   N cross\n
- Sun 11:00     7.5   2.0m 14.6s  NW   1.9m           8kn (g18)   N cross\nS
- un 12:00     7.5   2.1m 15.3s  NW   1.9m          10kn (g18)   N cross\nSu
- n 13:00     7.5   2.1m 15.4s  NW   2.0m           9kn (g17)   N cross\nSun
-  14:00     7.5   2.2m 15.3s  NW   2.2m           9kn (g17)   N cross\nSun 
- 15:00       9   2.3m 15.1s  NW   2.2m           8kn (g17)   N cross\nSun 1
- 6:00       9   2.4m 15.1s  NW   2.3m           7kn (g12)   N cross\nSun 17
- :00       7   2.5m 14.9s  NW   2.4m           6kn (g12) NNE cross\n\nGener
- ated 2026-12-21 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutub
- anas.github.io/surf-calendar-plugin/#spot=malhao
+SUMMARY:🤏 Malhão (Milfontes) 5.5/10 · 2.0m 15s NW · 15kn N
+DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low. 4 wave models s
+ ay 1.7 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSun 08:00       5   2.0m 12.6s  NW   1.8m          15kn (g17)   N cros
+ s\nSun 09:00     5.5   2.0m 15.1s  NW   1.9m          15kn (g17)   N cross
+ \nSun 10:00     5.5   2.1m 13.7s WNW   1.9m          15kn (g20)   N cross\
+ nSun 11:00     5.5   2.1m 14.6s  NW   1.9m          15kn (g20)   N cross\n
+ Sun 12:00     5.5   2.2m 15.3s  NW   1.9m          14kn (g20)   N cross\nS
+ un 13:00     5.5   2.2m 15.4s  NW   2.0m          14kn (g17)   N cross\nSu
+ n 14:00     5.5   2.2m 15.3s  NW   2.0m          15kn (g17)   N cross\nSun
+  15:00     5.5   2.3m 15.1s  NW   2.1m          15kn (g17)   N cross\nSun 
+ 16:00     5.5   2.3m 15.1s  NW   2.1m          15kn (g17)   N cross\nSun 1
+ 7:00     5.5   2.3m 14.9s  NW   2.1m          15kn (g20)   N cross\n\nGene
+ rated 2026-12-21 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutu
+ banas.github.io/surf-calendar-plugin/#spot=malhao
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=malhao
 LOCATION:Malhão (Milfontes)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Malhão (Milfontes) 9/10 · 1.9m 15s NW · 4kn N
+DESCRIPTION:🤏 Malhão (Milfontes) 5.5/10 · 2.0m 15s NW · 15kn N
 TRIGGER;VALUE=DATE-TIME:20261227T060000Z
 END:VALARM
 END:VEVENT
@@ -151,27 +159,27 @@ UID:234ab7d607defb1c@surf-windows
 DTSTAMP:20261221T210000Z
 DTSTART:20261228T080000Z
 DTEND:20261228T180000Z
-SUMMARY:🔥 Malhão (Milfontes) 9/10 · 2.3m 13s NW · 8kn NE
+SUMMARY:🔥 Malhão (Milfontes) 9/10 · 2.1m 13s NW · 12kn NE
 DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
   2.1 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 08:00       9   2.3m 13.4s  NW   2.0m           8kn (g17)  NE offsho
- re\nMon 09:00       9   2.3m 13.3s  NW   2.0m           8kn (g17)  NE offs
- hore\nMon 10:00       9   2.2m 13.2s  NW   2.0m           9kn (g20)  NE of
- fshore\nMon 11:00       9   2.2m 13.2s  NW   1.9m          10kn (g20)  NE 
- offshore\nMon 12:00       9   2.1m 13.1s  NW   1.9m          11kn (g20)  N
- E offshore\nMon 13:00       9   2.1m 13.1s  NW   1.9m          11kn (g22) 
-  NE offshore\nMon 14:00     8.5   2.1m 12.9s NNW   1.8m          12kn (g22
- )  NE offshore\nMon 15:00     8.5   2.0m 12.9s NNW   1.8m          12kn (g
- 22)  NE offshore\nMon 16:00     8.5   2.0m 12.8s NNW   1.8m          10kn 
- (g14)  NE offshore\nMon 17:00     7.5   2.0m 12.7s NNW   1.7m           8k
- n (g14)  NE cross\n\nGenerated 2026-12-21 21:00 UTC from Open-Meteo.\n\nFu
- ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=malhao
+ \nMon 08:00       9   2.1m 13.4s  NW   1.6m          12kn (g16)  NE offsho
+ re\nMon 09:00       9   2.1m 13.3s  NW   1.6m          12kn (g16)  NE offs
+ hore\nMon 10:00       6   2.0m 13.2s  NW   1.6m          10kn (g18)  NE cr
+ oss\nMon 11:00       6   2.0m 13.2s  NW   1.5m          11kn (g18)  NE cro
+ ss\nMon 12:00       6   1.9m 13.1s  NW   1.5m          12kn (g18)  NE cros
+ s\nMon 13:00       6   1.9m 13.1s  NW   1.5m          12kn (g21) NNE cross
+ \nMon 14:00     5.5   1.9m 12.9s NNW   1.4m          13kn (g21) NNE cross\
+ nMon 15:00     5.5   1.9m 12.9s NNW   1.4m          13kn (g21) NNE cross\n
+ Mon 16:00     5.5   1.9m 12.8s NNW   1.4m          12kn (g15) NNE cross\nM
+ on 17:00     5.5   1.8m 12.7s NNW   1.4m          11kn (g14)  NE cross\n\n
+ Generated 2026-12-21 21:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ tutubanas.github.io/surf-calendar-plugin/#spot=malhao
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=malhao
 LOCATION:Malhão (Milfontes)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Malhão (Milfontes) 9/10 · 2.3m 13s NW · 8kn NE
+DESCRIPTION:🔥 Malhão (Milfontes) 9/10 · 2.1m 13s NW · 12kn NE
 TRIGGER;VALUE=DATE-TIME:20261228T060000Z
 END:VALARM
 END:VEVENT

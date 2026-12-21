@@ -12,15 +12,15 @@ UID:2f6eac388c98e733@surf-windows
 DTSTAMP:20261221T210000Z
 DTSTART:20261222T080000Z
 DTEND:20261222T150000Z
-SUMMARY:👍 Alta Badia 7.5/10 · 6 cm new snow · sunny · -7°C
-DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: high.\n\nHour (local
- )  score  new snow  sky           temp   wind\nTue 09:00     7.5      6 cm
-    sunny           -7°C    4 km/h (g12)\nTue 10:00     7.5      6 cm   su
- nny           -7°C    5 km/h (g11)\nTue 11:00     6.5      5 cm   partly 
- sunny    -7°C    2 km/h (g11)\nTue 12:00     6.5      5 cm   sunny       
-     -7°C    3 km/h (g8)\nTue 13:00     6.5      5 cm   sunny           -7
- °C    2 km/h (g8)\nTue 14:00     6.5      4 cm   sunny           -6°C   
-  2 km/h (g7)\nTue 15:00     6.5      3 cm   sunny           -6°C    3 km/
+SUMMARY:👍 Alta Badia 6.5/10 · 6 cm new snow · partly sunny · -7°C
+DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: high.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nTue 09:00     6.5      6 cm
+    partly sunny    -7°C    4 km/h (g11)\nTue 10:00     6.5      6 cm   pa
+ rtly sunny    -7°C    3 km/h (g10)\nTue 11:00     6.5      5 cm   partly 
+ sunny    -7°C    2 km/h (g10)\nTue 12:00     5.5      5 cm   partly sunny
+     -6°C    2 km/h (g7)\nTue 13:00     6.5      5 cm   sunny           -6
+ °C    3 km/h (g7)\nTue 14:00     6.5      4 cm   sunny           -6°C   
+  2 km/h (g6)\nTue 15:00     6.5      3 cm   sunny           -6°C    3 km/
  h (g8)\n\nWeather at 2290 m. Snow depth and new snow are the weather model
  's numbers\, not the resort's own snow report.\nNotes: Gentle Dolomites ru
  ns and good food.\nGenerated 2026-12-21 21:00 UTC from Open-Meteo.\n\nFull
@@ -31,7 +31,8 @@ LOCATION:Alta Badia
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Alta Badia 7.5/10 · 6 cm new snow · sunny · -7°C
+DESCRIPTION:👍 Alta Badia 6.5/10 · 6 cm new snow · partly sunny · -7°
+ C
 TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT
@@ -60,20 +61,44 @@ TRIGGER;VALUE=DATE-TIME:20261223T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:e00acae0a8daa944@surf-windows
+UID:a7c021b5c47e0a96@surf-windows
 DTSTAMP:20261221T210000Z
-DTSTART:20261226T080000Z
-DTEND:20261226T150000Z
-SUMMARY:🤏 Alta Badia 5.5/10 · 89 cm of snow · sunny · 3°C
-DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nSat 09:00     5.5      0 cm 
-   sunny            3°C    3 km/h (g40)\nSat 10:00       5      0 cm   sun
- ny            3°C    2 km/h (g40)\nSat 11:00     5.5      0 cm   sunny   
-          3°C    1 km/h (g29)\nSat 12:00       5      0 cm   sunny        
-     3°C    0 km/h (g26)\nSat 13:00       5      0 cm   sunny            3
- °C    2 km/h (g23)\nSat 14:00     5.5      0 cm   sunny            3°C  
-   2 km/h (g22)\nSat 15:00     5.5      0 cm   sunny            2°C    3 k
- m/h (g22)\n\nWeather at 2290 m. Snow depth and new snow are the weather mo
+DTSTART:20261224T120000Z
+DTEND:20261224T150000Z
+SUMMARY:🤏 Alta Badia 5.5/10 · 5 cm new snow · snowing · -6°C
+DESCRIPTION:Best 5.5/10 at 13:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nThu 13:00     5.5      5 
+ cm   snowing         -6°C    7 km/h (g58)\nThu 14:00     5.5      6 cm   
+ snowing         -5°C    8 km/h (g54)\nThu 15:00     5.5      7 cm   snowi
+ ng         -5°C    9 km/h (g56)\n\nWeather at 2290 m. Snow depth and new 
+ snow are the weather model's numbers\, not the resort's own snow report.\n
+ Notes: Gentle Dolomites runs and good food.\nGenerated 2026-12-21 21:00 UT
+ C from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cale
+ ndar-plugin/#spot=alta-badia
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=alta-badia
+LOCATION:Alta Badia
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Alta Badia 5.5/10 · 5 cm new snow · snowing · -6°C
+TRIGGER;VALUE=DATE-TIME:20261224T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:94a34b3e1358bdee@surf-windows
+DTSTAMP:20261221T210000Z
+DTSTART:20261225T080000Z
+DTEND:20261225T150000Z
+SUMMARY:👍 Alta Badia 6.5/10 · 11 cm new snow · cloudy · -2°C
+DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nFri 09:00     6.5     11 cm 
+   cloudy          -2°C    8 km/h (g70)\nFri 10:00       6     11 cm   clo
+ udy          -2°C    9 km/h (g70)\nFri 11:00       6     10 cm   cloudy  
+         -1°C    9 km/h (g64)\nFri 12:00       5     10 cm   cloudy       
+    -1°C    9 km/h (g64)\nFri 13:00       5      9 cm   cloudy          -0
+ °C    9 km/h (g64)\nFri 14:00       5      8 cm   cloudy           0°C  
+   9 km/h (g69)\nFri 15:00       5      7 cm   cloudy           1°C    9 k
+ m/h (g69)\n\nWeather at 2290 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Gentle Dolomites
   runs and good food.\nGenerated 2026-12-21 21:00 UTC from Open-Meteo.\n\nF
  ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=alta-
@@ -83,7 +108,35 @@ LOCATION:Alta Badia
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Alta Badia 5.5/10 · 89 cm of snow · sunny · 3°C
+DESCRIPTION:👍 Alta Badia 6.5/10 · 11 cm new snow · cloudy · -2°C
+TRIGGER;VALUE=DATE-TIME:20261225T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e00acae0a8daa944@surf-windows
+DTSTAMP:20261221T210000Z
+DTSTART:20261226T080000Z
+DTEND:20261226T150000Z
+SUMMARY:🤏 Alta Badia 5.5/10 · 99 cm of snow · sunny · 2°C
+DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nSat 09:00     5.5      0 cm 
+   sunny            2°C    6 km/h (g54)\nSat 10:00     5.5      0 cm   sun
+ ny            2°C    5 km/h (g54)\nSat 11:00     5.5      0 cm   sunny   
+          2°C    3 km/h (g37)\nSat 12:00     5.5      0 cm   sunny        
+     2°C    2 km/h (g37)\nSat 13:00     5.5      0 cm   sunny            3
+ °C    1 km/h (g37)\nSat 14:00     5.5      0 cm   sunny            3°C  
+   0 km/h (g32)\nSat 15:00     5.5      0 cm   sunny            3°C    2 k
+ m/h (g32)\n\nWeather at 2290 m. Snow depth and new snow are the weather mo
+ del's numbers\, not the resort's own snow report.\nNotes: Gentle Dolomites
+  runs and good food.\nGenerated 2026-12-21 21:00 UTC from Open-Meteo.\n\nF
+ ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=alta-
+ badia
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=alta-badia
+LOCATION:Alta Badia
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Alta Badia 5.5/10 · 99 cm of snow · sunny · 2°C
 TRIGGER;VALUE=DATE-TIME:20261226T050000Z
 END:VALARM
 END:VEVENT

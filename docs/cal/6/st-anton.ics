@@ -12,13 +12,71 @@ UID:from6-4b1f30db90755eaf@surf-windows
 DTSTAMP:20261221T210000Z
 DTSTART:20261222T110000Z
 DTEND:20261222T150000Z
-SUMMARY:🤏 St. Anton am Arlberg 6/10 · 97 cm of snow · sunny · -5°C
+SUMMARY:🤏 St. Anton am Arlberg 6/10 · 97 cm of snow · sunny · -6°C
 DESCRIPTION:Best 6/10 at 12:00. Forecast confidence: high.\n\nHour (local) 
   score  new snow  sky           temp   wind\nTue 12:00       6      0 cm  
-  sunny           -5°C    5 km/h (g9)\nTue 13:00       6      0 cm   sunny
-            -5°C    4 km/h (g6)\nTue 14:00       6      0 cm   sunny      
-      -5°C    2 km/h (g4)\nTue 15:00       6      0 cm   sunny           -
- 5°C    1 km/h (g6)\n\nWeather at 2310 m. Snow depth and new snow are the 
+  sunny           -6°C    5 km/h (g10)\nTue 13:00       6      0 cm   sunn
+ y           -5°C    4 km/h (g6)\nTue 14:00       6      0 cm   sunny     
+       -5°C    3 km/h (g4)\nTue 15:00       6      0 cm   sunny           
+ -5°C    0 km/h (g6)\n\nWeather at 2310 m. Snow depth and new snow are the
+  weather model's numbers\, not the resort's own snow report.\nNotes: Big\,
+  steep and famous for off-piste.\nGenerated 2026-12-21 21:00 UTC from Open
+ -Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin
+ /#spot=st-anton
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=st-anton
+LOCATION:St. Anton am Arlberg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 St. Anton am Arlberg 6/10 · 97 cm of snow · sunny · -6
+ °C
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-4542f4d05d09c39d@surf-windows
+DTSTAMP:20261221T210000Z
+DTSTART:20261224T080000Z
+DTEND:20261224T150000Z
+SUMMARY:👍 St. Anton am Arlberg 7.5/10 · 21 cm new snow · snowing · -5
+ °C
+DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nThu 09:00     7.5     21 
+ cm   snowing         -5°C   12 km/h (g58)\nThu 10:00     7.5     24 cm   
+ snowing         -5°C   14 km/h (g57)\nThu 11:00     7.5     26 cm   snowi
+ ng         -4°C   12 km/h (g59)\nThu 12:00     6.8     28 cm   snowing   
+       -4°C   15 km/h (g63)\nThu 13:00     6.8     30 cm   snowing        
+  -3°C   17 km/h (g64)\nThu 14:00     6.8     32 cm   snowing         -4°
+ C   17 km/h (g61)\nThu 15:00     6.8     34 cm   snowing         -4°C   1
+ 6 km/h (g65)\n\nWeather at 2310 m. Snow depth and new snow are the weather
+  model's numbers\, not the resort's own snow report.\nNotes: Big\, steep a
+ nd famous for off-piste.\nGenerated 2026-12-21 21:00 UTC from Open-Meteo.\
+ n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=s
+ t-anton
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=st-anton
+LOCATION:St. Anton am Arlberg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 St. Anton am Arlberg 7.5/10 · 21 cm new snow · snowing 
+ · -5°C
+TRIGGER;VALUE=DATE-TIME:20261224T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-9ab15ba0c9f12f78@surf-windows
+DTSTAMP:20261221T210000Z
+DTSTART:20261225T080000Z
+DTEND:20261225T130000Z
+SUMMARY:👍 St. Anton am Arlberg 7.5/10 · 28 cm new snow · cloudy · -3
+ °C
+DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nFri 09:00     7.5     28 cm 
+   cloudy          -3°C    8 km/h (g50)\nFri 10:00     7.5     25 cm   clo
+ udy          -2°C    8 km/h (g50)\nFri 11:00       7     22 cm   cloudy  
+         -2°C    8 km/h (g46)\nFri 12:00       7     20 cm   cloudy       
+    -1°C    8 km/h (g46)\nFri 13:00       6     19 cm   cloudy          -0
+ °C    8 km/h (g46)\n\nWeather at 2310 m. Snow depth and new snow are the 
  weather model's numbers\, not the resort's own snow report.\nNotes: Big\, 
  steep and famous for off-piste.\nGenerated 2026-12-21 21:00 UTC from Open-
  Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/
@@ -28,63 +86,8 @@ LOCATION:St. Anton am Arlberg
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 St. Anton am Arlberg 6/10 · 97 cm of snow · sunny · -5
- °C
-TRIGGER;VALUE=DATE-TIME:20261222T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-4542f4d05d09c39d@surf-windows
-DTSTAMP:20261221T210000Z
-DTSTART:20261224T080000Z
-DTEND:20261224T100000Z
-SUMMARY:👍 St. Anton am Arlberg 6.5/10 · 16 cm new snow · snowing · -4
- °C
-DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nThu 09:00     6.5     16 
- cm   snowing         -4°C   15 km/h (g64)\nThu 10:00     6.5     17 cm   
- snowing         -4°C   14 km/h (g66)\n\nWeather at 2310 m. Snow depth and
-  new snow are the weather model's numbers\, not the resort's own snow repo
- rt.\nNotes: Big\, steep and famous for off-piste.\nGenerated 2026-12-21 21
- :00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/sur
- f-calendar-plugin/#spot=st-anton
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=st-anton
-LOCATION:St. Anton am Arlberg
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 St. Anton am Arlberg 6.5/10 · 16 cm new snow · snowing 
- · -4°C
-TRIGGER;VALUE=DATE-TIME:20261224T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-9ab15ba0c9f12f78@surf-windows
-DTSTAMP:20261221T210000Z
-DTSTART:20261225T080000Z
-DTEND:20261225T150000Z
-SUMMARY:🤏 St. Anton am Arlberg 6/10 · 14 cm new snow · snowing · -2°
- C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nFri 09:00       6     14 cm   
- snowing         -2°C   13 km/h (g50)\nFri 10:00       6     14 cm   snowi
- ng         -1°C   13 km/h (g50)\nFri 11:00       6     13 cm   snowing   
-       -1°C   12 km/h (g44)\nFri 12:00       6     12 cm   snowing        
-  -1°C   11 km/h (g44)\nFri 13:00       6     12 cm   snowing         -1°
- C   10 km/h (g44)\nFri 14:00       6     13 cm   snowing         -1°C   1
- 0 km/h (g45)\nFri 15:00       6     13 cm   snowing         -1°C   11 km/
- h (g45)\n\nWeather at 2310 m. Snow depth and new snow are the weather mode
- l's numbers\, not the resort's own snow report.\nNotes: Big\, steep and fa
- mous for off-piste.\nGenerated 2026-12-21 21:00 UTC from Open-Meteo.\n\nFu
- ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=st-ant
- on
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=st-anton
-LOCATION:St. Anton am Arlberg
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 St. Anton am Arlberg 6/10 · 14 cm new snow · snowing · 
- -2°C
+DESCRIPTION:👍 St. Anton am Arlberg 7.5/10 · 28 cm new snow · cloudy ·
+  -3°C
 TRIGGER;VALUE=DATE-TIME:20261225T050000Z
 END:VALARM
 END:VEVENT

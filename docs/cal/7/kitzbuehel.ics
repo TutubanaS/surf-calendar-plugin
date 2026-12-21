@@ -11,22 +11,27 @@ BEGIN:VEVENT
 UID:from7-1c4900c0a8a862da@surf-windows
 DTSTAMP:20261221T210000Z
 DTSTART:20261225T080000Z
-DTEND:20261225T100000Z
-SUMMARY:👍 Kitzbühel 7/10 · 37 cm new snow · snowing · 0°C
-DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nFri 09:00       7     37 cm   
- snowing          0°C    7 km/h (g56)\nFri 10:00       7     36 cm   snowi
- ng          0°C    7 km/h (g56)\n\nWeather at 1600 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Low for its fame: snow can be thin.\nGenerated 2026-12-21 21:00 UTC
-  from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calen
- dar-plugin/#spot=kitzbuehel
+DTEND:20261225T150000Z
+SUMMARY:👍 Kitzbühel 7.5/10 · 48 cm new snow · snowing · -1°C
+DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nFri 09:00     7.5     48 cm 
+   snowing         -1°C    1 km/h (g37)\nFri 10:00     7.5     46 cm   sno
+ wing         -1°C    2 km/h (g37)\nFri 11:00     7.5     46 cm   snowing 
+         -1°C    1 km/h (g32)\nFri 12:00     7.5     45 cm   snowing      
+    -1°C    1 km/h (g32)\nFri 13:00     7.5     44 cm   snowing         -0
+ °C    1 km/h (g32)\nFri 14:00     7.5     42 cm   cloudy          -0°C  
+   1 km/h (g29)\nFri 15:00     7.5     39 cm   cloudy           0°C    0 k
+ m/h (g29)\n\nWeather at 1600 m. Snow depth and new snow are the weather mo
+ del's numbers\, not the resort's own snow report.\nNotes: Low for its fame
+ : snow can be thin.\nGenerated 2026-12-21 21:00 UTC from Open-Meteo.\n\nFu
+ ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=kitzbu
+ ehel
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kitzbuehel
 LOCATION:Kitzbühel
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Kitzbühel 7/10 · 37 cm new snow · snowing · 0°C
+DESCRIPTION:👍 Kitzbühel 7.5/10 · 48 cm new snow · snowing · -1°C
 TRIGGER;VALUE=DATE-TIME:20261225T050000Z
 END:VALARM
 END:VEVENT
