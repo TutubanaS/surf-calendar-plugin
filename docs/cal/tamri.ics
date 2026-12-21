@@ -9,17 +9,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:230446af01b0cf83@surf-windows
-DTSTAMP:20261221T210000Z
+DTSTAMP:20261221T220000Z
 DTSTART:20261223T080000Z
 DTEND:20261223T110000Z
 SUMMARY:🔥 Tamri 8/10 · 2.7m 7s NNW · 11kn E
 DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: high. 5 wave models sa
  y 2.4 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nWed 08:00       8   2.7m  7.4s NNW   2.1m          11kn (g17)   E offsh
+ d\nWed 08:00       8   2.7m  7.4s NNW   2.1m          11kn (g16)   E offsh
  ore\nWed 09:00       8   2.6m  7.3s NNW   2.1m          10kn (g16)   E off
- shore\nWed 10:00     7.4   2.6m  7.4s NNW   2.1m           8kn (g15)   E o
+ shore\nWed 10:00     7.4   2.6m  7.4s NNW   2.1m           8kn (g14)   E o
  ffshore\n\nNotes: Picks up more swell than anywhere nearby.\nGenerated 202
- 6-12-21 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.git
+ 6-12-21 22:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.git
  hub.io/surf-calendar-plugin/#spot=tamri
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tamri
 LOCATION:Tamri
@@ -31,72 +31,98 @@ TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:23d3764a081dbad6@surf-windows
-DTSTAMP:20261221T210000Z
-DTSTART:20261223T150000Z
+UID:89eea5cccfa3c145@surf-windows
+DTSTAMP:20261221T220000Z
+DTSTART:20261223T140000Z
 DTEND:20261223T180000Z
-SUMMARY:👍 Tamri 7/10 · 2.6m 8s NNW · 7kn S
+SUMMARY:👍 Tamri 7/10 · 2.6m 8s NNW · 6kn S
 DESCRIPTION:Best 7/10 at 16:00. Forecast confidence: medium. 5 wave models 
  say 2.3 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nWed 15:00     6.3   2.6m  7.9s NNW   2.1m           8kn (g10)   S cro
- ss\nWed 16:00       7   2.6m  8.0s NNW   2.0m           7kn (g10)   S cros
- s\nWed 17:00       7   2.6m  8.1s NNW   2.0m           7kn (g10)   S cross
+ ind\nWed 14:00     5.3   2.5m  7.8s NNW   2.1m           7kn (g10)   S cro
+ ss\nWed 15:00     6.3   2.6m  7.9s NNW   2.1m           6kn (g10)   S cros
+ s\nWed 16:00       7   2.6m  8.0s NNW   2.0m           6kn (g9)   S cross\
+ nWed 17:00       7   2.6m  8.1s NNW   2.0m           6kn (g9)   S cross\n\
+ nNotes: Picks up more swell than anywhere nearby.\nGenerated 2026-12-21 22
+ :00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/sur
+ f-calendar-plugin/#spot=tamri
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tamri
+LOCATION:Tamri
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Tamri 7/10 · 2.6m 8s NNW · 6kn S
+TRIGGER;VALUE=DATE-TIME:20261223T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d21dc5b50bbb0cb9@surf-windows
+DTSTAMP:20261221T220000Z
+DTSTART:20261224T080000Z
+DTEND:20261224T140000Z
+SUMMARY:🔥 Tamri 10/10 · 2.1m 12s NNW · 4kn NE
+DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: medium. 5 wave models
+  say 1.8 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  
+ wind\nThu 08:00       8   2.1m  8.6s NNW   1.9m           4kn (g6) ENE gla
+ ssy\nThu 09:00      10   2.1m 12.2s NNW   2.2m           4kn (g5)  NE glas
+ sy\nThu 10:00     9.5   2.1m 14.9s NNW   2.2m           3kn (g5)   N glass
+ y\nThu 11:00     6.2   2.1m 18.3s  NW   2.3m           4kn (g6) NNW glassy
+ \nThu 12:00     5.3   2.1m 21.1s  NW   2.4m           5kn (g7) NNW onshore
+ \nThu 13:00       5   2.1m 20.6s  NW   2.6m           6kn (g7) NNW onshore
  \n\nNotes: Picks up more swell than anywhere nearby.\nGenerated 2026-12-21
-  21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/
+  22:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/
  surf-calendar-plugin/#spot=tamri
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tamri
 LOCATION:Tamri
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Tamri 7/10 · 2.6m 8s NNW · 7kn S
-TRIGGER;VALUE=DATE-TIME:20261223T060000Z
+DESCRIPTION:🔥 Tamri 10/10 · 2.1m 12s NNW · 4kn NE
+TRIGGER;VALUE=DATE-TIME:20261224T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:d21dc5b50bbb0cb9@surf-windows
-DTSTAMP:20261221T210000Z
-DTSTART:20261224T080000Z
+UID:438fc21f1732bbb1@surf-windows
+DTSTAMP:20261221T220000Z
+DTSTART:20261224T150000Z
 DTEND:20261224T170000Z
-SUMMARY:🔥 Tamri 9.5/10 · 2.1m 15s NNW · 4kn N
-DESCRIPTION:Best 9.5/10 at 10:00. Forecast confidence: medium. 5 wave model
- s say 1.8 to 2.4 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nThu 08:00       7   2.1m  8.6s NNW   1.9m           4kn (g6) NNE gl
- assy\nThu 09:00       9   2.1m 12.2s NNW   2.2m           4kn (g5)  NE gla
- ssy\nThu 10:00     9.5   2.1m 14.9s NNW   2.2m           4kn (g5)   N glas
- sy\nThu 11:00     6.2   2.1m 18.3s  NW   2.3m           4kn (g6)  NW glass
- y\nThu 12:00     5.3   2.1m 21.1s  NW   2.4m           5kn (g7)  NW onshor
- e\nThu 13:00       5   2.1m 20.6s  NW   2.6m           6kn (g7) NNW onshor
- e\nThu 14:00       5   2.1m 20.1s  NW   2.8m           5kn (g7) NNW onshor
- e\nThu 15:00       6   2.1m 19.2s  NW   2.9m           7kn (g9)   N cross\
- nThu 16:00       6   2.1m 19.4s  NW   2.9m           8kn (g10)   N cross\n
- \nNotes: Picks up more swell than anywhere nearby.\nGenerated 2026-12-21 2
- 1:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/su
- rf-calendar-plugin/#spot=tamri
+SUMMARY:🤏 Tamri 6/10 · 2.1m 19s NW · 7kn N
+DESCRIPTION:Best 6/10 at 15:00. Forecast confidence: medium. 5 wave models 
+ say 1.9 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nThu 15:00       6   2.1m 19.2s  NW   2.9m           7kn (g10)   N cro
+ ss\nThu 16:00       6   2.1m 19.4s  NW   2.9m           9kn (g10)   N cros
+ s\n\nNotes: Picks up more swell than anywhere nearby.\nGenerated 2026-12-2
+ 1 22:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io
+ /surf-calendar-plugin/#spot=tamri
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tamri
 LOCATION:Tamri
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Tamri 9.5/10 · 2.1m 15s NNW · 4kn N
+DESCRIPTION:🤏 Tamri 6/10 · 2.1m 19s NW · 7kn N
 TRIGGER;VALUE=DATE-TIME:20261224T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:30eff2f566a29922@surf-windows
-DTSTAMP:20261221T210000Z
+DTSTAMP:20261221T220000Z
 DTSTART:20261225T080000Z
-DTEND:20261225T120000Z
+DTEND:20261225T180000Z
 SUMMARY:🔥 Tamri 8.5/10 · 1.9m 16s NW · 6kn ENE
 DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 4 wave models s
  ay 1.6 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  wi
  nd\nFri 08:00     8.5   1.9m 15.8s  NW   2.6m           6kn (g8) ENE offsh
  ore\nFri 09:00     8.5   1.9m 15.7s  NW   2.5m           6kn (g7) ENE offs
- hore\nFri 10:00     7.5   1.9m 15.6s  NW   2.5m           3kn (g6)  NE gla
- ssy\nFri 11:00       7   1.9m 15.6s  NW   2.4m           4kn (g6) NNW glas
- sy\n\nNotes: Picks up more swell than anywhere nearby.\nGenerated 2026-12-
- 21 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.i
- o/surf-calendar-plugin/#spot=tamri
+ hore\nFri 10:00     8.5   1.9m 15.6s  NW   2.5m           4kn (g6) ENE gla
+ ssy\nFri 11:00       7   1.9m 15.6s  NW   2.4m           3kn (g5) NNW glas
+ sy\nFri 12:00     6.1   1.8m 15.5s  NW   2.4m           4kn (g5)  NW glass
+ y\nFri 13:00     5.2   1.8m 15.4s  NW   2.3m           6kn (g7) NNW onshor
+ e\nFri 14:00       5   1.8m 15.2s  NW   2.3m           7kn (g8) NNW onshor
+ e\nFri 15:00       6   1.8m 14.8s  NW   2.2m           8kn (g9)   N cross\
+ nFri 16:00     6.6   1.8m 14.7s  NW   2.3m           9kn (g9)   N cross\nF
+ ri 17:00       6   1.9m 14.7s  NW   2.3m           9kn (g10)   N cross\n\n
+ Notes: Picks up more swell than anywhere nearby.\nGenerated 2026-12-21 22:
+ 00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf
+ -calendar-plugin/#spot=tamri
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tamri
 LOCATION:Tamri
 TRANSP:TRANSPARENT
@@ -107,32 +133,8 @@ TRIGGER;VALUE=DATE-TIME:20261225T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:4667a4e9a5c0eddd@surf-windows
-DTSTAMP:20261221T210000Z
-DTSTART:20261225T140000Z
-DTEND:20261225T180000Z
-SUMMARY:👍 Tamri 6.6/10 · 1.8m 15s NW · 9kn N
-DESCRIPTION:Best 6.6/10 at 16:00. Forecast confidence: low. 4 wave models s
- ay 1.5 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nFri 14:00       5   1.8m 15.2s  NW   2.3m           8kn (g9) NNW onsho
- re\nFri 15:00       6   1.8m 14.8s  NW   2.2m           9kn (g9)   N cross
- \nFri 16:00     6.6   1.8m 14.7s  NW   2.3m           9kn (g10)   N cross\
- nFri 17:00       6   1.9m 14.7s  NW   2.3m          11kn (g11)   N cross\n
- \nNotes: Picks up more swell than anywhere nearby.\nGenerated 2026-12-21 2
- 1:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/su
- rf-calendar-plugin/#spot=tamri
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tamri
-LOCATION:Tamri
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Tamri 6.6/10 · 1.8m 15s NW · 9kn N
-TRIGGER;VALUE=DATE-TIME:20261225T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:b11701b4c213a4b4@surf-windows
-DTSTAMP:20261221T210000Z
+DTSTAMP:20261221T220000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T150000Z
 SUMMARY:🔥 Tamri 10/10 · 1.3m 13s NW · 5kn ESE
@@ -145,7 +147,7 @@ DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
  at 12:00     8.5   1.2m 13.2s  NW   1.5m           2kn (g7) WNW glassy\nSa
  t 13:00     7.4   1.2m 13.1s  NW   1.4m           3kn (g8)  NW glassy\nSat
   14:00     6.1   1.2m 13.0s  NW   1.4m           5kn (g9) NNW onshore\n\nN
- otes: Picks up more swell than anywhere nearby.\nGenerated 2026-12-21 21:0
+ otes: Picks up more swell than anywhere nearby.\nGenerated 2026-12-21 22:0
  0 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-
  calendar-plugin/#spot=tamri
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tamri
@@ -159,7 +161,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:96daee23eeda14b0@surf-windows
-DTSTAMP:20261221T210000Z
+DTSTAMP:20261221T220000Z
 DTSTART:20261226T160000Z
 DTEND:20261226T180000Z
 SUMMARY:🤏 Tamri 5.8/10 · 1.2m 13s NW · 10kn N
@@ -168,7 +170,7 @@ DESCRIPTION:Best 5.8/10 at 17:00. Forecast confidence: low. 4 wave models s
  nd\nSat 16:00       5   1.2m 12.8s  NW   1.4m           9kn (g11)   N cros
  s\nSat 17:00     5.8   1.2m 12.8s  NW   1.4m          10kn (g12)   N cross
  \n\nNotes: Picks up more swell than anywhere nearby.\nGenerated 2026-12-21
-  21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/
+  22:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/
  surf-calendar-plugin/#spot=tamri
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tamri
 LOCATION:Tamri
@@ -181,7 +183,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c69f48934cedd184@surf-windows
-DTSTAMP:20261221T210000Z
+DTSTAMP:20261221T220000Z
 DTSTART:20261227T080000Z
 DTEND:20261227T180000Z
 SUMMARY:🔥 Tamri 9.5/10 · 1.2m 12s NW · 3kn ENE
@@ -197,7 +199,7 @@ DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: low. 4 wave models s
  n 15:00     6.5   1.3m 12.2s  NW   1.5m           7kn (g9)   N cross\nSun 
  16:00       5   1.3m 12.0s  NW   1.5m          11kn (g12)   N cross\nSun 1
  7:00     5.1   1.4m 11.8s  NW   1.6m          12kn (g15)   N cross\n\nNote
- s: Picks up more swell than anywhere nearby.\nGenerated 2026-12-21 21:00 U
+ s: Picks up more swell than anywhere nearby.\nGenerated 2026-12-21 22:00 U
  TC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cal
  endar-plugin/#spot=tamri
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tamri
@@ -211,7 +213,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:73db0cdea16d2901@surf-windows
-DTSTAMP:20261221T210000Z
+DTSTAMP:20261221T220000Z
 DTSTART:20261228T080000Z
 DTEND:20261228T150000Z
 SUMMARY:👍 Tamri 7.5/10 · 1.9m 15s NNW · 4kn NNE
@@ -225,7 +227,7 @@ DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: low. 4 wave models s
  Mon 13:00       5   2.0m 14.6s NNW   2.5m           7kn (g16) NNW onshore\
  nMon 14:00       5   2.1m 14.5s NNW   2.5m          10kn (g16) NNW onshore
  \n\nNotes: Picks up more swell than anywhere nearby.\nGenerated 2026-12-21
-  21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/
+  22:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/
  surf-calendar-plugin/#spot=tamri
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tamri
 LOCATION:Tamri

@@ -1,6 +1,6 @@
 # Fish Forecast
 
-_Updated 2026-12-21 21:00 UTC. Calendar spots only; the forecast page has all 143._
+_Updated 2026-12-21 22:00 UTC. Calendar spots only; the forecast page has all 143._
 
 ## Upcoming windows
 
@@ -38,10 +38,10 @@ Nothing surfable in the forecast. Go swimming.
 | Sat 19 Dec | 2.5 | 15:00 | 1.0m 7s SW | 13kn SSE (cross) |
 | Sun 20 Dec | 1 | 09:00 | 0.5m 5s SW | 9kn SE (offshore) |
 | Mon 21 Dec | 3.7 | 15:00 | 1.0m 7s NW | 9kn WSW (onshore) |
-| Tue 22 Dec | 5.3 | 16:00 | 1.2m 6s NW | 6kn W (onshore) |
+| Tue 22 Dec | 5.3 | 16:00 | 1.2m 6s NW | 6kn WSW (onshore) |
 | Wed 23 Dec | 0.7 | 16:00 | 1.6m 6s WSW | 18kn WSW (onshore) |
 | Thu 24 Dec | 4 | 10:00 | 1.7m 6s W | 16kn W (onshore) |
-| Fri 25 Dec | 1 | 09:00 | 1.4m 5s WSW | 18kn WSW (onshore) |
+| Fri 25 Dec | 1 | 09:00 | 1.4m 5s WSW | 18kn SW (onshore) |
 | Sat 26 Dec | 2 | 15:00 | 1.8m 6s SW | 25kn SW (onshore) |
 | Sun 27 Dec | 4.5 | 10:00 | 1.6m 6s NW | 12kn WNW (onshore) |
 | Mon 28 Dec | 3.9 | 13:00 | 2.1m 8s NW | 20kn WSW (onshore) |
