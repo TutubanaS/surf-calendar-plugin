@@ -9,42 +9,41 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:472a628be90ee8bb@surf-windows
-DTSTAMP:20261221T030000Z
+DTSTAMP:20261221T050000Z
 DTSTART:20261221T080000Z
-DTEND:20261221T130000Z
-SUMMARY:🔥 Praia da Barra 9.5/10 · 3.2m 14s NW · 2kn ESE
+DTEND:20261221T120000Z
+SUMMARY:🔥 Praia da Barra 9.5/10 · 3.2m 14s NW · 1kn ENE
 DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: high. 4 wave models 
  say 2.9 to 3.7 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 08:00     9.5   3.2m 14.0s  NW   1.7m           2kn (g6) ESE glas
- sy\nMon 09:00       8   3.2m 13.5s  NW   1.6m           0kn (g6)  NW glass
- y\nMon 10:00     6.1   3.1m 13.4s  NW   1.6m           2kn (g3)  NW glassy
- \nMon 11:00       6   3.0m 13.5s  NW   1.6m           2kn (g4)   N glassy\
- nMon 12:00     5.5   2.9m 13.5s  NW   1.5m           5kn (g11)  NW onshore
- \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia
- -da-barra/\nGenerated 2026-12-21 03:00 UTC from Open-Meteo.\n\nFull foreca
- st: https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-barra
+ ind\nMon 08:00     9.5   3.2m 14.0s  NW   1.7m           1kn (g3) ENE glas
+ sy\nMon 09:00     9.5   3.2m 13.5s  NW   1.6m           1kn (g3)  NE glass
+ y\nMon 10:00     6.6   3.1m 13.4s  NW   1.6m           1kn (g3)  NE glassy
+ \nMon 11:00     5.5   3.0m 13.5s  NW   1.6m           5kn (g10) WNW onshor
+ e\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/prai
+ a-da-barra/\nGenerated 2026-12-21 05:00 UTC from Open-Meteo.\n\nFull forec
+ ast: https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-barra
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-barra
 LOCATION:Praia da Barra
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Praia da Barra 9.5/10 · 3.2m 14s NW · 2kn ESE
+DESCRIPTION:🔥 Praia da Barra 9.5/10 · 3.2m 14s NW · 1kn ENE
 TRIGGER;VALUE=DATE-TIME:20261221T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:13ed4451910cf305@surf-windows
-DTSTAMP:20261221T030000Z
+DTSTAMP:20261221T050000Z
 DTSTART:20261221T150000Z
 DTEND:20261221T180000Z
-SUMMARY:👍 Praia da Barra 7.5/10 · 2.6m 13s NW · 4kn W
-DESCRIPTION:Best 7.5/10 at 17:00. Forecast confidence: high. 4 wave models 
- say 2.2 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 15:00     5.5   2.7m 13.2s  NW   1.5m           6kn (g14) WNW ons
- hore\nMon 16:00     5.5   2.7m 13.1s  NW   1.5m           6kn (g14)   W on
- shore\nMon 17:00     7.5   2.6m 13.0s  NW   1.4m           4kn (g13)   W g
- lassy\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/
- praia-da-barra/\nGenerated 2026-12-21 03:00 UTC from Open-Meteo.\n\nFull f
+SUMMARY:👍 Praia da Barra 7.5/10 · 2.7m 13s NW · 5kn W
+DESCRIPTION:Best 7.5/10 at 15:00. Forecast confidence: high. 4 wave models 
+ say 2.5 to 3.1 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 15:00     7.5   2.7m 13.2s  NW   1.5m           5kn (g16)   W gla
+ ssy\nMon 16:00     5.5   2.7m 13.1s  NW   1.5m           7kn (g13)   W ons
+ hore\nMon 17:00     5.5   2.6m 13.0s  NW   1.4m           7kn (g15)   W on
+ shore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/
+ praia-da-barra/\nGenerated 2026-12-21 05:00 UTC from Open-Meteo.\n\nFull f
  orecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-b
  arra
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-barra
@@ -52,92 +51,69 @@ LOCATION:Praia da Barra
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Praia da Barra 7.5/10 · 2.6m 13s NW · 4kn W
+DESCRIPTION:👍 Praia da Barra 7.5/10 · 2.7m 13s NW · 5kn W
 TRIGGER;VALUE=DATE-TIME:20261221T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:8931d2cd3d921752@surf-windows
-DTSTAMP:20261221T030000Z
-DTSTART:20261222T160000Z
-DTEND:20261222T180000Z
-SUMMARY:👍 Praia da Barra 6.5/10 · 2.2m 11s NW · 7kn N
-DESCRIPTION:Best 6.5/10 at 17:00. Forecast confidence: medium. 4 wave model
- s say 2.1 to 2.5 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nTue 16:00       5   2.2m 11.0s  NW   1.0m           8kn (g18) NNW c
- ross\nTue 17:00     6.5   2.2m 11.1s  NW   1.0m           7kn (g17)   N cr
- oss\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/pr
- aia-da-barra/\nGenerated 2026-12-21 03:00 UTC from Open-Meteo.\n\nFull for
- ecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-bar
- ra
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-barra
-LOCATION:Praia da Barra
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Praia da Barra 6.5/10 · 2.2m 11s NW · 7kn N
-TRIGGER;VALUE=DATE-TIME:20261222T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:3d2accd6fd2669ac@surf-windows
-DTSTAMP:20261221T030000Z
+DTSTAMP:20261221T050000Z
 DTSTART:20261223T080000Z
 DTEND:20261223T140000Z
-SUMMARY:👍 Praia da Barra 7/10 · 2.2m 14s NW · 3kn NNW
-DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: medium. 4 wave models 
- say 1.8 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nWed 08:00       7   2.2m 13.6s  NW   0.9m           3kn (g5) NNW glas
- sy\nWed 09:00       7   2.2m 13.3s  NW   0.9m           3kn (g6)   N glass
- y\nWed 10:00       7   2.1m 13.2s  NW   0.9m           3kn (g7)   N glassy
- \nWed 11:00     6.3   2.1m 13.1s  NW   0.9m           5kn (g10) NNW cross\
- nWed 12:00     5.4   2.0m 13.1s  NW   0.9m           6kn (g12)   N cross\n
- Wed 13:00       5   2.0m 13.0s  NW   0.9m           5kn (g12) NNW glassy\n
- \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-d
- a-barra/\nGenerated 2026-12-21 03:00 UTC from Open-Meteo.\n\nFull forecast
- : https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-barra
+SUMMARY:👍 Praia da Barra 7.3/10 · 2.1m 13s NW · 2kn ENE
+DESCRIPTION:Best 7.3/10 at 11:00. Forecast confidence: medium. 4 wave model
+ s say 1.8 to 2.4 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nWed 08:00       7   2.2m 13.6s  NW   0.9m           2kn (g7)   N gl
+ assy\nWed 09:00       7   2.2m 13.3s  NW   0.9m           2kn (g5)   N gla
+ ssy\nWed 10:00       7   2.1m 13.2s  NW   0.9m           2kn (g5)  NE glas
+ sy\nWed 11:00     7.3   2.1m 13.1s  NW   0.9m           2kn (g4) ENE glass
+ y\nWed 12:00     5.4   2.0m 13.1s  NW   0.9m           2kn (g4) NNE glassy
+ \nWed 13:00       5   2.0m 13.0s  NW   0.9m           3kn (g6)   N glassy\
+ n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-
+ da-barra/\nGenerated 2026-12-21 05:00 UTC from Open-Meteo.\n\nFull forecas
+ t: https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-barra
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-barra
 LOCATION:Praia da Barra
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Praia da Barra 7/10 · 2.2m 14s NW · 3kn NNW
+DESCRIPTION:👍 Praia da Barra 7.3/10 · 2.1m 13s NW · 2kn ENE
 TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:7485b83bc635ff85@surf-windows
-DTSTAMP:20261221T030000Z
+DTSTAMP:20261221T050000Z
 DTSTART:20261224T080000Z
 DTEND:20261224T180000Z
-SUMMARY:🔥 Praia da Barra 9.5/10 · 2.4m 19s WNW · 3kn ESE
+SUMMARY:🔥 Praia da Barra 9.5/10 · 2.4m 19s WNW · 2kn ESE
 DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: low. 3 wave models s
  ay 2.2 to 4.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nThu 08:00     9.5   2.4m 18.6s WNW   1.7m           3kn (g5) ESE glass
- y\nThu 09:00     9.5   2.5m 18.0s WNW   1.8m           2kn (g5) ESE glassy
- \nThu 10:00     9.5   2.5m 17.9s WNW   1.8m           1kn (g7) ESE glassy\
- nThu 11:00       8   2.5m 17.9s WNW   1.8m           2kn (g7) WNW glassy\n
- Thu 12:00     7.2   2.5m 18.0s WNW   1.8m           3kn (g7) WNW glassy\nT
- hu 13:00     6.3   2.4m 17.8s WNW   1.7m           3kn (g6)  NW glassy\nTh
- u 14:00       6   2.4m 17.6s WNW   1.7m           2kn (g6) NNW glassy\nThu
-  15:00     6.5   2.5m 17.3s WNW   1.7m           2kn (g6)   N glassy\nThu 
- 16:00     6.9   2.4m 17.1s WNW   1.7m           2kn (g4) NNE glassy\nThu 1
- 7:00     8.9   2.5m 16.9s WNW   1.8m           2kn (g4)  NE glassy\n\nChec
+ nd\nThu 08:00     9.5   2.4m 18.6s WNW   1.7m           2kn (g4) ESE glass
+ y\nThu 09:00     9.5   2.5m 18.0s WNW   1.8m           2kn (g4) ESE glassy
+ \nThu 10:00     8.5   2.5m 17.9s WNW   1.8m           1kn (g4)  SE glassy\
+ nThu 11:00     8.5   2.5m 17.9s WNW   1.8m           1kn (g4)   S glassy\n
+ Thu 12:00     7.2   2.5m 18.0s WNW   1.8m           1kn (g4) WSW glassy\nT
+ hu 13:00     6.3   2.4m 17.8s WNW   1.7m           1kn (g8) WNW glassy\nTh
+ u 14:00       6   2.4m 17.6s WNW   1.7m           2kn (g8) NNW glassy\nThu
+  15:00     6.5   2.5m 17.3s WNW   1.7m           3kn (g8) NNW glassy\nThu 
+ 16:00     6.9   2.4m 17.1s WNW   1.7m           3kn (g4)   N glassy\nThu 1
+ 7:00     7.9   2.5m 16.9s WNW   1.8m           2kn (g4)   N glassy\n\nChec
  k the webcam before you go: https://beachcam.meo.pt/livecams/praia-da-barr
- a/\nGenerated 2026-12-21 03:00 UTC from Open-Meteo.\n\nFull forecast: http
+ a/\nGenerated 2026-12-21 05:00 UTC from Open-Meteo.\n\nFull forecast: http
  s://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-barra
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-barra
 LOCATION:Praia da Barra
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Praia da Barra 9.5/10 · 2.4m 19s WNW · 3kn ESE
+DESCRIPTION:🔥 Praia da Barra 9.5/10 · 2.4m 19s WNW · 2kn ESE
 TRIGGER;VALUE=DATE-TIME:20261224T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:150321f633469385@surf-windows
-DTSTAMP:20261221T030000Z
+DTSTAMP:20261221T050000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T180000Z
 SUMMARY:🔥 Praia da Barra 8/10 · 1.8m 15s WNW · 2kn ESE
@@ -145,16 +121,16 @@ DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 3 wave models say
   1.7 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  wind
  \nFri 08:00       8   1.8m 14.6s WNW   1.2m           2kn (g3) ESE glassy\
  nFri 09:00       8   1.8m 14.5s WNW   1.1m           2kn (g3) ESE glassy\n
- Fri 10:00       8   1.7m 14.4s WNW   1.1m           1kn (g3) ESE glassy\nF
- ri 11:00       8   1.7m 14.2s WNW   1.1m           1kn (g3)   E glassy\nFr
- i 12:00       7   1.7m 14.2s WNW   1.1m           0kn (g3)   N glassy\nFri
-  13:00       6   1.6m 14.1s WNW   1.0m           1kn (g4) NNW glassy\nFri 
+ Fri 10:00       8   1.7m 14.4s WNW   1.1m           1kn (g2) ESE glassy\nF
+ ri 11:00       8   1.7m 14.2s WNW   1.1m           0kn (g2)  SE glassy\nFr
+ i 12:00     6.5   1.7m 14.2s WNW   1.1m           0kn (g2)  SW glassy\nFri
+  13:00     5.5   1.6m 14.1s WNW   1.0m           0kn (g4) NNW glassy\nFri 
  14:00     5.2   1.6m 13.9s WNW   1.0m           1kn (g4)   N glassy\nFri 1
  5:00       5   1.6m 13.8s WNW   1.0m           2kn (g4)   N glassy\nFri 16
- :00       6   1.6m 13.7s WNW   1.0m           2kn (g3)   E glassy\nFri 17:
- 00     5.6   1.6m 13.7s WNW   1.0m           2kn (g3)   S glassy\n\nCheck 
+ :00       5   1.6m 13.7s WNW   1.0m           2kn (g3)   N glassy\nFri 17:
+ 00     5.6   1.6m 13.7s WNW   1.0m           2kn (g3)   N glassy\n\nCheck 
  the webcam before you go: https://beachcam.meo.pt/livecams/praia-da-barra/
- \nGenerated 2026-12-21 03:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ \nGenerated 2026-12-21 05:00 UTC from Open-Meteo.\n\nFull forecast: https:
  //tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-barra
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-barra
 LOCATION:Praia da Barra
@@ -167,7 +143,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:b8b49b995058b5bc@surf-windows
-DTSTAMP:20261221T030000Z
+DTSTAMP:20261221T050000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T140000Z
 SUMMARY:👍 Praia da Barra 7.5/10 · 1.4m 12s WNW · 2kn ESE
@@ -180,7 +156,7 @@ DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: low. 3 wave models s
  Sat 12:00       6   1.5m 12.3s WNW   0.8m           1kn (g4) WSW glassy\nS
  at 13:00       6   1.5m 12.3s WNW   0.8m           2kn (g12)  NW glassy\n\
  nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-da
- -barra/\nGenerated 2026-12-21 03:00 UTC from Open-Meteo.\n\nFull forecast:
+ -barra/\nGenerated 2026-12-21 05:00 UTC from Open-Meteo.\n\nFull forecast:
   https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-barra
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-barra
 LOCATION:Praia da Barra
@@ -193,7 +169,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:84158cec28dc7665@surf-windows
-DTSTAMP:20261221T030000Z
+DTSTAMP:20261221T050000Z
 DTSTART:20261227T080000Z
 DTEND:20261227T180000Z
 SUMMARY:👍 Praia da Barra 7/10 · 1.8m 13s NW · 6kn N
@@ -210,7 +186,7 @@ DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low. 3 wave models say
  :00       5   2.1m 14.9s  NW   1.0m           6kn (g10) NNE cross\nSun 17:
  00       5   2.1m 14.8s  NW   1.0m           5kn (g10) NNE cross\n\nCheck 
  the webcam before you go: https://beachcam.meo.pt/livecams/praia-da-barra/
- \nGenerated 2026-12-21 03:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ \nGenerated 2026-12-21 05:00 UTC from Open-Meteo.\n\nFull forecast: https:
  //tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-barra
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-barra
 LOCATION:Praia da Barra

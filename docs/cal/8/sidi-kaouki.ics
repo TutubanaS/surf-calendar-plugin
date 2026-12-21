@@ -7,4 +7,26 @@ X-WR-CALNAME:Surf: Sidi Kaouki (8/10 and up)
 X-WR-TIMEZONE:Africa/Casablanca
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-7e386409943ffe82@surf-windows
+DTSTAMP:20261221T050000Z
+DTSTART:20261225T110000Z
+DTEND:20261225T140000Z
+SUMMARY:🔥 Sidi Kaouki 8/10 · 1.9m 15s NW · 3kn NE
+DESCRIPTION:Best 8/10 at 11:00. Forecast confidence: low. 4 wave models say
+  1.7 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nFri 11:00       8   1.9m 15.3s  NW   1.4m           3kn (g6)  NE glassy\
+ nFri 12:00       8   1.8m 15.2s  NW   1.4m           3kn (g6) NNE glassy\n
+ Fri 13:00       8   1.8m 15.1s  NW   1.4m           3kn (g9)   N glassy\n\
+ nGenerated 2026-12-21 05:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ /tutubanas.github.io/surf-calendar-plugin/#spot=sidi-kaouki
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sidi-kaouki
+LOCATION:Sidi Kaouki
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Sidi Kaouki 8/10 · 1.9m 15s NW · 3kn NE
+TRIGGER;VALUE=DATE-TIME:20261225T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

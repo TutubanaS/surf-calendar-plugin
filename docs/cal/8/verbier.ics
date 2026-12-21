@@ -9,29 +9,26 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-0f5fd25c53454551@surf-windows
-DTSTAMP:20261221T030000Z
+DTSTAMP:20261221T050000Z
 DTSTART:20261225T080000Z
-DTEND:20261225T150000Z
-SUMMARY:🔥 Verbier 10/10 · 57 cm new snow · sunny · -7°C
-DESCRIPTION:Best 10/10 at 12:00. Forecast confidence: low.\n\nHour (local) 
-  score  new snow  sky           temp   wind\nFri 09:00     8.5     70 cm  
-  cloudy          -7°C   13 km/h (g42)\nFri 10:00     9.5     66 cm   part
- ly sunny    -7°C   11 km/h (g42)\nFri 11:00     9.5     62 cm   partly su
- nny    -7°C    9 km/h (g39)\nFri 12:00      10     57 cm   sunny         
-   -7°C    8 km/h (g39)\nFri 13:00      10     53 cm   sunny           -7
- °C    6 km/h (g39)\nFri 14:00      10     48 cm   sunny           -7°C  
-   6 km/h (g42)\nFri 15:00      10     43 cm   sunny           -7°C    6 k
- m/h (g42)\n\nWeather at 2720 m. Snow depth and new snow are the weather mo
- del's numbers\, not the resort's own snow report.\nNotes: Steep off-piste\
- , big freeride terrain.\nGenerated 2026-12-21 03:00 UTC from Open-Meteo.\n
- \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ve
- rbier
+DTEND:20261225T120000Z
+SUMMARY:🔥 Verbier 9/10 · 32 cm new snow · partly sunny · -7°C
+DESCRIPTION:Best 9/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nFri 09:00       9     32 cm   
+ partly sunny    -7°C    6 km/h (g46)\nFri 10:00       9     30 cm   partl
+ y sunny    -7°C    6 km/h (g46)\nFri 11:00       9     27 cm   partly sun
+ ny    -7°C    6 km/h (g52)\nFri 12:00       8     23 cm   cloudy         
+  -6°C    7 km/h (g52)\n\nWeather at 2720 m. Snow depth and new snow are t
+ he weather model's numbers\, not the resort's own snow report.\nNotes: Ste
+ ep off-piste\, big freeride terrain.\nGenerated 2026-12-21 05:00 UTC from 
+ Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-pl
+ ugin/#spot=verbier
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=verbier
 LOCATION:Verbier
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Verbier 10/10 · 57 cm new snow · sunny · -7°C
+DESCRIPTION:🔥 Verbier 9/10 · 32 cm new snow · partly sunny · -7°C
 TRIGGER;VALUE=DATE-TIME:20261225T050000Z
 END:VALARM
 END:VEVENT
