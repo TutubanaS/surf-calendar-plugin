@@ -9,40 +9,40 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-e09ecfae4591195b@surf-windows
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261221T030000Z
 DTSTART:20261221T080000Z
 DTEND:20261221T110000Z
-SUMMARY:👍 El Confital (Gran Canaria) 6.5/10 · 3.9m 15s NNW · 9kn N
+SUMMARY:👍 El Confital (Gran Canaria) 6.5/10 · 3.8m 15s NNW · 9kn N
 DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: high. 4 wave models 
- say 3.0 to 4.6 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 08:00     6.5   3.9m 15.3s NNW   1.2m           9kn (g16)   N cro
+ say 2.9 to 4.6 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 08:00     6.5   3.8m 15.3s NNW   1.2m           9kn (g16)   N cro
  ss\nMon 09:00     6.5   3.8m 15.2s NNW   1.2m          10kn (g19)   N cros
  s\nMon 10:00     6.5   3.8m 15.1s   N   1.2m           9kn (g18)   N cross
  \n\nNotes: Shallow right reef for experts that needs a solid swell\; stron
- g localism.\nGenerated 2026-12-21 00:00 UTC from Open-Meteo.\n\nFull forec
+ g localism.\nGenerated 2026-12-21 03:00 UTC from Open-Meteo.\n\nFull forec
  ast: https://tutubanas.github.io/surf-calendar-plugin/#spot=el-confital
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=el-confital
 LOCATION:El Confital (Gran Canaria)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 El Confital (Gran Canaria) 6.5/10 · 3.9m 15s NNW · 9kn N
+DESCRIPTION:👍 El Confital (Gran Canaria) 6.5/10 · 3.8m 15s NNW · 9kn N
 TRIGGER;VALUE=DATE-TIME:20261221T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-06b1080543ce3324@surf-windows
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261221T030000Z
 DTSTART:20261221T150000Z
 DTEND:20261221T180000Z
 SUMMARY:🤏 El Confital (Gran Canaria) 6.3/10 · 3.7m 14s N · 11kn NNE
 DESCRIPTION:Best 6.3/10 at 15:00. Forecast confidence: high. 4 wave models 
- say 2.9 to 4.3 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 15:00     6.3   3.7m 14.5s   N   1.1m          11kn (g22) NNE off
- shore\nMon 16:00       6   3.6m 14.4s   N   1.1m          13kn (g23) NNE o
+ say 2.8 to 4.3 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 15:00     6.3   3.7m 14.4s   N   1.1m          11kn (g22) NNE off
+ shore\nMon 16:00       6   3.6m 14.4s   N   1.0m          13kn (g23) NNE o
  ffshore\nMon 17:00       6   3.6m 14.4s   N   1.0m          11kn (g23) NNE
   offshore\n\nNotes: Shallow right reef for experts that needs a solid swel
- l\; strong localism.\nGenerated 2026-12-21 00:00 UTC from Open-Meteo.\n\nF
+ l\; strong localism.\nGenerated 2026-12-21 03:00 UTC from Open-Meteo.\n\nF
  ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=el-co
  nfital
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=el-confital
@@ -53,6 +53,29 @@ ACTION:DISPLAY
 DESCRIPTION:🤏 El Confital (Gran Canaria) 6.3/10 · 3.7m 14s N · 11kn NN
  E
 TRIGGER;VALUE=DATE-TIME:20261221T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-3cc141e6178d9878@surf-windows
+DTSTAMP:20261221T030000Z
+DTSTART:20261222T080000Z
+DTEND:20261222T100000Z
+SUMMARY:🔥 El Confital (Gran Canaria) 8/10 · 3.1m 13s N · 8kn NNE
+DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: high. 4 wave models sa
+ y 2.6 to 3.5 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nTue 08:00       8   3.1m 13.4s   N   0.8m           8kn (g16) NNE offsh
+ ore\nTue 09:00       8   3.1m 13.4s   N   0.8m           6kn (g15) NNE off
+ shore\n\nNotes: Shallow right reef for experts that needs a solid swell\; 
+ strong localism.\nGenerated 2026-12-21 03:00 UTC from Open-Meteo.\n\nFull 
+ forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=el-confit
+ al
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=el-confital
+LOCATION:El Confital (Gran Canaria)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 El Confital (Gran Canaria) 8/10 · 3.1m 13s N · 8kn NNE
+TRIGGER;VALUE=DATE-TIME:20261222T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

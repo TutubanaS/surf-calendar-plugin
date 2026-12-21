@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:cb469c47a085b875@surf-windows
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261221T030000Z
 DTSTART:20261221T070000Z
 DTEND:20261221T120000Z
 SUMMARY:🤏 Bansko 5/10 · 26 cm of snow · sunny · -2°C
@@ -22,7 +22,7 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high.\n\nHour (local)
  °C   11 km/h (g59)\n\nWeather at 2020 m. Snow depth and new snow are the 
  weather model's numbers\, not the resort's own snow report.\nNotes: Bulgar
  ia's biggest: 1\,500 m of vertical\, but one gondola from town and a queue
-  for it.\nGenerated 2026-12-21 00:00 UTC from Open-Meteo.\n\nFull forecast
+  for it.\nGenerated 2026-12-21 03:00 UTC from Open-Meteo.\n\nFull forecast
  : https://tutubanas.github.io/surf-calendar-plugin/#spot=bansko
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bansko
 LOCATION:Bansko
@@ -35,7 +35,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:b5b86859d9c25490@surf-windows
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261221T030000Z
 DTSTART:20261222T070000Z
 DTEND:20261222T100000Z
 SUMMARY:🤏 Bansko 5/10 · 16 cm new snow · snowing · 0°C
@@ -46,7 +46,7 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high.\n\nHour (local)
          0°C   12 km/h (g42)\n\nWeather at 2020 m. Snow depth and new snow
   are the weather model's numbers\, not the resort's own snow report.\nNote
  s: Bulgaria's biggest: 1\,500 m of vertical\, but one gondola from town an
- d a queue for it.\nGenerated 2026-12-21 00:00 UTC from Open-Meteo.\n\nFull
+ d a queue for it.\nGenerated 2026-12-21 03:00 UTC from Open-Meteo.\n\nFull
   forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=bansko
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bansko
 LOCATION:Bansko
@@ -54,6 +54,30 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🤏 Bansko 5/10 · 16 cm new snow · snowing · 0°C
+TRIGGER;VALUE=DATE-TIME:20261222T040000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a20029cfd904b372@surf-windows
+DTSTAMP:20261221T030000Z
+DTSTART:20261222T110000Z
+DTEND:20261222T140000Z
+SUMMARY:🤏 Bansko 5/10 · 17 cm new snow · cloudy · 0°C
+DESCRIPTION:Best 5/10 at 13:00. Forecast confidence: high.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nTue 13:00       5     17 cm  
+  cloudy           0°C   10 km/h (g38)\nTue 14:00       5     17 cm   clou
+ dy           1°C    9 km/h (g42)\nTue 15:00       5     17 cm   cloudy   
+         0°C    8 km/h (g41)\n\nWeather at 2020 m. Snow depth and new snow
+  are the weather model's numbers\, not the resort's own snow report.\nNote
+ s: Bulgaria's biggest: 1\,500 m of vertical\, but one gondola from town an
+ d a queue for it.\nGenerated 2026-12-21 03:00 UTC from Open-Meteo.\n\nFull
+  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=bansko
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bansko
+LOCATION:Bansko
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Bansko 5/10 · 17 cm new snow · cloudy · 0°C
 TRIGGER;VALUE=DATE-TIME:20261222T040000Z
 END:VALARM
 END:VEVENT

@@ -8,55 +8,34 @@ X-WR-TIMEZONE:Europe/Paris
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:7e2a70ae070e918c@surf-windows
-DTSTAMP:20261221T000000Z
-DTSTART:20261221T080000Z
-DTEND:20261221T110000Z
-SUMMARY:🤏 Chamonix 6/10 · 8 cm new snow · cloudy · -8°C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: high.\n\nHour (local) 
-  score  new snow  sky           temp   wind\nMon 09:00       6      8 cm  
-  cloudy          -8°C    2 km/h (g15)\nMon 10:00       6      8 cm   clou
- dy          -8°C    3 km/h (g15)\nMon 11:00       6      8 cm   cloudy   
-        -8°C    3 km/h (g16)\n\nWeather at 2530 m. Snow depth and new snow
-  are the weather model's numbers\, not the resort's own snow report.\nNote
- s: Steep\, high and serious: Grands Montets.\nGenerated 2026-12-21 00:00 U
- TC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cal
- endar-plugin/#spot=chamonix
+UID:0946641dcf46b4b4@surf-windows
+DTSTAMP:20261221T030000Z
+DTSTART:20261222T100000Z
+DTEND:20261222T150000Z
+SUMMARY:🤏 Chamonix 5/10 · 3 cm new snow · snowing · -8°C
+DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: high.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nTue 11:00       5      3 cm  
+  snowing         -8°C    2 km/h (g16)\nTue 12:00       5      3 cm   snow
+ ing         -8°C    1 km/h (g7)\nTue 13:00       5      3 cm   snowing   
+       -8°C    1 km/h (g5)\nTue 14:00       5      3 cm   snowing         
+ -8°C    2 km/h (g5)\nTue 15:00       5      3 cm   snowing         -8°C 
+    1 km/h (g5)\n\nWeather at 2530 m. Snow depth and new snow are the weath
+ er model's numbers\, not the resort's own snow report.\nNotes: Steep\, hig
+ h and serious: Grands Montets.\nGenerated 2026-12-21 03:00 UTC from Open-M
+ eteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#
+ spot=chamonix
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=chamonix
 LOCATION:Chamonix
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Chamonix 6/10 · 8 cm new snow · cloudy · -8°C
-TRIGGER;VALUE=DATE-TIME:20261221T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:3ffbc947ace33511@surf-windows
-DTSTAMP:20261221T000000Z
-DTSTART:20261221T130000Z
-DTEND:20261221T150000Z
-SUMMARY:🤏 Chamonix 6/10 · 8 cm new snow · snowing · -8°C
-DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: high.\n\nHour (local) 
-  score  new snow  sky           temp   wind\nMon 14:00       6      8 cm  
-  snowing         -8°C    6 km/h (g14)\nMon 15:00       6      7 cm   snow
- ing         -8°C    5 km/h (g14)\n\nWeather at 2530 m. Snow depth and new
-  snow are the weather model's numbers\, not the resort's own snow report.\
- nNotes: Steep\, high and serious: Grands Montets.\nGenerated 2026-12-21 00
- :00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/sur
- f-calendar-plugin/#spot=chamonix
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=chamonix
-LOCATION:Chamonix
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Chamonix 6/10 · 8 cm new snow · snowing · -8°C
-TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+DESCRIPTION:🤏 Chamonix 5/10 · 3 cm new snow · snowing · -8°C
+TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:0ffc9fadfc195828@surf-windows
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261221T030000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T150000Z
 SUMMARY:🤏 Chamonix 5.5/10 · 107 cm of snow · sunny · 1°C
@@ -70,7 +49,7 @@ DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
    5 km/h (g33)\nSat 15:00       5      0 cm   sunny            4°C    6 k
  m/h (g33)\n\nWeather at 2530 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Steep\, high and
-  serious: Grands Montets.\nGenerated 2026-12-21 00:00 UTC from Open-Meteo.
+  serious: Grands Montets.\nGenerated 2026-12-21 03:00 UTC from Open-Meteo.
  \n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=
  chamonix
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=chamonix
