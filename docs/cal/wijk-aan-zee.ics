@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:c3107170a6d4d89c@surf-windows
-DTSTAMP:20261221T090000Z
+DTSTAMP:20261221T120000Z
 DTSTART:20261124T090000Z
 DTEND:20261124T140000Z
 SUMMARY:🤏 Wijk aan Zee 5/10 · 0.5m 6s W · 7kn SE
@@ -30,30 +30,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🤏 Wijk aan Zee 5/10 · 0.5m 6s W · 7kn SE
 TRIGGER;VALUE=DATE-TIME:20261124T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c0b73a6e1edca855@surf-windows
-DTSTAMP:20261221T090000Z
-DTSTART:20261221T140000Z
-DTEND:20261221T160000Z
-SUMMARY:🤏 Wijk aan Zee 5/10 · 1.0m 7s NW · 5kn WSW
-DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: high. 4 wave models sa
- y 0.7 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nMon 15:00       5   1.0m  7.0s  NW   0.8m           5kn (g11) WSW onsho
- re\nMon 16:00       5   1.0m  7.0s  NW   0.9m           5kn (g11)  SW onsh
- ore\n\nCheck the webcam before you go: https://surfweer.nl/webcams/alohaca
- m-wijk-aan-zee/\nNotes: Picks up more swell than Scheveningen\; north pier
-  shelters from N.\nGenerated 2026-12-21 09:00 UTC from Open-Meteo.\n\nFull
-  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=wijk-aan
- -zee
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=wijk-aan-zee
-LOCATION:Wijk aan Zee
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Wijk aan Zee 5/10 · 1.0m 7s NW · 5kn WSW
-TRIGGER;VALUE=DATE-TIME:20261221T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

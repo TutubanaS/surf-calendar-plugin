@@ -8,29 +8,60 @@ X-WR-TIMEZONE:Europe/Zurich
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from7-be4148f02e10c0f9@surf-windows
-DTSTAMP:20261221T090000Z
-DTSTART:20261225T080000Z
-DTEND:20261225T150000Z
-SUMMARY:🔥 Davos Klosters 8/10 · 30 cm new snow · snowing · -8°C
-DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nFri 09:00       8     30 cm   
- snowing         -8°C    3 km/h (g37)\nFri 10:00       8     30 cm   snowi
- ng         -8°C    4 km/h (g37)\nFri 11:00       8     29 cm   snowing   
-       -8°C    4 km/h (g42)\nFri 12:00       8     28 cm   snowing        
-  -8°C    4 km/h (g42)\nFri 13:00       8     26 cm   snowing         -7°
- C    5 km/h (g42)\nFri 14:00       8     25 cm   snowing         -7°C    
- 6 km/h (g41)\nFri 15:00       8     23 cm   snowing         -7°C    7 km/
- h (g41)\n\nWeather at 2420 m. Snow depth and new snow are the weather mode
- l's numbers\, not the resort's own snow report.\nNotes: Parsenn: long runs
-  down to the valley.\nGenerated 2026-12-21 09:00 UTC from Open-Meteo.\n\nF
- ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=davos
+UID:from7-659a9e064d2efeec@surf-windows
+DTSTAMP:20261221T120000Z
+DTSTART:20261224T080000Z
+DTEND:20261224T150000Z
+SUMMARY:👍 Davos Klosters 7.5/10 · 23 cm new snow · snowing · -7°C
+DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nThu 09:00     7.5     23 
+ cm   snowing         -7°C    5 km/h (g44)\nThu 10:00     7.5     27 cm   
+ snowing         -6°C   12 km/h (g55)\nThu 11:00     7.5     28 cm   snowi
+ ng         -5°C   11 km/h (g55)\nThu 12:00     7.5     29 cm   snowing   
+       -5°C    8 km/h (g57)\nThu 13:00     7.5     30 cm   snowing        
+  -5°C    8 km/h (g58)\nThu 14:00     7.5     31 cm   snowing         -5°
+ C    9 km/h (g50)\nThu 15:00     7.5     32 cm   snowing         -5°C    
+ 9 km/h (g50)\n\nWeather at 2420 m. Snow depth and new snow are the weather
+  model's numbers\, not the resort's own snow report.\nNotes: Parsenn: long
+  runs down to the valley.\nGenerated 2026-12-21 12:00 UTC from Open-Meteo.
+ \n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=
+ davos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=davos
 LOCATION:Davos Klosters
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Davos Klosters 8/10 · 30 cm new snow · snowing · -8°C
+DESCRIPTION:👍 Davos Klosters 7.5/10 · 23 cm new snow · snowing · -7°
+ C
+TRIGGER;VALUE=DATE-TIME:20261224T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-be4148f02e10c0f9@surf-windows
+DTSTAMP:20261221T120000Z
+DTSTART:20261225T080000Z
+DTEND:20261225T150000Z
+SUMMARY:🔥 Davos Klosters 8.5/10 · 59 cm new snow · snowing · -5°C
+DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nFri 09:00     8.5     59 cm 
+   snowing         -5°C    3 km/h (g37)\nFri 10:00     8.5     58 cm   sno
+ wing         -5°C    4 km/h (g37)\nFri 11:00     8.5     58 cm   snowing 
+         -5°C    4 km/h (g42)\nFri 12:00     8.5     58 cm   snowing      
+    -4°C    4 km/h (g42)\nFri 13:00     8.5     58 cm   snowing         -4
+ °C    5 km/h (g42)\nFri 14:00     8.5     58 cm   snowing         -4°C  
+   6 km/h (g41)\nFri 15:00     8.5     56 cm   snowing         -3°C    7 k
+ m/h (g41)\n\nWeather at 2420 m. Snow depth and new snow are the weather mo
+ del's numbers\, not the resort's own snow report.\nNotes: Parsenn: long ru
+ ns down to the valley.\nGenerated 2026-12-21 12:00 UTC from Open-Meteo.\n\
+ nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=dav
+ os
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=davos
+LOCATION:Davos Klosters
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Davos Klosters 8.5/10 · 59 cm new snow · snowing · -5°
+ C
 TRIGGER;VALUE=DATE-TIME:20261225T050000Z
 END:VALARM
 END:VEVENT

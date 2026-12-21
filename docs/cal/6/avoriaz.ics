@@ -9,20 +9,20 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-2954a4acde1829ac@surf-windows
-DTSTAMP:20261221T090000Z
+DTSTAMP:20261221T120000Z
 DTSTART:20261221T090000Z
 DTEND:20261221T150000Z
 SUMMARY:👍 Avoriaz 6.5/10 · 13 cm new snow · snowing · -6°C
 DESCRIPTION:Best 6.5/10 at 10:00. Forecast confidence: high.\n\nHour (local
  )  score  new snow  sky           temp   wind\nMon 10:00     6.5     13 cm
-    snowing         -6°C   13 km/h (g28)\nMon 11:00     6.5     14 cm   sn
- owing         -6°C   11 km/h (g24)\nMon 12:00     6.5     14 cm   snowing
-          -6°C   13 km/h (g24)\nMon 13:00     6.5     14 cm   snowing     
-     -6°C   12 km/h (g26)\nMon 14:00     6.5     14 cm   snowing         -
- 6°C   12 km/h (g25)\nMon 15:00     6.5     14 cm   snowing         -6°C 
-   11 km/h (g23)\n\nWeather at 2240 m. Snow depth and new snow are the weat
+    snowing         -6°C   14 km/h (g28)\nMon 11:00     6.5     14 cm   sn
+ owing         -6°C   14 km/h (g28)\nMon 12:00     6.5     14 cm   snowing
+          -6°C   13 km/h (g26)\nMon 13:00     6.5     14 cm   snowing     
+     -6°C   13 km/h (g24)\nMon 14:00     6.5     14 cm   snowing         -
+ 6°C   13 km/h (g22)\nMon 15:00     6.5     14 cm   snowing         -6°C 
+   12 km/h (g24)\n\nWeather at 2240 m. Snow depth and new snow are the weat
  her model's numbers\, not the resort's own snow report.\nNotes: Car-free v
- illage in the Portes du Soleil.\nGenerated 2026-12-21 09:00 UTC from Open-
+ illage in the Portes du Soleil.\nGenerated 2026-12-21 12:00 UTC from Open-
  Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/
  #spot=avoriaz
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=avoriaz
@@ -32,55 +32,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:👍 Avoriaz 6.5/10 · 13 cm new snow · snowing · -6°C
 TRIGGER;VALUE=DATE-TIME:20261221T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-f23c32d9fcfbb052@surf-windows
-DTSTAMP:20261221T090000Z
-DTSTART:20261224T130000Z
-DTEND:20261224T150000Z
-SUMMARY:👍 Avoriaz 6.5/10 · 11 cm new snow · snowing · -4°C
-DESCRIPTION:Best 6.5/10 at 14:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nThu 14:00     6.5     11 cm 
-   snowing         -4°C    8 km/h (g17)\nThu 15:00     6.5     14 cm   sno
- wing         -4°C    7 km/h (g17)\n\nWeather at 2240 m. Snow depth and ne
- w snow are the weather model's numbers\, not the resort's own snow report.
- \nNotes: Car-free village in the Portes du Soleil.\nGenerated 2026-12-21 0
- 9:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/su
- rf-calendar-plugin/#spot=avoriaz
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=avoriaz
-LOCATION:Avoriaz
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Avoriaz 6.5/10 · 11 cm new snow · snowing · -4°C
-TRIGGER;VALUE=DATE-TIME:20261224T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-aad574d90abdef5a@surf-windows
-DTSTAMP:20261221T090000Z
-DTSTART:20261225T080000Z
-DTEND:20261225T130000Z
-SUMMARY:👍 Avoriaz 6.5/10 · 18 cm new snow · cloudy · -4°C
-DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nFri 09:00     6.5     18 cm 
-   cloudy          -4°C    9 km/h (g38)\nFri 10:00     6.5     18 cm   clo
- udy          -4°C   10 km/h (g38)\nFri 11:00     6.5     16 cm   cloudy  
-         -4°C   10 km/h (g34)\nFri 12:00     6.5     14 cm   cloudy       
-    -3°C   11 km/h (g34)\nFri 13:00     6.5     12 cm   cloudy          -3
- °C   11 km/h (g34)\n\nWeather at 2240 m. Snow depth and new snow are the 
- weather model's numbers\, not the resort's own snow report.\nNotes: Car-fr
- ee village in the Portes du Soleil.\nGenerated 2026-12-21 09:00 UTC from O
- pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
- gin/#spot=avoriaz
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=avoriaz
-LOCATION:Avoriaz
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Avoriaz 6.5/10 · 18 cm new snow · cloudy · -4°C
-TRIGGER;VALUE=DATE-TIME:20261225T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -9,26 +9,29 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-f81d6444882426ac@surf-windows
-DTSTAMP:20261221T090000Z
+DTSTAMP:20261221T120000Z
 DTSTART:20261225T080000Z
-DTEND:20261225T100000Z
-SUMMARY:👍 Obergurgl-Hochgurgl 7.2/10 · 21 cm new snow · snowing · -9
+DTEND:20261225T130000Z
+SUMMARY:👍 Obergurgl-Hochgurgl 7.8/10 · 53 cm new snow · snowing · -5
  °C
-DESCRIPTION:Best 7.2/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nFri 09:00     7.2     21 cm 
-   snowing         -9°C   21 km/h (g55)\nFri 10:00     7.2     21 cm   sno
- wing         -9°C   21 km/h (g55)\n\nWeather at 2700 m. Snow depth and ne
- w snow are the weather model's numbers\, not the resort's own snow report.
- \nNotes: High village\, cold and reliable.\nGenerated 2026-12-21 09:00 UTC
-  from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calen
- dar-plugin/#spot=obergurgl
+DESCRIPTION:Best 7.8/10 at 09:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nFri 09:00     7.8     53 cm 
+   snowing         -5°C   22 km/h (g55)\nFri 10:00     7.8     52 cm   sno
+ wing         -4°C   23 km/h (g55)\nFri 11:00     7.8     51 cm   snowing 
+         -4°C   24 km/h (g64)\nFri 12:00     7.8     51 cm   snowing      
+    -4°C   25 km/h (g64)\nFri 13:00     7.8     51 cm   snowing         -3
+ °C   26 km/h (g64)\n\nWeather at 2700 m. Snow depth and new snow are the 
+ weather model's numbers\, not the resort's own snow report.\nNotes: High v
+ illage\, cold and reliable.\nGenerated 2026-12-21 12:00 UTC from Open-Mete
+ o.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spo
+ t=obergurgl
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=obergurgl
 LOCATION:Obergurgl-Hochgurgl
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Obergurgl-Hochgurgl 7.2/10 · 21 cm new snow · snowing ·
-  -9°C
+DESCRIPTION:👍 Obergurgl-Hochgurgl 7.8/10 · 53 cm new snow · snowing ·
+  -5°C
 TRIGGER;VALUE=DATE-TIME:20261225T050000Z
 END:VALARM
 END:VEVENT

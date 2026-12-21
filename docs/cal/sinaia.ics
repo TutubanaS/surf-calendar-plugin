@@ -8,28 +8,30 @@ X-WR-TIMEZONE:Europe/Bucharest
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:76cb77026b7976ab@surf-windows
-DTSTAMP:20261221T090000Z
-DTSTART:20261225T090000Z
+UID:41c3423eee8dd5b2@surf-windows
+DTSTAMP:20261221T120000Z
+DTSTART:20261225T070000Z
 DTEND:20261225T140000Z
-SUMMARY:🤏 Sinaia 5/10 · 5 cm new snow · snowing · -2°C
-DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nFri 11:00       5      5 cm   
- snowing         -2°C    9 km/h (g24)\nFri 12:00       5      5 cm   snowi
- ng         -2°C    9 km/h (g21)\nFri 13:00       5      6 cm   snowing   
-       -2°C   10 km/h (g21)\nFri 14:00       5      6 cm   snowing        
-  -2°C   10 km/h (g21)\nFri 15:00       5      6 cm   snowing         -2°
- C   10 km/h (g28)\n\nWeather at 1740 m. Snow depth and new snow are the we
- ather model's numbers\, not the resort's own snow report.\nNotes: High\, t
- reeless bowls up to 2\,090 m\; exposed to wind and fog.\nGenerated 2026-12
- -21 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.
- io/surf-calendar-plugin/#spot=sinaia
+SUMMARY:🤏 Sinaia 5/10 · 6 cm new snow · snowing · -3°C
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nFri 09:00       5      6 cm   
+ snowing         -3°C    9 km/h (g24)\nFri 10:00       5      6 cm   snowi
+ ng         -3°C   10 km/h (g24)\nFri 11:00       5      6 cm   snowing   
+       -3°C    9 km/h (g24)\nFri 12:00       5      6 cm   snowing        
+  -3°C   10 km/h (g21)\nFri 13:00       5      6 cm   snowing         -3°
+ C   10 km/h (g21)\nFri 14:00       5      6 cm   snowing         -3°C   1
+ 0 km/h (g21)\nFri 15:00       5      7 cm   snowing         -3°C   11 km/
+ h (g28)\n\nWeather at 1740 m. Snow depth and new snow are the weather mode
+ l's numbers\, not the resort's own snow report.\nNotes: High\, treeless bo
+ wls up to 2\,090 m\; exposed to wind and fog.\nGenerated 2026-12-21 12:00 
+ UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-ca
+ lendar-plugin/#spot=sinaia
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sinaia
 LOCATION:Sinaia
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Sinaia 5/10 · 5 cm new snow · snowing · -2°C
+DESCRIPTION:🤏 Sinaia 5/10 · 6 cm new snow · snowing · -3°C
 TRIGGER;VALUE=DATE-TIME:20261225T040000Z
 END:VALARM
 END:VEVENT

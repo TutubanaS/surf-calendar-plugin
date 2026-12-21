@@ -8,8 +8,30 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:eca40f9dd816e01e@surf-windows
+DTSTAMP:20261221T120000Z
+DTSTART:20261221T140000Z
+DTEND:20261221T160000Z
+SUMMARY:🤏 Katwijk aan Zee 5/10 · 0.9m 7s NW · 6kn SW
+DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: high. 5 wave models sa
+ y 0.8 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nMon 15:00       5   0.9m  7.0s  NW   0.8m           6kn (g12)  SW onsho
+ re\nMon 16:00       5   0.9m  7.0s  NW   0.8m           5kn (g9) SSW cross
+ \n\nCheck the webcam before you go: https://www.strandweer.nu/livestreams/
+ katwijk/\nGenerated 2026-12-21 12:00 UTC from Open-Meteo.\n\nFull forecast
+ : https://tutubanas.github.io/surf-calendar-plugin/#spot=katwijk
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=katwijk
+LOCATION:Katwijk aan Zee
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Katwijk aan Zee 5/10 · 0.9m 7s NW · 6kn SW
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:1b443249db729fc9@surf-windows
-DTSTAMP:20261221T090000Z
+DTSTAMP:20261221T120000Z
 DTSTART:20261224T120000Z
 DTEND:20261224T140000Z
 SUMMARY:🤏 Katwijk aan Zee 5/10 · 1.6m 6s WNW · 10kn W
@@ -18,7 +40,7 @@ DESCRIPTION:Best 5/10 at 13:00. Forecast confidence: low. 4 wave models say
  \nThu 13:00       5   1.6m  6.0s WNW   1.4m          10kn (g22)   W onshor
  e\nThu 14:00       5   1.5m  6.0s WSW   1.3m          10kn (g21)   W onsho
  re\n\nCheck the webcam before you go: https://www.strandweer.nu/livestream
- s/katwijk/\nGenerated 2026-12-21 09:00 UTC from Open-Meteo.\n\nFull foreca
+ s/katwijk/\nGenerated 2026-12-21 12:00 UTC from Open-Meteo.\n\nFull foreca
  st: https://tutubanas.github.io/surf-calendar-plugin/#spot=katwijk
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=katwijk
 LOCATION:Katwijk aan Zee
