@@ -630,7 +630,7 @@
  "Centre the map again": "أعد توسيط الخريطة",
  "Use two fingers to move the map": "استخدم إصبعين لتحريك الخريطة",
  "The white streaks on the map follow that hour's swell on its way to the shore. They turn towards the shore as the water gets shallow and wrap around a breakwater or a headland. Where less of the swell arrives they are fewer and fainter, and behind a wall there are none.": "الخطوط البيضاء القصيرة على الخريطة تتبع التموّج في تلك الساعة في طريقه إلى الشاطئ. تنعطف نحو الشاطئ حيث يقلّ عمق الماء وتلتفّ حول حاجز الأمواج أو الرأس البحري. حيث يصل أقل من التموّج تكون أقل عددًا وأبهت، وخلف الجدار لا يوجد منها شيء.",
- "The depth under them is a guess from the distance to the shore, so sandbanks, reefs and river mouths are not in it, and the score is worked out without this picture.": "العمق تحتها تقدير من البعد عن الشاطئ، فالحواجز الرملية والشعاب ومصبّات الأنهار ليست فيه، والتقييم يُحسب من دون هذه الصورة.",
+ "The sea floor under them is a European chart with a depth about every hundred metres: headlands and shoals are in it, sandbanks and reefs are too small for it. The score reckons with the same sea floor.": "قاع البحر تحتها من خريطة أوروبية فيها عمق كل مئة متر تقريبًا: الرؤوس والمياه الضحلة موجودة فيها، أما الحواجز الرملية والشعاب فأصغر من أن تظهر. والتقييم يحسب بقاع البحر نفسه.",
  "A stroke sideways moves the map, two fingers move it any way and pinch it nearer or further, and two taps bring it closer. The buttons in its corner switch between map and satellite and bring you back to the place.": "سحبة جانبية تحرّك الخريطة، وإصبعان يحرّكانها في أي اتجاه ويقرّبانها أو يبعدانها، ولمستان تقرّبانها. الأزرار في زاويتها تبدّل بين الخريطة والقمر الصناعي وتعيدك إلى المكان.",
  "Goes up to the map": "يصعد إلى الخريطة",
  "The snow": "الثلج",
@@ -739,7 +739,7 @@
  "Open in Maps": "افتح في الخرائط",
  "Times are local to the resort (%@). Beyond about 3 days the forecast is rough.": "الأوقات بتوقيت المحطة (%@). بعد نحو 3 أيام تصير التوقعات تقريبية.",
  "Times are local to the spot (%@). Beyond about 3 days the forecast is rough.": "الأوقات بتوقيت الموقع (%@). بعد نحو 3 أيام تصير التوقعات تقريبية.",
- "Forecast data from [Open-Meteo](https://open-meteo.com): waves are the median of five wave models, wind and weather come from the best local model.": "بيانات التوقعات من [Open-Meteo](https://open-meteo.com): الموج وسيط خمسة نماذج للموج، والرياح والطقس من أفضل نموذج محلي.",
+ "Forecast data from [Open-Meteo](https://open-meteo.com): waves are the median of five wave models, the wind that of four over the water by the beach. Depths from [EMODnet Bathymetry](https://emodnet.ec.europa.eu/en/bathymetry), buoys from [Rijkswaterstaat](https://rijkswaterstaatdata.nl).": "بيانات التوقعات من [Open-Meteo](https://open-meteo.com): الأمواج هي وسيط خمسة نماذج للأمواج، والرياح وسيط أربعة نماذج فوق الماء أمام الشاطئ. الأعماق من [EMODnet Bathymetry](https://emodnet.ec.europa.eu/en/bathymetry)، والعوّامات من [Rijkswaterstaat](https://rijkswaterstaatdata.nl).",
  "Forecast data from [Open-Meteo](https://open-meteo.com), for %@ m, two thirds of the way up the lifts. Snow on the ground is an estimate from the weather model, not the resort's snow report.": "بيانات التوقعات من [Open-Meteo](https://open-meteo.com)، لارتفاع %@ m، عند ثلثي ارتفاع المصاعد. الثلج على الأرض تقدير من نموذج الطقس، لا نشرة الثلج الخاصة بالمحطة.",
  "Remove from my resorts": "أزل من محطاتي",
  "Add to my resorts": "أضف إلى محطاتي",
@@ -1373,5 +1373,7 @@
  "Each event has a reminder at %@ on its day. On iPhone it only rings after you switch off \"Remove Alarms\" for this calendar: in Settings, under Apps, Calendar, at the subscribed calendar.": "لكل حدث تذكير عند %@ في يومه. على iPhone لا يرنّ التذكير إلا بعد أن توقف الخيار الذي يحذف التنبيهات من هذا التقويم: في «الإعدادات»، ثم «التطبيقات»، ثم «التقويم»، عند التقويم الذي اشتركت فيه.",
  "New snow on this day. Before you leave the piste, read the avalanche bulletin.": "ثلج جديد في هذا اليوم. قبل أن تغادر المسار، اقرأ نشرة الانهيارات.",
  "New snow is in this forecast. On those days, the avalanche bulletin comes before the open slopes.": "في هذه التوقعات ثلج جديد. في تلك الأيام، نشرة الانهيارات تسبق المنحدرات المفتوحة.",
- "Best %@": "الأفضل %@"
+ "Best %@": "الأفضل %@",
+ "Buoy %@ km away, %@": "عوّامة على بعد %@ كم، %@",
+ "Early look, check again closer to it": "نظرة مبكرة، تحقّق مجددًا قبل الموعد"
 }

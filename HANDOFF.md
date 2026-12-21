@@ -1,16 +1,23 @@
 # Handoff
 
-Where the work stands, for picking it up on another computer or in a new session. Written 18 December 2026, last changed 19 December. `CLAUDE.md` is the rulebook for the code; this file is only the state of the work. Update it when something here is done or changes; delete it when it is no longer needed.
+Where the work stands, for picking it up on another computer or in a new session. Written 18 December 2026, last changed 21 December. `CLAUDE.md` is the rulebook for the code; this file is only the state of the work. Update it when something here is done or changes; delete it when it is no longer needed.
 
 ## State right now
 
-- Everything is committed and pushed to `main`, except `infra/trigger.yml` (untracked on the Windows computer) and a stash there with old `CLAUDE.md` and `README.md` lines about it.
+- Pushed to `main` on 21 December: the app's wave map, movable map, day lines and seven stretches; then the bot's new wind, sea floor, buoys and shorter calendar horizon.
+- **Waiting for the owner's look:** the page's visible half of this, on the branch `page-sea-floor` (one commit, `docs/index.html`): the buoy line and the "Early look" line on the day card, the wave map over real depths, the sources in the footer. `README.md` and `CLAUDE.md` on `main` already describe it. Merge it once they have seen it.
+- The app's half is on `main` and on the owner's phone (a Release build of 21 December). The store pictures are of that build; 06 and 08 are the older ones, whose screens did not change.
+- `infra/trigger.yml` lies untracked on the Windows computer, with a stash there with old `CLAUDE.md` and `README.md` lines about it.
 - The bot publishes 143 surf spots (NL 32, PT 48, MA 26, TR 11, ES 26) and 63 resorts.
-- The iPhone app on the owner's phone and on the "iPhone 17" simulator is the build of 16 December (the list's title bar without the calendar mark). Nothing newer exists.
 - App version 1.0; `docs/app.json` has `minimum` 1.0 and no notes.
 
 ## Done in the last days (newest first)
 
+- **Accuracy (21 December).** The forecast was measured for the first time, against six Dutch buoys and two coastal stations over eleven weeks (`tools/verify.py`), and its past forecasts in the git history against what came. Found and changed:
+  - The wind was the land's, 3 to 5 knots low. It is now the median of four models over the water. Of the hours called 5 or more at Wijk aan Zee and Scheveningen 71 % are right by the measurements instead of 51 %, false alarms 32 instead of 82. Scores fell by half a point to a point almost everywhere.
+  - ECMWF counts three times in the wave median. Smoothing the step tables was tried and brought nothing.
+  - Dutch forecasts are worth little from the fourth day on and nothing at a week, so calendars on short seas stop at four days (`sure_days`).
+  - What gets in at a spot is the mean of the coastline's table and rays over EMODnet's depths, by period (`tools/depth.py`). At five sheltered Dutch buoys that is off by 0.17 instead of 0.28. The hand-set windows of Scheveningen, Wijk aan Zee and Imsouane's bay were left alone.
 - **The page only, from a Windows computer (19 December).** The app was not touched and does not have any of this.
   - **Wave map.** On the surf map moving lines show the hour's swell bending towards the shore and wrapping around breakwaters and headlands, fading where less arrives and where the waves break. This took the place of the fan that was open as item 1: the owner saw three mocks and chose this one. `tools/coast.py` writes `docs/sea/<spot>.json` (sea, land and walls on a grid, plus the coastline and the walls as lines) for every spot in the same run as `coast.json`, so a new spot gets its wave map from the command that is run for it anyway; all 143 are in. The page works out the rest for the hour shown (`seaSolve`, `seaEdge`, `seaPaint`, `seaDraw`; see "The wave map" in `CLAUDE.md`). The depth is a guess from the distance to land, the guide card says so, and the score does not use any of it.
   - **The map** can be dragged and zoomed inside a fixed field around the spot (about 21 by 11 km; nearer in there is more room to move): drag, double-click, wheel (once the map was touched, or with Ctrl), two fingers, and the buttons. Map / Satellite on the surf side. The wind arrow is as heavy as the swell arrow.
@@ -28,7 +35,8 @@ Where the work stands, for picking it up on another computer or in a new session
 
 ## Open, in the order I would take them
 
-1. **Look at the wave map and the map on a real phone.** Touch was written but never tried with a finger: the first vertical stroke on the map scrolls the page; once touched, every stroke is the map's until a finger lands elsewhere. Also not looked at: 320 px. Known flaws: a notch or two in the crests right beside a wall; a long drag recomputes the drawing (60 to 240 ms on a desktop); thin breakwaters drawn as lines are not cut out of the sea; the satellite picture's waterline can differ from OpenStreetMap's. Ideas left: heights along the bent paths (they use straight lines of sight now, so Imsouane's bay reads as nearly nothing), real depths (EMODnet has them for Europe), tying it to the score. Esri's terms for the satellite tiles were not checked for permanent use. `README.md` does not mention the wave map yet.
+1. **The ocean coasts are not measured.** Everything above was proven on the North Sea. For Portugal, Spain and Morocco there are only two stormy days of Spanish buoys behind the ECMWF weight, and nothing behind the size and period tables. The owner's logged sessions in the app are the way to learn more. Spots that fell most with the new sea floor and wind, worth a word from someone who knows them: Mareta, Agadir, Hash Point, Praia da Rocha, Panoramas, Essaouira.
+   Also: the thresholds of the wind in the score were set while the wind read too low.
 2. **Spacing on the place screen.** The home screen has one spacing value now (`HomeList.gap`); the place screen (day card, camera, what to take, map, forecast) was asked for in the same breath and is not done.
 3. **The bot's runs** finish now (see above). Still open: GitHub's own schedule starts some runs hours late, and two overlapping runs once failed on the push. `infra/trigger.yml` lies untracked on the Windows computer and was not looked at.
 4. **One ski hour whose sum does not add up**: Kitzbühel, the retold sum was 2.0 against the bot's 0.5 (one of 7,497 lift hours on 16 December). Not looked into.

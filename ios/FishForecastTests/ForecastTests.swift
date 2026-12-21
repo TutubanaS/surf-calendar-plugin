@@ -168,6 +168,8 @@ struct PageParity {
                     if line.text.contains("tide") { seen.insert("\(place.id) tide") }
                     if line.text.hasPrefix("Thunder") { seen.insert("thunder") }
                     if line.text.contains("sheltered") { seen.insert("sheltered") }
+                    if line.text.hasPrefix("Buoy") { seen.insert("\(place.id) buoy") }
+                    if line.text.hasPrefix("Early look") { seen.insert("\(place.id) early") }
                 }
             }
         }
@@ -176,6 +178,9 @@ struct PageParity {
             // a tide line at the spots that name a tide, never at the one whose sea hardly moves
             #expect(seen.isSuperset(of: ["scheveningen tide", "viana-cabedelo tide", "pantin tide", "sheltered"]))
             #expect(!seen.contains("barceloneta tide"))
+            // the buoy on the day that is not over yet, and the early look on the short seas alone
+            #expect(seen.contains("viana-cabedelo buoy") && !seen.contains("scheveningen buoy"))
+            #expect(seen.isSuperset(of: ["scheveningen early", "barceloneta early"]) && !seen.contains("pantin early"))
         }
     }
 
@@ -482,6 +487,12 @@ struct DataFiles {
         #expect(abs(table.reach(5) - (shares[0] + shares[1]) / 2) < 1e-9)       // half-way between two entries of the table
         #expect(abs(table.reach(355) - (shares[35] + shares[0]) / 2) < 1e-9)    // and around north
         #expect(byHand.reach(300) == 1)
+        #expect(table.reachByPeriod == nil && table.reach(5, period: 12) == table.reach(5))       // a file from before the sea floor
+        var floor = table
+        floor.reachByPeriod = ReachTables(periods: [7, 10, 13, 16], rows: [40, 60, 80, 120].map { Array(repeating: $0, count: 36) })
+        #expect(floor.reach(5, period: 4) == 0.4 && abs(floor.reach(5, period: 8.5) - 0.5) < 1e-9 && abs(floor.reach(5, period: 20) - 1.2) < 1e-9)
+        #expect(floor.reach(5) == table.reach(5))
+        #expect(ReachTables(periods: [7, 10], rows: [[1]]) == nil)
         let old = try #require(surf.byID["areia-branca"]?.surf)        // carried over by the bot: no "sf" in the file
         let hour = try #require(old.hours.first { $0.height > 0.5 })
         #expect(hour.surf == old.surf(height: hour.height, direction: hour.swellDir, period: hour.period))

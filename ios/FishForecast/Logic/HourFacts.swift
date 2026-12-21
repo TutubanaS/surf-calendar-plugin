@@ -99,7 +99,7 @@ enum HourFacts {
 
     private static func surf(_ info: SurfInfo, _ h: SurfHour, _ core: HourCore, suit: (([String: Double]) -> String?)?) -> [Fact] {
         let out = info.good.distance(to: h.swellDir)
-        let lets = info.reach(h.swellDir)
+        let lets = info.reach(h.swellDir, period: h.period)
         let swell: String
         if let blocked = info.blocked, blocked.contains(h.swellDir) {
             swell = tr("This beach is sheltered from that direction, so little of it gets in.")

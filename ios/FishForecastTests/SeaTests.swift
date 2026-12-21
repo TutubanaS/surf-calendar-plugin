@@ -19,7 +19,7 @@ struct SeaTests {
     }
 
     /// A sea of the usual size: open water, with land or walls where `kind` says so (0 sea, 1 land, 2 wall).
-    private static func sea(_ kind: (Int, Int) -> UInt8) -> SeaField {
+    private static func sea(deep: String? = nil, _ kind: (Int, Int) -> UInt8) -> SeaField {
         let w = 900, h = 480
         var runs = "", last: UInt8 = 255, count = 0
         func flush() {
@@ -32,7 +32,7 @@ struct SeaTests {
             }
         }
         flush()
-        return SeaField(SeaFile(z: 14, cell: 4, w: w, h: h, runs: runs, shore: nil, walls: nil), latitude: 52)
+        return SeaField(SeaFile(z: 14, cell: 4, w: w, h: h, runs: runs, shore: nil, walls: nil, deep: deep), latitude: 52)
     }
 
     @Test func theGridIsReadFromItsRunLengths() {
@@ -45,6 +45,34 @@ struct SeaTests {
         // 0.1 x^(2/3) metres at x metres from the land, and a wall has deep water beside it
         #expect(abs(Double(field.depth[240 * 900 + 590]) - (0.1 * pow(11 * field.cm, 2.0 / 3.0) + 0.3)) < 0.01)
         #expect(abs(Double(field.depth[50 * 900 + 299]) - 20.3) < 0.01)
+    }
+
+    /// The chart's depths (n stands for n x n / 20 metres): read between their middles far from land, a sandy beach's
+    /// beside it, 50 m at most, and a sandy beach's too where the chart takes water for land.
+    @Test func theChartGivesTheDepthAwayFromTheLand() {
+        let row = String(repeating: "k", count: 60) + String(repeating: "Z", count: 60) + String(repeating: "0", count: 60)       // 20 m, 186 m, dry
+        let field = Self.sea(deep: String(repeating: row, count: 96)) { x, _ in x >= 890 ? 1 : 0 }
+        func depth(_ x: Int) -> Double { Double(field.depth[240 * 900 + x]) }
+        #expect(abs(depth(100) - 20.3) < 0.01)
+        #expect(abs(depth(450) - 50.3) < 0.01)
+        #expect(depth(299) > 21 && depth(299) < 50.4, "between the two it goes over from one to the other")
+        #expect(abs(depth(880) - (0.1 * pow(10 * field.cm, 2.0 / 3.0) + 0.3)) < 0.01)
+        #expect(abs(Double(field.dist[240 * 900 + 880]) - 10) < 0.01)
+    }
+
+    /// A shoal before a point gathers the swell behind it, and takes it from the water beside.
+    @Test func aShoalGathersTheSwell() throws {
+        let deep = String((0..<96).flatMap { j in (0..<180).map { i -> Character in
+            let d = hypot(Double(i - 90), Double(j - 48))
+            return d < 10 ? "a" : "k"           // 5 m in 20 m of water, 100 cells across
+        } })
+        let field = Self.sea(deep: deep) { _, _ in 0 }
+        let solution = try #require(SeaSolution.solve(field, SeaSwell(direction: 270, period: 12)))
+        func share(_ x: Int, _ y: Int) -> Double { Double(solution.share[((y - 112) / 4) * SeaSolution.across + (x - 210) / 4]) }
+        let behind = stride(from: 460, to: 680, by: 8).map { share($0, 240) }
+        #expect(behind.max()! > 1.15, "\(behind) of the swell behind the shoal")
+        #expect(share(600, 175) < 0.97, "\(share(600, 175)) of it beside")
+        #expect(abs(share(300, 240) - 1) < 0.05)
     }
 
     @Test func aSwellIsRoundedLikeThePage() {
@@ -73,14 +101,16 @@ struct SeaTests {
         }
         #expect(worst < 0.5, "a crest arrives \(worst) s off the plane wave")
         #expect(turned < 0.5, "the crests stand \(turned) degrees off the swell's own")
-        #expect(solution.share.allSatisfy { abs($0 - 1) < 1e-4 }, "not all of the height arrives on an open sea")
+        // (counted from rays a few cells apart, which leaves some hundredths of noise)
+        #expect(solution.share.allSatisfy { abs($0 - 1) < 0.05 }, "not all of the height arrives on an open sea")
+        #expect(abs(solution.share.reduce(0, +) / Float(solution.share.count) - 1) < 0.005)
     }
 
     /// A wall across the swell's way: behind it the first crest has to come round the wall's end, so it
     /// arrives later the deeper in the lee a point lies, and less of the height gets there.
     @Test func behindAWallTheCrestsComeLateAndLow() throws {
-        // (three cells thick: the heights are found along lines of sight that step a cell and a half at a time,
-        // as on the page, and such a line steps over a wall of one cell)
+        // (three cells thick: the heights are found with rays that step two cells at a time, as on the page, and such
+        // a ray can step over a wall of one cell)
         let field = Self.sea { x, y in abs(x - 400) <= 1 && y < 240 ? 2 : 0 }
         let solution = try #require(SeaSolution.solve(field, SeaSwell(direction: 270, period: 9)))
         let w = field.w
@@ -98,7 +128,7 @@ struct SeaTests {
         }
         #expect(arrival(500, 60) > arrival(500, 150))
         #expect(arrival(500, 150) > arrival(500, 200))
-        #expect(share(500, 340) > 0.97)
+        #expect(share(500, 340) > 0.95)
         #expect(share(500, 150) < 0.45, "\(share(500, 150)) of the height arrives deep in the lee")
         #expect(share(500, 150) < share(500, 230))
         #expect(share(500, 230) < share(500, 340))
@@ -318,21 +348,24 @@ struct SeaTests {
         #expect(SeaRays.step(SeaRays.cut.from, SeaRays.cut.full, 0.8) == 1)
         let file = try JSONDecoder().decode(SeaFile.self, from: Self.fixture("sea-imsouane-bay", "json"))
         let field = SeaField(file, latitude: 30.84)
-        let solution = try #require(SeaSolution.solve(field, SeaSwell(direction: 320, period: 14)))
-        let set = SeaRays.trace(field, solution, frame: Self.card, high: 1.8)
+        // from the usual side, where the shoal off the point fills the bay, and from the north-east, over the land's shoulder
         var none = 0, whole = 0
-        for ray in set.rays {
-            for i in 3..<max(3, ray.rk.count - 3) {
-                let around = ray.rk[i - 3...i + 3]
-                if around.max()! < 0.3 {
-                    none += 1
-                    #expect(ray.w[i] == 0, "\(ray.w[i]) of a streak where \(ray.rk[i]) of the swell arrives")
+        for direction in [300, 15] {
+            let solution = try #require(SeaSolution.solve(field, SeaSwell(direction: direction, period: 14)))
+            let set = SeaRays.trace(field, solution, frame: Self.card, high: 1.8)
+            for ray in set.rays {
+                for i in 3..<max(3, ray.rk.count - 3) {
+                    let around = ray.rk[i - 3...i + 3]
+                    if around.max()! < 0.3 {
+                        none += 1
+                        #expect(ray.w[i] == 0, "\(ray.w[i]) of a streak where \(ray.rk[i]) of the swell arrives")
+                    }
+                    if around.min()! > 0.8, ray.fade[i] == 1 {
+                        whole += 1
+                        #expect(ray.w[i] > 0.999)
+                    }
+                    #expect(Double(ray.w[i]) <= SeaRays.step(0.3, 0.8, around.max()!) + 1e-4)
                 }
-                if around.min()! > 0.8, ray.fade[i] == 1 {
-                    whole += 1
-                    #expect(ray.w[i] > 0.999)
-                }
-                #expect(Double(ray.w[i]) <= SeaRays.step(0.3, 0.8, around.max()!) + 1e-4)
             }
         }
         #expect(none > 50, "no ray in the bay's lee to tell by")
@@ -342,7 +375,7 @@ struct SeaTests {
     /// The page's own drawing of two real coasts, counted there (`#swell=300,9,1.3` and `#swell=270,14,1.8` at
     /// 350 by 232 pixels, under Reduce Motion; `data-sea` on the map's figure): as many rays, and about as many
     /// streaks a frame.
-    @Test(arguments: [("sea-scheveningen", 52.11, 300, 9, 1.3, 77, 164), ("sea-imsouane-bay", 30.84, 270, 14, 1.8, 83, 202)])
+    @Test(arguments: [("sea-scheveningen", 52.11, 300, 9, 1.3, 78, 202), ("sea-imsouane-bay", 30.84, 270, 14, 1.8, 83, 251)])
     func theStreaksAreThePagesOwn(name: String, latitude: Double, direction: Int, period: Int, high: Double, rays: Int, streaks: Int) throws {
         let file = try JSONDecoder().decode(SeaFile.self, from: Self.fixture(name, "json"))
         let field = SeaField(file, latitude: latitude)

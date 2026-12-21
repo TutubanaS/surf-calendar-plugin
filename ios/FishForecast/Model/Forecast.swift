@@ -167,6 +167,13 @@ struct SurfInfo: Sendable {
     /// the water has to run as well (`tide_flow`: "rising" or "falling").
     var tidePref: String? = nil
     var tideFlow: String? = nil
+    /// What gets in by period as well as direction, over the real sea floor (`rts`); nil for a spot that goes by its
+    /// coastline or by its own swell window.
+    var reachByPeriod: ReachTables? = nil
+    /// Days ahead from which this coast's forecast is only an early look (`sure`); nil where a week is worth planning by.
+    var sureDays: Int? = nil
+    /// The last measurement of a buoy off this coast, where there is one near.
+    var buoy: Buoy? = nil
     /// The rules that are not about the waves; nil in a data file from before they existed.
     var rules: SurfRules? = nil
 
@@ -177,10 +184,16 @@ struct SurfInfo: Sendable {
         return (band[0], band[1])
     }
 
-    /// Share of a swell that gets in, by the direction it comes from: `reach()` of the page,
-    /// `swell_reach()` of `surfwindows.py`.
-    func reach(_ direction: Double) -> Double {
+    /// Share of a swell that gets in, by the direction it comes from and, where the sea floor is known, its period:
+    /// `reach()` of the page, `swell_reach()` of `surfwindows.py`.
+    func reach(_ direction: Double, period: Double? = nil) -> Double {
+        if let period, period > 0, let tables = reachByPeriod { return tables.share(direction, period: period) }
         guard let table = reachTable, !table.isEmpty else { return good.reach(direction) }
+        return Self.read(table, direction)
+    }
+
+    /// A table of shares for evenly spread directions, read between its entries.
+    static func read(_ table: [Double], _ direction: Double) -> Double {
         let n = table.count
         let position = Geo.mod360(direction) / (360 / Double(n))
         let i = Int(position.rounded(.down)), part = position - Double(i)
@@ -191,8 +204,38 @@ struct SurfInfo: Sendable {
     /// Used for a spot that came without sizes, as in a data file from before they existed.
     func surf(height: Double, direction: Double, period: Double) -> Double {
         let factor = profile.referencePeriod.map { (period / $0).squareRoot() } ?? 1
-        return Num.round(height * exposure * reach(direction) * factor * 100) / 100
+        return Num.round(height * exposure * reach(direction, period: period) * factor * 100) / 100
     }
+}
+
+/// What gets in at a spot over its real sea floor (`rts` in `data.js`, `reach_by_period()` in `surfwindows.py`):
+/// for each of a few periods a row of shares by direction, in hundredths.
+struct ReachTables: Sendable, Equatable {
+    let periods: [Double]
+    let rows: [[Double]]
+
+    /// Nil for tables that do not belong together.
+    init?(periods: [Double], rows: [[Double]]) {
+        guard periods.count > 1, periods.count == rows.count, rows.allSatisfy({ !$0.isEmpty }), periods == periods.sorted() else { return nil }
+        self.periods = periods
+        self.rows = rows
+    }
+
+    func share(_ direction: Double, period: Double) -> Double {
+        let t = min(max(period, periods[0]), periods[periods.count - 1])
+        let k = min(periods.count - 2, periods.lastIndex { $0 <= t } ?? 0)
+        let low = SurfInfo.read(rows[k], direction) / 100, high = SurfInfo.read(rows[k + 1], direction) / 100
+        return low + (high - low) * (t - periods[k]) / (periods[k + 1] - periods[k])
+    }
+}
+
+/// What a buoy off the coast measured last (`buoy` in `data.js`, from Rijkswaterstaat).
+struct Buoy: Sendable, Equatable {
+    let kilometres: Int
+    /// Metres, and seconds when it gives a period.
+    let height: Double
+    let period: Double?
+    let time: Date
 }
 
 /// The rules of the surf score that are not about the waves: `rules` in `data.js` (`THUNDER`, `THUNDER_CAP` and

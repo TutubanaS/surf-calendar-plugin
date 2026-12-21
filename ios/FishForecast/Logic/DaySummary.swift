@@ -253,7 +253,7 @@ enum DaySummary {
         let got = hrs.map { sea[$0].surf }.median                                     // what actually breaks at the beach
         // an ocean coast's sizes are metres of a 12 s swell: in the same waves as a wind-swell coast they read a fifth smaller
         let scale = ((profile.referencePeriod ?? 8) / 8).squareRoot()
-        let open = hrs.map { exposure * info.reach(sea[$0].swellDir) }.median           // how much of the swell the coast lets in
+        let open = hrs.map { exposure * info.reach(sea[$0].swellDir, period: sea[$0].period) }.median           // how much of the swell the coast lets in
 
         // the commonest wind of the day; on a tie the one seen first
         var order: [WindKind] = [], tally: [WindKind: Int] = [:]
@@ -351,6 +351,11 @@ enum DaySummary {
             : wt < profile.swellPeriod ? DayLine(.fair, tr("Fair gap between waves"), seconds)
             : wt < profile.swellPeriod + 2 ? DayLine(.good, tr("Good gap between waves"), seconds)      // two seconds on: the last step of the period table on both coasts
             : DayLine(.good, tr("Long, powerful swell"), seconds))
+        // what a buoy off this coast measured last (it comes with the forecast): on today only, and only while it is news
+        if isToday, !done, let buoy = info.buoy, now.timeIntervalSince(buoy.time) < 6 * 3_600 {
+            lines.append(DayLine(.plain, tr("Buoy \("\(buoy.kilometres)") km away, \(clock.hhmm(buoy.time))"),
+                                 "\(Num.one(buoy.height)) m" + (buoy.period.map { ", \(Num.int($0)) s" } ?? "")))
+        }
         let knots = "\(ws) kn"
         if ws < 5 || kind == .glassy {
             lines.append(DayLine(.good, tr("Hardly any wind, smooth water"), knots))
@@ -369,6 +374,10 @@ enum DaySummary {
             lines.append(was ? DayLine(.plain, tr("Water"), degrees) : DayLine(.plain, tr("Water: \(suitWords(gear, suit))"), degrees))
         } else if let airTop {
             lines.append(DayLine(.plain, tr("Air at its warmest"), "\(Num.short(airTop)) °C"))
+        }
+        // a coast whose waves are made by the wind of the day: from `sureDays` ahead a forecast there is an early look
+        if let sure = info.sureDays, core[day.all.lowerBound].time.timeIntervalSince(now) >= Double(sure - 1) * 86_400 {
+            lines.append(DayLine(.plain, tr("Early look, check again closer to it")))
         }
         let chop = kind == .onshore && ws >= 10 ? (ws >= 18 ? 2 : 1) : 0
         return DaySay(head: head, lines: lines,

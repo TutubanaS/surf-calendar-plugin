@@ -135,7 +135,7 @@ enum Guides {
                             tr("Small arrows show where the wind is blowing to. Green is offshore or nearly calm: clean wave faces. Grey is cross-shore. Coral is onshore: bumpy."),
                             // the wave map, in the page's words
                             tr("The white streaks on the map follow that hour's swell on its way to the shore. They turn towards the shore as the water gets shallow and wrap around a breakwater or a headland. Where less of the swell arrives they are fewer and fainter, and behind a wall there are none."),
-                            tr("The depth under them is a guess from the distance to the shore, so sandbanks, reefs and river mouths are not in it, and the score is worked out without this picture."),
+                            tr("The sea floor under them is a European chart with a depth about every hundred metres: headlands and shoals are in it, sandbanks and reefs are too small for it. The score reckons with the same sea floor."),
                             tr("A stroke sideways moves the map, two fingers move it any way and pinch it nearer or further, and two taps bring it closer. The buttons in its corner switch between map and satellite and bring you back to the place."),
                          ],
                          tips: [tr("Under 5 kn any direction works. Offshore is good up to about 20 kn. Onshore above 12 kn ruins most days.")],

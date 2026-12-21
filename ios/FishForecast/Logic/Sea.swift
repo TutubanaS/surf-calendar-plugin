@@ -9,10 +9,12 @@ import Foundation
 // - when each crest gets where: the eikonal equation |grad T| = 1 / speed, solved by sweeping the grid. The
 //   speed is the wave's own for its period and the depth under it, so the crests turn towards shallow water
 //   (refraction), and the first arrival goes around the end of a wall (which is what diffraction looks like);
-// - how much of the height gets where: the share of the swell's directions with a clear line to the open sea
-//   (Goda's angular spreading: a wind sea comes from a wide fan of directions, a far swell from a narrow one).
-// There is no chart of the sea floor fine enough for every coast, so the depth is that of a sandy beach in
-// balance (Dean: 0.1 x^(2/3) metres at x metres from the land), no deeper than 20 m.
+// - how much of the height gets where: rays from every direction the swell is spread over (Goda's cos^2s: a wind
+//   sea comes from a wide fan, a far swell from a narrow one) are followed over the sea floor, and where they lie
+//   close together there is much of it. A headland's shoal turns them into the bay behind it; a wall or a coast
+//   stops them.
+// The depths are EMODnet's, about 115 m apart (`tools/depth.py` puts them in the file), no deeper than 50 m; beside
+// the land, where that is too coarse, those of a sandy beach in balance (Dean: 0.1 x^(2/3) metres at x metres from it).
 //
 // Nothing here knows of a screen: the numbers are kept as the page keeps them (32-bit, worked on in 64-bit),
 // so the two agree to the last digits that matter.
@@ -30,6 +32,9 @@ struct SeaFile: Decodable, Sendable {
     /// OpenStreetMap keeps the sea on a coastline's right.
     let shore: [[Double]]?
     let walls: [[Double]]?
+    /// The chart's depths, one sign for five cells either way: n stands for n x n / 20 metres, 0 for a place the chart
+    /// takes for land. A file from before they were in it has none.
+    let deep: String?
 }
 
 /// Where a number does not exist: no crest gets there.
@@ -45,8 +50,10 @@ final class SeaField: Sendable {
     let cm: Double
     /// 0 sea, 1 land, 2 wall.
     let mask: [UInt8]
-    /// Metres of water, guessed from the distance to land.
+    /// Metres of water: the chart's, and beside the land a sandy beach's.
     let depth: [Float]
+    /// Cells to the nearest land.
+    let dist: [Float]
     /// The coastline as segments (ax, ay, bx, by in cells), with the segment before and after each on its line.
     let seg: [Double]
     let prev: [Int32]
@@ -117,11 +124,36 @@ final class SeaField: Sendable {
                     relax(i, x, y, 1, 0, 1); relax(i, x, y, 0, 1, 1); relax(i, x, y, 1, 1, 1.414); relax(i, x, y, -1, 1, 1.414)
                 }
             }
-            for i in 0..<w * h {
-                depth[i] = Float(min(20, 0.1 * pow(Double(dist[i]) * cm, 2.0 / 3.0)) + 0.3)
+            let N = 5, cw = w / N, ch = h / N
+            let chart: [Float]? = (file.deep.map { $0.utf8.count == cw * ch } ?? false) && cw > 1 && ch > 1 ? file.deep?.utf8.map { c in
+                let n = Double(c < 58 ? Int(c) - 48 : c > 96 ? Int(c) - 87 : Int(c) - 29)
+                return Float(n * n / 20)
+            } : nil
+            guard let chart else {
+                for i in 0..<w * h { depth[i] = Float(min(20, 0.1 * pow(Double(dist[i]) * cm, 2.0 / 3.0)) + 0.3) }
+                return
+            }
+            // the chart between the middles of its places, from the ones that are water
+            func charted(_ x: Int, _ y: Int) -> Double {
+                let gx = max(0, min(Double(cw) - 1.001, (Double(x) + 0.5) / Double(N) - 0.5)), gy = max(0, min(Double(ch) - 1.001, (Double(y) + 0.5) / Double(N) - 0.5))
+                let i = Int(gx), k = Int(gy), a = gx - Double(i), b = gy - Double(k), o = k * cw + i
+                var sum = 0.0, wet = 0.0
+                func add(_ v: Float, _ part: Double) {
+                    if v > 0 { sum += Double(v) * part; wet += part }
+                }
+                add(chart[o], (1 - a) * (1 - b)); add(chart[o + 1], a * (1 - b)); add(chart[o + cw], (1 - a) * b); add(chart[o + cw + 1], a * b)
+                return wet > 0.25 ? sum / wet : 0
+            }
+            for y in 0..<h {
+                for x in 0..<w {
+                    let i = y * w + x, m = Double(dist[i]) * cm, sand = 0.1 * pow(m, 2.0 / 3.0)
+                    let c = mask[i] == 1 ? 0 : charted(x, y), share = c > 0 ? max(0, min(1, (m - 100) / 300)) : 0
+                    depth[i] = Float(min(50, min(20, sand) * (1 - share) + c * share) + 0.3)
+                }
             }
         }
         self.depth = depth
+        self.dist = dist
 
         // the coast and the walls as they are drawn on the map (in cells): the sea's edge is cut along them, not along the grid
         var seg: [Double] = [], prev: [Int32] = [], next: [Int32] = []
@@ -261,7 +293,7 @@ final class SeaSolution: Sendable {
     /// Seconds until a crest that enters the field gets to each cell; carried a few cells into the land, so a
     /// point beside the shore reads between whole cells like any other. `seaNever` deep inside the land.
     let arrival: [Float]
-    /// The share of the swell's height that arrives, 0 to 1, on the coarse grid.
+    /// The share of the swell's height that arrives, on the coarse grid: 1 at sea, up to 1.4 where a shoal gathers it.
     let share: [Float]
     /// The wave's speed over deep water, metres a second.
     let speed: Double
@@ -351,44 +383,69 @@ final class SeaSolution: Sendable {
         }
         if given || stop() { return nil }
 
-        // heights: which of the directions the swell comes from are open, weighted by how much of it comes from each
-        let KS = step, KW = across, KH = down
+        // Heights. For each of the directions the swell is spread over, rays `gap` cells apart come in over the field,
+        // turned by the depth on their way, and each leaves on every coarse cell the length it runs there: where rays
+        // lie as they set out that adds up to the whole of the swell's energy, where they are drawn together to more,
+        // where they thin out to less.
+        let KS = step, KW = across, KH = down, gap = 2.0, stride = 2.0
         let spread = per < 7.5 ? 10.0 : per < 10.5 ? 25.0 : 75.0
-        var rays: [(dx: Double, dy: Double, weight: Double)] = []
+        var fan: [(angle: Double, weight: Double)] = []
         var total = 0.0
         for j in -9...9 {
-            let weight = pow(cos(Double(j) * 7.5 * .pi / 360), 2 * spread), th = (dir + Double(j) * 7.5) * .pi / 180
+            let weight = pow(cos(Double(j) * 7.5 * .pi / 360), 2 * spread)
             if weight > 1e-3 {
-                rays.append((sin(th) * 1.5, -cos(th) * 1.5, weight))
+                fan.append(((dir + Double(j) * 7.5) * .pi / 180, weight))
                 total += weight
             }
         }
-        let x0 = w / 2 - KW * KS / 2, y0 = h / 2 - KH * KS / 2
+        let x0 = w / 2 - KW * KS / 2, y0 = h / 2 - KH * KS / 2, half = (Double(w) * Double(w) + Double(h) * Double(h)).squareRoot() / 2
         var E = [Float](repeating: 0, count: KW * KH)
         field.mask.withUnsafeBufferPointer { mask in
-            func open(_ cx: Int, _ cy: Int) -> Double {
-                var sum = 0.0
-                for ray in rays {
-                    var x = Double(cx) + 0.5, y = Double(cy) + 0.5, clear = true
-                    while true {
-                        x += ray.dx
-                        y += ray.dy
-                        if x < 0 || y < 0 || x >= Double(w) || y >= Double(h) { break }
-                        if mask[Int(y) * w + Int(x)] != 0 { clear = false; break }
+            speed.withUnsafeBufferPointer { speed in
+                E.withUnsafeMutableBufferPointer { E in
+                    func follow(_ fromX: Double, _ fromY: Double, _ alongX: Double, _ alongY: Double, _ ink: Double) {
+                        var x = fromX, y = fromY, ux = alongX, uy = alongY, inside = false
+                        for _ in 0..<1400 {
+                            if x >= 1, y >= 1, x < Double(w - 1), y < Double(h - 1) {
+                                let c = Int(y) * w + Int(x)
+                                if mask[c] != 0 { return }
+                                inside = true
+                                // (land beside a ray does not turn it)
+                                let v = Double(speed[c])
+                                func beside(_ i: Int) -> Double { speed[i] > 0 ? Double(speed[i]) : v }
+                                let gx = beside(c + 1) - beside(c - 1), gy = beside(c + w) - beside(c - w)
+                                let turn = (uy * gx - ux * gy) * stride / (2 * v)
+                                let nx = ux - uy * turn, ny = uy + ux * turn, l = (nx * nx + ny * ny).squareRoot()
+                                ux = nx / l
+                                uy = ny / l
+                                let i = Int(((x - Double(x0)) / Double(KS)).rounded(.down)), j = Int(((y - Double(y0)) / Double(KS)).rounded(.down))
+                                if i >= 0, j >= 0, i < KW, j < KH { E[j * KW + i] = Float(Double(E[j * KW + i]) + ink) }
+                            } else if inside {
+                                return
+                            }
+                            x += ux * stride
+                            y += uy * stride
+                        }
                     }
-                    if clear { sum += ray.weight }
-                }
-                return sum
-            }
-            for j in 0..<KH {
-                for i in 0..<KW {
-                    let cx = x0 + KS * i + 2, cy = y0 + KS * j + 2
-                    let inside = cx >= 0 && cy >= 0 && cx < w && cy < h
-                    E[j * KW + i] = inside && mask[cy * w + cx] != 0 ? -1 : Float(inside ? open(cx, cy) / total : 1)
+                    for ray in fan {
+                        if stop() { given = true; return }
+                        let ux = -sin(ray.angle), uy = cos(ray.angle), ink = ray.weight / total * gap * stride / Double(KS * KS)
+                        var o = -half
+                        while o < half {
+                            follow(Double(w) / 2 - ux * half - uy * o, Double(h) / 2 - uy * half + ux * o, ux, uy, ink)
+                            o += gap
+                        }
+                    }
+                    for j in 0..<KH {
+                        for i in 0..<KW {
+                            let cx = x0 + KS * i + 2, cy = y0 + KS * j + 2
+                            if cx >= 0, cy >= 0, cx < w, cy < h, mask[cy * w + cx] != 0 { E[j * KW + i] = -1 }
+                        }
+                    }
                 }
             }
         }
-        if stop() { return nil }
+        if given || stop() { return nil }
         // a wave bends about a wavelength into a shadow: soften its edge by that much
         let r = max(1, min(3, Int((cmax * per / (2 * Double(KS) * cm) + 0.5).rounded(.down))))
         var B = [Float](repeating: 0, count: E.count), K = [Float](repeating: 0, count: E.count)
@@ -408,7 +465,7 @@ final class SeaSolution: Sendable {
                 }
             }
         }
-        for i in K.indices { K[i] = Float(max(0, Double(K[i])).squareRoot()) }          // energy to height
+        for i in K.indices { K[i] = Float(min(1.4, max(0, Double(K[i])).squareRoot())) }          // energy to height
 
         // The arrival times carried a few cells into the land (each land cell takes the mean of its neighbours that
         // have one), so a drawn point beside the shore reads between whole cells like any other and the crests do
@@ -568,8 +625,8 @@ final class SeaRays: Sendable {
                                 }
                             }
                             if sea == 0 { return -9 }
-                            // cells to the land, back from the depth that was guessed from it
-                            let dl = pow(max(0, Double(depth[cy * w + cx]) - 0.3) / 0.1, 1.5) / cm
+                            // cells to the land
+                            let dl = Double(field.dist[cy * w + cx])
                             if sea == all, dl > 9 { return dl * scale }
                             guard let d = field.shore(gx + 0.5, gy + 0.5) else {
                                 return mask[cy * w + cx] != 0 ? -9 : max(1.5, dl * scale)
