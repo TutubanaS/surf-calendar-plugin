@@ -1,6 +1,7 @@
 import io
 import json
 import math
+import re
 import sys
 import threading
 import urllib.error
@@ -277,7 +278,7 @@ def test_stricter_calendar_feeds(tmp_path):
 
 def test_data_file_carries_the_surf_and_the_coast(tmp_path):
     now = datetime(2026, 11, 23, 4, tzinfo=UTC)
-    sheltered = dict(SPOTS["zandvoort"], coast={"reach": [0.5] * 36, "window": [240, 330], "from": 285})
+    sheltered = dict(SPOTS["zandvoort"], coast={"reach": [0.5] * 36, "window": [240, 330], "from": 285}, reach_t=None)
     cfg = dict(CFG, spots=[SCHEV, sheltered], calendar_spots=["scheveningen"])
     wins = sw.run(cfg, now, fetch=fake_fetch_factory(now.replace(hour=0)), out_dir=tmp_path)
     data = read_data(tmp_path)
@@ -286,6 +287,7 @@ def test_data_file_carries_the_surf_and_the_coast(tmp_path):
     assert "rt" not in schev                                    # its swell window is set by hand
     assert zand["rt"] == [0.5] * 36 and zand["good"] == [240, 330] and zand["from"] == 285
     assert max(zand["sf"]) == 0.7                               # half of it gets in
+    assert "rts" not in zand and "rts" not in schev             # neither goes by the sea floor
     assert data["profiles"]["windswell"]["ref_t"] == 8 and data["profiles"]["groundswell"]["ref_t"] == 12
     assert data["trains"] == {"mean_models": ["meteofrance_wave"], "to_peak": 1.18}     # the page reads wave trains itself
     # the calendar says both: what is at sea and what breaks at the beach
@@ -373,7 +375,8 @@ def test_merge_uses_median_of_models():
                           "wind_gusts_10m": [8, 8]},
                "daily": {"sunrise": ["2026-11-24T07:20"], "sunset": ["2026-11-24T15:40"]}}
     a, b = sw.merge(marine, weather)
-    assert (a.wave_h, a.wave_lo, a.wave_hi, a.n_models) == (0.7, 0.6, 1.3, 3)   # median, not the outlier
+    # ECMWF counts for more than one, but not for more than the two others together: half-way, not its outlier
+    assert (a.wave_h, a.wave_lo, a.wave_hi, a.n_models) == (1.0, 0.6, 1.3, 3)
     assert a.wave_t == 6.0          # median of peak periods: swell 7 (ewam), wind sea 4 (gwam), 6 (ecmwf)
     assert a.wave_dir == 300        # direction from the finest model that has data
     assert (b.wave_h, b.n_models, b.wave_dir) == (1.0, 2, 320)   # ewam has run out
@@ -610,8 +613,35 @@ def test_long_period_swell_breaks_bigger():
     # the same height at sea breaks bigger with a longer period (Komar and Gaughan: breaker height ~ T^0.4 H^0.8)
     spot = SPOTS["ribeira-dilhas"]
     long, short = sw.surf_of([(1.0, 300, 16)], spot)[0], sw.surf_of([(1.0, 300, 8)], spot)[0]
-    assert long / short == pytest.approx(2 ** 0.5, rel=0.01)
-    assert sw.surf_of([(1.0, 300, 12)], spot)[0] == pytest.approx(sw.swell_reach(spot, 300), rel=0.01)   # 12 s is this coast's reference
+    let_in = sw.swell_reach(spot, 300, 16) / sw.swell_reach(spot, 300, 8)      # (the sea floor turns them differently)
+    assert long / short == pytest.approx(2 ** 0.5 * let_in, rel=0.01)
+    assert sw.surf_of([(1.0, 300, 12)], spot)[0] == pytest.approx(sw.swell_reach(spot, 300, 12), rel=0.01)   # 12 s is this coast's reference
+
+
+def test_the_sea_floor_says_what_gets_in_by_period():
+    rays = {"7": [0.4] * 36, "10": [0.6] * 36, "13": [0.8] * 36, "16": [2.0] * 36}
+    beach = {"facing_deg": 300, "coast": {"reach": [0.9] * 36, "window": [240, 0], "from": 300, "rays": rays}}
+    beach["reach_t"] = sw.reach_by_period(beach)
+    # the mean of what the coastline says (0.9) and what the rays do
+    assert [sw.swell_reach(beach, 300, t) for t in (4, 7, 8.5, 13, 20)] == pytest.approx([0.65, 0.65, 0.7, 0.85, (0.9 + sw.MOST) / 2])
+    assert sw.swell_reach(beach, 300) == 0.9                    # without a period: the coastline
+    assert sw.reach_for_page(beach) == {"t": [7, 10, 13, 16], "r": [[65] * 36, [75] * 36, [85] * 36, [115] * 36]}
+    # with a swell window set by hand its exposure counts once
+    by_hand = {**beach, "swell_from": 300, "exposure": 0.5}
+    by_hand["reach_t"] = sw.reach_by_period(by_hand)
+    assert 0.5 * sw.swell_reach(by_hand, 300, 10) == pytest.approx((0.5 * 1 + 0.6) / 2)
+    assert 0.5 * sw.swell_reach(by_hand, 120, 10) == pytest.approx(0.6 / 2)
+    # and a spot can keep to its own: these were tuned on sessions, or sit deeper in a bay than the point the rays reach
+    assert [i for i, s in SPOTS.items() if s.get("rays") is False] == ["scheveningen", "wijk-aan-zee", "imsouane-bay"]
+    assert SCHEV["reach_t"] is None
+
+
+def test_what_gets_in_agrees_with_what_is_known_of_the_coasts():
+    def lets(spot_id, deg, period):
+        return SPOTS[spot_id].get("exposure", 1) * sw.swell_reach(SPOTS[spot_id], deg, period)
+    assert lets("supertubos", 260, 13) > 1 and lets("nazare-praia-do-norte", 300, 14) > 1         # the sea floor gathers the swell there
+    assert lets("carcavelos", 310, 13) < 0.7 * lets("guincho", 310, 13)      # round the corner of the cape
+    assert lets("renesse", 300, 7) < 0.8                        # behind the banks off Zeeland
 
 
 def test_wind_sea_no_longer_hides_the_swell():
@@ -623,7 +653,7 @@ def test_wind_sea_no_longer_hides_the_swell():
         swell_wave_peak_period=13.0, wind_wave_height=1.5, wind_wave_direction=0, wind_wave_peak_period=5.0)}}
     (hour,) = sw.merge(marine, WEATHER_1H, spot=spot)
     assert (hour.wave_h, hour.wave_t, hour.wave_dir) == (1.9, 13.0, 300)
-    assert 1.2 < hour.surf_h < 1.9
+    assert 1.0 < hour.surf_h < 1.9
     assert sw.score_hour(hour, spot) >= 6
 
 
@@ -726,6 +756,9 @@ def test_a_request_weighs_what_open_meteo_charges_for_it(monkeypatch):
     assert sw.weight_of({"hourly": "a,b,c,d,e", "daily": "x,y", "forecast_days": 14, "past_days": 3}) == 1.0    # the weather
     ski = {"hourly": ",".join(sw.SKI_VARS), "daily": "sunrise,sunset", "forecast_days": 14, "past_days": 3}
     assert round(sw.weight_of(ski), 2) == 1.58
+    seen.clear()
+    sw.fetch_winds([SPOTS["scheveningen"], SPOTS["zandvoort"]], 14)
+    assert round(sw.weight_of(seen[0]), 2) == 2.91                          # two places, 1.46 each
     assert sw.weight_of({"hourly": ",".join("abcdefghijklmno"), "forecast_days": 7}) == 1.5     # their own example
 
 
@@ -834,12 +867,19 @@ def test_get_json_tells_the_refusals_apart(monkeypatch):
     assert "7 requests" in sw.NET.report() and "least left: 3 of 600 a minute" in sw.NET.report()
 
 
-def fake_api(today, calls, wind=7.0, tide_fails=False):
-    """Open-Meteo for fetch_spot: the three wave requests, the tide and the weather, for the days around `today`."""
+def fake_api(today, calls, wind=7.0, tide_fails=False, sea_wind=None):
+    """Open-Meteo for fetch_spot and fetch_winds: the three wave requests, the tide, the weather and the wind over the
+    water (as strong as on land unless `sea_wind` says), for the days around `today`."""
     def get(url, params, waits=None):
         days = [today + timedelta(days=d) for d in range(-params["past_days"], params["forecast_days"])]
         times = [(d + timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M") for d in days for h in range(24)]
         n = len(times)
+        if params.get("cell_selection") == "sea":
+            calls.append("wind")
+            one = {"hourly": {"time": times, **{f"{v}_{model}": [value] * n for model in params["models"].split(",")
+                   for v, value in zip(sw.WIND_VARS, (wind if sea_wind is None else sea_wind, 110, wind + 3))}}}
+            places = params["latitude"].count(",") + 1
+            return [one] * places if places > 1 else one
         if "models" in params:
             calls.append("waves")
             models = params["models"].split(",")
@@ -872,6 +912,7 @@ def sea(monkeypatch):
     calls = Calls()
     monkeypatch.setattr(sw, "ACTIVE_MODELS", sw.MARINE_MODELS)
     monkeypatch.setattr(sw, "PAST_DAYS", 1)
+    monkeypatch.setattr(sw, "fetch_buoys", (lambda real: lambda cfg, now: real(cfg, now) if "near" in cfg["buoys"] else {})(sw.fetch_buoys))
 
     def serve(today, **how):
         monkeypatch.setattr(sw, "get_json", fake_api(today, calls, **how))
@@ -978,16 +1019,16 @@ def test_a_run_with_a_marine_cache_fetches_the_sea_every_six_hours(tmp_path, sea
     for _ in range(2):
         sea.clear()
         sw.run(cfg, now, out_dir=tmp_path / "plain")
-        assert sorted(sea) == ["tide"] * 3 + ["waves"] * 9 + ["weather"] * 3
+        assert sorted(sea) == ["tide"] * 3 + ["waves"] * 9 + ["weather"] * 3 + ["wind"]
     assert sorted(p.name for p in (tmp_path / "plain").iterdir()) == ["FORECAST.md", "data", "docs"]
     # with one: the first run fetches and keeps, the run three hours later asks for the weather only
     cache = tmp_path / "cache"
     sea.clear()
     sw.run(cfg, now, out_dir=tmp_path / "kept", marine_cache=cache)
-    assert sorted(sea) == ["tide"] * 3 + ["waves"] * 9 + ["weather"] * 3
+    assert sorted(sea) == ["tide"] * 3 + ["waves"] * 9 + ["weather"] * 3 + ["wind"]
     assert sorted(p.name for p in cache.iterdir()) == ["mareta.json", "scheveningen.json", "zandvoort.json"]
     assert (tmp_path / "kept" / "docs" / "data.js").read_text() == (tmp_path / "plain" / "docs" / "data.js").read_text()
-    for hours, expected in ((3, ["weather"] * 3), (6, ["tide"] * 3 + ["waves"] * 9 + ["weather"] * 3), (9, ["weather"] * 3)):
+    for hours, expected in ((3, ["weather"] * 3 + ["wind"]), (6, ["tide"] * 3 + ["waves"] * 9 + ["weather"] * 3 + ["wind"]), (9, ["weather"] * 3 + ["wind"])):
         sea.clear()
         sw.run(cfg, now + timedelta(hours=hours), out_dir=tmp_path / "kept", marine_cache=cache)
         assert sorted(sea) == expected
@@ -1035,6 +1076,94 @@ def test_a_run_fetches_the_sea_of_half_the_spots_and_the_other_half_the_next_tim
     assert run(24) == ids[:2]                   # 09:00 on the 17th
     # runs that did not happen: a copy twice marine_hours old does not wait, whatever the share
     assert run(24 + 12) == ids
+
+
+def test_the_wind_is_the_one_over_the_water(tmp_path, sea, monkeypatch):
+    """At a beach's own point Open-Meteo answers for the land behind it, 3 to 5 knots under what the stations at
+    IJmuiden and Hoek van Holland measured from October to December 2026."""
+    today = datetime(2026, 12, 16, tzinfo=UTC)
+    ids = ["scheveningen", "zandvoort", "mareta"]
+    cfg = dict(CFG, spots=[SPOTS[i] for i in ids], forecast_days=3, past_days=1, fetch_workers=1)
+    sea.serve(today, wind=7.0, sea_wind=12.0)
+    sw.run(cfg, today, out_dir=tmp_path)
+    assert sea.count("wind") == 1 and sea.count("weather") == 3              # one request for all of them
+    assert {v for s in read_data(tmp_path)["spots"] for v in s["ws"]} == {12.0}
+    # when that request fails, the spots go by the wind of their weather request
+    fine = sw.get_json
+
+    def no_wind(url, params, waits=None):
+        if params.get("cell_selection") == "sea":
+            raise TimeoutError("no answer")
+        return fine(url, params)
+    monkeypatch.setattr(sw, "get_json", no_wind)
+    sw.run(cfg, today, out_dir=tmp_path)
+    assert {v for s in read_data(tmp_path)["spots"] for v in s["ws"]} == {7.0}
+
+
+def test_the_calendar_looks_less_far_ahead_on_a_short_sea(tmp_path):
+    """From 23 November to 21 December 2026 one in five of the Dutch hours called good four days ahead came true, and one
+    in nine at a week, no more than any hour picked blindly; at Ribeira d'Ilhas nine in ten did at a week."""
+    assert SCHEV["sure_days"] == 4 and SPOTS["barceloneta"]["sure_days"] == 4 and "sure_days" not in SPOTS["mareta"]
+    assert "sure_days" not in SPOTS["sopelana"]
+    now = datetime(2026, 11, 23, tzinfo=UTC)
+    cfg = dict(CFG, spots=[SPOTS["zandvoort"]])
+
+    def days(sure):
+        """The days ahead of the events in the spot's feed and in its stricter copy, with a good day every day."""
+        spot = {k: v for k, v in SPOTS["zandvoort"].items() if k != "sure_days"} | sure
+        seen = []
+
+        def fetch(spot, n):
+            return [h for d in range(n) for h in fake_fetch_factory(now + timedelta(days=d - 1))(spot, 2)[24:]]
+        sw.run(dict(cfg, spots=[spot]), now, fetch=fetch, out_dir=tmp_path)
+        for path in ("zandvoort.ics", "6/zandvoort.ics"):
+            text = (tmp_path / "docs" / "cal" / path).read_text(encoding="utf-8")
+            starts = re.findall(r"DTSTART:(\d{8})", text)
+            seen.append((datetime.strptime(max(starts), "%Y%m%d").replace(tzinfo=UTC) - now).days)
+        return seen
+    assert days({"sure_days": 4}) == [3, 3] and days({}) == [6, 6]
+    assert read_data(tmp_path)["spots"][0].get("sure") is None
+
+
+def test_the_nearest_buoy_with_a_fresh_value_goes_along(tmp_path, sea, monkeypatch):
+    now = datetime(2026, 12, 16, 9, tzinfo=UTC)
+
+    def series(code, what, *values):
+        return {"Locatie": {"Code": code}, "AquoMetadata": {"Grootheid": {"Code": what}},
+                "MetingenLijst": [{"Tijdstip": t, "Meetwaarde": {"Waarde_Numeriek": v}} for t, v in values]}
+    answer = {"WaarnemingenLijst": [
+        series("near", "Hm0", ("2026-12-16T10:00:00.000+01:00", 130.0), ("2026-12-16T10:10:00.000+01:00", 141.0)),
+        series("near", "Hm0", ("2011-04-06T10:00:00.000+01:00", 10.0)),             # an old series of the same buoy
+        series("near", "Tm-10", ("2026-12-16T10:10:00.000+01:00", 6.0)),
+        series("nearer", "Hm0", ("2026-12-15T10:10:00.000+01:00", 90.0)),           # silent since yesterday
+        series("far", "Hm0", ("2026-12-16T10:10:00.000+01:00", 200.0))]}
+    cfg = dict(CFG, spots=[SPOTS["scheveningen"], SPOTS["mareta"]], forecast_days=3, past_days=1, fetch_workers=1,
+               buoys={"near": [52.2, 4.1], "nearer": [52.12, 4.25], "far": [53.5, 5.0]})
+    monkeypatch.setattr(sw.urllib.request, "urlopen", lambda *a, **k: Answer(answer))
+    sw.run(cfg, now, out_dir=tmp_path)
+    schev, mareta = read_data(tmp_path)["spots"]
+    assert schev["buoy"] == {"km": 15, "h": 1.4, "t": 6.7, "at": int(datetime(2026, 12, 16, 9, 10, tzinfo=UTC).timestamp())}
+    assert "buoy" not in mareta
+    assert schev["sure"] == 4 and "sure" not in mareta
+
+    def silent(*a, **k):
+        raise TimeoutError("no answer")
+    monkeypatch.setattr(sw.urllib.request, "urlopen", silent)
+    sw.run(cfg, now, out_dir=tmp_path)                          # a run does without
+    assert "buoy" not in read_data(tmp_path)["spots"][0]
+
+
+def test_winds_are_blended_as_arrows_and_a_model_may_end_early():
+    block = {"time": ["a", "b", "c"],
+             "wind_speed_10m_x": [10.0, 8.0, None], "wind_direction_10m_x": [350, 100, None], "wind_gusts_10m_x": [15, None, None],
+             "wind_speed_10m_y": [14.0, None, None], "wind_direction_10m_y": [10, None, None], "wind_gusts_10m_y": [21, None, None]}
+    assert sw.blend_wind(block) == {"a": (12.0, 0, 18), "b": (8.0, 100, 0.0)}          # north, not south; nothing for c
+
+
+def test_weighted_median():
+    assert sw.weighted_median([(3, 1), (1, 1), (2, 1)]) == 2 and sw.weighted_median([(1, 1), (2, 1), (3, 1), (9, 1)]) == 2.5
+    assert sw.weighted_median([(1.0, 1), (1.1, 1), (1.2, 1), (1.6, 3)]) == pytest.approx(1.4)
+    assert sw.weighted_median([(1.0, 1), (1.1, 1), (1.6, 3)]) == 1.6
 
 
 def test_past_midnight_a_waiting_spot_goes_on_with_a_copy_that_ends_a_day_short(tmp_path, sea):

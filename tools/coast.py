@@ -26,6 +26,9 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import depth  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = Path(__file__).resolve().parent / ".cache"
 # public Overpass servers, tried in turn: the main one is often at capacity
@@ -213,7 +216,7 @@ def _at_sea(point, coast) -> bool:
 
 
 def analyse(spot: dict, ways: list[dict]) -> dict:
-    """The coast.json entry for one spot, from the OpenStreetMap ways around it."""
+    """The coast.json entry for one spot, from the OpenStreetMap ways around it; "point" is where it looked out from."""
     lat0, lon0 = spot["beach"]["lat"], spot["beach"]["lon"]
     coast, walls = [], []
     for w in ways:
@@ -231,12 +234,12 @@ def analyse(spot: dict, ways: list[dict]) -> dict:
     if away > MAX_COAST_KM:
         raise ValueError(f"the nearest coastline is {away:.1f} km from the beach point")
     _, normal = seaward((0.0, 0.0), coast)
-    table, start, error = None, "coast", "could not find open water off the beach point"
+    table, point, start, error = None, None, "coast", "could not find open water off the beach point"
     for off in (OFF_KM, 0.4, 0.15, 0.6):
         th = math.radians(normal)
         p = (c[0] + off * math.sin(th), c[1] + off * math.cos(th))
         if _at_sea(p, coast):
-            table = reach_table(open_km(p, coast + walls))
+            table, point = reach_table(open_km(p, coast + walls)), p
             break
     facing = spot.get("facing_deg")
     if facing is not None and (table is None or ang(normal, facing) > ODD_DEG or max(table) < ODD_BEST):
@@ -246,12 +249,12 @@ def analyse(spot: dict, ways: list[dict]) -> dict:
         other = reach_table(open_km(p, coast + walls)) if p is not None else [0.0]
         odd = table is None or ang(normal, facing) > ODD_DEG
         if max(other) > (0 if odd else max(table)):        # a sheltered bay stays what it is
-            table, start = other, "facing"
+            table, point, start = other, p, "facing"
     if table is None:
         raise ValueError(error)
     window, middle = window_of(table)
     return {"reach": table, "window": window, "from": round(middle), "normal": round(normal) % 360,
-            "coast_km": round(away, 2), "start": start}
+            "coast_km": round(away, 2), "start": start, "point": point}
 
 
 def _pixel(lat: float, lon: float) -> tuple[float, float]:
@@ -400,6 +403,40 @@ def sea_field(spot: dict, ways: list[dict], normal: float) -> dict:
     return {"z": FIELD_Z, "cell": FIELD_CELL, "w": w, "h": h, "runs": "".join(runs), "shore": shore, "walls": walls}
 
 
+DEEP_CELLS = 5         # the wave map's depths: one for this many cells either way, about 120 m
+DEEP_SIGNS = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"      # n stands for n x n / 20 metres, 0 for no water
+
+
+def sea_floor(spot: dict, field: dict | None) -> depth.Floor:
+    """The chart around a spot, with the land and the walls of its wave map laid over it."""
+    lat, lon = spot["beach"]["lat"], spot["beach"]["lon"]
+    country = spot.get("country", "")
+    over = depth.OVER_CHART.get(f'{country}/{spot.get("region", "")}', depth.OVER_CHART.get(country, 1.0))
+    return depth.Floor(depth.fetch_floor(spot["id"], lat, lon), over, field=field, lat=lat)
+
+
+def deep_grid(floor: depth.Floor, field: dict, lat: float) -> str:
+    """The chart's depths under the wave map, row by row from its top left corner, one sign each."""
+    metres = 156543.03392 * math.cos(math.radians(lat)) / 2 ** field["z"] * field["cell"]
+    out = []
+    for j in range(field["h"] // DEEP_CELLS):
+        for i in range(field["w"] // DEEP_CELLS):
+            d = floor.chart(((i + 0.5) * DEEP_CELLS - field["w"] / 2) * metres, (field["h"] / 2 - (j + 0.5) * DEEP_CELLS) * metres) or 0
+            out.append(DEEP_SIGNS[min(len(DEEP_SIGNS) - 1, max(1, round(math.sqrt(20 * d))))] if d > 0 else "0")
+    return "".join(out)
+
+
+def swell_tables(spot: dict, entry: dict, floor: depth.Floor) -> dict[str, list[float]] | None:
+    """What of a swell of each of depth.PERIODS gets in over the real sea floor, by direction; None without a chart there
+    or without water deep enough off the beach (the bot then goes by the coastline alone)."""
+    seaward_deg = spot["facing_deg"] if entry["start"] == "facing" else entry["normal"]
+    points = depth.start_points(floor, entry["point"][0] * 1000, entry["point"][1] * 1000, seaward_deg)
+    if not points:
+        return None
+    tables = {str(t): depth.refraction(floor, points, t) for t in depth.PERIODS}
+    return tables if max(map(max, tables.values())) > 0.1 else None
+
+
 def _along(facing: float, coast, reach: float = 5.0, step: float = 0.05):
     """The first point from the beach point towards `facing` that is at sea and OFF_KM clear of the land."""
     th = math.radians(facing)
@@ -474,6 +511,7 @@ def main(argv: list[str]) -> int:
         sid = spot["id"]
         if only and sid not in only:
             continue
+        known = result.get(sid) or {}
         try:
             ways = fetch_ways(spot, refresh)
             entry = analyse(spot, ways)
@@ -485,14 +523,29 @@ def main(argv: list[str]) -> int:
             result.pop(sid, None)
             (sea_dir / f"{sid}.json").unlink(missing_ok=True)
             continue
-        result[sid] = entry
+        result[sid], field = entry, None
         try:                                   # the page's wave map of this spot
             field = sea_field(spot, ways, entry["normal"])
-            sea_dir.mkdir(parents=True, exist_ok=True)
-            (sea_dir / f"{sid}.json").write_text(json.dumps(field, separators=(",", ":")), encoding="utf-8")
         except ValueError as e:
             (sea_dir / f"{sid}.json").unlink(missing_ok=True)
             print(f"{sid}: {e}", flush=True)
+        try:                                   # the same swell over the real sea floor
+            floor = sea_floor(spot, field)
+            if field:
+                field["deep"] = deep_grid(floor, field, spot["beach"]["lat"])
+            tables = swell_tables(spot, entry, floor)
+            if tables:
+                entry["rays"] = tables
+            else:
+                print(f"{sid}: no water deep enough off the beach on the chart, the coastline alone counts", flush=True)
+        except RuntimeError as e:              # no chart today: what was known before still holds
+            failed.append(f"{sid}: {e}")
+            if known.get("rays"):
+                entry["rays"] = known["rays"]
+        if field:
+            sea_dir.mkdir(parents=True, exist_ok=True)
+            (sea_dir / f"{sid}.json").write_text(json.dumps(field, separators=(",", ":")), encoding="utf-8")
+        del entry["point"]
         hand = spot.get("good_swell_dir") or (f"from {spot['swell_from']}" if "swell_from" in spot else "")
         diff = ang(entry["normal"], spot["facing_deg"])
         print(f"{sid:26} {entry['coast_km']:6.2f} {entry['normal']:6d} {spot['facing_deg']:6d} {diff:5.0f}{'!' if diff > 45 else ' '} "

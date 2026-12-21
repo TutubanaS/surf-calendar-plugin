@@ -4,6 +4,11 @@
   "marine_hours": 6,
   "marine_share": 0.5,
   "calendar_days": 7,
+  "sure_days": {
+    "NL": 4,
+    "TR": 4,
+    "ES/Catalonia": 4
+  },
   "hourly_days": 5,
   "min_score": 5.0,
   "bias": {
@@ -38,6 +43,22 @@
     "IT/Trentino": "https://avalanche.report/bulletin/latest",
     "DE/Bavaria": "https://lawinenwarndienst.bayern.de/",
     "RO": "https://www.meteoromania.ro/Upload-Produse/nivologie/nivologie.pdf"
+  },
+  "buoys": {
+    "wielingen.noord": [51.433, 3.415],
+    "domburgerrassen": [51.619, 3.399],
+    "schouwenbank.1": [51.746, 3.305],
+    "eurogeul.e13": [52.009, 3.742],
+    "hollandsekust.zuid.alpha": [52.233, 4.196],
+    "hollandsekust.zuid.windparknoord": [52.393, 4.056],
+    "ijgeul.3": [52.49, 4.3],
+    "ijmuiden.munitiestort.1": [52.549, 4.057],
+    "hollandsekust.noord.alpha": [52.698, 4.293],
+    "eierlandsegat": [53.276, 4.66],
+    "stortemelk.west": [53.321, 4.996],
+    "ameland.westgat": [53.492, 5.941],
+    "schiermonnikoog.westgat": [53.526, 6.036],
+    "schiermonnikoog.noord": [53.595, 6.165]
   },
   "calendar_scores": [
     6,

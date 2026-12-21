@@ -956,12 +956,15 @@ const wetsuit = t => t >= 23 ? 'boardshorts' : t >= 20 ? 'a shorty or 2 mm' : t 
 // the wetsuit for a set of numbers (water, air, wind, sun) as design/gear.js ranks it; the line above is only for when that file is missing
 const suitName = f => { const p = window.GEARVIEW && GEARVIEW.pick('surf', f).find(p => p.label === 'Wetsuit'); return p ? p.item.name : wetsuit(f.water); };      // the same pick by its short name, for the day card's line
 const suitFor = f => { const p = window.GEARVIEW && GEARVIEW.pick('surf', f).find(p => p.label === 'Wetsuit'); return p && p.item.say ? p.item.say : wetsuit(f.water); };
-// share of the swell that gets in, by direction: same rule as swell_reach() in surfwindows.py
-function reach(s, dir) {
-  if (s.rt) {                                  // worked out from the shape of the coast (tools/coast.py)
-    const n = s.rt.length, pos = mod(dir) / (360 / n), i = Math.floor(pos), part = pos - i;
-    return s.rt[i % n] * (1 - part) + s.rt[(i + 1) % n] * part;
+// share of the swell that gets in, by direction and period: same rule as swell_reach() in surfwindows.py
+function reach(s, dir, per) {
+  const read = row => { const n = row.length, pos = mod(dir) / (360 / n), i = Math.floor(pos), part = pos - i; return row[i % n] * (1 - part) + row[(i + 1) % n] * part; };
+  if (s.rts && per) {                          // followed over the real sea floor (tools/depth.py), in hundredths
+    const T = s.rts.t, t = Math.min(Math.max(per, T[0]), T[T.length - 1]), k = Math.min(T.length - 2, T.filter(x => x <= t).length - 1);
+    const low = read(s.rts.r[k]) / 100, high = read(s.rts.r[k + 1]) / 100;
+    return low + (high - low) * (t - T[k]) / (T[k + 1] - T[k]);
   }
+  if (s.rt) return read(s.rt);                 // worked out from the shape of the coast (tools/coast.py)
   if (inArc(dir, s.good)) return 1;
   const out = Math.min(angDiff(dir, s.good[0]), angDiff(dir, s.good[1]));
   return out >= 60 ? 0 : Math.cos(out * 1.5 * Math.PI / 180);
@@ -988,7 +991,7 @@ function surfOf(trains, s) {
   let sum = 0, top = 0, best = -1;
   trains.forEach((t, i) => {
     // an older data file has no reference period: then a train counts with its height at sea, as it used to
-    const size = t[0] * (s.exposure || 1) * reach(s, t[1]) * (P.ref_t ? Math.sqrt(t[2] / P.ref_t) : 1);
+    const size = t[0] * (s.exposure || 1) * reach(s, t[1], t[2]) * (P.ref_t ? Math.sqrt(t[2] / P.ref_t) : 1);
     sum += Math.pow(size, 1.6);
     if (size > best) { best = size; top = i; }
   });
@@ -1493,7 +1496,7 @@ function daySummary(s, d) {
   const P = D.profiles[s.profile] || D.profiles.windswell;
   const got = median(hrs.map(h => h.sf));                           // what actually breaks at the beach
   const scale = Math.sqrt((P.ref_t || 8) / 8);                      // an ocean coast's sizes are metres of a 12 s swell: in the same waves as a wind-swell coast they read a fifth smaller
-  const open = median(hrs.map(h => (s.exposure || 1) * reach(s, h.wd)));   // how much of the swell the coast lets in
+  const open = median(hrs.map(h => (s.exposure || 1) * reach(s, h.wd, h.wt)));   // how much of the swell the coast lets in
   const tally = {};
   hrs.forEach(h => { tally[h.kind] = (tally[h.kind] || 0) + 1; });
   const kind = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0];
@@ -3227,7 +3230,7 @@ function updateMap(s, h, instant) {
 
   const light = WIND_COL[h.kind] || WIND_COL.cross;
   const out = inArc(h.wd, s.good) ? 0 : Math.min(angDiff(h.wd, s.good[0]), angDiff(h.wd, s.good[1]));
-  const lets = reach(s, h.wd);
+  const lets = reach(s, h.wd, h.wt);
   const swell = s.blocked && inArc(h.wd, s.blocked) ? 'This beach is sheltered from that direction, so little of it gets in.'
     : s.rt ? (lets >= 0.85 ? 'This beach is open to that direction.' : lets >= 0.5 ? 'That is off to the side for this beach, so only part of it gets in.'
       : 'The coast shelters this beach from that direction, so little of it gets in.')

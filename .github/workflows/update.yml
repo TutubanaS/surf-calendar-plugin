@@ -4,7 +4,7 @@ on:
   schedule:
     # Every 3 hours (00:17, 03:17, ... UTC). Wind and weather are fetched every time, the wave models and the tide
     # when the kept copy is 6 hours old ("marine_hours" in config.json), and for half the spots a run
-    # ("marine_share"), so the halves take turns: eight runs a day of about 720 weighted calls, against
+    # ("marine_share"), so the halves take turns: eight runs a day of about 930 weighted calls, against
     # Open-Meteo's 5,000 an hour and 10,000 a day.
     - cron: "17 */3 * * *"
   workflow_dispatch:
@@ -23,9 +23,9 @@ jobs:
   update:
     runs-on: ubuntu-latest
     # The fetch stops starting requests 40 minutes after its first one (RUN_BUDGET_S, 2400 s). A run makes about
-    # 500 requests (143 spots' weather, 63 resorts, the sea of 72 spots at four each): 8 minutes when every one
+    # 520 requests (143 spots' weather and their wind in 15, 63 resorts, the sea of 72 spots at four each): 8 minutes when every one
     # is answered. On a runner whose address Open-Meteo answers badly a quarter time out, and such runs got
-    # through 430 requests in 25 minutes (December 2026): about 29 minutes for 500, and 11 to spare. The requests
+    # through 430 requests in 25 minutes (December 2026): about 30 minutes for 520, and 10 to spare. The requests
     # under way then end within 2 minutes (a pause of up to 90 s and a 10 s timeout), writing takes under a minute
     # and the steps around it (checkout, Python, tests, cache, commit) about one: 44 minutes, and 6 to spare.
     timeout-minutes: 50

@@ -43,6 +43,7 @@ def page_spot(spot: dict) -> dict:
     d = {"id": spot["id"], "facing": spot["facing_deg"], "from": sw.swell_from(spot), "good": sw.good_arc(spot),
          "blocked": spot.get("blocked_swell_dir"), "profile": spot.get("profile", "windswell"),
          "exposure": spot.get("exposure", 1), "bias": spot.get("bias", 0), "rt": sw.coast_table(spot),
+         "rts": sw.reach_for_page(spot),
          "tide_pref": spot.get("tide") if spot.get("tide") in sw.TIDE["bands"] else None,
          "tide_flow": spot.get("tide_flow") if spot.get("tide") in sw.TIDE["bands"] else None}
     return {k: v for k, v in d.items() if v is not None}

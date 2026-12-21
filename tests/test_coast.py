@@ -1,3 +1,4 @@
+import math
 import sys
 from pathlib import Path
 
@@ -5,6 +6,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import coast  # noqa: E402
+import depth  # noqa: E402
 
 # a straight coast along the y axis, drawn north to south: OpenStreetMap keeps the sea on the right, so it is to the west
 STRAIGHT = [[(0.0, 60.0), (0.0, -60.0)]]
@@ -193,3 +195,34 @@ def test_a_failed_download_keeps_the_old_entry(tmp_path, monkeypatch):
     assert coast.main([]) == 1
     got = json.loads((tmp_path / "coast.json").read_text(encoding="utf-8"))
     assert got == {"a": {"reach": [1.0] * 36}}          # the network failed: keep a; the geometry failed: drop b
+
+
+# --------------------------------------------------------------------------- the sea floor
+
+def slope(x, y):
+    """A straight beach that faces west (sea at x < 0): a metre deeper every 100 m, 60 m at most, 30 km of it."""
+    return None if x < -20000 or abs(y) > 30000 else 0.0 if x >= 0 else min(60.0, -x / 100)
+
+
+def test_a_ray_turns_towards_a_straight_beach_as_snell_says():
+    out = dict((round(b, 1), g) for b, g in depth.rays_out(slope, -500.0, 0.0, 12.0, step=15))
+    # looking out at 285, 15 degrees off the straight way: sin(angle) / speed is the same at sea
+    table = depth.speeds(12.0)
+    at_sea = math.degrees(math.asin(math.sin(math.radians(15)) * table[120] / table[10]))
+    assert at_sea > 35 and any(abs(b - (270 + at_sea)) < 1.5 for b in out), out
+    assert any(abs(b - 270) < 0.5 for b in out)                                # straight in stays straight
+    assert not any(20 < b < 160 for b in out)                                  # nothing comes from the land
+
+
+def test_an_open_beach_lets_a_swell_in_and_a_bank_keeps_it_out():
+    open_beach = depth.refraction(slope, [(-600.0, 0.0)], 10)
+    assert 0.9 < open_beach[27] < 1.05 and open_beach[9] == 0                  # from the west, and from the land
+    assert open_beach[27] > open_beach[31] > 0.4                               # turned in from the side, and thinned out
+    banked = lambda x, y: 0.3 if -4000 < x < -3000 and abs(y) < 8000 else slope(x, y)       # noqa: E731
+    assert depth.refraction(banked, [(-600.0, 0.0)], 10)[27] < 0.3
+
+
+def test_the_sea_floor_reads_the_chart_and_the_map():
+    rows = [[-10.0] * 20 + [None] * 10 + [5.0] * 10 for _ in range(40)]        # sea, no value, land from west to east
+    floor = depth.Floor(rows, 2.0, km=2.0)
+    assert floor(-1500, 0) == 12.0 and floor(1500, 0) == 0.0 and floor(9000, 0) is None      # two metres over the chart's zero
