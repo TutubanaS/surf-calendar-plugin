@@ -7,27 +7,4 @@ X-WR-CALNAME:Surf: Sagres (Mareta) (8/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:from8-656e57dfc671573e@surf-windows
-DTSTAMP:20261221T150000Z
-DTSTART:20261221T140000Z
-DTEND:20261221T160000Z
-SUMMARY:🔥 Sagres (Mareta) 9/10 · 3.2m 14s NW · 11kn NW
-DESCRIPTION:Best 9/10 at 14:00. Forecast confidence: high. 5 wave models sa
- y 3.0 to 3.6 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nMon 14:00       9   3.2m 14.1s  NW   1.2m          11kn (g23)  NW offsh
- ore\nMon 15:00       9   3.1m 13.9s  NW   1.2m          10kn (g24)  NW off
- shore\n\nCheck the webcam before you go: https://www.camsecure.co.uk/maret
- a_portugal_webcam.html\nGenerated 2026-12-21 15:00 UTC from Open-Meteo.\n\
- nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mar
- eta
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mareta
-LOCATION:Sagres (Mareta)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Sagres (Mareta) 9/10 · 3.2m 14s NW · 11kn NW
-TRIGGER;VALUE=DATE-TIME:20261221T060000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR
