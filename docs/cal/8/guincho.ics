@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-ff3f04d4916d7d76@surf-windows
-DTSTAMP:20261221T050000Z
+DTSTAMP:20261221T090000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T160000Z
 SUMMARY:🔥 Guincho 10/10 · 2.1m 15s WNW · 6kn ENE
@@ -17,14 +17,14 @@ DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: low. 3 wave models sa
  y 2.1 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  win
  d\nFri 08:00     8.5   2.2m 15.1s WNW   2.3m           6kn (g12) ENE offsh
  ore\nFri 09:00      10   2.1m 14.8s WNW   2.2m           6kn (g12) ENE off
- shore\nFri 10:00      10   2.1m 14.6s WNW   2.2m           7kn (g14) ENE o
- ffshore\nFri 11:00      10   2.0m 14.5s WNW   2.1m           7kn (g14)   E
-  offshore\nFri 12:00      10   2.0m 14.4s WNW   2.0m           7kn (g14)  
-  E offshore\nFri 13:00     9.3   1.9m 14.3s WNW   2.0m           6kn (g7) 
+ shore\nFri 10:00      10   2.1m 14.7s WNW   2.2m           7kn (g14) ENE o
+ ffshore\nFri 11:00      10   2.0m 14.6s WNW   2.1m           7kn (g14)   E
+  offshore\nFri 12:00      10   2.0m 14.4s WNW   2.1m           7kn (g14)  
+  E offshore\nFri 13:00     9.3   1.9m 14.4s WNW   2.0m           6kn (g7) 
    E offshore\nFri 14:00     8.5   1.9m 14.3s WNW   1.9m           4kn (g7)
-    E glassy\nFri 15:00     8.5   1.8m 14.2s WNW   1.9m           3kn (g7) 
+    E glassy\nFri 15:00     8.5   1.9m 14.3s WNW   1.9m           3kn (g7) 
  ENE glassy\n\nCheck the webcam before you go: https://beachcam.meo.pt/live
- cams/praia-do-guincho/\nGenerated 2026-12-21 05:00 UTC from Open-Meteo.\n\
+ cams/praia-do-guincho/\nGenerated 2026-12-21 09:00 UTC from Open-Meteo.\n\
  nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=gui
  ncho
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=guincho
@@ -38,24 +38,45 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-db232c1f3f647e97@surf-windows
-DTSTAMP:20261221T050000Z
+DTSTAMP:20261221T090000Z
 DTSTART:20261226T080000Z
-DTEND:20261226T110000Z
-SUMMARY:🔥 Guincho 8.5/10 · 1.5m 13s WNW · 3kn NNE
-DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 3 wave models s
- ay 1.4 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nSat 08:00     8.5   1.5m 12.6s WNW   1.4m           3kn (g8) NNE glass
- y\nSat 09:00     8.5   1.5m 12.6s WNW   1.4m           3kn (g8) NNE glassy
- \nSat 10:00       8   1.4m 12.5s WNW   1.4m           3kn (g12)   N glassy
+DTEND:20261226T100000Z
+SUMMARY:🔥 Guincho 8/10 · 1.5m 13s WNW · 4kn N
+DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 3 wave models say
+  1.5 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSat 08:00       8   1.5m 12.7s WNW   1.4m           4kn (g13)   N glassy
+ \nSat 09:00       8   1.5m 12.6s WNW   1.4m           5kn (g13)   N glassy
  \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia
- -do-guincho/\nGenerated 2026-12-21 05:00 UTC from Open-Meteo.\n\nFull fore
+ -do-guincho/\nGenerated 2026-12-21 09:00 UTC from Open-Meteo.\n\nFull fore
  cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=guincho
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=guincho
 LOCATION:Guincho
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Guincho 8.5/10 · 1.5m 13s WNW · 3kn NNE
+DESCRIPTION:🔥 Guincho 8/10 · 1.5m 13s WNW · 4kn N
+TRIGGER;VALUE=DATE-TIME:20261226T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-06d7c1822daf7e90@surf-windows
+DTSTAMP:20261221T090000Z
+DTSTART:20261226T110000Z
+DTEND:20261226T130000Z
+SUMMARY:🔥 Guincho 8/10 · 1.4m 12s WNW · 6kn N
+DESCRIPTION:Best 8/10 at 11:00. Forecast confidence: low. 3 wave models say
+  1.4 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSat 11:00       8   1.4m 12.5s WNW   1.4m           6kn (g19)   N cross\
+ nSat 12:00       8   1.4m 12.3s WNW   1.3m           7kn (g19)   N cross\n
+ \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-d
+ o-guincho/\nGenerated 2026-12-21 09:00 UTC from Open-Meteo.\n\nFull foreca
+ st: https://tutubanas.github.io/surf-calendar-plugin/#spot=guincho
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=guincho
+LOCATION:Guincho
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Guincho 8/10 · 1.4m 12s WNW · 6kn N
 TRIGGER;VALUE=DATE-TIME:20261226T060000Z
 END:VALARM
 END:VEVENT
