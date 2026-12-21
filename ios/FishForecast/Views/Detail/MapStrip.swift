@@ -24,6 +24,19 @@ struct MapStrip: View {
     static let picture = CGSize(width: 124, height: 84)
 
     @Environment(\.palette) private var palette
+    @AppStorage private var look: MapLook
+
+    init(place: Place, hour: Int, marker: HourMarker, still: MapStill, action: @escaping () -> Void) {
+        self.place = place
+        self.hour = hour
+        self.marker = marker
+        self.still = still
+        self.action = action
+        _look = AppStorage(wrappedValue: .map, MapLook.key(place.world))
+    }
+
+    /// Whether the picture under the arrows is the satellite one (and has arrived): the swell's arrow is white on it.
+    private var onSatellite: Bool { look == .satellite && still.image != nil }
 
     var body: some View {
         // read here: an hour that passes under a finger on a chart draws the strip again, and not the screen
@@ -80,7 +93,7 @@ struct MapStrip: View {
                     .resizable()
                     .transition(.opacity)
             }
-            SmallArrows(arrows: arrows, pin: palette.fireFill)
+            SmallArrows(arrows: onSatellite ? MapArrow.list(place, hour: marker.live ?? hour, ink: .white) : arrows, pin: palette.fireFill, halo: onSatellite)
         }
         .frame(width: Self.picture.width, height: Self.picture.height)
         .clipShape(.rect(cornerRadius: 20, style: .continuous))
@@ -121,6 +134,17 @@ struct PinnedMap: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var scheme
     @Environment(\.displayScale) private var scale
+    @AppStorage private var look: MapLook
+
+    init(pin: MapPin, place: Place, hour: Int, marker: HourMarker, still: MapStill, action: @escaping () -> Void) {
+        self.pin = pin
+        self.place = place
+        self.hour = hour
+        self.marker = marker
+        self.still = still
+        self.action = action
+        _look = AppStorage(wrappedValue: .map, MapLook.key(place.world))
+    }
 
     var body: some View {
         ZStack(alignment: .top) {
@@ -145,10 +169,13 @@ struct PinnedMap: View {
         }
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.32), value: pin.shown)       // no bounce: it stops where it rests
         .onChange(of: pin.shown, initial: true) {
-            if pin.shown { still.take(of: place, dark: scheme == .dark, scale: scale) }
+            if pin.shown { still.take(of: place, look: look, dark: scheme == .dark, scale: scale) }
         }
         .onChange(of: scheme) {
-            if pin.shown { still.take(of: place, dark: scheme == .dark, scale: scale) }
+            if pin.shown { still.take(of: place, look: look, dark: scheme == .dark, scale: scale) }
+        }
+        .onChange(of: look) {
+            if pin.shown { still.take(of: place, look: look, dark: scheme == .dark, scale: scale) }
         }
     }
 }
@@ -227,7 +254,8 @@ final class MapPin {
     }
 }
 
-/// A still picture of a place's map for the small map: taken once per place and appearance, and kept. A
+/// A still picture of a place's map for the small map: taken once per place, appearance and kind of map
+/// (the reader's choice on the big one), and kept. A
 /// second live map would cost MapKit's time again at every place, for a picture that never moves.
 @MainActor
 @Observable
@@ -242,8 +270,8 @@ final class MapStill {
     }()
 
     /// Asks for the picture of a place, light or dark. Asking again for the same one does nothing.
-    func take(of place: Place, dark: Bool, scale: CGFloat) {
-        let name = "\(place.world.rawValue) \(place.id) \(dark ? "dark" : "light")"
+    func take(of place: Place, look: MapLook, dark: Bool, scale: CGFloat) {
+        let name = "\(place.world.rawValue) \(place.id) \(look.rawValue) \(dark ? "dark" : "light")"
         guard name != wanted else { return }
         wanted = name
         camera?.cancel()
@@ -262,9 +290,16 @@ final class MapStill {
             traits.userInterfaceStyle = dark ? .dark : .light
             traits.displayScale = max(1, scale / larger)
         }
-        let style = MKStandardMapConfiguration(elevationStyle: place.world == .ski ? .realistic : .flat)
-        style.pointOfInterestFilter = .excludingAll
-        options.preferredConfiguration = style
+        let relief: MKMapConfiguration.ElevationStyle = place.world == .ski ? .realistic : .flat
+        switch look {
+        case .map:
+            let style = MKStandardMapConfiguration(elevationStyle: relief)
+            style.pointOfInterestFilter = .excludingAll
+            options.preferredConfiguration = style
+        case .satellite:
+            // the picture alone: at this size the names of a hybrid map would cover it
+            options.preferredConfiguration = MKImageryMapConfiguration(elevationStyle: relief)
+        }
         let camera = MKMapSnapshotter(options: options)
         self.camera = camera
         let began = CACurrentMediaTime()

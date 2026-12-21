@@ -21,7 +21,7 @@ final class ForecastStore {
     private(set) var now = Date()
     /// Set when a refresh failed while an older forecast is still on screen.
     private(set) var refreshError: String?
-    /// The stretch the lists are ranked for: today, this weekend, or the whole forecast.
+    /// The stretch the lists are ranked for: today, the next three, five or seven days, this weekend, this week, or the whole forecast.
     var when: When {
         didSet {
             guard when != oldValue else { return }
@@ -64,6 +64,8 @@ final class ForecastStore {
     }
 
     private let service = ForecastService()
+    /// The wave map's sums, shared by every place's map so a sea that was solved once stays solved.
+    @ObservationIgnored private(set) lazy var sea = SeaEngine(service: service)
     private let defaults: UserDefaults
     private static let whenKey = "when"
     private static let ownedKey = "inventory"
@@ -166,7 +168,8 @@ final class ForecastStore {
     }
 
     func daySay(_ place: Place, day: ForecastDay) -> DaySay {
-        DaySummary.make(place, day: day, now: now, minScore: datasets[place.world]?.minScore ?? 5, suit: suit)
+        let name: (([String: Double]) -> String?)? = gear.map { engine in { engine.suitName($0) } }       // the card names the suit by its tile
+        return DaySummary.make(place, day: day, now: now, minScore: datasets[place.world]?.minScore ?? 5, suit: name)
     }
 
     /// Every day of a place in words, in the order of its days. The day card shows one of them and keeps

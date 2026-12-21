@@ -2,16 +2,21 @@ import Foundation
 
 /// The stretch of time a list is ranked for: the page's "When" picker.
 enum When: String, CaseIterable, Sendable, Identifiable {
-    case today, weekend, all
+    /// In the picker's order. The raw values are the page's own (`WHENS`), and what `-when` takes.
+    case today, threeDays = "3days", fiveDays = "5days", sevenDays = "7days", weekend, week, all
 
     var id: String { rawValue }
 
-    /// On the picker.
+    /// On the picker, a row of seven: the page's "Next 3 days" is "3 days" here.
     var title: String {
         switch self {
         case .today: tr("Today")
-        case .weekend: tr("This weekend")
-        case .all: tr("Next 2 weeks")
+        case .threeDays: tr("3 days")
+        case .fiveDays: tr("5 days")
+        case .sevenDays: tr("7 days")
+        case .weekend: tr("Weekend")
+        case .week: tr("Week")
+        case .all: tr("2 weeks")
         }
     }
 
@@ -19,7 +24,11 @@ enum When: String, CaseIterable, Sendable, Identifiable {
     var phrase: String {
         switch self {
         case .today: tr("today")
+        case .threeDays: tr("in the next 3 days")
+        case .fiveDays: tr("in the next 5 days")
+        case .sevenDays: tr("in the next 7 days")
         case .weekend: tr("this weekend")
+        case .week: tr("this week")
         case .all: tr("in the next 2 weeks")
         }
     }
@@ -28,7 +37,11 @@ enum When: String, CaseIterable, Sendable, Identifiable {
     var nothing: String {
         switch self {
         case .today: tr("No forecast for today")
+        case .threeDays: tr("No forecast for in the next 3 days")
+        case .fiveDays: tr("No forecast for in the next 5 days")
+        case .sevenDays: tr("No forecast for in the next 7 days")
         case .weekend: tr("No forecast for this weekend")
+        case .week: tr("No forecast for this week")
         case .all: tr("No forecast for in the next 2 weeks")
         }
     }
@@ -76,6 +89,18 @@ enum Overview {
         switch when {
         case .today:
             return ahead.prefix(1)
+        case .threeDays:
+            // today and the two days after it
+            return ahead.prefix(3)
+        case .fiveDays:
+            return ahead.prefix(5)
+        case .sevenDays:
+            // a week from today on, whatever the weekday: `week` is the one that ends on its Sunday
+            return ahead.prefix(7)
+        case .week:
+            // today to the coming Sunday (0), the week being Monday to Sunday; on a Sunday that day alone
+            guard let sunday = ahead.firstIndex(where: { PlaceClock.weekday($0.id) == 0 }) else { return ahead }
+            return ahead[...sunday]
         case .weekend:
             // 6 is Saturday, 0 Sunday: from a Saturday both days, from a Sunday that day alone
             guard let first = ahead.firstIndex(where: { [0, 6].contains(PlaceClock.weekday($0.id)) }) else { return [] }
@@ -85,7 +110,7 @@ enum Overview {
         }
     }
 
-    /// The dates a stretch stands for at a place: "Sat 12 – Sun 13", "until Sun 20".
+    /// The dates a stretch stands for at a place: "Sat 12 – Sun 13", "Mon 21 – Wed 23", "until Sun 20".
     static func span(_ place: Place, in when: When, now: Date) -> String {
         let days = days(place, in: when, now: now)
         guard let first = days.first, let last = days.last else { return tr("not in this forecast") }

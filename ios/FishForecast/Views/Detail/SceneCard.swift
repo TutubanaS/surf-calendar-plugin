@@ -140,24 +140,67 @@ private struct ScoreBadge: View {
     }
 }
 
-/// The day in words: the verdict, then what is behind it.
+/// The day in words: the verdict, then the findings behind it, a short line each.
 private struct DayWords: View, Equatable {
     let say: DaySay
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 7) {
             Text(say.head)
                 .font(.display(.title3))
                 .lineSpacing(1)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            Text(say.more)
-                .font(.subheadline)
-                .lineSpacing(2)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("day-more")
+            // All the lines come with the day, as one block: no line arrives after another.
+            VStack(alignment: .leading, spacing: 2) {       // close together: six lines are no taller than the paragraph they replace
+                ForEach(say.lines.indices, id: \.self) { index in
+                    DayLineRow(line: say.lines[index], isSki: say.isSki)
+                }
+            }
+            .accessibilityElement(children: .contain)       // the lines one by one for VoiceOver, the block for the tests that measure where the words end
+            .accessibilityIdentifier("day-more")
         }
         .frame(maxWidth: .infinity, alignment: .topLeading)
+    }
+}
+
+/// One finding of the day: a round mark in the colour of its verdict, a few words, the number.
+private struct DayLineRow: View {
+    let line: DayLine
+    let isSki: Bool
+    /// The mark grows with the words.
+    @ScaledMetric(relativeTo: .subheadline) private var dot: CGFloat = 7
+
+    /// The card's sky is pale in both appearances, so the marks keep the colours `Signal` has on a light ground;
+    /// a fact that is not judged gets a quiet dot in the card's own ink.
+    private var mark: Color {
+        switch line.verdict {
+        case .good: Color(hex: 0x1E8A5A)
+        case .fair: Color(hex: 0x6B8496)
+        case .bad: Color(hex: 0xCF3B2B)
+        case .best: Color(hex: isSki ? 0xC12E5A : 0xD4560A)
+        case .plain: Color(hex: isSki ? 0x1D2943 : 0x18343F, opacity: 0.32)
+        }
+    }
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: dot) {
+            Circle()
+                .fill(mark)
+                .frame(width: dot, height: dot)
+                .alignmentGuide(.firstTextBaseline) { $0[.bottom] + dot * 0.12 }      // in the middle of the small letters
+            // The number is set apart from the direction of the words (in Arabic "16 kn" would otherwise read
+            // "kn 16") and stays in one piece when a line has to wrap.
+            (Text(line.text) + Text(verbatim: line.number.isEmpty ? "" : "\u{2002}")
+                + Text(verbatim: line.number.isEmpty ? "" : "\u{2068}\(line.number.replacingOccurrences(of: " ", with: "\u{00A0}"))\u{2069}")
+                    .font(.figure(.subheadline)))
+                .font(.subheadline)
+                .lineSpacing(1)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(line.spoken)
+        .accessibilityIdentifier("day-line")
     }
 }
 

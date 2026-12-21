@@ -115,6 +115,10 @@ final class GearEngine {
         var p = GEARVIEW.pick('surf', facts).find(function (p) { return p.label === 'Wetsuit'; });
         return p && p.item.say ? p.item.say : null;
       },
+      suitName: function (facts) {
+        var p = GEARVIEW.pick('surf', facts).find(function (p) { return p.label === 'Wetsuit'; });
+        return p && p.item.name ? p.item.name : null;
+      },
       tiles: function (sport, facts) { return JSON.stringify(GEARVIEW.tiles(sport, facts)); },
       options: function (sport, label, facts) { return JSON.stringify(GEARVIEW.options(sport, label, facts)); },
       title: function (sport) { return (GEAR[sport] || {}).title || 'What to take'; },
@@ -198,6 +202,17 @@ final class GearEngine {
         if let known = suits[key] { return known }
         var answer: String?
         if let value = bridge.invokeMethod("suit", withArguments: [facts]), value.isString { answer = value.toString() }
+        if suits.count > 4_000 { suits.removeAll(keepingCapacity: true) }
+        suits[key] = answer
+        return answer
+    }
+
+    /// The same wetsuit by the short name its tile has ("6/5 hooded"), for the day card's line.
+    func suitName(_ facts: [String: Double]) -> String? {
+        let key = memo("name", facts)
+        if let known = suits[key] { return known }
+        var answer: String?
+        if let value = bridge.invokeMethod("suitName", withArguments: [facts]), value.isString { answer = value.toString() }
         if suits.count > 4_000 { suits.removeAll(keepingCapacity: true) }
         suits[key] = answer
         return answer

@@ -1,9 +1,10 @@
 import SwiftUI
 
 /// The map of a place and, a tap away, the notes of its hour. Closed it is the map: where the wind and the
-/// swell come from, and under it one line with the hour it is about and that hour's score. A tap anywhere
-/// on it brings the notes up over the map, inside the card: what each thing is doing in that hour, in
-/// words. A second tap takes them away.
+/// swell come from, and under it one line with the hour it is about and that hour's score. A tap on the map
+/// or on that line brings the notes up over the map, inside the card: what each thing is doing in that hour,
+/// in words. A second tap takes them away. Moving the map, pinching it and tapping it twice are the map's
+/// own (`MapGround`) and bring up nothing; the line under the map always does.
 ///
 /// The card is one height whether the notes are up or not, whatever the hour, the day and the language, so
 /// the forecast under it never moves. Notes too long for it scroll inside it.
@@ -22,7 +23,12 @@ struct MapCard: View {
     let info: (Guide.Key) -> Void
     /// What plays the sum behind an hour's score; nil for an hour that has none to tell.
     let explain: (Int) -> (() -> Void)?
+    /// A sideways stroke on the line under the map turns the days, as it does on the cards above. On the map
+    /// itself it moves the map.
+    let swipe: DaySwipe
 
+    /// How the map stands, for the arrows on it and the buttons in its corner.
+    @State private var stage = MapStage()
     @Environment(\.palette) private var palette
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var textSize
@@ -32,19 +38,23 @@ struct MapCard: View {
         // read here: an hour that passes under a finger on a chart draws this card again, and not the screen
         let hour = marker.live ?? self.hour
         VStack(spacing: 0) {
-            WindMap(place: place, hour: hour, live: live)
+            WindMap(place: place, hour: hour, live: live, stage: stage) { toggle() }
                 .accessibilityHidden(open)
             foot(hour)
+                .contentShape(.rect)
+                .onTapGesture { toggle() }
+                .gesture(swipe)
         }
         .overlay {
             if open {
                 notes(hour)
+                    .contentShape(.rect)
+                    .onTapGesture { toggle() }
                     .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
             }
         }
         .clipShape(.rect(cornerRadius: 26, style: .continuous))
         .contentShape(.rect(cornerRadius: 26, style: .continuous))
-        .onTapGesture { toggle() }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("wind-map")
     }

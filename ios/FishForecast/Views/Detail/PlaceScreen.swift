@@ -70,6 +70,8 @@ private struct PlaceDetail: View {
     /// Whether the small map is pinned over the forecast, and its picture of the place.
     @State private var pin = MapPin()
     @State private var still = MapStill()
+    /// What the big map is made of: the small one's picture follows it.
+    @AppStorage private var mapLook: MapLook
     @Environment(\.colorScheme) private var scheme
     @Environment(\.displayScale) private var displayScale
     /// Whether the parts below the first screenful are on screen yet: the map, and the table or the charts.
@@ -89,6 +91,7 @@ private struct PlaceDetail: View {
         _track = State(initialValue: DayTrack(count: place.days.count, index: place.days.firstIndex(of: first) ?? 0))
         _marker = State(initialValue: DayMarker(place.days.firstIndex(of: first) ?? 0))
         _fit = State(initialValue: ChartFit(day: place.days.firstIndex(of: first) ?? 0))
+        _mapLook = AppStorage(wrappedValue: .map, MapLook.key(place.world))
         Trace.log("place init \(place.id)")       // with the first `frame scene` after it: how long a place takes to open
     }
 
@@ -173,15 +176,14 @@ private struct PlaceDetail: View {
                     MapCard(place: place, hour: hour, marker: scrub, live: settled, minScore: data.minScore, open: $showsNotes,
                             suit: store.suit, info: show,
                             // a tap on the line with an hour's score plays the sum of that very hour
-                            explain: { asked in sum(at: asked) == nil ? nil : { story = StoryHour(id: asked) } })
-                        .gesture(swipe)
+                            explain: { asked in sum(at: asked) == nil ? nil : { story = StoryHour(id: asked) } }, swipe: swipe)
                         .padding(.horizontal, 16)
                         .traced("map")
                         .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Trace.space)) } action: { pin.map = $0 }
                         // the picture for the small map is asked for once the big one has been looked at: by the
                         // time it has scrolled away the picture is there
                         .onScrollVisibilityChange(threshold: 0.5) { seen in
-                            if seen, settled { still.take(of: place, dark: scheme == .dark, scale: displayScale) }
+                            if seen, settled { still.take(of: place, look: mapLook, dark: scheme == .dark, scale: displayScale) }
                         }
                         .sheet(item: $story) { asked in
                             let hour = place.hours.indices.contains(asked.id) ? asked.id : hour

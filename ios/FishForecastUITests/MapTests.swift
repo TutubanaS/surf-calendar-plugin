@@ -4,8 +4,18 @@ import XCTest
 /// keeps its size; and once it has scrolled away, a small map stays pinned over the forecast, takes no room
 /// in the page, and shows the hour under a finger on a chart or tapped in the table.
 ///
+/// The map itself can be moved, pinched and shown from a satellite, and on a surf spot streaks run over its
+/// water along the paths of the hour's swell: whose a stroke on it is (the page's, the map's, the days') is held here, stroke by
+/// stroke. How the map stands is read off `map-state`, a line a Debug build keeps for this.
+///
 /// The slide of the small map and the swing of its arrows are read in the trace (`TEST_RUNNER_FF_TRACE`).
 final class MapTests: XCTestCase {
+    private func shot(_ name: String) {
+        guard let folder = ProcessInfo.processInfo.environment["FF_SHOTS"] else { return }
+        try? FileManager.default.createDirectory(atPath: folder, withIntermediateDirectories: true)
+        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: folder).appendingPathComponent("\(name).png"))
+    }
+
     override func setUp() {
         continueAfterFailure = true
     }
@@ -17,9 +27,9 @@ final class MapTests: XCTestCase {
     /// Opens a place on tomorrow, whose picked hour is a scored one at any time of the day the test runs,
     /// with the map at the top of the screen.
     @MainActor
-    private func open(_ id: String, view: String, trace: String) -> XCUIApplication {
+    private func open(_ id: String, view: String, trace: String, more: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        var arguments = ["-tab", id == "uludag" ? "ski" : "surf", "-onboarded", "YES", "-nointro", "YES",
+        var arguments = more + ["-tab", id == "uludag" ? "ski" : "surf", "-onboarded", "YES", "-nointro", "YES",
                          "-link", "fishforecast://spot/\(id)?view=\(view)&section=map&day=1"]
         let environment = ProcessInfo.processInfo.environment
         if let source = environment["FF_SOURCE"] { arguments += ["-source", source] }
@@ -183,5 +193,249 @@ final class MapTests: XCTestCase {
     @MainActor
     func testTheSmallMapStaysWithTheForecastOnTheMountain() {
         theSmallMapStays("uludag")
+    }
+
+    // MARK: the map under a hand
+
+    /// How the map stands: its zoom, where its middle lies from the place (in web-map pixels of zoom 14), what
+    /// it is made of, and the swell whose streaks are on it.
+    private struct Stand {
+        var zoom = 0.0, x = 0.0, y = 0.0, look = "", sea: String?
+    }
+
+    @MainActor
+    private func stand(_ app: XCUIApplication) -> Stand {
+        var stand = Stand()
+        let line = (app.descendants(matching: .any)["map-state"].value as? String) ?? ""
+        for part in line.split(separator: " ") {
+            let pair = part.split(separator: "=", maxSplits: 1).map(String.init)
+            guard pair.count == 2 else { continue }
+            switch pair[0] {
+            case "z": stand.zoom = Double(pair[1]) ?? 0
+            case "x": stand.x = Double(pair[1]) ?? 0
+            case "y": stand.y = Double(pair[1]) ?? 0
+            case "look": stand.look = pair[1]
+            case "sea": stand.sea = pair[1]
+            default: break
+            }
+        }
+        return stand
+    }
+
+    /// On a surf spot the streaks of the hour's swell are on the map; on a mountain there is no sea to draw.
+    @MainActor
+    func testTheWaveMapIsOnASpotAndNotOnAMountain() {
+        let app = open("scheveningen", view: "charts", trace: "waves-scheveningen")
+        // the sea is fetched, unpacked and solved away from the screen: a Debug build takes a few seconds over it
+        var sea: String?
+        for _ in 0..<40 where sea == nil {
+            pause(0.5)
+            sea = stand(app).sea
+        }
+        let parts = (sea ?? "").split(separator: "/").compactMap { Int($0) }
+        XCTAssertEqual(parts.count, 2, "scheveningen: no wave map on the map (\(sea ?? "nothing"))")
+        if parts.count == 2 {
+            XCTAssertEqual(parts[0] % 5, 0, "the swell's direction is not told to 5 degrees")
+            XCTAssertTrue((0..<360).contains(parts[0]) && (3...20).contains(parts[1]), "a swell from \(parts[0]) degrees every \(parts[1]) s")
+        }
+        shot("waves-scheveningen")
+        app.terminate()
+
+        let mountain = open("uludag", view: "charts", trace: "waves-uludag")
+        pause(6)
+        XCTAssertEqual(stand(mountain).zoom, 13, accuracy: 0.01, "uludag: the map does not start at its own zoom")
+        XCTAssertNil(stand(mountain).sea, "uludag: a wave map on a mountain")
+        shot("waves-uludag")
+    }
+
+    /// One finger: up or down it is the page's, sideways it is the map's, and never the days'.
+    @MainActor
+    private func aStrokeIsThePagesOrTheMaps(_ id: String) {
+        let app = open(id, view: "charts", trace: "stroke-\(id)")
+        let card = app.descendants(matching: .any)["wind-map"]
+        let picker = app.segmentedControls.firstMatch
+        let recentre = app.buttons["map-recentre"]
+        let first = stand(app), top = picker.frame.minY
+        XCTAssertFalse(recentre.exists, "\(id): a way back to the start on a map that was not moved")
+
+        var now = first
+        let back = top
+        // sideways: the map goes with the finger, the page and the day stay
+        let reach = card.frame.width * 0.4, k = pow(2, first.zoom - 14)
+        card.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: 0.4))
+            .press(forDuration: 0.05, thenDragTo: card.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.45)), withVelocity: .slow, thenHoldForDuration: 0.4)
+        pause(1.0)
+        now = stand(app)
+        XCTAssertEqual(now.x - first.x, reach / k, accuracy: 30 / k, "\(id): a stroke of \(reach) points to the left moved the map by \(now.x - first.x) pixels of zoom 14")
+        XCTAssertEqual(now.zoom, first.zoom, accuracy: 0.01, "\(id): a stroke changed the zoom")
+        XCTAssertEqual(picker.frame.minY, back, accuracy: 0.6, "\(id): the page moved under a sideways stroke on the map")
+        XCTAssertTrue(app.buttons["day1"].isSelected, "\(id): a sideways stroke on the map turned the day")
+        XCTAssertFalse(app.descendants(matching: .any)["fact-Score"].exists, "\(id): a stroke on the map brought the notes up")
+        XCTAssertTrue(recentre.exists, "\(id): no way back to the start after the map was moved")
+        shot("moved-\(id)")
+
+        // and a stroke the other way takes it back that way
+        let held = stand(app)
+        let from = card.coordinate(withNormalizedOffset: CGVector(dx: 0.35, dy: 0.3))
+        from.press(forDuration: 0.05, thenDragTo: card.coordinate(withNormalizedOffset: CGVector(dx: 0.65, dy: 0.3)), withVelocity: .slow, thenHoldForDuration: 0.3)
+        pause(1.0)
+        XCTAssertLessThan(stand(app).x, held.x - 60 / k, "\(id): a stroke to the right did not bring the map back")
+        XCTAssertEqual(picker.frame.minY, back, accuracy: 0.6, "\(id): the page moved under a stroke on the map")
+
+        // the line under the map still turns the days, as the cards above do
+        let foot = app.buttons["map-notes"]
+        foot.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5))
+            .press(forDuration: 0.05, thenDragTo: foot.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)), withVelocity: .fast, thenHoldForDuration: 0.1)
+        pause(2.0)
+        XCTAssertTrue(app.buttons["day2"].isSelected, "\(id): a sideways stroke on the line under the map did not turn the day")
+
+        // and the way back to the start
+        recentre.tap()
+        pause(1.2)
+        now = stand(app)
+        XCTAssertEqual(now.x, 0, accuracy: 0.5, "\(id): the map is not back at the place")
+        XCTAssertEqual(now.y, 0, accuracy: 0.5, "\(id): the map is not back at the place")
+        XCTAssertEqual(now.zoom, first.zoom, accuracy: 0.01, "\(id): the map is not back at its first zoom")
+        XCTAssertFalse(recentre.exists, "\(id): the way back stayed on a map that is back")
+
+        // a thumb on its way up the page, right across the map: the page goes, the map stays
+        let before = picker.frame.minY
+        card.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
+            .press(forDuration: 0.05, thenDragTo: card.coordinate(withNormalizedOffset: CGVector(dx: 0.52, dy: 0.1)), withVelocity: .slow, thenHoldForDuration: 0.1)
+        // the map was moved a moment ago: it says how to move it this way too
+        XCTAssertTrue(app.staticTexts["map-hint"].waitForExistence(timeout: 1.2), "\(id): the map does not say how to move it up and down")
+        pause(2.5)
+        XCTAssertFalse(app.staticTexts["map-hint"].exists, "\(id): the map's hint stayed")
+        let scrolled = before - picker.frame.minY
+        XCTAssertEqual(scrolled, card.frame.height * 0.5, accuracy: 30, "\(id): a stroke up the map moved the page by \(scrolled) points")
+        now = stand(app)
+        XCTAssertEqual(now.x, 0, accuracy: 0.5, "\(id): a stroke up the map moved the map")
+        XCTAssertEqual(now.y, 0, accuracy: 0.5, "\(id): a stroke up the map moved the map")
+        XCTAssertFalse(recentre.exists, "\(id): the map says it was moved after a stroke that scrolled the page")
+    }
+
+    @MainActor
+    func testAStrokeIsThePagesOrTheMapsAtTheSea() {
+        aStrokeIsThePagesOrTheMaps("scheveningen")
+    }
+
+    @MainActor
+    func testAStrokeIsThePagesOrTheMapsOnTheMountain() {
+        aStrokeIsThePagesOrTheMaps("uludag")
+    }
+
+    /// Two fingers pinch the map nearer and further, two taps bring it a step nearer; the page stays where it
+    /// is, and neither brings the notes up.
+    @MainActor
+    private func twoFingersZoomTheMap(_ id: String) {
+        let app = open(id, view: "charts", trace: "pinch-\(id)")
+        let card = app.descendants(matching: .any)["wind-map"]
+        let picker = app.segmentedControls.firstMatch
+        let score = app.descendants(matching: .any)["fact-Score"]
+        let picture = app.descendants(matching: .any)["map-picture"]
+        let first = stand(app), top = picker.frame.minY, frame = card.frame
+
+        picture.pinch(withScale: 2.2, velocity: 1.5)
+        pause(2.5)
+        let near = stand(app)
+        XCTAssertGreaterThan(near.zoom, first.zoom + 0.5, "\(id): two fingers moving apart did not bring the map nearer")
+        XCTAssertEqual(picker.frame.minY, top, accuracy: 0.6, "\(id): the page moved under a pinch on the map")
+        XCTAssertFalse(score.exists, "\(id): a pinch brought the notes up")
+        XCTAssertTrue(app.buttons["map-recentre"].exists, "\(id): no way back to the start after a pinch")
+        shot("near-\(id)")
+
+        picture.pinch(withScale: 0.4, velocity: -1.5)
+        pause(2.5)
+        let far = stand(app)
+        XCTAssertLessThan(far.zoom, near.zoom - 0.5, "\(id): two fingers moving together did not take the map further away")
+        XCTAssertEqual(picker.frame.minY, top, accuracy: 0.6, "\(id): the page moved under a pinch on the map")
+        shot("far-\(id)")
+
+        // two taps: a step nearer, about the point under them, and no notes
+        card.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.3)).doubleTap()
+        pause(1.2)
+        XCTAssertEqual(stand(app).zoom, min(far.zoom + 1, id == "uludag" ? 17 : 18), accuracy: 0.02, "\(id): two taps did not bring the map one step nearer")
+        XCTAssertFalse(score.exists, "\(id): two taps on the map brought the notes up")
+        expectSame(card.frame, frame, "\(id): the map's card changed its frame under the fingers")
+
+        // the map never leaves the field around its place, however far it is pushed
+        for _ in 0..<3 {
+            card.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
+                .press(forDuration: 0.05, thenDragTo: card.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.5)), withVelocity: .fast, thenHoldForDuration: 0.1)
+        }
+        pause(2.0)
+        let pushed = stand(app)
+        XCTAssertLessThanOrEqual(pushed.x, 1800, "\(id): the map was pushed out of its field")
+        XCTAssertGreaterThan(pushed.x, 100, "\(id): three strokes did not move the map")
+
+        app.buttons["map-recentre"].tap()
+        pause(1.2)
+        let back = stand(app)
+        XCTAssertEqual(back.zoom, first.zoom, accuracy: 0.01, "\(id): the way back did not undo the zoom")
+        XCTAssertEqual(back.x, 0, accuracy: 0.5, "\(id): the way back did not bring the place to the middle")
+        XCTAssertFalse(app.buttons["map-recentre"].exists, "\(id): the way back stayed on a map that is back")
+
+        // after all that a single tap still brings the notes up, and the next takes them away
+        card.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25)).tap()
+        pause(1.0)
+        XCTAssertTrue(score.exists, "\(id): a tap on the map did not bring the notes up after the map was moved")
+        card.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25)).tap()
+        pause(1.0)
+        XCTAssertFalse(score.exists, "\(id): a second tap did not take the notes away")
+        expectSame(card.frame, frame, "\(id): the map's card is not where it was")
+    }
+
+    @MainActor
+    func testTwoFingersZoomTheMapAtTheSea() {
+        twoFingersZoomTheMap("scheveningen")
+    }
+
+    @MainActor
+    func testTwoFingersZoomTheMapOnTheMountain() {
+        twoFingersZoomTheMap("uludag")
+    }
+
+    /// Map or satellite: chosen on the map, kept for the next start, and each side has its own.
+    @MainActor
+    private func satelliteIsRemembered(_ id: String) {
+        // (the choice is not given as a launch argument: one of those would hide what the app then keeps)
+        var app = open(id, view: "charts", trace: "look-\(id)")
+        if stand(app).look != "map" {       // left over from a run that broke off
+            app.buttons["map-look"].tap()
+            app.buttons["Map"].tap()
+            pause(1.5)
+        }
+        XCTAssertEqual(stand(app).look, "map", "\(id): the map does not start as a map")
+        let frame = app.descendants(matching: .any)["wind-map"].frame
+        app.buttons["map-look"].tap()
+        let satellite = app.buttons["Satellite"]
+        XCTAssertTrue(satellite.waitForExistence(timeout: 4), "\(id): the map's button offers no satellite picture")
+        satellite.tap()
+        pause(2.5)
+        XCTAssertEqual(stand(app).look, "satellite", "\(id): the map did not turn to the satellite picture")
+        XCTAssertEqual(app.buttons["map-look"].value as? String, "Satellite", "\(id): the button does not say what the map is made of")
+        expectSame(app.descendants(matching: .any)["wind-map"].frame, frame, "\(id): the map's card changed its frame with the satellite picture")
+        shot("satellite-\(id)")
+        app.terminate()
+
+        // the next start, with nothing said about it: still the satellite picture
+        app = open(id, view: "charts", trace: "look-again-\(id)")
+        XCTAssertEqual(stand(app).look, "satellite", "\(id): the satellite picture was not remembered")
+        app.buttons["map-look"].tap()
+        let map = app.buttons["Map"]
+        XCTAssertTrue(map.waitForExistence(timeout: 4), "\(id): the map's button offers no map")
+        map.tap()
+        pause(1.5)
+        XCTAssertEqual(stand(app).look, "map", "\(id): the map did not turn back")
+    }
+
+    @MainActor
+    func testSatelliteIsRememberedAtTheSea() {
+        satelliteIsRemembered("scheveningen")
+    }
+
+    @MainActor
+    func testSatelliteIsRememberedOnTheMountain() {
+        satelliteIsRemembered("uludag")
     }
 }

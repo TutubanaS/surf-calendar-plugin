@@ -447,21 +447,95 @@ private struct ScopeBar: View {
     }
 }
 
-/// The stretch the list is ranked for: today, this weekend, or the whole forecast.
+/// The stretch the list is ranked for: today, the next three, five or seven days, this weekend, this week, or
+/// the whole forecast. One row with a pill that slides to the chosen one, like the system's segmented control,
+/// but every name gets the width of its own word: the system's control gives every name the same share of the
+/// row, and with five at 375 points that already cut "Aujourd'hui" and "Wochenende" short. Seven do not fit a
+/// phone in any language, so the row scrolls inside its track: the names fade out on the side that has more,
+/// as the days do in a place's strip, and the chosen one is brought to the middle when the screen opens and
+/// when it changes, which is also what a tap on a name half in view does. Where all of them fit they share
+/// the row.
 struct WhenPicker: View {
     @Environment(ForecastStore.self) private var store
     @Environment(\.palette) private var palette
+    @Environment(\.colorScheme) private var scheme
+    @Namespace private var pill
+    /// Whether names lie beyond the track's edge, before and after.
+    @State private var more = [false, false]
+    /// As high as a chip of the row above it.
+    static let height: CGFloat = 36
+    /// How far in from an edge the names fade when more lie beyond it.
+    static let fade: CGFloat = 40
 
     var body: some View {
-        @Bindable var store = store
-        VStack(alignment: .leading, spacing: 6) {
-            Picker(tr("When"), selection: $store.when.animation(.snappy(duration: 0.25))) {
-                ForEach(When.allCases) { when in
-                    Text(tr(word: when.title)).tag(when)
+        ViewThatFits(in: .horizontal) {
+            row(font: .footnote, inset: 10, filling: true)
+            ScrollViewReader { proxy in
+                ScrollView(.horizontal) {
+                    row(font: .footnote, inset: 12, filling: false)
+                }
+                .scrollIndicators(.hidden)
+                .onScrollGeometryChange(for: [Bool].self) { geometry in
+                    [geometry.contentOffset.x > 6, geometry.contentOffset.x + geometry.containerSize.width < geometry.contentSize.width - 6]
+                } action: { _, now in
+                    withAnimation(.easeOut(duration: 0.2)) { more = now }
+                }
+                .mask {
+                    HStack(spacing: 0) {
+                        LinearGradient(colors: [.black.opacity(more[0] ? 0 : 1), .black], startPoint: .leading, endPoint: .trailing)
+                            .frame(width: Self.fade)
+                        Color.black
+                        LinearGradient(colors: [.black, .black.opacity(more[1] ? 0 : 1)], startPoint: .leading, endPoint: .trailing)
+                            .frame(width: Self.fade)
+                    }
+                }
+                .onAppear { proxy.scrollTo(store.when, anchor: .center) }
+                .onChange(of: store.when) {
+                    withAnimation(.snappy(duration: 0.3)) { proxy.scrollTo(store.when, anchor: .center) }
                 }
             }
-            .pickerStyle(.segmented)
         }
+        .frame(height: Self.height)
+        .background(palette.ink.opacity(0.08), in: .capsule)
+        .clipShape(.capsule)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(tr("When"))
+        .accessibilityIdentifier("when-row")
+    }
+
+    private func row(font: Font.TextStyle, inset: CGFloat, filling: Bool) -> some View {
+        HStack(spacing: 0) {
+            ForEach(When.allCases) { when in
+                let on = store.when == when
+                Button {
+                    withAnimation(.snappy(duration: 0.25)) { store.when = when }
+                } label: {
+                    Text(tr(word: when.title))
+                        .font(.system(font, weight: .semibold))
+                        .foregroundStyle(on ? palette.ink : palette.muted)
+                        .lineLimit(1)
+                        .fixedSize()
+                        .padding(.horizontal, inset)
+                        .frame(maxWidth: filling ? .infinity : nil)
+                        .frame(height: Self.height - 6)
+                        .background {
+                            if on {
+                                // on the dark ground the surface is nearly the track's own colour: a lighter pill there
+                                Capsule().fill(scheme == .dark ? AnyShapeStyle(palette.ink.opacity(0.18)) : AnyShapeStyle(palette.surface))
+                                    .shadow(color: .black.opacity(0.12), radius: 2, y: 1)
+                                    .matchedGeometryEffect(id: "pill", in: pill)
+                            }
+                        }
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .id(when)
+                .accessibilityIdentifier("when-\(when.rawValue)")
+                .accessibilityAddTraits(on ? .isSelected : [])
+            }
+        }
+        .padding(.horizontal, 3)
+        .frame(height: Self.height)
     }
 }
 
@@ -495,35 +569,41 @@ struct ListLead: View {
             }
             .frame(width: 36, height: 36)
             .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 1) {
+            // The stretch has the whole line: "Das Beste in den nächsten 3 Tagen" beside "Mo 21 – Mi 23" was cut
+            // short at 375 points when the dates stood beside both lines. They stand beside the name now.
+            VStack(alignment: .leading, spacing: 2) {
                 Text(tr("Best \(stretch)"))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.72))
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
-                Text(title)
-                    .font(.display(.headline))
-                    .foregroundStyle(.white)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+                HStack(alignment: .center, spacing: 8) {
+                    Text(title)
+                        .font(.display(.headline))
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                    Spacer(minLength: 0)
+                    Text(span)
+                        .monospacedDigit()
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                        .fixedSize()        // the dates are read whole; the name beside them gives way
+                        .dynamicTypeSize(...DynamicTypeSize.xLarge)     // and stay small enough to leave it room
+                        .padding(.horizontal, 10)
+                        .frame(height: 24)
+                        .background(.white.opacity(0.16), in: .capsule)
+                        .contentTransition(.opacity)
+                }
             }
-            Spacer(minLength: 8)
-            Text(span)
-                .monospacedDigit()
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(.white)
-            .lineLimit(1)
-            .fixedSize()        // the dates are read whole; the name beside them gives way
-            .padding(.horizontal, 12)
-            .frame(height: 30)
-            .background(.white.opacity(0.16), in: .capsule)
-            .contentTransition(.opacity)
         }
         .padding(.vertical, 6)
         .animation(.easeInOut(duration: 0.25), value: span)
         .animation(.easeInOut(duration: 0.25), value: title)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(title). \(tr("Best \(stretch): \(span)"))")
+        .accessibilityIdentifier("list-lead")
         .accessibilityAddTraits(.isHeader)
     }
 }

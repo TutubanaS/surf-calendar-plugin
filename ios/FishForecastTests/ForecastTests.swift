@@ -35,8 +35,13 @@ private enum Fixtures {
 ///
 /// When the rules or the wording change in `surfwindows.py` and the page, change the Swift port with them and
 /// capture again: serve `docs/`, and for the fixture places read off the page the list line and score for each
-/// "When", the map notes, and for every day the card's two texts, the "What to take" tiles and the camera frame;
-/// save them with `Date.now()`, those places cut from the data files, and `docs/design/*.js` of that moment.
+/// "When", the map notes, and for every day the card's headline and its lines (each as "verdict|words|number"),
+/// the "What to take" tiles and the camera frame; save them with `Date.now()`, those places cut from the data
+/// files, and `docs/design/*.js` of that moment. The card's lines were captured again later with the page run at
+/// the fixture's own moment (`Date.now` set to `now`, the fixture files served in place of the live ones), which
+/// gave back every headline as it stood. `lines.json`, with `lines-data.js` and `lines-ski.js`, is a second,
+/// smaller capture of the card alone from a newer forecast, for what this one is too old to show: the tide a
+/// spot works at and thunderstorms.
 private struct Page: Decodable {
     struct Side: Decodable {
         let now: Double
@@ -55,7 +60,8 @@ private struct Page: Decodable {
     struct Day: Decodable {
         let day: String
         let head: String
-        let more: String
+        /// "good|Go 12:00–17:00|5.5/10"
+        let lines: [String]
         let gearTitle: String?
         let gearWhen: String?
         /// "Board|Groveller"
@@ -74,6 +80,26 @@ private struct Page: Decodable {
     }
 }
 
+/// The card's lines as the page wrote them for a few places of a newer forecast (see `Page`).
+private struct PageLines: Decodable {
+    struct Day: Decodable {
+        let day: String
+        let head: String
+        let lines: [String]
+    }
+
+    let now: Double
+    let surf: [String: [Day]]
+    let ski: [String: [Day]]
+
+    func side(_ world: World) -> [String: [Day]] { world == .ski ? ski : surf }
+}
+
+private extension DaySay {
+    /// The lines the way the fixtures keep them.
+    var written: [String] { lines.map { "\($0.verdict.rawValue)|\($0.text)|\($0.number)" } }
+}
+
 @MainActor
 @Suite("The app says what the page says")
 struct PageParity {
@@ -87,7 +113,7 @@ struct PageParity {
         #expect(headline.titleLines.joined(separator: " ") == headline.title)
     }
 
-    /// The list, ranked for today, for the weekend and for the whole forecast.
+    /// The list, ranked for each of the seven stretches.
     @Test(arguments: World.allCases)
     func lists(_ world: World) throws {
         let page = try Page.load().side(world), now = Date(timeIntervalSince1970: page.now)
@@ -112,13 +138,44 @@ struct PageParity {
             for (day, want) in zip(place.days, expected.days) {
                 let date = PlaceClock.civil(day.id), label = "\(place.id) \(want.day)"
                 #expect(String(format: "%04d-%02d-%02d", date.year, date.month, date.day) == want.day, "\(place.id)")
-                let say = DaySummary.make(place, day: day, now: now, minScore: data.minScore) { engine.suit($0) }
+                let say = DaySummary.make(place, day: day, now: now, minScore: data.minScore) { engine.suitName($0) }
                 #expect(say.head == want.head, "\(label)")
-                #expect(say.more == want.more, "\(label)")
+                #expect(say.written == want.lines, "\(label)")
+                #expect((4...7).contains(say.lines.count), "\(label)")
                 #expect((say.gearPoor ? "If you go anyway" : engine.title(world)) == want.gearTitle, "\(label)")
                 #expect(say.gearWhen == want.gearWhen, "\(label)")
                 #expect(engine.tiles(world, say.gear).map { "\($0.label)|\($0.name)" } == want.tiles, "\(label)")
             }
+        }
+    }
+
+    /// The card's lines where a spot names the tide it works at, on thunderstorm days and from a sheltered side:
+    /// a newer forecast than the one above, held to the page the same way.
+    @Test(arguments: World.allCases)
+    func dayLinesWithTideAndThunder(_ world: World) throws {
+        let page = try JSONDecoder().decode(PageLines.self, from: Fixtures.file("lines.json"))
+        let now = Date(timeIntervalSince1970: page.now), engine = try Fixtures.engine()
+        let data = try Payload.decode(world, script: Fixtures.file(world == .ski ? "lines-ski.js" : "lines-data.js"))
+        var seen = Set<String>()
+        for place in data.places {
+            let expected = try #require(page.side(world)[place.id], "no page text for \(place.id)")
+            #expect(place.days.count == expected.count, "\(place.id)")
+            for (day, want) in zip(place.days, expected) {
+                let say = DaySummary.make(place, day: day, now: now, minScore: data.minScore) { engine.suitName($0) }
+                #expect(say.head == want.head, "\(place.id) \(want.day)")
+                #expect(say.written == want.lines, "\(place.id) \(want.day)")
+                for line in say.lines {
+                    if line.text.contains("tide") { seen.insert("\(place.id) tide") }
+                    if line.text.hasPrefix("Thunder") { seen.insert("thunder") }
+                    if line.text.contains("sheltered") { seen.insert("sheltered") }
+                }
+            }
+        }
+        #expect(seen.contains("thunder"))
+        if world == .surf {
+            // a tide line at the spots that name a tide, never at the one whose sea hardly moves
+            #expect(seen.isSuperset(of: ["scheveningen tide", "viana-cabedelo tide", "pantin tide", "sheltered"]))
+            #expect(!seen.contains("barceloneta tide"))
         }
     }
 
@@ -189,6 +246,8 @@ struct Gear {
         let engine = try Fixtures.engine()
         #expect(engine.suit(["water": 9, "air": 6, "wind": 20]) == "a hooded 6/5 with thick boots and gloves")
         #expect(engine.suit(["water": 24, "air": 28, "wind": 5, "sun": 1]) == "boardshorts")
+        // the day card's line names it by its tile
+        #expect(engine.suitName(["water": 9, "air": 6, "wind": 20]) == "6/5 hooded")
         // without the ranking the sentence goes by the water alone, as the page does when the file is missing
         #expect(DaySummary.suitWords(["water": 9], nil) == "a 5/4 or 6/5 with boots, gloves and hood")
     }
@@ -239,6 +298,150 @@ struct Stretches {
         // on the last day of the forecast, a Thursday, there is no weekend left in it
         let late = Overview.summarize(place, in: .weekend, now: friday.addingTimeInterval(13 * 86_400))
         #expect(late.score == nil && late.day == nil && late.line == "No forecast for this weekend")
+    }
+
+    /// `friday` moved on by whole days: 3 is Monday 14, 6 Thursday 17, 13 Thursday 24, the forecast's last day.
+    private func day(_ offset: Double) -> Date { friday.addingTimeInterval(offset * 86_400) }
+
+    /// The next 3 days are today and the two after it, whatever the weekday.
+    @Test func theNext3DaysAreTodayAndTwoMore() throws {
+        let place = try #require(try Fixtures.dataset(.surf).byID["scheveningen"])
+        #expect(Overview.span(place, in: .threeDays, now: day(3)) == "Mon 14 – Wed 16")
+        #expect(Overview.span(place, in: .threeDays, now: day(6)) == "Thu 17 – Sat 19")
+        #expect(Overview.span(place, in: .threeDays, now: day(1)) == "Sat 12 – Mon 14")
+        #expect(Overview.span(place, in: .threeDays, now: day(2)) == "Sun 13 – Tue 15")
+        #expect(Overview.days(place, in: .threeDays, now: day(3)).map(\.id) == (0..<3).map { place.clock.dayNumber(day(3)) + $0 })
+        // at the end of the forecast it is the days that are left
+        #expect(Overview.span(place, in: .threeDays, now: day(12)) == "Wed 23 – Thu 24")
+        #expect(Overview.span(place, in: .threeDays, now: day(13)) == "Thu 24")
+    }
+
+    /// The next 5 and the next 7 days go the same way: today and the days after it, whatever the weekday,
+    /// and at the end of the forecast the days that are left.
+    @Test func theNext5And7DaysAreTodayAndTheDaysAfterIt() throws {
+        let place = try #require(try Fixtures.dataset(.surf).byID["scheveningen"])
+        // Monday, Thursday, Saturday, Sunday
+        for (offset, five, seven) in [(3.0, "Mon 14 – Fri 18", "Mon 14 – Sun 20"), (6, "Thu 17 – Mon 21", "Thu 17 – Wed 23"),
+                                      (1, "Sat 12 – Wed 16", "Sat 12 – Fri 18"), (2, "Sun 13 – Thu 17", "Sun 13 – Sat 19")] {
+            #expect(Overview.span(place, in: .fiveDays, now: day(offset)) == five)
+            #expect(Overview.span(place, in: .sevenDays, now: day(offset)) == seven)
+            let today = place.clock.dayNumber(day(offset))
+            #expect(Overview.days(place, in: .fiveDays, now: day(offset)).map(\.id) == (0..<5).map { today + $0 })
+            #expect(Overview.days(place, in: .sevenDays, now: day(offset)).map(\.id) == (0..<7).map { today + $0 })
+        }
+        // from a Monday the next 7 days are the week; from any other day they run past its Sunday
+        #expect(Overview.days(place, in: .sevenDays, now: day(3)) == Overview.days(place, in: .week, now: day(3)))
+        #expect(Overview.days(place, in: .sevenDays, now: day(6)).count > Overview.days(place, in: .week, now: day(6)).count)
+        // the forecast ends on Thursday 24
+        #expect(Overview.span(place, in: .fiveDays, now: day(8)) == "Sat 19 – Wed 23")
+        #expect(Overview.span(place, in: .fiveDays, now: day(10)) == "Mon 21 – Thu 24")
+        #expect(Overview.span(place, in: .sevenDays, now: day(7)) == "Fri 18 – Thu 24")
+        #expect(Overview.span(place, in: .sevenDays, now: day(10)) == "Mon 21 – Thu 24")
+        #expect(Overview.span(place, in: .fiveDays, now: day(13)) == "Thu 24" && Overview.span(place, in: .sevenDays, now: day(13)) == "Thu 24")
+    }
+
+    /// This week is today to the coming Sunday: on a Saturday the weekend, on a Sunday that day alone.
+    @Test func thisWeekEndsOnItsSunday() throws {
+        let place = try #require(try Fixtures.dataset(.surf).byID["scheveningen"])
+        #expect(Overview.span(place, in: .week, now: day(3)) == "Mon 14 – Sun 20")
+        #expect(Overview.days(place, in: .week, now: day(3)).count == 7)
+        #expect(Overview.span(place, in: .week, now: day(6)) == "Thu 17 – Sun 20")
+        #expect(Overview.span(place, in: .week, now: day(1)) == "Sat 12 – Sun 13")
+        #expect(Overview.days(place, in: .week, now: day(1)) == Overview.days(place, in: .weekend, now: day(1)))
+        #expect(Overview.span(place, in: .week, now: day(2)) == "Sun 13")
+        #expect(Overview.days(place, in: .week, now: day(2)) == Overview.days(place, in: .today, now: day(2)))
+        // a week whose Sunday lies past the forecast is the days that are left of it
+        #expect(Overview.span(place, in: .week, now: day(10)) == "Mon 21 – Thu 24")
+        // every stretch begins today and lies inside the whole forecast, and the week holds the next 3 days' share of it
+        for offset in 0...13 {
+            let now = day(Double(offset)), all = Overview.days(place, in: .all, now: now).map(\.id)
+            for when in When.allCases where when != .weekend {
+                let days = Overview.days(place, in: when, now: now).map(\.id)
+                #expect(days.first == place.clock.dayNumber(now) && days == Array(all.prefix(days.count)), "\(when) on day \(offset)")
+            }
+        }
+    }
+
+    /// The day is the place's own: late on a Sunday evening by UTC it is Monday already at Scheveningen and on
+    /// Palandöken, and still Sunday in Portugal.
+    @Test func aStretchGoesByThePlacesOwnClock() throws {
+        let surf = try Fixtures.dataset(.surf), ski = try Fixtures.dataset(.ski)
+        let edge = Date(timeIntervalSince1970: 1_797_019_200 + 2 * 86_400 + 3.5 * 3_600)      // Sunday 13 December, 23:30 UTC
+        let north = try #require(surf.byID["scheveningen"]), west = try #require(surf.byID["ribeira-dilhas"])
+        let east = try #require(ski.byID["palandoken"])
+        #expect(Overview.span(north, in: .week, now: edge) == "Mon 14 – Sun 20")
+        #expect(Overview.span(west, in: .week, now: edge) == "Sun 13")
+        #expect(Overview.span(east, in: .week, now: edge) == "Mon 14 – Sun 20")
+        #expect(Overview.span(north, in: .threeDays, now: edge) == "Mon 14 – Wed 16")
+        #expect(Overview.span(west, in: .threeDays, now: edge) == "Sun 13 – Tue 15")
+        #expect(Overview.span(east, in: .threeDays, now: edge) == "Mon 14 – Wed 16")
+        #expect(Overview.span(north, in: .fiveDays, now: edge) == "Mon 14 – Fri 18")
+        #expect(Overview.span(west, in: .fiveDays, now: edge) == "Sun 13 – Thu 17")
+        #expect(Overview.span(east, in: .fiveDays, now: edge) == "Mon 14 – Fri 18")
+        #expect(Overview.span(north, in: .sevenDays, now: edge) == "Mon 14 – Sun 20")
+        #expect(Overview.span(west, in: .sevenDays, now: edge) == "Sun 13 – Sat 19")
+        #expect(Overview.span(east, in: .sevenDays, now: edge) == "Mon 14 – Sun 20")
+    }
+
+    /// A row is about the stretch: its window touches it, its hour and the day it opens lie in it, and the
+    /// list is in the order of what the stretch holds.
+    @Test(arguments: World.allCases)
+    func theListFollowsTheStretch(_ world: World) throws {
+        let data = try Fixtures.dataset(world), now = day(3)
+        for when in When.allCases {
+            var summaries: [String: PlaceSummary] = [:]
+            for place in data.places {
+                let summary = Overview.summarize(place, in: when, now: now), days = Overview.days(place, in: when, now: now)
+                summaries[place.id] = summary
+                let first = try #require(days.first), last = try #require(days.last), hours = place.hours
+                let from = hours[first.all.lowerBound].time, to = hours[last.all.upperBound - 1].end
+                #expect(summary.day.map { days.map(\.id).contains($0) } == true, "\(place.id) \(when)")
+                if let window = summary.window {
+                    #expect(window.start < to && window.end > from && summary.score == window.best, "\(place.id) \(when)")
+                    #expect(!place.windows.contains { $0.end > now && $0.start < to && $0.end > from && $0.best > window.best }, "\(place.id) \(when)")
+                } else {
+                    #expect(!place.windows.contains { $0.end > now && $0.start < to && $0.end > from }, "\(place.id) \(when)")
+                    // the best hour still ahead; of a stretch that is over (today, in the evening) the best it had
+                    let light = days.flatMap(\.light), left = light.filter { hours[$0].time.addingTimeInterval(3_600) > now }
+                    #expect(summary.score == (left.isEmpty ? light : left).map { hours[$0].score }.max(), "\(place.id) \(when)")
+                    #expect(summary.bestIndex.map { hours[$0].time >= from && hours[$0].time < to } == true, "\(place.id) \(when)")
+                }
+            }
+            let ranked = Overview.ranked(data.places, summaries: summaries)
+            let ranks = ranked.map { summaries[$0.id]?.rank ?? 0 }
+            #expect(ranks == ranks.sorted(by: >), "\(when)")
+            // a place with a window in the stretch stands above every place without one
+            let windows = ranked.map { summaries[$0.id]?.hasWindow == true }
+            #expect(!zip(windows, windows.dropFirst()).contains { !$0 && $1 }, "\(when)")
+        }
+        // a longer stretch never holds less: the score of a place can only stay or rise from 3 days to 5, to 7 (the week, on this Monday), to the whole forecast
+        for place in data.places {
+            let rank = { (when: When) in Overview.summarize(place, in: when, now: now).rank }
+            #expect(rank(.threeDays) <= rank(.fiveDays) && rank(.fiveDays) <= rank(.sevenDays) && rank(.sevenDays) == rank(.week) && rank(.week) <= rank(.all), "\(place.id)")
+        }
+    }
+
+    /// A place without a scored day has no day in any stretch: its row says so in the stretch's words, has no
+    /// score, opens no day and stands under every place that has one.
+    @Test func aStretchWithoutADaySaysSo() throws {
+        let data = try Fixtures.dataset(.surf), place = try #require(data.byID["scheveningen"])
+        let bare = Place(world: place.world, id: "bare", name: "Bare", country: place.country, countryName: place.countryName, region: place.region,
+                         clock: place.clock, latitude: nil, longitude: nil, notes: nil, webcam: nil, hours: [], windows: [], kind: place.kind)
+        for (when, line) in [(When.threeDays, "No forecast for in the next 3 days"), (.fiveDays, "No forecast for in the next 5 days"),
+                             (.sevenDays, "No forecast for in the next 7 days"), (.week, "No forecast for this week")] {
+            let summary = Overview.summarize(bare, in: when, now: friday)
+            #expect(Overview.days(bare, in: when, now: friday).isEmpty && Overview.span(bare, in: when, now: friday) == "not in this forecast")
+            #expect(summary.line == line && summary.score == nil && summary.day == nil && summary.window == nil)
+            let summaries = [bare.id: summary, place.id: Overview.summarize(place, in: when, now: friday)]
+            #expect(Overview.ranked([bare, place], summaries: summaries).map(\.id) == [place.id, bare.id])
+        }
+    }
+
+    /// The picker's order, and the names a stored choice and `-when` go by.
+    @Test func theStretchesKeepTheirOrderAndNames() {
+        #expect(When.allCases.map(\.rawValue) == ["today", "3days", "5days", "7days", "weekend", "week", "all"])
+        #expect(When.allCases.map(\.title) == ["Today", "3 days", "5 days", "7 days", "Weekend", "Week", "2 weeks"])
+        #expect(When.allCases.map(\.phrase) == ["today", "in the next 3 days", "in the next 5 days", "in the next 7 days", "this weekend", "this week", "in the next 2 weeks"])
     }
 }
 

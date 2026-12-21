@@ -95,6 +95,8 @@ background:#fff;box-shadow:0 1rem 2.5rem rgba(13,38,48,.28),0 0 0 1px rgba(13,38
 .ddi i{font-style:normal;font-size:.6875rem;font-weight:800;letter-spacing:.04em}
 .ddt{flex:1;min-width:0;display:grid;font-size:.9375rem;font-weight:700;line-height:1.2}
 .ddt small{font-size:.75rem;font-weight:500;color:var(--muted-l);margin-top:.1rem}
+.ddm.one .ddt{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;white-space:nowrap}
+.ddm.one .ddt small{margin:0}
 .ddm .tick{flex:none;width:1.1rem;height:1.1rem;fill:none;stroke:var(--sea);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
 .ddm button[aria-selected=true] .tick{opacity:1}
 @media (prefers-reduced-motion:reduce){.ddm{animation:none}}
@@ -148,7 +150,13 @@ background:none;border-radius:999px;padding:.35rem .85rem;font-size:.875rem;font
 .note a{color:var(--foam);white-space:nowrap}
 .say{font-size:clamp(1.35rem,2.2vw,1.75rem);font-weight:700;font-stretch:112%;line-height:1.2;
 margin:1.75rem 0 .4rem;text-wrap:balance}
-.saymore{margin:0;max-width:64ch}
+.saymore{margin:0;max-width:64ch;padding:0;list-style:none}
+/* the day in short lines: a mark in the colour of the verdict, a few words, the number */
+.saymore li{position:relative;padding-left:1.05em;margin:.2rem 0;line-height:1.3}
+.saymore li::before{content:"";position:absolute;left:0;top:.42em;width:.5em;height:.5em;border-radius:50%;background:currentColor;opacity:.32}
+.saymore .v-good::before{background:#1E8A5A;opacity:1} .saymore .v-fair::before{background:#6B8496;opacity:1} .saymore .v-bad::before{background:#CF3B2B;opacity:1}
+.saymore .v-best::before{background:#D4560A;opacity:1} .ski-scene .saymore .v-best::before{background:#C12E5A}
+.saymore b{margin-left:.25em;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cam{margin:1rem 0 0;border-radius:.75rem;overflow:hidden;background:var(--deep);border:1px solid var(--line)}
 .camv{aspect-ratio:16/9;background:#000;position:relative}
 .camv>*{animation:show .35s ease}
@@ -183,11 +191,14 @@ text-decoration:none;font-weight:700;font-size:.875rem}
 .whead .wtime{margin-bottom:.7rem}
 .map{position:relative;margin:0;border-radius:.75rem;overflow:hidden;height:22rem;background:#AAD3DF}
 .tiles{position:absolute;left:50%;top:50%;width:0;height:0}
-.mapin{position:absolute;inset:0}
+.mapclip{position:absolute;inset:0;overflow:hidden;border-radius:inherit}       /* the picture: what is moved under it is cut here, not by the figure */
+.mapin{position:absolute;inset:0;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* a finger going up or down scrolls the page, here as anywhere; the strokes and taps that are the map's are told apart in the script (mapTouch, mapTwice) */
 .map{touch-action:pan-y;cursor:grab}
 .map.held{cursor:grabbing}
 .map.held .mapin{transition:none}
 .tiles img{position:absolute;width:256px;height:256px}
+.tiles .was{position:absolute;left:0;top:0;transform-origin:0 0}        /* the ground of the last zoom, under the new one while that loads */
 .sketch{position:absolute;inset:0;width:100%;height:100%}
 .sketch text{font:600 12px Archivo,system-ui,sans-serif;fill:#5F7A80;text-anchor:middle}
 .arm{position:absolute;left:50%;top:50%;width:0;height:0;color:var(--ink);--w:4px;--head:14px;--tip:17px;--tail:120px;
@@ -212,9 +223,11 @@ transition:transform .65s cubic-bezier(.3,.7,.2,1),opacity .3s ease}
 .north::before{content:"";display:block;margin:0 auto .15rem;width:0;border:solid transparent;border-width:0 .26rem .42rem;border-bottom-color:var(--ink)}
 .attr{position:absolute;bottom:.25rem;right:.3rem;z-index:1;font-size:.6rem;color:var(--sea);background:rgba(255,255,255,.75);padding:0 .3rem;border-radius:3px}
 .attr a{color:inherit}
-.wavemap{position:absolute;left:-240px;top:-220px;width:calc(100% + 480px);height:calc(100% + 440px);pointer-events:none}
+.wavemap{position:absolute;left:-96px;top:-96px;width:calc(100% + 192px);height:calc(100% + 192px);pointer-events:none}
 .map{overscroll-behavior:contain}
-.map.live{touch-action:none}
+.maphint{position:absolute;left:50%;top:.6rem;z-index:3;translate:-50% 0;white-space:nowrap;pointer-events:none;background:rgba(18,48,58,.92);color:#fff;
+font-size:.78rem;font-weight:600;line-height:1;padding:.5rem .8rem;border-radius:999px;opacity:0;transition:opacity .25s ease}
+.map.hinting .maphint{opacity:1}
 .mapctl{position:absolute;left:.5rem;bottom:.5rem;z-index:2;display:flex;gap:.4rem}
 .mapctl div{display:flex;border-radius:.5rem;overflow:hidden;background:rgba(255,255,255,.96);box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .mapctl button{appearance:none;border:0;background:none;color:#12303A;font:700 .78rem/1 Archivo,system-ui,sans-serif;min-width:2rem;height:2rem;padding:0 .6rem;cursor:pointer}
@@ -222,6 +235,7 @@ transition:transform .65s cubic-bezier(.3,.7,.2,1),opacity .3s ease}
 .mapctl button[aria-pressed="true"]{background:#12303A;color:#fff}
 .mapctl button:disabled{opacity:.35;cursor:default}
 .mapctl .mz button{font-size:1.05rem;padding:0}
+@media (pointer:coarse){.mapctl button{min-width:2.75rem;height:2.75rem}.mapctl .mz button{font-size:1.2rem}}
 .map.sat{background:#1B2B33}
 .map.sat .arm{filter:drop-shadow(0 0 1.5px rgba(0,0,0,.9))}
 .map.sat .a-swell,.map.sat .north{color:#fff}
@@ -300,7 +314,8 @@ opacity:0;transform:translateX(3rem);pointer-events:none;transition:opacity .25s
 .scene.swap .say,.scene.swap .saymore{opacity:0}
 .sw{z-index:1}
 .scene{min-height:19.5rem} .scene .say{margin:0 0 .4rem;position:relative;max-width:22ch;min-height:2.4em}
-.scene .saymore{position:relative;max-width:56ch}
+.scene .saymore{position:relative;max-width:44rem;columns:17rem 2;column-gap:2.2rem}      /* side by side where the card is wide: half as high */
+.scene .saymore li{break-inside:avoid} .scene .saymore li:first-child{margin-top:0}
 .sw{position:absolute;left:0;bottom:0;width:100%;height:5.2rem;display:block}
 .sw g{transform-box:fill-box;animation:drift var(--d) linear infinite}
 .sw path{transition:d .6s ease}
@@ -662,6 +677,9 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
 @media (max-width:74rem){
  .winfo{height:15rem}
 }
+@media (max-width:22.5rem){
+ .tag .kw{display:none}      /* the narrowest phones: the word is in the first line under the map, the dot keeps its colour */
+}
 @media (max-width:36rem){
  .row{grid-template-columns:3.4rem 1fr 2.9rem;gap:.6rem;padding:0 .25rem 0 .5rem}
  .dname .lg{display:none}
@@ -723,6 +741,11 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
  .saymore{font-size:.875rem;line-height:1.45}
  .sw{height:3.4rem}
  .map{height:14.5rem}
+ /* thumb-sized buttons would cover a third of so small a map, its labels and its credit: they stand in a row under it */
+ .map{overflow:visible;margin-bottom:3.25rem}
+ .mapctl{left:0;right:0;top:calc(100% + .5rem);bottom:auto;justify-content:space-between}
+ .mapctl button{min-width:2.75rem;height:2.75rem}
+ .attr{max-width:calc(100% - .6rem);box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .whead{margin-top:1rem}
  .daybar{margin-top:0}
  .ex{display:none}
@@ -931,6 +954,7 @@ const pushWord = en => en < 2 ? 'almost no push' : en < 6 ? 'weak' : en < 15 ? '
 const wetsuit = t => t >= 23 ? 'boardshorts' : t >= 20 ? 'a shorty or 2 mm' : t >= 17 ? 'a 3/2 wetsuit' : t >= 14 ? 'a 4/3 wetsuit'
   : t >= 11 ? 'a 5/4 with boots' : 'a 5/4 or 6/5 with boots, gloves and hood';
 // the wetsuit for a set of numbers (water, air, wind, sun) as design/gear.js ranks it; the line above is only for when that file is missing
+const suitName = f => { const p = window.GEARVIEW && GEARVIEW.pick('surf', f).find(p => p.label === 'Wetsuit'); return p ? p.item.name : wetsuit(f.water); };      // the same pick by its short name, for the day card's line
 const suitFor = f => { const p = window.GEARVIEW && GEARVIEW.pick('surf', f).find(p => p.label === 'Wetsuit'); return p && p.item.say ? p.item.say : wetsuit(f.water); };
 // share of the swell that gets in, by direction: same rule as swell_reach() in surfwindows.py
 function reach(s, dir) {
@@ -1271,7 +1295,7 @@ function renderTabs() {
   const tick = '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const dd = (key, title, label, items) => `<div class="dd${ddOpen === key ? ' open' : ''}"><button type="button" class="ddb" data-dd="${key}" aria-haspopup="listbox" aria-expanded="${ddOpen === key}">`
     + `<span class="ddv"><small>${title}</small><b>${label}</b></span>`
-    + `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm" role="listbox"${ddOpen === key ? '' : ' hidden'}>${items}</div></div>`;
+    + `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm${key === 'when' ? ' one' : ''}" role="listbox"${ddOpen === key ? '' : ' hidden'}>${items}</div></div>`;
   el('tabs').innerHTML = '<div class="ddbar">' + dd('where', 'Best at', q ? 'Matching ' + V().many : esc(here[1]), tabs.map(t => `<button type="button" role="option" data-tab="${t[0]}" aria-selected="${!q && state.tab === t[0]}">`
       + `<span class="ddi">${t[0] === 'my' ? STAR : `<i>${esc(t[0])}</i>`}</span><span class="ddt">${esc(t[1])}<small>${t[2]} ${t[2] === 1 ? V().one : V().many}</small></span>${tick}</button>`).join(''))
     + dd('when', 'When', now[2], WHENS.map(w => `<button type="button" role="option" data-when="${w[0]}" aria-selected="${when === w[0]}">`
@@ -1284,6 +1308,10 @@ function toggleDd(key) {
   renderTabs();
   const on = el('tabs').querySelector('.dd.open [aria-selected=true]') || el('tabs').querySelector('.dd.open [role=option]');
   if (on) on.focus(); else if (key) { const b = el('tabs').querySelector(`[data-dd="${key}"]`); if (b) b.focus(); }
+  // seven stretches are one line each (.ddm.one) so the menu fits a small phone; where a menu still ends below
+  // the screen (a long list of countries), the page follows it down. Not beside the forecast: that column stays put.
+  const menu = el('tabs').querySelector('.dd.open .ddm'), over = menu ? menu.getBoundingClientRect().bottom + 8 - window.innerHeight : 0;
+  if (over > 0 && !desktop.matches) window.scrollBy({top: over, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
 }
 function setWhen(v) {
   when = v;
@@ -1294,12 +1322,19 @@ function setWhen(v) {
 }
 /* ---------- "Best at <these spots> <in this stretch of time>": the two pickers above the list */
 const WHEN_KEY = 'surf-when';
-const WHENS = [['today', 'today', 'Today'], ['weekend', 'this weekend', 'This weekend'], ['all', 'in the next 2 weeks', 'Next 2 weeks']];
+const WHENS = [['today', 'today', 'Today'], ['3days', 'in the next 3 days', 'Next 3 days'], ['5days', 'in the next 5 days', 'Next 5 days'],
+  ['7days', 'in the next 7 days', 'Next 7 days'], ['weekend', 'this weekend', 'This weekend'], ['week', 'this week', 'This week'],
+  ['all', 'in the next 2 weeks', 'Next 2 weeks']];
 let when = 'all', ddOpen = null;
 try { const v = localStorage.getItem(WHEN_KEY); if (WHENS.some(w => w[0] === v)) when = v; } catch (e) { /* private mode: the whole forecast */ }
 function whenDays(s, which) {          // the days of the spot's own calendar that the chosen stretch covers
   const days = getDays(s), i = days.findIndex(d => d.key === dayKeys(s.tz).today), ahead = days.slice(Math.max(i, 0));
   if (which === 'today') return ahead.slice(0, 1);
+  if (/^[357]days$/.test(which)) return ahead.slice(0, +which[0]);      // today and the days after it: 3, 5 or 7 in all
+  if (which === 'week') {                                   // today to the coming Sunday; on a Sunday that day alone
+    const j = ahead.findIndex(d => parts(d.ms, s.tz).wd === 'Sun');
+    return j < 0 ? ahead : ahead.slice(0, j + 1);
+  }
   if (which === 'weekend') {
     const j = ahead.findIndex(d => /^S(at|un)/.test(parts(d.ms, s.tz).wd));
     return j < 0 ? [] : ahead.slice(j, j + (parts(ahead[j].ms, s.tz).wd === 'Sat' ? 2 : 1));
@@ -1419,6 +1454,33 @@ function skyOfDay(hrs) {
   const base = cloud < 0.3 ? 'sunny' : cloud < 0.7 ? 'partly cloudy' : 'cloudy';
   return wet ? base + ' with a few showers' : base;
 }
+// One short line of the day card: a mark in the colour of its verdict ('good', 'fair', 'bad', 'best' for a score
+// of 8 or more, 'plain' for a fact that is not judged), a few words, and the number at the end.
+const dayLine = (v, text, num) => ({v, text, num: num || ''});
+const linesHTML = say => say.lines.map(l => `<li class="v-${l.v}"><span>${esc(l.text)}</span>${l.num ? ` <b>${esc(l.num)}</b>` : ''}</li>`).join('');
+// Lightning caps an hour's score (rules.thunder), so the day says when: the hours with a thunderstorm among the ones that count.
+function stormLine(hrs, tz, was, words) {
+  const codes = (D.rules || {}).thunder, storm = codes ? hrs.filter(h => codes.includes(h.wc)) : [];
+  if (!storm.length) return null;
+  return dayLine('bad', was ? 'Thunderstorm' : words, `${hhmm(storm[0].ms, tz)}–${hhmm(storm[storm.length - 1].e, tz)}`);
+}
+// The tide while you would be out, at a spot that names the tide it works at: the score counts it (scoreHour), so the
+// card says how it stands. Judged like the score, on the level the bot sent (`tl`, `tf`), around the best of those hours.
+const TIDE_BEST = {low: 'best at low tide', 'low-mid': 'best from low to mid', mid: 'best at mid tide', 'mid-high': 'best from mid to high', high: 'best at high tide'};
+function tideLine(s, out) {
+  const T = (D.rules || {}).tide, band = T && T.bands[s.tide_pref];
+  if (!band) return null;
+  const top = out.indexOf(maxBy(out, h => h.score));
+  const near = (out.length > 3 ? out.slice(Math.max(0, top - 1), top + 2) : out).filter(h => h.tl != null && (h.tf === 'r' || h.tf === 'f'));      // a level counts with the way the water runs
+  if (!near.length) return null;
+  const level = median(near.map(h => h.tl)), up = near.filter(h => h.tf === 'r').length, down = near.filter(h => h.tf === 'f').length;
+  const flow = up > down ? 'rising' : down > up ? 'falling' : '';
+  const state = (level < 0.33 ? 'Low tide' : level > 0.67 ? 'High tide' : 'Mid tide') + (flow ? ' ' + flow : '');
+  const away = Math.max(band[0] - level, level - band[1]);
+  if (away > 0) return dayLine(away >= T.fade ? 'bad' : 'fair', `${state}; ${TIDE_BEST[s.tide_pref]}`);
+  if (s.tide_flow && flow !== s.tide_flow) return dayLine('fair', `${state}; best when ${s.tide_flow}`);
+  return dayLine('good', `${state}, as this spot likes it`);
+}
 function daySummary(s, d) {
   if (s.ski) return skiDaySummary(s, d);
   const tz = s.tz, L = limits(s), dk = dayKeys(tz);
@@ -1438,24 +1500,24 @@ function daySummary(s, d) {
   const most = f => hrs.filter(f).length > hrs.length / 2;
   const win = s.wins.find(w => d.dl.some(h => h.ms >= w.s && h.ms < w.e));
 
-  let tail, word, why;   // "… and flat" / "flat" / the reason in one sentence
+  let tail, word;   // "… and flat" / "flat"
   if (best.score >= 8) { tail = 'with very good surf'; word = 'very good'; }
   else if (best.score >= 6.5) { tail = 'with good surf'; word = 'good'; }
   else if (best.score >= MIN && got < P.best[0] * 0.5) { tail = 'with mild, small surf'; word = 'mild'; }
   else if (best.score >= MIN) { tail = 'with surfable waves'; word = 'surfable'; }
-  else if (wh < L.flat) { tail = 'and flat'; word = 'flat'; why = 'Too small to surf.'; }
-  else if (!s.rt && most(h => angDiff(h.wd, s.from) > 100)) { tail = 'and flat'; word = 'flat'; why = 'The waves are moving away from this beach, so nothing arrives.'; }
-  else if (got < P.flat && open < 0.6) { tail = 'and nearly flat'; word = 'nearly flat'; why = 'There are waves out at sea, but they pass this beach by.'; }
-  else if (got < P.flat) { tail = 'and nearly flat'; word = 'nearly flat'; why = 'The waves out at sea are small and too close together to break properly here.'; }
-  else if (P.too_big && got >= P.too_big) { tail = 'and too big'; word = 'too big'; why = 'Too big and out of control.'; }
-  else if (kind === 'onshore' && ws >= 18) { tail = 'and blown out'; word = 'blown out'; why = 'Strong wind from the sea is wrecking the waves.'; }
-  else if (kind === 'onshore' && ws >= 10) { tail = 'and choppy'; word = 'choppy'; why = 'Wind from the sea makes it bumpy.'; }
-  else if (wt < L.chop) { tail = 'with weak wind chop'; word = 'weak'; why = 'The waves are too close together to have any push.'; }
-  else if (kind === 'cross' && ws >= 14) { tail = 'and messy'; word = 'messy'; why = 'Strong wind along the beach is tearing the waves up.'; }
-  else if (s.blocked && most(h => inArc(h.wd, s.blocked))) { tail = 'and mostly blocked'; word = 'blocked'; why = 'The swell comes from a direction this beach is sheltered from.'; }
-  else if (got < P.best[0] * 0.5) { tail = 'with mild, small surf'; word = 'mild'; why = 'Enough for a longboard or a first lesson, not more.'; }
-  else if (got < P.best[0]) { tail = 'with small waves'; word = 'small'; why = 'Small, and not quite worth the trip.'; }
-  else { tail = 'with so-so waves'; word = 'so-so'; why = 'The waves and the wind do not line up.'; }
+  else if (wh < L.flat) { tail = 'and flat'; word = 'flat'; }
+  else if (!s.rt && most(h => angDiff(h.wd, s.from) > 100)) { tail = 'and flat'; word = 'flat'; }
+  else if (got < P.flat && open < 0.6) { tail = 'and nearly flat'; word = 'nearly flat'; }
+  else if (got < P.flat) { tail = 'and nearly flat'; word = 'nearly flat'; }
+  else if (P.too_big && got >= P.too_big) { tail = 'and too big'; word = 'too big'; }
+  else if (kind === 'onshore' && ws >= 18) { tail = 'and blown out'; word = 'blown out'; }
+  else if (kind === 'onshore' && ws >= 10) { tail = 'and choppy'; word = 'choppy'; }
+  else if (wt < L.chop) { tail = 'with weak wind chop'; word = 'weak'; }
+  else if (kind === 'cross' && ws >= 14) { tail = 'and messy'; word = 'messy'; }
+  else if (s.blocked && most(h => inArc(h.wd, s.blocked))) { tail = 'and mostly blocked'; word = 'blocked'; }
+  else if (got < P.best[0] * 0.5) { tail = 'with mild, small surf'; word = 'mild'; }
+  else if (got < P.best[0]) { tail = 'with small waves'; word = 'small'; }
+  else { tail = 'with so-so waves'; word = 'so-so'; }
 
   const sky = skyOfDay(d.dl);
   const gone = !isToday && d.all[d.all.length - 1].ms < NOW;       // a day behind us: say what it was like
@@ -1463,28 +1525,10 @@ function daySummary(s, d) {
     : d.key === dk.tomorrow ? 'Tomorrow looks' : FL[tz].format(d.ms) + ' looks';
   const head = sky ? `${subject} ${sky}${sky.includes(' with ') ? ',' : ''} ${tail}.` : `${subject} ${word}.`;
 
-  // the words under it: what to do first, then the waves, the wind and what to wear, with the numbers in brackets
-  let verdict;
-  if (win && gone) verdict = `The good hours were ${hhmm(win.s, tz)} to ${hhmm(win.e, tz)} (${fmt(win.best)}/10).`;
-  else if (gone) verdict = (best.score >= MIN ? '' : why + ' ') + `The best hour was around ${hhmm(best.ms, tz)} (${fmt(best.score)}/10).`;
-  else if (win) verdict = `Go between ${hhmm(win.s, tz)} and ${hhmm(win.e, tz)}, that is when it is best (${fmt(win.best)}/10).`;
-  else if (best.score >= MIN) verdict = `Rideable around ${hhmm(best.ms, tz)} (${fmt(best.score)}/10), but only for a short while.`;
-  else verdict = why + (best.score >= 3 ? ` Your best chance is around ${hhmm(best.ms, tz)} (${fmt(best.score)}/10).` : '');
-  const high = m => m < 0.3 ? 'about ankle high' : m < 0.6 ? 'about knee high' : m < 1 ? 'about waist high' : m < 1.4 ? 'about chest high' : m < 1.9 ? 'about head high' : m < 2.8 ? 'overhead' : 'well overhead';
-  const gap = wt < L.chop ? `close together and weak (every ${Math.round(wt)} s)` : wt < P.swell_t ? `with a fair gap between them (${Math.round(wt)} s)`
-    : `far apart and powerful (every ${Math.round(wt)} s)`;
-  const waves = got < P.flat && wh >= P.flat
-    ? (open < 0.6 ? `Hardly anything reaches the beach, though it is ${m1(wh)} m out at sea.`
-      : `Hardly anything breaks at the beach: it is ${m1(wh)} m out at sea, but only ${Math.round(wt)} s apart.`)
-    : `Waves ${high(got * scale)} ${Math.abs(got - wh) > 0.2 * wh ? `at the beach (${m1(wh)} m out at sea)` : `(${m1(wh)} m)`}${word === 'weak' ? '' : ', ' + gap}.`;   // 'weak' already said why
-  const wind = ws < 5 ? 'Hardly any wind, so the water is smooth.'
-    : kind === 'offshore' ? `Wind from the land (${ws} kn): the good kind, it keeps the waves clean${ws > 20 ? ', but this strong it is hard work' : ''}.`
-    : kind === 'cross' ? `Wind along the beach (${ws} kn)${ws < 8 ? ', too light to matter' : ws < 14 ? ', a little bumpy' : ', which roughs the waves up'}.`
-    : `Wind from the sea (${ws} kn)${ws < 6 ? ', too light to hurt' : ws < 12 ? ', which makes the waves bumpy' : ', which makes a mess of the waves'}.`;
-  const temps = d.dl.map(h => h.tc).filter(t => t != null), seas = d.all.map(h => h.sst).filter(v => v != null);
-  const air = temps.length ? Math.max.apply(null, temps) : null, sea = seas.length ? Math.round(median(seas)) : null;
   // What to take is judged on the hours you would be out: the day's window, else the best hour and the ones beside it.
   // The wind is split into what blows from the sea, along the beach and from the land (design/gear.js ranks on these).
+  const temps = d.dl.map(h => h.tc).filter(t => t != null), seas = d.all.map(h => h.sst).filter(v => v != null);
+  const air = temps.length ? Math.max.apply(null, temps) : null, sea = seas.length ? Math.round(median(seas)) : null;
   const at = hrs.indexOf(best), inWin = win ? hrs.filter(h => h.ms >= win.s && h.ms < win.e) : [];
   const out = inWin.length ? inWin : hrs.slice(Math.max(0, at - 1), at + 2), mid = f => median(out.map(f));
   const airs = out.map(h => h.tc).filter(t => t != null);
@@ -1495,10 +1539,37 @@ function daySummary(s, d) {
             offshore: median(wp.map(w => w.offshore)), water: sea, air: airs.length ? median(airs) : air, sun: /sunny/.test(sky || '') ? 1 : /partly/.test(sky || '') ? 0.5 : 0};
   }
   const gearWhen = inWin.length ? `${hhmm(win.s, tz)} to ${hhmm(win.e, tz)}` : `around ${hhmm(best.ms, tz)}`;
-  const wear = sea == null ? (air == null ? '' : `Air up to ${air} °C.`)
-    : (air == null ? '' : `Air up to ${air} °C, `) + `${air == null ? 'W' : 'w'}ater ${sea} °C` + (gone ? '.' : `: wear ${suitFor(gear || {water: sea, air})}.`);
-  const more = [verdict, waves, wind, wear].filter(Boolean).join(' ');
-  return {head, more, scene: {got, flat: P.flat, wt, sky, chop: kind === 'onshore' && ws >= 10 ? (ws >= 18 ? 2 : 1) : 0},
+
+  // The lines under the headline, one finding each and the one to decide on first: when to go, then the waves,
+  // the wind, the tide where the spot has one it works at, and what to wear. The reasons behind them are in the
+  // notes beside the map and in the hours below.
+  const was = gone || done, lines = [], clock = hhmm(best.ms, tz), ten = x => fmt(x) + '/10';
+  if (win) lines.push(dayLine(win.best >= 8 ? 'best' : 'good', `${was ? 'Good hours were' : 'Go'} ${hhmm(win.s, tz)}–${hhmm(win.e, tz)}`, ten(win.best)));
+  else lines.push(dayLine(best.score >= MIN ? 'good' : best.score >= 3 ? 'fair' : 'bad',
+    was ? `Best was around ${clock}` : best.score >= MIN ? `A short chance around ${clock}` : `Best around ${clock}`, ten(best.score)));
+  const storm = stormLine(hrs, tz, was, 'Thunder, better ashore');
+  if (storm) lines.push(storm);
+  const size = got * scale;
+  const high = size < 0.3 ? 'Ankle high' : size < 0.6 ? 'Knee high' : size < 1 ? 'Waist high' : size < 1.4 ? 'Chest high' : size < 1.9 ? 'Head high' : size < 2.8 ? 'Overhead' : 'Well overhead';
+  if (got < P.flat && wh >= P.flat) lines.push(dayLine('bad', open < 0.6 ? 'Little gets in' : 'Little breaks here', `${m1(wh)} m at sea`));
+  else if (got < P.flat) lines.push(dayLine('bad', 'Flat at the beach', `${m1(got)} m`));
+  else if (P.too_big && got >= P.too_big) lines.push(dayLine('bad', 'Well overhead, too big here', `${m1(got)} m`));
+  else if (s.blocked && most(h => inArc(h.wd, s.blocked))) lines.push(dayLine('bad', `${high}, from the sheltered side`, `${m1(got)} m`));
+  else lines.push(dayLine(got >= P.best[0] && got <= P.best[1] ? 'good' : 'fair', `${high} at the beach`, `${m1(got)} m`));
+  const secs = `${Math.round(wt)} s`, swell = P.swell_t + 2;      // two seconds on: the last step of the period table on both coasts
+  lines.push(wt < L.chop ? dayLine('bad', 'Short period, little push', secs) : wt < P.swell_t ? dayLine('fair', 'Fair gap between waves', secs)
+    : wt < swell ? dayLine('good', 'Good gap between waves', secs) : dayLine('good', 'Long, powerful swell', secs));
+  const kn = `${ws} kn`;
+  lines.push(ws < 5 || kind === 'glassy' ? dayLine('good', 'Hardly any wind, smooth water', kn)
+    : kind === 'offshore' ? (ws > 20 ? dayLine('fair', 'Strong wind from the land', kn) : dayLine('good', 'Wind from the land, clean', kn))
+    : kind === 'cross' ? (ws < 8 ? dayLine('good', 'Light wind along the beach', kn) : ws < 14 ? dayLine('fair', 'Wind along the beach, bumpy', kn) : dayLine('bad', 'Strong wind along the beach', kn))
+    : ws < 6 ? dayLine('good', 'Light wind from the sea', kn) : ws < 12 ? dayLine('fair', 'Wind from the sea, bumpy', kn)
+    : ws < 18 ? dayLine('bad', 'Wind from the sea, choppy', kn) : dayLine('bad', 'Strong wind from the sea, messy', kn));
+  const tide = tideLine(s, out);
+  if (tide) lines.push(tide);
+  if (sea != null) lines.push(dayLine('plain', was ? 'Water' : `Water: ${suitName(gear || {water: sea, air})}`, `${sea} °C`));
+  else if (air != null) lines.push(dayLine('plain', 'Air at its warmest', `${air} °C`));
+  return {head, lines, scene: {got, flat: P.flat, wt, sky, chop: kind === 'onshore' && ws >= 10 ? (ws >= 18 ? 2 : 1) : 0},
           gear, gearWhen, gearPoor: best.score < MIN};
 }
 // the day as a little seascape: wave size, spacing and chop follow the forecast, the sky follows the weather
@@ -1566,7 +1637,7 @@ function sceneHTML0(say) {
   const sc = sceneParts(say);
   return `<div class="${sc.cls}"><span class="sk s-sun"></span><span class="sk s-cloud"></span><span class="sk s-rain"></span>`
     + '<span class="sun">' + SUN + '</span><span class="clouds"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></span><span class="rain">' + RAIN + '</span>'
-    + `<p class="say">${esc(say.head)}</p><p class="saymore">${esc(say.more)}</p>` + gearBits(say)
+    + `<p class="say">${esc(say.head)}</p><ul class="saymore">${linesHTML(say)}</ul>` + gearBits(say)
     + `<svg class="sw" viewBox="0 0 ${sc.W} 120" preserveAspectRatio="none" aria-hidden="true">`
     + sc.layers.map(l => `<g style="--d:${l[1]}s"><path d="${l[0]}" fill="${l[2]}"/></g>`).join('') + '</svg></div>';
 }
@@ -1578,7 +1649,7 @@ function morphScene(scene, say, key) {      // the day card stays and eases into
   clearTimeout(scene.timer);
   scene.timer = setTimeout(() => {                     // the words fade out, change, fade back in
     scene.querySelector('.say').textContent = say.head;
-    scene.querySelector('.saymore').textContent = say.more;
+    scene.querySelector('.saymore').innerHTML = linesHTML(say);
     const gp = scene.querySelector('.gearp');
     if (gp) gp.innerHTML = gearHTML(say);
     scene.classList.remove('swap');
@@ -2125,17 +2196,17 @@ function fitName(h) {               // a long name gets smaller letters instead 
   for (let f = full; h.scrollWidth > h.clientWidth && f > full * 0.6; f -= 1) h.style.fontSize = f + 'px';
 }
 let sceneTall = 0, sceneAt = 0;
-function fitScene() {              // the day card keeps one height for every day of this spot: as tall as its longest text needs
+function fitScene() {              // the day card keeps one height for every day of this spot: as tall as the day with the most lines needs
   const s = cur(), scene = document.querySelector('.scene');
   if (!scene) return;
-  const a = scene.querySelector('.say'), b = scene.querySelector('.saymore'), keep = [a.textContent, b.textContent];
+  const a = scene.querySelector('.say'), b = scene.querySelector('.saymore'), keep = [a.textContent, b.innerHTML];
   if (sceneAt !== window.innerWidth) { sceneAt = window.innerWidth; sceneTall = 0; }
   let top = sceneTall;
-  scene.style.minHeight = '';
-  getDays(s).forEach(d => { const say = daySummary(s, d); a.textContent = say.head; b.textContent = say.more; top = Math.max(top, scene.offsetHeight); });
+  scene.style.removeProperty('min-height');
+  getDays(s).forEach(d => { const say = daySummary(s, d); a.textContent = say.head; b.innerHTML = linesHTML(say); top = Math.max(top, scene.offsetHeight); });
   a.textContent = keep[0];
-  b.textContent = keep[1];
-  scene.style.minHeight = (sceneTall = top) + 'px';
+  b.innerHTML = keep[1];
+  scene.style.setProperty('min-height', (sceneTall = top) + 'px', 'important');      // over the phone layout's own floor, which is !important
 }
 // reading the charts: a line follows the pointer, a small card shows that hour
 function hourAt(e, box) {
@@ -2249,22 +2320,34 @@ function setMap(change, mx = 0, my = 0) {       // a button, the wheel or two fi
   const s = cur(), map = document.querySelector('.map');
   if (!map || location.protocol === 'file:') return;
   const was = mapZ(s);
+  map.used = performance.now();
   if (change.look) mapSet.look = change.look;
   if (change.z) mapSet[mapSide(s)] = was + change.z;
   const z = mapZ(s);
   if (change.z && z === was) return;
   try { localStorage.setItem(MAP_KEY, JSON.stringify(mapSet)); } catch (err) { /* not fatal */ }
-  const again = document.activeElement && map.contains(document.activeElement) && document.activeElement.dataset;
-  map.querySelectorAll('.tiles img,.mapctl,.attr').forEach(n => n.remove());
-  map.insertAdjacentHTML('beforeend', mapCtlHTML(s));
-  map.classList.toggle('sat', mapLook(s) === 'sat');
-  if (again) {                      // the pressed button is a new element: the keyboard stays on it
-    const b = map.querySelector(again.mapz ? `[data-mapz="${again.mapz}"]` : `[data-maplook="${again.maplook}"]`);
-    if (b && !b.disabled) b.focus({preventScroll: true});
+  // The ground that was there stays under the new one, at its new size, until that has loaded: a map that goes blank at
+  // every step is hard to follow with two fingers. (A step taken before the last one has loaded keeps the older ground.)
+  const box = map.querySelector('.tiles'), now = box ? [...box.children].filter(n => n.tagName === 'IMG') : [], grow = Math.pow(2, z - was);
+  let under = box && box.querySelector('.was');
+  if (under && !now.every(im => im.complete && im.naturalWidth)) now.forEach(im => im.remove());
+  else if (box) {
+    if (under) under.remove();
+    under = document.createElement('div');
+    under.className = 'was';
+    under.grown = 1;
+    under.append(...now);
+    box.prepend(under);
   }
+  if (under) { under.grown *= grow; under.style.transform = `scale(${under.grown})`; clearTimeout(under.over); under.over = setTimeout(() => under.remove(), 6000); }
+  // the buttons stay the elements they are (a finger or the keyboard may be on one): only what they say changes
+  const [lo, , hi] = MAP_Z[mapSide(s)], credit = map.querySelector('.attr');
+  map.querySelectorAll('[data-mapz]').forEach(b => { b.disabled = +b.dataset.mapz < 0 ? z <= lo : z >= hi; });
+  map.querySelectorAll('[data-maplook]').forEach(b => b.setAttribute('aria-pressed', b.dataset.maplook === mapLook(s)));
+  if (credit) credit.innerHTML = GROUNDS[mapLook(s)].attr;
+  map.classList.toggle('sat', mapLook(s) === 'sat');
   // the point under the pointer (or the middle of the map) stays where it is
-  const f = Math.pow(2, z - was);
-  panMap(map, mx - (mx - (map.panX || 0)) * f, my - (my - (map.panY || 0)) * f, true);
+  panMap(map, mx - (mx - (map.panX || 0)) * grow, my - (my - (map.panY || 0)) * grow, true);
 }
 /* ---- the wave map: how the swell of the hour bends and wraps on its way in ----
    docs/sea/<spot>.json (tools/coast.py) is a grid of sea, land and walls around the spot. On it the page works out
@@ -2274,29 +2357,70 @@ function setMap(change, mx = 0, my = 0) {       // a button, the wheel or two fi
    - how much of the height gets where: the share of the swell's directions with a clear line to the open sea
      (Goda's angular spreading method; a wind sea comes from a wide fan of directions, a far swell from a narrow one).
    There is no chart of the sea floor fine enough for every coast, so the depth is that of a sandy beach in balance
-   (Dean: 0.1 x^(2/3) metres at x metres from the land), no deeper than 20 m. */
+   (Dean: 0.1 x^(2/3) metres at x metres from the land), no deeper than 20 m.
+   What is drawn are streaks that travel along the rays: the paths the swell takes to the shore, up the arrival time
+   (seaRays). Each is a white wedge with a long soft tail; there are fewer and fainter ones where less of the swell
+   arrives, and none in a lee.
+   A phone is several times slower than the computer this was written on, and done in one go the solving held the
+   page still for half a second and more there. So the sums are jobs that work a few milliseconds at a time (seaRun),
+   and a drawing that only moved keeps the rays it had. */
 const SEA_KS = 4, SEA_KW = 120, SEA_KH = 64, SEA_INF = 1e30;      // heights: every fourth cell, on the middle of the grid
-const seaFields = new Map();                                      // spot id -> a promise of its field, or of null
+const SEA_SLICE = 12, SEA_STEP = 4;                               // milliseconds of work at a time; the canvas lies on the map to this many pixels
+const seaFields = new Map();                                      // spot id -> a promise of its file, or of null
 let seaWant = null, seaNow = null, seaTimer = 0, seaLoop = 0;
+// The streaks: rays this many pixels apart across the swell (S) and one streak per `area` square pixels of open water, its
+// tail `tau` pixels long over deep water, from w0 to w1 pixels wide; a ray is drawn from a share of the swell's height of
+// cut[0] on and in full from cut[1], so a sheltered sea reads quiet; M pixels beyond the map the rays are seeded.
+const SEA_RAY = {S: 5, area: 333, tau: 38, w0: 0.5, w1: 2.3, cut: [0.3, 0.8], M: 40};
+// #swell=300,9,1.3 puts one swell (from 300 degrees, 9 s, 1.3 m) on the map at every hour, and the figure then says how
+// much a frame draws (data-sea: streaks in view / short segments / rays): for screenshots and for counting
+const SEA_ASK = hash.swell ? hash.swell.split(',').map(Number) : null;
+const seaSeen = window.IntersectionObserver ? new IntersectionObserver(all => {       // the streaks only run while their map is in sight
+  all.forEach(e => { e.target.seen = e.isIntersecting; });
+  if (seaNow && seaNow.map.seen && !seaLoop) seaLoop = requestAnimationFrame(seaFrame);
+}) : null;
 function seaField(s) {
   if (!seaFields.has(s.id)) {
     if (seaFields.size > 3) seaFields.delete(seaFields.keys().next().value);
-    seaFields.set(s.id, fetch(`sea/${s.id}.json`).then(r => r.ok ? r.json() : null).then(j => j && seaUnpack(j, s)).catch(() => null));
+    seaFields.set(s.id, fetch(`sea/${s.id}.json`).then(r => r.ok ? r.json() : null).catch(() => null));
   }
   return seaFields.get(s.id);
 }
-function seaUnpack(j, s) {
+function seaRun(job, want) {             // a job is worked on a slice at a time, with a breath between, for as long as it is what the map wants
+  const turn = () => {
+    if (seaWant !== want) return;
+    // while a finger moves the map: half a slice, once a frame, so the map keeps up with the finger. (Once a frame always
+    // was too little on a slow phone, whose frames are long: the waves of a newly opened spot came after three seconds.)
+    const held = want.map.classList.contains('held'), until = performance.now() + (held ? SEA_SLICE / 2 : SEA_SLICE);
+    while (performance.now() < until) { const step = job.next(); if (step.done) return; if (step.value) break; }      // (a job that yields true wants its next piece in a slice of its own)
+    if (held || document.hidden) requestAnimationFrame(() => setTimeout(turn, 0)); else setTimeout(turn, 4);
+  };
+  turn();
+}
+function* seaJob(j, s, want) {           // the field of a spot once, the swell of an hour once per direction and period, then its rays for what the map shows
+  const F = j.F || (j.F = yield* seaUnpack(j, s)), name = want.dir + '|' + want.per;
+  if (!F.sols.has(name)) {
+    const sol = yield* seaSolve(F, want.dir, want.per);
+    if (F.sols.size > 11) F.sols.delete(F.sols.keys().next().value);
+    F.sols.set(name, sol);
+  }
+  yield* seaRays(F, F.sols.get(name), want);
+}
+function* seaUnpack(j, s) {
   const w = j.w, h = j.h, mask = new Uint8Array(w * h), cm = j.cell * 156543.03392 * Math.cos(s.lat * Math.PI / 180) / Math.pow(2, j.z);
   let at = 0;
   for (const m of j.runs.matchAll(/([.#=])([0-9a-z]+)/g)) { const n = parseInt(m[2], 36); if (m[1] !== '.') mask.fill(m[1] === '#' ? 1 : 2, at, at + n); at += n; }
+  yield;
   // metres to the nearest land (a wall has deep water beside it): two passes, 1 for a step and 1.414 for a diagonal one
   const dist = new Float32Array(w * h).fill(SEA_INF);
   for (let i = 0; i < mask.length; i++) if (mask[i] === 1) dist[i] = 0;
   const relax = (i, x, y, dx, dy, step) => { const nx = x + dx, ny = y + dy; if (nx >= 0 && nx < w && ny >= 0 && ny < h) { const v = dist[ny * w + nx] + step; if (v < dist[i]) dist[i] = v; } };
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; relax(i, x, y, -1, 0, 1); relax(i, x, y, 0, -1, 1); relax(i, x, y, -1, -1, 1.414); relax(i, x, y, 1, -1, 1.414); }
-  for (let y = h - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--) { const i = y * w + x; relax(i, x, y, 1, 0, 1); relax(i, x, y, 0, 1, 1); relax(i, x, y, 1, 1, 1.414); relax(i, x, y, -1, 1, 1.414); }
-  const depth = new Float32Array(w * h);
-  for (let i = 0; i < depth.length; i++) depth[i] = Math.min(20, 0.1 * Math.pow(dist[i] * cm, 2 / 3)) + 0.3;
+  const down = y => { for (let x = 0; x < w; x++) { const i = y * w + x; relax(i, x, y, -1, 0, 1); relax(i, x, y, 0, -1, 1); relax(i, x, y, -1, -1, 1.414); relax(i, x, y, 1, -1, 1.414); } };
+  const up = y => { for (let x = w - 1; x >= 0; x--) { const i = y * w + x; relax(i, x, y, 1, 0, 1); relax(i, x, y, 0, 1, 1); relax(i, x, y, 1, 1, 1.414); relax(i, x, y, -1, 1, 1.414); } };
+  for (let y = 0; y < h; y++) { down(y); if (y % 32 === 31) yield; }
+  for (let y = h - 1; y >= 0; y--) { up(y); if (y % 32 === 0) yield; }
+  const depth = new Float32Array(w * h), deep = y => { for (let i = y * w; i < y * w + w; i++) depth[i] = Math.min(20, 0.1 * Math.pow(dist[i] * cm, 2 / 3)) + 0.3; };
+  for (let y = 0; y < h; y++) { deep(y); if (y % 32 === 31) yield; }
   // the coast and the walls as they are drawn on the map (in cells): the sea's edge is cut along them, not along the grid
   const seg = [], prev = [], next = [];
   for (const line of j.shore || []) {
@@ -2304,23 +2428,26 @@ function seaUnpack(j, s) {
     for (let i = 0; i < n; i++) { seg.push(line[2 * i], line[2 * i + 1], line[2 * i + 2], line[2 * i + 3]); prev.push(i ? first + i - 1 : ring ? first + n - 1 : -1); next.push(i < n - 1 ? first + i + 1 : ring ? first : -1); }
   }
   const moles = (j.walls || []).filter(l => l.length > 6 && l[0] === l[l.length - 2] && l[1] === l[l.length - 1]);
-  return {w, h, z: j.z, cell: j.cell, cm, mask, depth, seg, prev, next, moles, edges: new Map(), sols: new Map()};
+  return {w, h, z: j.z, cell: j.cell, cm, mask, depth, seg, prev, next, moles, sols: new Map()};
 }
-function seaSolve(F, dir, per) {
+function* seaSolve(F, dir, per) {
   const {w, h, mask, depth, cm} = F, L0 = 9.81 * per * per / (2 * Math.PI), cost = new Float32Array(w * h), speed = new Float32Array(w * h);
   let cmax = 0;
-  for (let i = 0; i < depth.length; i++) {
-    if (mask[i]) continue;
-    speed[i] = L0 * Math.pow(Math.tanh(Math.pow(2 * Math.PI * depth[i] / L0, 0.75)), 2 / 3) / per;     // Fenton and McKee's wavelength, over the period
-    cost[i] = cm / speed[i];
-    if (speed[i] > cmax) cmax = speed[i];
-  }
+  const speeds = y => {
+    for (let i = y * w; i < y * w + w; i++) {
+      if (mask[i]) continue;
+      speed[i] = L0 * Math.pow(Math.tanh(Math.pow(2 * Math.PI * depth[i] / L0, 0.75)), 2 / 3) / per;     // Fenton and McKee's wavelength, over the period
+      cost[i] = cm / speed[i];
+      if (speed[i] > cmax) cmax = speed[i];
+    }
+  };
+  for (let y = 0; y < h; y++) { speeds(y); if (y % 32 === 31) yield; }
   // the swell comes in as straight crests over the deep water at the edges it enters by
   const a = dir * Math.PI / 180, px = -Math.sin(a), py = Math.cos(a), T = new Float32Array(w * h).fill(SEA_INF), fixed = new Uint8Array(w * h);
   const enter = (x, y) => { const i = y * w + x; if (!mask[i] && speed[i] >= 0.97 * cmax) { T[i] = (x * px + y * py) * cm / cmax; fixed[i] = 1; } };
   for (let y = 0; y < h; y++) { if (px > 0.05) enter(0, y); if (px < -0.05) enter(w - 1, y); }
   for (let x = 0; x < w; x++) { if (py > 0.05) enter(x, 0); if (py < -0.05) enter(x, h - 1); }
-  const sweep = (xa, xb, dx, ya, yb, dy) => {
+  const rows = (xa, xb, dx, ya, yb, dy) => {
     let moved = 0;
     for (let y = ya; y !== yb; y += dy) for (let x = xa; x !== xb; x += dx) {
       const i = y * w + x;
@@ -2333,23 +2460,32 @@ function seaSolve(F, dir, per) {
     }
     return moved;
   };
+  const sweep = function* (xa, xb, dx, dy) {       // one pass over the grid, in its own order, with a breath every 32 rows
+    let moved = 0;
+    for (let y = dy > 0 ? 0 : h - 1; y >= 0 && y < h; y += 32 * dy) { moved = Math.max(moved, rows(xa, xb, dx, y, Math.max(-1, Math.min(h, y + 32 * dy)), dy)); yield; }
+    return moved;
+  };
   for (let round = 0; round < 24; round++) {
-    if (Math.max(sweep(0, w, 1, 0, h, 1), sweep(w - 1, -1, -1, 0, h, 1), sweep(w - 1, -1, -1, h - 1, -1, -1), sweep(0, w, 1, h - 1, -1, -1)) < 0.05) break;
+    const moved = Math.max(yield* sweep(0, w, 1, 1), yield* sweep(w - 1, -1, -1, 1), yield* sweep(w - 1, -1, -1, -1), yield* sweep(0, w, 1, -1));
+    if (moved < 0.05) break;
   }
   // heights: which of the directions the swell comes from are open, weighted by how much of it comes from each
   const spread = per < 7.5 ? 10 : per < 10.5 ? 25 : 75, rays = [], E = new Float32Array(SEA_KW * SEA_KH), x0 = w / 2 - SEA_KW * SEA_KS / 2, y0 = h / 2 - SEA_KH * SEA_KS / 2;
   let total = 0;
   for (let j = -9; j <= 9; j++) { const wgt = Math.pow(Math.cos(j * 7.5 * Math.PI / 360), 2 * spread), th = (dir + j * 7.5) * Math.PI / 180; if (wgt > 1e-3) { rays.push([Math.sin(th) * 1.5, -Math.cos(th) * 1.5, wgt]); total += wgt; } }
-  for (let j = 0; j < SEA_KH; j++) for (let i = 0; i < SEA_KW; i++) {
-    const cx = x0 + SEA_KS * i + 2, cy = y0 + SEA_KS * j + 2;
-    if (mask[cy * w + cx]) { E[j * SEA_KW + i] = -1; continue; }
+  const open = (cx, cy) => {
     let sum = 0;
     for (const [dx, dy, wgt] of rays) {
-      let x = cx + 0.5, y = cy + 0.5, open = true;
-      for (;;) { x += dx; y += dy; if (x < 0 || y < 0 || x >= w || y >= h) break; if (mask[(y | 0) * w + (x | 0)]) { open = false; break; } }
-      if (open) sum += wgt;
+      let x = cx + 0.5, y = cy + 0.5, clear = true;
+      for (;;) { x += dx; y += dy; if (x < 0 || y < 0 || x >= w || y >= h) break; if (mask[(y | 0) * w + (x | 0)]) { clear = false; break; } }
+      if (clear) sum += wgt;
     }
-    E[j * SEA_KW + i] = sum / total;
+    return sum;
+  };
+  for (let j = 0; j < SEA_KH; j++) for (let i = 0; i < SEA_KW; i++) {
+    const cx = x0 + SEA_KS * i + 2, cy = y0 + SEA_KS * j + 2;
+    E[j * SEA_KW + i] = mask[cy * w + cx] ? -1 : open(cx, cy) / total;
+    if (i % 24 === 23) yield;
   }
   // a wave bends about a wavelength into a shadow: soften its edge by that much
   const r = Math.max(1, Math.min(3, Math.round(cmax * per / (2 * SEA_KS * cm)))), B = new Float32Array(E.length), K = new Float32Array(E.length);
@@ -2363,46 +2499,66 @@ function seaSolve(F, dir, per) {
     }
   }
   for (let i = 0; i < K.length; i++) K[i] = Math.sqrt(Math.max(0, K[i]));          // energy to height
-  return {T, K, cmax};
+  yield;
+  // The arrival times carried a few cells into the land (each land cell takes the mean of its neighbours that have one),
+  // so a drawn point beside the shore reads between whole cells like any other and the crests do not come out in blocks.
+  const Tx = T;
+  let rim = [];
+  const land = y => { for (let i = y * w; i < y * w + w; i++) if (mask[i]) { Tx[i] = SEA_INF; rim.push(i); } };
+  const carry = (from, to, got, rest) => {
+    for (let k = from; k < to; k++) {
+      const c = rim[k], i = c % w, j = (c - i) / w;
+      let sum = 0, n = 0;
+      for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
+        const x = i + di, y = j + dj;
+        if (x < 0 || y < 0 || x >= w || y >= h || Tx[y * w + x] >= SEA_INF) continue;
+        const wgt = di && dj ? 0.7 : 1; sum += Tx[y * w + x] * wgt; n += wgt;
+      }
+      if (n) got.push(c, sum / n); else rest.push(c);
+    }
+  };
+  for (let y = 0; y < h; y++) { land(y); if (y % 32 === 31) yield; }
+  for (let pass = 0; pass < 4 && rim.length; pass++) {
+    const got = [], rest = [];
+    for (let k = 0; k < rim.length; k += 16384) { carry(k, Math.min(rim.length, k + 16384), got, rest); yield; }
+    for (let k = 0; k < got.length; k += 2) Tx[got[k]] = got[k + 1];
+    rim = rest;
+  }
+  return {Tx, K, cmax};
 }
 function seaShow(s, h) {
   const cv = document.querySelector('.map .wavemap');
   if (!cv) return;
-  const map = cv.closest('.map'), px = map.paintX || 0, py = map.paintY || 0;
-  // drawn points per CSS pixel: the screen's own, up to 1.5 and up to a million points in all (the work per view grows with them)
-  const res = Math.max(0.5, Math.min(1.5, window.devicePixelRatio || 1, Math.sqrt(1.05e6 / Math.max(1, cv.clientWidth * cv.clientHeight))));
-  const z = mapZ(s), cw = Math.ceil(cv.clientWidth * res), ch = Math.ceil(cv.clientHeight * res);
-  if (s.ski || !h || h.wd == null || !(h.wt > 0) || !(h.wh > 0) || z < 12 || !cw || location.protocol === 'file:') {
+  const map = cv.closest('.map'), px = map.paintX || 0, py = map.paintY || 0, W = map.clientWidth, H = map.clientHeight, z = mapZ(s);
+  if (SEA_ASK && h) h = {wd: SEA_ASK[0], wt: SEA_ASK[1], wh: SEA_ASK[2]};
+  if (s.ski || !h || h.wd == null || !(h.wt > 0) || !(h.wh > 0) || z < 12 || !W || location.protocol === 'file:') {
     seaWant = seaNow = null;
     cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
     return;
   }
-  const dir = Math.round(h.wd / 5) * 5 % 360, per = Math.max(3, Math.min(20, Math.round(h.wt))), high = Math.round(h.wh * 5) / 5, key = [s.id, dir, per, z, cw, ch, high, px, py].join('|');
+  // The rays are followed a little beyond what the map shows: 40 px at rest, and as far as the canvas reaches while a
+  // finger moves the map, so that what comes into sight has its streaks already.
+  const room = Math.min(cv.clientWidth - W, cv.clientHeight - H) / 2, more = map.classList.contains('held') ? Math.max(SEA_RAY.M, room - 8) : SEA_RAY.M;
+  const dir = Math.round(h.wd / 5) * 5 % 360, per = Math.max(3, Math.min(20, Math.round(h.wt))), high = Math.round(h.wh * 5) / 5, key = [s.id, dir, per, z, high, px, py, W, H, more].join('|');
   if (seaWant && seaWant.key === key && seaWant.cv === cv) return;
-  const want = seaWant = {key, cv, z, cw, ch, res, per, high, px, py, lat: s.lat};
-  seaField(s).then(F => {
+  const want = seaWant = {key, cv, map, z, dir, per, high, px, py, W, H, more, lat: s.lat, res: Math.min(3, window.devicePixelRatio || 1)};      // drawn at the screen's own pixels: at two to a phone's three the streaks were soft and their steps showed
+  seaField(s).then(j => {
     if (seaWant !== want) return;
-    if (!F) { seaNow = null; cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); return; }
-    const name = dir + '|' + per, have = F.sols.get(name);
+    if (!j) { seaNow = null; cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); return; }
     clearTimeout(seaTimer);
-    if (have) return seaPaint(F, have, want);
-    seaTimer = setTimeout(() => {           // while the pointer runs over the hours, only the hour it rests on is worked out
-      if (seaWant !== want) return;
-      const sol = seaSolve(F, dir, per);
-      if (F.sols.size > 11) F.sols.delete(F.sols.keys().next().value);
-      F.sols.set(name, sol);
-      seaPaint(F, sol, want);
-    }, seaNow && seaNow.cv === cv ? 140 : 0);
+    if (j.F && j.F.sols.has(dir + '|' + per)) return seaRun(seaJob(j, s, want), want);
+    // while the pointer runs over the hours, only the hour it rests on is worked out
+    seaTimer = setTimeout(() => seaRun(seaJob(j, s, want), want), seaNow && seaNow.cv === cv ? 140 : 0);
   });
 }
-// Which drawn points are sea, and how close to the shore (for a soft edge). Far from any shore the grid says it; near one
-// the coastline itself does: OpenStreetMap keeps the sea on its right, and at a corner both sides that meet there have a
-// say (around the tip of a spit the sea is right of either, in the corner of a bay right of both; tools/coast.py's rule).
-function seaEdge(F, z, cw, ch, W, H, scale, px, py, res) {
-  const name = [z, cw, ch, px, py].join('|'), WX = W / 2 + px, HY = H / 2 + py;
-  if (F.edges.has(name)) return F.edges.get(name);
-  const {w, h, mask, seg, prev, next} = F, on = new Uint8Array(cw * ch), soft = new Float32Array(cw * ch);
-  const x0 = -WX / scale + w / 2 - 3, x1 = (cw / res - WX) / scale + w / 2 + 3, y0 = -HY / scale + h / 2 - 3, y1 = (ch / res - HY) / scale + h / 2 + 3;
+// What is read off the field at a point of the map (x and y in CSS pixels from the spot, at `scale` pixels a cell):
+// whether it is sea and what the swell is like there (`probe`), and which way the swell travels (`dir`: the gradient of
+// the arrival time). Far from any shore the grid says what is sea; near one the coastline itself does: OpenStreetMap
+// keeps the sea on its right, and at a corner both sides that meet there have a say (around the tip of a spit the sea is
+// right of either, in the corner of a bay right of both; tools/coast.py's rule). The box is the part that will be asked.
+function seaAt(F, sol, scale, high, bx0, by0, bx1, by1) {
+  const {w, h, mask, depth, seg, prev, next, cm} = F, {Tx, K} = sol, lim = (v, hi) => v < 0 ? 0 : v > hi ? hi : v;
+  const x0 = bx0 / scale + w / 2 - 6, x1 = bx1 / scale + w / 2 + 6, y0 = by0 / scale + h / 2 - 6, y1 = by1 / scale + h / 2 + 6;
   const near = [], inView = (ax, ay, bx, by) => Math.max(ax, bx) >= x0 && Math.min(ax, bx) <= x1 && Math.max(ay, by) >= y0 && Math.min(ay, by) <= y1;
   for (let i = 0; i < seg.length; i += 4) if (inView(seg[i], seg[i + 1], seg[i + 2], seg[i + 3])) near.push(i / 4);
   const moles = F.moles.filter(m => { let any = false; for (let i = 0; i + 3 < m.length; i += 2) any = any || inView(m[i], m[i + 1], m[i + 2], m[i + 3]); return any; });
@@ -2424,138 +2580,381 @@ function seaEdge(F, z, cw, ch, W, H, scale, px, py, res) {
     }
     return sea ? Math.sqrt(best) : -Math.sqrt(best);
   };
-  const mole = (px, py) => {              // inside a breakwater that is drawn as an area: cells to its edge, else nothing
+  const mole = (px, py) => {              // inside a breakwater that is drawn as an area
     for (const m of moles) {
-      let inside = false, d = 1e18;
-      for (let i = 0; i + 3 < m.length; i += 2) {
-        const ax = m[i], ay = m[i + 1], bx = m[i + 2], by = m[i + 3];
-        if ((ay > py) !== (by > py) && px < ax + (py - ay) / (by - ay) * (bx - ax)) inside = !inside;
-        const ex = bx - ax, ey = by - ay, l2 = ex * ex + ey * ey, u = l2 ? Math.max(0, Math.min(1, ((px - ax) * ex + (py - ay) * ey) / l2)) : 0;
-        d = Math.min(d, Math.hypot(px - ax - u * ex, py - ay - u * ey));
-      }
-      if (inside) return d;
+      let inside = false;
+      for (let i = 0; i + 3 < m.length; i += 2) { const ax = m[i], ay = m[i + 1], bx = m[i + 2], by = m[i + 3]; if ((ay > py) !== (by > py) && px < ax + (py - ay) / (by - ay) * (bx - ax)) inside = !inside; }
+      if (inside) return true;
     }
-    return 0;
+    return false;
   };
-  for (let v = 0; v < ch; v++) for (let u = 0; u < cw; u++) {
-    const gx = ((u + 0.5) / res - WX) / scale + w / 2 - 0.5, gy = ((v + 0.5) / res - HY) / scale + h / 2 - 0.5, cx = Math.round(gx), cy = Math.round(gy);
-    if (cx < 0 || cy < 0 || cx >= w || cy >= h) continue;
+  const edge = (gx, gy) => {              // pixels to the shore: more than zero at sea
+    const cx = Math.round(gx), cy = Math.round(gy);
+    if (cx < 0 || cy < 0 || cx >= w || cy >= h) return -9;
     let sea = 0, all = 0;
     for (let j = cy - 1; j <= cy + 1; j++) for (let i = cx - 1; i <= cx + 1; i++) if (i >= 0 && j >= 0 && i < w && j < h) { all++; if (!mask[j * w + i]) sea++; }
-    const o = v * cw + u;
-    if (sea === all) { on[o] = 1; soft[o] = 1; continue; }
-    if (!sea) continue;
+    if (!sea) return -9;
+    const dl = Math.pow(Math.max(0, depth[cy * w + cx] - 0.3) / 0.1, 1.5) / cm;        // cells to the land, back from the depth that was guessed from it
+    if (sea === all && dl > 9) return dl * scale;
     const d = near.length ? shore(gx + 0.5, gy + 0.5) : null;
-    if (d == null) { if (!mask[cy * w + cx]) { on[o] = 1; soft[o] = 1; } continue; }
-    if (d <= 0) continue;
-    const m = mole(gx + 0.5, gy + 0.5);
-    if (m) continue;
-    on[o] = 1;
-    soft[o] = Math.min(1, d * scale / 1.5);             // sharp to within a pixel or two of the line
-  }
-  if (F.edges.size > 3) F.edges.delete(F.edges.keys().next().value);
-  F.edges.set(name, {on, soft});
-  return F.edges.get(name);
-}
-function seaPaint(F, sol, want) {           // what a frame needs per drawn point: when the crests pass, how high, sea or not
-  const {cv, cw, ch, z, per, px, py, res} = want, {w, h, mask, depth} = F, {T, K} = sol, scale = F.cell * Math.pow(2, z - F.z);
-  if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
-  const W = cv.clientWidth, H = cv.clientHeight, Tp = new Float32Array(cw * ch), Kp = new Float32Array(cw * ch), Lp = new Float32Array(cw * ch), on = new Uint8Array(cw * ch), edge = seaEdge(F, z, cw, ch, W, H, scale, px, py, res), Ep = edge.soft, WX = W / 2 + px, HY = H / 2 + py;
-  // The arrival times carried a few cells into the land (each land cell takes the mean of its neighbours that have one),
-  // so a drawn point beside the shore reads between whole cells like any other and the crests do not come out in blocks.
-  if (!sol.Tx) {
-    const Tx = sol.Tx = Float32Array.from(T);
-    for (let i = 0; i < Tx.length; i++) if (mask[i]) Tx[i] = SEA_INF;
-    let rim = [];
-    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (Tx[j * w + i] >= SEA_INF) rim.push(j * w + i);
-    for (let pass = 0; pass < 4 && rim.length; pass++) {
-      const got = [], rest = [];
-      for (const c of rim) {
-        const i = c % w, j = (c - i) / w;
-        let sum = 0, n = 0;
-        for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
-          const x = i + di, y = j + dj;
-          if (x < 0 || y < 0 || x >= w || y >= h || Tx[y * w + x] >= SEA_INF) continue;
-          const wgt = di && dj ? 0.7 : 1; sum += Tx[y * w + x] * wgt; n += wgt;
-        }
-        if (n) got.push(c, sum / n); else rest.push(c);
-      }
-      for (let k = 0; k < got.length; k += 2) Tx[got[k]] = got[k + 1];
-      rim = rest;
-    }
-  }
-  const Tx = sol.Tx;
-  const kx0 = w / 2 - SEA_KW * SEA_KS / 2, ky0 = h / 2 - SEA_KH * SEA_KS / 2, lim = (v, hi) => v < 0 ? 0 : v > hi ? hi : v;
-  for (let v = 0; v < ch; v++) for (let u = 0; u < cw; u++) {
-    const gx = ((u + 0.5) / res - WX) / scale + w / 2 - 0.5, gy = ((v + 0.5) / res - HY) / scale + h / 2 - 0.5, cx = Math.round(gx), cy = Math.round(gy);
-    if (!edge.on[v * cw + u]) continue;
-    const x0 = lim(Math.floor(gx), w - 2), y0 = lim(Math.floor(gy), h - 2), ax = lim(gx - x0, 1), ay = lim(gy - y0, 1), i0c = y0 * w + x0;
-    const t00 = Tx[i0c], t10 = Tx[i0c + 1], t01 = Tx[i0c + w], t11 = Tx[i0c + w + 1];
+    if (d == null) return mask[cy * w + cx] ? -9 : Math.max(1.5, dl * scale);
+    if (sea === all && d <= 0) return Math.max(1.5, dl * scale);
+    if (d <= 0) return d * scale;
+    return mole(gx + 0.5, gy + 0.5) ? -9 : d * scale;
+  };
+  const kx0 = w / 2 - SEA_KW * SEA_KS / 2, ky0 = h / 2 - SEA_KH * SEA_KS / 2, P = {t: 0, k: 0, live: 0, fd: 0};
+  const probe = (x, y) => {               // nothing on land; at sea the arrival time, the share of the height, and how much of the wave is left
+    const gx = x / scale + w / 2 - 0.5, gy = y / scale + h / 2 - 0.5, sd = edge(gx, gy);
+    if (sd <= 0) return null;
+    const i0 = lim(Math.floor(gx), w - 2), ax = lim(gx - i0, 1), j0 = lim(Math.floor(gy), h - 2), ay = lim(gy - j0, 1), c = j0 * w + i0;
+    const t00 = Tx[c], t10 = Tx[c + 1], t01 = Tx[c + w], t11 = Tx[c + w + 1];
+    let t = (t00 * (1 - ax) + t10 * ax) * (1 - ay) + (t01 * (1 - ax) + t11 * ax) * ay;
     if (t00 >= SEA_INF || t10 >= SEA_INF || t01 >= SEA_INF || t11 >= SEA_INF) {       // deep inside land by the grid, sea by the coastline: what the water that is there says
       let sum = 0, wt = 0;
-      for (const [t, part] of [[t00, (1 - ax) * (1 - ay)], [t10, ax * (1 - ay)], [t01, (1 - ax) * ay], [t11, ax * ay]]) if (t < SEA_INF) { sum += t * part; wt += part; }
-      if (wt < 1e-6) continue;
-      Tp[v * cw + u] = sum / wt;
-    } else Tp[v * cw + u] = (t00 * (1 - ax) + t10 * ax) * (1 - ay) + (t01 * (1 - ax) + t11 * ax) * ay;
-    const deepHere = (depth[i0c] * (1 - ax) + depth[i0c + 1] * ax) * (1 - ay) + (depth[i0c + w] * (1 - ax) + depth[i0c + w + 1] * ax) * ay;
-    const o = v * cw + u, kx = (gx + 0.5 - kx0) / SEA_KS - 0.5, ky = (gy + 0.5 - ky0) / SEA_KS - 0.5, i0 = lim(Math.floor(kx), SEA_KW - 2), j0 = lim(Math.floor(ky), SEA_KH - 2), bx = lim(kx - i0, 1), by = lim(ky - j0, 1);
-    on[o] = 1;
-    Kp[o] = (K[j0 * SEA_KW + i0] * (1 - bx) + K[j0 * SEA_KW + i0 + 1] * bx) * (1 - by) + (K[(j0 + 1) * SEA_KW + i0] * (1 - bx) + K[(j0 + 1) * SEA_KW + i0 + 1] * bx) * by;
-    // a wave breaks where the water is about 1.3 times as deep as the wave is high, and is spent by the shore:
-    // its lines die away over that stretch (and are faint anyway where little of the swell arrives)
-    const breaks = Math.max(0.4, Kp[o] * want.high / 0.78), deep = deepHere - 0.3, left = lim((deep - 0.25 * breaks) / (1.35 * breaks), 1);
-    Lp[o] = Kp[o] * left * (2 - left);
+      if (t00 < SEA_INF) { sum += t00 * (1 - ax) * (1 - ay); wt += (1 - ax) * (1 - ay); }
+      if (t10 < SEA_INF) { sum += t10 * ax * (1 - ay); wt += ax * (1 - ay); }
+      if (t01 < SEA_INF) { sum += t01 * (1 - ax) * ay; wt += (1 - ax) * ay; }
+      if (t11 < SEA_INF) { sum += t11 * ax * ay; wt += ax * ay; }
+      if (wt < 1e-6) return null;
+      t = sum / wt;
+    }
+    const deep = (depth[c] * (1 - ax) + depth[c + 1] * ax) * (1 - ay) + (depth[c + w] * (1 - ax) + depth[c + w + 1] * ax) * ay;
+    const kx = (gx + 0.5 - kx0) / SEA_KS - 0.5, ki = lim(Math.floor(kx), SEA_KW - 2), bx = lim(kx - ki, 1), ky = (gy + 0.5 - ky0) / SEA_KS - 0.5, kj = lim(Math.floor(ky), SEA_KH - 2), by = lim(ky - kj, 1);
+    const k = (K[kj * SEA_KW + ki] * (1 - bx) + K[kj * SEA_KW + ki + 1] * bx) * (1 - by) + (K[(kj + 1) * SEA_KW + ki] * (1 - bx) + K[(kj + 1) * SEA_KW + ki + 1] * bx) * by;
+    // a wave breaks where the water is about 1.3 times as deep as the wave is high, and is spent by the shore: the
+    // streaks die away over that stretch, and over the last pixels before the land
+    const breaks = Math.max(0.4, k * high / 0.78), left = lim((deep - 0.3 - 0.25 * breaks) / (1.35 * breaks), 1), live = k * left * (2 - left);
+    P.t = t; P.k = k; P.live = live; P.fd = Math.min(1, sd / 5) * Math.min(1, live / Math.max(0.05, k) * 1.6);
+    return P;
+  };
+  // The way the swell runs at a cell: up the arrival time, from the cells of water beside it (a wall's other side
+  // arrives much later, and must not be read across), and from one side only where the other is land.
+  let nx = 0, ny = 0;
+  const node = (i, j) => {
+    const c = j * w + i, t = Tx[c], wet = !mask[c];
+    nx = ny = 0;
+    if (t >= SEA_INF) return;
+    const ok = o => Tx[o] < SEA_INF && !(wet && mask[o]);
+    const a = i > 0 && ok(c - 1), b = i < w - 1 && ok(c + 1), u = j > 0 && ok(c - w), d = j < h - 1 && ok(c + w);
+    const dx = a && b ? (Tx[c + 1] - Tx[c - 1]) / 2 : b ? Tx[c + 1] - t : a ? t - Tx[c - 1] : 0, dy = u && d ? (Tx[c + w] - Tx[c - w]) / 2 : d ? Tx[c + w] - t : u ? t - Tx[c - w] : 0, l = Math.hypot(dx, dy);
+    if (l > 1e-9) { nx = dx / l; ny = dy / l; }
+  };
+  const dir = (x, y, out) => {            // between four cells: their ways, weighed
+    const gx = x / scale + w / 2 - 0.5, gy = y / scale + h / 2 - 0.5, i0 = lim(Math.floor(gx), w - 2), ax = lim(gx - i0, 1), j0 = lim(Math.floor(gy), h - 2), ay = lim(gy - j0, 1);
+    let sx = 0, sy = 0;
+    node(i0, j0); sx += nx * (1 - ax) * (1 - ay); sy += ny * (1 - ax) * (1 - ay);
+    node(i0 + 1, j0); sx += nx * ax * (1 - ay); sy += ny * ax * (1 - ay);
+    node(i0, j0 + 1); sx += nx * (1 - ax) * ay; sy += ny * (1 - ax) * ay;
+    node(i0 + 1, j0 + 1); sx += nx * ax * ay; sy += ny * ax * ay;
+    const l = Math.hypot(sx, sy);
+    if (l < 1e-6) return false;
+    out[0] = sx / l; out[1] = sy / l;
+    return true;
+  };
+  return {probe, dir};
+}
+// The rays: the paths the swell takes to the shore, which is what the streaks travel along. They are seeded SEA_RAY.S
+// pixels apart across the swell where it enters the picture (a little outside what the map shows) and followed up the
+// arrival time until they land, are spent, or leave. Per point a ray keeps its place, the arrival time, and how much of
+// the swell is left there (W: nothing under a share of 0.30, all of it from 0.80, fading by the shore).
+// A drawing of the same swell that only moved keeps its rays, so no streak jumps under a finger: each is followed on,
+// back out to sea and on towards the shore, as far as the new picture reaches, and only the water that no ray of the
+// last picture crosses is seeded afresh.
+function* seaRays(F, sol, want) {
+  const {cv, map, z, px, py, high, per, W, H, more, res} = want, scale = F.cell * Math.pow(2, z - F.z);
+  yield true;
+  if (!cv.isConnected) return;
+  const old = seaNow && seaNow.cv === cv && seaNow.z === z ? seaNow : null, keep = old && old.sol === sol && old.high === high ? old : null;
+  if (!old) { seaNow = null; cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); }       // other ground under it: nothing that is there fits
+  // where rays are seeded (r: around what the map shows, and no further out than the field has water to tell of),
+  // and where they are followed to (s), in pixels from the spot
+  const fx = (F.w / 2 - 1.5) * scale, fy = (F.h / 2 - 1.5) * scale;
+  const rx0 = Math.max(-fx, -W / 2 - px - more), ry0 = Math.max(-fy, -H / 2 - py - more), rx1 = Math.min(fx, W / 2 - px + more), ry1 = Math.min(fy, H / 2 - py + more), sx0 = rx0 - 6, sy0 = ry0 - 6, sx1 = rx1 + 6, sy1 = ry1 + 6;
+  const {probe, dir} = seaAt(F, sol, scale, high, sx0, sy0, sx1, sy1), S = SEA_RAY.S, d = [0, 0], d2 = [0, 0];
+  yield;
+  const st = Math.min(2, Math.max(0.5, scale)), cap = Math.round(1600 / st);      // a step is no longer than a cell, so no wall is stepped over
+  const inside = (x, y, by) => x >= sx0 - by && y >= sy0 - by && x <= sx1 + by && y <= sy1 + by;
+  // Where rays run, a pixel a cell. Where the swell is squeezed together (along the edge of a headland's lee) rays run
+  // into each other, and their streaks would lie on top of one another as a doubled line: a ray that has run 12 px
+  // within 2 px of an earlier one ends there, and the earlier one carries on for both.
+  const ow = Math.max(1, Math.ceil(sx1 - sx0) + 1), oh = Math.max(1, Math.ceil(sy1 - sy0) + 1), occ = new Uint8Array(ow * oh);
+  const taken = (x, y, by) => {
+    const cx = Math.round(x - sx0), cy = Math.round(y - sy0);
+    for (let j = Math.max(0, cy - by); j <= Math.min(oh - 1, cy + by); j++) for (let i = Math.max(0, cx - by); i <= Math.min(ow - 1, cx + by); i++) if (occ[j * ow + i] && (i - cx) * (i - cx) + (j - cy) * (j - cy) <= by * by) return true;
+    return false;
+  };
+  const stamp = r => { let any = false; for (let i = 0; i < r.RX.length; i++) if (inside(r.RX[i], r.RY[i], 0)) { any = true; occ[Math.round(r.RY[i] - sy0) * ow + Math.round(r.RX[i] - sx0)] = 1; } return any; };
+  const forward = (r, x, y) => {          // on towards the shore from a point that is not on the ray yet
+    for (let n = r.RX.length, close = 0; n < cap; n++) {
+      if (!inside(x, y, 0)) { r.open = true; return; }
+      const p = probe(x, y);
+      if (!p || (p.live < 0.012 && n > 6)) break;
+      if (!taken(x, y, 2)) close = 0; else if (++close >= 12 / st) break;
+      r.RX.push(x); r.RY.push(y); r.RK.push(p.k); r.Fd.push(p.fd);
+      r.T.push(n && p.t <= r.T[n - 1] ? r.T[n - 1] + 1e-3 : p.t);
+      if (!dir(x, y, d)) break;
+      if (dir(x + d[0] * st / 2, y + d[1] * st / 2, d2)) { d[0] = d2[0]; d[1] = d2[1]; }
+      x += d[0] * st; y += d[1] * st;
+    }
+    r.open = false;
+  };
+  const back = r => {                     // out to sea from a ray's first point
+    const bx = [], by = [], bk = [], bf = [], bt = [];
+    let x = r.RX[0], y = r.RY[0], t = r.T[0];
+    for (let n = r.RX.length; n < cap; n++) {
+      if (!dir(x, y, d)) break;
+      if (dir(x - d[0] * st / 2, y - d[1] * st / 2, d2)) { d[0] = d2[0]; d[1] = d2[1]; }
+      x -= d[0] * st; y -= d[1] * st;
+      if (!inside(x, y, 0)) break;
+      const p = probe(x, y);
+      if (!p) break;
+      t = p.t >= t ? t - 1e-3 : p.t;
+      bx.push(x); by.push(y); bk.push(p.k); bf.push(p.fd); bt.push(t);
+    }
+    if (!bx.length) return;
+    r.RX = bx.reverse().concat(r.RX); r.RY = by.reverse().concat(r.RY); r.RK = bk.reverse().concat(r.RK); r.Fd = bf.reverse().concat(r.Fd); r.T = bt.reverse().concat(r.T);
+  };
+  const finish = r => {                   // the ray as it is drawn: its corners taken off
+    const n = r.n = r.RX.length, X = r.X = Float32Array.from(r.RX), Y = r.Y = Float32Array.from(r.RY), Kk = Float32Array.from(r.RK), Wt = r.W = new Float32Array(n);
+    for (let pass = 0; pass < 3; pass++) { let ax = X[0], ay = Y[0], ak = Kk[0]; for (let i = 1; i < n - 1; i++) { const bx = X[i], by = Y[i], bk = Kk[i]; X[i] = (ax + 2 * bx + X[i + 1]) / 4; Y[i] = (ay + 2 * by + Y[i + 1]) / 4; Kk[i] = (ak + 2 * bk + Kk[i + 1]) / 4; ax = bx; ay = by; ak = bk; } }
+    for (let i = 0; i < n; i++) Wt[i] = seaStep(SEA_RAY.cut[0], SEA_RAY.cut[1], Kk[i]) * r.Fd[i];
+    r.Tt = Float32Array.from(r.T);
+  };
+  const rays = [];
+  let ids = keep ? keep.ids : 0;
+  if (keep) {
+    for (const o of keep.rays) {
+      let a = 0, b = o.RX.length;
+      while (a < b && !inside(o.RX[a], o.RY[a], 24)) a++;
+      while (b > a && !inside(o.RX[b - 1], o.RY[b - 1], 24)) b--;
+      if (b - a < 2) continue;
+      const r = {id: o.id, off: o.off, open: o.open || b < o.RX.length, RX: o.RX.slice(a, b), RY: o.RY.slice(a, b), RK: o.RK.slice(a, b), Fd: o.Fd.slice(a, b), T: o.T.slice(a, b)};
+      if (inside(r.RX[0], r.RY[0], 0)) back(r);
+      const e = r.RX.length - 1;
+      if (r.open && inside(r.RX[e], r.RY[e], 0) && dir(r.RX[e], r.RY[e], d)) forward(r, r.RX[e] + d[0] * st, r.RY[e] + d[1] * st);
+      if (!stamp(r) || r.RX.length < 10) continue;
+      finish(r);
+      rays.push(r);
+      yield;
+    }
   }
-  // crests closer than 22 px would be a grey haze: then one line stands for two or three waves
-  const apart = sol.cmax * per / (156543.03392 * Math.cos(want.lat * Math.PI / 180) / Math.pow(2, z));
-  seaNow = {cv, cw, ch, res, px, py, Tp, Kp, Lp, Ep, on, beat: per * Math.max(1, Math.ceil(22 / apart)), drawn: false};
-  cv.style.left = -WAVE_PAD[0] - px + 'px';           // the drawing lies around what the map shows now
-  cv.style.top = -WAVE_PAD[1] - py + 'px';
-  seaDraw(performance.now());
+  let acc = S * 0.5, walked = 0, made = false;
+  const seed = (x, y, ax, ay) => {
+    made = false;
+    if (!probe(x, y) || !dir(x, y, d)) return;
+    const dn = d[0] * ax + d[1] * ay;     // how squarely the swell comes in over this edge
+    if (dn < 0.12) return;
+    if (keep && taken(x, y, 4)) { acc = 4; return; }      // a kept ray runs here already
+    acc += dn;
+    if (acc < S) return;
+    acc -= S;
+    const r = {id: ids, off: 0, open: false, RX: [], RY: [], RK: [], Fd: [], T: []};
+    forward(r, x, y);
+    made = true;
+    if (r.RX.length < 10) return;
+    r.off = seaFract(ids++ * 0.618034 + 0.13);          // a golden-ratio step from the ray before: together the streaks lie evenly, and none has to be respawned
+    stamp(r);
+    finish(r);
+    rays.push(r);
+  };
+  const edges = [[rx0, ry0, 1, 0, 0, 1, rx1 - rx0], [rx1, ry0, 0, 1, -1, 0, ry1 - ry0], [rx1, ry1, -1, 0, 0, -1, rx1 - rx0], [rx0, ry1, 0, -1, 1, 0, ry1 - ry0]];
+  for (const [ex, ey, ux, uy, ax, ay, len] of edges) for (let i = 0; i <= len; i++) {
+    seed(ex + ux * i, ey + uy * i, ax, ay);
+    if (made || ++walked % 64 === 0) yield;
+  }
+  yield true;                             // the canvas is laid out and its first frame drawn in a slice of their own
+  if (!cv.isConnected) return;
+  const pad = [(cv.clientWidth - W) / 2, (cv.clientHeight - H) / 2], cw = Math.ceil(cv.clientWidth * res), ch = Math.ceil(cv.clientHeight * res);
+  // Seconds of the swell's own time over a pixel: what the streaks' length, spacing and pace are counted in. Up to zoom
+  // 14 it is that of deep water. Nearer in the map shows shallow water only, where the swell is slow and the streaks
+  // would be short and crowded: there it is that of the water the rays cross, half way down the list (all of it
+  // from zoom 15 on), so a streak in the middle of the picture is as long as one at sea is from further out.
+  const mpp = 156543.03392 * Math.cos(want.lat * Math.PI / 180) / Math.pow(2, z);
+  let gdeep = mpp / sol.cmax;
+  if (keep) gdeep = keep.slow;
+  else if (scale > 4 && rays.length) {
+    const slow = [];
+    for (const r of rays) for (let i = 0; i + 3 < r.n; i += 3) slow.push((r.T[i + 3] - r.T[i]) / (3 * st));
+    slow.sort((a, b) => a - b);
+    gdeep += (Math.max(gdeep, slow[slow.length >> 1] || 0) - gdeep) * Math.min(1, Math.log2(scale / 4));
+  }
+  const now = performance.now(), N = {cv, map, sol, z, res, px, py, W, H, high, pad, rays, ids,     slow: gdeep, gap: SEA_RAY.area / S * gdeep, tau: SEA_RAY.tau * gdeep, pace: (16 + per * 0.55) * gdeep, turn: 0, was: 0, born: now, from: null, said: [0, 0], next: 0, stale: true};
+  if (keep) { N.turn = keep.turn; N.was = keep.was; N.born = keep.born; N.from = keep.from; }
+  else {
+    // another swell or height: it comes in over the last one, which goes on running while it fades
+    N.turn = 7.3 * N.pace;
+    if (old) N.from = old;
+  }
+  if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+  cv.style.left = -pad[0] - px + 'px';                // the canvas lies around what the map showed when this was asked for
+  cv.style.top = -pad[1] - py + 'px';
+  seaNow = N;
+  if (seaSeen) seaSeen.observe(map);
+  seaDraw(now);
   if (!seaLoop) seaLoop = requestAnimationFrame(seaFrame);
 }
+const seaStep = (a, b, x) => { const t = x <= a ? 0 : x >= b ? 1 : (x - a) / (b - a); return t * t * (3 - 2 * t); }, seaFract = x => x - Math.floor(x);
+const seaFade = (S, now) => seaStep(0, 1, (now - S.born) / 350);        // how far a new drawing has come in
 function seaFrame(now) {
   const S = seaNow, cv = S && S.cv;
-  if (!cv || !cv.isConnected) { seaNow = null; seaLoop = 0; return; }
+  if (!cv || !cv.isConnected || S.map.seen === false) { if (!cv || !cv.isConnected) seaNow = null; else S.was = 0; seaLoop = 0; return; }       // gone, or out of sight: seaSeen starts it again
   seaLoop = requestAnimationFrame(seaFrame);
-  const box = cv.getBoundingClientRect(), calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (box.bottom < 0 || box.top > innerHeight || (S.drawn && calm)) return;      // out of sight, or still
-  if (S.drawn && (S.skip = !S.skip)) return;          // the crests: every other frame
+  // still under Reduce Motion: a frame only when the drawing or its place changed, or while a new one fades in. Else
+  // every frame of the screen where a frame is cheap (at 25 a second the streaks stepped), fewer where it takes long,
+  // and every frame while a finger moves the map.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? !S.stale && now - S.born > 400 : now < S.next && !S.map.classList.contains('held')) return;
   seaDraw(now);
 }
-function seaDraw(now) {                  // one frame, and only the part of the drawing the map shows now (with a little around it)
-  const S = seaNow, cv = S.cv, map = cv.closest('.map'), calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const left = WAVE_PAD[0] + S.px - (map.panX || 0), top = WAVE_PAD[1] + S.py - (map.panY || 0), lim = (v, hi) => v < 0 ? 0 : v > hi ? hi : v;
-  const u0 = lim(Math.floor((left - 40) * S.res), S.cw), u1 = lim(Math.ceil((left + map.clientWidth + 40) * S.res), S.cw), v0 = lim(Math.floor((top - 40) * S.res), S.ch), v1 = lim(Math.ceil((top + map.clientHeight + 40) * S.res), S.ch);
-  S.drawn = true;
-  if (u1 <= u0 || v1 <= v0) return;
-  const ctx = cv.getContext('2d'), img = ctx.createImageData(u1 - u0, v1 - v0), d = img.data, sat = map.classList.contains('sat');
-  const ink = sat ? 255 : 18, ink2 = sat ? 255 : 48, ink3 = sat ? 255 : 58, t = calm ? 0 : now / 2600, {Tp, Kp, Lp, Ep, on} = S, tau = 2 * Math.PI / S.beat, turn = 2 * Math.PI * t;
-  for (let v = v0, q = 0; v < v1; v++) for (let u = u0, o = v * S.cw + u0; u < u1; u++, o++, q += 4) {
-    if (!on[o]) continue;
-    const k = Kp[o], live = Lp[o], wave = 0.5 + 0.5 * Math.cos(tau * Tp[o] - turn), w2 = wave * wave, w4 = w2 * w2, w8 = w4 * w4;
-    // a crest is a line with an edge, not a glow: full over its middle, gone a little way out
-    const core = w8 < 0.42 ? 0 : w8 > 0.72 ? 1 : (w8 - 0.42) / 0.3, line = core * 0.9 * live * live, shade = (1 - k) * (sat ? 0.38 : 0.3), al = line + shade * (1 - line);
-    if (al < 0.004) continue;
-    d[q] = (ink * line + 12 * shade * (1 - line)) / al; d[q + 1] = (ink2 * line + 30 * shade * (1 - line)) / al; d[q + 2] = (ink3 * line + 38 * shade * (1 - line)) / al;
-    d[q + 3] = 255 * al * Ep[o];
+// One streak on a ray: a wedge whose front is where the arrival time is Th and whose tail lies tau seconds of travel
+// behind it, so it is shorter where the swell slows. It is cut into SEA_CUT pieces that are evenly apart in the swell's
+// own time, counted from the front: the cuts travel with the streak. (Cut at the ray's own points, four widths to a
+// streak, the cuts hopped along the ray as the streak passed, which read as stepping, and the wedge as blocks.)
+// The pieces go into paths[how strongly drawn][which piece], and the front ones into glow[how strongly][how far back].
+const SEA_CUT = 11, SEA_INK = 12, SEA_GLOW = 5;
+// How strongly a streak is drawn, 0 to 1, by how much of the swell is left at its front. (It used to keep four tenths of
+// its ink down to a tenth of the swell, lose the rest over the next few frames and be dropped from a tenth of the ink:
+// on a phone that read as fading and fading and then suddenly gone.)
+const seaStrong = left => seaStep(0, 0.5, left) * (0.42 + 0.58 * Math.min(1, left + 1 / 6));
+function seaComet(paths, glow, r, Th, tau, box, st) {
+  const T = r.Tt, X = r.X, Y = r.Y, n = r.n;
+  let lo = 0, hi = n - 1;
+  if (Th <= T[0] || Th > T[hi]) return;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (T[m] < Th) lo = m; else hi = m; }
+  const f = (Th - T[hi - 1]) / (T[hi] - T[hi - 1] || 1), hx = X[hi - 1] + (X[hi] - X[hi - 1]) * f, hy = Y[hi - 1] + (Y[hi] - Y[hi - 1]) * f;
+  // A streak must never be seen to stop. Whatever ends a ray (the shore, the surf, the edge of a lee, another ray it
+  // ran into, the edge of what was followed), what is left of the swell at the front goes to nothing over the ray's last
+  // 24 px and comes from nothing over its first 24, evenly along the way (counted in whole points of the ray it went
+  // down a stair); and how strongly the streak is drawn (seaStrong) falls to nothing with no slope at the end.
+  const place = hi - 1 + f, a0 = (r.W[hi - 1] + (r.W[hi] - r.W[hi - 1]) * f) * seaStep(0, 12, place) * seaStep(0, 12, n - 1 - place), strong = seaStrong(a0);
+  if (strong < 0.001 || hx < box[0] - 46 || hy < box[1] - 46 || hx > box[2] + 46 || hy > box[3] + 46) return;
+  if (a0 >= 0.1 && hx > box[0] && hy > box[1] && hx < box[2] && hy < box[3]) st[0]++;
+  // Strokes come in steps of strength, which are squares: fine where a streak is nearly gone (the faintest is under a
+  // hundredth of the ink), so its last step is not seen. The bloom has its own, and goes with the streak.
+  const root = Math.sqrt(strong), pa = paths[Math.min(SEA_INK - 1, root * SEA_INK | 0)], ga = glow[Math.min(SEA_GLOW - 1, root * SEA_GLOW | 0)];
+  let px = hx, py = hy, i = hi - 1;
+  for (let j = 1; j <= SEA_CUT; j++) {
+    const t = Th - tau * j / SEA_CUT;
+    while (i > 0 && T[i] > t) i--;
+    if (T[i] > t) break;                    // the ray begins here: the rest of the tail is not there yet
+    const d = T[i + 1] - T[i], u = d > 0 ? (t - T[i]) / d : 0, x = X[i] + (X[i + 1] - X[i]) * u, y = Y[i] + (Y[i + 1] - Y[i]) * u;
+    pa[j - 1].moveTo(px, py); pa[j - 1].lineTo(x, y); st[1]++;
+    if (j < 9) { const g = ga[j < 4 ? 0 : j < 7 ? 1 : 2]; g.moveTo(px, py); g.lineTo(x, y); }
+    px = x; py = y;
   }
-  ctx.putImageData(img, u0, v0);
+}
+// The streaks of one drawing: white wedges without an outline. So that white holds on a pale sea, a soft bloom of deeper
+// water lies under the front half of each: a few wide, faint strokes, each a little narrower than the last, which read
+// as a glow and never as an edge.
+function seaComets(ctx, S, weight, sat, box) {
+  const paths = Array.from({length: SEA_INK}, () => Array.from({length: SEA_CUT}, () => new Path2D())), glow = Array.from({length: SEA_GLOW}, () => [0, 1, 2].map(() => new Path2D()));
+  const st = S.said = [0, 0], {gap, tau, turn} = S;
+  for (const r of S.rays) {
+    const T0 = r.Tt[0], Tn = r.Tt[r.n - 1];
+    for (let n = Math.ceil((T0 - turn) / gap - 2); (n - 1) * gap + turn < Tn; n++) {
+      // each ray's streaks start a golden-ratio step from its neighbour's, and each a little before or behind by chance
+      const chance = seaFract(Math.sin(r.id * 12.9898 + n * 78.233) * 43758.5453) - 0.5;
+      seaComet(paths, glow, r, (n + r.off + 0.55 * chance) * gap + turn, tau, box, st);
+    }
+  }
+  // a piece's width and how much of the ink it gets, by how far along the tail its middle lies (1 at the front): as wide
+  // as it gets over the front fifth, running out to a hair
+  const along = j => 1 - (j + 0.5) / SEA_CUT, width = f => SEA_RAY.w0 + (SEA_RAY.w1 - SEA_RAY.w0) * Math.pow(Math.min(0.875, f + 0.06), 1.4);
+  const ink = f => (0.22 + 0.78 * Math.pow(Math.min(1, f + 0.125), 0.8)) * seaStep(0, 0.12, f);
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.strokeStyle = sat ? 'rgb(0,34,46)' : 'rgb(22,104,138)';
+  const level = (b, of) => (b + 1) * (b + 1) / (of * of);        // how strongly a step is drawn
+  for (const [more, al] of [[8, 0.035], [6.4, 0.04], [4.8, 0.045], [3.4, 0.05], [2.2, 0.05]]) for (let g = 0; g < SEA_GLOW; g++) for (let k = 0; k < 3; k++) {      // (two strokes, 7 and 3.6 px wider, showed as two rings on a sharp screen: five fainter ones fall off evenly)
+    ctx.lineWidth = width(along(1 + 3 * k)) + more; ctx.globalAlpha = weight * al * (sat ? 0.7 : 1) * level(g, SEA_GLOW) * [1, 0.7, 0.3][k]; ctx.stroke(glow[g][k]);
+  }
+  ctx.strokeStyle = '#fff';
+  for (let b = 0; b < SEA_INK; b++) for (let j = 0; j < SEA_CUT; j++) {       // (round ends on the see-through pieces of a tail would come out as beads)
+    const f = along(j), v = level(b, SEA_INK);
+    // (a streak that is going is narrower too: it shrinks as it fades)
+    ctx.lineCap = j ? 'butt' : 'round'; ctx.lineWidth = width(f) * (0.6 + 0.4 * v); ctx.globalAlpha = weight * ink(f) * v; ctx.stroke(paths[b][j]);
+  }
+  ctx.globalAlpha = 1;
+}
+// How much of the drawing is left at each point around the spot: little under a label, less along an arrow, none at the
+// pin. A picture of the map's size and a little more, at half the pixels, made again when the labels have moved.
+function seaQuiet(map) {
+  const q = map.quiet;
+  if (q.cv) return q;
+  const m = 8, W = q.W, H = q.H, cw = Math.ceil((W + 2 * m) / 2), ch = Math.ceil((H + 2 * m) / 2), v = new Float32Array(cw * ch).fill(1), mx = W / 2, my = H / 2;
+  const over = (x0, y0, x1, y1, f) => {   // the points of a box, each times f(x, y)
+    for (let j = Math.max(0, Math.floor((y0 + m) / 2)); j < Math.min(ch, Math.ceil((y1 + m) / 2)); j++) for (let i = Math.max(0, Math.floor((x0 + m) / 2)); i < Math.min(cw, Math.ceil((x1 + m) / 2)); i++) v[j * cw + i] *= f(2 * i + 1 - m, 2 * j + 1 - m);
+  };
+  over(mx - 22, my - 22, mx + 22, my + 22, (x, y) => seaStep(1, 13, Math.hypot(x - mx, y - my) - 8));
+  for (const p of q.places) { const r = p.h / 2; over(p.x - 13, p.y - 13, p.x + p.w + 13, p.y + p.h + 13, (x, y) => 0.1 + 0.9 * seaStep(1, 12, Math.hypot(Math.max(Math.abs(x - p.x - p.w / 2) - (p.w / 2 - r), 0), Math.max(Math.abs(y - p.y - p.h / 2) - (p.h / 2 - r), 0)) - r)); }
+  for (const a of q.arms) {
+    const t = a.deg * Math.PI / 180, ex = a.full * Math.sin(t), ey = -a.full * Math.cos(t);
+    over(mx + Math.min(0, ex) - 15, my + Math.min(0, ey) - 15, mx + Math.max(0, ex) + 15, my + Math.max(0, ey) + 15, (x, y) => { const u = Math.max(0, Math.min(1, ((x - mx) * ex + (y - my) * ey) / (ex * ex + ey * ey))); return 0.22 + 0.78 * seaStep(1, 10, Math.hypot(x - mx - u * ex, y - my - u * ey) - 4); });
+  }
+  q.cv = document.createElement('canvas'); q.cv.width = cw; q.cv.height = ch;
+  const c = q.cv.getContext('2d'), im = c.createImageData(cw, ch);
+  for (let i = 0; i < v.length; i++) im.data[4 * i + 3] = Math.round(255 * v[i]);
+  c.putImageData(im, 0, 0);
+  q.box = [-m - mx, -m - my, 2 * cw, 2 * ch];        // where it lies, in pixels from the spot
+  return q;
+}
+function seaDraw(now) {                  // one frame: the streaks where they are now, on the part of the canvas the map shows
+  const S = seaNow, cv = S.cv, map = S.map, calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches, began = performance.now();
+  const ctx = cv.getContext('2d'), res = S.res, sat = map.classList.contains('sat'), dt = calm || !S.was ? 0 : Math.min(0.1, (now - S.was) / 1000);
+  // what the map shows, in pixels from the spot, and where the canvas begins
+  const x0 = -S.W / 2 - (map.panX || 0), y0 = -S.H / 2 - (map.panY || 0), box = [x0, y0, x0 + S.W, y0 + S.H], ox = -S.pad[0] - S.px - S.W / 2, oy = -S.pad[1] - S.py - S.H / 2;
+  S.was = now; S.stale = false;
+  S.turn += dt * S.pace;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.setTransform(res, 0, 0, res, -ox * res, -oy * res);
+  ctx.save();
+  ctx.beginPath(); ctx.rect(x0 - 8, y0 - 8, S.W + 16, S.H + 16); ctx.clip();
+  // every drawing that is going out is drawn until it shows nothing: the one before this, the one before that
+  let over = 1;
+  for (let cur = S; cur.from; cur = cur.from) {
+    const t = seaFade(cur, now);
+    if (t >= 1) { cur.from = null; break; }
+    over *= 1 - t;
+    cur.from.turn += dt * cur.from.pace;
+    seaComets(ctx, cur.from, over * seaFade(cur.from, now), sat, box);
+  }
+  seaComets(ctx, S, seaFade(S, now), sat, box);
+  if (map.quiet) {                        // thinned under the labels, along the arrows and round the pin
+    const q = seaQuiet(map);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(...q.box); ctx.clip();
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(q.cv, ...q.box);
+    ctx.restore();
+  }
+  ctx.globalCompositeOperation = 'destination-out';        // and it runs out over the last pixels before the map's edge
+  for (const [gx0, gy0, gx1, gy1, rx, ry, rw, rh] of [[x0, 0, x0 + 9, 0, x0 - 8, y0 - 8, 17, S.H + 16], [x0 + S.W, 0, x0 + S.W - 9, 0, x0 + S.W - 9, y0 - 8, 17, S.H + 16], [0, y0, 0, y0 + 9, x0 - 8, y0 - 8, S.W + 16, 17], [0, y0 + S.H, 0, y0 + S.H - 9, x0 - 8, y0 + S.H - 9, S.W + 16, 17]]) {
+    const g = ctx.createLinearGradient(gx0, gy0, gx1, gy1);
+    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.25, 'rgba(0,0,0,.84)'); g.addColorStop(0.5, 'rgba(0,0,0,.5)'); g.addColorStop(0.75, 'rgba(0,0,0,.16)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(rx, ry, rw, rh);
+  }
+  ctx.restore();
+  ctx.globalCompositeOperation = 'source-over';
+  if (SEA_ASK) map.dataset.sea = S.said.join('/') + '/' + S.rays.length;
+  S.next = now + Math.max(14, 5 * (performance.now() - began) - 6);      // sixty a second where a frame is under some 4 ms, and a fifth of the time at most where it is more
 }
 // The map can be dragged and zoomed inside a field around its spot: MAP_FIELD web-map pixels of zoom 14 to either
 // side, which is the field the wave map is worked out for (tools/coast.py: 900 by 480 cells of 4). Nearer in, the same
 // field is more pixels, so there is more room to move in.
-const MAP_FIELD = [1800, 960], WAVE_PAD = [240, 220];
+const MAP_FIELD = [1800, 960];
 function panMap(map, x, y, redraw) {
-  const s = cur(), inner = map.querySelector('.mapin'), k = Math.pow(2, mapZ(s) - 14);
+  const s = cur(), inner = map.querySelector('.mapin'), cv = map.querySelector('.wavemap'), k = Math.pow(2, mapZ(s) - 14);
   const lx = Math.max(0, MAP_FIELD[0] * k - map.clientWidth / 2), ly = Math.max(0, MAP_FIELD[1] * k - map.clientHeight / 2);
   map.panX = Math.round(Math.max(-lx, Math.min(lx, x)));
   map.panY = Math.round(Math.max(-ly, Math.min(ly, y)));
   if (inner) inner.style.transform = `translate(${map.panX}px,${map.panY}px)`;
   mapTiles(map, s);
-  // the waves are drawn a little wider than the map shows: again once that is used up, or when asked
-  if (redraw || Math.abs(map.panX - (map.paintX || 0)) > WAVE_PAD[0] - 30 || Math.abs(map.panY - (map.paintY || 0)) > WAVE_PAD[1] - 30) {
-    map.paintX = map.panX; map.paintY = map.panY;
+  if (seaNow) seaNow.stale = true;
+  // the waves are drawn a little wider than the map shows (the canvas is that much larger): the canvas is moved along
+  // once a quarter of that room is used up, or when asked, and the rays are followed on into what is new
+  if (redraw || (cv && (Math.abs(map.panX - (map.paintX || 0)) > (cv.clientWidth - map.clientWidth) / 8 || Math.abs(map.panY - (map.paintY || 0)) > (cv.clientHeight - map.clientHeight) / 8))) {
+    map.paintX = Math.round(map.panX / SEA_STEP) * SEA_STEP; map.paintY = Math.round(map.panY / SEA_STEP) * SEA_STEP;
     seaShow(s, state.mapH);
   }
 }
@@ -2565,8 +2964,11 @@ function mapTiles(map, s) {             // the tiles the map shows now, and one 
   const z = mapZ(s), n = Math.pow(2, z), url = GROUNDS[mapLook(s)].url, X = (s.lon + 180) / 360 * n * 256, Y = (1 - Math.asinh(Math.tan(s.lat * Math.PI / 180)) / Math.PI) / 2 * n * 256;
   const px = map.panX || 0, py = map.panY || 0, W = map.clientWidth || 1280, H = map.clientHeight || 400;
   const x0 = Math.floor((X - W / 2 - px) / 256) - 1, x1 = Math.floor((X + W / 2 - px) / 256) + 1, y0 = Math.floor((Y - H / 2 - py) / 256) - 1, y1 = Math.floor((Y + H / 2 - py) / 256) + 1;
-  const have = new Set();
+  const have = new Set(), settle = () => {              // the new ground is all there: the old one under it can go
+    if ([...box.children].every(n => n.tagName !== 'IMG' || n.complete)) box.querySelectorAll('.was').forEach(n => n.remove());
+  };
   for (const im of [...box.children]) {
+    if (im.tagName !== 'IMG') continue;
     const [tz, tx, ty] = im.dataset.k.split('/').map(Number);
     if (tz !== z || im.dataset.g !== mapLook(s) || tx < x0 - 1 || tx > x1 + 1 || ty < y0 - 1 || ty > y1 + 1) im.remove(); else have.add(im.dataset.k);
   }
@@ -2576,34 +2978,100 @@ function mapTiles(map, s) {             // the tiles the map shows now, and one 
     const im = new Image();
     im.alt = ''; im.draggable = false; im.dataset.k = k; im.dataset.g = mapLook(s);
     im.style.left = Math.round(tx * 256 - X) + 'px'; im.style.top = Math.round(ty * 256 - Y) + 'px';
+    im.onload = im.onerror = settle;
     im.src = url(z, (tx % n + n) % n, ty);
     box.appendChild(im);
   }
 }
+// Whose a stroke on the map is. A mouse drags the map. A finger that sets off up or down scrolls the page, as it does
+// anywhere else, and the map keeps still; a finger that sets off sideways moves the map, and goes on moving it
+// whichever way it turns, until it lifts. Two fingers move the map and zoom it about the point between them.
+// (Before, a map took every stroke once it had been touched. Tried in mobile Safari, a thumb scrolling past was
+// caught by it: the first stroke scrolled the page, the second one moved the map and the page stood still.)
+let mapWhose = null;                    // 'map', 'page', or nothing while a finger has not set off yet
+const mapTouch = e => { if (e.cancelable && (mapWhose === 'map' || e.touches.length > 1)) e.preventDefault(); };      // the page stays where it is under a stroke that is the map's
+// Two taps bring the map a step nearer. Safari zooms the whole page at a double tap, whatever touch-action says short of
+// "none" (tried: pan-y and manipulation both let it), and it does so at two quick taps on + as well. So the second of two
+// taps is taken from it as it lands (mapTwice), and the taps are answered here: a step nearer on the map, a press on a
+// button. A button answers every tap itself and at once, because the click Safari sends after a tap comes late, and not at
+// all when a second tap follows; when it does come it is not counted again (mapWire).
+function mapTwice(e) {
+  const map = e.currentTarget, t = e.touches[0], was = map.tapped;
+  map.down = e.touches.length === 1 ? {x: t.clientX, y: t.clientY, second: !!was && e.cancelable && e.timeStamp - was.t < 350 && Math.hypot(t.clientX - was.x, t.clientY - was.y) < 30} : null;
+  if (map.down && map.down.second) e.preventDefault();
+}
+function mapTap(e) {
+  const map = e.currentTarget, t = e.changedTouches[0], d = map.down, tap = d && !e.touches.length && Math.hypot(t.clientX - d.x, t.clientY - d.y) < 10;
+  const press = e.target.closest('.mapctl button'), r = map.getBoundingClientRect();
+  map.down = null;
+  map.tapped = tap && (press || !d.second) ? {t: e.timeStamp, x: t.clientX, y: t.clientY} : null;
+  if (tap && press) { map.pressed = performance.now(); press.click(); }
+  else if (tap && d.second && !e.target.closest('a')) { map.twice = performance.now(); setMap({z: 1}, t.clientX - r.left - r.width / 2, t.clientY - r.top - r.height / 2); }
+}
+function mapWire(map) {                 // a new map: the browser has to know before a finger lands that its strokes may be taken
+  map.wired = true;
+  map.addEventListener('touchmove', mapTouch, {passive: false});
+  map.addEventListener('touchstart', mapTwice, {passive: false});
+  map.addEventListener('touchend', mapTap);
+  map.addEventListener('click', e => { if (e.isTrusted && performance.now() - map.pressed < 700 && e.target.closest('.mapctl button')) e.stopPropagation(); }, true);
+  map.addEventListener('gesturestart', e => e.preventDefault());       // Safari's own pinch would zoom the whole page
+}
+function mapHint(map, rested) {         // one finger going up or down on a map that was just used, or that it rested on first: it wants the map, and is told how
+  if (!rested && performance.now() - (map.used || -1e9) > 8000) return;
+  map.classList.add('hinting');
+  clearTimeout(map.hinted);
+  map.hinted = setTimeout(() => map.classList.remove('hinting'), 1800);
+}
 {
   const held = new Map();               // the fingers (or the mouse button) on the map
-  let pinch = 0;
+  let pinch = 0, mid = null;
   const at = (map, e) => { const r = map.getBoundingClientRect(); return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2]; };
   document.addEventListener('pointerdown', e => {
-    const map = e.target.closest('.map');
+    if (e.isPrimary) { held.clear(); mapWhose = null; }        // a first finger: whatever was left over from the last stroke is over
+    const first = [...held.values()].find(p => p.map), map = first ? first.map : e.target.closest('.map');      // a second finger belongs with the first, wherever it lands
     document.querySelectorAll('.map.live').forEach(m => { if (m !== map) m.classList.remove('live'); });
-    if (!map || e.button || e.target.closest('button,a') || !map.querySelector('.tiles')) return;
-    map.classList.add('live');          // from the first touch until the pointer leaves (or a finger lands elsewhere), the wheel and every stroke belong to the map
-    held.set(e.pointerId, {x: e.clientX, y: e.clientY, map});
+    if (!map) {                         // a finger beside the map: on so small a map it may be the first of the two that spread or pinch
+      if (e.pointerType === 'touch') held.set(e.pointerId, {x: e.clientX, y: e.clientY, t: e.timeStamp, map: null});
+      return;
+    }
+    if (e.button || !map.querySelector('.tiles') || (!first && e.target.closest('button,a'))) return;
+    held.forEach((p, id) => { if (p.map || e.timeStamp - p.t < 300) p.map = map; else held.delete(id); });      // it belongs with this one if it landed just before (a thumb that rests on the page does not)
+    held.set(e.pointerId, {x: e.clientX, y: e.clientY, t: e.timeStamp, map});
+    mapWhose = held.size > 1 || e.pointerType === 'mouse' ? 'map' : null;
     pinch = 0;
-    if (e.pointerType === 'mouse') e.preventDefault();
+    if (e.pointerType === 'mouse') { map.classList.add('live'); e.preventDefault(); }      // from a click until the pointer leaves, the wheel is the map's too
   });
   addEventListener('pointermove', e => {
     const p = held.get(e.pointerId);
     if (!p) return;
-    const map = p.map, dx = e.clientX - p.x, dy = e.clientY - p.y;
+    const map = p.map;
+    if (!map) { p.x = e.clientX; p.y = e.clientY; return; }
+    if (held.size === 1) {
+      if (!mapWhose) {                  // a finger has to set off before it shows where it is going
+        const dx = e.clientX - p.x, dy = e.clientY - p.y;
+        if (dx * dx + dy * dy < 64) return;
+        mapWhose = Math.abs(dx) > Math.abs(dy) ? 'map' : 'page';
+        if (mapWhose === 'page') mapHint(map, e.timeStamp - p.t > 300);
+        p.x = e.clientX; p.y = e.clientY;                      // the map sets off from here, without a jump
+      }
+      if (mapWhose !== 'map') return;
+      const dx = e.clientX - p.x, dy = e.clientY - p.y;
+      p.x = e.clientX; p.y = e.clientY;
+      map.classList.add('held');
+      map.used = performance.now();
+      panMap(map, (map.panX || 0) + dx, (map.panY || 0) + dy);
+      return;
+    }
     p.x = e.clientX; p.y = e.clientY;
-    if (held.size === 1) { map.classList.add('held'); panMap(map, (map.panX || 0) + dx, (map.panY || 0) + dy); return; }
-    const [a, b] = [...held.values()], far = Math.hypot(a.x - b.x, a.y - b.y);
-    if (!pinch) pinch = far;
-    else if (far > pinch * 1.45 || far < pinch / 1.45) {         // two fingers apart or together: one step, about the point between them
+    const [a, b] = [...held.values()], far = Math.hypot(a.x - b.x, a.y - b.y), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+    if (!pinch) { pinch = far; mid = [cx, cy]; return; }
+    map.classList.add('held');
+    map.used = performance.now();
+    panMap(map, (map.panX || 0) + cx - mid[0], (map.panY || 0) + cy - mid[1]);       // the map goes where the point between the fingers goes
+    mid = [cx, cy];
+    if (far > pinch * 1.45 || far < pinch / 1.45) {            // apart or together: one step, about that point
       const r = map.getBoundingClientRect();
-      setMap({z: far > pinch ? 1 : -1}, (a.x + b.x) / 2 - r.left - r.width / 2, (a.y + b.y) / 2 - r.top - r.height / 2);
+      setMap({z: far > pinch ? 1 : -1}, cx - r.left - r.width / 2, cy - r.top - r.height / 2);
       pinch = far;
     }
   });
@@ -2612,13 +3080,16 @@ function mapTiles(map, s) {             // the tiles the map shows now, and one 
     if (!p) return;
     held.delete(e.pointerId);
     pinch = 0;
-    if (!held.size) { p.map.classList.remove('held'); panMap(p.map, p.map.panX || 0, p.map.panY || 0, p.map.panX !== p.map.paintX || p.map.panY !== p.map.paintY); }
+    if (!p.map || held.size) return;
+    if (!mapWhose && e.type === 'pointerup') p.map.used = performance.now();        // a tap on the map: the reader is at the map
+    p.map.classList.remove('held');
+    panMap(p.map, p.map.panX || 0, p.map.panY || 0, (p.map.panX || 0) !== (p.map.paintX || 0) || (p.map.panY || 0) !== (p.map.paintY || 0));
   };
   addEventListener('pointerup', up);
   addEventListener('pointercancel', up);
   document.addEventListener('pointerout', e => { const map = e.target.closest && e.target.closest('.map'); if (map && e.pointerType === 'mouse' && !map.contains(e.relatedTarget)) map.classList.remove('live'); });
   let turned = 0;
-  document.addEventListener('wheel', e => {       // the wheel zooms once the map has been touched, or with Ctrl (which is also a pinch on a trackpad); else it scrolls the page
+  document.addEventListener('wheel', e => {       // the wheel zooms once the map has been clicked, or with Ctrl (which is also a pinch on a trackpad); else it scrolls the page
     const map = e.target.closest('.map');
     if (!map || !(map.classList.contains('live') || e.ctrlKey) || !map.querySelector('.tiles')) return;
     e.preventDefault();
@@ -2629,9 +3100,10 @@ function mapTiles(map, s) {             // the tiles the map shows now, and one 
   }, {passive: false});
   document.addEventListener('dblclick', e => {
     const map = e.target.closest('.map');
-    if (map && !e.target.closest('button,a') && map.querySelector('.tiles')) setMap({z: 1}, ...at(map, e));
+    if (map && !e.target.closest('button,a') && map.querySelector('.tiles') && !(performance.now() - map.twice < 700)) setMap({z: 1}, ...at(map, e));      // (two taps were mapTap's already)
   });
 }
+const MAP_HINT = '<span class="maphint" aria-hidden="true">Use two fingers to move the map</span>';
 function tilesHTML(url, z, x, y, look) {      // the tiles around the spot the map opens with, before it has a size: seven by five
   const tx = Math.floor(x), ty = Math.floor(y), n = Math.pow(2, z);
   let out = '';
@@ -2656,9 +3128,9 @@ function mapHTML(s) {
       + `<text x="${sea[0].toFixed(0)}" y="${(sea[1] + 4).toFixed(0)}">sea</text><text x="${land[0].toFixed(0)}" y="${(land[1] + 4).toFixed(0)}">land</text></svg>`;
   }
   // each arrow is an arm that turns around the spot itself, so it always aims at the pin
-  return `<section class="where"><div class="whead"></div><figure class="map${online && mapLook(s) === 'sat' ? ' sat' : ''}" aria-label="Map of ${esc(s.name)} with wind and swell direction"><div class="mapin">${ground}<canvas class="wavemap" aria-hidden="true"></canvas>`
+  return `<section class="where"><div class="whead"></div><figure class="map${online && mapLook(s) === 'sat' ? ' sat' : ''}" aria-label="Map of ${esc(s.name)} with wind and swell direction"><div class="mapclip"><div class="mapin">${ground}<canvas class="wavemap" aria-hidden="true"></canvas>`
     + '<div class="arm a-swell"><span class="shaft"></span><span class="head"></span></div><div class="arm a-wind"><span class="shaft"></span><span class="head"></span></div><span class="pin"></span>'
-    + '<div class="tag t-swell"></div><div class="tag t-wind"></div></div><span class="north" aria-hidden="true">N</span>'
+    + '<div class="tag t-swell"></div><div class="tag t-wind"></div></div></div><span class="north" aria-hidden="true">N</span>' + MAP_HINT
     + (online ? mapCtlHTML(s) : '')
     + '</figure><div class="winfo"></div></section>';
 }
@@ -2671,9 +3143,50 @@ function liftHead(box) {           // the title and the hour sit above the map, 
   const head = box.parentNode.querySelector('.whead');
   if (head) head.replaceChildren(box.querySelector('.hd'), box.querySelector('.wtime'));
 }
+// Where the labels of the arrows go. A label's first choice is past the tail of its arrow, as if the arrow went on. A
+// small map has no room for that, so there are eight more places around the tail. Each place is weighed by what it would
+// cover (the pin, the arrows and most of all their heads, the buttons, the credit, the other label) and by how far it had
+// to be pushed to stay inside the map, and the lightest wins. (Pushed back inside a phone's map, the first choice used to
+// land on the pin, on its own arrow or on the other label.)
+function tagPlaces(map, arrows) {       // arrows: [{deg, full, w, h}], the answer: the labels' top left corners
+  const W = map.clientWidth, H = map.clientHeight, mx = W / 2, my = H / 2;
+  const boxes = ['.attr', '.mapctl', '.north'].map(q => map.querySelector(q)).filter(Boolean).map(n => [n.offsetLeft - 5, n.offsetTop - 5, n.offsetLeft + n.offsetWidth + 5, n.offsetTop + n.offsetHeight + 5]);
+  const dots = [];                      // the pin and points along the arrows: the head counts most, the fading tail least
+  arrows.forEach(a => { const t = a.deg * Math.PI / 180; for (let r = 0; r <= a.full; r += 5) dots.push([mx + r * Math.sin(t), my - r * Math.cos(t), r < 12 ? 40 : r < 0.45 * a.full ? 14 : r < 0.8 * a.full ? 7 : 2]); });
+  const weigh = (x, y, w, h) => {
+    let c = 0;
+    for (const [l, t, r, b] of boxes) if (x < r && x + w > l && y < b && y + h > t) c += 300;
+    for (const [px, py, k] of dots) if (px > x - 4 && px < x + w + 4 && py > y - 4 && py < y + h + 4) c += k;
+    return c;
+  };
+  const places = arrows.map(a => {
+    const t = a.deg * Math.PI / 180, sin = Math.sin(t), cos = Math.cos(t), past = a.full + 8 + (a.w / 2) * Math.abs(sin) + (a.h / 2) * Math.abs(cos);
+    const mids = [[mx + past * sin, my - past * cos]];
+    for (const [i, j] of [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [-1, -1], [1, 1], [-1, 1]]) mids.push([mx + a.full * sin + i * (a.w / 2 + 9), my - a.full * cos + j * (a.h / 2 + 9)]);
+    return mids.map(([cx, cy], n) => {
+      const x = Math.max(6, Math.min(cx - a.w / 2, W - a.w - 6));
+      let y = Math.max(6, Math.min(cy - a.h / 2, H - a.h - 6));
+      for (const [l, t, r, b] of boxes) if (x < r && x + a.w > l && y < b && y + a.h > t) y = t > H / 2 ? t - a.h : b;      // up from under the buttons and the credit, down from the north mark
+      return {x, y, w: a.w, h: a.h, c: weigh(x, y, a.w, a.h) + n + Math.hypot(x + a.w / 2 - cx, y + a.h / 2 - cy)};
+    });
+  });
+  let best = null;
+  const pick = (i, got, c) => {
+    if (i === places.length) { if (!best || c < best.c) best = {c, got: got.slice()}; return; }
+    for (const p of places[i]) {
+      const touch = got.some(o => p.x < o.x + o.w + 4 && o.x < p.x + p.w + 4 && p.y < o.y + o.h + 4 && o.y < p.y + p.h + 4);
+      got.push(p);
+      pick(i + 1, got, c + p.c + (touch ? 300 : 0));
+      got.pop();
+    }
+  };
+  pick(0, [], 0);
+  return best.got;
+}
 function updateMap(s, h, instant) {
   const map = document.querySelector('.map'), box = document.querySelector('.winfo');
   if (!map || !h) return;
+  if (!map.wired) mapWire(map);
   state.mapH = h;
   const fresh = instant || !map.dataset.ready;      // first placement and resizes snap, everything else glides
   if (fresh) map.classList.add('noanim');
@@ -2687,45 +3200,24 @@ function updateMap(s, h, instant) {
     a -= push;
     b += push;
   }
-  const fan = !calm && Math.abs(gap) < 60;           // arrows close together: their labels go on the outer sides
-  const set = (key, deg, frac, html, turnSide) => {
+  const set = (key, deg, frac, html) => {
     const arm = map.querySelector('.a-' + key), tag = map.querySelector('.t-' + key);
     tag.innerHTML = html;
     const prev = arm.angle == null ? deg : arm.angle, next = prev + ((deg - prev + 540) % 360 - 180);   // turn the short way round
     arm.angle = next;
     arm.style.transform = `rotate(${next.toFixed(1)}deg)`;
-    const t = deg * Math.PI / 180, sin = Math.sin(t), cos = Math.cos(t), sn = Math.abs(sin), cs = Math.abs(cos), w = tag.offsetWidth, hh = tag.offsetHeight;
-    const full = frac * m, reach = (w / 2) * sn + (hh / 2) * cs;      // how far the upright label sticks out along the arrow
-    const room = Math.min(sn > 0.01 ? (W / 2 - w / 2 - 6) / sn : 1e9, cs > 0.01 ? (H / 2 - hh / 2 - 6) / cs : 1e9);
-    let cx, cy;
-    if (room - 8 - reach >= full) {                  // room past the tail: the label continues the arrow
-      cx = (full + 8 + reach) * sin;
-      cy = -(full + 8 + reach) * cos;
-    } else {                                         // no room: keep the arrow long and put the label beside its tail
-      const side = fan ? turnSide : (sin < 0 ? 1 : -1), nx = side * cos, ny = side * sin;      // default: the upper side
-      const off = (w / 2) * Math.abs(nx) + (hh / 2) * Math.abs(ny) + 9;
-      cx = full * sin + nx * off;
-      cy = -full * cos + ny * off;
-    }
-    arm.style.setProperty('--tail', full.toFixed(0) + 'px');
-    return {tag, arm, w, h: hh, x: W / 2 + cx - w / 2, y: H / 2 + cy - hh / 2};
+    arm.style.setProperty('--tail', (frac * m).toFixed(0) + 'px');
+    return {tag, arm, deg, full: frac * m, w: tag.offsetWidth, h: tag.offsetHeight};
   };
-  const A = set('swell', a, 0.4, `<i style="background:#12303A"></i><span>Swell</span><b>${m1(h.wh)} m, ${Math.round(h.wt)} s</b>`, gap >= 0 ? -1 : 1);
-  const B = set('wind', b, 0.29, `<i style="background:${col}"></i><span>Wind</span><b>${h.ws} kn</b><span style="color:${col};font-weight:700">${KIND_WORD[h.kind] || ''}</span>`, gap >= 0 ? 1 : -1);
+  const A = set('swell', a, 0.4, `<i style="background:#12303A"></i><span>Swell</span><b>${m1(h.wh)} m, ${Math.round(h.wt)} s</b>`);
+  const B = set('wind', b, 0.29, `<i style="background:${col}"></i><span>Wind</span><b>${h.ws} kn</b><span class="kw" style="color:${col};font-weight:700">${KIND_WORD[h.kind] || ''}</span>`);
   B.arm.style.setProperty('--c', col);
   B.arm.style.opacity = B.tag.style.opacity = calm ? 0 : 1;
-  const ox = Math.min(A.x + A.w, B.x + B.w) - Math.max(A.x, B.x), oy = Math.min(A.y + A.h, B.y + B.h) - Math.max(A.y, B.y);
-  if (!calm && ox > -4 && oy > -4) {                  // the two labels touch: slide them apart the short way
-    if (oy <= ox) { const k = (oy + 4) / 2 * (A.y <= B.y ? -1 : 1); A.y += k; B.y -= k; }
-    else { const k = (ox + 4) / 2 * (A.x <= B.x ? -1 : 1); A.x += k; B.x -= k; }
-  }
-  const ctl = map.querySelector('.mapctl'), cw = ctl ? ctl.offsetLeft + ctl.offsetWidth + 6 : 0, ct = ctl ? ctl.offsetTop - 6 : H;
-  [A, B].forEach(o => {
-    const x = Math.max(6, Math.min(o.x, W - o.w - 6));
-    let y = Math.max(6, Math.min(o.y, H - o.h - 6));
-    if (x < cw && y + o.h > ct) y = ct - o.h;          // not under the map's buttons
-    o.tag.style.transform = `translate(${x.toFixed(0)}px,${y.toFixed(0)}px)`;
-  });
+  const places = tagPlaces(map, calm ? [A] : [A, B]);
+  places.forEach((at, i) => { [A, B][i].tag.style.transform = `translate(${at.x.toFixed(0)}px,${at.y.toFixed(0)}px)`; });
+  // the wave map is thinned under the labels, along the arrows and round the pin (seaQuiet)
+  map.quiet = {W, H, places: places.map(({x, y, w, h}) => ({x, y, w, h})), arms: (calm ? [A] : [A, B]).map(a => ({deg: a.deg, full: a.full}))};
+  if (seaNow) seaNow.stale = true;
   if (fresh) {
     void map.offsetWidth;
     map.classList.remove('noanim');
@@ -2784,7 +3276,7 @@ const GUIDES = {
     steps: [
       ['Star the spots you surf.', 'They become My spots: the headline is about them and they stay one click away.'],
       ['Read the headline.', 'It names the next window at your spots, or says there is none. In the list, an orange dot marks a spot with a window coming up.'],
-      ['Open a spot and pick a day.', 'The sentence above the chart says in plain words what that day looks like.'],
+      ['Open a spot and pick a day.', 'The card above the chart says in a sentence and a few short lines what that day looks like.'],
       ['Check what is behind the score.', 'Wave height, period and wind over the whole forecast, with the limits drawn in.'],
       ['Put a spot in your calendar.', 'Press Subscribe to calendar next to its name and pick Google, Apple or Outlook. Its windows then show up as events and update by themselves.'],
     ],
@@ -2804,7 +3296,7 @@ const GUIDES = {
       'An hour with a thunderstorm in the forecast scores 2 at most, whatever the waves: lightning is a reason to stay on the beach.',
     ],
     tips: [
-      'Open a day: the sentence on top describes it, the charts stretch to that day, and "Hour by hour" under them lists every hour.',
+      'Open a day: the card on top describes it, the charts stretch to that day, and "Hour by hour" under them lists every hour.',
       'Windows more than three days out move around. Check again the evening before.',
     ],
     watch: 'The score reads weather models, not the beach. Sandbanks are not in it, and the tide only at spots known to work at a certain tide.',
@@ -2863,7 +3355,7 @@ const GUIDES = {
     read: [
       'The blend is the default: the middle of five wave models. Close to the coast that is steadier than any single one.',
       "GFS-Wave is the model behind Windguru's standard wave forecast. EWAM and GWAM are the German weather service's wave models, which Windguru offers too. Pick one of them to see the numbers people quote from there.",
-      'A single model is fetched live for the spot you have open and for My spots. The score, the windows and the sentence are worked out again from it.',
+      'A single model is fetched live for the spot you have open and for My spots. The score, the windows and the day card are worked out again from it.',
     ],
     tips: ['If the blend and one model are far apart, trust neither too much and look at the webcam.'],
     watch: 'Wind always comes from the same local weather model, so wind can still differ from Windguru. The calendars always use the blend.',
@@ -2885,7 +3377,8 @@ const GUIDES = {
     read: [
       'The thick line is wind speed in knots. The thin line is gusts.',
       'On the map, the solid dark arrow is the swell and the dashed coloured one is the wind. Each comes from where it is drawn and points at the spot, with its numbers beside it, for the hour you point at.',
-      'The moving lines on the map are the crests of that hour\'s swell. They turn towards the shore as the water gets shallow and wrap around a breakwater or a headland. Where they fade and the water is shaded, less of the swell arrives. The depth is a guess from the distance to the shore, so sandbanks and reefs are not in it.',
+      'The white streaks on the map follow that hour\'s swell on its way to the shore. They turn towards the shore as the water gets shallow and wrap around a breakwater or a headland. Where less of the swell arrives they are fewer and fainter, and behind a wall there are none. The depth is a guess from the distance to the shore, so sandbanks and reefs are not in it, and the score is worked out without this picture.',
+      'The map can be moved and zoomed. Drag it: one finger sideways, or two fingers any way (one finger up or down scrolls the page). A pinch, a double tap or the + and − buttons zoom it.',
       'Under the chart, small arrows show where the wind is blowing to. Green is offshore or nearly calm: clean wave faces. Grey is cross-shore. Coral is onshore: bumpy.',
     ],
     tips: ['Under 5 kn any direction works. Offshore is good up to about 20 kn. Onshore above 12 kn ruins most days.'],
@@ -3075,40 +3568,54 @@ function skiDaySummary(s, d) {
   const win = s.wins.find(w => d.dl.some(h => h.ms >= w.s && h.ms < w.e));
   const sky = skiSkyOfDay(d.dl), ccs = hrs.map(h => h.cc).filter(v => v != null), cloud = ccs.length ? median(ccs) : 60;
 
-  let tail, word, why;
+  let tail, word;
   if (best.score >= 8) { tail = fresh >= 10 ? 'with fresh powder' : 'with great skiing'; word = 'great'; }
   else if (best.score >= 6.5) { tail = fresh >= 10 ? 'with fresh snow' : 'with good skiing'; word = 'good'; }
   else if (best.score >= MIN) { tail = 'with decent skiing'; word = 'decent'; }
-  else if (rain >= 1) { tail = 'and wet on the slopes'; word = 'wet'; why = 'Rain on the snow: heavy and wet, and icy once it freezes again.'; }
-  else if (gust >= 70) { tail = /stormy/.test(sky) ? 'with wild wind' : 'and stormy'; word = 'stormy'; why = `Gusts up to ${gust} km/h: the upper lifts will probably stop.`; }
-  else if (most(h => h.kind === 'thin')) { tail = 'with hardly any snow'; word = 'thin'; why = 'The weather model sees almost no snow up here. Only runs on machine-made snow will be open, if any.'; }
-  else if (most(h => h.kind === 'fog')) { tail = 'and flat light'; word = 'foggy'; why = 'Fog most of the day: you cannot see the bumps.'; }
-  else if (ws >= 30) { tail = 'and windy'; word = 'windy'; why = 'Windy: cold on the lifts, and the top ones may close.'; }
-  else if (feels < -25) { tail = 'and bitterly cold'; word = 'bitter'; why = 'Bitterly cold with the wind: short runs, cover your face.'; }
-  else if (t >= 6) { tail = 'and slushy'; word = 'slushy'; why = 'Warm: the snow turns soft and heavy by midday. Go early.'; }
-  else { tail = /sunny/.test(sky) ? 'but nothing special' : 'and grey'; word = 'so-so'; why = 'Not much sun: fine for laps on groomed runs, nothing special.'; }
+  else if (rain >= 1) { tail = 'and wet on the slopes'; word = 'wet'; }
+  else if (gust >= 70) { tail = /stormy/.test(sky) ? 'with wild wind' : 'and stormy'; word = 'stormy'; }
+  else if (most(h => h.kind === 'thin')) { tail = 'with hardly any snow'; word = 'thin'; }
+  else if (most(h => h.kind === 'fog')) { tail = 'and flat light'; word = 'foggy'; }
+  else if (ws >= 30) { tail = 'and windy'; word = 'windy'; }
+  else if (feels < -25) { tail = 'and bitterly cold'; word = 'bitter'; }
+  else if (t >= 6) { tail = 'and slushy'; word = 'slushy'; }
+  else { tail = /sunny/.test(sky) ? 'but nothing special' : 'and grey'; word = 'so-so'; }
 
   const gone = !isToday && d.all[d.all.length - 1].ms < NOW;
   const subject = done ? 'Today was' : isToday ? 'Today is' : d.key === dk.yesterday ? 'Yesterday was' : gone ? FL[tz].format(d.ms) + ' was'
     : d.key === dk.tomorrow ? 'Tomorrow looks' : FL[tz].format(d.ms) + ' looks';
   const head = `${subject} ${sky}${sky.includes(' with ') ? ',' : ''} ${tail}.`;
 
+  // The lines under the headline, one finding each: when to go, the snow, the sky, the wind on the lifts and the air up there.
   const allDay = win && win.s <= d.dl[0].ms && win.e >= d.dl[d.dl.length - 1].e;
-  let verdict;
-  if (win && gone) verdict = `The good hours were ${hhmm(win.s, tz)} to ${hhmm(win.e, tz)} (${fmt(win.best)}/10).`;
-  else if (gone) verdict = (best.score >= MIN ? '' : why + ' ') + `The best hour was around ${hhmm(best.ms, tz)} (${fmt(best.score)}/10).`;
-  else if (allDay) verdict = `Good from the first lift to the last (${fmt(win.best)}/10).`;
-  else if (win) verdict = `Go between ${hhmm(win.s, tz)} and ${hhmm(win.e, tz)}, that is when it is best (${fmt(win.best)}/10).`;
-  else if (best.score >= MIN) verdict = `Worth it around ${hhmm(best.ms, tz)} (${fmt(best.score)}/10), but only for a short while.`;
-  else verdict = why + (best.score >= 3 ? ` Your best chance is around ${hhmm(best.ms, tz)} (${fmt(best.score)}/10).` : '');
-  const snow = (fresh >= 2 ? `${Math.round(fresh)} cm of new snow` : 'No new snow')
-    + (depth != null ? `, about ${depth} cm on the ground.` : '.')
-    + (!gone && during >= 3 ? ` More falls during the day.` : '');
-  const air = ws < 15 ? `Light wind (${ws} km/h).` : ws < 30 ? `A breeze (${ws} km/h, gusts ${gust}).` : `Strong wind (${ws} km/h, gusts ${gust}): the top lifts may stop.`;
-  const low = Math.round(t + 0.0065 * (s.elev - s.base));
-  const cold = `${minus(t)} °C at ${s.elev} m, about ${minus(low)} °C at the bottom` + (feels <= -18 ? `; it feels like ${minus(feels)} °C` : '') + '.';
-  const wet = during + rain >= 1 && fl != null ? (fl - 300 > s.base ? ` Rain below about ${Math.round((fl - 300) / 100) * 100} m.` : ' Snow all the way down.') : '';
-  return {head, more: [verdict, snow, air, cold + wet].join(' '), ski: true,
+  const was = gone || done, lines = [], clock = hhmm(best.ms, tz), ten = x => fmt(x) + '/10';
+  if (win) lines.push(dayLine(win.best >= 8 ? 'best' : 'good',
+    allDay && !was ? 'Good from first lift to last' : `${was ? 'Good hours were' : 'Go'} ${hhmm(win.s, tz)}–${hhmm(win.e, tz)}`, ten(win.best)));
+  else lines.push(dayLine(best.score >= MIN ? 'good' : best.score >= 3 ? 'fair' : 'bad',
+    was ? `Best was around ${clock}` : best.score >= MIN ? `A short chance around ${clock}` : `Best around ${clock}`, ten(best.score)));
+  const storm = stormLine(hrs, tz, was, 'Thunder, better indoors');
+  if (storm) lines.push(storm);
+  const falls = during + rain >= 1 && fl != null, rainTo = falls && fl - 300 > s.base ? Math.round((fl - 300) / 100) * 100 : null;      // where rain turns to snow, when that is on the slopes
+  if (fresh >= 2) lines.push(dayLine('good', falls && rainTo == null ? 'New snow, all the way down' : 'New snow', `${Math.round(fresh)} cm`));
+  if (depth != null) lines.push(dayLine(most(h => h.kind === 'thin') ? 'bad' : depth >= 30 ? 'good' : 'fair',
+    most(h => h.kind === 'thin') ? 'Thin cover on the ground' : fresh >= 2 ? 'Snow on the ground' : 'Snow on the ground, none new', `${depth} cm`));
+  else if (fresh < 2) lines.push(dayLine('plain', 'No new snow'));
+  const base = /sunny/.test(sky) ? 0 : /partly/.test(sky) ? 1 : 2, some = / with some snow/.test(sky) ? 1 : / with some rain/.test(sky) ? 2 : 0, share = `${Math.round(cloud)} % cloud`;
+  lines.push(sky === 'stormy' ? dayLine('bad', 'Storm on the mountain')
+    : sky === 'rainy' ? dayLine('bad', 'Rain on the slopes', `${Math.round(rain)} mm`)
+    : sky === 'snowy' ? dayLine('fair', 'Snowing, flat light', `+${Math.round(during)} cm`)
+    : sky === 'foggy' ? dayLine('bad', 'Fog, flat light')
+    : some === 1 ? dayLine(base === 2 ? 'fair' : 'good', ['Sun with some snow', 'Sun, cloud and some snow', 'Cloudy with some snow'][base], share)
+    : some === 2 ? dayLine('fair', ['Sun with some rain', 'Sun, cloud and some rain', 'Cloudy with some rain'][base], share)
+    : dayLine(base === 2 ? 'fair' : 'good', ['Sunny, clear view', 'Sun and cloud', 'Cloudy, flat light'][base], share));
+  lines.push(ws >= 30 || gust >= 70 ? dayLine('bad', 'Strong gusts, lifts may stop', `${gust} km/h`)
+    : ws >= 15 ? dayLine('fair', 'A breeze on the lifts', `gusts ${gust} km/h`) : dayLine('good', 'Light wind on the lifts', `${ws} km/h`));
+  const deg = `${minus(t)} °C`;
+  // one line for the air: how cold it feels when that is the news, else where the rain starts on a day it reaches the slopes, else the temperature up there
+  lines.push(feels < -25 ? dayLine('bad', `Bitter cold, feels like ${minus(feels)} °C`, deg) : feels <= -18 ? dayLine('fair', `Cold, feels like ${minus(feels)} °C`, deg)
+    : rainTo != null ? dayLine(rain >= 1 ? 'bad' : 'fair', 'Rain below', `${rainTo} m`)
+    : t >= 6 ? dayLine('fair', 'Warm, soft snow by midday', deg) : dayLine('plain', `Up at ${s.elev} m`, deg));
+  return {head, lines, ski: true,
           gear: {fresh, depth, temp: t, feels, gust, rain, bright: /foggy/.test(sky) || during >= 3 ? Math.min(20, 100 - cloud) : 100 - cloud}, gearWhen: 'lift hours', gearPoor: best.score < MIN,
           scene: {sky, depth, fresh, windy: ws >= 25 || gust >= 55, rain: rain >= 1, snowing: during >= 1 && !gone}};
 }
@@ -3162,7 +3669,7 @@ function skiSceneHTML(say) {
   const pan = (n, secs, inner) => `<g class="layer l${n}"><g class="pan" style="--d:${secs}s"><g>${inner}</g><g transform="translate(1199.5)">${inner}</g></g></g>`;
   return `<div class="${sc.cls}"><span class="sk s-sun"></span><span class="sk s-cloud"></span><span class="sk s-rain"></span><span class="sk s-fog"></span>`
     + '<span class="sun">' + SUN + '</span><span class="clouds"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></span>'
-    + `<p class="say">${esc(say.head)}</p><p class="saymore">${esc(say.more)}</p>` + gearBits(say)
+    + `<p class="say">${esc(say.head)}</p><ul class="saymore">${linesHTML(say)}</ul>` + gearBits(say)
     + '<svg class="mtn" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>'
     + '<filter id="fogblur" x="-10%" y="-150%" width="120%" height="400%"><feGaussianBlur stdDeviation="9"/></filter>'
     + `<clipPath id="cap1"><rect class="cap" width="1200" height="170" style="${caps[0]}"/></clipPath>`
@@ -3315,9 +3822,9 @@ function skiMapHTML(s) {
   } else {
     ground = `<svg class="sketch" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="${FAR}" transform="translate(-450 120) scale(1)" fill="#C9D2E2"/><text x="150" y="70">mountains</text></svg>`;
   }
-  return `<section class="where"><div class="whead"></div><figure class="map" aria-label="Map of ${esc(s.name)} with the wind direction"><div class="mapin">${ground}`
+  return `<section class="where"><div class="whead"></div><figure class="map" aria-label="Map of ${esc(s.name)} with the wind direction"><div class="mapclip"><div class="mapin">${ground}`
     + '<div class="arm a-wind"><span class="shaft"></span><span class="head"></span></div><span class="pin"></span>'
-    + '<div class="tag t-wind"></div></div><span class="north" aria-hidden="true">N</span>'
+    + '<div class="tag t-wind"></div></div></div><span class="north" aria-hidden="true">N</span>' + MAP_HINT
     + (online ? mapCtlHTML(s) : '')
     + '</figure><div class="winfo"></div></section>';
 }
@@ -3327,20 +3834,14 @@ const SKI_MAP_COL = {light: '#2B58A3', breezy: '#5B6681', strong: '#C9472E'};
 function updateSkiMap(s, h, map, box, fresh) {
   const k = windKind(h.ws), col = SKI_MAP_COL[k], W = map.clientWidth, H = map.clientHeight, m = Math.min(W, H);
   const arm = map.querySelector('.a-wind'), tag = map.querySelector('.t-wind');
-  tag.innerHTML = `<i style="background:${col}"></i><span>Wind</span><b>${h.ws} km/h</b><span style="color:${col};font-weight:700">${k}</span>`;
+  tag.innerHTML = `<i style="background:${col}"></i><span>Wind</span><b>${h.ws} km/h</b><span class="kw" style="color:${col};font-weight:700">${k}</span>`;
   const deg = h.wdir, prev = arm.angle == null ? deg : arm.angle, next = prev + ((deg - prev + 540) % 360 - 180);
   arm.angle = next;
   arm.style.transform = `rotate(${next.toFixed(1)}deg)`;
   arm.style.setProperty('--c', col);
-  const t = deg * Math.PI / 180, sin = Math.sin(t), cos = Math.cos(t), w = tag.offsetWidth, hh = tag.offsetHeight;
-  const full = 0.34 * m, reach = (w / 2) * Math.abs(sin) + (hh / 2) * Math.abs(cos);
-  const room = Math.min(Math.abs(sin) > 0.01 ? (W / 2 - w / 2 - 6) / Math.abs(sin) : 1e9, Math.abs(cos) > 0.01 ? (H / 2 - hh / 2 - 6) / Math.abs(cos) : 1e9);
-  let cx, cy;
-  if (room - 8 - reach >= full) { cx = (full + 8 + reach) * sin; cy = -(full + 8 + reach) * cos; }
-  else { const side = sin < 0 ? 1 : -1, nx = side * cos, ny = side * sin, off = (w / 2) * Math.abs(nx) + (hh / 2) * Math.abs(ny) + 9; cx = full * sin + nx * off; cy = -full * cos + ny * off; }
+  const full = 0.34 * m, at = tagPlaces(map, [{deg, full, w: tag.offsetWidth, h: tag.offsetHeight}])[0];
   arm.style.setProperty('--tail', full.toFixed(0) + 'px');
-  const x = Math.max(6, Math.min(W / 2 + cx - w / 2, W - w - 6)), y = Math.max(6, Math.min(H / 2 + cy - hh / 2, H - hh - 6));
-  tag.style.transform = `translate(${x.toFixed(0)}px,${y.toFixed(0)}px)`;
+  tag.style.transform = `translate(${at.x.toFixed(0)}px,${at.y.toFixed(0)}px)`;
   if (fresh) { void map.offsetWidth; map.classList.remove('noanim'); map.dataset.ready = '1'; }
 
   const fl = h.fl == null ? '' : h.fl > s.top ? 'above the whole ski area: whatever falls is rain'
@@ -3458,6 +3959,7 @@ const SKI_GUIDES = {
     read: [
       'The thick line is the average wind in km/h, the thin line the gusts.',
       'On the map, the arrow comes from where the wind blows from and points at the resort.',
+      'The map can be moved and zoomed. Drag it: one finger sideways, or two fingers any way (one finger up or down scrolls the page). A pinch, a double tap or the + and − buttons zoom it.',
       'Under the chart, small arrows show where it blows to: blue is light, grey a breeze, coral strong.',
       'Gusts above about 70 km/h stop the upper lifts; above 90 most lifts stop.',
     ],

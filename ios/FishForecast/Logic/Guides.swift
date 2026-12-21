@@ -31,7 +31,7 @@ enum Guides {
                          steps: [
                             (tr("Star the spots you surf."), tr("They become My spots: the headline is about them and they stay at the top.")),
                             (tr("Read the headline."), tr("It names the next window at your spots, or says there is none. In the list, an orange dot marks a spot with a window coming up.")),
-                            (tr("Choose when."), tr("Today, This weekend or Next 2 weeks ranks every list for that stretch: the best window in it, else the best hour.")),
+                            (tr("Choose when."), tr("Today, 3 days, 5 days, 7 days, Weekend, Week or 2 weeks ranks every list for that stretch: the best window in it, else the best hour.")),
                             (tr("Open a spot and pick a day."), tr("The card says in plain words what that day looks like. Under it: what to take, with the next best a swipe away, and the live camera when there is one.")),
                             (tr("Check what is behind the score."), tr("Wave height, period and wind over the whole forecast, as a table or as charts.")),
                             (tr("Put a spot in your calendar."), tr("Tap the calendar button at the top of a spot and choose the score to start from. Its windows then show up as events and update by themselves.")),
@@ -43,7 +43,7 @@ enum Guides {
                          steps: [
                             (tr("Star the resorts you ride."), tr("They become My resorts: the headline is about them and they stay at the top.")),
                             (tr("Read the headline."), tr("It names the next good stretch on the lifts at your resorts, or says there is none. A pink dot in the list marks a resort with one coming up.")),
-                            (tr("Choose when."), tr("Today, This weekend or Next 2 weeks ranks every list for that stretch.")),
+                            (tr("Choose when."), tr("Today, 3 days, 5 days, 7 days, Weekend, Week or 2 weeks ranks every list for that stretch.")),
                             (tr("Open a resort and pick a day."), tr("The card says in plain words what that day looks like: new snow, sun, wind and cold. Under it: what to take, and the live camera when there is one.")),
                             (tr("Check what is behind the score."), tr("New snow, snow on the ground, temperature, cloud, wind and the freezing level, hour by hour.")),
                             (tr("Put a resort in your calendar."), tr("Tap the calendar button at the top of a resort and choose the score to start from. Its good days then show up as events.")),
@@ -133,6 +133,10 @@ enum Guides {
                             tr("In the chart, the thick line is wind speed in knots. The thin line is gusts."),
                             tr("On the map, the solid dark arrow is the swell and the dashed coloured one is the wind. Each comes from where it is drawn and points at the spot, with its numbers beside it, for the hour you picked."),
                             tr("Small arrows show where the wind is blowing to. Green is offshore or nearly calm: clean wave faces. Grey is cross-shore. Coral is onshore: bumpy."),
+                            // the wave map, in the page's words
+                            tr("The white streaks on the map follow that hour's swell on its way to the shore. They turn towards the shore as the water gets shallow and wrap around a breakwater or a headland. Where less of the swell arrives they are fewer and fainter, and behind a wall there are none."),
+                            tr("The depth under them is a guess from the distance to the shore, so sandbanks, reefs and river mouths are not in it, and the score is worked out without this picture."),
+                            tr("A stroke sideways moves the map, two fingers move it any way and pinch it nearer or further, and two taps bring it closer. The buttons in its corner switch between map and satellite and bring you back to the place."),
                          ],
                          tips: [tr("Under 5 kn any direction works. Offshore is good up to about 20 kn. Onshore above 12 kn ruins most days.")],
                          watch: tr("Wind is the least certain part of a forecast. A shift of two hours moves a window."))
@@ -141,6 +145,7 @@ enum Guides {
                          read: [
                             tr("In the chart, the thick line is the average wind in km/h, the thin line the gusts."),
                             tr("On the map, the arrow comes from where the wind blows from and points at the resort."),
+                            tr("A stroke sideways moves the map, two fingers move it any way and pinch it nearer or further, and two taps bring it closer. The buttons in its corner switch between map and satellite and bring you back to the place."),
                             tr("Small arrows show where it blows to: blue is light, grey a breeze, coral strong."),
                             tr("Gusts above about 70 km/h stop the upper lifts; above 90 most lifts stop."),
                          ],

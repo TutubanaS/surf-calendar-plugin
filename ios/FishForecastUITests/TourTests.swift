@@ -73,9 +73,8 @@ final class TourTests: XCTestCase {
         for _ in 0..<3 { down(app); pause(0.7) }
 
         mark("when")
-        let when = app.segmentedControls.firstMatch
-        for index in [0, 1, 2] where when.buttons.count > index {
-            when.buttons.element(boundBy: index).tap()
+        for stretch in ["today", "3days", "5days", "7days", "weekend", "week", "all"] {
+            app.buttons["when-\(stretch)"].firstMatch.tap()
             pause(1.2)
         }
 

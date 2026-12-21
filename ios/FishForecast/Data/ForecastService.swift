@@ -102,29 +102,72 @@ actor ForecastService {
         return await cachedText(file)
     }
 
+    // MARK: the sea around a spot
+
+    /// The wave map's ground for one spot (`docs/sea/<id>.json`). Unlike the other files it is not fetched
+    /// with the forecast: there is one per spot, and only the spots whose map is looked at need theirs. The
+    /// copy on disk answers at once, with or without a connection, and is asked after once per start of the
+    /// app, for the next time; a spot without a copy is fetched now. Nothing comes back for a spot that has
+    /// no such file.
+    func sea(_ id: String) async -> Data? {
+        let name = "sea-\(id).json", url = ForecastSource.base.appendingPathComponent("sea/\(id).json")
+        let copy = folder.appendingPathComponent(name)
+        if let data = try? Data(contentsOf: copy) {
+            if seaAsked.insert(id).inserted {
+                Task { _ = try? await self.download(url, name: name, haveCopy: true, gone: true) { _ = try JSONDecoder().decode(SeaFile.self, from: $0) } }
+            }
+            return data
+        }
+        guard !seaMissing.contains(id) else { return nil }
+        seaAsked.insert(id)
+        do {
+            _ = try await download(url, name: name, haveCopy: false, gone: true) { _ = try JSONDecoder().decode(SeaFile.self, from: $0) }
+        } catch Failure.http(404) {
+            seaMissing.insert(id)       // a spot whose beach has no open water has no wave map: not asked again until the next start
+        } catch {
+            return nil                  // no connection, say: asked again the next time the map is opened
+        }
+        return try? Data(contentsOf: copy)
+    }
+
+    /// The spots asked after since the app started, and the ones GitHub has no file for.
+    private var seaAsked: Set<String> = []
+    private var seaMissing: Set<String> = []
+
     // MARK: fetching
 
     /// Downloads a file unless the copy on disk is current, checks it, and only then replaces the copy.
     /// Returns whether there is a new copy.
     private func download(_ file: RepoFile, haveCopy: Bool, check: (Data) throws -> Void) async throws -> Bool {
-        var request = URLRequest(url: file.url)
-        if haveCopy, let etag = defaults.string(forKey: etagKey(file)),
-           FileManager.default.fileExists(atPath: path(file).path) {
+        try await download(file.url, name: file.cacheName, haveCopy: haveCopy, check: check)
+    }
+
+    /// The same for any file under `docs/`, kept under `name`. With `gone`, a file that is no longer in the
+    /// repository loses its copy here too.
+    private func download(_ url: URL, name: String, haveCopy: Bool, gone: Bool = false, check: (Data) throws -> Void) async throws -> Bool {
+        var target = folder.appendingPathComponent(name)
+        let etagKey = "forecast.etag.\(name)"
+        var request = URLRequest(url: url)
+        if haveCopy, let etag = defaults.string(forKey: etagKey),
+           FileManager.default.fileExists(atPath: target.path) {
             request.setValue(etag, forHTTPHeaderField: "If-None-Match")
         }
         let (body, response) = try await session.data(for: request)
         guard let http = response as? HTTPURLResponse else { throw Failure.http(0) }
         if http.statusCode == 304 { return false }
+        if http.statusCode == 404, gone {
+            try? FileManager.default.removeItem(at: target)
+            defaults.removeObject(forKey: etagKey)
+        }
         guard http.statusCode == 200 else { throw Failure.http(http.statusCode) }
         try check(body)
 
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        var target = path(file)
         try? body.write(to: target, options: .atomic)
         var values = URLResourceValues()
         values.isExcludedFromBackup = true                            // it can always be fetched again
         try? target.setResourceValues(values)
-        defaults.set(http.value(forHTTPHeaderField: "ETag"), forKey: etagKey(file))
+        defaults.set(http.value(forHTTPHeaderField: "ETag"), forKey: etagKey)
         return true
     }
 }
