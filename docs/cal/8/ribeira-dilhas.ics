@@ -9,13 +9,13 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-4faa5bdee23b2acf@surf-windows
-DTSTAMP:20261221T120000Z
+DTSTAMP:20261221T150000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T180000Z
 SUMMARY:🔥 Ribeira d'Ilhas 10/10 · 1.9m 14s WNW · 6kn ESE
 DESCRIPTION:Best 10/10 at 12:00. Forecast confidence: low. 4 wave models sa
  y 1.9 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nFri 08:00     8.9   2.2m 14.7s WNW   2.3m           5kn (g12)   E glass
+ d\nFri 08:00     8.9   2.1m 14.7s WNW   2.3m           5kn (g12)   E glass
  y\nFri 09:00     8.7   2.1m 14.7s WNW   2.2m           5kn (g12) ESE offsh
  ore\nFri 10:00     9.1   2.0m 14.6s WNW   2.1m           5kn (g12) ESE off
  shore\nFri 11:00     9.9   2.0m 14.5s WNW   2.1m           6kn (g12) ESE o
@@ -26,7 +26,7 @@ DESCRIPTION:Best 10/10 at 12:00. Forecast confidence: low. 4 wave models sa
  3) ESE offshore\nFri 16:00       9   1.8m 14.1s WNW   1.9m           4kn (
  g6) ESE glassy\nFri 17:00     9.8   1.8m 13.9s WNW   1.8m           4kn (g
  6)   E glassy\n\nCheck the webcam before you go: https://beachcam.meo.pt/l
- ivecams/ribeira-dilhas/\nGenerated 2026-12-21 12:00 UTC from Open-Meteo.\n
+ ivecams/ribeira-dilhas/\nGenerated 2026-12-21 15:00 UTC from Open-Meteo.\n
  \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ri
  beira-dilhas
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ribeira-dilhas
@@ -36,6 +36,28 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Ribeira d'Ilhas 10/10 · 1.9m 14s WNW · 6kn ESE
 TRIGGER;VALUE=DATE-TIME:20261225T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-a1f6869ae63bd747@surf-windows
+DTSTAMP:20261221T150000Z
+DTSTART:20261228T140000Z
+DTEND:20261228T160000Z
+SUMMARY:🔥 Ribeira d'Ilhas 8.5/10 · 2.4m 13s NW · 6kn NE
+DESCRIPTION:Best 8.5/10 at 14:00. Forecast confidence: low. 3 wave models s
+ ay 2.2 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nMon 14:00     8.5   2.4m 13.2s  NW   2.1m           6kn (g16)  NE cros
+ s\nMon 15:00       8   2.4m 12.7s  NW   2.0m           6kn (g15)  NE cross
+ \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/ribei
+ ra-dilhas/\nGenerated 2026-12-21 15:00 UTC from Open-Meteo.\n\nFull foreca
+ st: https://tutubanas.github.io/surf-calendar-plugin/#spot=ribeira-dilhas
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ribeira-dilhas
+LOCATION:Ribeira d'Ilhas
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Ribeira d'Ilhas 8.5/10 · 2.4m 13s NW · 6kn NE
+TRIGGER;VALUE=DATE-TIME:20261228T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
