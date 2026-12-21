@@ -9,48 +9,46 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:eba80f4634262610@surf-windows
-DTSTAMP:20261220T210000Z
+DTSTAMP:20261221T000000Z
 DTSTART:20261221T080000Z
-DTEND:20261221T140000Z
-SUMMARY:🤏 Camperduin 5.5/10 · 0.9m 8s NW · 5kn WNW
-DESCRIPTION:Best 5.5/10 at 11:00. Forecast confidence: high. 5 wave models 
- say 0.7 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 09:00       5   0.5m  9.5s WNW   0.5m           4kn (g7) WSW glas
- sy\nMon 10:00       5   0.7m  9.2s WNW   0.6m           4kn (g8) WSW glass
- y\nMon 11:00     5.5   0.9m  7.6s  NW   0.8m           5kn (g9) WNW glassy
- \nMon 12:00     5.1   1.0m  8.2s  NW   0.8m           5kn (g11)   W onshor
- e\nMon 13:00       5   1.1m  7.8s  NW   1.0m           4kn (g10) WSW glass
- y\nMon 14:00     5.2   1.1m  7.5s  NW   1.0m           5kn (g10) WSW onsho
- re\n\nGenerated 2026-12-20 21:00 UTC from Open-Meteo.\n\nFull forecast: ht
- tps://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
+DTEND:20261221T120000Z
+SUMMARY:🤏 Camperduin 5.1/10 · 0.9m 8s NW · 5kn W
+DESCRIPTION:Best 5.1/10 at 12:00. Forecast confidence: high. 5 wave models 
+ say 0.7 to 1.1 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 09:00       5   0.5m  9.7s WNW   0.5m           4kn (g5) WSW glas
+ sy\nMon 10:00       5   0.6m  9.2s WNW   0.6m           5kn (g9) WSW glass
+ y\nMon 11:00       5   0.7m  8.7s  NW   0.7m           6kn (g12)   W onsho
+ re\nMon 12:00     5.1   0.9m  8.2s  NW   0.8m           5kn (g12)   W onsh
+ ore\n\nGenerated 2026-12-21 00:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ttps://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
 LOCATION:Camperduin
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Camperduin 5.5/10 · 0.9m 8s NW · 5kn WNW
+DESCRIPTION:🤏 Camperduin 5.1/10 · 0.9m 8s NW · 5kn W
 TRIGGER;VALUE=DATE-TIME:20261221T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ad0ddb1124a34e40@surf-windows
-DTSTAMP:20261220T210000Z
+DTSTAMP:20261221T000000Z
 DTSTART:20261222T080000Z
 DTEND:20261222T110000Z
-SUMMARY:🤏 Camperduin 6/10 · 1.1m 6s WSW · 7kn SE
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: high. 5 wave models sa
- y 0.8 to 1.2 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nTue 09:00       6   1.1m  6.2s WSW   0.8m           7kn (g16)  SE offsh
- ore\nTue 10:00       6   1.0m  6.1s  SW   0.7m           8kn (g17)  SE off
- shore\nTue 11:00       5   1.0m  6.0s WSW   0.8m           8kn (g17)  SE c
- ross\n\nGenerated 2026-12-20 21:00 UTC from Open-Meteo.\n\nFull forecast: 
+SUMMARY:🤏 Camperduin 6/10 · 1.0m 6s SW · 8kn SE
+DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: high. 5 wave models sa
+ y 0.7 to 1.2 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nTue 09:00       5   1.1m  6.3s WSW   0.8m           8kn (g18)  SE cross
+ \nTue 10:00       6   1.0m  6.2s  SW   0.7m           8kn (g17)  SE offsho
+ re\nTue 11:00       6   1.0m  6.0s WSW   0.8m           9kn (g18)  SE offs
+ hore\n\nGenerated 2026-12-21 00:00 UTC from Open-Meteo.\n\nFull forecast: 
  https://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
 LOCATION:Camperduin
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Camperduin 6/10 · 1.1m 6s WSW · 7kn SE
+DESCRIPTION:🤏 Camperduin 6/10 · 1.0m 6s SW · 8kn SE
 TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT

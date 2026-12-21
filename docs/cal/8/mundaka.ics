@@ -8,59 +8,81 @@ X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from8-45bededf83d599e7@surf-windows
-DTSTAMP:20261220T210000Z
-DTSTART:20261223T080000Z
-DTEND:20261223T120000Z
-SUMMARY:🔥 Mundaka 10/10 · 2.7m 13s NW · 1kn SSE
-DESCRIPTION:Best 10/10 at 11:00. Forecast confidence: medium. 5 wave models
-  say 2.0 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  
- wind\nWed 09:00       9   2.9m 13.3s  NW   1.6m           4kn (g11)  NE gl
- assy\nWed 10:00       9   2.8m 13.3s  NW   1.6m           1kn (g6)   E gla
- ssy\nWed 11:00      10   2.7m 13.2s  NW   1.5m           1kn (g3) SSE glas
- sy\nWed 12:00     8.9   2.6m 13.2s  NW   1.5m           4kn (g7) SSW glass
- y\n\nNotes: River-mouth left that only breaks around low tide and needs a 
- solid north-west swell.\nGenerated 2026-12-20 21:00 UTC from Open-Meteo.\n
- \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mu
- ndaka
+UID:from8-24b1c174f0901460@surf-windows
+DTSTAMP:20261221T000000Z
+DTSTART:20261221T150000Z
+DTEND:20261221T170000Z
+SUMMARY:🔥 Mundaka 9.3/10 · 3.1m 13s NW · 8kn SSW
+DESCRIPTION:Best 9.3/10 at 17:00. Forecast confidence: high. 5 wave models 
+ say 2.5 to 3.7 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 16:00     8.7   3.3m 13.3s  NW   1.8m           6kn (g18)  SW off
+ shore\nMon 17:00     9.3   3.1m 12.6s  NW   1.7m           8kn (g19) SSW o
+ ffshore\n\nNotes: River-mouth left that only breaks around low tide and ne
+ eds a solid north-west swell.\nGenerated 2026-12-21 00:00 UTC from Open-Me
+ teo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#s
+ pot=mundaka
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mundaka
 LOCATION:Mundaka
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Mundaka 10/10 · 2.7m 13s NW · 1kn SSE
+DESCRIPTION:🔥 Mundaka 9.3/10 · 3.1m 13s NW · 8kn SSW
+TRIGGER;VALUE=DATE-TIME:20261221T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-45bededf83d599e7@surf-windows
+DTSTAMP:20261221T000000Z
+DTSTART:20261223T080000Z
+DTEND:20261223T120000Z
+SUMMARY:🔥 Mundaka 10/10 · 2.8m 13s NW · 2kn SSW
+DESCRIPTION:Best 10/10 at 10:00. Forecast confidence: medium. 5 wave models
+  say 2.1 to 3.1 m.\n\nHour (local)  score  at sea           at the beach  
+ wind\nWed 09:00       9   2.9m 13.3s  NW   1.6m           2kn (g7) NNW gla
+ ssy\nWed 10:00      10   2.8m 13.3s  NW   1.6m           2kn (g3) SSW glas
+ sy\nWed 11:00      10   2.7m 13.2s  NW   1.5m           3kn (g6) SSW glass
+ y\nWed 12:00     8.9   2.6m 13.2s  NW   1.5m           6kn (g9) SSW offsho
+ re\n\nNotes: River-mouth left that only breaks around low tide and needs a
+  solid north-west swell.\nGenerated 2026-12-21 00:00 UTC from Open-Meteo.\
+ n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=m
+ undaka
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mundaka
+LOCATION:Mundaka
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Mundaka 10/10 · 2.8m 13s NW · 2kn SSW
 TRIGGER;VALUE=DATE-TIME:20261223T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-4e2d12b502eda844@surf-windows
-DTSTAMP:20261220T210000Z
+DTSTAMP:20261221T000000Z
 DTSTART:20261224T080000Z
 DTEND:20261224T130000Z
-SUMMARY:🔥 Mundaka 10/10 · 2.4m 20s WNW · 4kn SSW
+SUMMARY:🔥 Mundaka 10/10 · 2.4m 20s WNW · 5kn S
 DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: low. 4 wave models sa
  y 1.9 to 3.5 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nThu 09:00      10   2.4m 20.4s WNW   1.8m           4kn (g7) SSW glassy
- \nThu 10:00      10   2.4m 20.7s WNW   1.9m           4kn (g6)   S glassy\
- nThu 11:00      10   2.5m 20.5s WNW   2.0m           3kn (g6) SSW glassy\n
- Thu 12:00      10   2.5m 19.9s WNW   2.0m           3kn (g6) SSE glassy\nT
- hu 13:00     8.3   2.6m 19.5s WNW   2.0m           5kn (g10) ESE glassy\n\
- nNotes: River-mouth left that only breaks around low tide and needs a soli
- d north-west swell.\nGenerated 2026-12-20 21:00 UTC from Open-Meteo.\n\nFu
- ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mundak
- a
+ d\nThu 09:00      10   2.4m 20.4s WNW   1.8m           5kn (g9)   S glassy
+ \nThu 10:00      10   2.4m 20.7s WNW   1.9m           5kn (g6)   S glassy\
+ nThu 11:00      10   2.5m 20.5s WNW   2.0m           4kn (g6)   S glassy\n
+ Thu 12:00      10   2.5m 19.9s WNW   2.0m           4kn (g8)  SE glassy\nT
+ hu 13:00     8.3   2.6m 19.5s WNW   2.0m           6kn (g10)  SE cross\n\n
+ Notes: River-mouth left that only breaks around low tide and needs a solid
+  north-west swell.\nGenerated 2026-12-21 00:00 UTC from Open-Meteo.\n\nFul
+ l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mundaka
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mundaka
 LOCATION:Mundaka
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Mundaka 10/10 · 2.4m 20s WNW · 4kn SSW
+DESCRIPTION:🔥 Mundaka 10/10 · 2.4m 20s WNW · 5kn S
 TRIGGER;VALUE=DATE-TIME:20261224T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-e944f3016c37615b@surf-windows
-DTSTAMP:20261220T210000Z
+DTSTAMP:20261221T000000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T130000Z
 SUMMARY:🔥 Mundaka 10/10 · 2.2m 16s WNW · 3kn SSW
@@ -72,7 +94,7 @@ DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: low. 4 wave models sa
  Fri 12:00       9   2.0m 15.1s WNW   1.3m           1kn (g6) WSW glassy\nF
  ri 13:00       9   2.0m 14.9s WNW   1.3m           1kn (g6) WNW glassy\n\n
  Notes: River-mouth left that only breaks around low tide and needs a solid
-  north-west swell.\nGenerated 2026-12-20 21:00 UTC from Open-Meteo.\n\nFul
+  north-west swell.\nGenerated 2026-12-21 00:00 UTC from Open-Meteo.\n\nFul
  l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mundaka
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mundaka
 LOCATION:Mundaka
@@ -85,7 +107,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-5ada5147377fe26f@surf-windows
-DTSTAMP:20261220T210000Z
+DTSTAMP:20261221T000000Z
 DTSTART:20261227T090000Z
 DTEND:20261227T150000Z
 SUMMARY:🔥 Mundaka 9.5/10 · 2.6m 14s NW · 2kn WNW
@@ -98,7 +120,7 @@ DESCRIPTION:Best 9.5/10 at 13:00. Forecast confidence: low. 4 wave models s
  sy\nSun 14:00     9.5   2.7m 13.9s  NW   1.8m           2kn (g9) WNW glass
  y\nSun 15:00     8.8   2.7m 13.9s  NW   1.8m           1kn (g9) WNW glassy
  \n\nNotes: River-mouth left that only breaks around low tide and needs a s
- olid north-west swell.\nGenerated 2026-12-20 21:00 UTC from Open-Meteo.\n\
+ olid north-west swell.\nGenerated 2026-12-21 00:00 UTC from Open-Meteo.\n\
  nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mun
  daka
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mundaka

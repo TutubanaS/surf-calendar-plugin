@@ -7,26 +7,4 @@ X-WR-CALNAME:Surf: Kijkduin
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:d9f404b52555bc53@surf-windows
-DTSTAMP:20261220T210000Z
-DTSTART:20261221T140000Z
-DTEND:20261221T160000Z
-SUMMARY:🤏 Kijkduin 6/10 · 0.9m 7s NW · 4kn SSW
-DESCRIPTION:Best 6/10 at 16:00. Forecast confidence: high. 5 wave models sa
- y 0.7 to 1.1 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nMon 15:00       5   0.9m  6.8s  NW   0.9m           4kn (g10) WSW glass
- y\nMon 16:00       6   0.9m  7.2s  NW   0.9m           4kn (g6) SSW glassy
- \n\nCheck the webcam before you go: https://www.strandweer.nu/livestreams/
- kijkduin/\nGenerated 2026-12-20 21:00 UTC from Open-Meteo.\n\nFull forecas
- t: https://tutubanas.github.io/surf-calendar-plugin/#spot=kijkduin
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kijkduin
-LOCATION:Kijkduin
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Kijkduin 6/10 · 0.9m 7s NW · 4kn SSW
-TRIGGER;VALUE=DATE-TIME:20261221T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

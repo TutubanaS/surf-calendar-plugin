@@ -9,55 +9,63 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:4f93fcf60728d06f@surf-windows
-DTSTAMP:20261220T210000Z
+DTSTAMP:20261221T000000Z
 DTSTART:20261224T080000Z
-DTEND:20261224T110000Z
-SUMMARY:👍 Verbier 6.5/10 · 121 cm of snow · sunny · -5°C
-DESCRIPTION:Best 6.5/10 at 10:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nThu 09:00     5.5      2 cm 
-   partly sunny    -5°C    5 km/h (g44)\nThu 10:00     6.5      2 cm   sun
- ny           -5°C    4 km/h (g44)\nThu 11:00     5.5      2 cm   partly s
- unny    -5°C    2 km/h (g38)\n\nWeather at 2720 m. Snow depth and new sno
- w are the weather model's numbers\, not the resort's own snow report.\nNot
- es: Steep off-piste\, big freeride terrain.\nGenerated 2026-12-20 21:00 UT
- C from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cale
- ndar-plugin/#spot=verbier
+DTEND:20261224T150000Z
+SUMMARY:👍 Verbier 7.8/10 · 35 cm new snow · snowing · -6°C
+DESCRIPTION:Best 7.8/10 at 12:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nThu 09:00     7.2     22 cm 
+   snowing         -6°C   19 km/h (g61)\nThu 10:00     7.2     26 cm   sno
+ wing         -6°C   20 km/h (g61)\nThu 11:00     7.2     31 cm   snowing 
+         -6°C   21 km/h (g62)\nThu 12:00     7.8     35 cm   snowing      
+    -6°C   23 km/h (g62)\nThu 13:00     7.8     40 cm   snowing         -6
+ °C   23 km/h (g62)\nThu 14:00     7.8     44 cm   snowing         -6°C  
+  23 km/h (g59)\nThu 15:00     7.8     50 cm   snowing         -6°C   22 k
+ m/h (g59)\n\nWeather at 2720 m. Snow depth and new snow are the weather mo
+ del's numbers\, not the resort's own snow report.\nNotes: Steep off-piste\
+ , big freeride terrain.\nGenerated 2026-12-21 00:00 UTC from Open-Meteo.\n
+ \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ve
+ rbier
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=verbier
 LOCATION:Verbier
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Verbier 6.5/10 · 121 cm of snow · sunny · -5°C
+DESCRIPTION:👍 Verbier 7.8/10 · 35 cm new snow · snowing · -6°C
 TRIGGER;VALUE=DATE-TIME:20261224T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:0f5fd25c53454551@surf-windows
-DTSTAMP:20261220T210000Z
+DTSTAMP:20261221T000000Z
 DTSTART:20261225T080000Z
-DTEND:20261225T110000Z
-SUMMARY:🤏 Verbier 6/10 · 6 cm new snow · snowing · -2°C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nFri 09:00       6      6 cm   
- snowing         -2°C    7 km/h (g43)\nFri 10:00       6      7 cm   snowi
- ng         -2°C    9 km/h (g43)\nFri 11:00     5.5      7 cm   cloudy    
-       -2°C   15 km/h (g60)\n\nWeather at 2720 m. Snow depth and new snow 
- are the weather model's numbers\, not the resort's own snow report.\nNotes
- : Steep off-piste\, big freeride terrain.\nGenerated 2026-12-20 21:00 UTC 
- from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calend
- ar-plugin/#spot=verbier
+DTEND:20261225T150000Z
+SUMMARY:🔥 Verbier 10/10 · 57 cm new snow · sunny · -7°C
+DESCRIPTION:Best 10/10 at 12:00. Forecast confidence: low.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nFri 09:00       7     70 cm  
+  foggy           -7°C   13 km/h (g42)\nFri 10:00       7     66 cm   fogg
+ y           -7°C   11 km/h (g42)\nFri 11:00     9.5     62 cm   partly su
+ nny    -7°C    9 km/h (g39)\nFri 12:00      10     57 cm   sunny         
+   -7°C    8 km/h (g39)\nFri 13:00      10     53 cm   sunny           -7
+ °C    6 km/h (g39)\nFri 14:00      10     48 cm   sunny           -7°C  
+   6 km/h (g42)\nFri 15:00      10     43 cm   sunny           -7°C    6 k
+ m/h (g42)\n\nWeather at 2720 m. Snow depth and new snow are the weather mo
+ del's numbers\, not the resort's own snow report.\nNotes: Steep off-piste\
+ , big freeride terrain.\nGenerated 2026-12-21 00:00 UTC from Open-Meteo.\n
+ \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ve
+ rbier
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=verbier
 LOCATION:Verbier
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Verbier 6/10 · 6 cm new snow · snowing · -2°C
+DESCRIPTION:🔥 Verbier 10/10 · 57 cm new snow · sunny · -7°C
 TRIGGER;VALUE=DATE-TIME:20261225T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ccebb59b88b30153@surf-windows
-DTSTAMP:20261220T210000Z
+DTSTAMP:20261221T000000Z
 DTSTART:20261226T090000Z
 DTEND:20261226T150000Z
 SUMMARY:🤏 Verbier 5/10 · 96 cm of snow · sunny · 3°C
@@ -70,7 +78,7 @@ DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low.\n\nHour (local)
  C    8 km/h (g34)\nSat 15:00       5      0 cm   sunny            4°C    
  8 km/h (g34)\n\nWeather at 2720 m. Snow depth and new snow are the weather
   model's numbers\, not the resort's own snow report.\nNotes: Steep off-pis
- te\, big freeride terrain.\nGenerated 2026-12-20 21:00 UTC from Open-Meteo
+ te\, big freeride terrain.\nGenerated 2026-12-21 00:00 UTC from Open-Meteo
  .\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot
  =verbier
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=verbier
