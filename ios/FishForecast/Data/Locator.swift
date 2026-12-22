@@ -1,7 +1,8 @@
 import CoreLocation
 
-/// Where the phone is, asked once, for the headline about the nearest place. Nothing is kept but the
-/// place that turned out nearest; the position itself goes nowhere.
+/// Where the phone is: for how far each place is, for the lists that are sorted by it, and for the headline about
+/// the nearest place. The system's question comes when the reader first asks for one of these. The position is
+/// not stored and goes nowhere.
 @MainActor
 final class Locator: NSObject, CLLocationManagerDelegate {
     private let manager = CLLocationManager()
@@ -12,6 +13,13 @@ final class Locator: NSObject, CLLocationManagerDelegate {
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyKilometer
     }
+
+    /// The reader has said yes before: asking again puts up no question.
+    var allowed: Bool { manager.authorizationStatus == .authorizedWhenInUse || manager.authorizationStatus == .authorizedAlways }
+    /// The reader has said no, or may not say yes: only the phone's settings can change that.
+    var refused: Bool { manager.authorizationStatus == .denied || manager.authorizationStatus == .restricted }
+    /// The last position the phone itself remembers: there at once, and good enough until a fresh one comes.
+    var last: CLLocation? { allowed ? manager.location : nil }
 
     /// The position, or nil when the reader says no or it cannot be had.
     func once() async -> CLLocation? {

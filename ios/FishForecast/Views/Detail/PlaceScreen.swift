@@ -534,10 +534,13 @@ private struct PlaceDetail: View {
     }
 
     @ViewBuilder private var mapsLink: some View {
-        if let maps = mapsURL {
-            Link(destination: maps) {
+        if place.latitude != nil {
+            Menu {
+                MapsLinks(place: place)
+            } label: {
                 Label(tr("Open in Maps"), systemImage: "map")
             }
+            .accessibilityIdentifier("open-in-maps")
         }
     }
 
@@ -548,13 +551,6 @@ private struct PlaceDetail: View {
                 Label(tr("Avalanche bulletin"), systemImage: "mountain.2")
             }
         }
-    }
-
-    private var mapsURL: URL? {
-        guard let latitude = place.latitude, let longitude = place.longitude else { return nil }
-        var parts = URLComponents(string: "https://maps.apple.com/")
-        parts?.queryItems = [URLQueryItem(name: "ll", value: "\(latitude),\(longitude)"), URLQueryItem(name: "q", value: place.name)]
-        return parts?.url
     }
 
     // MARK: the bar
@@ -576,7 +572,9 @@ private struct PlaceDetail: View {
                 .accessibilityIdentifier("place-title")
         }
         ToolbarItem(placement: .subtitle) {
-            Text([place.region, Lang.country(place.country, place.countryName)].filter { !$0.isEmpty }.joined(separator: ", "))
+            // (how far it is comes first: a long region may be cut short, that should not be)
+            let region = [place.region, Lang.country(place.country, place.countryName)].filter { !$0.isEmpty }.joined(separator: ", ")
+            Text([store.away(place), region].compactMap(\.self).joined(separator: " · "))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)

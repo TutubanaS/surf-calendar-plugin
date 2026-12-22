@@ -201,15 +201,17 @@ text-decoration:none;font-weight:700;font-size:.875rem}
 .tiles .was{position:absolute;left:0;top:0;transform-origin:0 0}        /* the ground of the last zoom, under the new one while that loads */
 .sketch{position:absolute;inset:0;width:100%;height:100%}
 .sketch text{font:600 12px Archivo,system-ui,sans-serif;fill:#5F7A80;text-anchor:middle}
-.arm{position:absolute;left:50%;top:50%;width:0;height:0;color:var(--ink);--w:4px;--head:14px;--tip:17px;--tail:120px;
-transition:transform .65s cubic-bezier(.3,.7,.2,1),opacity .3s ease}
-.a-wind{color:var(--c,#5B6B73);filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1.5px #fff)}
+.arm{position:absolute;left:50%;top:50%;width:0;height:0;color:#12303A;--w:5px;--head:15px;--tip:17px;--tail:120px;
+transition:transform .65s cubic-bezier(.3,.7,.2,1),opacity .3s ease;
+/* a white casing, like a road's on a map: it parts the arrow from a town, sand or the white streaks on the sea */
+filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 0 2px rgba(0,0,0,.4))}
+.a-wind{color:var(--c,#5B6B73)}
 .shaft{position:absolute;left:calc(var(--w) / -2);bottom:var(--tip);width:var(--w);height:calc(var(--tail) - var(--tip));
-border-radius:99px;background:linear-gradient(to bottom,transparent,currentColor 26%);transition:height .65s cubic-bezier(.3,.7,.2,1)}
+border-radius:99px;background:currentColor;transition:height .65s cubic-bezier(.3,.7,.2,1),bottom .65s cubic-bezier(.3,.7,.2,1)}
 .head{position:absolute;left:calc(var(--head) / -2);bottom:var(--tip);box-sizing:border-box;width:var(--head);height:var(--head);
-border:solid currentColor;border-width:0 var(--w) var(--w) 0;border-radius:1px;transform:translateY(-20.7%) rotate(45deg)}
-.a-wind .shaft{background:repeating-linear-gradient(to bottom,currentColor 0 11px,transparent 11px 15px);
--webkit-mask-image:linear-gradient(to bottom,transparent,#000 28%);mask-image:linear-gradient(to bottom,transparent,#000 28%)}
+border:solid currentColor;border-width:0 var(--w) var(--w) 0;border-radius:1px;transform:translateY(-20.7%) rotate(45deg);transition:bottom .65s cubic-bezier(.3,.7,.2,1)}
+.a-wind{--w:4px;--head:13px}
+.a-wind .shaft{border-radius:0;background:repeating-linear-gradient(to top,currentColor 0 9px,transparent 9px 13px)}
 .pin{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;box-sizing:border-box;border-radius:50%;
 background:var(--fire);border:3px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:.35rem;white-space:nowrap;background:rgba(255,255,255,.96);
@@ -218,7 +220,7 @@ transition:transform .65s cubic-bezier(.3,.7,.2,1),opacity .3s ease}
 .tag i{width:.5rem;height:.5rem;border-radius:50%;flex:none}
 .tag span{color:var(--muted-l)}
 .tag b{font-weight:700}
-.map.noanim .arm,.map.noanim .tag,.map.noanim .shaft{transition:none}
+.map.noanim .arm,.map.noanim .tag,.map.noanim .shaft,.map.noanim .head{transition:none}
 .north{position:absolute;left:.6rem;top:.55rem;font-size:.68rem;font-weight:700;line-height:1;color:var(--ink);text-align:center}
 .north::before{content:"";display:block;margin:0 auto .15rem;width:0;border:solid transparent;border-width:0 .26rem .42rem;border-bottom-color:var(--ink)}
 .attr{position:absolute;bottom:.25rem;right:.3rem;z-index:1;font-size:.6rem;color:var(--sea);background:rgba(255,255,255,.75);padding:0 .3rem;border-radius:3px}
@@ -237,8 +239,7 @@ font-size:.78rem;font-weight:600;line-height:1;padding:.5rem .8rem;border-radius
 .mapctl .mz button{font-size:1.05rem;padding:0}
 @media (pointer:coarse){.mapctl button{min-width:2.75rem;height:2.75rem}.mapctl .mz button{font-size:1.2rem}}
 .map.sat{background:#1B2B33}
-.map.sat .arm{filter:drop-shadow(0 0 1.5px rgba(0,0,0,.9))}
-.map.sat .a-swell,.map.sat .north{color:#fff}
+.map.sat .north{color:#fff}
 .map.sat .north::before{border-bottom-color:#fff}
 .map.sat .north{text-shadow:0 0 3px #000}
 /* fixed to the map's height, so the charts below never move while the text changes with the hovered hour */
@@ -3238,14 +3239,19 @@ function updateMap(s, h, instant) {
     a -= push;
     b += push;
   }
+  // From nearly one way the two heads would lie on each other: the closer they are, the further out the wind's arrow
+  // stops, beside the swell's shaft and behind its head, and it is as much longer. (MapLayout.span in the app)
+  const near = Math.abs(((b - a + 540) % 360) - 180), stop = calm || near >= 90 ? 17 : Math.min(55, Math.max(17, 17 / Math.sin(near * Math.PI / 180)));
   const set = (key, deg, frac, html) => {
     const arm = map.querySelector('.a-' + key), tag = map.querySelector('.t-' + key);
+    const tip = key === 'wind' ? stop : 17, full = tip > 17 ? Math.max(frac * m, tip + 48) : frac * m;
     tag.innerHTML = html;
     const prev = arm.angle == null ? deg : arm.angle, next = prev + ((deg - prev + 540) % 360 - 180);   // turn the short way round
     arm.angle = next;
     arm.style.transform = `rotate(${next.toFixed(1)}deg)`;
-    arm.style.setProperty('--tail', (frac * m).toFixed(0) + 'px');
-    return {tag, arm, deg, full: frac * m, w: tag.offsetWidth, h: tag.offsetHeight};
+    arm.style.setProperty('--tail', full.toFixed(0) + 'px');
+    arm.style.setProperty('--tip', tip.toFixed(0) + 'px');
+    return {tag, arm, deg, full, w: tag.offsetWidth, h: tag.offsetHeight};
   };
   const A = set('swell', a, 0.4, `<i style="background:#12303A"></i><span>Swell</span><b>${m1(h.wh)} m, ${Math.round(h.wt)} s</b>`);
   const B = set('wind', b, 0.29, `<i style="background:${col}"></i><span>Wind</span><b>${h.ws} kn</b><span class="kw" style="color:${col};font-weight:700">${KIND_WORD[h.kind] || ''}</span>`);

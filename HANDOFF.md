@@ -4,15 +4,14 @@ Where the work stands, for picking it up on another computer or in a new session
 
 ## State right now
 
-- Pushed to `main` on 21 December: the app's wave map, movable map, day lines and seven stretches; then the bot's new wind, sea floor, buoys and shorter calendar horizon.
-- **Waiting for the owner's look:** the page's visible half of this, on the branch `page-sea-floor` (one commit, `docs/index.html`): the buoy line and the "Early look" line on the day card, the wave map over real depths, the sources in the footer. `README.md` and `CLAUDE.md` on `main` already describe it. Merge it once they have seen it.
-- The app's half is on `main` and on the owner's phone (a Release build of 21 December). The store pictures are of that build; 06 and 08 are the older ones, whose screens did not change.
+- Everything is on `main`, the page included. The build on the owner's phone is a Release build of 22 December and holds all of it.
 - `infra/trigger.yml` lies untracked on the Windows computer, with a stash there with old `CLAUDE.md` and `README.md` lines about it.
 - The bot publishes 143 surf spots (NL 32, PT 48, MA 26, TR 11, ES 26) and 63 resorts.
 - App version 1.0; `docs/app.json` has `minimum` 1.0 and no notes.
 
 ## Done in the last days (newest first)
 
+- **22 December.** App: how far each place is, lists sorted by distance, places open in Apple Maps or Google Maps; the wind and swell arrows in a light casing on every ground (page too), apart when they come from one way. Store pictures: nine, English for every language, made by `ios/Store/pictures/index.html`; the beach cam and the calendar icons in them are drawn. The long store description was not rewritten; the owner finds its tone too much like a machine's.
 - **Accuracy (21 December).** The forecast was measured for the first time, against six Dutch buoys and two coastal stations over eleven weeks (`tools/verify.py`), and its past forecasts in the git history against what came. Found and changed:
   - The wind was the land's, 3 to 5 knots low. It is now the median of four models over the water. Of the hours called 5 or more at Wijk aan Zee and Scheveningen 71 % are right by the measurements instead of 51 %, false alarms 32 instead of 82. Scores fell by half a point to a point almost everywhere.
   - ECMWF counts three times in the wave median. Smoothing the step tables was tried and brought nothing.

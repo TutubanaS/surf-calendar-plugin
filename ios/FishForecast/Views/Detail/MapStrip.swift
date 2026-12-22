@@ -35,7 +35,7 @@ struct MapStrip: View {
         _look = AppStorage(wrappedValue: .map, MapLook.key(place.world))
     }
 
-    /// Whether the picture under the arrows is the satellite one (and has arrived): the swell's arrow is white on it.
+    /// Whether the picture under the arrows is the satellite one (and has arrived): the arrows are cased in white on it.
     private var onSatellite: Bool { look == .satellite && still.image != nil }
 
     var body: some View {
@@ -93,7 +93,8 @@ struct MapStrip: View {
                     .resizable()
                     .transition(.opacity)
             }
-            SmallArrows(arrows: onSatellite ? MapArrow.list(place, hour: marker.live ?? hour, ink: .white) : arrows, pin: palette.fireFill, halo: onSatellite)
+            SmallArrows(arrows: onSatellite ? MapArrow.list(place, hour: marker.live ?? hour, ink: MapArrow.navy) : arrows, pin: palette.fireFill,
+                        casing: onSatellite ? .white : palette.surface)
         }
         .frame(width: Self.picture.width, height: Self.picture.height)
         .clipShape(.rect(cornerRadius: 20, style: .continuous))

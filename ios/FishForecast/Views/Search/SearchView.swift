@@ -28,7 +28,7 @@ struct SearchView: View {
                                 ForEach(found) { place in
                                     NavigationLink(value: PlaceLink(place.ref, day: store.when == .all ? nil : store.summary(place)?.day)) {
                                         PlaceRow(place: place, summary: store.summary(place), minScore: data.minScore,
-                                                 showsCountry: true, starred: store.isFavourite(place.ref), showsWorld: true)
+                                                 showsCountry: true, starred: store.isFavourite(place.ref), showsWorld: true, away: store.away(place))
                                             .environment(\.palette, .of(world))
                                     }
                                     .listRowBackground(palette.surface)
