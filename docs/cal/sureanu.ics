@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:393b5ece0e3ebf71@surf-windows
-DTSTAMP:20261222T120000Z
+DTSTAMP:20261222T150000Z
 DTSTART:20261227T070000Z
 DTEND:20261227T140000Z
 SUMMARY:🤏 Șureanu 5/10 · 18 cm of snow · sunny · -8°C
@@ -23,7 +23,7 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
  6 km/h (g27)\nSun 15:00       5      0 cm   sunny           -3°C    6 km/
  h (g26)\n\nWeather at 1890 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: High and remote: l
- ong season\, mostly red runs\, only three lifts.\nGenerated 2026-12-22 12:
+ ong season\, mostly red runs\, only three lifts.\nGenerated 2026-12-22 15:
  00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf
  -calendar-plugin/#spot=sureanu
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sureanu
@@ -33,6 +33,29 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🤏 Șureanu 5/10 · 18 cm of snow · sunny · -8°C
 TRIGGER;VALUE=DATE-TIME:20261227T040000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:55f73dcbe2d9e72c@surf-windows
+DTSTAMP:20261222T150000Z
+DTSTART:20261229T120000Z
+DTEND:20261229T140000Z
+SUMMARY:🤏 Șureanu 5/10 · 15 cm of snow · sunny · 0°C
+DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nTue 14:00       5      0 cm   
+ sunny            0°C    5 km/h (g25)\nTue 15:00       5      0 cm   sunny
+             1°C    3 km/h (g18)\n\nWeather at 1890 m. Snow depth and new 
+ snow are the weather model's numbers\, not the resort's own snow report.\n
+ Notes: High and remote: long season\, mostly red runs\, only three lifts.\
+ nGenerated 2026-12-22 15:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ /tutubanas.github.io/surf-calendar-plugin/#spot=sureanu
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sureanu
+LOCATION:Șureanu
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Șureanu 5/10 · 15 cm of snow · sunny · 0°C
+TRIGGER;VALUE=DATE-TIME:20261229T040000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

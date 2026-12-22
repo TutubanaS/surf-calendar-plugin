@@ -9,18 +9,18 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-d53b33d9a13ccd6e@surf-windows
-DTSTAMP:20261222T120000Z
+DTSTAMP:20261222T150000Z
 DTSTART:20261224T120000Z
 DTEND:20261224T150000Z
-SUMMARY:👍 St. Anton am Arlberg 7.2/10 · 28 cm new snow · snowing · -4
+SUMMARY:👍 St. Anton am Arlberg 7.2/10 · 22 cm new snow · snowing · -4
  °C
 DESCRIPTION:Best 7.2/10 at 13:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nThu 13:00     7.2     28 
- cm   snowing         -4°C   15 km/h (g68)\nThu 14:00     7.2     30 cm   
- snowing         -4°C   18 km/h (g65)\nThu 15:00     7.2     33 cm   snowi
+ al)  score  new snow  sky           temp   wind\nThu 13:00     7.2     22 
+ cm   snowing         -4°C   16 km/h (g65)\nThu 14:00     7.2     25 cm   
+ snowing         -4°C   18 km/h (g65)\nThu 15:00     7.2     27 cm   snowi
  ng         -4°C   17 km/h (g69)\n\nWeather at 2310 m. Snow depth and new 
  snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Big\, steep and famous for off-piste.\nGenerated 2026-12-22 12:00 U
+ Notes: Big\, steep and famous for off-piste.\nGenerated 2026-12-22 15:00 U
  TC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cal
  endar-plugin/#spot=st-anton
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=st-anton
@@ -28,38 +28,36 @@ LOCATION:St. Anton am Arlberg
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 St. Anton am Arlberg 7.2/10 · 28 cm new snow · snowing 
+DESCRIPTION:👍 St. Anton am Arlberg 7.2/10 · 22 cm new snow · snowing 
  · -4°C
 TRIGGER;VALUE=DATE-TIME:20261224T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-9ab15ba0c9f12f78@surf-windows
-DTSTAMP:20261222T120000Z
+DTSTAMP:20261222T150000Z
 DTSTART:20261225T080000Z
-DTEND:20261225T150000Z
-SUMMARY:🔥 St. Anton am Arlberg 8.5/10 · 37 cm new snow · snowing · -3
- °C
-DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nFri 09:00     8.5     37 
- cm   snowing         -3°C   10 km/h (g46)\nFri 10:00     8.5     35 cm   
- snowing         -3°C    9 km/h (g49)\nFri 11:00       8     33 cm   snowi
- ng         -3°C    9 km/h (g59)\nFri 12:00     7.5     32 cm   snowing   
-       -2°C   11 km/h (g58)\nFri 13:00     7.5     29 cm   snowing        
-  -1°C   12 km/h (g55)\nFri 14:00     7.5     27 cm   cloudy          -1°
- C   12 km/h (g50)\nFri 15:00     7.5     24 cm   cloudy          -1°C   1
- 2 km/h (g50)\n\nWeather at 2310 m. Snow depth and new snow are the weather
-  model's numbers\, not the resort's own snow report.\nNotes: Big\, steep a
- nd famous for off-piste.\nGenerated 2026-12-22 12:00 UTC from Open-Meteo.\
- n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=s
- t-anton
+DTEND:20261225T130000Z
+SUMMARY:🔥 St. Anton am Arlberg 8/10 · 33 cm new snow · snowing · -3°
+ C
+DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nFri 09:00       8     33 cm
+    snowing         -3°C   10 km/h (g46)\nFri 10:00       8     32 cm   sn
+ owing         -3°C    9 km/h (g49)\nFri 11:00       8     32 cm   snowing
+          -3°C    9 km/h (g59)\nFri 12:00     7.5     31 cm   snowing     
+     -2°C   11 km/h (g58)\nFri 13:00     7.5     29 cm   snowing         -
+ 1°C   12 km/h (g55)\n\nWeather at 2310 m. Snow depth and new snow are the
+  weather model's numbers\, not the resort's own snow report.\nNotes: Big\,
+  steep and famous for off-piste.\nGenerated 2026-12-22 15:00 UTC from Open
+ -Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin
+ /#spot=st-anton
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=st-anton
 LOCATION:St. Anton am Arlberg
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 St. Anton am Arlberg 8.5/10 · 37 cm new snow · snowing 
- · -3°C
+DESCRIPTION:🔥 St. Anton am Arlberg 8/10 · 33 cm new snow · snowing · 
+ -3°C
 TRIGGER;VALUE=DATE-TIME:20261225T050000Z
 END:VALARM
 END:VEVENT
