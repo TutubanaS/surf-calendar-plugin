@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:3c3605e595a7f201@surf-windows
-DTSTAMP:20261222T160000Z
+DTSTAMP:20261222T210000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T110000Z
 SUMMARY:🤏 Grindelwald 5/10 · 95 cm of snow · sunny · 6°C
@@ -19,7 +19,7 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
              7°C    6 km/h (g17)\nSat 11:00       5      0 cm   sunny     
         8°C    6 km/h (g14)\n\nWeather at 2010 m. Snow depth and new snow 
  are the weather model's numbers\, not the resort's own snow report.\nNotes
- : Under the Eiger\, mostly cruising runs.\nGenerated 2026-12-22 16:00 UTC 
+ : Under the Eiger\, mostly cruising runs.\nGenerated 2026-12-22 21:00 UTC 
  from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calend
  ar-plugin/#spot=grindelwald
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=grindelwald
@@ -32,51 +32,29 @@ TRIGGER;VALUE=DATE-TIME:20261226T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:c4a8ebf3f8bd19e5@surf-windows
-DTSTAMP:20261222T160000Z
-DTSTART:20261228T110000Z
+UID:dab937ab6788678d@surf-windows
+DTSTAMP:20261222T210000Z
+DTSTART:20261228T100000Z
 DTEND:20261228T150000Z
-SUMMARY:🤏 Grindelwald 5.5/10 · 101 cm of snow · sunny · 2°C
-DESCRIPTION:Best 5.5/10 at 12:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nMon 12:00     5.5      1 cm 
-   sunny            2°C    4 km/h (g17)\nMon 13:00     5.5      1 cm   sun
- ny            2°C    3 km/h (g17)\nMon 14:00     5.5      1 cm   sunny   
-          2°C    4 km/h (g23)\nMon 15:00     5.5      1 cm   sunny        
-     2°C    4 km/h (g23)\n\nWeather at 2010 m. Snow depth and new snow are
-  the weather model's numbers\, not the resort's own snow report.\nNotes: U
- nder the Eiger\, mostly cruising runs.\nGenerated 2026-12-22 16:00 UTC fro
- m Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-
- plugin/#spot=grindelwald
+SUMMARY:🤏 Grindelwald 5.5/10 · 92 cm of snow · sunny · -0°C
+DESCRIPTION:Best 5.5/10 at 11:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nMon 11:00     5.5      0 cm 
+   sunny           -0°C    4 km/h (g44)\nMon 12:00     5.5      0 cm   sun
+ ny           -0°C    4 km/h (g44)\nMon 13:00     5.5      0 cm   sunny   
+         -0°C    3 km/h (g44)\nMon 14:00     5.5      0 cm   sunny        
+     0°C    2 km/h (g41)\nMon 15:00     5.5      0 cm   sunny            1
+ °C    0 km/h (g41)\n\nWeather at 2010 m. Snow depth and new snow are the 
+ weather model's numbers\, not the resort's own snow report.\nNotes: Under 
+ the Eiger\, mostly cruising runs.\nGenerated 2026-12-22 21:00 UTC from Ope
+ n-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugi
+ n/#spot=grindelwald
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=grindelwald
 LOCATION:Grindelwald
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Grindelwald 5.5/10 · 101 cm of snow · sunny · 2°C
+DESCRIPTION:🤏 Grindelwald 5.5/10 · 92 cm of snow · sunny · -0°C
 TRIGGER;VALUE=DATE-TIME:20261228T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e6e1396f1152811a@surf-windows
-DTSTAMP:20261222T160000Z
-DTSTART:20261229T130000Z
-DTEND:20261229T150000Z
-SUMMARY:🤏 Grindelwald 5.5/10 · 108 cm of snow · sunny · 1°C
-DESCRIPTION:Best 5.5/10 at 14:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nTue 14:00     5.5      0 cm 
-   sunny            1°C    0 km/h (g17)\nTue 15:00     5.5      0 cm   sun
- ny            0°C    0 km/h (g17)\n\nWeather at 2010 m. Snow depth and ne
- w snow are the weather model's numbers\, not the resort's own snow report.
- \nNotes: Under the Eiger\, mostly cruising runs.\nGenerated 2026-12-22 16:
- 00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf
- -calendar-plugin/#spot=grindelwald
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=grindelwald
-LOCATION:Grindelwald
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Grindelwald 5.5/10 · 108 cm of snow · sunny · 1°C
-TRIGGER;VALUE=DATE-TIME:20261229T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:7eda924f63865945@surf-windows
-DTSTAMP:20261222T160000Z
+DTSTAMP:20261222T210000Z
 DTSTART:20261227T070000Z
 DTEND:20261227T110000Z
 SUMMARY:🤏 Kartala 5/10 · 25 cm of snow · sunny · -5°C
@@ -18,10 +18,10 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
  sunny           -5°C   13 km/h (g32)\nSun 10:00       5      0 cm   sunny
             -4°C   13 km/h (g32)\nSun 11:00       5      0 cm   sunny     
        -3°C   12 km/h (g32)\nSun 12:00       5      0 cm   sunny          
-  -2°C    8 km/h (g22)\n\nWeather at 1980 m. Snow depth and new snow are t
+  -2°C    9 km/h (g23)\n\nWeather at 1980 m. Snow depth and new snow are t
  he weather model's numbers\, not the resort's own snow report.\nNotes: One
   gondola above Blagoevgrad and a 4.8 km run with 800 m of drop.\nGenerated
-  2026-12-22 16:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas
+  2026-12-22 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas
  .github.io/surf-calendar-plugin/#spot=kartala
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartala
 LOCATION:Kartala
@@ -30,31 +30,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🤏 Kartala 5/10 · 25 cm of snow · sunny · -5°C
 TRIGGER;VALUE=DATE-TIME:20261227T040000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:1b623febac996ea0@surf-windows
-DTSTAMP:20261222T160000Z
-DTSTART:20261229T100000Z
-DTEND:20261229T140000Z
-SUMMARY:🤏 Kartala 5/10 · 10 cm of snow · sunny · 2°C
-DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 12:00       5      0 cm   
- sunny            2°C    4 km/h (g25)\nTue 13:00       5      0 cm   sunny
-             2°C    2 km/h (g24)\nTue 14:00       5      0 cm   sunny     
-        3°C    1 km/h (g23)\nTue 15:00       5      0 cm   sunny          
-   2°C    0 km/h (g22)\n\nWeather at 1980 m. Snow depth and new snow are t
- he weather model's numbers\, not the resort's own snow report.\nNotes: One
-  gondola above Blagoevgrad and a 4.8 km run with 800 m of drop.\nGenerated
-  2026-12-22 16:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas
- .github.io/surf-calendar-plugin/#spot=kartala
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartala
-LOCATION:Kartala
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Kartala 5/10 · 10 cm of snow · sunny · 2°C
-TRIGGER;VALUE=DATE-TIME:20261229T040000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
