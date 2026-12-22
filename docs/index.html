@@ -2069,7 +2069,7 @@ function renderDetail() {
     + (s.ski && s.avalanche ? `<p>Leaving the piste? Read the <a href="${esc(s.avalanche)}" target="_blank" rel="noopener">Avalanche bulletin</a> for these mountains first.</p>` : '')
     + (s.ski ? `<p>Forecast data from <a href="https://open-meteo.com">Open-Meteo</a>, for ${s.elev} m, two thirds of the way up the lifts. Snow on the ground is an estimate from the weather model, not the resort's snow report.</p>`
       : '<p>Forecast data from <a href="https://open-meteo.com">Open-Meteo</a>: waves are the median of five wave models, the wind that of four over the water by the beach. Depths from <a href="https://emodnet.ec.europa.eu/en/bathymetry">EMODnet Bathymetry</a>, buoys from <a href="https://rijkswaterstaatdata.nl">Rijkswaterstaat</a>.</p>')
-    + '<p><a href="privacy.html">Privacy</a></p>'
+    + '<p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms of use</a></p>'
     + '</footer>';
   placeDetail(s, before, say, after);
   const root = el('detail'), head = root.querySelector('.dh'), wrap = root.querySelector('.wgwrap');

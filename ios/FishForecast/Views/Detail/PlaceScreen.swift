@@ -512,10 +512,10 @@ private struct PlaceDetail: View {
                 Text(place.world == .ski ? tr("Times are local to the resort (\(place.clock.city)). Beyond about 3 days the forecast is rough.") : tr("Times are local to the spot (\(place.clock.city)). Beyond about 3 days the forecast is rough."))
                 switch place.kind {
                 case .surf:
-                    Text(LocalizedStringKey(tr("Forecast data from [Open-Meteo](https://open-meteo.com): waves are the median of five wave models, the wind that of four over the water by the beach. Depths from [EMODnet Bathymetry](https://emodnet.ec.europa.eu/en/bathymetry), buoys from [Rijkswaterstaat](https://rijkswaterstaatdata.nl).")))
+                    Text(tr("Waves are the median of five wave models, the wind that of four over the water by the beach."))
                 case .ski(let info):
                     let metres = info.elevation.formatted()
-                    Text(LocalizedStringKey(tr("Forecast data from [Open-Meteo](https://open-meteo.com), for \(metres) m, two thirds of the way up the lifts. Snow on the ground is an estimate from the weather model, not the resort's snow report.")))
+                    Text(tr("For \(metres) m, two thirds of the way up the lifts. Snow on the ground is an estimate from the weather model, not the resort's snow report."))
                 }
             }
             .font(.footnote)

@@ -173,7 +173,7 @@ private struct HomeList: View, Equatable {
                 .textCase(nil)
             } footer: {
                 Text(store.refreshError.map { tr("\($0) Showing the forecast from \(Overview.stamp(data.generated)).") }
-                     ?? tr("\(Overview.updated(data.generated)). The forecast is rebuilt every 3 hours from Open-Meteo data."))
+                     ?? tr("\(Overview.updated(data.generated)). The forecast is rebuilt every 3 hours."))
                     .font(.footnote)
                     .foregroundStyle(palette.muted)
                     .padding(.top, 10)
@@ -236,6 +236,12 @@ private struct HomeList: View, Equatable {
                         Task { morning = await Morning.allow() }
                     })) {
                         Label(tr("Morning note at 06:00"), systemImage: "bell")
+                    }
+                    Section {
+                        if let page = URL(string: data.feedBase + "privacy.html") { Link(destination: page) { Label(tr("Privacy"), systemImage: "hand.raised") } }
+                        // the credit the data's licence (CC BY 4.0) asks for: every source, on one page
+                        if let page = URL(string: data.feedBase + "terms.html#sources") { Link(destination: page) { Label(tr("Data sources"), systemImage: "square.stack.3d.up") } }
+                        if let page = URL(string: data.feedBase + "terms.html") { Link(destination: page) { Label(tr("Terms of use"), systemImage: "doc.text") } }
                     }
                 } label: {
                     Image(systemName: "circle.lefthalf.filled")

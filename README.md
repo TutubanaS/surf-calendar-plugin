@@ -41,4 +41,4 @@ Try it: `python surfwindows.py` (Python 3.10 or newer, about 12 minutes), then o
 
 Weather and waves from [Open-Meteo](https://open-meteo.com), depths from [EMODnet Bathymetry](https://emodnet.ec.europa.eu/en/bathymetry), coastlines and maps from [OpenStreetMap](https://www.openstreetmap.org/copyright), buoys from [Rijkswaterstaat](https://rijkswaterstaatdata.nl). The live cameras belong to their owners.
 
-A forecast is a guess. Look at the sea before you get in, and read the avalanche bulletin before you leave the piste. [Privacy](https://tutubanas.github.io/surf-calendar-plugin/privacy.html)
+A forecast is a guess. Look at the sea before you get in, and read the avalanche bulletin before you leave the piste. [Privacy](https://tutubanas.github.io/surf-calendar-plugin/privacy.html) · [Terms of use](https://tutubanas.github.io/surf-calendar-plugin/terms.html)
