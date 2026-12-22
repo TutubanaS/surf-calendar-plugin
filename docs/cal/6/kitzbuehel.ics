@@ -8,24 +8,47 @@ X-WR-TIMEZONE:Europe/Vienna
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:from6-ab57c312d2730c79@surf-windows
+DTSTAMP:20261222T090000Z
+DTSTART:20261224T090000Z
+DTEND:20261224T110000Z
+SUMMARY:👍 Kitzbühel 6.5/10 · 22 cm new snow · snowing · -1°C
+DESCRIPTION:Best 6.5/10 at 10:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nThu 10:00     6.5     22 
+ cm   snowing         -1°C    8 km/h (g55)\nThu 11:00     6.5     25 cm   
+ snowing         -0°C   10 km/h (g65)\n\nWeather at 1600 m. Snow depth and
+  new snow are the weather model's numbers\, not the resort's own snow repo
+ rt.\nNotes: Low for its fame: snow can be thin.\nGenerated 2026-12-22 09:0
+ 0 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-
+ calendar-plugin/#spot=kitzbuehel
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kitzbuehel
+LOCATION:Kitzbühel
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Kitzbühel 6.5/10 · 22 cm new snow · snowing · -1°C
+TRIGGER;VALUE=DATE-TIME:20261224T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from6-1c4900c0a8a862da@surf-windows
-DTSTAMP:20261222T060000Z
+DTSTAMP:20261222T090000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T150000Z
 SUMMARY:👍 Kitzbühel 7.5/10 · 51 cm new snow · snowing · -1°C
-DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nFri 09:00     7.5     51 cm 
-   snowing         -1°C    6 km/h (g47)\nFri 10:00     7.5     49 cm   sno
- wing         -1°C    6 km/h (g47)\nFri 11:00     7.5     47 cm   snowing 
-         -1°C    6 km/h (g42)\nFri 12:00     7.5     44 cm   snowing      
-    -1°C    5 km/h (g42)\nFri 13:00     7.5     41 cm   snowing         -1
- °C    4 km/h (g42)\nFri 14:00     7.5     38 cm   snowing         -0°C  
-   4 km/h (g40)\nFri 15:00     7.5     35 cm   snowing         -0°C    4 k
- m/h (g40)\n\nWeather at 1600 m. Snow depth and new snow are the weather mo
- del's numbers\, not the resort's own snow report.\nNotes: Low for its fame
- : snow can be thin.\nGenerated 2026-12-22 06:00 UTC from Open-Meteo.\n\nFu
- ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=kitzbu
- ehel
+DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nFri 09:00     7.5     51 
+ cm   snowing         -1°C    6 km/h (g47)\nFri 10:00     7.5     49 cm   
+ snowing         -1°C    6 km/h (g47)\nFri 11:00     7.5     47 cm   snowi
+ ng         -1°C    6 km/h (g42)\nFri 12:00     7.5     44 cm   snowing   
+       -1°C    5 km/h (g42)\nFri 13:00     7.5     41 cm   snowing        
+  -1°C    4 km/h (g42)\nFri 14:00     7.5     38 cm   snowing         -0°
+ C    4 km/h (g40)\nFri 15:00     7.5     35 cm   snowing         -0°C    
+ 4 km/h (g40)\n\nWeather at 1600 m. Snow depth and new snow are the weather
+  model's numbers\, not the resort's own snow report.\nNotes: Low for its f
+ ame: snow can be thin.\nGenerated 2026-12-22 09:00 UTC from Open-Meteo.\n\
+ nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=kit
+ zbuehel
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kitzbuehel
 LOCATION:Kitzbühel
 TRANSP:TRANSPARENT
@@ -37,7 +60,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-b07b21542b8e40b7@surf-windows
-DTSTAMP:20261222T060000Z
+DTSTAMP:20261222T090000Z
 DTSTART:20261226T100000Z
 DTEND:20261226T150000Z
 SUMMARY:👍 Kitzbühel 6.5/10 · 12 cm new snow · partly sunny · 3°C
@@ -49,7 +72,7 @@ DESCRIPTION:Best 6.5/10 at 11:00. Forecast confidence: low.\n\nHour (local)
      4°C    4 km/h (g15)\nSat 15:00       6      8 cm   sunny            4
  °C    5 km/h (g15)\n\nWeather at 1600 m. Snow depth and new snow are the 
  weather model's numbers\, not the resort's own snow report.\nNotes: Low fo
- r its fame: snow can be thin.\nGenerated 2026-12-22 06:00 UTC from Open-Me
+ r its fame: snow can be thin.\nGenerated 2026-12-22 09:00 UTC from Open-Me
  teo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#s
  pot=kitzbuehel
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kitzbuehel
