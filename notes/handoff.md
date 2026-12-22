@@ -1,6 +1,6 @@
 # Handoff
 
-Where the work stands, for picking it up on another computer or in a new session. Written 18 December 2026, last changed 21 December. `CLAUDE.md` is the rulebook for the code; this file is only the state of the work. Update it when something here is done or changes; delete it when it is no longer needed.
+Where the work stands, for picking it up on another computer. Written 18 December 2026, last changed 22 December. The rules for the code are in `CLAUDE.md`; this file is only the state of the work. Update it when something here is done or changes; delete it when it is no longer needed.
 
 ## State right now
 
@@ -11,7 +11,7 @@ Where the work stands, for picking it up on another computer or in a new session
 
 ## Done in the last days (newest first)
 
-- **22 December.** App: how far each place is, lists sorted by distance, places open in Apple Maps or Google Maps; the wind and swell arrows in a light casing on every ground (page too), apart when they come from one way. Store pictures: nine, English for every language, made by `ios/Store/pictures/index.html`; the beach cam and the calendar icons in them are drawn. The long store description was not rewritten; the owner finds its tone too much like a machine's.
+- **22 December.** App: how far each place is, lists sorted by distance, places open in Apple Maps or Google Maps; the wind and swell arrows in a light casing on every ground (page too), apart when they come from one way. Store pictures: nine, English for every language, made by `ios/Store/pictures/index.html`; the calendar icons in them are drawn. The long store description is still to be rewritten in plainer words. Camera picture: a CC0 photograph.
 - **Accuracy (21 December).** The forecast was measured for the first time, against six Dutch buoys and two coastal stations over eleven weeks (`tools/verify.py`), and its past forecasts in the git history against what came. Found and changed:
   - The wind was the land's, 3 to 5 knots low. It is now the median of four models over the water. Of the hours called 5 or more at Wijk aan Zee and Scheveningen 71 % are right by the measurements instead of 51 %, false alarms 32 instead of 82. Scores fell by half a point to a point almost everywhere.
   - ECMWF counts three times in the wave median. Smoothing the step tables was tried and brought nothing.
@@ -45,7 +45,7 @@ Where the work stands, for picking it up on another computer or in a new session
 
 ## Cannot be done from a session
 
-- **Developer account.** The app is signed with a company team ("Vista Technologies BV", from the git-ignored `ios/Config/Local.xcconfig`) and a wildcard profile. Publishing under the owner's own name needs their own paid account, explicit App IDs for the app and the widget, and distribution signing.
+- **Publishing.** Before the app can go out: App IDs for the app and the widget and the app's record in App Store Connect, the publisher's contact details there (shown in the EU), and Open-Meteo's agreement or a paid plan (see below).
 - **Background refresh** for the morning note has never been seen working: a simulator refuses it. It needs a real phone over a night.
 - **Native readers.** Both passes over the translations were machine work. The iOS label for "Remove Alarms" could not be confirmed in any language and is described instead of quoted.
 - **Still English in every language:** a spot's own `notes` from `spots.json`, and the bot's short surf window summary.
@@ -55,21 +55,16 @@ Where the work stands, for picking it up on another computer or in a new session
 - The owner's e-mail address is in the repository (`ForecastSource.mail`) and on the privacy page, by their choice.
 - An installed copy of the app that predates a scoring change tells the old sum beside the new score. Raise `MARKETING_VERSION` in `ios/Config/Shared.xcconfig`, ship, then raise `minimum` in `docs/app.json` to move old copies on.
 - The 3-hourly runs are triggered from outside by the owner (`workflow_dispatch` at minute 17); GitHub's own schedule fires only now and then.
-- Open-Meteo's free tier is for non-commercial use. A paid plan would lift the limits; the owner does not want to pay yet.
+- Open-Meteo's free service is for non-commercial use (private or non-profit). A company's app needs their agreement or a paid plan.
 
 ## Setting up on another computer
 
 - `git clone`, then for the bot: Python 3.10 or newer with `pytest` (`python -m venv … && pip install pytest`); `node` for the two parity scripts. Earlier sessions used a venv at `/tmp/ffvenv` and a `python` shim at `/tmp/ffbin`: those are per machine and not in the repository.
 - For the app: Xcode 26 or newer. For a real phone create `ios/Config/Local.xcconfig` with `DEVELOPMENT_TEAM = <team id>` (git-ignored, so it does not come with the clone).
-- Working rules the owner has set, which live in the assistant's memory on the first computer and not in the repository:
-  - Answer in Turkish; everything in the repository stays English.
-  - Commits and pull requests carry no assistant attribution lines.
-  - Commit and push when asked; pull first, the bot commits every few hours. Show a page change locally first.
-  - Look at page changes at phone width too (390 and 320 px).
-  - On Windows: tests run with `PYTHONUTF8=1` (two fail on the encoding without it); a local preview of the page shows the forecast of the last `git pull`.
-  - "Island" is the owner's word for the big top card: `SceneCard` on a place, `HeroCard` at home.
-  - Every change in the app is animated; judge motion with the trace, not with screenshots.
-  - After any change to a screen, look at a screenshot of it on the surf side and on the ski side before calling it done.
+- How we work:
+  - Everything in the repository is in English.
+  - Pull first: the bot commits every few hours. Show a page change locally before it is pushed, at 390 and 320 pixels too.
+  - On Windows, tests run with `PYTHONUTF8=1`.
+  - Every change in the app is animated; judge motion with the trace. After a change to a screen, look at it on the surf side and on the ski side.
   - Words shown to the reader stay positive.
-  - A batch of jobs is done completely, by background agents one after another, each built, tested and looked at.
-  - Use a temporary simulator for tests and delete it; the owner's simulators and phone only get installs and launches.
+  - Test on a temporary simulator and delete it.

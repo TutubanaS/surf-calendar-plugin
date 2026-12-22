@@ -7,7 +7,7 @@ labels: scoring
 
 **Place, day and hour:**
 
-**What the forecast said** (the score, and the numbers behind it if you have them: the app's "See how this score adds up" fills this in for you):
+**What the forecast said** (the score, and the numbers behind it if you have them: tap the score in the app and report it from there, and this is filled in for you):
 
 **What it was really like, and the score you would give it:**
 

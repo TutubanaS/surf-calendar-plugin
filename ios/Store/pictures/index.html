@@ -56,22 +56,9 @@ const OVER = {
   calendar: '<div class="over note" style="left:95px;top:2130px;transform:rotate(-3deg)"><img src="raw/icon.png" alt=""><div><b>Imsouane (La Baie), 08:00–18:00</b>The best of your spots today: 10/10.</div><i>now</i></div>'
     + `<div class="over cals" style="left:190px;top:2395px;transform:rotate(-3deg)"><div class="cal">${month('#D9601A', '#12303A')}<span>Apple<br>Calendar</span></div><div class="cal">${month('#1F6F7A', '#12303A')}<span>Google<br>Calendar</span></div></div>`,
 };
-// A beach cam as we would draw it: no camera's picture is ours to print. A point, a peeling wave, someone on it.
-const CAM = `<svg viewBox="0 0 1217 688" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="cs" x2="0" y2="1"><stop offset="0" stop-color="#8FC3D2"/><stop offset=".62" stop-color="#F6E3C0"/><stop offset="1" stop-color="#F9CF97"/></linearGradient>
-<linearGradient id="cw" x2="0" y2="1"><stop offset="0" stop-color="#5FB3A1"/><stop offset="1" stop-color="#1F6F7A"/></linearGradient></defs>
-<rect width="1217" height="688" fill="url(#cs)"/><circle cx="905" cy="212" r="62" fill="#FFF3D6"/><circle cx="905" cy="212" r="104" fill="#FFF3D6" opacity=".3"/>
-<path d="M0 262C70 236 120 196 196 190S330 214 372 246 452 268 486 300L0 312Z" fill="#7FA3A6"/><path d="M0 286C60 262 150 250 214 268S318 296 352 312L0 330Z" fill="#4F7D84"/>
-<rect y="300" width="1217" height="388" fill="#3B8791"/><path d="M700 306h420M760 322h300M820 338h190" stroke="#FFE9C4" stroke-width="7" stroke-linecap="round" opacity=".75"/>
-<path d="M0 352q60-14 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 140 0V430H0Z" fill="#2F7883"/>
-<path d="M0 470C120 452 210 424 300 372 372 330 470 306 566 318 668 330 700 392 790 424 900 462 1060 452 1217 462V590H0Z" fill="url(#cw)"/>
-<path d="M300 372C372 330 470 306 566 318 640 327 676 364 720 396 660 372 612 366 566 384 520 402 512 446 540 486 470 470 400 420 300 372Z" fill="#B5EBD8" opacity=".55"/>
-<path d="M0 470C110 453 200 428 292 376 340 350 390 330 440 322 400 356 372 398 366 452 360 506 320 540 250 556H0Z" fill="#fff"/><g fill="#fff"><circle cx="318" cy="352" r="22"/><circle cx="268" cy="376" r="26"/><circle cx="212" cy="404" r="28"/><circle cx="150" cy="426" r="28"/><circle cx="86" cy="440" r="28"/><circle cx="22" cy="450" r="28"/><circle cx="372" cy="326" r="15"/><circle cx="420" cy="314" r="10"/><circle cx="300" cy="318" r="7"/><circle cx="236" cy="352" r="8"/><circle cx="356" cy="296" r="6"/></g>
-<path d="M0 520q40-16 90-6t96 2 92-14M40 548q60-12 130-4" stroke="#BFDCE4" stroke-width="9" fill="none" stroke-linecap="round"/>
-<path d="M620 470C560 482 480 492 392 520" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round" opacity=".9"/>
-<g transform="translate(640 452) rotate(9)"><path d="M-74 14C-40 28 48 26 92 -4 60 0-30 2-74 14Z" fill="#FF7A2B"/><path d="M-22 8L-12-26 10-42 26-34 24-28 12-32 2-20 8 6-2 8-6-12-12 10Z" fill="#12303A"/><path d="M6-40C10-58 22-72 36-78L50-64 32-34Z" fill="#12303A"/><path d="M42-66L82-54M38-60L4-64-20-52" stroke="#12303A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="54" cy="-86" r="13" fill="#12303A"/></g>
-<path d="M0 578C160 556 300 566 470 580S900 556 1217 584V688H0Z" fill="#1F6F7A"/><path d="M0 604C200 584 380 604 560 610S960 590 1217 612V688H0Z" fill="#fff" opacity=".85"/><path d="M0 628C220 606 400 626 600 630S980 612 1217 634V688H0Z" fill="#EBD3A2"/>
-<path d="M430 160q18-18 34 0 16-18 34 0M520 116q14-14 26 0 12-14 26 0M356 108q12-12 22 0 10-12 22 0" stroke="#12303A" stroke-width="6" fill="none" stroke-linecap="round"/>
-<g><rect x="36" y="36" width="172" height="66" rx="33" fill="#12303A" opacity=".82"/><circle cx="72" cy="69" r="12" fill="#FF7A2B"/><text x="98" y="83" font-family="Archivo" font-weight="800" font-size="38" fill="#fff">LIVE</text></g></svg>`;
+// What the beach cam shows: no camera owner's picture is ours to print, so it is a photograph given to the public domain.
+// raw/en/cam.jpg: Teddy Kelley, https://stocksnap.io/photo/sea-ocean-66G94MMT8I, CC0.
+const CAM = '<img src="raw/en/cam.jpg" alt="" style="width:100%;height:100%;border-radius:0;object-fit:cover;object-position:50% 62%">';
 // ground, screen, phone (width, left, top, tilt), and what stands behind it
 const P = [
   {ground: 'linear-gradient(#0F252D,#18343F 60%,#235263)', dark: 1, shot: 'home', w: 1050, x: 176, y: 800, r: -6, fast: 30},

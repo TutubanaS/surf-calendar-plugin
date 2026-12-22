@@ -34,7 +34,7 @@ NOTES FOR APP REVIEW
 Fish Forecast shows a surf and ski forecast. There is no login and nothing to buy: every screen is open from the
 first start, after seven short questions (which side, which places, how it should look).
 
-• Where the forecast comes from: an open-source script scores Open-Meteo forecast data every three hours and
+• Where the forecast comes from: a script scores Open-Meteo forecast data every three hours and
   publishes the result as files in a public GitHub repository
   (https://github.com/TutubanaS/surf-calendar-plugin, folder docs/). The app reads those files and keeps the last
   copy, so it also opens offline. The same repository holds the app's code.

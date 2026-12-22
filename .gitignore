@@ -8,3 +8,7 @@ ios/Config/Local.xcconfig
 xcuserdata/
 *.xcuserstate
 .DS_Store
+
+# The design checker keeps its state per machine
+.impeccable/
+.playwright-mcp/
