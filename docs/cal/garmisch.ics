@@ -9,33 +9,33 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:090e807758146d61@surf-windows
-DTSTAMP:20261222T090000Z
+DTSTAMP:20261222T120000Z
 DTSTART:20261222T110000Z
 DTEND:20261222T150000Z
-SUMMARY:🤏 Garmisch-Partenkirchen 5/10 · 49 cm of snow · sunny · 0°C
+SUMMARY:🤏 Garmisch-Partenkirchen 5/10 · 49 cm of snow · sunny · -0°C
 DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: high.\n\nHour (local) 
   score  new snow  sky           temp   wind\nTue 12:00       5      1 cm  
-  sunny            0°C    4 km/h (g11)\nTue 13:00       5      0 cm   sunn
- y            1°C    0 km/h (g9)\nTue 14:00       5      0 cm   sunny     
-        1°C    0 km/h (g8)\nTue 15:00       5      0 cm   sunny           
-  0°C    1 km/h (g7)\n\nWeather at 1620 m. Snow depth and new snow are the
-  weather model's numbers\, not the resort's own snow report.\nNotes: Kanda
- har World Cup run.\nGenerated 2026-12-22 09:00 UTC from Open-Meteo.\n\nFul
- l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=garmisc
- h
+  sunny           -0°C    7 km/h (g14)\nTue 13:00       5      0 cm   sunn
+ y            0°C    1 km/h (g10)\nTue 14:00       5      0 cm   sunny    
+         1°C    0 km/h (g8)\nTue 15:00       5      0 cm   sunny          
+   0°C    2 km/h (g8)\n\nWeather at 1620 m. Snow depth and new snow are th
+ e weather model's numbers\, not the resort's own snow report.\nNotes: Kand
+ ahar World Cup run.\nGenerated 2026-12-22 12:00 UTC from Open-Meteo.\n\nFu
+ ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=garmis
+ ch
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=garmisch
 LOCATION:Garmisch-Partenkirchen
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Garmisch-Partenkirchen 5/10 · 49 cm of snow · sunny · 0
- °C
+DESCRIPTION:🤏 Garmisch-Partenkirchen 5/10 · 49 cm of snow · sunny · -
+ 0°C
 TRIGGER;VALUE=DATE-TIME:20261222T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:5b14a5d9bcc26363@surf-windows
-DTSTAMP:20261222T090000Z
+DTSTAMP:20261222T120000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T110000Z
 SUMMARY:👍 Garmisch-Partenkirchen 7.5/10 · 40 cm new snow · snowing · 
@@ -46,7 +46,7 @@ DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
  snowing          1°C    6 km/h (g42)\nFri 11:00     7.5     36 cm   snowi
  ng          1°C    6 km/h (g45)\n\nWeather at 1620 m. Snow depth and new 
  snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Kandahar World Cup run.\nGenerated 2026-12-22 09:00 UTC from Open-M
+ Notes: Kandahar World Cup run.\nGenerated 2026-12-22 12:00 UTC from Open-M
  eteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#
  spot=garmisch
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=garmisch
@@ -61,7 +61,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:596ee4bc918bc0fe@surf-windows
-DTSTAMP:20261222T090000Z
+DTSTAMP:20261222T120000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T150000Z
 SUMMARY:🤏 Garmisch-Partenkirchen 5/10 · 59 cm of snow · sunny · 3°C
@@ -75,7 +75,7 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
  6 km/h (g20)\nSat 15:00       5      0 cm   sunny            6°C    6 km/
  h (g20)\n\nWeather at 1620 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Kandahar World Cup
-  run.\nGenerated 2026-12-22 09:00 UTC from Open-Meteo.\n\nFull forecast: h
+  run.\nGenerated 2026-12-22 12:00 UTC from Open-Meteo.\n\nFull forecast: h
  ttps://tutubanas.github.io/surf-calendar-plugin/#spot=garmisch
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=garmisch
 LOCATION:Garmisch-Partenkirchen
@@ -89,7 +89,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d4b33e39a31cc3c9@surf-windows
-DTSTAMP:20261222T090000Z
+DTSTAMP:20261222T120000Z
 DTSTART:20261227T110000Z
 DTEND:20261227T150000Z
 SUMMARY:🤏 Garmisch-Partenkirchen 5/10 · 3 cm new snow · partly sunny 
@@ -101,7 +101,7 @@ DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low.\n\nHour (local)
  ny    -3°C    5 km/h (g36)\nSun 15:00       5      3 cm   partly sunny   
   -3°C    4 km/h (g36)\n\nWeather at 1620 m. Snow depth and new snow are t
  he weather model's numbers\, not the resort's own snow report.\nNotes: Kan
- dahar World Cup run.\nGenerated 2026-12-22 09:00 UTC from Open-Meteo.\n\nF
+ dahar World Cup run.\nGenerated 2026-12-22 12:00 UTC from Open-Meteo.\n\nF
  ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=garmi
  sch
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=garmisch

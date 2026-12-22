@@ -9,28 +9,24 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-1855f65d0d038e3b@surf-windows
-DTSTAMP:20261222T090000Z
+DTSTAMP:20261222T120000Z
 DTSTART:20261225T080000Z
-DTEND:20261225T150000Z
-SUMMARY:👍 St. Moritz 7.8/10 · 53 cm new snow · snowing · -5°C
-DESCRIPTION:Best 7.8/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nFri 09:00     7.8     53 
- cm   snowing         -5°C   20 km/h (g58)\nFri 10:00     7.8     53 cm   
- snowing         -5°C   21 km/h (g58)\nFri 11:00     7.8     52 cm   snowi
- ng         -4°C   20 km/h (g54)\nFri 12:00     7.8     50 cm   snowing   
-       -4°C   20 km/h (g54)\nFri 13:00     7.8     48 cm   snowing        
-  -3°C   19 km/h (g54)\nFri 14:00     7.2     45 cm   snowing         -3°
- C   19 km/h (g52)\nFri 15:00     7.2     41 cm   snowing         -2°C   1
- 9 km/h (g52)\n\nWeather at 2650 m. Snow depth and new snow are the weather
-  model's numbers\, not the resort's own snow report.\nNotes: Sunny\, dry a
- nd cold Engadin.\nGenerated 2026-12-22 09:00 UTC from Open-Meteo.\n\nFull 
- forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=st-moritz
+DTEND:20261225T100000Z
+SUMMARY:👍 St. Moritz 7.2/10 · 39 cm new snow · snowing · -4°C
+DESCRIPTION:Best 7.2/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nFri 09:00     7.2     39 
+ cm   snowing         -4°C   17 km/h (g56)\nFri 10:00     7.2     37 cm   
+ snowing         -4°C   18 km/h (g53)\n\nWeather at 2650 m. Snow depth and
+  new snow are the weather model's numbers\, not the resort's own snow repo
+ rt.\nNotes: Sunny\, dry and cold Engadin.\nGenerated 2026-12-22 12:00 UTC 
+ from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calend
+ ar-plugin/#spot=st-moritz
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=st-moritz
 LOCATION:St. Moritz
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 St. Moritz 7.8/10 · 53 cm new snow · snowing · -5°C
+DESCRIPTION:👍 St. Moritz 7.2/10 · 39 cm new snow · snowing · -4°C
 TRIGGER;VALUE=DATE-TIME:20261225T050000Z
 END:VALARM
 END:VEVENT

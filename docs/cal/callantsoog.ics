@@ -7,27 +7,4 @@ X-WR-CALNAME:Surf: Callantsoog
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:ea7a54febefe6137@surf-windows
-DTSTAMP:20261222T090000Z
-DTSTART:20261222T080000Z
-DTEND:20261222T110000Z
-SUMMARY:🤏 Callantsoog 6/10 · 0.9m 6s WSW · 6kn SE
-DESCRIPTION:Best 6/10 at 11:00. Forecast confidence: high. 5 wave models sa
- y 0.8 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nTue 09:00     5.5   1.1m  6.2s WSW   0.9m           8kn (g12)  SE offsh
- ore\nTue 10:00     5.5   1.0m  6.2s WSW   0.8m           7kn (g11)  SE off
- shore\nTue 11:00       6   0.9m  6.1s WSW   0.8m           6kn (g11)  SE o
- ffshore\n\nCheck the webcam before you go: https://www.strandpaviljoendeto
- ko.nl/webcam/\nGenerated 2026-12-22 09:00 UTC from Open-Meteo.\n\nFull for
- ecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=callantsoog
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=callantsoog
-LOCATION:Callantsoog
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Callantsoog 6/10 · 0.9m 6s WSW · 6kn SE
-TRIGGER;VALUE=DATE-TIME:20261222T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR
