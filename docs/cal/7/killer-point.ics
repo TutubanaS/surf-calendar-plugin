@@ -9,60 +9,84 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-67a875bcc0f7abe9@surf-windows
-DTSTAMP:20261221T220000Z
+DTSTAMP:20261222T030000Z
 DTSTART:20261222T080000Z
 DTEND:20261222T100000Z
-SUMMARY:🔥 Killer Point 8/10 · 1.3m 13s NW · 3kn SE
+SUMMARY:🔥 Killer Point 8/10 · 1.3m 13s NW · 3kn ESE
 DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: medium. 5 wave models 
  say 1.2 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nTue 08:00     7.5   1.3m 13.5s  NW   1.0m           3kn (g5)  SW glas
- sy\nTue 09:00       8   1.3m 13.4s  NW   1.0m           3kn (g6)  SE glass
- y\n\nGenerated 2026-12-21 22:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ind\nTue 08:00     7.5   1.4m 13.5s  NW   1.0m           3kn (g6)  SW glas
+ sy\nTue 09:00       8   1.3m 13.4s  NW   1.0m           3kn (g6) ESE glass
+ y\n\nGenerated 2026-12-22 03:00 UTC from Open-Meteo.\n\nFull forecast: htt
  ps://tutubanas.github.io/surf-calendar-plugin/#spot=killer-point
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=killer-point
 LOCATION:Killer Point
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Killer Point 8/10 · 1.3m 13s NW · 3kn SE
+DESCRIPTION:🔥 Killer Point 8/10 · 1.3m 13s NW · 3kn ESE
 TRIGGER;VALUE=DATE-TIME:20261222T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-0da6d8be1a3c9ba7@surf-windows
-DTSTAMP:20261221T220000Z
+DTSTAMP:20261222T030000Z
 DTSTART:20261222T150000Z
 DTEND:20261222T180000Z
-SUMMARY:👍 Killer Point 7.5/10 · 1.2m 12s NW · 3kn S
+SUMMARY:👍 Killer Point 7.5/10 · 1.2m 12s NW · 2kn S
 DESCRIPTION:Best 7.5/10 at 17:00. Forecast confidence: medium. 5 wave model
  s say 1.0 to 2.5 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nTue 15:00       7   1.1m 12.8s  NW   0.8m           5kn (g8)   W gl
- assy\nTue 16:00       7   1.1m 12.6s  NW   0.8m           3kn (g8)   W gla
- ssy\nTue 17:00     7.5   1.2m 12.3s  NW   0.8m           3kn (g7)   S glas
- sy\n\nGenerated 2026-12-21 22:00 UTC from Open-Meteo.\n\nFull forecast: ht
+  wind\nTue 15:00       7   1.1m 12.8s  NW   0.8m           4kn (g8)   W gl
+ assy\nTue 16:00       7   1.1m 12.7s  NW   0.8m           3kn (g7) WSW gla
+ ssy\nTue 17:00     7.5   1.2m 12.4s  NW   0.9m           2kn (g6)   S glas
+ sy\n\nGenerated 2026-12-22 03:00 UTC from Open-Meteo.\n\nFull forecast: ht
  tps://tutubanas.github.io/surf-calendar-plugin/#spot=killer-point
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=killer-point
 LOCATION:Killer Point
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Killer Point 7.5/10 · 1.2m 12s NW · 3kn S
+DESCRIPTION:👍 Killer Point 7.5/10 · 1.2m 12s NW · 2kn S
 TRIGGER;VALUE=DATE-TIME:20261222T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:from7-cab7c63440349c2a@surf-windows
+DTSTAMP:20261222T030000Z
+DTSTART:20261224T090000Z
+DTEND:20261224T120000Z
+SUMMARY:🔥 Killer Point 9/10 · 1.0m 15s NW · 6kn E
+DESCRIPTION:Best 9/10 at 09:00. Forecast confidence: low. 5 wave models say
+  0.9 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nThu 09:00       9   1.0m 15.5s  NW   0.8m           6kn (g9)   E offshor
+ e\nThu 10:00       8   1.1m 19.7s WNW   0.8m           6kn (g9)  SE cross\
+ nThu 11:00     7.2   1.2m 20.6s WNW   0.9m           6kn (g8) SSE cross\n\
+ nGenerated 2026-12-22 03:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ /tutubanas.github.io/surf-calendar-plugin/#spot=killer-point
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=killer-point
+LOCATION:Killer Point
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Killer Point 9/10 · 1.0m 15s NW · 6kn E
+TRIGGER;VALUE=DATE-TIME:20261224T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from7-9d20a2fec0aa8917@surf-windows
-DTSTAMP:20261221T220000Z
+DTSTAMP:20261222T030000Z
 DTSTART:20261225T080000Z
-DTEND:20261225T110000Z
+DTEND:20261225T130000Z
 SUMMARY:🔥 Killer Point 10/10 · 1.4m 16s NW · 11kn E
 DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
  y 1.3 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nFri 08:00      10   1.4m 15.8s  NW   1.2m          11kn (g15)   E offsh
- ore\nFri 09:00      10   1.4m 15.7s  NW   1.2m          11kn (g14)   E off
- shore\nFri 10:00      10   1.4m 15.4s  NW   1.2m          12kn (g13)   E o
- ffshore\n\nGenerated 2026-12-21 22:00 UTC from Open-Meteo.\n\nFull forecas
- t: https://tutubanas.github.io/surf-calendar-plugin/#spot=killer-point
+ d\nFri 08:00      10   1.4m 15.8s  NW   1.3m          11kn (g20)   E offsh
+ ore\nFri 09:00      10   1.4m 15.7s  NW   1.3m          12kn (g20)   E off
+ shore\nFri 10:00      10   1.4m 15.5s  NW   1.2m          11kn (g17)   E o
+ ffshore\nFri 11:00     7.5   1.4m 15.4s  NW   1.2m          10kn (g16) ESE
+  cross\nFri 12:00       7   1.4m 15.2s  NW   1.2m           7kn (g12) ESE 
+ cross\n\nGenerated 2026-12-22 03:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://tutubanas.github.io/surf-calendar-plugin/#spot=killer-point
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=killer-point
 LOCATION:Killer Point
 TRANSP:TRANSPARENT
@@ -74,47 +98,50 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-246ee22397b51329@surf-windows
-DTSTAMP:20261221T220000Z
+DTSTAMP:20261222T030000Z
 DTSTART:20261226T080000Z
-DTEND:20261226T100000Z
-SUMMARY:🔥 Killer Point 9/10 · 1.0m 14s NW · 3kn ENE
+DTEND:20261226T130000Z
+SUMMARY:🔥 Killer Point 9/10 · 1.0m 14s NW · 2kn ENE
 DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
   0.9 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSat 08:00       9   1.0m 13.5s  NW   0.8m           3kn (g8) ENE glassy\
- nSat 09:00       9   1.0m 13.4s  NW   0.8m           2kn (g7) ENE glassy\n
- \nGenerated 2026-12-21 22:00 UTC from Open-Meteo.\n\nFull forecast: https:
- //tutubanas.github.io/surf-calendar-plugin/#spot=killer-point
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=killer-point
-LOCATION:Killer Point
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Killer Point 9/10 · 1.0m 14s NW · 3kn ENE
-TRIGGER;VALUE=DATE-TIME:20261226T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from7-67ae0752ea5c6814@surf-windows
-DTSTAMP:20261221T220000Z
-DTSTART:20261228T080000Z
-DTEND:20261228T140000Z
-SUMMARY:🔥 Killer Point 8/10 · 1.1m 15s NNW · 3kn NNW
-DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 4 wave models say
-  1.0 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 08:00       8   1.1m 14.8s NNW   0.9m           3kn (g7) NNW glassy\
- nMon 09:00       8   1.2m 14.8s NNW   0.9m           3kn (g7)  NW glassy\n
- Mon 10:00     7.5   1.2m 14.8s NNW   0.9m           2kn (g7) WNW glassy\nM
- on 11:00     7.5   1.2m 14.8s NNW   0.9m           3kn (g8) WSW glassy\nMo
- n 12:00     7.5   1.2m 14.6s NNW   0.9m           3kn (g7) WSW glassy\nMon
-  13:00     7.5   1.2m 14.0s NNW   0.9m           5kn (g12)   W glassy\n\nG
- enerated 2026-12-21 22:00 UTC from Open-Meteo.\n\nFull forecast: https://t
+ \nSat 08:00       9   1.0m 13.6s  NW   0.9m           2kn (g5) ENE glassy\
+ nSat 09:00       9   1.0m 13.5s  NW   0.8m           1kn (g4)   E glassy\n
+ Sat 10:00     7.5   1.0m 13.4s  NW   0.8m           1kn (g5)   S glassy\nS
+ at 11:00     7.5   1.0m 13.4s  NW   0.8m           2kn (g5) SSW glassy\nSa
+ t 12:00     7.5   0.9m 13.3s  NW   0.8m           4kn (g5)  SW glassy\n\nG
+ enerated 2026-12-22 03:00 UTC from Open-Meteo.\n\nFull forecast: https://t
  utubanas.github.io/surf-calendar-plugin/#spot=killer-point
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=killer-point
 LOCATION:Killer Point
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Killer Point 8/10 · 1.1m 15s NNW · 3kn NNW
+DESCRIPTION:🔥 Killer Point 9/10 · 1.0m 14s NW · 2kn ENE
+TRIGGER;VALUE=DATE-TIME:20261226T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-67ae0752ea5c6814@surf-windows
+DTSTAMP:20261222T030000Z
+DTSTART:20261228T080000Z
+DTEND:20261228T140000Z
+SUMMARY:🔥 Killer Point 8/10 · 1.2m 15s NNW · 3kn NNW
+DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 4 wave models say
+  1.0 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 08:00       8   1.2m 14.9s NNW   0.9m           3kn (g7) NNW glassy\
+ nMon 09:00       8   1.2m 14.8s NNW   0.9m           3kn (g7)  NW glassy\n
+ Mon 10:00     7.5   1.2m 14.7s NNW   0.9m           2kn (g7) WNW glassy\nM
+ on 11:00     7.5   1.2m 14.7s NNW   0.9m           3kn (g8)   W glassy\nMo
+ n 12:00     7.5   1.2m 14.6s NNW   0.9m           3kn (g7) WSW glassy\nMon
+  13:00     7.5   1.2m 14.6s NNW   0.9m           5kn (g11)   W glassy\n\nG
+ enerated 2026-12-22 03:00 UTC from Open-Meteo.\n\nFull forecast: https://t
+ utubanas.github.io/surf-calendar-plugin/#spot=killer-point
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=killer-point
+LOCATION:Killer Point
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Killer Point 8/10 · 1.2m 15s NNW · 3kn NNW
 TRIGGER;VALUE=DATE-TIME:20261228T060000Z
 END:VALARM
 END:VEVENT
