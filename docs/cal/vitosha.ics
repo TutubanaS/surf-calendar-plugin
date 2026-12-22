@@ -8,85 +8,83 @@ X-WR-TIMEZONE:Europe/Sofia
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:7f7eb25368443391@surf-windows
-DTSTAMP:20261222T030000Z
-DTSTART:20261225T070000Z
-DTEND:20261225T140000Z
+UID:db3bf4550933bc0b@surf-windows
+DTSTAMP:20261222T060000Z
+DTSTART:20261224T070000Z
+DTEND:20261224T140000Z
 SUMMARY:🤏 Vitosha 5.5/10 · 14 cm new snow · snowing · -3°C
-DESCRIPTION:Best 5.5/10 at 12:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nFri 09:00       5     13 cm 
-   snowing         -3°C   16 km/h (g53)\nFri 10:00       5     14 cm   sno
- wing         -3°C   16 km/h (g53)\nFri 11:00       5     14 cm   snowing 
-         -3°C   15 km/h (g53)\nFri 12:00     5.5     14 cm   snowing      
-    -3°C   15 km/h (g47)\nFri 13:00     5.5     14 cm   snowing         -3
- °C   14 km/h (g47)\nFri 14:00     5.5     14 cm   snowing         -3°C  
-  14 km/h (g47)\nFri 15:00     5.5     14 cm   snowing         -3°C   14 k
- m/h (g49)\n\nWeather at 2000 m. Snow depth and new snow are the weather mo
- del's numbers\, not the resort's own snow report.\nNotes: Right above Sofi
- a\, small\, and the gondola from the city is shut: go up by road.\nGenerat
- ed 2026-12-22 03:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuban
- as.github.io/surf-calendar-plugin/#spot=vitosha
+DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nThu 09:00     5.5     14 
+ cm   snowing         -3°C    8 km/h (g28)\nThu 10:00     5.5     14 cm   
+ snowing         -3°C    7 km/h (g25)\nThu 11:00     5.5     14 cm   snowi
+ ng         -3°C    6 km/h (g22)\nThu 12:00     5.5     14 cm   snowing   
+       -3°C    6 km/h (g18)\nThu 13:00     5.5     14 cm   snowing        
+  -3°C    6 km/h (g14)\nThu 14:00     5.5     14 cm   snowing         -3°
+ C    6 km/h (g13)\nThu 15:00     5.5     14 cm   snowing         -3°C    
+ 6 km/h (g13)\n\nWeather at 2000 m. Snow depth and new snow are the weather
+  model's numbers\, not the resort's own snow report.\nNotes: Right above S
+ ofia\, small\, and the gondola from the city is shut: go up by road.\nGene
+ rated 2026-12-22 06:00 UTC from Open-Meteo.\n\nFull forecast: https://tutu
+ banas.github.io/surf-calendar-plugin/#spot=vitosha
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=vitosha
 LOCATION:Vitosha
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🤏 Vitosha 5.5/10 · 14 cm new snow · snowing · -3°C
+TRIGGER;VALUE=DATE-TIME:20261224T040000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:4161111d52bd84c8@surf-windows
+DTSTAMP:20261222T060000Z
+DTSTART:20261225T110000Z
+DTEND:20261225T140000Z
+SUMMARY:🤏 Vitosha 5/10 · 5 cm new snow · snowing · -4°C
+DESCRIPTION:Best 5/10 at 13:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nFri 13:00       5      5 cm   
+ snowing         -4°C   10 km/h (g42)\nFri 14:00       5      5 cm   snowi
+ ng         -4°C   10 km/h (g42)\nFri 15:00       5      6 cm   snowing   
+       -4°C   10 km/h (g40)\n\nWeather at 2000 m. Snow depth and new snow 
+ are the weather model's numbers\, not the resort's own snow report.\nNotes
+ : Right above Sofia\, small\, and the gondola from the city is shut: go up
+  by road.\nGenerated 2026-12-22 06:00 UTC from Open-Meteo.\n\nFull forecas
+ t: https://tutubanas.github.io/surf-calendar-plugin/#spot=vitosha
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=vitosha
+LOCATION:Vitosha
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Vitosha 5/10 · 5 cm new snow · snowing · -4°C
 TRIGGER;VALUE=DATE-TIME:20261225T040000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:abccb856ab04b36e@surf-windows
-DTSTAMP:20261222T030000Z
-DTSTART:20261226T090000Z
+UID:25b34c9a17fb6bb0@surf-windows
+DTSTAMP:20261222T060000Z
+DTSTART:20261226T070000Z
 DTEND:20261226T140000Z
-SUMMARY:🤏 Vitosha 5/10 · 6 cm new snow · cloudy · -4°C
-DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nSat 11:00       5      6 cm   
- cloudy          -4°C   14 km/h (g50)\nSat 12:00       5      5 cm   cloud
- y          -4°C   13 km/h (g38)\nSat 13:00       5      5 cm   cloudy    
-       -3°C   12 km/h (g38)\nSat 14:00       5      5 cm   cloudy         
-  -3°C   11 km/h (g38)\nSat 15:00       5      5 cm   cloudy          -4°
- C   10 km/h (g27)\n\nWeather at 2000 m. Snow depth and new snow are the we
- ather model's numbers\, not the resort's own snow report.\nNotes: Right ab
- ove Sofia\, small\, and the gondola from the city is shut: go up by road.\
- nGenerated 2026-12-22 03:00 UTC from Open-Meteo.\n\nFull forecast: https:/
- /tutubanas.github.io/surf-calendar-plugin/#spot=vitosha
+SUMMARY:🤏 Vitosha 5.5/10 · 11 cm new snow · snowing · -5°C
+DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nSat 09:00     5.5     11 cm 
+   snowing         -5°C   10 km/h (g38)\nSat 10:00     5.5     11 cm   sno
+ wing         -4°C   10 km/h (g38)\nSat 11:00     5.5     10 cm   snowing 
+         -4°C   10 km/h (g38)\nSat 12:00       5     10 cm   cloudy       
+    -4°C   10 km/h (g36)\nSat 13:00       5     10 cm   cloudy          -4
+ °C   10 km/h (g36)\nSat 14:00       5      9 cm   cloudy          -4°C  
+  10 km/h (g36)\nSat 15:00       5      9 cm   cloudy          -4°C   10 k
+ m/h (g34)\n\nWeather at 2000 m. Snow depth and new snow are the weather mo
+ del's numbers\, not the resort's own snow report.\nNotes: Right above Sofi
+ a\, small\, and the gondola from the city is shut: go up by road.\nGenerat
+ ed 2026-12-22 06:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuban
+ as.github.io/surf-calendar-plugin/#spot=vitosha
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=vitosha
 LOCATION:Vitosha
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Vitosha 5/10 · 6 cm new snow · cloudy · -4°C
+DESCRIPTION:🤏 Vitosha 5.5/10 · 11 cm new snow · snowing · -5°C
 TRIGGER;VALUE=DATE-TIME:20261226T040000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:5baa6982c01e471b@surf-windows
-DTSTAMP:20261222T030000Z
-DTSTART:20261228T070000Z
-DTEND:20261228T140000Z
-SUMMARY:🤏 Vitosha 5/10 · 19 cm of snow · sunny · -5°C
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nMon 09:00       5      0 cm   
- sunny           -5°C    4 km/h (g17)\nMon 10:00       5      0 cm   sunny
-            -4°C    4 km/h (g17)\nMon 11:00       5      0 cm   sunny     
-       -3°C    4 km/h (g17)\nMon 12:00       5      0 cm   sunny          
-  -2°C    5 km/h (g23)\nMon 13:00       5      0 cm   sunny           -2°
- C    6 km/h (g23)\nMon 14:00       5      0 cm   sunny           -2°C    
- 7 km/h (g23)\nMon 15:00       5      0 cm   sunny           -2°C    7 km/
- h (g29)\n\nWeather at 2000 m. Snow depth and new snow are the weather mode
- l's numbers\, not the resort's own snow report.\nNotes: Right above Sofia\
- , small\, and the gondola from the city is shut: go up by road.\nGenerated
-  2026-12-22 03:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas
- .github.io/surf-calendar-plugin/#spot=vitosha
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=vitosha
-LOCATION:Vitosha
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Vitosha 5/10 · 19 cm of snow · sunny · -5°C
-TRIGGER;VALUE=DATE-TIME:20261228T040000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

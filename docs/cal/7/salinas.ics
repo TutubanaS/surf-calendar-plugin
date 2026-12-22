@@ -9,24 +9,24 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-76ec3f17d53c61db@surf-windows
-DTSTAMP:20261222T030000Z
+DTSTAMP:20261222T060000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T170000Z
 SUMMARY:🔥 Salinas 10/10 · 2.3m 15s WNW · 5kn S
 DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: low. 4 wave models sa
  y 1.9 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nFri 09:00      10   2.3m 14.9s WNW   1.9m           5kn (g6)   S glassy
- \nFri 10:00      10   2.3m 14.7s WNW   1.9m           4kn (g6)   S glassy\
- nFri 11:00      10   2.2m 14.5s WNW   1.9m           4kn (g4)   S glassy\n
- Fri 12:00      10   2.2m 14.3s WNW   1.9m           2kn (g4) SSE glassy\nF
- ri 13:00       9   2.2m 14.2s WNW   1.8m           2kn (g3)   E glassy\nFr
- i 14:00     8.5   2.2m 14.1s WNW   1.8m           2kn (g4) NNE glassy\nFri
-  15:00     8.5   2.2m 14.0s WNW   1.8m           2kn (g4) NNE glassy\nFri 
- 16:00     8.5   2.2m 13.9s WNW   1.8m           2kn (g3)   N glassy\nFri 1
- 7:00     8.5   2.2m 13.8s WNW   1.8m           1kn (g3) NNE glassy\n\nChec
- k the webcam before you go: https://www.rcnauticosalinas.es/\nGenerated 20
- 26-12-22 03:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.gi
- thub.io/surf-calendar-plugin/#spot=salinas
+ d\nFri 09:00      10   2.3m 14.9s WNW   1.9m           5kn (g7)   S offsho
+ re\nFri 10:00      10   2.3m 14.7s WNW   1.9m           5kn (g6)   S glass
+ y\nFri 11:00      10   2.2m 14.5s WNW   1.9m           4kn (g5)   S glassy
+ \nFri 12:00      10   2.2m 14.3s WNW   1.9m           2kn (g5)   S glassy\
+ nFri 13:00      10   2.2m 14.2s WNW   1.8m           1kn (g3)  SE glassy\n
+ Fri 14:00       9   2.2m 14.1s WNW   1.8m           2kn (g4) ENE glassy\nF
+ ri 15:00       9   2.2m 14.0s WNW   1.8m           2kn (g4) ENE glassy\nFr
+ i 16:00       9   2.2m 13.9s WNW   1.8m           2kn (g3) ENE glassy\nFri
+  17:00       9   2.2m 13.8s WNW   1.8m           2kn (g3)   E glassy\n\nCh
+ eck the webcam before you go: https://www.rcnauticosalinas.es/\nGenerated 
+ 2026-12-22 06:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.
+ github.io/surf-calendar-plugin/#spot=salinas
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=salinas
 LOCATION:Salinas
 TRANSP:TRANSPARENT
@@ -38,7 +38,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-98ded17234e79ec0@surf-windows
-DTSTAMP:20261222T030000Z
+DTSTAMP:20261222T060000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T120000Z
 SUMMARY:👍 Salinas 7/10 · 2.0m 13s WNW · 6kn SW
@@ -46,10 +46,10 @@ DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low. 4 wave models say
   1.4 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
  \nSat 09:00       7   2.0m 12.6s WNW   1.5m           6kn (g8)  SW cross\n
  Sat 10:00       7   2.0m 12.4s WNW   1.5m           6kn (g8)  SW cross\nSa
- t 11:00       7   1.9m 12.3s WNW   1.5m           5kn (g8)  SW cross\nSat 
- 12:00       7   1.9m 12.3s WNW   1.4m           4kn (g8) WSW glassy\n\nChe
+ t 11:00       7   1.9m 12.3s WNW   1.5m           6kn (g8)  SW cross\nSat 
+ 12:00       7   1.9m 12.3s WNW   1.4m           5kn (g8) WSW glassy\n\nChe
  ck the webcam before you go: https://www.rcnauticosalinas.es/\nGenerated 2
- 026-12-22 03:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.g
+ 026-12-22 06:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.g
  ithub.io/surf-calendar-plugin/#spot=salinas
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=salinas
 LOCATION:Salinas
@@ -61,57 +61,28 @@ TRIGGER;VALUE=DATE-TIME:20261226T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from7-a58a914856a7c27f@surf-windows
-DTSTAMP:20261222T030000Z
-DTSTART:20261227T110000Z
-DTEND:20261227T170000Z
-SUMMARY:👍 Salinas 7/10 · 3.1m 15s NW · 5kn NE
-DESCRIPTION:Best 7/10 at 12:00. Forecast confidence: low. 4 wave models say
-  2.5 to 3.3 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 12:00       7   3.1m 14.9s  NW   2.8m           5kn (g12)  NE cross\
- nSun 13:00       7   3.1m 14.8s  NW   2.9m           5kn (g12)  NE cross\n
- Sun 14:00       7   3.1m 14.7s  NW   2.9m           5kn (g11)  NE cross\nS
- un 15:00       7   3.2m 14.5s  NW   2.9m           5kn (g11)  NE cross\nSu
- n 16:00       7   3.2m 14.4s  NW   3.0m           5kn (g11)  NE glassy\nSu
- n 17:00       7   3.1m 14.3s  NW   3.0m           4kn (g6)  NE glassy\n\nC
- heck the webcam before you go: https://www.rcnauticosalinas.es/\nGenerated
-  2026-12-22 03:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas
- .github.io/surf-calendar-plugin/#spot=salinas
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=salinas
-LOCATION:Salinas
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Salinas 7/10 · 3.1m 15s NW · 5kn NE
-TRIGGER;VALUE=DATE-TIME:20261227T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from7-04a251f6926afaa5@surf-windows
-DTSTAMP:20261222T030000Z
-DTSTART:20261228T080000Z
+UID:from7-a3fe0efdb4b554c2@surf-windows
+DTSTAMP:20261222T060000Z
+DTSTART:20261228T110000Z
 DTEND:20261228T170000Z
-SUMMARY:🔥 Salinas 9.5/10 · 2.5m 13s NW · 2kn SE
-DESCRIPTION:Best 9.5/10 at 12:00. Forecast confidence: low. 4 wave models s
+SUMMARY:🔥 Salinas 8.5/10 · 2.5m 13s NW · 2kn SSW
+DESCRIPTION:Best 8.5/10 at 12:00. Forecast confidence: low. 4 wave models s
  ay 2.1 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nMon 09:00     7.5   2.6m 12.8s  NW   2.4m           4kn (g9)   S glass
- y\nMon 10:00     7.5   2.6m 12.7s  NW   2.4m           2kn (g11)   S glass
- y\nMon 11:00     7.5   2.5m 12.7s  NW   2.3m           4kn (g11) SSE glass
- y\nMon 12:00     9.5   2.5m 12.6s  NW   2.2m           2kn (g10)  SE glass
- y\nMon 13:00     9.5   2.4m 12.4s  NW   2.2m           2kn (g9)  SE glassy
- \nMon 14:00     9.5   2.4m 12.3s  NW   2.2m           3kn (g8) ESE glassy\
- nMon 15:00     9.5   2.4m 12.3s  NW   2.1m           3kn (g7) ESE glassy\n
- Mon 16:00     8.5   2.4m 12.3s  NW   2.1m           4kn (g7)   E glassy\nM
- on 17:00     8.5   2.3m 12.3s  NW   2.1m           4kn (g7)   E glassy\n\n
- Check the webcam before you go: https://www.rcnauticosalinas.es/\nGenerate
- d 2026-12-22 03:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubana
- s.github.io/surf-calendar-plugin/#spot=salinas
+ nd\nMon 12:00     8.5   2.5m 12.6s  NW   2.2m           2kn (g10) SSW glas
+ sy\nMon 13:00     8.5   2.4m 12.4s  NW   2.2m           2kn (g9) SSW glass
+ y\nMon 14:00     8.5   2.4m 12.3s  NW   2.2m           1kn (g12) WSW glass
+ y\nMon 15:00       8   2.4m 12.3s  NW   2.1m           1kn (g12)  NE glass
+ y\nMon 16:00     8.5   2.4m 12.3s  NW   2.1m           2kn (g12) ENE glass
+ y\nMon 17:00     8.5   2.3m 12.3s  NW   2.1m           3kn (g10) ENE glass
+ y\n\nCheck the webcam before you go: https://www.rcnauticosalinas.es/\nGen
+ erated 2026-12-22 06:00 UTC from Open-Meteo.\n\nFull forecast: https://tut
+ ubanas.github.io/surf-calendar-plugin/#spot=salinas
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=salinas
 LOCATION:Salinas
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Salinas 9.5/10 · 2.5m 13s NW · 2kn SE
+DESCRIPTION:🔥 Salinas 8.5/10 · 2.5m 13s NW · 2kn SSW
 TRIGGER;VALUE=DATE-TIME:20261228T050000Z
 END:VALARM
 END:VEVENT

@@ -8,55 +8,51 @@ X-WR-TIMEZONE:Europe/Sofia
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:0ca37b38b2f7fe3a@surf-windows
-DTSTAMP:20261222T030000Z
-DTSTART:20261225T070000Z
-DTEND:20261225T140000Z
-SUMMARY:🤏 Mechi Chal 5/10 · 12 cm new snow · snowing · -1°C
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nFri 09:00       5     12 cm   
- snowing         -1°C    7 km/h (g30)\nFri 10:00       5     12 cm   snowi
- ng         -0°C    7 km/h (g30)\nFri 11:00       5     12 cm   snowing   
-       -0°C    7 km/h (g30)\nFri 12:00       5     12 cm   cloudy         
-   0°C    7 km/h (g32)\nFri 13:00       5     11 cm   cloudy           0°
- C    7 km/h (g32)\nFri 14:00       5     11 cm   cloudy           0°C    
- 8 km/h (g32)\nFri 15:00       5     10 cm   cloudy           0°C    8 km/
- h (g37)\n\nWeather at 1630 m. Snow depth and new snow are the weather mode
- l's numbers\, not the resort's own snow report.\nNotes: One long chairlift
-  above Chepelare\, on the Pamporovo lift pass\; the bottom half is low.\nG
- enerated 2026-12-22 03:00 UTC from Open-Meteo.\n\nFull forecast: https://t
- utubanas.github.io/surf-calendar-plugin/#spot=mechi-chal
+UID:a84f78aced88a37b@surf-windows
+DTSTAMP:20261222T060000Z
+DTSTART:20261224T100000Z
+DTEND:20261224T140000Z
+SUMMARY:🤏 Mechi Chal 5/10 · 10 cm new snow · snowing · -0°C
+DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nThu 12:00       5     10 cm
+    snowing         -0°C    2 km/h (g13)\nThu 13:00       5     10 cm   cl
+ oudy           0°C    2 km/h (g13)\nThu 14:00       5     10 cm   cloudy 
+           0°C    2 km/h (g14)\nThu 15:00       5     10 cm   cloudy      
+      0°C    4 km/h (g12)\n\nWeather at 1630 m. Snow depth and new snow ar
+ e the weather model's numbers\, not the resort's own snow report.\nNotes: 
+ One long chairlift above Chepelare\, on the Pamporovo lift pass\; the bott
+ om half is low.\nGenerated 2026-12-22 06:00 UTC from Open-Meteo.\n\nFull f
+ orecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mechi-chal
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mechi-chal
 LOCATION:Mechi Chal
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Mechi Chal 5/10 · 12 cm new snow · snowing · -1°C
-TRIGGER;VALUE=DATE-TIME:20261225T040000Z
+DESCRIPTION:🤏 Mechi Chal 5/10 · 10 cm new snow · snowing · -0°C
+TRIGGER;VALUE=DATE-TIME:20261224T040000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:0be066d8557a4117@surf-windows
-DTSTAMP:20261222T030000Z
-DTSTART:20261228T090000Z
-DTEND:20261228T120000Z
-SUMMARY:🤏 Mechi Chal 5/10 · 12 cm of snow · sunny · 1°C
-DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nMon 11:00       5      0 cm   
- sunny            1°C    2 km/h (g8)\nMon 12:00       5      0 cm   sunny 
-            2°C    3 km/h (g18)\nMon 13:00       5      0 cm   sunny      
-       2°C    4 km/h (g18)\n\nWeather at 1630 m. Snow depth and new snow a
- re the weather model's numbers\, not the resort's own snow report.\nNotes:
-  One long chairlift above Chepelare\, on the Pamporovo lift pass\; the bot
- tom half is low.\nGenerated 2026-12-22 03:00 UTC from Open-Meteo.\n\nFull 
- forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mechi-cha
- l
+UID:23a435de563ca811@surf-windows
+DTSTAMP:20261222T060000Z
+DTSTART:20261228T110000Z
+DTEND:20261228T130000Z
+SUMMARY:🤏 Mechi Chal 5/10 · 14 cm of snow · sunny · -0°C
+DESCRIPTION:Best 5/10 at 13:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nMon 13:00       5      0 cm   
+ sunny           -0°C    7 km/h (g35)\nMon 14:00       5      0 cm   sunny
+             0°C    7 km/h (g35)\n\nWeather at 1630 m. Snow depth and new 
+ snow are the weather model's numbers\, not the resort's own snow report.\n
+ Notes: One long chairlift above Chepelare\, on the Pamporovo lift pass\; t
+ he bottom half is low.\nGenerated 2026-12-22 06:00 UTC from Open-Meteo.\n\
+ nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mec
+ hi-chal
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mechi-chal
 LOCATION:Mechi Chal
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Mechi Chal 5/10 · 12 cm of snow · sunny · 1°C
+DESCRIPTION:🤏 Mechi Chal 5/10 · 14 cm of snow · sunny · -0°C
 TRIGGER;VALUE=DATE-TIME:20261228T040000Z
 END:VALARM
 END:VEVENT

@@ -7,31 +7,4 @@ X-WR-CALNAME:Ski: Feldberg
 X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:d1266587d3f5e6c7@surf-windows
-DTSTAMP:20261222T030000Z
-DTSTART:20261224T080000Z
-DTEND:20261224T150000Z
-SUMMARY:🤏 Feldberg 5/10 · 21 cm new snow · foggy · 2°C
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nThu 09:00       5     21 cm
-    foggy            2°C   12 km/h (g63)\nThu 10:00       5     20 cm   fo
- ggy            3°C   11 km/h (g50)\nThu 11:00       5     20 cm   foggy  
-           2°C   10 km/h (g48)\nThu 12:00       5     20 cm   foggy       
-      2°C   11 km/h (g47)\nThu 13:00       5     20 cm   foggy            
- 2°C   11 km/h (g52)\nThu 14:00       5     20 cm   foggy            2°C 
-   12 km/h (g55)\nThu 15:00       5     20 cm   foggy            2°C   13 
- km/h (g61)\n\nWeather at 1280 m. Snow depth and new snow are the weather m
- odel's numbers\, not the resort's own snow report.\nNotes: Highest in the 
- Black Forest.\nGenerated 2026-12-22 03:00 UTC from Open-Meteo.\n\nFull for
- ecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=feldberg
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=feldberg
-LOCATION:Feldberg
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Feldberg 5/10 · 21 cm new snow · foggy · 2°C
-TRIGGER;VALUE=DATE-TIME:20261224T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR
