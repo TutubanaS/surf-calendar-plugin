@@ -46,6 +46,10 @@ final class ForecastStore {
     /// "best" (the best one in the time the card looks at), "nearest" (the place nearest to the reader), or
     /// "place:<id>" (one place of their choice).
     private(set) var leads: [World: String] = [:]
+    /// Where the phone is, once the reader has let the app know; in memory only.
+    private(set) var here: Whereabouts?
+    /// What the lists are sorted by. The reader's choice.
+    private(set) var order: Order
     /// The place nearest to the reader on each side, once they have asked for it.
     private(set) var nearest: [World: String] = [:]
     /// The page's "what to take" rules and camera lines, once they have been read.
@@ -85,6 +89,7 @@ final class ForecastStore {
         self.defaults = defaults
         when = defaults.string(forKey: Self.whenKey).flatMap(When.init(rawValue:)) ?? .all
         horizon = defaults.integer(forKey: Self.horizonKey)
+        order = defaults.string(forKey: "order").flatMap(Order.init(rawValue:)) ?? .best
         if let data = defaults.data(forKey: "lists"), let saved = try? JSONDecoder().decode([PlaceList].self, from: data) { lists = saved }
         for world in World.allCases {
             leads[world] = defaults.string(forKey: "lead.\(world.rawValue)")
@@ -120,7 +125,41 @@ final class ForecastStore {
     }
 
     func ranked(_ places: [Place], in world: World) -> [Place] {
-        Overview.ranked(places, summaries: summaries[world] ?? [:])
+        if order == .nearest, let here { return here.nearestFirst(places) }
+        return Overview.ranked(places, summaries: summaries[world] ?? [:])
+    }
+
+    /// How far a place is, in words, once the app knows where the phone is.
+    func away(_ place: Place) -> String? { here?.kilometres(to: place).map(Whereabouts.words) }
+
+    /// Sorts the lists another way. By distance they stay as they are until the phone has said where it is (`locate`).
+    func sort(by wanted: Order) {
+        order = wanted
+        defaults.set(wanted.rawValue, forKey: "order")
+    }
+
+    /// Keeps the distances true: when the app opens or comes back. It never asks the reader anything unless they
+    /// chose to sort by distance and the phone has since forgotten their answer ("Allow Once").
+    func follow() async {
+        #if DEBUG || TRACE
+        // `-here 52.1,4.3` puts the phone somewhere, for tests and pictures
+        if let asked = defaults.string(forKey: "here")?.split(separator: ",").compactMap({ Double($0) }), asked.count == 2 {
+            here = Whereabouts(latitude: asked[0], longitude: asked[1])
+            return
+        }
+        #endif
+        guard locator.allowed || (order == .nearest && !locator.refused) else {
+            here = nil
+            return
+        }
+        if here == nil, let last = locator.last { settle(last.coordinate.latitude, last.coordinate.longitude) }
+        await locate()
+    }
+
+    /// A step of less than half a kilometre changes no number worth drawing the lists again for.
+    private func settle(_ latitude: Double, _ longitude: Double) {
+        if let here, here.kilometres(latitude, longitude) < 0.5 { return }
+        here = Whereabouts(latitude: latitude, longitude: longitude)
     }
 
     func headline(_ world: World) -> Headline? {
@@ -146,15 +185,12 @@ final class ForecastStore {
     /// Asks where the phone is, once, and keeps the nearest place of each side. False when the reader says no.
     @discardableResult
     func locate() async -> Bool {
-        guard let here = await locator.once() else { return false }
+        guard let found = await locator.once() else { return false }
+        settle(found.coordinate.latitude, found.coordinate.longitude)
+        let here = Whereabouts(latitude: found.coordinate.latitude, longitude: found.coordinate.longitude)
         for world in World.allCases {
             guard let data = datasets[world] else { continue }
-            func away(_ place: Place) -> Double {
-                guard let latitude = place.latitude, let longitude = place.longitude else { return .infinity }
-                let dy = (latitude - here.coordinate.latitude) * 111, dx = (longitude - here.coordinate.longitude) * 111 * cos(latitude * .pi / 180)
-                return dx * dx + dy * dy
-            }
-            if let place = data.places.min(by: { away($0) < away($1) }) {
+            if let place = here.nearestFirst(data.places).first {
                 nearest[world] = place.id
                 defaults.set(place.id, forKey: "nearest.\(world.rawValue)")
             }

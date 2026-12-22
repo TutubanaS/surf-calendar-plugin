@@ -101,7 +101,7 @@ private struct HomeList: View, Equatable {
         let headline = scope == "my" && lead != "best"
             ? store.headline(world)
             : store.headline(world, among: shown,
-                             name: scope == "my" ? (world == .ski ? tr("your resorts") : tr("your spots")) : list?.name ?? data.countries.first { $0.code == scope }?.name ?? tr("this list"),
+                             name: scope == "my" ? (world == .ski ? tr("your resorts") : tr("your spots")) : list?.name ?? data.countries.first { $0.code == scope }.map { Lang.country($0.code, $0.name) } ?? tr("this list"),
                              own: scope == "my")
         return List {
             Section {
@@ -129,7 +129,8 @@ private struct HomeList: View, Equatable {
                 if let first = places.first {
                     ListLead(title: scope == "my" ? tr(word: world.mine) : list?.name ?? data.countries.first { $0.code == scope }.map { Lang.country($0.code, $0.name) } ?? "",
                              mark: scope == "my" ? .symbol("star.fill") : list != nil ? .symbol("list.bullet") : ScopeBar.flag(scope).map { .flag($0) } ?? .symbol("globe.europe.africa.fill"),
-                             stretch: tr(word: store.when.phrase), span: Overview.span(first, in: store.when, now: store.now))
+                             stretch: tr(word: store.when.phrase), span: Overview.span(first, in: store.when, now: store.now),
+                             nearest: store.order == .nearest && store.here != nil)
                         .listRowBackground(LinearGradient(colors: [palette.heroTop, palette.heroBottom], startPoint: .top, endPoint: .bottom))
                         .listRowSeparator(.hidden)
                 }
@@ -162,7 +163,10 @@ private struct HomeList: View, Equatable {
                              keep: { kept = true }, trembling: $trembling) { picked in
                         withAnimation(.snappy(duration: 0.25)) { savedScope = picked }
                     }
-                    WhenPicker()
+                    HStack(spacing: 8) {
+                        WhenPicker()
+                        OrderButton()
+                    }
                 }
                 .padding(.bottom, HomeList.gap - 2)
                 .listRowInsets(EdgeInsets())
@@ -247,7 +251,7 @@ private struct HomeList: View, Equatable {
         // a list for today or the weekend opens the day its line is about
         return NavigationLink(value: PlaceLink(place.ref, day: store.when == .all ? nil : summary?.day)) {
             PlaceRow(place: place, summary: summary, minScore: store.dataset(world)?.minScore ?? 5,
-                     showsCountry: showsCountry, starred: starred && !showsCountry, own: store.ownRide(place).map { $0.name == $0.kind ? tr(word: $0.kind) : $0.name })
+                     showsCountry: showsCountry, starred: starred && !showsCountry, away: store.away(place), own: store.ownRide(place).map { $0.name == $0.kind ? tr(word: $0.kind) : $0.name })
         }
         .listRowBackground(palette.surface)
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
@@ -290,8 +294,11 @@ private struct HomeList: View, Equatable {
                     Label(fixed ? tr("Back to the best there is") : tr("Always about \(place.name)"), systemImage: fixed ? "trophy" : "pin")
                 }
             }
-            if let webcam = place.webcam {
-                Link(destination: webcam) { Label(tr("Open its camera"), systemImage: "video") }
+            Section {
+                if let webcam = place.webcam {
+                    Link(destination: webcam) { Label(tr("Open its camera"), systemImage: "video") }
+                }
+                MapsLinks(place: place)
             }
         }
     }
@@ -539,6 +546,76 @@ struct WhenPicker: View {
     }
 }
 
+/// What the list is sorted by, as a button beside the stretch: the best first, or the nearest. The first time
+/// someone sorts by distance the phone asks whether the app may know where it is.
+private struct OrderButton: View {
+    @Environment(ForecastStore.self) private var store
+    @Environment(\.palette) private var palette
+    @Environment(\.openURL) private var openURL
+    @State private var refused = false
+
+    var body: some View {
+        let order = store.order
+        Menu {
+            Picker(tr("Sort by"), selection: Binding(get: { order }, set: { choose($0) })) {
+                Label(tr("Best score first"), systemImage: "trophy").tag(Order.best)
+                Label(tr("Nearest first"), systemImage: "location").tag(Order.nearest)
+            }
+            if store.here == nil {
+                Button(tr("Show how far they are"), systemImage: "ruler") { ask() }      // without sorting by it
+            }
+        } label: {
+            Image(systemName: order == .nearest ? "location.fill" : "arrow.up.arrow.down")
+                .font(.footnote.weight(.bold))
+                .foregroundStyle(order == .nearest ? palette.ground : palette.ink)
+                .contentTransition(.symbolEffect(.replace))
+                .frame(width: WhenPicker.height, height: WhenPicker.height)
+                .background(order == .nearest ? AnyShapeStyle(palette.ink) : AnyShapeStyle(palette.surface), in: .circle)
+                .contentShape(.circle)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(tr("Sort by"))
+        .accessibilityValue(order == .nearest ? tr("Nearest first") : tr("Best score first"))
+        .accessibilityIdentifier("order")
+        .alert(tr("Location is switched off for Fish Forecast"), isPresented: $refused) {
+            Button(tr("Open Settings")) {
+                if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+            }
+            Button(tr("Cancel"), role: .cancel) {}
+        } message: {
+            Text(tr("Allow it there and the lists can show how far each place is. Your position stays on the phone."))
+        }
+    }
+
+    private func ask() {
+        Task { if await !store.locate() { refused = true } }
+    }
+
+    private func choose(_ wanted: Order) {
+        Task {
+            // the position first, then the rows move, once
+            if wanted == .nearest, store.here == nil {
+                guard await store.locate() else { return refused = true }
+            }
+            withAnimation(.snappy(duration: 0.35)) { store.sort(by: wanted) }
+        }
+    }
+}
+
+/// The two map apps a place can be opened in, as entries of a menu.
+struct MapsLinks: View {
+    let place: Place
+
+    var body: some View {
+        if let apple = MapsLink.apple(place) {
+            Link(destination: apple) { Label(tr("Open in Apple Maps"), systemImage: "map") }
+        }
+        if let google = MapsLink.google(place) {
+            Link(destination: google) { Label(tr("Open in Google Maps"), systemImage: "mappin.and.ellipse") }
+        }
+    }
+}
+
 /// The head of a list: whose places these are and what they are ranked for. It is the card's title bar,
 /// in the dark of the headline card above, so the list reads as one piece with its name on it.
 struct ListLead: View {
@@ -553,6 +630,10 @@ struct ListLead: View {
     let stretch: String
     /// "until Mon 28", "Sat 19 – Sun 20"
     let span: String
+    /// Sorted by distance: the head then only says the stretch, because the first row is not the best of it.
+    var nearest = false
+
+    private var order: String { nearest ? stretch.prefix(1).uppercased(with: Locale(identifier: Lang.code)) + stretch.dropFirst() : tr("Best \(stretch)") }
 
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
@@ -572,7 +653,8 @@ struct ListLead: View {
             // The stretch has the whole line: "Das Beste in den nächsten 3 Tagen" beside "Mo 21 – Mi 23" was cut
             // short at 375 points when the dates stood beside both lines. They stand beside the name now.
             VStack(alignment: .leading, spacing: 2) {
-                Text(tr("Best \(stretch)"))
+                Text(order)
+                    .contentTransition(.opacity)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.72))
                     .lineLimit(1)
@@ -601,8 +683,9 @@ struct ListLead: View {
         .padding(.vertical, 6)
         .animation(.easeInOut(duration: 0.25), value: span)
         .animation(.easeInOut(duration: 0.25), value: title)
+        .animation(.easeInOut(duration: 0.25), value: nearest)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(title). \(tr("Best \(stretch): \(span)"))")
+        .accessibilityLabel(nearest ? "\(title). \(order). \(span)" : "\(title). \(tr("Best \(stretch): \(span)"))")
         .accessibilityIdentifier("list-lead")
         .accessibilityAddTraits(.isHeader)
     }
@@ -616,6 +699,8 @@ struct PlaceRow: View {
     var showsCountry = false
     var starred = false
     var showsWorld = false
+    /// How far the place is, "4 km", once the app knows where the phone is.
+    var away: String?
     /// One of the reader's own boards, skis or snowboards that suits the day the row is about.
     var own: String?
     @Environment(\.palette) private var palette
@@ -685,15 +770,25 @@ struct PlaceRow: View {
                     .foregroundStyle(place.cam == nil ? Signal.sun : palette.muted)
                     .accessibilityLabel(place.cam == nil ? tr("Camera on its own site") : tr("Live camera"))
             }
-            if let score = summary?.score {
-                ScoreText(score: score, minScore: minScore)
-                    .fixedSize()
-                    .accessibilityLabel(tr("\(Num.short(score)) out of 10"))
-            } else if summary != nil {
-                Text(verbatim: "–")
-                    .font(.figure(.title2))
-                    .foregroundStyle(palette.muted)
-                    .accessibilityLabel(tr("No score"))
+            VStack(alignment: .trailing, spacing: 1) {
+                if let score = summary?.score {
+                    ScoreText(score: score, minScore: minScore)
+                        .fixedSize()
+                        .accessibilityLabel(tr("\(Num.short(score)) out of 10"))
+                } else if summary != nil {
+                    Text(verbatim: "–")
+                        .font(.figure(.title2))
+                        .foregroundStyle(palette.muted)
+                        .accessibilityLabel(tr("No score"))
+                }
+                if let away {
+                    Text(verbatim: away)
+                        .font(.figure(.caption, weight: .medium))
+                        .foregroundStyle(palette.muted)
+                        .fixedSize()
+                        .accessibilityLabel(tr("\(away) away"))
+                        .transition(.opacity)
+                }
             }
         }
         .padding(.vertical, 2)

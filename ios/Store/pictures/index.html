@@ -1,0 +1,121 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Fish Forecast: store pictures</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=block">
+<!-- The App Store set, drawn as one picture nine screens wide and cut into nine: the sea runs through all of them.
+     The words are about what the screens show: change both together. The screens are plain pictures of the app in
+     raw/en/ (iPhone 17 Pro Max). Serve this folder, open
+     it in a browser at 100 % and take each section (.p) as a picture of 1320 x 2868: those are ../screenshots/. -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#777;font-family:Archivo,system-ui,sans-serif}
+#roll{position:relative;width:11880px;height:2868px;overflow:hidden}
+.p{position:absolute;top:0;width:1320px;height:2868px;overflow:hidden;--ink:#12303A;--soft:#4F666C;--hit:#D9601A;color:var(--ink)}
+.dark{--ink:#F1F4F4;--soft:#A9C2C4;--hit:#FF7A2B}
+.words{position:absolute;left:84px;right:60px;top:128px;z-index:4}
+h2{display:inline-block;white-space:nowrap;font-weight:900;font-stretch:125%;font-style:italic;text-transform:uppercase;font-size:var(--fs,158px);line-height:.93;letter-spacing:-.025em}
+h2 b{color:var(--hit);font-weight:900}
+.words p{margin-top:34px;font-size:50px;line-height:1.24;font-weight:600;color:var(--soft);max-width:1080px}
+/* what lies over a phone: a note, a few words on the map, two calendars, the slices of the ski page */
+.over{position:absolute;z-index:6;color:#12303A;filter:drop-shadow(0 26px 40px rgba(4,18,24,.38))}
+.say{display:flex;align-items:baseline;gap:18px;background:#fff;border-radius:999px;padding:24px 40px;font-size:46px;font-weight:600;color:#4F666C;white-space:nowrap}
+.say b{font-size:68px;font-weight:900;font-stretch:80%;color:#12303A;letter-spacing:-.02em}
+.say.hot b{color:#D9601A}
+.note{display:flex;align-items:center;gap:32px;width:1130px;background:rgba(255,255,255,.97);border-radius:64px;padding:36px 42px;font-size:44px;line-height:1.28;color:#12303A}
+.note img{width:124px;height:124px;border-radius:30px}
+.note b{display:block;font-weight:800}.note i{font-style:normal;color:#4F666C;margin-left:auto;align-self:flex-start;font-size:38px}
+.cals{display:flex;gap:34px}
+.cal{display:flex;align-items:center;gap:26px;background:#fff;border-radius:48px;padding:26px 38px 26px 26px;font-size:42px;line-height:1.12;font-weight:800}
+.cal svg{position:static;width:128px;height:128px;flex:none}
+.slice{position:absolute;z-index:3;left:36px;width:1248px;height:560px;border-radius:70px;border:12px solid #fff;overflow:hidden;transform:rotate(-5deg);box-shadow:0 50px 80px -20px rgba(10,20,50,.55)}
+.slice img{position:absolute;left:0;width:100%}
+.cam{position:absolute;z-index:1;overflow:hidden}
+.cam svg{width:100%;height:100%}
+.phone{position:absolute;z-index:3;width:var(--w,1040px);aspect-ratio:1320/2868;border-radius:calc(var(--w,1040px)*.135);background:#0A1216;padding:calc(var(--w,1040px)*.0215);
+box-shadow:0 0 0 3px #39505A,0 70px 120px -20px rgba(4,18,24,.55),0 20px 40px rgba(4,18,24,.35);transform:rotate(var(--r,0deg));transform-origin:50% 40%}
+.phone img{display:block;width:100%;height:100%;border-radius:calc(var(--w,1040px)*.115)}
+svg{position:absolute;left:0;top:0;pointer-events:none}
+</style>
+<div id="roll"></div>
+<script>
+const T = [
+  ['Is it worth<br>the <b>trip?</b>', 'Have a look before you load the car.'],
+  ['Where<br>the swell<br><b>ends up</b>', 'Most weather apps stop at the open sea. We wrote our own algorithm to follow the waves behind headlands and harbour walls.', 142],
+  ['Thursday’s<br><b>looking<br>good</b>', 'Every day gets a score from 0 to 10, and it tells you exactly what’s working.'],
+  ['See it<br><b>before<br>you go</b>', 'Live beach cams, wherever there is one.'],
+  ['Set the<br>alarm<br><b>above 7</b>', 'Get a note in the morning and put the good days in your calendar.'],
+  ['Why it’s<br><b>a 10</b>', 'The app breaks every score down for you, so you know exactly how it got there.'],
+  ['Not sure<br><b>which<br>board?</b>', 'It’ll tell you. Same for the wetsuit and the wax.'],
+  ['Works for<br><b>winter<br>sports</b> too', '63 resorts, scored the same way.'],
+  ['Check it<br><b>half asleep</b>', 'Today’s best spot, right on your home screen.'],
+];
+// the calendars are drawn here: their makers' own icons are not ours to use
+const month = (top, ink) => `<svg viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="14" fill="#F1F4F4"/><path d="M2 22V16A14 14 0 0 1 16 2H48A14 14 0 0 1 62 16V22Z" fill="${top}"/><text x="32" y="51" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="27" fill="${ink}">24</text></svg>`;
+const OVER = {
+  map: '<div class="over say" style="left:60px;top:1700px"><span>Open sea</span><b>2.1 m</b></div><div class="over say hot" style="right:44px;top:1905px"><span>On the beach</span><b>1.3 m</b></div>',
+  calendar: '<div class="over note" style="left:95px;top:2130px;transform:rotate(-3deg)"><img src="raw/icon.png" alt=""><div><b>Imsouane (La Baie), 08:00–18:00</b>The best of your spots today: 10/10.</div><i>now</i></div>'
+    + `<div class="over cals" style="left:190px;top:2395px;transform:rotate(-3deg)"><div class="cal">${month('#D9601A', '#12303A')}<span>Apple<br>Calendar</span></div><div class="cal">${month('#1F6F7A', '#12303A')}<span>Google<br>Calendar</span></div></div>`,
+};
+// A beach cam as we would draw it: no camera's picture is ours to print. A point, a peeling wave, someone on it.
+const CAM = `<svg viewBox="0 0 1217 688" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="cs" x2="0" y2="1"><stop offset="0" stop-color="#8FC3D2"/><stop offset=".62" stop-color="#F6E3C0"/><stop offset="1" stop-color="#F9CF97"/></linearGradient>
+<linearGradient id="cw" x2="0" y2="1"><stop offset="0" stop-color="#5FB3A1"/><stop offset="1" stop-color="#1F6F7A"/></linearGradient></defs>
+<rect width="1217" height="688" fill="url(#cs)"/><circle cx="905" cy="212" r="62" fill="#FFF3D6"/><circle cx="905" cy="212" r="104" fill="#FFF3D6" opacity=".3"/>
+<path d="M0 262C70 236 120 196 196 190S330 214 372 246 452 268 486 300L0 312Z" fill="#7FA3A6"/><path d="M0 286C60 262 150 250 214 268S318 296 352 312L0 330Z" fill="#4F7D84"/>
+<rect y="300" width="1217" height="388" fill="#3B8791"/><path d="M700 306h420M760 322h300M820 338h190" stroke="#FFE9C4" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+<path d="M0 352q60-14 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 140 0V430H0Z" fill="#2F7883"/>
+<path d="M0 470C120 452 210 424 300 372 372 330 470 306 566 318 668 330 700 392 790 424 900 462 1060 452 1217 462V590H0Z" fill="url(#cw)"/>
+<path d="M300 372C372 330 470 306 566 318 640 327 676 364 720 396 660 372 612 366 566 384 520 402 512 446 540 486 470 470 400 420 300 372Z" fill="#B5EBD8" opacity=".55"/>
+<path d="M0 470C110 453 200 428 292 376 340 350 390 330 440 322 400 356 372 398 366 452 360 506 320 540 250 556H0Z" fill="#fff"/><g fill="#fff"><circle cx="318" cy="352" r="22"/><circle cx="268" cy="376" r="26"/><circle cx="212" cy="404" r="28"/><circle cx="150" cy="426" r="28"/><circle cx="86" cy="440" r="28"/><circle cx="22" cy="450" r="28"/><circle cx="372" cy="326" r="15"/><circle cx="420" cy="314" r="10"/><circle cx="300" cy="318" r="7"/><circle cx="236" cy="352" r="8"/><circle cx="356" cy="296" r="6"/></g>
+<path d="M0 520q40-16 90-6t96 2 92-14M40 548q60-12 130-4" stroke="#BFDCE4" stroke-width="9" fill="none" stroke-linecap="round"/>
+<path d="M620 470C560 482 480 492 392 520" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round" opacity=".9"/>
+<g transform="translate(640 452) rotate(9)"><path d="M-74 14C-40 28 48 26 92 -4 60 0-30 2-74 14Z" fill="#FF7A2B"/><path d="M-22 8L-12-26 10-42 26-34 24-28 12-32 2-20 8 6-2 8-6-12-12 10Z" fill="#12303A"/><path d="M6-40C10-58 22-72 36-78L50-64 32-34Z" fill="#12303A"/><path d="M42-66L82-54M38-60L4-64-20-52" stroke="#12303A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="54" cy="-86" r="13" fill="#12303A"/></g>
+<path d="M0 578C160 556 300 566 470 580S900 556 1217 584V688H0Z" fill="#1F6F7A"/><path d="M0 604C200 584 380 604 560 610S960 590 1217 612V688H0Z" fill="#fff" opacity=".85"/><path d="M0 628C220 606 400 626 600 630S980 612 1217 634V688H0Z" fill="#EBD3A2"/>
+<path d="M430 160q18-18 34 0 16-18 34 0M520 116q14-14 26 0 12-14 26 0M356 108q12-12 22 0 10-12 22 0" stroke="#12303A" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g><rect x="36" y="36" width="172" height="66" rx="33" fill="#12303A" opacity=".82"/><circle cx="72" cy="69" r="12" fill="#FF7A2B"/><text x="98" y="83" font-family="Archivo" font-weight="800" font-size="38" fill="#fff">LIVE</text></g></svg>`;
+// ground, screen, phone (width, left, top, tilt), and what stands behind it
+const P = [
+  {ground: 'linear-gradient(#0F252D,#18343F 60%,#235263)', dark: 1, shot: 'home', w: 1050, x: 176, y: 800, r: -6, fast: 30},
+  {ground: 'linear-gradient(#1F6F7A,#2C8A90 55%,#3B9A9A)', dark: 1, soft: '#D3E8E8', hit: '#FFD9A8', shot: 'map', w: 1120, x: 150, y: 870, r: 6, fast: 60},
+  {ground: 'linear-gradient(#BFDCE4,#E8EDE5)', shot: 'place', w: 1050, x: 120, y: 820, r: -5, fast: 22, streak: '#fff'},
+  {ground: 'linear-gradient(#F0C36D,#F8E2B4)', soft: '#5A4A1E', hit: '#1F6F7A', shot: 'camera', w: 1130, x: 110, y: 800, r: 5, fast: 24, streak: '#fff', cam: 1},
+  {ground: 'linear-gradient(#FF7A2B,#FF9550)', ink: '#12303A', soft: '#4A220A', hit: '#fff', shot: 'calendar', w: 1050, x: 150, y: 860, r: -5, fast: 34, streak: '#FFD2B0'},
+  {ground: 'linear-gradient(#18343F,#0F252D)', dark: 1, shot: 'score', w: 1050, x: 130, y: 800, r: 6, fast: 26},
+  {ground: 'linear-gradient(#DDE4E3,#F1F4F4)', hit: '#1F6F7A', shot: 'gear', w: 1050, x: 150, y: 800, r: -5, fast: 20, streak: '#fff'},
+  {ground: 'linear-gradient(#3E66A8,#7F9CCB 45%,#D5DEEE)', ink: '#fff', soft: '#DCE6F7', hit: '#FFC1D2', snow: 1, slices: [['ski', 508], ['skihome', 1636], ['skigear', 858]]},
+  {ground: 'linear-gradient(#1F6F7A,#18343F)', dark: 1, shot: 'widget', w: 1050, x: 150, y: 800, r: 6, fast: 30},
+];
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// the streaks of the app's wave map as speed: long wedges, widest at the front, their tails running out
+function streaks(n, color, x0) {
+  let out = '';
+  for (let i = 0; i < n; i++) {
+    const x = rnd() * 1500 - 90, y = rnd() < .08 ? rnd() * 90 : 700 + rnd() * 1750, l = 130 + rnd() * 330, w = 5 + rnd() * 8, id = `s${x0}_${i}`;
+    out += `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(-17)"><linearGradient id="${id}"><stop offset="0" stop-color="${color}" stop-opacity="0"/><stop offset="1" stop-color="${color}" stop-opacity="${(0.25 + rnd() * 0.45).toFixed(2)}"/></linearGradient>`
+      + `<path d="M0 0L${l.toFixed(0)} ${(-w / 2).toFixed(1)}A${(w / 2).toFixed(1)} ${(w / 2).toFixed(1)} 0 0 1 ${l.toFixed(0)} ${(w / 2).toFixed(1)}Z" fill="url(#${id})"/></g>`;
+  }
+  return `<svg width="1320" height="2868" style="z-index:1">${out}</svg>`;
+}
+const snow = () => { let out = ''; for (let i = 0; i < 120; i++) out += `<circle cx="${(rnd() * 1320).toFixed(0)}" cy="${(680 + rnd() * 1850).toFixed(0)}" r="${(3 + rnd() * 9).toFixed(1)}" fill="#fff" opacity="${(0.35 + rnd() * 0.6).toFixed(2)}"/>`; return `<svg width="1320" height="2868" style="z-index:2">${out}</svg>`; };
+// the range of the ski card, behind the phone
+const range = () => `<svg width="1320" height="2868" style="z-index:1"><path d="M0 2300L210 1960 360 2130 640 1700 860 2050 1010 1880 1320 2260V2868H0Z" fill="#8093BC"/><path d="M640 1700L760 1890 690 1950 640 1880 570 1960 500 1916ZM210 1960L290 2050 220 2080 130 2090ZM1010 1880L1130 2027 1040 2040 960 2000 905 1990Z" fill="#F3F6FB"/><path d="M0 2480L300 2210 560 2420 900 2130 1320 2440V2868H0Z" fill="#4B5C8C"/></svg>`;
+// one sea through all eight: the same line at both edges of every cut
+const wave = (base, parts) => { let d = `M0 ${base}`; for (let x = 0; x <= 11880; x += 20) d += `L${x} ${(base + parts.reduce((s, [a, l, p]) => s + a * Math.sin(x / l * 2 * Math.PI + p), 0)).toFixed(1)}`; return d + 'L11880 2868L0 2868Z'; };
+const BACK = wave(2520, [[78, 1500, .4], [26, 610, 2]]), FRONT = wave(2680, [[70, 1240, 2.6], [22, 520, .3]]);
+const sea = (d, fill, i, z) => `<svg width="1320" height="2868" viewBox="${i * 1320} 0 1320 2868" style="z-index:${z}"><path d="${d}" fill="${fill}"/></svg>`;
+document.getElementById('roll').innerHTML = P.map((p, i) => {
+  const vars = [['--ink', p.ink], ['--soft', p.soft], ['--hit', p.hit]].filter(v => v[1]).map(v => v.join(':')).join(';');
+  return `<section class="p${p.dark ? ' dark' : ''}" style="left:${i * 1320}px;background:${p.ground};${vars}">`
+    + (p.snow ? range() + snow() : streaks(p.fast, p.streak || '#fff', i))
+    + sea(BACK, p.snow ? '#3E5C8E' : '#4F8A93', i, 2)
+    + `<div class="words"><h2>${T[i][0]}</h2><p>${T[i][1]}</p></div>`
+    + (p.slices ? p.slices.map(([shot, y], n) => `<div class="slice" style="top:${800 + n * 590}px"><img src="raw/en/${shot}.png" alt="" style="top:${-y * 1224 / 1320}px"></div>`).join('')
+      : `<div class="phone" style="--w:${p.w}px;--r:${p.r}deg;left:${p.x}px;top:${p.y}px"><div style="position:relative"><img src="raw/en/${p.shot}.png" alt="">`
+        // the camera's place on that screen, and its owner's name under it
+        + (p.cam ? `<div class="cam" style="left:3.8%;top:18.86%;width:92.3%;height:24%;border-radius:5.4%/9.6%">${CAM}</div><div class="cam" style="left:30%;top:43.3%;width:67%;height:2.4%;background:#DDE4E3"></div>` : '') + '</div></div>')
+    + (OVER[p.shot] || '')
+    + sea(FRONT, p.snow ? '#1D2943' : '#12303A', i, 5) + '</section>';
+}).join('');
+// a headline is as large as its longest line allows
+document.fonts.ready.then(() => { document.querySelectorAll('h2').forEach(h => { let fs = T[[...document.querySelectorAll('h2')].indexOf(h)][2] || 169; do { h.style.setProperty('--fs', --fs + 'px'); } while (h.offsetWidth > 1130 && fs > 90); }); document.body.dataset.ready = 1; });
+</script>

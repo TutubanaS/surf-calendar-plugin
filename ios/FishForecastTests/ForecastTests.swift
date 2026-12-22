@@ -498,6 +498,22 @@ struct DataFiles {
         #expect(hour.surf == old.surf(height: hour.height, direction: hour.swellDir, period: hour.period))
     }
 
+    /// How far a place is, the order that makes, and the links to the two map apps.
+    @Test func knowsHowFarThePlacesAre() throws {
+        let data = try Fixtures.dataset(.surf)
+        let schev = try #require(data.byID["scheveningen"]), here = Whereabouts(latitude: 52.0705, longitude: 4.3007)       // The Hague
+        let km = try #require(here.kilometres(to: schev))
+        #expect(km > 3 && km < 6)
+        #expect(Whereabouts.words(0.3) == "<1 km" && Whereabouts.words(4.4) == "4 km")
+        #expect(abs(here.kilometres(41.0082, 28.9784) - 2_236) < 2)            // Istanbul, by the law of cosines
+        let near = here.nearestFirst(data.places)
+        #expect(near.count == data.places.count)
+        let distances = near.map { here.kilometres(to: $0) ?? .infinity }
+        #expect(distances == distances.sorted() && near.first?.country == "NL")
+        #expect(MapsLink.google(schev)?.absoluteString == "https://www.google.com/maps/search/?api=1&query=\(schev.latitude!),\(schev.longitude!)")
+        #expect(MapsLink.apple(schev)?.host() == "maps.apple.com")
+    }
+
     @Test func findsCamerasAndCalendars() throws {
         let surf = try Fixtures.dataset(.surf), ski = try Fixtures.dataset(.ski)
         let scheveningen = try #require(surf.byID["scheveningen"])

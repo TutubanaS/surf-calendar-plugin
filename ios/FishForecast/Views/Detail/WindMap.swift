@@ -32,8 +32,7 @@ struct WindMap: View {
     }
 
     var body: some View {
-        // on a satellite picture the sea is dark whatever the appearance: the swell's arrow is white there
-        let arrows = MapArrow.list(place, hour: hour, ink: look == .satellite ? .white : palette.ink)
+        let arrows = MapArrow.list(place, hour: hour, ink: look == .satellite ? MapArrow.navy : palette.ink)
         let sea = place.surf.map { $0.hours[hour] }
         var swell = sea.flatMap { SeaSwell(direction: $0.swellDir, period: $0.period, height: $0.height) }
         var high = sea.map { ($0.height * 5 + 0.5).rounded(.down) / 5 } ?? 0
@@ -49,7 +48,7 @@ struct WindMap: View {
         return MapPicture(place: place, live: live, look: look, dark: scheme == .dark, swell: swell, high: high,
                    still: reduceMotion, stage: stage, engine: store.sea, tap: tap)
             .equatable()
-            .overlay { ArrowOverlay(arrows: arrows, palette: palette, stage: stage, halo: look == .satellite).allowsHitTesting(false) }
+            .overlay { ArrowOverlay(arrows: arrows, palette: palette, stage: stage, casing: look == .satellite ? .white : palette.surface).allowsHitTesting(false) }
             .overlay(alignment: .topLeading) { north.allowsHitTesting(false) }
             .frame(height: Self.height)
             .accessibilityElement(children: .ignore)
@@ -59,7 +58,7 @@ struct WindMap: View {
             .accessibilityAdjustableAction { direction in
                 stage.zoom(by: direction == .increment ? 1 : -1)
             }
-            .overlay(alignment: .topTrailing) { MapControls(stage: stage, look: $look) }
+            .overlay(alignment: .topTrailing) { MapControls(place: place, stage: stage, look: $look) }
             .overlay(alignment: .top) { MapHint(stage: stage) }
             #if DEBUG || TRACE
             .overlay(alignment: .bottomLeading) { MapState(stage: stage) }
@@ -81,6 +80,7 @@ struct WindMap: View {
 /// The map's two buttons, in its upper corner: what it is made of, and, once it was moved or pinched, the
 /// way back to how it started. Glass, like the system's own buttons on a map.
 private struct MapControls: View {
+    let place: Place
     let stage: MapStage
     @Binding var look: MapLook
     @Environment(\.palette) private var palette
@@ -98,6 +98,7 @@ private struct MapControls: View {
                     Label(tr("Map"), systemImage: "map").tag(MapLook.map)
                     Label(tr("Satellite"), systemImage: "globe.europe.africa").tag(MapLook.satellite)
                 }
+                Section { MapsLinks(place: place) }
             } label: {
                 face(look == .satellite ? "globe.europe.africa.fill" : "map.fill")
             }
@@ -222,6 +223,10 @@ extension Place {
 }
 
 struct MapArrow: Identifiable, Equatable {
+    /// The swell's arrow on a satellite picture, whatever the appearance: dark in its white casing, because the
+    /// streaks on the water are white.
+    static let navy = Color(hex: 0x12303A)
+
     let id: String
     /// Where it comes from.
     let bearing: Double
@@ -271,8 +276,8 @@ struct ArrowOverlay: View {
     let palette: Palette
     /// Where the place is on a map that can be moved; without one it is the middle.
     var stage: MapStage?
-    /// On a satellite picture every arrow gets a dark rim to stand on.
-    var halo = false
+    /// What the arrows lie in, so that they read on any ground: white, like their labels.
+    var casing = Color.white
     @State private var tagSizes: [String: CGSize] = [:]
     /// The angles as drawn: they keep counting past 360 so an arrow turns the short way round.
     @State private var turned: [String: Double] = [:]
@@ -289,9 +294,9 @@ struct ArrowOverlay: View {
             let anchor = stage?.anchor ?? middle, rest = stage?.rest ?? middle
             // where everything should end up: the page's own rules, worked out once per hour and not per frame
             let aim = MapLayout.place(arrows, sizes: tagSizes, in: size, around: rest,
-                                      clear: stage.map { [MapControls.room(in: size, moved: $0.moved)] } ?? [])
+                                      clear: stage.map { [MapControls.room(in: size, moved: $0.moved), CGRect(x: 0, y: 0, width: 28, height: 38)] } ?? [])       // (the second is the north mark)
             let a = arrows.first, b = arrows.dropFirst().first
-            ArrowScene(anchor: anchor, halo: halo, first: a.map { turned[$0.id] ?? aim.bearings[$0.id] ?? $0.bearing } ?? 0,
+            ArrowScene(anchor: anchor, casing: casing, first: a.map { turned[$0.id] ?? aim.bearings[$0.id] ?? $0.bearing } ?? 0,
                        second: b.map { turned[$0.id] ?? aim.bearings[$0.id] ?? $0.bearing } ?? 0,
                        firstTag: a.flatMap { placed[$0.id] } ?? TagPlace(offset: 0, radius: 0),
                        secondTag: b.flatMap { placed[$0.id] } ?? TagPlace(offset: 0, radius: 0),
@@ -329,7 +334,11 @@ struct ArrowOverlay: View {
             let short = Double(min(size.width, size.height))
             var quiet = SeaQuiet()
             for arrow in arrows where arrow.visible {
-                quiet.arms.append(CGPoint(x: aim.bearings[arrow.id] ?? arrow.bearing, y: arrow.reach * short))
+                var length = arrow.reach * short
+                if arrow.id != arrows[0].id, arrows[0].visible, let a = aim.bearings[arrows[0].id], let b = aim.bearings[arrow.id] {
+                    length = Double(MapLayout.span(arrow, apart: b - a, short: short).length)
+                }
+                quiet.arms.append(CGPoint(x: aim.bearings[arrow.id] ?? arrow.bearing, y: length))
                 if let origin = aim.origins[arrow.id], let tag = tagSizes[arrow.id] {
                     quiet.tags.append(CGRect(x: origin.width - rest.x, y: origin.height - rest.y, width: tag.width, height: tag.height))
                 }
@@ -380,7 +389,7 @@ private struct ArrowScene<Tag: View>: View, @preconcurrency Animatable {
     /// Where the place is: the arrows end there and the labels are counted from there. It is where the map
     /// has it at this instant, and does not ease.
     let anchor: CGPoint
-    let halo: Bool
+    let casing: Color
     var first: Double
     var second: Double
     var firstTag: TagPlace
@@ -419,6 +428,8 @@ private struct ArrowScene<Tag: View>: View, @preconcurrency Animatable {
 
     var body: some View {
         let short = min(size.width, size.height)
+        // the second arrow keeps behind the first one's head when the two come from nearly one way
+        let beside = arrows.count == 2 && arrows.allSatisfy(\.visible) ? MapLayout.span(arrows[1], apart: second - first, short: short) : nil
         var drawn: [String: Double] = [:]
         var corners: [String: CGSize] = [:]
         if let a = arrows.first {
@@ -431,13 +442,11 @@ private struct ArrowScene<Tag: View>: View, @preconcurrency Animatable {
         }
         return ZStack(alignment: .topLeading) {
             ForEach(arrows) { arrow in
-                ArrowArm(length: arrow.reach * short, head: arrow.dashed ? 11 : 14)
-                    .stroke(arrow.color, style: StrokeStyle(lineWidth: arrow.dashed ? 3 : 4, lineCap: .butt, dash: arrow.dashed ? [7, 4] : []))
-                    .overlay {
-                        ArrowHead(size: arrow.dashed ? 11 : 14).fill(arrow.color)
-                    }
+                let span = arrow.id == arrows.last?.id ? beside : nil
+                CasedArrow(color: arrow.color, dashed: arrow.dashed, casing: casing, length: span?.length ?? arrow.reach * short,
+                           width: arrow.dashed ? 4 : 5, head: arrow.dashed ? 14 : 17, gap: span?.gap ?? MapLayout.gap, rim: 2.5)
                     .rotationEffect(.degrees(drawn[arrow.id] ?? arrow.bearing))
-                    .shadow(color: halo ? .black.opacity(0.9) : .clear, radius: 1.5)
+                    .shadow(color: .black.opacity(0.35), radius: 2)
                     .offset(x: anchor.x - size.width / 2, y: anchor.y - size.height / 2)
                     .opacity(arrow.visible ? 1 : 0)
             }
@@ -454,6 +463,33 @@ private struct ArrowScene<Tag: View>: View, @preconcurrency Animatable {
                     .opacity(arrow.visible && placed.contains(arrow.id) ? 1 : 0)
             }
         }
+    }
+}
+
+/// An arrow in a casing, like a road on a map: the light rim parts it from whatever lies under it, a town, sand
+/// or the white streaks on the sea. The wind's dashes lie on the casing, so its shaft stays one line.
+private struct CasedArrow: View {
+    let color: Color
+    let dashed: Bool
+    let casing: Color
+    let length: CGFloat
+    let width: CGFloat
+    let head: CGFloat
+    let gap: CGFloat
+    let rim: CGFloat
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        let arm = ArrowArm(length: length, head: head, gap: gap), tip = ArrowHead(size: head, gap: gap)
+        ZStack {
+            arm.stroke(casing, style: StrokeStyle(lineWidth: width + 2 * rim, lineCap: .round))
+            tip.stroke(casing, style: StrokeStyle(lineWidth: 2 * rim, lineJoin: .round))
+            arm.stroke(color, style: StrokeStyle(lineWidth: width, lineCap: dashed ? .butt : .round, dash: dashed ? [width * 2, width] : []))
+            tip.fill(color)
+        }
+        // in a white casing the colours are the ones made for a light ground, whatever the appearance
+        .environment(\.colorScheme, casing == .white ? .light : scheme)
+        .compositingGroup()
     }
 }
 
@@ -492,8 +528,8 @@ private struct ArrowHead: Shape {
 struct SmallArrows: View {
     let arrows: [MapArrow]
     let pin: Color
-    /// On a satellite picture every arrow gets a dark rim to stand on.
-    var halo = false
+    /// What the arrows lie in, as on the big map.
+    var casing = Color.white
     /// The angles as drawn: they keep counting past 360 so an arrow turns the short way round.
     @State private var turned: [String: Double] = [:]
 
@@ -502,14 +538,16 @@ struct SmallArrows: View {
             let size = proxy.size, short = min(size.width, size.height)
             // the same fanning apart as on the big map, for two arrows from nearly one direction
             let aim = MapLayout.place(arrows, sizes: [:], in: size).bearings
+            let apart = arrows.count == 2 && arrows.allSatisfy(\.visible) ? (aim[arrows[1].id] ?? 0) - (aim[arrows[0].id] ?? 0) : 180
             ZStack {
                 ForEach(arrows) { arrow in
-                    let head: CGFloat = arrow.dashed ? 7 : 9
-                    ArrowArm(length: arrow.reach * 1.15 * short, head: head, gap: 9)
-                        .stroke(arrow.color, style: StrokeStyle(lineWidth: arrow.dashed ? 2.5 : 3, lineCap: .butt, dash: arrow.dashed ? [5, 3] : []))
-                        .overlay { ArrowHead(size: head, gap: 9).fill(arrow.color) }
+                    // (the big map's measures at about half the size)
+                    let span = arrow.id == arrows.last?.id ? MapLayout.span(arrow, apart: apart, short: short * 2.1) : nil
+                    CasedArrow(color: arrow.color, dashed: arrow.dashed, casing: casing,
+                               length: span.map { max($0.length / 2.1 * 1.15, $0.gap / 1.9 + 16) } ?? arrow.reach * 1.15 * short,
+                               width: arrow.dashed ? 2.5 : 3, head: arrow.dashed ? 8 : 10, gap: (span?.gap ?? MapLayout.gap) / 1.9, rim: 1.5)
                         .rotationEffect(.degrees(turned[arrow.id] ?? aim[arrow.id] ?? arrow.bearing))
-                        .shadow(color: halo ? .black.opacity(0.9) : .clear, radius: 1.2)
+                        .shadow(color: .black.opacity(0.3), radius: 1.2)
                         .opacity(arrow.visible ? 1 : 0)
                 }
                 Circle()
@@ -540,6 +578,19 @@ enum MapLayout {
     struct Result: Equatable {
         var bearings: [String: Double] = [:]
         var origins: [String: CGSize] = [:]
+    }
+
+    /// How far from the place an arrow stops: clear of the pin.
+    static let gap: CGFloat = 17
+
+    /// Where the second arrow starts and stops, `apart` degrees round from the first. Two that come from nearly one
+    /// way would lie with their heads on each other, so the closer they are the further out this one stops: beside
+    /// the first one's shaft, behind its head. It is as much longer, and never shorter than it was.
+    static func span(_ arrow: MapArrow, apart: Double, short: CGFloat) -> (gap: CGFloat, length: CGFloat) {
+        let full = arrow.reach * short, angle = abs(ArrowOverlay.turn(from: 0, to: apart))
+        guard angle < 90 else { return (gap, full) }
+        let clear = min(55, max(gap, 17 / max(0.1, sin(angle * .pi / 180))))
+        return (clear, max(full, clear + 48))
     }
 
     /// `around` is where the place is on the map (its middle unless the map was moved), `clear` what the
@@ -573,7 +624,10 @@ enum MapLayout {
             guard let tag = sizes[arrow.id], let bearing = bearings[arrow.id] else { continue }
             let t = bearing * .pi / 180, sinT = sin(t), cosT = cos(t)
             let w = tag.width, h = tag.height
-            let full = arrow.reach * short
+            var full = arrow.reach * short
+            if shown.count == 2, arrow.id == shown[1].id, let first = bearings[shown[0].id] {
+                full = Double(span(arrow, apart: bearing - first, short: short).length)
+            }
             let reach = (w / 2) * abs(sinT) + (h / 2) * abs(cosT)       // how far the upright label sticks out along the arrow
             // how far the middle of a label can go from the place, each way
             let farRight = width - w / 2 - 6 - midX, farLeft = midX - w / 2 - 6

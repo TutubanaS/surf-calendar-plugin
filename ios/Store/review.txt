@@ -10,8 +10,8 @@ Why that is true:
   after the spot; docs/privacy.html says so.
 • Starred places, lists, own gear, logged sessions and settings are kept on the phone (UserDefaults, declared in the
   privacy manifest with reason CA92.1) and are not sent anywhere.
-• Location is asked for only when the reader picks "The nearest to me", used once on the phone to find the nearest
-  place, and neither stored nor sent.
+• Location is asked for only when the reader sorts by distance or picks "The nearest to me", used on the phone to
+  show how far the places are, and neither stored nor sent.
 • Reports ("something is off", "suggest a place", "send my sessions") are texts the app writes and hands to the
   browser or the mail app. The reader sends them, or does not.
 One thing to decide knowingly: a live camera is its owner's embedded player (YouTube and others) in a web view
@@ -42,8 +42,9 @@ first start, after seven short questions (which side, which places, how it shoul
   similar) inside a web view, with a link to the owner's own page. Cameras that their owners do not allow to be
   embedded are a link only. A camera shows today; on other days the card says so.
   To see one: Surf tab, search "Scheveningen", open it on today.
-• Location is optional and asked once, only if "The nearest to me" is chosen for the card at the top of a home
-  screen (hold a finger on that card, or the sixth of the first questions).
+• Location is optional. It is asked for when the reader sorts a list by distance (the round button beside the row of
+  stretches on a home screen, "Nearest first"), or picks "The nearest to me" for the card at the top. It is used on
+  the phone to show how far each place is, and is neither stored nor sent.
 • Notifications are local. "Morning note at 06:00" (the button at the top right of a home screen) plans one note a
   day for the coming week from the forecast on the phone. The "fetch" background mode lets the system wake the app
   to download a newer forecast before that note.

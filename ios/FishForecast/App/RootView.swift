@@ -46,6 +46,7 @@ struct RootView: View {
                 router.handle(url, store: store)
             }
             #endif
+            Task { await store.follow() }
             await store.start()
             #if DEBUG || TRACE
             // `-morningNow 8`: today's morning note in eight seconds, to see one arrive (see `Morning.showNow`);
@@ -69,7 +70,10 @@ struct RootView: View {
             await Morning.plan(store)
         }
         .onChange(of: scenePhase) {
-            if scenePhase == .active { Task { await store.catchUp() } }
+            if scenePhase == .active {
+                Task { await store.catchUp() }
+                Task { await store.follow() }
+            }
             if scenePhase == .background { FishForecastApp.askForRefresh() }
         }
         .onChange(of: store.phase(.surf)) { router.resolve(store: store) }
