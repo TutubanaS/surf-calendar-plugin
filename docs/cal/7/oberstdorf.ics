@@ -7,4 +7,34 @@ X-WR-CALNAME:Ski: Oberstdorf Fellhorn (7/10 and up)
 X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from7-74f0e04c93d17b99@surf-windows
+DTSTAMP:20261222T160000Z
+DTSTART:20261225T080000Z
+DTEND:20261225T150000Z
+SUMMARY:👍 Oberstdorf Fellhorn 7.5/10 · 45 cm new snow · snowing · -1
+ °C
+DESCRIPTION:Best 7.5/10 at 10:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nFri 09:00       7     43 
+ cm   snowing         -1°C    2 km/h (g12)\nFri 10:00     7.5     45 cm   
+ snowing         -1°C    3 km/h (g12)\nFri 11:00     7.5     46 cm   snowi
+ ng         -1°C    2 km/h (g13)\nFri 12:00     7.5     47 cm   snowing   
+       -1°C    3 km/h (g12)\nFri 13:00       7     47 cm   snowing        
+  -0°C    2 km/h (g12)\nFri 14:00       7     46 cm   snowing         -0°
+ C    3 km/h (g12)\nFri 15:00       7     44 cm   snowing          0°C    
+ 3 km/h (g12)\n\nWeather at 1660 m. Snow depth and new snow are the weather
+  model's numbers\, not the resort's own snow report.\nNotes: Fellhorn and 
+ Kanzelwalz\, the Allgäu's biggest.\nGenerated 2026-12-22 16:00 UTC from O
+ pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
+ gin/#spot=oberstdorf
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=oberstdorf
+LOCATION:Oberstdorf Fellhorn
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Oberstdorf Fellhorn 7.5/10 · 45 cm new snow · snowing ·
+  -1°C
+TRIGGER;VALUE=DATE-TIME:20261225T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

@@ -8,28 +8,26 @@ X-WR-TIMEZONE:Europe/Bucharest
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:41c3423eee8dd5b2@surf-windows
-DTSTAMP:20261222T150000Z
-DTSTART:20261225T070000Z
-DTEND:20261225T110000Z
-SUMMARY:🤏 Sinaia 5/10 · 6 cm new snow · snowing · -4°C
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nFri 09:00       5      6 cm
-    snowing         -4°C   12 km/h (g36)\nFri 10:00       5      6 cm   sn
- owing         -3°C   13 km/h (g37)\nFri 11:00       5      6 cm   snowing
-          -3°C   13 km/h (g38)\nFri 12:00       5      5 cm   snowing     
-     -3°C   13 km/h (g37)\n\nWeather at 1740 m. Snow depth and new snow ar
- e the weather model's numbers\, not the resort's own snow report.\nNotes: 
- High\, treeless bowls up to 2\,090 m\; exposed to wind and fog.\nGenerated
-  2026-12-22 15:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas
- .github.io/surf-calendar-plugin/#spot=sinaia
+UID:087c66f7e1020d62@surf-windows
+DTSTAMP:20261222T160000Z
+DTSTART:20261227T080000Z
+DTEND:20261227T100000Z
+SUMMARY:🤏 Sinaia 5/10 · 18 cm of snow · sunny · -6°C
+DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nSun 10:00       5      0 cm   
+ sunny           -6°C    1 km/h (g13)\nSun 11:00       5      0 cm   sunny
+            -6°C    2 km/h (g13)\n\nWeather at 1740 m. Snow depth and new 
+ snow are the weather model's numbers\, not the resort's own snow report.\n
+ Notes: High\, treeless bowls up to 2\,090 m\; exposed to wind and fog.\nGe
+ nerated 2026-12-22 16:00 UTC from Open-Meteo.\n\nFull forecast: https://tu
+ tubanas.github.io/surf-calendar-plugin/#spot=sinaia
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sinaia
 LOCATION:Sinaia
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Sinaia 5/10 · 6 cm new snow · snowing · -4°C
-TRIGGER;VALUE=DATE-TIME:20261225T040000Z
+DESCRIPTION:🤏 Sinaia 5/10 · 18 cm of snow · sunny · -6°C
+TRIGGER;VALUE=DATE-TIME:20261227T040000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
