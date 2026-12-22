@@ -1,0 +1,39 @@
+# The website on Netlify, under its own domain: site/build.sh puts it together from site/ and docs/. The files the bot writes every few
+# hours are passed through from GitHub Pages, so a forecast update needs no deploy. Netlify's free plan has room for
+# about twenty deploys a month (15 of 300 credits each, December 2026) and takes the site offline when they are used up.
+
+[build]
+  command = "sh site/build.sh"
+  publish = "dist"
+  # exit 0 = no deploy: the last commit is the bot's (never on the very first build, where both refs are the same)
+  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git log -1 --format=%s | grep -q '^forecast update '"
+
+[[redirects]]
+  from = "/data.js"
+  to = "https://tutubanas.github.io/surf-calendar-plugin/data.js"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/ski.js"
+  to = "https://tutubanas.github.io/surf-calendar-plugin/ski.js"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/today.json"
+  to = "https://tutubanas.github.io/surf-calendar-plugin/today.json"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/surf.ics"
+  to = "https://tutubanas.github.io/surf-calendar-plugin/surf.ics"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/cal/*"
+  to = "https://tutubanas.github.io/surf-calendar-plugin/cal/:splat"
+  status = 200
+  force = true

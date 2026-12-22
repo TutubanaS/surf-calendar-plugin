@@ -31,6 +31,7 @@ Measured against Dutch buoys and weather stations from October to December 2026:
 | [`spots.json`](spots.json), [`resorts.json`](resorts.json), [`config.json`](config.json) | The places and the settings. |
 | [`docs/`](docs) | The website, and the files the site, the app and the calendars read. Rebuilt every three hours. |
 | [`ios/`](ios) | The iPhone app, in SwiftUI. |
+| [`site/`](site) | The home page for the site's own domain. |
 | [`tools/`](tools) | Coastlines, sea floor, and the check against buoys. |
 | [`tests/`](tests) | `pytest -q`, and two Node scripts that hold the website to the Python. |
 | [`notes/`](notes) | How it works, in more detail. |
