@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:77884569cd102a0b@surf-windows
-DTSTAMP:20261223T050000Z
+DTSTAMP:20261223T090000Z
 DTSTART:20261224T070000Z
 DTEND:20261224T140000Z
 SUMMARY:🤏 Pamporovo 5/10 · 14 cm new snow · snowing · -2°C
@@ -23,7 +23,7 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high.\n\nHour (local)
    5 km/h (g15)\nThu 15:00       5     16 cm   snowing         -1°C    5 k
  m/h (g14)\n\nWeather at 1780 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Gentle forest ru
- ns off one 1\,926 m summit: easy\, and not high.\nGenerated 2026-12-23 05:
+ ns off one 1\,926 m summit: easy\, and not high.\nGenerated 2026-12-23 09:
  00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf
  -calendar-plugin/#spot=pamporovo
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=pamporovo
@@ -37,7 +37,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:840cca6cef307df3@surf-windows
-DTSTAMP:20261223T050000Z
+DTSTAMP:20261223T090000Z
 DTSTART:20261225T070000Z
 DTEND:20261225T100000Z
 SUMMARY:🤏 Pamporovo 5/10 · 10 cm new snow · snowing · -3°C
@@ -48,7 +48,7 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium.\n\nHour (local
           -2°C    9 km/h (g34)\n\nWeather at 1780 m. Snow depth and new sn
  ow are the weather model's numbers\, not the resort's own snow report.\nNo
  tes: Gentle forest runs off one 1\,926 m summit: easy\, and not high.\nGen
- erated 2026-12-23 05:00 UTC from Open-Meteo.\n\nFull forecast: https://tut
+ erated 2026-12-23 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tut
  ubanas.github.io/surf-calendar-plugin/#spot=pamporovo
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=pamporovo
 LOCATION:Pamporovo
@@ -61,7 +61,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:bf4dff181312c66b@surf-windows
-DTSTAMP:20261223T050000Z
+DTSTAMP:20261223T090000Z
 DTSTART:20261228T070000Z
 DTEND:20261228T130000Z
 SUMMARY:🤏 Pamporovo 5/10 · 15 cm of snow · sunny · -5°C
@@ -75,7 +75,7 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
  6 km/h (g32)\n\nWeather at 1780 m. Snow depth and new snow are the weather
   model's numbers\, not the resort's own snow report.\nNotes: Gentle forest
   runs off one 1\,926 m summit: easy\, and not high.\nGenerated 2026-12-23 
- 05:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/s
+ 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/s
  urf-calendar-plugin/#spot=pamporovo
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=pamporovo
 LOCATION:Pamporovo
@@ -88,7 +88,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:49cbc6a0190b5543@surf-windows
-DTSTAMP:20261223T050000Z
+DTSTAMP:20261223T090000Z
 DTSTART:20261229T110000Z
 DTEND:20261229T140000Z
 SUMMARY:🤏 Pamporovo 5/10 · 15 cm of snow · sunny · 1°C
@@ -99,7 +99,7 @@ DESCRIPTION:Best 5/10 at 13:00. Forecast confidence: low.\n\nHour (local)
         0°C    6 km/h (g27)\n\nWeather at 1780 m. Snow depth and new snow 
  are the weather model's numbers\, not the resort's own snow report.\nNotes
  : Gentle forest runs off one 1\,926 m summit: easy\, and not high.\nGenera
- ted 2026-12-23 05:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuba
+ ted 2026-12-23 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuba
  nas.github.io/surf-calendar-plugin/#spot=pamporovo
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=pamporovo
 LOCATION:Pamporovo
@@ -108,6 +108,32 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🤏 Pamporovo 5/10 · 15 cm of snow · sunny · 1°C
 TRIGGER;VALUE=DATE-TIME:20261229T040000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:0fd946cda3c47215@surf-windows
+DTSTAMP:20261223T090000Z
+DTSTART:20261230T070000Z
+DTEND:20261230T120000Z
+SUMMARY:🤏 Pamporovo 5/10 · 15 cm of snow · sunny · -2°C
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nWed 09:00       5      0 cm   
+ sunny           -2°C    2 km/h (g16)\nWed 10:00       5      0 cm   sunny
+            -1°C    4 km/h (g16)\nWed 11:00       5      0 cm   sunny     
+        0°C    5 km/h (g16)\nWed 12:00       5      0 cm   sunny          
+   1°C    6 km/h (g28)\nWed 13:00       5      0 cm   sunny            3°
+ C    6 km/h (g26)\n\nWeather at 1780 m. Snow depth and new snow are the we
+ ather model's numbers\, not the resort's own snow report.\nNotes: Gentle f
+ orest runs off one 1\,926 m summit: easy\, and not high.\nGenerated 2026-1
+ 2-23 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github
+ .io/surf-calendar-plugin/#spot=pamporovo
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=pamporovo
+LOCATION:Pamporovo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Pamporovo 5/10 · 15 cm of snow · sunny · -2°C
+TRIGGER;VALUE=DATE-TIME:20261230T040000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

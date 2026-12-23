@@ -9,21 +9,21 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-acaa6bd745a90f38@surf-windows
-DTSTAMP:20261223T050000Z
+DTSTAMP:20261223T090000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T150000Z
 SUMMARY:🔥 Lech Zürs 8.5/10 · 45 cm new snow · snowing · -2°C
 DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
  al)  score  new snow  sky           temp   wind\nFri 09:00     8.5     45 
- cm   snowing         -2°C    9 km/h (g33)\nFri 10:00       8     48 cm   
- snowing         -2°C    9 km/h (g32)\nFri 11:00       8     50 cm   snowi
- ng         -2°C    8 km/h (g30)\nFri 12:00       8     51 cm   snowing   
-       -2°C    8 km/h (g28)\nFri 13:00       8     52 cm   snowing        
-  -1°C    8 km/h (g29)\nFri 14:00       8     52 cm   snowing         -1°
- C    8 km/h (g28)\nFri 15:00       8     51 cm   snowing         -1°C    
+ cm   snowing         -2°C    9 km/h (g33)\nFri 10:00       8     47 cm   
+ snowing         -2°C    9 km/h (g32)\nFri 11:00       8     49 cm   snowi
+ ng         -2°C    8 km/h (g30)\nFri 12:00       8     50 cm   snowing   
+       -2°C    8 km/h (g28)\nFri 13:00       8     48 cm   snowing        
+  -1°C    8 km/h (g29)\nFri 14:00       8     47 cm   snowing         -1°
+ C    8 km/h (g28)\nFri 15:00       8     45 cm   snowing         -1°C    
  6 km/h (g28)\n\nWeather at 2110 m. Snow depth and new snow are the weather
   model's numbers\, not the resort's own snow report.\nNotes: Lots of snow\
- , quiet and upmarket.\nGenerated 2026-12-23 05:00 UTC from Open-Meteo.\n\n
+ , quiet and upmarket.\nGenerated 2026-12-23 09:00 UTC from Open-Meteo.\n\n
  Full forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=lech
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=lech
 LOCATION:Lech Zürs
@@ -32,31 +32,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Lech Zürs 8.5/10 · 45 cm new snow · snowing · -2°C
 TRIGGER;VALUE=DATE-TIME:20261225T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from7-5d5afc2c5b07e1cc@surf-windows
-DTSTAMP:20261223T050000Z
-DTSTART:20261226T080000Z
-DTEND:20261226T120000Z
-SUMMARY:🔥 Lech Zürs 8/10 · 14 cm new snow · sunny · 1°C
-DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nSat 09:00       8     14 cm   
- sunny            1°C    7 km/h (g17)\nSat 10:00       8     11 cm   sunny
-             1°C    7 km/h (g17)\nSat 11:00       7      9 cm   sunny     
-        2°C    7 km/h (g16)\nSat 12:00       7      8 cm   sunny          
-   2°C    6 km/h (g16)\n\nWeather at 2110 m. Snow depth and new snow are t
- he weather model's numbers\, not the resort's own snow report.\nNotes: Lot
- s of snow\, quiet and upmarket.\nGenerated 2026-12-23 05:00 UTC from Open-
- Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/
- #spot=lech
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=lech
-LOCATION:Lech Zürs
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Lech Zürs 8/10 · 14 cm new snow · sunny · 1°C
-TRIGGER;VALUE=DATE-TIME:20261226T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

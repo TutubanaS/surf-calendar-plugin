@@ -7,29 +7,4 @@ X-WR-CALNAME:Surf: Nazaré (Praia do Norte) (7/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:from7-6812cf4d5482e14c@surf-windows
-DTSTAMP:20261223T050000Z
-DTSTART:20261229T080000Z
-DTEND:20261229T100000Z
-SUMMARY:👍 Nazaré (Praia do Norte) 7.5/10 · 2.1m 12s NW · 2kn ESE
-DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low. 4 wave models s
- ay 2.0 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 08:00     7.2   2.1m 12.3s  NW   2.9m           2kn (g8)   E glass
- y\nTue 09:00     7.5   2.1m 12.4s  NW   2.9m           2kn (g7) ESE glassy
- \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia
- -do-norte-canhao-nazare/\nNotes: The canyon makes the waves much bigger th
- an the forecast height. Experts only when it is big.\nGenerated 2026-12-23
-  05:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/
- surf-calendar-plugin/#spot=nazare-praia-do-norte
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=nazare-praia-do-
- norte
-LOCATION:Nazaré (Praia do Norte)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Nazaré (Praia do Norte) 7.5/10 · 2.1m 12s NW · 2kn ESE
-TRIGGER;VALUE=DATE-TIME:20261229T060000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR
