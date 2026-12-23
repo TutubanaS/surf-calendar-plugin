@@ -7,27 +7,4 @@ X-WR-CALNAME:Surf: Texel (Paal 17)
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:468031ccc831ec44@surf-windows
-DTSTAMP:20261223T130000Z
-DTSTART:20261224T080000Z
-DTEND:20261224T100000Z
-SUMMARY:🤏 Texel (Paal 17) 5/10 · 1.6m 7s W · 17kn WNW
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium. 5 wave models 
- say 1.2 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nThu 09:00       5   1.6m  7.0s   W   1.6m          17kn (g26) WNW ons
- hore\nThu 10:00       5   1.5m  7.0s   W   1.5m          16kn (g22) WNW on
- shore\n\nCheck the webcam before you go: https://texelinformatie.nl/webcam
- s-texel/webcam-paal-17/\nGenerated 2026-12-23 13:00 UTC from Open-Meteo.\n
- \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=te
- xel-paal-17
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=texel-paal-17
-LOCATION:Texel (Paal 17)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Texel (Paal 17) 5/10 · 1.6m 7s W · 17kn WNW
-TRIGGER;VALUE=DATE-TIME:20261224T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

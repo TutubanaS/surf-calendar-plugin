@@ -8,18 +8,18 @@ X-WR-TIMEZONE:Europe/Vienna
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from7-0ee7dfdea67d7005@surf-windows
-DTSTAMP:20261223T130000Z
-DTSTART:20261225T130000Z
-DTEND:20261225T150000Z
-SUMMARY:👍 Obergurgl-Hochgurgl 7.8/10 · 52 cm new snow · snowing · -3
- °C
-DESCRIPTION:Best 7.8/10 at 14:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nFri 14:00     7.8     52 
- cm   snowing         -3°C   26 km/h (g64)\nFri 15:00     7.8     52 cm   
- snowing         -3°C   27 km/h (g67)\n\nWeather at 2700 m. Snow depth and
+UID:from7-339eb70ff95ac959@surf-windows
+DTSTAMP:20261223T200000Z
+DTSTART:20261226T080000Z
+DTEND:20261226T100000Z
+SUMMARY:👍 Obergurgl-Hochgurgl 7.5/10 · 14 cm new snow · partly sunny 
+ · -2°C
+DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nSat 09:00     7.5     14 
+ cm   partly sunny    -2°C   14 km/h (g36)\nSat 10:00       7     12 cm   
+ partly sunny    -2°C   12 km/h (g32)\n\nWeather at 2700 m. Snow depth and
   new snow are the weather model's numbers\, not the resort's own snow repo
- rt.\nNotes: High village\, cold and reliable.\nGenerated 2026-12-23 13:00 
+ rt.\nNotes: High village\, cold and reliable.\nGenerated 2026-12-23 20:00 
  UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-ca
  lendar-plugin/#spot=obergurgl
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=obergurgl
@@ -27,34 +27,8 @@ LOCATION:Obergurgl-Hochgurgl
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Obergurgl-Hochgurgl 7.8/10 · 52 cm new snow · snowing ·
-  -3°C
-TRIGGER;VALUE=DATE-TIME:20261225T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from7-339eb70ff95ac959@surf-windows
-DTSTAMP:20261223T130000Z
-DTSTART:20261226T080000Z
-DTEND:20261226T120000Z
-SUMMARY:👍 Obergurgl-Hochgurgl 7.8/10 · 13 cm new snow · sunny · -3°C
-DESCRIPTION:Best 7.8/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nSat 09:00     7.8     13 
- cm   sunny           -3°C   15 km/h (g41)\nSat 10:00     7.5     10 cm   
- sunny           -3°C   14 km/h (g38)\nSat 11:00     7.5      8 cm   sunny
-            -2°C   13 km/h (g34)\nSat 12:00       7      6 cm   sunny     
-       -1°C   13 km/h (g31)\n\nWeather at 2700 m. Snow depth and new snow 
- are the weather model's numbers\, not the resort's own snow report.\nNotes
- : High village\, cold and reliable.\nGenerated 2026-12-23 13:00 UTC from O
- pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
- gin/#spot=obergurgl
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=obergurgl
-LOCATION:Obergurgl-Hochgurgl
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Obergurgl-Hochgurgl 7.8/10 · 13 cm new snow · sunny · -
- 3°C
+DESCRIPTION:👍 Obergurgl-Hochgurgl 7.5/10 · 14 cm new snow · partly sun
+ ny · -2°C
 TRIGGER;VALUE=DATE-TIME:20261226T050000Z
 END:VALARM
 END:VEVENT

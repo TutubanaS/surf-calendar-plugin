@@ -7,30 +7,4 @@ X-WR-CALNAME:Ski: Davos Klosters (8/10 and up)
 X-WR-TIMEZONE:Europe/Zurich
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:from8-af40b267e3a6842d@surf-windows
-DTSTAMP:20261223T130000Z
-DTSTART:20261225T110000Z
-DTEND:20261225T150000Z
-SUMMARY:🔥 Davos Klosters 8.5/10 · 54 cm new snow · snowing · -4°C
-DESCRIPTION:Best 8.5/10 at 12:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nFri 12:00     8.5     54 
- cm   snowing         -4°C   14 km/h (g48)\nFri 13:00     8.5     55 cm   
- snowing         -4°C   12 km/h (g49)\nFri 14:00     8.5     54 cm   snowi
- ng         -4°C    7 km/h (g45)\nFri 15:00     8.5     53 cm   snowing   
-       -3°C    8 km/h (g44)\n\nWeather at 2420 m. Snow depth and new snow 
- are the weather model's numbers\, not the resort's own snow report.\nNotes
- : Parsenn: long runs down to the valley.\nGenerated 2026-12-23 13:00 UTC f
- rom Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calenda
- r-plugin/#spot=davos
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=davos
-LOCATION:Davos Klosters
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Davos Klosters 8.5/10 · 54 cm new snow · snowing · -4°
- C
-TRIGGER;VALUE=DATE-TIME:20261225T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

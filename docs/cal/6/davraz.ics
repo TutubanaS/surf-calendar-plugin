@@ -8,29 +8,27 @@ X-WR-TIMEZONE:Europe/Istanbul
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-e88b924465e4a816@surf-windows
-DTSTAMP:20261223T130000Z
-DTSTART:20261228T070000Z
-DTEND:20261228T130000Z
-SUMMARY:🤏 Davraz 6/10 · 26 cm new snow · cloudy · -1°C
-DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nMon 10:00       6     26 cm   
- cloudy          -1°C    3 km/h (g18)\nMon 11:00       6     25 cm   cloud
- y           0°C    3 km/h (g18)\nMon 12:00       6     25 cm   cloudy    
-        1°C    3 km/h (g18)\nMon 13:00       6     23 cm   cloudy         
-   2°C    4 km/h (g16)\nMon 14:00       6     22 cm   cloudy           2°
- C    6 km/h (g16)\nMon 15:00       6     20 cm   cloudy           2°C    
- 7 km/h (g16)\n\nWeather at 2050 m. Snow depth and new snow are the weather
-  model's numbers\, not the resort's own snow report.\nNotes: Small\, with 
- views of Lake Eğirdir.\nGenerated 2026-12-23 13:00 UTC from Open-Meteo.\n
- \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=da
- vraz
+UID:from6-ab376f9b4c3d701e@surf-windows
+DTSTAMP:20261223T200000Z
+DTSTART:20261228T080000Z
+DTEND:20261228T120000Z
+SUMMARY:🤏 Davraz 6/10 · 29 cm new snow · cloudy · -1°C
+DESCRIPTION:Best 6/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nMon 11:00       6     29 cm   
+ cloudy          -1°C    4 km/h (g11)\nMon 12:00       6     27 cm   cloud
+ y          -0°C    5 km/h (g11)\nMon 13:00       6     24 cm   cloudy    
+        0°C    6 km/h (g19)\nMon 14:00       6     22 cm   cloudy         
+   1°C    7 km/h (g20)\n\nWeather at 2050 m. Snow depth and new snow are t
+ he weather model's numbers\, not the resort's own snow report.\nNotes: Sma
+ ll\, with views of Lake Eğirdir.\nGenerated 2026-12-23 20:00 UTC from Ope
+ n-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugi
+ n/#spot=davraz
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=davraz
 LOCATION:Davraz
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Davraz 6/10 · 26 cm new snow · cloudy · -1°C
+DESCRIPTION:🤏 Davraz 6/10 · 29 cm new snow · cloudy · -1°C
 TRIGGER;VALUE=DATE-TIME:20261228T030000Z
 END:VALARM
 END:VEVENT
