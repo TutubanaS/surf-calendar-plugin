@@ -7,27 +7,4 @@ X-WR-CALNAME:Ski: Sinaia
 X-WR-TIMEZONE:Europe/Bucharest
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:b602495882289c55@surf-windows
-DTSTAMP:20261223T120000Z
-DTSTART:20261227T070000Z
-DTEND:20261227T090000Z
-SUMMARY:🤏 Sinaia 5/10 · 10 cm of snow · sunny · -6°C
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nSun 09:00       5      0 cm   
- sunny           -6°C    2 km/h (g14)\nSun 10:00       5      0 cm   sunny
-            -4°C    2 km/h (g14)\n\nWeather at 1740 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: High\, treeless bowls up to 2\,090 m\; exposed to wind and fog.\nGe
- nerated 2026-12-23 12:00 UTC from Open-Meteo.\n\nFull forecast: https://tu
- tubanas.github.io/surf-calendar-plugin/#spot=sinaia
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sinaia
-LOCATION:Sinaia
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Sinaia 5/10 · 10 cm of snow · sunny · -6°C
-TRIGGER;VALUE=DATE-TIME:20261227T040000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

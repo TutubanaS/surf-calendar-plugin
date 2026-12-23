@@ -9,16 +9,16 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:f04becd44ff46bb4@surf-windows
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261223T130000Z
 DTSTART:20261224T080000Z
 DTEND:20261224T100000Z
-SUMMARY:🤏 Mayrhofen 6/10 · 11 cm new snow · snowing · -2°C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: high.\n\nHour (local) 
-  score  new snow  sky           temp   wind\nThu 09:00       6     11 cm  
-  snowing         -2°C    3 km/h (g45)\nThu 10:00       6     13 cm   snow
- ing         -1°C    6 km/h (g48)\n\nWeather at 1880 m. Snow depth and new
+SUMMARY:🤏 Mayrhofen 6/10 · 10 cm new snow · snowing · -1°C
+DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: high.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nThu 09:00       5      9 cm  
+  snowing         -2°C    3 km/h (g48)\nThu 10:00       6     10 cm   snow
+ ing         -1°C    6 km/h (g52)\n\nWeather at 1880 m. Snow depth and new
   snow are the weather model's numbers\, not the resort's own snow report.\
- nNotes: Penken park and the Harakiri run.\nGenerated 2026-12-23 12:00 UTC 
+ nNotes: Penken park and the Harakiri run.\nGenerated 2026-12-23 13:00 UTC 
  from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calend
  ar-plugin/#spot=mayrhofen
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mayrhofen
@@ -26,26 +26,26 @@ LOCATION:Mayrhofen
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Mayrhofen 6/10 · 11 cm new snow · snowing · -2°C
+DESCRIPTION:🤏 Mayrhofen 6/10 · 10 cm new snow · snowing · -1°C
 TRIGGER;VALUE=DATE-TIME:20261224T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:01063e3275a47d9b@surf-windows
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261223T130000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T140000Z
-SUMMARY:🔥 Mayrhofen 8/10 · 44 cm new snow · snowing · -2°C
+SUMMARY:🔥 Mayrhofen 8/10 · 41 cm new snow · snowing · -3°C
 DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nFri 09:00       8     44 cm
-    snowing         -2°C    9 km/h (g56)\nFri 10:00       8     45 cm   sn
- owing         -2°C   11 km/h (g64)\nFri 11:00       8     45 cm   snowing
-          -1°C   13 km/h (g69)\nFri 12:00       8     46 cm   snowing     
-     -1°C   12 km/h (g69)\nFri 13:00       8     48 cm   snowing         -
- 1°C   12 km/h (g67)\nFri 14:00       8     48 cm   snowing         -1°C 
+ )  score  new snow  sky           temp   wind\nFri 09:00       8     41 cm
+    snowing         -3°C    5 km/h (g43)\nFri 10:00       8     41 cm   sn
+ owing         -3°C    5 km/h (g43)\nFri 11:00       8     42 cm   snowing
+          -2°C    7 km/h (g51)\nFri 12:00       8     44 cm   snowing     
+     -2°C    8 km/h (g56)\nFri 13:00       8     45 cm   snowing         -
+ 1°C   10 km/h (g62)\nFri 14:00       8     45 cm   snowing         -1°C 
    12 km/h (g68)\n\nWeather at 1880 m. Snow depth and new snow are the weat
  her model's numbers\, not the resort's own snow report.\nNotes: Penken par
- k and the Harakiri run.\nGenerated 2026-12-23 12:00 UTC from Open-Meteo.\n
+ k and the Harakiri run.\nGenerated 2026-12-23 13:00 UTC from Open-Meteo.\n
  \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ma
  yrhofen
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mayrhofen
@@ -53,27 +53,27 @@ LOCATION:Mayrhofen
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Mayrhofen 8/10 · 44 cm new snow · snowing · -2°C
+DESCRIPTION:🔥 Mayrhofen 8/10 · 41 cm new snow · snowing · -3°C
 TRIGGER;VALUE=DATE-TIME:20261225T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c3275e141315be59@surf-windows
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261223T130000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T150000Z
 SUMMARY:🔥 Mayrhofen 8.5/10 · 11 cm new snow · sunny · 3°C
 DESCRIPTION:Best 8.5/10 at 14:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nSat 09:00       6     20 
+ al)  score  new snow  sky           temp   wind\nSat 09:00       5     20 
  cm   foggy            2°C    4 km/h (g35)\nSat 10:00       5     18 cm   
- foggy            2°C    3 km/h (g32)\nSat 11:00       5     16 cm   foggy
-             2°C    2 km/h (g28)\nSat 12:00     7.5     14 cm   partly sun
+ foggy            2°C    3 km/h (g32)\nSat 11:00     7.5     16 cm   partl
+ y sunny     2°C    2 km/h (g28)\nSat 12:00     7.5     14 cm   partly sun
  ny     3°C    0 km/h (g37)\nSat 13:00       7     12 cm   partly sunny   
    3°C    2 km/h (g30)\nSat 14:00     8.5     11 cm   sunny            3°
  C    2 km/h (g32)\nSat 15:00     7.5     10 cm   sunny            3°C    
  3 km/h (g32)\n\nWeather at 1880 m. Snow depth and new snow are the weather
   model's numbers\, not the resort's own snow report.\nNotes: Penken park a
- nd the Harakiri run.\nGenerated 2026-12-23 12:00 UTC from Open-Meteo.\n\nF
+ nd the Harakiri run.\nGenerated 2026-12-23 13:00 UTC from Open-Meteo.\n\nF
  ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mayrh
  ofen
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mayrhofen
@@ -87,7 +87,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c6a7447b1c9a3a8e@surf-windows
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261223T130000Z
 DTSTART:20261227T080000Z
 DTEND:20261227T150000Z
 SUMMARY:🤏 Mayrhofen 6/10 · 132 cm of snow · sunny · 2°C
@@ -101,7 +101,7 @@ DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)
  2 km/h (g11)\nSun 15:00       6      0 cm   sunny           -0°C    2 km/
  h (g11)\n\nWeather at 1880 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Penken park and th
- e Harakiri run.\nGenerated 2026-12-23 12:00 UTC from Open-Meteo.\n\nFull f
+ e Harakiri run.\nGenerated 2026-12-23 13:00 UTC from Open-Meteo.\n\nFull f
  orecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mayrhofen
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mayrhofen
 LOCATION:Mayrhofen
@@ -114,7 +114,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:a15df732fbe988e5@surf-windows
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261223T130000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T150000Z
 SUMMARY:🤏 Mayrhofen 6/10 · 107 cm of snow · sunny · -5°C
@@ -128,7 +128,7 @@ DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)
  6 km/h (g31)\nTue 15:00     5.5      0 cm   sunny           -2°C    5 km/
  h (g31)\n\nWeather at 1880 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Penken park and th
- e Harakiri run.\nGenerated 2026-12-23 12:00 UTC from Open-Meteo.\n\nFull f
+ e Harakiri run.\nGenerated 2026-12-23 13:00 UTC from Open-Meteo.\n\nFull f
  orecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mayrhofen
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mayrhofen
 LOCATION:Mayrhofen

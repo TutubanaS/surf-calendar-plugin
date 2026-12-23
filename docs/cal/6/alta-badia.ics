@@ -8,8 +8,33 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:from6-94a34b3e1358bdee@surf-windows
+DTSTAMP:20261223T130000Z
+DTSTART:20261225T080000Z
+DTEND:20261225T120000Z
+SUMMARY:👍 Alta Badia 6.5/10 · 18 cm new snow · snowing · -3°C
+DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nFri 09:00     6.5     18 
+ cm   snowing         -3°C   13 km/h (g41)\nFri 10:00     6.5     19 cm   
+ snowing         -3°C   11 km/h (g40)\nFri 11:00     6.5     19 cm   snowi
+ ng         -2°C   11 km/h (g50)\nFri 12:00       6     19 cm   snowing   
+       -2°C   12 km/h (g60)\n\nWeather at 2290 m. Snow depth and new snow 
+ are the weather model's numbers\, not the resort's own snow report.\nNotes
+ : Gentle Dolomites runs and good food.\nGenerated 2026-12-23 13:00 UTC fro
+ m Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-
+ plugin/#spot=alta-badia
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=alta-badia
+LOCATION:Alta Badia
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Alta Badia 6.5/10 · 18 cm new snow · snowing · -3°C
+TRIGGER;VALUE=DATE-TIME:20261225T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from6-d52cdc0b9f64aee1@surf-windows
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261223T130000Z
 DTSTART:20261228T130000Z
 DTEND:20261228T150000Z
 SUMMARY:🤏 Alta Badia 6/10 · 82 cm of snow · sunny · -4°C
@@ -18,7 +43,7 @@ DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: low.\n\nHour (local)
  sunny           -4°C    5 km/h (g26)\nMon 15:00       6      0 cm   sunny
             -4°C    5 km/h (g26)\n\nWeather at 2290 m. Snow depth and new 
  snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Gentle Dolomites runs and good food.\nGenerated 2026-12-23 12:00 UT
+ Notes: Gentle Dolomites runs and good food.\nGenerated 2026-12-23 13:00 UT
  C from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cale
  ndar-plugin/#spot=alta-badia
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=alta-badia
@@ -32,7 +57,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-701e772f46ff869a@surf-windows
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261223T130000Z
 DTSTART:20261229T090000Z
 DTEND:20261229T150000Z
 SUMMARY:🤏 Alta Badia 6/10 · 81 cm of snow · sunny · -6°C
@@ -45,7 +70,7 @@ DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: low.\n\nHour (local)
  C    3 km/h (g26)\nTue 15:00       6      0 cm   sunny           -5°C    
  2 km/h (g26)\n\nWeather at 2290 m. Snow depth and new snow are the weather
   model's numbers\, not the resort's own snow report.\nNotes: Gentle Dolomi
- tes runs and good food.\nGenerated 2026-12-23 12:00 UTC from Open-Meteo.\n
+ tes runs and good food.\nGenerated 2026-12-23 13:00 UTC from Open-Meteo.\n
  \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=al
  ta-badia
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=alta-badia
