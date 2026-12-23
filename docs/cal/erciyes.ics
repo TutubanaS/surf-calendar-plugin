@@ -8,8 +8,31 @@ X-WR-TIMEZONE:Europe/Istanbul
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:76c47c5b574023ff@surf-windows
+DTSTAMP:20261223T030000Z
+DTSTART:20261223T110000Z
+DTEND:20261223T130000Z
+SUMMARY:🤏 Erciyes 5/10 · 43 cm of snow · sunny · 2°C
+DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: high.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nWed 14:00       5      0 cm  
+  sunny            2°C   13 km/h (g54)\nWed 15:00       5      0 cm   sunn
+ y            2°C   13 km/h (g54)\n\nWeather at 3000 m. Snow depth and new
+  snow are the weather model's numbers\, not the resort's own snow report.\
+ nNotes: Big volcano\, wide open slopes\, windy on top.\nGenerated 2026-12-
+ 23 03:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.i
+ o/surf-calendar-plugin/#spot=erciyes
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=erciyes
+LOCATION:Erciyes
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Erciyes 5/10 · 43 cm of snow · sunny · 2°C
+TRIGGER;VALUE=DATE-TIME:20261223T030000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:9b4990b2062e28e9@surf-windows
-DTSTAMP:20261222T230000Z
+DTSTAMP:20261223T030000Z
 DTSTART:20261226T090000Z
 DTEND:20261226T120000Z
 SUMMARY:🤏 Erciyes 5.5/10 · 32 cm of snow · sunny · -3°C
@@ -19,7 +42,7 @@ DESCRIPTION:Best 5.5/10 at 13:00. Forecast confidence: low.\n\nHour (local)
  ny           -3°C   14 km/h (g42)\nSat 14:00       5      0 cm   partly s
  unny    -3°C   14 km/h (g42)\n\nWeather at 3000 m. Snow depth and new sno
  w are the weather model's numbers\, not the resort's own snow report.\nNot
- es: Big volcano\, wide open slopes\, windy on top.\nGenerated 2026-12-22 2
+ es: Big volcano\, wide open slopes\, windy on top.\nGenerated 2026-12-23 0
  3:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/su
  rf-calendar-plugin/#spot=erciyes
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=erciyes
@@ -33,7 +56,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d8ac94c795a55665@surf-windows
-DTSTAMP:20261222T230000Z
+DTSTAMP:20261223T030000Z
 DTSTART:20261227T080000Z
 DTEND:20261227T130000Z
 SUMMARY:🤏 Erciyes 5/10 · 31 cm of snow · partly sunny · -4°C
@@ -45,7 +68,7 @@ DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: low.\n\nHour (local)
   -3°C   13 km/h (g33)\nSun 15:00       5      1 cm   partly sunny    -3°
  C   12 km/h (g33)\n\nWeather at 3000 m. Snow depth and new snow are the we
  ather model's numbers\, not the resort's own snow report.\nNotes: Big volc
- ano\, wide open slopes\, windy on top.\nGenerated 2026-12-22 23:00 UTC fro
+ ano\, wide open slopes\, windy on top.\nGenerated 2026-12-23 03:00 UTC fro
  m Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-
  plugin/#spot=erciyes
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=erciyes

@@ -8,30 +8,26 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-596ee4bc918bc0fe@surf-windows
-DTSTAMP:20261222T230000Z
-DTSTART:20261226T080000Z
+UID:from6-11e7e24aa32a262d@surf-windows
+DTSTAMP:20261223T030000Z
+DTSTART:20261226T120000Z
 DTEND:20261226T140000Z
-SUMMARY:👍 Garmisch-Partenkirchen 7.5/10 · 16 cm new snow · sunny · 3
- °C
-DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nSat 09:00     7.5     16 cm 
-   sunny            3°C    4 km/h (g28)\nSat 10:00       7     14 cm   sun
- ny            3°C    4 km/h (g28)\nSat 11:00       7     11 cm   sunny   
-          4°C    5 km/h (g32)\nSat 12:00       6      9 cm   sunny        
-     4°C    5 km/h (g32)\nSat 13:00       6      8 cm   sunny            5
- °C    5 km/h (g32)\nSat 14:00       6      6 cm   sunny            5°C  
-   6 km/h (g26)\n\nWeather at 1620 m. Snow depth and new snow are the weath
- er model's numbers\, not the resort's own snow report.\nNotes: Kandahar Wo
- rld Cup run.\nGenerated 2026-12-22 23:00 UTC from Open-Meteo.\n\nFull fore
- cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=garmisch
+SUMMARY:🤏 Garmisch-Partenkirchen 6/10 · 8 cm new snow · sunny · 5°C
+DESCRIPTION:Best 6/10 at 13:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nSat 13:00       6      8 cm   
+ sunny            5°C    5 km/h (g32)\nSat 14:00       6      6 cm   sunny
+             5°C    6 km/h (g26)\n\nWeather at 1620 m. Snow depth and new 
+ snow are the weather model's numbers\, not the resort's own snow report.\n
+ Notes: Kandahar World Cup run.\nGenerated 2026-12-23 03:00 UTC from Open-M
+ eteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#
+ spot=garmisch
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=garmisch
 LOCATION:Garmisch-Partenkirchen
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Garmisch-Partenkirchen 7.5/10 · 16 cm new snow · sunny 
- · 3°C
+DESCRIPTION:🤏 Garmisch-Partenkirchen 6/10 · 8 cm new snow · sunny · 5
+ °C
 TRIGGER;VALUE=DATE-TIME:20261226T050000Z
 END:VALARM
 END:VEVENT
