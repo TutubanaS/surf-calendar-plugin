@@ -9,19 +9,19 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-6812cf4d5482e14c@surf-windows
-DTSTAMP:20261223T030000Z
+DTSTAMP:20261223T050000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T110000Z
-SUMMARY:👍 Nazaré (Praia do Norte) 7.5/10 · 2.1m 12s NW · 3kn SE
+SUMMARY:👍 Nazaré (Praia do Norte) 7.5/10 · 2.1m 12s NW · 2kn ESE
 DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low. 4 wave models s
  ay 2.0 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 08:00     7.2   2.1m 12.3s  NW   2.9m           3kn (g4) ESE glass
- y\nTue 09:00     7.5   2.1m 12.4s  NW   2.9m           3kn (g4)  SE glassy
- \nTue 10:00     6.4   2.1m 12.8s  NW   2.9m           2kn (g7) SSE glassy\
+ nd\nTue 08:00     7.2   2.1m 12.3s  NW   2.9m           2kn (g8)   E glass
+ y\nTue 09:00     7.5   2.1m 12.4s  NW   2.9m           2kn (g7) ESE glassy
+ \nTue 10:00     6.4   2.1m 12.8s  NW   2.9m           2kn (g7) SSW glassy\
  n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-
  do-norte-canhao-nazare/\nNotes: The canyon makes the waves much bigger tha
  n the forecast height. Experts only when it is big.\nGenerated 2026-12-23 
- 03:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/s
+ 05:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/s
  urf-calendar-plugin/#spot=nazare-praia-do-norte
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=nazare-praia-do-
  norte
@@ -29,33 +29,7 @@ LOCATION:Nazaré (Praia do Norte)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Nazaré (Praia do Norte) 7.5/10 · 2.1m 12s NW · 3kn SE
-TRIGGER;VALUE=DATE-TIME:20261229T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-b7eb54c76227ff65@surf-windows
-DTSTAMP:20261223T030000Z
-DTSTART:20261229T150000Z
-DTEND:20261229T180000Z
-SUMMARY:👍 Nazaré (Praia do Norte) 7.5/10 · 2.1m 14s NW · 5kn NNE
-DESCRIPTION:Best 7.5/10 at 15:00. Forecast confidence: low. 4 wave models s
- ay 2.0 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 15:00     7.5   2.1m 13.7s  NW   3.0m           5kn (g8) NNE cross
- \nTue 16:00     7.5   2.1m 13.6s  NW   3.0m           5kn (g6) NNE glassy\
- nTue 17:00     6.3   2.1m 13.6s  NW   3.0m           5kn (g6)   N glassy\n
- \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-d
- o-norte-canhao-nazare/\nNotes: The canyon makes the waves much bigger than
-  the forecast height. Experts only when it is big.\nGenerated 2026-12-23 0
- 3:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/su
- rf-calendar-plugin/#spot=nazare-praia-do-norte
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=nazare-praia-do-
- norte
-LOCATION:Nazaré (Praia do Norte)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Nazaré (Praia do Norte) 7.5/10 · 2.1m 14s NW · 5kn NNE
+DESCRIPTION:👍 Nazaré (Praia do Norte) 7.5/10 · 2.1m 12s NW · 2kn ESE
 TRIGGER;VALUE=DATE-TIME:20261229T060000Z
 END:VALARM
 END:VEVENT

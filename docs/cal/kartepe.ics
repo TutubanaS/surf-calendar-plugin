@@ -7,27 +7,4 @@ X-WR-CALNAME:Ski: Kartepe
 X-WR-TIMEZONE:Europe/Istanbul
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:46e54b20f89ca7bb@surf-windows
-DTSTAMP:20261223T030000Z
-DTSTART:20261229T070000Z
-DTEND:20261229T090000Z
-SUMMARY:🤏 Kartepe 5/10 · 6 cm new snow · cloudy · -4°C
-DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 10:00       5      6 cm   
- cloudy          -4°C    3 km/h (g25)\nTue 11:00       5      5 cm   cloud
- y          -3°C    3 km/h (g25)\n\nWeather at 1600 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Low: rain is never far away.\nGenerated 2026-12-23 03:00 UTC from O
- pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
- gin/#spot=kartepe
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartepe
-LOCATION:Kartepe
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Kartepe 5/10 · 6 cm new snow · cloudy · -4°C
-TRIGGER;VALUE=DATE-TIME:20261229T030000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

@@ -7,4 +7,30 @@ X-WR-CALNAME:Surf: Terschelling (Midsland aan Zee)
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:4b7caed09f4ff74b@surf-windows
+DTSTAMP:20261223T050000Z
+DTSTART:20261224T080000Z
+DTEND:20261224T120000Z
+SUMMARY:🤏 Terschelling (Midsland aan Zee) 5/10 · 2.1m 7s WNW · 18kn WN
+ W
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium. 5 wave models 
+ say 1.7 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nThu 09:00       5   2.1m  7.1s WNW   1.7m          18kn (g23) WNW ons
+ hore\nThu 10:00       5   2.0m  7.1s WNW   1.7m          18kn (g22) WNW on
+ shore\nThu 11:00       5   2.0m  7.0s WNW   1.6m          17kn (g21)   W o
+ nshore\nThu 12:00       5   1.8m  7.0s WNW   1.6m          17kn (g22)   W 
+ cross\n\nCheck the webcam before you go: https://strandpaviljoendebranding
+ .nl/webcam/\nGenerated 2026-12-23 05:00 UTC from Open-Meteo.\n\nFull forec
+ ast: https://tutubanas.github.io/surf-calendar-plugin/#spot=terschelling
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=terschelling
+LOCATION:Terschelling (Midsland aan Zee)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Terschelling (Midsland aan Zee) 5/10 · 2.1m 7s WNW · 18k
+ n WNW
+TRIGGER;VALUE=DATE-TIME:20261224T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

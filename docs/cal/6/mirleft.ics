@@ -9,110 +9,108 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-d6e3c7f6b5637c12@surf-windows
-DTSTAMP:20261223T030000Z
+DTSTAMP:20261223T050000Z
 DTSTART:20261223T080000Z
 DTEND:20261223T120000Z
-SUMMARY:🔥 Mirleft 9/10 · 2.2m 9s NNW · 3kn SSE
-DESCRIPTION:Best 9/10 at 09:00. Forecast confidence: high. 4 wave models sa
- y 2.1 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nWed 08:00     7.9   2.3m  9.0s NNW   1.9m           3kn (g5) ESE glassy
- \nWed 09:00       9   2.2m  9.1s NNW   1.9m           3kn (g5) SSE glassy\
- nWed 10:00       8   2.2m  9.1s NNW   1.9m           4kn (g6) SSW glassy\n
- Wed 11:00     6.3   2.2m  9.0s NNW   1.9m           4kn (g6)  SW glassy\n\
- nGenerated 2026-12-23 03:00 UTC from Open-Meteo.\n\nFull forecast: https:/
- /tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
+SUMMARY:🔥 Mirleft 8/10 · 2.3m 9s NNW · 3kn S
+DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: high. 4 wave models sa
+ y 2.2 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nWed 08:00     7.9   2.3m  9.1s NNW   2.0m           3kn (g5) ESE glassy
+ \nWed 09:00       8   2.3m  9.1s NNW   2.0m           3kn (g5)   S glassy\
+ nWed 10:00       8   2.3m  9.1s NNW   1.9m           3kn (g6) SSW glassy\n
+ Wed 11:00     6.3   2.2m  9.0s NNW   1.9m           6kn (g6)  SW onshore\n
+ \nGenerated 2026-12-23 05:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
 LOCATION:Mirleft
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Mirleft 9/10 · 2.2m 9s NNW · 3kn SSE
+DESCRIPTION:🔥 Mirleft 8/10 · 2.3m 9s NNW · 3kn S
 TRIGGER;VALUE=DATE-TIME:20261223T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-04de3e66d72e5161@surf-windows
-DTSTAMP:20261223T030000Z
+DTSTAMP:20261223T050000Z
 DTSTART:20261223T150000Z
 DTEND:20261223T170000Z
-SUMMARY:👍 Mirleft 6.5/10 · 2.1m 9s NNW · 4kn WSW
+SUMMARY:👍 Mirleft 6.5/10 · 2.1m 9s NNW · 5kn WSW
 DESCRIPTION:Best 6.5/10 at 15:00. Forecast confidence: high. 4 wave models 
- say 1.9 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nWed 15:00     6.5   2.1m  8.8s NNW   1.8m           4kn (g5) WSW glas
- sy\nWed 16:00     6.5   2.1m  8.8s NNW   1.7m           4kn (g5) WSW glass
- y\n\nGenerated 2026-12-23 03:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ say 1.9 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nWed 15:00     6.5   2.1m  8.9s NNW   1.8m           5kn (g6) WSW onsh
+ ore\nWed 16:00     6.5   2.1m  8.8s NNW   1.8m           5kn (g6) WSW glas
+ sy\n\nGenerated 2026-12-23 05:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ tps://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
+LOCATION:Mirleft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Mirleft 6.5/10 · 2.1m 9s NNW · 5kn WSW
+TRIGGER;VALUE=DATE-TIME:20261223T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-46a780cc883f2a9c@surf-windows
+DTSTAMP:20261223T050000Z
+DTSTART:20261224T080000Z
+DTEND:20261224T130000Z
+SUMMARY:🔥 Mirleft 9.5/10 · 1.9m 16s NW · 3kn NNE
+DESCRIPTION:Best 9.5/10 at 11:00. Forecast confidence: high. 4 wave models 
+ say 1.6 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nThu 08:00     7.4   1.9m  9.7s NNW   1.7m           5kn (g7)   E offs
+ hore\nThu 09:00     8.1   1.9m  9.9s NNW   1.8m           4kn (g6)   E gla
+ ssy\nThu 10:00       8   1.9m 10.6s NNW   1.9m           3kn (g5)  NE glas
+ sy\nThu 11:00     9.5   1.9m 16.4s  NW   2.0m           3kn (g5) NNE glass
+ y\nThu 12:00     7.7   1.9m 21.5s NNW   2.1m           5kn (g6) NNW onshor
+ e\n\nGenerated 2026-12-23 05:00 UTC from Open-Meteo.\n\nFull forecast: htt
  ps://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
 LOCATION:Mirleft
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Mirleft 6.5/10 · 2.1m 9s NNW · 4kn WSW
-TRIGGER;VALUE=DATE-TIME:20261223T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-46a780cc883f2a9c@surf-windows
-DTSTAMP:20261223T030000Z
-DTSTART:20261224T080000Z
-DTEND:20261224T130000Z
-SUMMARY:🔥 Mirleft 9.5/10 · 1.9m 17s NNW · 5kn NNE
-DESCRIPTION:Best 9.5/10 at 11:00. Forecast confidence: high. 4 wave models 
- say 1.6 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nThu 08:00     7.4   1.9m 10.0s NNW   1.7m           4kn (g6)   E glas
- sy\nThu 09:00     8.1   1.9m 10.1s NNW   1.7m           4kn (g6)   E glass
- y\nThu 10:00       8   1.9m 10.2s NNW   1.7m           4kn (g6)  NE glassy
- \nThu 11:00     9.5   1.9m 16.9s NNW   1.8m           5kn (g6) NNE cross\n
- Thu 12:00     7.7   1.8m 17.6s NNW   1.8m           5kn (g6) NNW onshore\n
- \nGenerated 2026-12-23 03:00 UTC from Open-Meteo.\n\nFull forecast: https:
- //tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
-LOCATION:Mirleft
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Mirleft 9.5/10 · 1.9m 17s NNW · 5kn NNE
+DESCRIPTION:🔥 Mirleft 9.5/10 · 1.9m 16s NW · 3kn NNE
 TRIGGER;VALUE=DATE-TIME:20261224T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-aaafc4a35dafd767@surf-windows
-DTSTAMP:20261223T030000Z
-DTSTART:20261224T140000Z
+UID:from6-034ae38291c71a2e@surf-windows
+DTSTAMP:20261223T050000Z
+DTSTART:20261224T160000Z
 DTEND:20261224T180000Z
-SUMMARY:👍 Mirleft 7.9/10 · 1.9m 18s NW · 4kn NNW
-DESCRIPTION:Best 7.9/10 at 15:00. Forecast confidence: high. 4 wave models 
- say 1.6 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nThu 14:00     7.3   1.9m 18.8s NNW   2.1m           5kn (g6) NNW onsh
- ore\nThu 15:00     7.9   1.9m 18.2s  NW   2.3m           4kn (g6) NNW glas
- sy\nThu 16:00       7   1.9m 18.7s  NW   2.4m           4kn (g6)   N glass
- y\nThu 17:00     7.5   1.9m 19.8s  NW   2.5m           3kn (g5) NNE glassy
- \n\nGenerated 2026-12-23 03:00 UTC from Open-Meteo.\n\nFull forecast: http
- s://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
+SUMMARY:👍 Mirleft 7.5/10 · 2.0m 20s NW · 4kn NNE
+DESCRIPTION:Best 7.5/10 at 17:00. Forecast confidence: high. 4 wave models 
+ say 1.6 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nThu 16:00       7   2.0m 19.6s  NW   2.6m           4kn (g7)   N glas
+ sy\nThu 17:00     7.5   2.0m 19.7s  NW   2.7m           4kn (g7) NNE glass
+ y\n\nGenerated 2026-12-23 05:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
 LOCATION:Mirleft
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Mirleft 7.9/10 · 1.9m 18s NW · 4kn NNW
+DESCRIPTION:👍 Mirleft 7.5/10 · 2.0m 20s NW · 4kn NNE
 TRIGGER;VALUE=DATE-TIME:20261224T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-cb6ae854b432f4c5@surf-windows
-DTSTAMP:20261223T030000Z
+DTSTAMP:20261223T050000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T130000Z
 SUMMARY:🔥 Mirleft 9.5/10 · 1.9m 16s NW · 5kn NNE
 DESCRIPTION:Best 9.5/10 at 11:00. Forecast confidence: low. 4 wave models s
  ay 1.4 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nFri 08:00     8.7   2.0m 16.1s  NW   2.3m           4kn (g5) ESE glass
- y\nFri 09:00       8   1.9m 16.0s  NW   2.2m           3kn (g5) ENE glassy
- \nFri 10:00     8.7   1.9m 15.8s  NW   2.2m           4kn (g4) NNE glassy\
- nFri 11:00     9.5   1.9m 15.6s  NW   2.2m           5kn (g6) NNE glassy\n
- Fri 12:00     6.4   1.9m 15.5s  NW   2.1m           6kn (g8)   N onshore\n
- \nGenerated 2026-12-23 03:00 UTC from Open-Meteo.\n\nFull forecast: https:
- //tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
+ nd\nFri 08:00     6.7   2.0m 16.3s  NW   2.3m           4kn (g6)   E glass
+ y\nFri 09:00       8   2.0m 16.2s  NW   2.3m           4kn (g6) ENE glassy
+ \nFri 10:00     8.7   2.0m 16.0s  NW   2.2m           4kn (g6)  NE glassy\
+ nFri 11:00     9.5   1.9m 15.9s  NW   2.2m           5kn (g6) NNE cross\nF
+ ri 12:00     8.9   1.9m 15.6s  NW   2.1m           6kn (g8) NNE cross\n\nG
+ enerated 2026-12-23 05:00 UTC from Open-Meteo.\n\nFull forecast: https://t
+ utubanas.github.io/surf-calendar-plugin/#spot=mirleft
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
 LOCATION:Mirleft
 TRANSP:TRANSPARENT
@@ -123,155 +121,168 @@ TRIGGER;VALUE=DATE-TIME:20261225T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-76a2e4d85455f48a@surf-windows
-DTSTAMP:20261223T030000Z
-DTSTART:20261225T150000Z
+UID:from6-58ccc15196de76a8@surf-windows
+DTSTAMP:20261223T050000Z
+DTSTART:20261225T140000Z
 DTEND:20261225T180000Z
-SUMMARY:🔥 Mirleft 8/10 · 1.8m 15s NW · 10kn NNE
+SUMMARY:🔥 Mirleft 8/10 · 1.8m 15s NW · 11kn NNE
 DESCRIPTION:Best 8/10 at 17:00. Forecast confidence: low. 4 wave models say
   1.3 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nFri 15:00     6.4   1.8m 15.0s  NW   2.0m          11kn (g13)   N cross\
- nFri 16:00     6.1   1.8m 15.0s  NW   2.0m          11kn (g13)   N onshore
- \nFri 17:00       8   1.8m 14.9s  NW   2.0m          10kn (g13) NNE cross\
- n\nGenerated 2026-12-23 03:00 UTC from Open-Meteo.\n\nFull forecast: https
- ://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
+ \nFri 14:00     6.2   1.9m 15.2s  NW   2.1m          11kn (g13)   N cross\
+ nFri 15:00     6.4   1.8m 15.0s  NW   2.0m          12kn (g14) NNE cross\n
+ Fri 16:00     7.1   1.8m 14.9s  NW   2.0m          10kn (g13) NNE cross\nF
+ ri 17:00       8   1.8m 14.9s  NW   2.0m          11kn (g14) NNE cross\n\n
+ Generated 2026-12-23 05:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
 LOCATION:Mirleft
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Mirleft 8/10 · 1.8m 15s NW · 10kn NNE
+DESCRIPTION:🔥 Mirleft 8/10 · 1.8m 15s NW · 11kn NNE
 TRIGGER;VALUE=DATE-TIME:20261225T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-3831e6422a06685d@surf-windows
-DTSTAMP:20261223T030000Z
+DTSTAMP:20261223T050000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T180000Z
-SUMMARY:🔥 Mirleft 9/10 · 1.3m 13s NW · 3kn SW
-DESCRIPTION:Best 9/10 at 12:00. Forecast confidence: low. 4 wave models say
-  1.2 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSat 08:00     8.4   1.4m 13.6s  NW   1.5m           5kn (g7) SSE offshor
- e\nSat 09:00     7.2   1.4m 13.5s  NW   1.4m           4kn (g7)   S glassy
- \nSat 10:00     7.5   1.4m 13.4s  NW   1.4m           3kn (g6)   S glassy\
- nSat 11:00     8.3   1.3m 13.4s  NW   1.4m           3kn (g6) SSW glassy\n
- Sat 12:00       9   1.3m 13.4s  NW   1.4m           3kn (g5)  SW glassy\nS
- at 13:00     7.8   1.3m 13.3s  NW   1.4m           4kn (g6)  SW glassy\nSa
- t 14:00       7   1.3m 13.2s  NW   1.4m           4kn (g6) WSW glassy\nSat
-  15:00     6.7   1.3m 13.1s  NW   1.3m           4kn (g6) WSW glassy\nSat 
- 16:00     6.5   1.3m 12.9s  NW   1.3m           3kn (g4) WSW glassy\nSat 1
- 7:00     7.3   1.3m 12.8s  NW   1.3m           2kn (g3)   W glassy\n\nGene
- rated 2026-12-23 03:00 UTC from Open-Meteo.\n\nFull forecast: https://tutu
+SUMMARY:🔥 Mirleft 8.5/10 · 1.4m 13s NW · 3kn ESE
+DESCRIPTION:Best 8.5/10 at 10:00. Forecast confidence: low. 4 wave models s
+ ay 1.2 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSat 08:00     8.4   1.4m 13.6s  NW   1.4m           4kn (g6)  SE glass
+ y\nSat 09:00     8.2   1.4m 13.5s  NW   1.4m           4kn (g6)  SE glassy
+ \nSat 10:00     8.5   1.4m 13.4s  NW   1.4m           3kn (g5) ESE glassy\
+ nSat 11:00     8.3   1.3m 13.4s  NW   1.4m           4kn (g6) NNE glassy\n
+ Sat 12:00     8.5   1.3m 13.2s  NW   1.4m           4kn (g5) NNW glassy\nS
+ at 13:00     7.8   1.3m 13.2s  NW   1.4m           5kn (g4)  NW glassy\nSa
+ t 14:00       7   1.3m 13.1s  NW   1.3m           4kn (g4)  NW glassy\nSat
+  15:00     6.7   1.3m 13.0s  NW   1.3m           4kn (g4)  NW glassy\nSat 
+ 16:00     6.5   1.3m 12.9s  NW   1.3m           3kn (g4) WNW glassy\nSat 1
+ 7:00     7.3   1.3m 12.8s  NW   1.3m           3kn (g4)  NW glassy\n\nGene
+ rated 2026-12-23 05:00 UTC from Open-Meteo.\n\nFull forecast: https://tutu
  banas.github.io/surf-calendar-plugin/#spot=mirleft
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
 LOCATION:Mirleft
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Mirleft 9/10 · 1.3m 13s NW · 3kn SW
+DESCRIPTION:🔥 Mirleft 8.5/10 · 1.4m 13s NW · 3kn ESE
 TRIGGER;VALUE=DATE-TIME:20261226T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-a598a300a8cb40ee@surf-windows
-DTSTAMP:20261223T030000Z
+DTSTAMP:20261223T050000Z
 DTSTART:20261227T080000Z
-DTEND:20261227T180000Z
-SUMMARY:🔥 Mirleft 8.4/10 · 1.3m 12s NW · 3kn E
+DTEND:20261227T150000Z
+SUMMARY:🔥 Mirleft 8.4/10 · 1.3m 13s NW · 2kn E
 DESCRIPTION:Best 8.4/10 at 08:00. Forecast confidence: low. 4 wave models s
- ay 1.1 to 1.5 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nSun 08:00     8.4   1.3m 12.5s  NW   1.3m           3kn (g6)   E glass
- y\nSun 09:00     6.8   1.3m 12.5s  NW   1.3m           2kn (g6) ENE glassy
- \nSun 10:00     6.7   1.3m 12.4s  NW   1.3m           2kn (g6)  NE glassy\
- nSun 11:00     6.6   1.3m 12.4s  NW   1.3m           3kn (g6)   N glassy\n
- Sun 12:00       8   1.3m 12.4s  NW   1.4m           4kn (g6) NNW glassy\nS
- un 13:00       8   1.3m 12.4s  NW   1.4m           5kn (g6) NNW onshore\nS
- un 14:00     7.1   1.4m 12.5s  NW   1.4m           5kn (g7) NNW onshore\nS
- un 15:00     6.4   1.4m 12.5s  NW   1.4m           5kn (g7)  NW onshore\nS
- un 16:00     6.2   1.4m 12.6s  NW   1.4m           4kn (g4)  NW glassy\nSu
- n 17:00     6.6   1.4m 12.6s  NW   1.5m           4kn (g5) WNW glassy\n\nG
- enerated 2026-12-23 03:00 UTC from Open-Meteo.\n\nFull forecast: https://t
- utubanas.github.io/surf-calendar-plugin/#spot=mirleft
+ ay 1.1 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSun 08:00     8.4   1.3m 12.6s  NW   1.3m           2kn (g6)   E glass
+ y\nSun 09:00     7.8   1.3m 12.6s  NW   1.3m           3kn (g6) ENE glassy
+ \nSun 10:00     6.7   1.3m 12.6s  NW   1.3m           3kn (g5)  NE glassy\
+ nSun 11:00     6.6   1.3m 12.5s NNW   1.3m           4kn (g5)   N glassy\n
+ Sun 12:00       8   1.3m 12.5s NNW   1.4m           4kn (g5)   N glassy\nS
+ un 13:00       8   1.4m 12.5s NNW   1.4m           5kn (g6) NNW glassy\nSu
+ n 14:00     7.1   1.4m 12.5s NNW   1.4m           5kn (g7) NNW onshore\n\n
+ Generated 2026-12-23 05:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
 LOCATION:Mirleft
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Mirleft 8.4/10 · 1.3m 12s NW · 3kn E
+DESCRIPTION:🔥 Mirleft 8.4/10 · 1.3m 13s NW · 2kn E
 TRIGGER;VALUE=DATE-TIME:20261227T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-efb20b7f1ff92e13@surf-windows
-DTSTAMP:20261223T030000Z
-DTSTART:20261228T080000Z
-DTEND:20261228T110000Z
-SUMMARY:🔥 Mirleft 9.5/10 · 1.9m 15s NNW · 3kn S
-DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: low. 4 wave models s
- ay 1.6 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nMon 08:00     9.5   1.9m 15.2s NNW   2.2m           3kn (g5)   S glass
- y\nMon 09:00     9.2   1.9m 15.2s NNW   2.2m           4kn (g6) SSE glassy
- \nMon 10:00     7.7   1.9m 15.2s NNW   2.2m           6kn (g7) ENE cross\n
- \nGenerated 2026-12-23 03:00 UTC from Open-Meteo.\n\nFull forecast: https:
- //tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
-LOCATION:Mirleft
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Mirleft 9.5/10 · 1.9m 15s NNW · 3kn S
-TRIGGER;VALUE=DATE-TIME:20261228T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-702cb1bb66b91590@surf-windows
-DTSTAMP:20261223T030000Z
-DTSTART:20261228T130000Z
-DTEND:20261228T160000Z
-SUMMARY:👍 Mirleft 7/10 · 1.9m 15s NNW · 8kn NW
-DESCRIPTION:Best 7/10 at 13:00. Forecast confidence: low. 4 wave models say
-  1.7 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 13:00       7   1.9m 14.9s NNW   2.2m           8kn (g9)  NW onshore
- \nMon 14:00       7   2.0m 14.9s NNW   2.2m           8kn (g9)  NW onshore
- \nMon 15:00       6   2.0m 14.8s NNW   2.2m           7kn (g9)  NW onshore
- \n\nGenerated 2026-12-23 03:00 UTC from Open-Meteo.\n\nFull forecast: http
+UID:from6-9b17a35a2904a341@surf-windows
+DTSTAMP:20261223T050000Z
+DTSTART:20261227T160000Z
+DTEND:20261227T180000Z
+SUMMARY:👍 Mirleft 6.6/10 · 1.5m 13s NNW · 4kn NW
+DESCRIPTION:Best 6.6/10 at 17:00. Forecast confidence: low. 4 wave models s
+ ay 1.2 to 1.5 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSun 16:00     6.2   1.5m 12.6s NNW   1.5m           4kn (g6) NNW glass
+ y\nSun 17:00     6.6   1.5m 12.6s NNW   1.6m           4kn (g5)  NW glassy
+ \n\nGenerated 2026-12-23 05:00 UTC from Open-Meteo.\n\nFull forecast: http
  s://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
 LOCATION:Mirleft
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Mirleft 7/10 · 1.9m 15s NNW · 8kn NW
-TRIGGER;VALUE=DATE-TIME:20261228T060000Z
+DESCRIPTION:👍 Mirleft 6.6/10 · 1.5m 13s NNW · 4kn NW
+TRIGGER;VALUE=DATE-TIME:20261227T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-552af814686dac76@surf-windows
-DTSTAMP:20261223T030000Z
-DTSTART:20261229T080000Z
-DTEND:20261229T180000Z
-SUMMARY:🔥 Mirleft 9.5/10 · 1.9m 13s NNW · 3kn S
-DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: low. 4 wave models s
- ay 1.6 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 08:00     9.5   1.9m 13.4s NNW   2.0m           3kn (g8)   S glass
- y\nTue 09:00     8.9   1.9m 13.3s NNW   2.0m           3kn (g8) SSW glassy
- \nTue 10:00     8.1   1.8m 13.2s NNW   1.9m           2kn (g8)  SW glassy\
- nTue 11:00     7.2   1.8m 13.2s NNW   1.9m           4kn (g8) WSW glassy\n
- Tue 12:00     7.3   1.8m 13.1s NNW   1.9m           5kn (g7)   W onshore\n
- Tue 13:00     7.2   1.8m 12.9s NNW   1.8m           4kn (g7)   W glassy\nT
- ue 14:00     8.5   1.8m 12.6s NNW   1.8m           4kn (g7)   W glassy\nTu
- e 15:00     8.5   1.8m 12.4s NNW   1.8m           4kn (g7) WNW glassy\nTue
-  16:00     7.4   1.7m 12.2s NNW   1.8m           3kn (g7)  NW glassy\nTue 
- 17:00     6.8   1.7m 12.2s NNW   1.7m           4kn (g7) WNW glassy\n\nGen
- erated 2026-12-23 03:00 UTC from Open-Meteo.\n\nFull forecast: https://tut
- ubanas.github.io/surf-calendar-plugin/#spot=mirleft
+UID:from6-efb20b7f1ff92e13@surf-windows
+DTSTAMP:20261223T050000Z
+DTSTART:20261228T080000Z
+DTEND:20261228T100000Z
+SUMMARY:🔥 Mirleft 8.5/10 · 2.0m 16s NNW · 3kn SSE
+DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 4 wave models s
+ ay 1.7 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nMon 08:00     8.5   2.0m 15.7s NNW   2.3m           3kn (g5) SSE glass
+ y\nMon 09:00     6.2   2.0m 15.8s NNW   2.3m           4kn (g5) SSW glassy
+ \n\nGenerated 2026-12-23 05:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
 LOCATION:Mirleft
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Mirleft 9.5/10 · 1.9m 13s NNW · 3kn S
+DESCRIPTION:🔥 Mirleft 8.5/10 · 2.0m 16s NNW · 3kn SSE
+TRIGGER;VALUE=DATE-TIME:20261228T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-552af814686dac76@surf-windows
+DTSTAMP:20261223T050000Z
+DTSTART:20261229T080000Z
+DTEND:20261229T120000Z
+SUMMARY:🔥 Mirleft 9.5/10 · 1.9m 13s NNW · 4kn SSW
+DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: low. 4 wave models s
+ ay 1.9 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 08:00     9.5   1.9m 13.4s NNW   2.0m           4kn (g6) SSW glass
+ y\nTue 09:00     8.9   1.9m 13.3s NNW   2.0m           3kn (g7)  SW glassy
+ \nTue 10:00     7.6   1.8m 13.3s NNW   1.9m           2kn (g8) WSW glassy\
+ nTue 11:00     7.2   1.8m 13.2s NNW   1.9m           4kn (g7) WNW glassy\n
+ \nGenerated 2026-12-23 05:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
+LOCATION:Mirleft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Mirleft 9.5/10 · 1.9m 13s NNW · 4kn SSW
+TRIGGER;VALUE=DATE-TIME:20261229T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-fff9db912686b445@surf-windows
+DTSTAMP:20261223T050000Z
+DTSTART:20261229T140000Z
+DTEND:20261229T180000Z
+SUMMARY:👍 Mirleft 7.4/10 · 1.7m 13s NNW · 6kn NW
+DESCRIPTION:Best 7.4/10 at 16:00. Forecast confidence: low. 4 wave models s
+ ay 1.7 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 14:00     6.5   1.8m 12.9s NNW   1.8m           7kn (g7)  NW onsho
+ re\nTue 15:00     6.5   1.8m 12.8s NNW   1.8m           6kn (g7)  NW onsho
+ re\nTue 16:00     7.4   1.7m 12.7s NNW   1.8m           6kn (g7)  NW onsho
+ re\nTue 17:00     6.8   1.7m 12.6s NNW   1.7m           5kn (g7)  NW onsho
+ re\n\nGenerated 2026-12-23 05:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ tps://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mirleft
+LOCATION:Mirleft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Mirleft 7.4/10 · 1.7m 13s NNW · 6kn NW
 TRIGGER;VALUE=DATE-TIME:20261229T060000Z
 END:VALARM
 END:VEVENT
