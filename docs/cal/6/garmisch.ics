@@ -9,52 +9,53 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-ae017180ab847899@surf-windows
-DTSTAMP:20261223T090000Z
+DTSTAMP:20261223T120000Z
 DTSTART:20261225T120000Z
 DTEND:20261225T140000Z
-SUMMARY:👍 Garmisch-Partenkirchen 7/10 · 39 cm new snow · snowing · 1
- °C
-DESCRIPTION:Best 7/10 at 13:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nFri 13:00       7     39 cm
-    snowing          1°C   10 km/h (g62)\nFri 14:00       7     40 cm   sn
- owing          1°C   10 km/h (g63)\n\nWeather at 1620 m. Snow depth and n
- ew snow are the weather model's numbers\, not the resort's own snow report
- .\nNotes: Kandahar World Cup run.\nGenerated 2026-12-23 09:00 UTC from Ope
- n-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugi
- n/#spot=garmisch
+SUMMARY:👍 Garmisch-Partenkirchen 7.5/10 · 36 cm new snow · snowing · 
+ 1°C
+DESCRIPTION:Best 7.5/10 at 14:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nFri 13:00       7     34 
+ cm   snowing          1°C   11 km/h (g59)\nFri 14:00     7.5     36 cm   
+ snowing          1°C   11 km/h (g61)\n\nWeather at 1620 m. Snow depth and
+  new snow are the weather model's numbers\, not the resort's own snow repo
+ rt.\nNotes: Kandahar World Cup run.\nGenerated 2026-12-23 12:00 UTC from O
+ pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
+ gin/#spot=garmisch
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=garmisch
 LOCATION:Garmisch-Partenkirchen
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Garmisch-Partenkirchen 7/10 · 39 cm new snow · snowing 
- · 1°C
+DESCRIPTION:👍 Garmisch-Partenkirchen 7.5/10 · 36 cm new snow · snowing
+  · 1°C
 TRIGGER;VALUE=DATE-TIME:20261225T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-596ee4bc918bc0fe@surf-windows
-DTSTAMP:20261223T090000Z
+DTSTAMP:20261223T120000Z
 DTSTART:20261226T080000Z
-DTEND:20261226T120000Z
-SUMMARY:👍 Garmisch-Partenkirchen 7/10 · 14 cm new snow · sunny · 3°C
-DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nSat 09:00       7     14 cm
-    sunny            3°C    4 km/h (g33)\nSat 10:00       7     11 cm   su
- nny            4°C    4 km/h (g33)\nSat 11:00       6      9 cm   sunny  
-           4°C    5 km/h (g32)\nSat 12:00       6      7 cm   sunny       
-      5°C    4 km/h (g32)\n\nWeather at 1620 m. Snow depth and new snow ar
- e the weather model's numbers\, not the resort's own snow report.\nNotes: 
- Kandahar World Cup run.\nGenerated 2026-12-23 09:00 UTC from Open-Meteo.\n
- \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ga
- rmisch
+DTEND:20261226T140000Z
+SUMMARY:👍 Garmisch-Partenkirchen 7/10 · 13 cm new snow · sunny · 4°C
+DESCRIPTION:Best 7/10 at 11:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nSat 09:00     6.5     18 cm
+    partly sunny     2°C    1 km/h (g22)\nSat 10:00     6.5     16 cm   pa
+ rtly sunny     3°C    1 km/h (g25)\nSat 11:00       7     13 cm   sunny  
+           4°C    2 km/h (g29)\nSat 12:00       7     10 cm   sunny       
+      4°C    4 km/h (g32)\nSat 13:00       6      8 cm   sunny            
+ 4°C    5 km/h (g33)\nSat 14:00       6      6 cm   sunny            4°C 
+    6 km/h (g33)\n\nWeather at 1620 m. Snow depth and new snow are the weat
+ her model's numbers\, not the resort's own snow report.\nNotes: Kandahar W
+ orld Cup run.\nGenerated 2026-12-23 12:00 UTC from Open-Meteo.\n\nFull for
+ ecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=garmisch
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=garmisch
 LOCATION:Garmisch-Partenkirchen
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Garmisch-Partenkirchen 7/10 · 14 cm new snow · sunny · 
- 3°C
+DESCRIPTION:👍 Garmisch-Partenkirchen 7/10 · 13 cm new snow · sunny · 
+ 4°C
 TRIGGER;VALUE=DATE-TIME:20261226T050000Z
 END:VALARM
 END:VEVENT
