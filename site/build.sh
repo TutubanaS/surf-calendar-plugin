@@ -10,6 +10,11 @@ cp -R site/index.html site/home.css site/home.js site/art site/img dist/
 grep -q '<p><a href="privacy.html">Privacy</a>' dist/forecast.html
 sed 's|<p><a href="privacy.html">Privacy</a>|<p><a href="./">Home</a> · <a href="privacy.html">Privacy</a>|' dist/forecast.html > dist/forecast.tmp
 mv dist/forecast.tmp dist/forecast.html
+# the forecast itself, most of what a visit weighs, comes straight from GitHub Pages: Netlify's free plan counts every
+# gigabyte it hands on and closes the site when they are used up
+grep -q '<script src="data.js"></script>' dist/forecast.html && grep -q '<script src="ski.js"></script>' dist/forecast.html
+sed -E 's|<script src="(data\|ski)\.js"></script>|<script src="https://tutubanas.github.io/surf-calendar-plugin/\1.js"></script>|' dist/forecast.html > dist/forecast.tmp
+mv dist/forecast.tmp dist/forecast.html
 # a browser keeps what it has: the page asks for its own files under a name that changes with them, so that a new page
 # never comes with an old style or script
 v=$(cat site/home.css site/home.js site/art/*.js site/art/*.gz site/img/* | cksum | cut -d' ' -f1)
