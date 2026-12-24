@@ -197,6 +197,8 @@ private struct SurfFile: Decodable {
         /// The tide the spot works at and the way the water has to run, when it says.
         let tide_pref: String?
         let tide_flow: String?
+        /// What the wrong tide costs on this coast, where that is not the table's.
+        let tide_out: Double?
         /// What gets in by period and direction over the sea floor, in hundredths: a row `r` for each period `t`.
         let rts: Reach?
         let sure: Int?
@@ -291,6 +293,8 @@ private struct SurfFile: Decodable {
                                 tide: tide, rising: rising, sea: spot.sst?[i] ?? nil,
                                 tideLevel: level, tideRising: level == nil ? nil : flow == UInt8(ascii: "r"))
             }
+            var own = rules?.rules
+            if let out = spot.tide_out { own?.tide?.outside = out }
             let info = SurfInfo(facing: coast.facing, swellFrom: coast.swellFrom, good: coast.good, blocked: coast.blocked,
                                 reachTable: coast.reachTable, profile: coast.profile, exposure: coast.exposure,
                                 tidal: coast.tidal, hasBand: coast.hasBand, hours: surfHours,
@@ -298,7 +302,7 @@ private struct SurfFile: Decodable {
                                 tidePref: spot.tide_pref, tideFlow: spot.tide_flow,
                                 reachByPeriod: spot.rts.flatMap { ReachTables(periods: $0.t, rows: $0.r) }, sureDays: spot.sure,
                                 buoy: spot.buoy.map { Buoy(kilometres: $0.km, height: $0.h, period: $0.t, time: Date(timeIntervalSince1970: $0.at)) },
-                                rules: rules?.rules)
+                                rules: own)
             let country = spot.country ?? ""
             return Place(world: .surf, id: spot.id, name: spot.name, country: country,
                          countryName: countries[country] ?? country, region: spot.region ?? "", clock: clock,

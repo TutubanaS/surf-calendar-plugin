@@ -184,7 +184,7 @@ enum DaySummary {
             case "mid-high": words = tr("\(state); best from mid to high")
             default: words = tr("\(state); best at high tide")
             }
-            return DayLine(away >= table.fade ? .bad : .fair, words)
+            return DayLine(away >= table.fade && table.outside <= -1 ? .bad : .fair, words)
         }
         let flow = up > down ? "rising" : down > up ? "falling" : ""
         if let wanted = info.tideFlow, wanted != flow {

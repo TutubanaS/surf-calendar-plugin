@@ -766,6 +766,10 @@ struct TideAndThunder {
         #expect(spot.hours[0].tideLevel == 0 && spot.hours[0].tideRising == true)
         #expect(spot.hours[2].tideLevel == 0.3 && spot.hours[2].tideRising == false)
         #expect(spot.hours[11].tideLevel == nil && spot.hours[11].tideRising == nil)      // "-": the tide plays no part
+        // a coast where the wrong tide costs less than the table says (`tide_out`)
+        let mild = Synthetic.surf.replacingOccurrences(of: "\"tide_pref\":\"mid\",", with: "\"tide_pref\":\"mid\",\"tide_out\":-0.5,")
+        let own = try Payload.decode(.surf, script: Data(mild.utf8))
+        #expect(own.byID["mid"]?.surf?.rules?.tide?.outside == -0.5 && own.byID["lowmid"]?.surf?.rules?.tide?.outside == -1.5)
         let plain = try #require(surf.byID["plain"]?.surf)
         #expect(plain.tidePref == nil && plain.tideBand == nil)
         let peak = try #require(ski.byID["peak"]?.ski)
