@@ -104,7 +104,8 @@ PROFILES = {
 TIDE = {
     "bands": {"low": [0.0, 0.35], "low-mid": [0.0, 0.6], "mid": [0.3, 0.7], "mid-high": [0.4, 1.0], "high": [0.65, 1.0]},
     "inside": 0.5,       # points for an hour at the spot's tide; none when the water runs the other way
-    "outside": -1.5,     # points for an hour `fade` or more past the band's edge; nearer to it, that share of them
+    "outside": -1.5,     # points for an hour `fade` or more past the band's edge; nearer to it, that share of them.
+                         # A coast can have its own ("tide_out" in config.json)
     "fade": 0.35,
     "min_range": 0.5,    # metres between low and high water under which the tide plays no part (Mediterranean, Black Sea)
 }
@@ -422,6 +423,14 @@ def load_config(root: Path = ROOT) -> dict:
         country, region = spot.get("country", ""), f'{spot.get("country", "")}/{spot.get("region", "")}'
         if sure.get(region, sure.get(country)):
             spot.setdefault("sure_days", sure.get(region, sure.get(country)))
+    # What the wrong tide costs on a coast where that is not TIDE["outside"] ("tide_out", by country or "CC/Region"). On the
+    # Dutch sandbanks it is a preference and no more: on 24 December 2026 at least seven people were surfing Scheveningen
+    # at dead low water in an hour that had lost a point and a half for it.
+    out = cfg.get("tide_out", {})
+    for spot in cfg["spots"]:
+        country, region = spot.get("country", ""), f'{spot.get("country", "")}/{spot.get("region", "")}'
+        if out.get(region, out.get(country)) is not None:
+            spot.setdefault("tide_out", out.get(region, out.get(country)))
     # the same for the mountains ("ski_bias"): a small range is not the Alps
     bias, why = cfg.get("ski_bias", {}), cfg.get("ski_bias_why", {})
     # Where the official avalanche bulletin of a resort's mountains is ("avalanche", by country or "CC/Region" like
@@ -868,7 +877,7 @@ def tide_points(hr: Hour, spot: dict) -> float:
     level, rising = state
     away = max(band[0] - level, level - band[1])        # how far outside the band, as a share of the tide
     if away > 0:
-        return round(TIDE["outside"] * min(1.0, away / TIDE["fade"]), 1)
+        return round(spot.get("tide_out", TIDE["outside"]) * min(1.0, away / TIDE["fade"]), 1)
     flow = spot.get("tide_flow")
     return 0.0 if flow in ("rising", "falling") and rising != (flow == "rising") else TIDE["inside"]
 
@@ -1190,6 +1199,7 @@ def to_data(cfg: dict, spot_hours: dict[str, tuple[dict, list[Hour]]],
             "cam": spot.get("cam"),                          # a player that may be shown inside the page
             "tide_pref": spot.get("tide") if spot.get("tide") in TIDE["bands"] else None,    # the tide it works at, if it says
             "tide_flow": spot.get("tide_flow") if spot.get("tide") in TIDE["bands"] else None,
+            "tide_out": spot.get("tide_out") if spot.get("tide") in TIDE["bands"] else None,         # what the wrong one costs here, where that is not the table's
             "buoy": {k: v for k, v in (buoys or {}).get(sid, {}).items() if v is not None} or None,     # the last measurement near it
             "sure": spot.get("sure_days"),                   # days ahead this coast's forecast is worth planning by, where that is said
             "at": int(now.timestamp()),                      # the run that fetched this; the next run starts with the oldest

@@ -45,7 +45,8 @@ def page_spot(spot: dict) -> dict:
          "exposure": spot.get("exposure", 1), "bias": spot.get("bias", 0), "rt": sw.coast_table(spot),
          "rts": sw.reach_for_page(spot),
          "tide_pref": spot.get("tide") if spot.get("tide") in sw.TIDE["bands"] else None,
-         "tide_flow": spot.get("tide_flow") if spot.get("tide") in sw.TIDE["bands"] else None}
+         "tide_flow": spot.get("tide_flow") if spot.get("tide") in sw.TIDE["bands"] else None,
+         "tide_out": spot.get("tide_out") if spot.get("tide") in sw.TIDE["bands"] else None}
     return {k: v for k, v in d.items() if v is not None}
 
 

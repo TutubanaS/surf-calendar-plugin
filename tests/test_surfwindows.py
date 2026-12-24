@@ -386,7 +386,7 @@ def test_merge_uses_median_of_models():
 
 # --------------------------------------------------------------------------- the tide and the sky
 
-BEACH = {k: v for k, v in SCHEV.items() if k not in ("tide", "tide_flow")}      # Scheveningen without a tide of its own:
+BEACH = {k: v for k, v in SCHEV.items() if k not in ("tide", "tide_flow", "tide_out")}      # Scheveningen without a tide of its own:
                                                                                 # these tests give it the one they are about
 
 
@@ -454,6 +454,20 @@ def test_the_tide_counts_at_a_spot_that_says_which_one_it_likes():
     home = dict(likes_low, bias=1.0)
     assert sw.score_hour(at_tide(None, None, None, h=0.6), likes_low) == 4.5
     assert sw.score_hour(at_tide(0.0, h=0.6), home) == sw.HOME_UP_TO and sw.score_hour(at_tide(1.0, h=0.6), home) == 4.0
+
+
+def test_the_wrong_tide_costs_little_on_the_dutch_sandbanks():
+    # Scheveningen, 24 December 2026 at 11:00, dead low water: 1.64 m at the beach, 6.7 s from the west-north-west, 15 knots
+    # onshore. The full points for the tide made it a 1.5 (2.5 with home water) while at least seven people were surfing.
+    # (No day to send anybody to, either: it stays under a window.)
+    hour = hr(1.8, 6.7, 279, 15.1, 267)
+    hour.surf_h, hour.tide_level, hour.tide_rising, hour.tide_range = 1.64, 0.0, True, 1.7
+    assert SCHEV["tide"] == "mid-high" and SCHEV["tide_out"] == -0.5
+    home = dict(SCHEV, bias=HOME["scheveningen"])
+    assert sw.score_hour(hour, home) == 3.5 < CFG["min_score"]
+    assert sw.score_hour(hour, {k: v for k, v in home.items() if k != "tide_out"}) == 2.5
+    # a coast that says nothing keeps the table's, and every Dutch spot has the smaller one
+    assert "tide_out" not in SPOTS["ribeira-dilhas"] and all(s["tide_out"] == -0.5 for s in SPOTS.values() if s["country"] == "NL")
 
 
 def test_a_thunderstorm_is_never_recommended():
