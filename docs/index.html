@@ -419,9 +419,10 @@ background:var(--foam);border-radius:1px;pointer-events:none}
 /* "See more", or a click on the photograph, and what there is to know about the place comes where the photograph is: that goes
    dark and runs out into the page's colour, the name moves up, and the banner grows by what the words need (openBan) */
 .ban{cursor:pointer} .babout{cursor:auto}
-.bmore{display:inline-flex;align-items:center;gap:.3rem;margin-left:.6rem;padding:.28rem .55rem .3rem .75rem;border:1px solid rgba(255,255,255,.6);border-radius:999px;background:rgba(14,30,38,.35);color:#fff;font:inherit;font-size:.8125rem;font-weight:700;line-height:1;white-space:nowrap;vertical-align:.08em;cursor:pointer;text-shadow:none;transition:background-color .15s ease}
-.bmore:hover{background:rgba(255,255,255,.25)}
-.bmore svg{width:.85rem;height:.85rem;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s ease}
+.bmore{position:relative;display:inline-flex;align-items:center;gap:.2rem;margin-left:.55rem;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:.92em;font-weight:500;line-height:inherit;white-space:nowrap;opacity:.8;cursor:pointer;text-shadow:inherit;transition:opacity .15s ease}
+.bmore::after{content:"";position:absolute;inset:-.8rem -.7rem}          /* a finger needs more room than the words take */
+.bmore:hover{opacity:1}
+.bmore svg{width:.8em;height:.8em;margin-top:.1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s ease}
 .ban.open .bmore svg{transform:rotate(180deg)}
 .ban.open .bdark{opacity:1}
 .ban.open .btext{top:1.75rem;bottom:auto}
@@ -897,7 +898,7 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
  .bfav .blab{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  .btext{bottom:2.9rem} .btext h2{font-size:1.9375rem} .btext p{margin-top:.45rem;font-size:.875rem}
  .bhook,.bcred{display:none}
- .ban.open .btext{top:4.6rem} .bmore{padding:.42rem .6rem .44rem .8rem}
+ .ban.open .btext{top:4.6rem}
  .bwave svg{width:165rem}
  .has-ban .spotbar{height:0}
  .has-ban .sb{transition:transform .25s cubic-bezier(.3,.7,.2,1),visibility .25s}
