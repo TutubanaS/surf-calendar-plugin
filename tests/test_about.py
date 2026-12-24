@@ -9,7 +9,7 @@ import about  # noqa: E402
 
 
 def test_every_file_keeps_the_rules():
-    known = {s["id"] for s in about.spots()}
+    known = {s["id"] for s in about.places()}
     for path in sorted(about.ABOUT.glob("*.json")):
         assert path.stem in known, path.name
         assert about.problems(path.stem, json.loads(path.read_text(encoding="utf-8")), path.with_suffix(".webp")) == []

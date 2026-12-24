@@ -397,13 +397,15 @@ background:var(--foam);border-radius:1px;pointer-events:none}
 /* ---- a spot with a photograph opens with it, as wide as the column: the name lies over the lower left, and paper waves in
    the page's own colour cut its foot. The banner is one element that stays while the page around it is redrawn (renderBan) */
 .detail{position:relative;--h:24.4rem}
-.detail.has-ban{background:linear-gradient(var(--sea) var(--h),var(--deep))}       /* the waves run out into exactly this colour */
+.detail.has-ban{background:linear-gradient(var(--sea) var(--bh,var(--h)),var(--deep))}       /* the waves run out into exactly this colour */
 .ban{position:absolute;left:0;right:0;top:0;height:var(--h);overflow:hidden;visibility:hidden;color:#fff}
 .has-ban .ban{position:relative;visibility:visible}
 .bpic{position:absolute;inset:0;animation:show .4s ease}          /* its colour holds the place until the photograph has come */
 .bpic img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
 .bpic.in img{opacity:1}
-.bshade{position:absolute;inset:0;background:linear-gradient(rgba(14,30,38,.18),rgba(14,30,38,0) 35%,rgba(14,30,38,.72) 92%)}
+.bpics,.bshade,.bdark{position:absolute;left:0;right:0;top:0;height:var(--h)}      /* the photograph keeps its place and size when the banner opens */
+.bshade{background:linear-gradient(rgba(14,30,38,.18),rgba(14,30,38,0) 35%,rgba(14,30,38,.72) 92%)}
+.bdark{height:calc(var(--h) + 3px);background:linear-gradient(rgba(20,42,52,.76),var(--sea) 90%);opacity:0;transition:opacity .4s ease}
 .bin{position:relative;height:100%;max-width:58rem;box-sizing:border-box;margin:0 auto;padding:0 1.25rem}
 .btext{position:absolute;left:1.25rem;width:fit-content;max-width:calc(100% - 2.5rem);bottom:3.9rem;transition:opacity .18s ease}
 .btext::before{content:"";position:absolute;z-index:-1;inset:-3.5rem -4rem -9rem -30rem;background:rgba(14,30,38,.42);filter:blur(3rem)}      /* the words carry their own soft shade, so they read on a white sky too */
@@ -414,6 +416,19 @@ background:var(--foam);border-radius:1px;pointer-events:none}
 .ban.swap .btext,.ban.swap .bcred{opacity:0}
 .bcred{position:absolute;right:1.25rem;bottom:2.6rem;max-width:60%;font-size:.6875rem;font-weight:500;line-height:1.2;color:rgba(255,255,255,.92);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 .4rem rgba(14,30,38,.7);transition:opacity .18s ease}
 .bcred:hover{text-decoration:underline}
+/* "See more", or a click on the photograph, and what there is to know about the place comes where the photograph is: that goes
+   dark and runs out into the page's colour, the name moves up, and the banner grows by what the words need (openBan) */
+.ban{cursor:pointer} .babout{cursor:auto}
+.bmore{display:inline-flex;align-items:center;gap:.3rem;margin-left:.6rem;padding:.28rem .55rem .3rem .75rem;border:1px solid rgba(255,255,255,.6);border-radius:999px;background:rgba(14,30,38,.35);color:#fff;font:inherit;font-size:.8125rem;font-weight:700;line-height:1;white-space:nowrap;vertical-align:.08em;cursor:pointer;text-shadow:none;transition:background-color .15s ease}
+.bmore:hover{background:rgba(255,255,255,.25)}
+.bmore svg{width:.85rem;height:.85rem;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s ease}
+.ban.open .bmore svg{transform:rotate(180deg)}
+.ban.open .bdark{opacity:1}
+.ban.open .btext{top:1.75rem;bottom:auto}
+.ban.open .bcred{opacity:0;visibility:hidden}
+.babout{position:absolute;left:1.25rem;right:1.25rem;top:0;visibility:hidden;opacity:0;transition:opacity .2s ease,visibility .2s}
+.ban.open .babout{visibility:visible;opacity:1;transition:opacity .35s ease .15s}
+.babout .about{margin:0} .babout .about h3{display:none}
 .bact{position:absolute;z-index:1;top:1.6rem;right:1.25rem;display:flex;gap:.5rem}
 .bbtn{display:inline-flex;align-items:center;gap:.45rem;box-sizing:border-box;overflow:hidden;white-space:nowrap;border:0;border-radius:999px;background:rgba(246,243,234,.95);color:#18343F;padding:.6rem 1rem;font-size:.875rem;font-weight:700;line-height:1;cursor:pointer;transition:background-color .15s ease}
 .bbtn:hover{background:#fff}
@@ -423,6 +438,7 @@ background:var(--foam);border-radius:1px;pointer-events:none}
 .ban :focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:999px;box-shadow:0 0 0 7px #18343F}     /* light and dark, so one of them shows on any photograph */
 /* two sheets of paper that drift past each other: each goes on by exactly one of its waves (252 and 290 of 4000) and starts again
    unseen, and rises and falls by a pixel or two. They are layers of their own, so nothing is drawn again while they move. */
+.bfoot{position:absolute;left:0;right:0;bottom:0;height:0}
 .bwave{position:absolute;left:0;right:0;bottom:-1px;height:2.5rem;pointer-events:none}
 .bwave svg{position:absolute;left:0;bottom:0;width:250rem;height:100%;display:block;overflow:visible}
 .bwave path{filter:drop-shadow(0 1px 2px rgba(14,34,42,.3))}
@@ -791,7 +807,7 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
  .list{flex:1 1 0;overflow-y:auto;min-height:5rem}
  .sea{margin-top:0}
  .wrap,.bin{padding:0 2.5rem}
- .btext{left:2.5rem;max-width:calc(100% - 5rem)} .bcred,.bact{right:2.5rem}
+ .btext{left:2.5rem;max-width:calc(100% - 5rem)} .babout{left:2.5rem;right:2.5rem} .bcred,.bact{right:2.5rem}
  .detail{min-height:100vh}
  /* the plots start where the map, the Table/Charts switch and the table start; the axis numbers hang in the page margin */
  .cdays,.cplot,.aclip{margin-left:0} .cp .hd{margin-left:0}
@@ -881,6 +897,7 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
  .bfav .blab{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  .btext{bottom:2.9rem} .btext h2{font-size:1.9375rem} .btext p{margin-top:.45rem;font-size:.875rem}
  .bhook,.bcred{display:none}
+ .ban.open .btext{top:4.6rem} .bmore{padding:.42rem .6rem .44rem .8rem}
  .bwave svg{width:165rem}
  .has-ban .spotbar{height:0}
  .has-ban .sb{transition:transform .25s cubic-bezier(.3,.7,.2,1),visibility .25s}
@@ -2355,11 +2372,11 @@ const paperWave = (y, long, from) => {      // one sheet: a crest every `long` p
   for (let x = -from, up = -1; x < 4000; x += long / 2, up = -up) d += `c${(long * .182).toFixed(1)} 0 ${(long * .318).toFixed(1)} ${12 * up} ${long / 2} ${12 * up}`;
   return d + 'V60Z';
 };
-banEl.innerHTML = '<div class="bpics"></div><div class="bshade"></div><div class="bin">'
+banEl.innerHTML = '<div class="bpics"></div><div class="bshade"></div><div class="bdark"></div><div class="bin">'
   + `<div class="bact"><button type="button" class="bbtn bback" data-home="1">${BACK}</button><button type="button" class="bbtn bfav">${STAR}<span class="blab"></span></button>`
   + '<button type="button" class="bbtn bsub" data-sub="1" aria-haspopup="dialog">Subscribe to calendar</button></div>'
-  + '<div class="btext"><h2></h2><p><span class="bwhere"></span><span class="bhook"></span></p></div><a class="bcred" target="_blank" rel="noopener"></a></div>'
-  + `<div class="bwave" aria-hidden="true">${[[24, 252, 60, '#3B7278'], [36, 290, 200, 'var(--sea)']].map(([y, long, from, ink]) => `<svg viewBox="0 0 4000 40" preserveAspectRatio="none"><path d="${paperWave(y, long, from)}" fill="${ink}"/></svg>`).join('')}</div>`;
+  + '<div class="btext"><h2></h2><p><span class="bwhere"></span><span class="bhook"></span><button type="button" class="bmore" aria-expanded="false" aria-controls="babout"><span>See more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></p></div><a class="bcred" target="_blank" rel="noopener"></a><div class="babout" id="babout"></div></div>'
+  + `<div class="bfoot"><div class="bwave" aria-hidden="true">${[[24, 252, 60, '#3B7278'], [36, 290, 200, 'var(--sea)']].map(([y, long, from, ink]) => `<svg viewBox="0 0 4000 40" preserveAspectRatio="none"><path d="${paperWave(y, long, from)}" fill="${ink}"/></svg>`).join('')}</div></div>`;
 const banOn = () => el('detail').classList.contains('has-ban');
 let banKey = null;
 function renderBan(s) {
@@ -2367,7 +2384,7 @@ function renderBan(s) {
   if (banEl.parentNode !== root) root.prepend(banEl);
   const still = !banOn() || at.contains('nav') || at.contains('switching') || at.contains('notrans');      // nothing to change over from
   root.classList.toggle('has-ban', !!p);
-  if (!p) { banKey = null; return; }
+  if (!p) { banKey = null; openBan(false, true); return; }
   const b = get('.bfav'), wide = b.offsetWidth;
   b.dataset.fav = s.id;
   b.setAttribute('aria-pressed', fav);
@@ -2379,6 +2396,7 @@ function renderBan(s) {
   if (!narrow.matches || atSpot) { if (!pic || pic.dataset.id !== s.id) banPic(s, p, still); }
   if (banKey === s.id) return;
   banKey = s.id;
+  openBan(false, true);                     // the next place opens with its photograph; easeBan takes the page along
   const say = () => {
     const n = nameOf(s), hook = aboutOf(s).hook, c = get('.bcred');
     get('h2').textContent = n.big;
@@ -2387,6 +2405,7 @@ function renderBan(s) {
     c.href = p.src;
     c.textContent = `Photo ${p.by}, ${p.lic}`;
     fitBan();
+    sizeBan();
     banEl.classList.remove('swap');
   };
   clearTimeout(renderBan.t);
@@ -2410,6 +2429,38 @@ function banPic(s, p, still) {      // the new photograph comes over the old one
   img.decode().then(show, () => { if (img.naturalWidth) show(); });      // one that does not come leaves its colour
   setTimeout(() => { while (d.parentNode === box && box.firstChild !== d) box.firstChild.remove(); }, 900);
 }
+const banIsOpen = () => banEl.classList.contains('open');
+function sizeBan() {                // open, the banner is as high as its words
+  const root = el('detail'), box = banEl.querySelector('.babout'), t = banEl.querySelector('.btext');
+  if (!banIsOpen()) { banEl.style.height = ''; root.style.removeProperty('--bh'); return; }
+  box.style.top = t.offsetTop + t.offsetHeight + 26 + 'px';
+  const h = Math.max(box.offsetTop + box.offsetHeight + 68, banEl.querySelector('.bpics').offsetHeight);
+  banEl.style.height = h + 'px';
+  root.style.setProperty('--bh', h + 'px');
+}
+function slideBan(h0) {             // from the height it had to the one it has, with the page under it
+  const d = banEl.offsetHeight - h0, wrap = document.querySelector('#detail > .wrap'), how = {duration: 450, easing: 'cubic-bezier(.3,.7,.2,1)'};
+  if (Math.abs(d) < 1 || calmly() || !wrap) return checkStuck();
+  if (d > 0) banEl.animate([{clipPath: `inset(0 0 ${d}px 0)`}, {clipPath: 'inset(0)'}], how);
+  banEl.querySelector('.bfoot').animate([{transform: `translateY(${-d}px)`}, {transform: 'none'}], how);
+  wrap.animate([{transform: `translateY(${-d}px)`}, {transform: 'none'}], how).onfinish = () => { checkStuck(); checkMini(); };
+}
+function openBan(on, atOnce) {
+  if (on === banIsOpen()) return;
+  const h0 = banEl.offsetHeight, t = banEl.querySelector('.btext'), y0 = t.getBoundingClientRect().top - banEl.getBoundingClientRect().top, more = banEl.querySelector('.bmore');
+  banEl.classList.toggle('open', on);
+  more.setAttribute('aria-expanded', on);
+  more.firstChild.textContent = on ? 'See less' : 'See more';
+  sizeBan();
+  if (atOnce) return;
+  const y = t.getBoundingClientRect().top - banEl.getBoundingClientRect().top;
+  if (!calmly()) t.animate([{transform: `translateY(${y0 - y}px)`}, {transform: 'none'}], {duration: 450, easing: 'cubic-bezier(.3,.7,.2,1)'});
+  slideBan(h0);
+  if (banEl.getBoundingClientRect().top < 0) window.scrollTo({top: 0, behavior: calmly() ? 'auto' : 'smooth'});
+}
+banEl.addEventListener('click', e => {        // the button, the name or the photograph itself; never what is read or another button
+  if (e.target.closest('.bmore') || !e.target.closest('button, a, .about')) openBan(!banIsOpen());
+});
 function fitBan() {                 // a long name gets smaller letters, and a very long one a second line
   const h = banEl.querySelector('h2');
   h.className = '';
@@ -2423,7 +2474,7 @@ function fitBan() {                 // a long name gets smaller letters, and a v
 function placeNow() {
   const seen = ['.scene', '.cam', '.whead', '.viewbar'].map(c => [c, document.querySelector('#detail ' + c)]).filter(x => x[1]).map(([c, e]) => [c, e.getBoundingClientRect().top]);
   const [at, y] = seen.filter(x => x[1] < window.innerHeight / 2).pop() || seen[0] || [];
-  return {at, y, ban: banOn()};
+  return {at, y, ban: banOn(), open: banOn() && banIsOpen() ? banEl.offsetHeight : 0};
 }
 // from a place with a photograph to one without, or the other way: at the top the page slides to its new height with the banner
 // on it; further down nothing moves at all, however long the parts above are at the new place
@@ -2432,13 +2483,14 @@ function easeBan(was) {
   if (!now || on.contains('nav') || on.contains('switching')) return;
   const d = was.y - now.getBoundingClientRect().top;
   if (was.at !== '.scene' || was.y < 0) return window.scrollBy(0, -d);
+  if (was.open && banOn()) return slideBan(was.open);          // the banner was open at the last place
   if (Math.abs(d) < 1 || was.ban === banOn() || calmly()) return;
   const how = {duration: 450, easing: 'cubic-bezier(.3,.7,.2,1)'}, off = `translateY(${banOn() ? d : -d}px)`;
   banEl.animate(banOn() ? [{transform: off, opacity: 0}, {opacity: 1, offset: .4}, {transform: 'none'}]
     : [{visibility: 'visible', transform: 'none', opacity: 1}, {visibility: 'visible', opacity: 0, offset: .4}, {visibility: 'visible', transform: off, opacity: 0}], how);
   wrap.animate([{transform: `translateY(${d}px)`}, {transform: 'none'}], how).onfinish = () => { checkStuck(); checkMini(); };
 }
-window.addEventListener('resize', fitBan);
+window.addEventListener('resize', () => { fitBan(); sizeBan(); });
 if (document.fonts) document.fonts.ready.then(fitBan);
 
 const aboutEl = document.createElement('section');
@@ -2473,7 +2525,7 @@ function yearHTML(s, a) {            // the best months, the busy ones, and the 
     + `<p class="acap">Days a month with good hours${warm ? ', water in °C' : ''}, 2023 to 2025.</p>`;
   return html && `<div class="ayear">${html}</div>`;
 }
-function renderAbout(s) {            // under the camera; it stays as it is until another place is opened
+function renderAbout(s) {            // in the banner, or under the camera where there is no photograph; it stays as it is until another place is opened
   const a = aboutOf(s), p = a.photo, open = !narrow.matches || atSpot;
   const kept = factsKept[s.id], has = a.busy && location.protocol !== 'file:' && !(kept && !kept.length && !kept.then);     // a place with busy months has a file of facts
   if (aboutKey !== s.id || !aboutEl.firstChild) {
@@ -2496,7 +2548,8 @@ function renderAbout(s) {            // under the camera; it stays as it is unti
     }
   }
   if (!aboutEl.firstChild) return aboutEl.remove();
-  if (camEl.nextSibling !== aboutEl) camEl.after(aboutEl);
+  if (p) { const box = banEl.querySelector('.babout'); if (aboutEl.parentNode !== box) box.append(aboutEl); sizeBan(); }      // behind the photograph
+  else if (camEl.nextSibling !== aboutEl) camEl.after(aboutEl);
   if (has && open && !kept) {
     factsKept[s.id] = fetch(`about/${s.id}.json`).then(r => r.ok ? r.json() : {}).then(j => (j.facts || {}).en || []).catch(() => null).then(rows => {
       factsKept[s.id] = rows;                           // null: no answer, asked for again when the place is next opened
@@ -2505,12 +2558,14 @@ function renderAbout(s) {            // under the camera; it stays as it is unti
   }
 }
 function putFacts(rows) {            // into the room that was held for them; where it was not quite right it is eased, or made up for above the screen
+  const h0 = banEl.offsetHeight;
   const box = aboutEl.querySelector('.afacts.wait');
   if (!box) return;
-  const below = aboutEl.nextElementSibling, y = below && below.getBoundingClientRect().top, h = box.offsetHeight;
-  if (!rows.length) { box.parentNode.classList.remove('duo'); box.remove(); return y < 0 ? window.scrollBy(0, below.getBoundingClientRect().top - y) : undefined; }
+  const inBan = aboutEl.parentNode !== camEl.parentNode, below = aboutEl.nextElementSibling, y = below && below.getBoundingClientRect().top, h = box.offsetHeight;
+  if (!rows.length) { box.parentNode.classList.remove('duo'); box.remove(); if (inBan) { sizeBan(); return slideBan(h0); } return y < 0 ? window.scrollBy(0, below.getBoundingClientRect().top - y) : undefined; }
   box.classList.remove('wait');
   box.innerHTML = factsHTML(rows);
+  if (inBan) { sizeBan(); slideBan(h0); }
   const now = box.offsetHeight, moved = below ? below.getBoundingClientRect().top - y : 0;
   if (moved && y < 0) return window.scrollBy(0, moved);
   if (calmly()) return;

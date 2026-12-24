@@ -6,7 +6,7 @@
     python tools/about.py --check [spot-id ...]           # what is wrong with the files, if anything
     python tools/about.py                                 # check, then write docs/about/index.js
 
-A spot has two files in docs/about/: <id>.json, written by hand (see notes/about.md), and <id>.webp, the photograph.
+A spot, and a ski resort in the same way, has two files in docs/about/: <id>.json, written by hand (see notes/about.md), and <id>.webp, the photograph.
 index.js is made from all of them and from year.json (tools/year.py): the page and the app read it with the
 forecast, so they know at once which spots have a photograph and in which colour to hold its place.
 """
@@ -31,9 +31,13 @@ HEAD, BODY = 52, 200                     # the most characters of a fact's first
 UA = {"User-Agent": "photo-research/1.0 (generic script)"}
 
 
-def spots() -> list[dict]:
-    data = json.loads((ROOT / "spots.json").read_text(encoding="utf-8"))
-    return data["spots"] if isinstance(data, dict) else data
+def places() -> list[dict]:
+    """The surf spots, then the ski resorts: their ids never clash."""
+    out = []
+    for name in ("spots", "resorts"):
+        data = json.loads((ROOT / f"{name}.json").read_text(encoding="utf-8"))
+        out += data[name] if isinstance(data, dict) else data
+    return out
 
 
 def problems(sid: str, data: dict, photo: Path) -> list[str]:
@@ -92,13 +96,13 @@ def read(sid: str) -> dict | None:
 
 
 def check(only: list[str]) -> int:
-    known, wrong = {s["id"] for s in spots()}, 0
+    known, wrong = {s["id"] for s in places()}, 0
     for path in sorted(ABOUT.glob("*.json")):
         if only and path.stem not in only:
             continue
         bad = problems(path.stem, json.loads(path.read_text(encoding="utf-8")), path.with_suffix(".webp"))
         if path.stem not in known:
-            bad.append("no such spot in spots.json")
+            bad.append("no such place in spots.json or resorts.json")
         for line in bad:
             print(f"{path.stem}: {line}")
         wrong += len(bad)
@@ -109,7 +113,7 @@ def build() -> str:
     """index.js: per spot what is needed before its own file has come."""
     years = json.loads(YEAR.read_text(encoding="utf-8")) if YEAR.exists() else {}
     out = {}
-    for s in spots():
+    for s in places():
         data = read(s["id"])
         entry = {}
         if data:
@@ -189,7 +193,7 @@ def preview(sid: str, out: str) -> None:
     """The photograph as the page on a computer, the page on a phone and the app crop it, darkened where the name stands."""
     from PIL import Image, ImageDraw, ImageFont
     pic = (read(sid) or {}).get("photo") or {}
-    im, name = Image.open(ABOUT / f"{sid}.webp").convert("RGB"), next(s["name"] for s in spots() if s["id"] == sid)
+    im, name = Image.open(ABOUT / f"{sid}.webp").convert("RGB"), next(s["name"] for s in places() if s["id"] == sid)
     sheet, left = Image.new("RGB", (1008 + 390 + 402 + 40, 410), "#dde4e2"), 10
     for w, h, size in ((1008, 390, 54), (390, 290, 31), (402, 318, 33)):
         k = max(w / im.width, h / im.height)
