@@ -19,6 +19,8 @@ python tools/lang_keys.py --check              # the app's texts against ios/Fis
 node tools/lang_extra.mjs                      # after editing gear.js or jokes.js: their texts for the app's translators
 python tools/verify.py [first] [last]          # the wave models, the wind and the scores against Dutch buoys and weather stations (network)
 python tools/coast.py [spot-id ...]            # rebuild coast.json and docs/sea from OpenStreetMap and the sea floor (network; after adding or moving spots; 5 minutes for all)
+python tools/year.py [spot-id ...]              # year.json: good days a month at each surf spot, 2023 to 2025 (network; about 100 weighted calls for a new spot)
+python tools/about.py                          # check docs/about (photographs and facts, see notes/about.md) and write its index.js; after a change there or to year.json
 ```
 
 There is no linter and no build. The Python tests are in `tests/test_surfwindows.py` and `tests/test_coast.py`. Where `python` and `pytest` are not on the PATH (macOS has only `python3`), use `python3 surfwindows.py` and `python3 -m pytest -q`; pytest may need installing first. The script needs Python 3.10 or newer (CI runs 3.12): Xcode's own `python3` is 3.9 and fails six tests on `write_text(newline=…)`.
