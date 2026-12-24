@@ -7,4 +7,26 @@ X-WR-CALNAME:Surf: Praia da Rocha (Portimão) (6/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from6-218f389402cb96c0@surf-windows
+DTSTAMP:20261224T060000Z
+DTSTART:20261224T160000Z
+DTEND:20261224T180000Z
+SUMMARY:🤏 Praia da Rocha (Portimão) 6/10 · 1.4m 17s S · 12kn E
+DESCRIPTION:Best 6/10 at 16:00. Forecast confidence: medium. 5 wave models 
+ say 1.4 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nThu 16:00       6   1.4m 17.0s   S   1.0m          12kn (g18)   E cro
+ ss\nThu 17:00       6   1.4m 16.8s   S   1.0m          11kn (g16) ENE cros
+ s\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/prai
+ a-da-rocha/\nGenerated 2026-12-24 06:00 UTC from Open-Meteo.\n\nFull forec
+ ast: https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-rocha
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-da-rocha
+LOCATION:Praia da Rocha (Portimão)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Praia da Rocha (Portimão) 6/10 · 1.4m 17s S · 12kn E
+TRIGGER;VALUE=DATE-TIME:20261224T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

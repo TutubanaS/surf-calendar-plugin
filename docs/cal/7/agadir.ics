@@ -7,4 +7,25 @@ X-WR-CALNAME:Surf: Agadir (7/10 and up)
 X-WR-TIMEZONE:Africa/Casablanca
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from7-316b9bb1f82b1e4d@surf-windows
+DTSTAMP:20261224T060000Z
+DTSTART:20261225T080000Z
+DTEND:20261225T100000Z
+SUMMARY:👍 Agadir 7/10 · 1.4m 16s WNW · 11kn E
+DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: medium. 5 wave models 
+ say 1.2 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nFri 08:00       7   1.4m 16.3s WNW   0.8m          11kn (g15)   E off
+ shore\nFri 09:00       7   1.4m 16.4s WNW   0.8m          11kn (g16)   E o
+ ffshore\n\nGenerated 2026-12-24 06:00 UTC from Open-Meteo.\n\nFull forecas
+ t: https://tutubanas.github.io/surf-calendar-plugin/#spot=agadir
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=agadir
+LOCATION:Agadir
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Agadir 7/10 · 1.4m 16s WNW · 11kn E
+TRIGGER;VALUE=DATE-TIME:20261225T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

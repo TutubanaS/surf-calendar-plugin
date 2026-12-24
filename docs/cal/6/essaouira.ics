@@ -9,18 +9,18 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-30dcf5ac868ad1e0@surf-windows
-DTSTAMP:20261224T010000Z
+DTSTAMP:20261224T060000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T110000Z
 SUMMARY:🤏 Essaouira 6/10 · 2.2m 16s NW · 4kn E
 DESCRIPTION:Best 6/10 at 08:00. Forecast confidence: medium. 5 wave models 
  say 1.7 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nFri 08:00       6   2.2m 16.1s  NW   1.0m           4kn (g6)   E glas
- sy\nFri 09:00       6   2.2m 15.9s  NW   1.0m           4kn (g5)   E glass
+ ind\nFri 08:00       6   2.2m 16.2s  NW   1.0m           4kn (g6)   E glas
+ sy\nFri 09:00       6   2.2m 16.0s  NW   1.0m           5kn (g5)   E glass
  y\nFri 10:00       6   2.1m 15.8s  NW   0.9m           4kn (g5) ENE glassy
  \n\nCheck the webcam before you go: https://www.vision-environnement.com/e
  n/webcam/morocco/marrakech-safi/2607-essaouira/\nNotes: Wide bay\, usually
-  windy.\nGenerated 2026-12-24 01:00 UTC from Open-Meteo.\n\nFull forecast:
+  windy.\nGenerated 2026-12-24 06:00 UTC from Open-Meteo.\n\nFull forecast:
   https://tutubanas.github.io/surf-calendar-plugin/#spot=essaouira
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=essaouira
 LOCATION:Essaouira
@@ -29,6 +29,52 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🤏 Essaouira 6/10 · 2.2m 16s NW · 4kn E
 TRIGGER;VALUE=DATE-TIME:20261225T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-741e0f82e0e1586f@surf-windows
+DTSTAMP:20261224T060000Z
+DTSTART:20261228T080000Z
+DTEND:20261228T100000Z
+SUMMARY:🤏 Essaouira 6.2/10 · 2.4m 15s NNW · 10kn ENE
+DESCRIPTION:Best 6.2/10 at 08:00. Forecast confidence: low. 4 wave models s
+ ay 2.3 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nMon 08:00     6.2   2.4m 15.2s NNW   1.0m          10kn (g14) ENE offs
+ hore\nMon 09:00       6   2.5m 14.9s NNW   0.9m           9kn (g14) ENE of
+ fshore\n\nCheck the webcam before you go: https://www.vision-environnement
+ .com/en/webcam/morocco/marrakech-safi/2607-essaouira/\nNotes: Wide bay\, u
+ sually windy.\nGenerated 2026-12-24 06:00 UTC from Open-Meteo.\n\nFull for
+ ecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=essaouira
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=essaouira
+LOCATION:Essaouira
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Essaouira 6.2/10 · 2.4m 15s NNW · 10kn ENE
+TRIGGER;VALUE=DATE-TIME:20261228T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-084445a355f21af7@surf-windows
+DTSTAMP:20261224T060000Z
+DTSTART:20261230T160000Z
+DTEND:20261230T180000Z
+SUMMARY:👍 Essaouira 7/10 · 1.9m 15s NNW · 6kn NNE
+DESCRIPTION:Best 7/10 at 17:00. Forecast confidence: low. 4 wave models say
+  1.4 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 16:00     6.2   2.0m 13.2s NNW   0.8m           5kn (g13)   N cross\
+ nWed 17:00       7   1.9m 14.7s NNW   0.8m           6kn (g13) NNE cross\n
+ \nCheck the webcam before you go: https://www.vision-environnement.com/en/
+ webcam/morocco/marrakech-safi/2607-essaouira/\nNotes: Wide bay\, usually w
+ indy.\nGenerated 2026-12-24 06:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ttps://tutubanas.github.io/surf-calendar-plugin/#spot=essaouira
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=essaouira
+LOCATION:Essaouira
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Essaouira 7/10 · 1.9m 15s NNW · 6kn NNE
+TRIGGER;VALUE=DATE-TIME:20261230T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
