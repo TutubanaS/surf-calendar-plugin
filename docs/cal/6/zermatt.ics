@@ -8,60 +8,31 @@ X-WR-TIMEZONE:Europe/Zurich
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-6f2b343383298cfd@surf-windows
-DTSTAMP:20261224T150000Z
-DTSTART:20261228T080000Z
-DTEND:20261228T150000Z
-SUMMARY:🤏 Zermatt 6/10 · 106 cm of snow · sunny · -5°C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nMon 09:00       6      0 cm   
- sunny           -5°C    7 km/h (g24)\nMon 10:00       6      0 cm   sunny
-            -6°C   10 km/h (g24)\nMon 11:00       6      0 cm   sunny     
-       -5°C   11 km/h (g25)\nMon 12:00       6      0 cm   sunny          
-  -5°C   12 km/h (g25)\nMon 13:00       6      0 cm   sunny           -4°
- C   12 km/h (g25)\nMon 14:00       6      0 cm   sunny           -4°C   1
- 1 km/h (g24)\nMon 15:00       6      0 cm   sunny           -4°C   10 km/
- h (g24)\n\nWeather at 3120 m. Snow depth and new snow are the weather mode
- l's numbers\, not the resort's own snow report.\nNotes: Under the Matterho
- rn\, glacier skiing up to 3\,883 m.\nGenerated 2026-12-24 15:00 UTC from O
- pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
- gin/#spot=zermatt
+UID:from6-fc353630347331f2@surf-windows
+DTSTAMP:20261224T170000Z
+DTSTART:20261229T100000Z
+DTEND:20261229T120000Z
+SUMMARY:🤏 Zermatt 6/10 · 101 cm of snow · sunny · -9°C
+DESCRIPTION:Best 6/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nTue 11:00       6      0 cm   
+ sunny           -9°C    9 km/h (g27)\nTue 12:00       6      0 cm   sunny
+            -8°C    9 km/h (g28)\n\nWeather at 3120 m. Snow depth and new 
+ snow are the weather model's numbers\, not the resort's own snow report.\n
+ Notes: Under the Matterhorn\, glacier skiing up to 3\,883 m.\nGenerated 20
+ 26-12-24 17:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.gi
+ thub.io/surf-calendar-plugin/#spot=zermatt
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zermatt
 LOCATION:Zermatt
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Zermatt 6/10 · 106 cm of snow · sunny · -5°C
-TRIGGER;VALUE=DATE-TIME:20261228T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-78dc8f526865e273@surf-windows
-DTSTAMP:20261224T150000Z
-DTSTART:20261229T080000Z
-DTEND:20261229T110000Z
-SUMMARY:🤏 Zermatt 6/10 · 84 cm of snow · sunny · -9°C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 09:00       6      0 cm   
- sunny           -9°C    8 km/h (g25)\nTue 10:00       6      0 cm   sunny
-           -10°C    9 km/h (g25)\nTue 11:00       6      0 cm   sunny     
-       -9°C    9 km/h (g31)\n\nWeather at 3120 m. Snow depth and new snow 
- are the weather model's numbers\, not the resort's own snow report.\nNotes
- : Under the Matterhorn\, glacier skiing up to 3\,883 m.\nGenerated 2026-12
- -24 15:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.
- io/surf-calendar-plugin/#spot=zermatt
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zermatt
-LOCATION:Zermatt
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Zermatt 6/10 · 84 cm of snow · sunny · -9°C
+DESCRIPTION:🤏 Zermatt 6/10 · 101 cm of snow · sunny · -9°C
 TRIGGER;VALUE=DATE-TIME:20261229T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-d37967ce79f7f435@surf-windows
-DTSTAMP:20261224T150000Z
+DTSTAMP:20261224T170000Z
 DTSTART:20261231T130000Z
 DTEND:20261231T150000Z
 SUMMARY:🤏 Zermatt 6/10 · 5 cm new snow · snowing · -10°C
@@ -71,7 +42,7 @@ DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: low.\n\nHour (local)
  ng        -10°C    4 km/h (g38)\n\nWeather at 3120 m. Snow depth and new 
  snow are the weather model's numbers\, not the resort's own snow report.\n
  Notes: Under the Matterhorn\, glacier skiing up to 3\,883 m.\nGenerated 20
- 26-12-24 15:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.gi
+ 26-12-24 17:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.gi
  thub.io/surf-calendar-plugin/#spot=zermatt
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zermatt
 LOCATION:Zermatt

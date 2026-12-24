@@ -8,25 +8,26 @@ X-WR-TIMEZONE:Europe/Istanbul
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-42a6e9cc7b32558b@surf-windows
-DTSTAMP:20261224T150000Z
-DTSTART:20261228T100000Z
-DTEND:20261228T120000Z
-SUMMARY:👍 Davraz 6.5/10 · 23 cm new snow · snowing · -1°C
-DESCRIPTION:Best 6.5/10 at 13:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nMon 13:00     6.5     23 cm 
-   snowing         -1°C    2 km/h (g12)\nMon 14:00     6.5     21 cm   sno
- wing         -0°C    3 km/h (g12)\n\nWeather at 2050 m. Snow depth and ne
- w snow are the weather model's numbers\, not the resort's own snow report.
- \nNotes: Small\, with views of Lake Eğirdir.\nGenerated 2026-12-24 15:00 
- UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-ca
- lendar-plugin/#spot=davraz
+UID:from6-db45d8533b37891c@surf-windows
+DTSTAMP:20261224T170000Z
+DTSTART:20261228T060000Z
+DTEND:20261228T090000Z
+SUMMARY:🤏 Davraz 6/10 · 26 cm new snow · snowing · -1°C
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nMon 09:00       6     26 cm   
+ snowing         -1°C    2 km/h (g14)\nMon 10:00       6     25 cm   snowi
+ ng         -1°C    3 km/h (g11)\nMon 11:00       6     23 cm   snowing   
+       -1°C    4 km/h (g11)\n\nWeather at 2050 m. Snow depth and new snow 
+ are the weather model's numbers\, not the resort's own snow report.\nNotes
+ : Small\, with views of Lake Eğirdir.\nGenerated 2026-12-24 17:00 UTC fro
+ m Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-
+ plugin/#spot=davraz
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=davraz
 LOCATION:Davraz
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Davraz 6.5/10 · 23 cm new snow · snowing · -1°C
+DESCRIPTION:🤏 Davraz 6/10 · 26 cm new snow · snowing · -1°C
 TRIGGER;VALUE=DATE-TIME:20261228T030000Z
 END:VALARM
 END:VEVENT

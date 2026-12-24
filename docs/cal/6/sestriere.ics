@@ -7,30 +7,4 @@ X-WR-CALNAME:Ski: Sestriere (6/10 and up)
 X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:from6-63b6b372ff32bcf6@surf-windows
-DTSTAMP:20261224T150000Z
-DTSTART:20261228T100000Z
-DTEND:20261228T150000Z
-SUMMARY:🤏 Sestriere 6/10 · 8 cm new snow · sunny · -2°C
-DESCRIPTION:Best 6/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nMon 11:00       6      8 cm   
- sunny           -2°C    7 km/h (g20)\nMon 12:00       6      8 cm   sunny
-            -0°C    8 km/h (g20)\nMon 13:00       6      8 cm   sunny     
-        1°C    8 km/h (g20)\nMon 14:00       6      8 cm   sunny          
-   1°C    8 km/h (g21)\nMon 15:00       6      8 cm   sunny            1°
- C    8 km/h (g21)\n\nWeather at 2330 m. Snow depth and new snow are the we
- ather model's numbers\, not the resort's own snow report.\nNotes: Via Latt
- ea: big\, sunny and dry.\nGenerated 2026-12-24 15:00 UTC from Open-Meteo.\
- n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=s
- estriere
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sestriere
-LOCATION:Sestriere
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Sestriere 6/10 · 8 cm new snow · sunny · -2°C
-TRIGGER;VALUE=DATE-TIME:20261228T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

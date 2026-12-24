@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-dfc515fd9e93ab2f@surf-windows
-DTSTAMP:20261224T150000Z
+DTSTAMP:20261224T170000Z
 DTSTART:20261227T130000Z
 DTEND:20261227T150000Z
 SUMMARY:👍 Sagres (Beliche) 7/10 · 2.3m 16s NW · 22kn N
@@ -18,7 +18,7 @@ DESCRIPTION:Best 7/10 at 13:00. Forecast confidence: medium. 4 wave models
  ind\nSun 13:00       7   2.3m 15.7s  NW   0.9m          22kn (g31)   N off
  shore\nSun 14:00       7   2.4m 15.7s  NW   0.9m          22kn (g31)   N o
  ffshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecam
- s/sagres/\nGenerated 2026-12-24 15:00 UTC from Open-Meteo.\n\nFull forecas
+ s/sagres/\nGenerated 2026-12-24 17:00 UTC from Open-Meteo.\n\nFull forecas
  t: https://tutubanas.github.io/surf-calendar-plugin/#spot=beliche
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=beliche
 LOCATION:Sagres (Beliche)
@@ -31,17 +31,17 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-4d34ae00598b3b24@surf-windows
-DTSTAMP:20261224T150000Z
+DTSTAMP:20261224T170000Z
 DTSTART:20261228T080000Z
 DTEND:20261228T110000Z
 SUMMARY:👍 Sagres (Beliche) 7.5/10 · 2.4m 14s NW · 10kn NNE
 DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: low. 4 wave models s
  ay 2.3 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  wi
  nd\nMon 08:00     7.5   2.4m 14.2s  NW   0.8m          10kn (g14) NNE offs
- hore\nMon 09:00     7.2   2.3m 14.2s  NW   0.8m           8kn (g12) NNE of
- fshore\nMon 10:00     6.5   2.3m 14.1s  NW   0.8m           8kn (g12)  NE 
+ hore\nMon 09:00     7.2   2.3m 14.2s  NW   0.8m           9kn (g11) NNE of
+ fshore\nMon 10:00     6.5   2.3m 14.1s  NW   0.8m           8kn (g12) NNE 
  offshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/liveca
- ms/sagres/\nGenerated 2026-12-24 15:00 UTC from Open-Meteo.\n\nFull foreca
+ ms/sagres/\nGenerated 2026-12-24 17:00 UTC from Open-Meteo.\n\nFull foreca
  st: https://tutubanas.github.io/surf-calendar-plugin/#spot=beliche
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=beliche
 LOCATION:Sagres (Beliche)
@@ -54,7 +54,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-a3d09cd6d1d076a3@surf-windows
-DTSTAMP:20261224T150000Z
+DTSTAMP:20261224T170000Z
 DTSTART:20261231T090000Z
 DTEND:20261231T130000Z
 SUMMARY:👍 Sagres (Beliche) 7.5/10 · 3.2m 13s NNW · 19kn NNW
@@ -65,7 +65,7 @@ DESCRIPTION:Best 7.5/10 at 10:00. Forecast confidence: low. 3 wave models s
  fshore\nThu 11:00       7   3.2m 12.7s  NW   1.1m          19kn (g25) NNW 
  offshore\nThu 12:00     6.5   3.3m 12.7s  NW   1.1m          19kn (g25) NN
  W offshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/live
- cams/sagres/\nGenerated 2026-12-24 15:00 UTC from Open-Meteo.\n\nFull fore
+ cams/sagres/\nGenerated 2026-12-24 17:00 UTC from Open-Meteo.\n\nFull fore
  cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=beliche
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=beliche
 LOCATION:Sagres (Beliche)
@@ -73,6 +73,29 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:👍 Sagres (Beliche) 7.5/10 · 3.2m 13s NNW · 19kn NNW
+TRIGGER;VALUE=DATE-TIME:20261231T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-50d1c9bb9c4254dc@surf-windows
+DTSTAMP:20261224T170000Z
+DTSTART:20261231T150000Z
+DTEND:20261231T180000Z
+SUMMARY:👍 Sagres (Beliche) 7.2/10 · 3.2m 13s NW · 20kn NNW
+DESCRIPTION:Best 7.2/10 at 16:00. Forecast confidence: low. 3 wave models s
+ ay 3.1 to 3.9 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 15:00     6.4   3.2m 13.0s  NW   1.1m          20kn (g25) NNW offs
+ hore\nThu 16:00     7.2   3.2m 13.1s  NW   1.1m          20kn (g26) NNW of
+ fshore\nThu 17:00       6   3.2m 13.2s  NW   1.1m          20kn (g26) NNW 
+ offshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/liveca
+ ms/sagres/\nGenerated 2026-12-24 17:00 UTC from Open-Meteo.\n\nFull foreca
+ st: https://tutubanas.github.io/surf-calendar-plugin/#spot=beliche
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=beliche
+LOCATION:Sagres (Beliche)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Sagres (Beliche) 7.2/10 · 3.2m 13s NW · 20kn NNW
 TRIGGER;VALUE=DATE-TIME:20261231T060000Z
 END:VALARM
 END:VEVENT
