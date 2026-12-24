@@ -9,24 +9,49 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-f35774ed6be423b4@surf-windows
-DTSTAMP:20261223T200000Z
+DTSTAMP:20261224T000000Z
 DTSTART:20261224T080000Z
 DTEND:20261224T100000Z
-SUMMARY:🔥 Praia de Faro 9.5/10 · 1.3m 20s S · 14kn ENE
+SUMMARY:🔥 Praia de Faro 9.5/10 · 1.3m 20s SSE · 14kn ENE
 DESCRIPTION:Best 9.5/10 at 09:00. Forecast confidence: high. 4 wave models 
- say 1.0 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nThu 08:00     8.5   1.2m 20.4s   S   1.2m          13kn (g19) ENE off
- shore\nThu 09:00     9.5   1.3m 19.9s   S   1.3m          14kn (g21) ENE o
+ say 1.0 to 1.5 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nThu 08:00     8.5   1.2m 19.9s SSE   1.1m          13kn (g19) ENE off
+ shore\nThu 09:00     9.5   1.3m 19.8s SSE   1.2m          14kn (g21) ENE o
  ffshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecam
- s/faro/\nGenerated 2026-12-23 20:00 UTC from Open-Meteo.\n\nFull forecast:
+ s/faro/\nGenerated 2026-12-24 00:00 UTC from Open-Meteo.\n\nFull forecast:
   https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-faro
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-faro
 LOCATION:Praia de Faro
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Praia de Faro 9.5/10 · 1.3m 20s S · 14kn ENE
+DESCRIPTION:🔥 Praia de Faro 9.5/10 · 1.3m 20s SSE · 14kn ENE
 TRIGGER;VALUE=DATE-TIME:20261224T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-3616cb7e4903a447@surf-windows
+DTSTAMP:20261224T000000Z
+DTSTART:20261225T080000Z
+DTEND:20261225T130000Z
+SUMMARY:👍 Praia de Faro 7/10 · 1.7m 16s SSE · 13kn ENE
+DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: medium. 4 wave models 
+ say 1.2 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nFri 08:00       7   1.7m 15.9s SSE   1.4m          13kn (g18) ENE cro
+ ss\nFri 09:00       7   1.7m 15.8s SSE   1.4m          12kn (g18) ENE cros
+ s\nFri 10:00       7   1.7m 15.8s SSE   1.4m          13kn (g20)   E cross
+ \nFri 11:00       7   1.7m 15.7s SSE   1.4m          13kn (g19)   E cross\
+ nFri 12:00       7   1.7m 15.6s SSE   1.4m          14kn (g20)   E cross\n
+ \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/faro/\n
+ Generated 2026-12-24 00:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-faro
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-de-faro
+LOCATION:Praia de Faro
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Praia de Faro 7/10 · 1.7m 16s SSE · 13kn ENE
+TRIGGER;VALUE=DATE-TIME:20261225T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -8,35 +8,61 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:09428b62b8bb0a85@surf-windows
-DTSTAMP:20261223T200000Z
-DTSTART:20261226T090000Z
+UID:dbeff6e11d8ff6d8@surf-windows
+DTSTAMP:20261224T000000Z
+DTSTART:20261226T110000Z
 DTEND:20261226T150000Z
-SUMMARY:🤏 Cervinia 5.5/10 · 107 cm of snow · sunny · 2°C
-DESCRIPTION:Best 5.5/10 at 10:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nSat 10:00     5.5      0 
- cm   sunny            2°C   11 km/h (g28)\nSat 11:00     5.5      0 cm   
- sunny            2°C   10 km/h (g24)\nSat 12:00     5.5      0 cm   sunny
-             3°C    9 km/h (g20)\nSat 13:00     5.5      0 cm   sunny     
-        3°C    8 km/h (g17)\nSat 14:00     5.5      0 cm   sunny          
-   3°C    9 km/h (g13)\nSat 15:00     5.5      0 cm   sunny            3°
- C   10 km/h (g17)\n\nWeather at 3000 m. Snow depth and new snow are the we
- ather model's numbers\, not the resort's own snow report.\nNotes: High\, l
- ong cruisers\, linked with Zermatt.\nGenerated 2026-12-23 20:00 UTC from O
- pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
- gin/#spot=cervinia
+SUMMARY:🤏 Cervinia 5.5/10 · 107 cm of snow · sunny · 3°C
+DESCRIPTION:Best 5.5/10 at 12:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nSat 12:00     5.5      0 
+ cm   sunny            3°C   11 km/h (g27)\nSat 13:00     5.5      0 cm   
+ sunny            3°C   10 km/h (g23)\nSat 14:00       5      0 cm   sunny
+             3°C   10 km/h (g22)\nSat 15:00       5      0 cm   sunny     
+        3°C   10 km/h (g20)\n\nWeather at 3000 m. Snow depth and new snow 
+ are the weather model's numbers\, not the resort's own snow report.\nNotes
+ : High\, long cruisers\, linked with Zermatt.\nGenerated 2026-12-24 00:00 
+ UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-ca
+ lendar-plugin/#spot=cervinia
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cervinia
 LOCATION:Cervinia
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Cervinia 5.5/10 · 107 cm of snow · sunny · 2°C
+DESCRIPTION:🤏 Cervinia 5.5/10 · 107 cm of snow · sunny · 3°C
 TRIGGER;VALUE=DATE-TIME:20261226T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:b36486f933b74ff8@surf-windows
+DTSTAMP:20261224T000000Z
+DTSTART:20261228T080000Z
+DTEND:20261228T150000Z
+SUMMARY:👍 Cervinia 7.5/10 · 7 cm new snow · sunny · -5°C
+DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nMon 09:00     7.5      7 cm 
+   sunny           -5°C   14 km/h (g37)\nMon 10:00     5.8      7 cm   par
+ tly sunny    -4°C   16 km/h (g37)\nMon 11:00     5.8      7 cm   partly s
+ unny    -4°C   16 km/h (g28)\nMon 12:00     6.5      7 cm   partly sunny 
+    -4°C   15 km/h (g28)\nMon 13:00     6.5      7 cm   partly sunny    -4
+ °C   14 km/h (g28)\nMon 14:00     7.5      6 cm   sunny           -4°C  
+  14 km/h (g28)\nMon 15:00     7.5      6 cm   sunny           -4°C   14 k
+ m/h (g28)\n\nWeather at 3000 m. Snow depth and new snow are the weather mo
+ del's numbers\, not the resort's own snow report.\nNotes: High\, long crui
+ sers\, linked with Zermatt.\nGenerated 2026-12-24 00:00 UTC from Open-Mete
+ o.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spo
+ t=cervinia
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cervinia
+LOCATION:Cervinia
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Cervinia 7.5/10 · 7 cm new snow · sunny · -5°C
+TRIGGER;VALUE=DATE-TIME:20261228T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:105debe52500c779@surf-windows
-DTSTAMP:20261223T200000Z
+DTSTAMP:20261224T000000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T150000Z
 SUMMARY:🤏 Cervinia 6/10 · 83 cm of snow · sunny · -10°C
@@ -50,7 +76,7 @@ DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)
  4 km/h (g20)\nTue 15:00       5      0 cm   partly sunny    -6°C    4 km/
  h (g20)\n\nWeather at 3000 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: High\, long cruise
- rs\, linked with Zermatt.\nGenerated 2026-12-23 20:00 UTC from Open-Meteo.
+ rs\, linked with Zermatt.\nGenerated 2026-12-24 00:00 UTC from Open-Meteo.
  \n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=
  cervinia
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cervinia
