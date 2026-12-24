@@ -1,12 +1,12 @@
 # Fish Forecast
 
-_Updated 2026-12-24 00:00 UTC. Calendar spots only; the forecast page has all 143._
+_Updated 2026-12-24 01:00 UTC. Calendar spots only; the forecast page has all 143._
 
 ## Upcoming windows
 
 | When (local) | Spot | Best | Conditions |
 |---|---|---|---|
-| Sun 27 Dec 09:00–13:00 | Wijk aan Zee | 5/10 | 1.8m 7s WNW · 17kn NW |
+| Sun 27 Dec 09:00–13:00 | Wijk aan Zee | 5/10 | 1.8m 7s WNW · 18kn NW |
 
 ## Daily best score (daylight hours)
 
@@ -18,11 +18,11 @@ _Updated 2026-12-24 00:00 UTC. Calendar spots only; the forecast page has all 14
 | Tue 22 Dec | 4.5 | 09:00 | 0.8m 6s W | 7kn SE (offshore) |
 | Wed 23 Dec | 3 | 12:00 | 1.5m 6s WNW | 16kn SW (cross) |
 | Thu 24 Dec | 3.5 | 13:00 | 1.6m 6s WNW | 14kn WSW (onshore) |
-| Fri 25 Dec | 1 | 14:00 | 1.0m 5s W | 13kn SW (onshore) |
+| Fri 25 Dec | 1 | 14:00 | 1.0m 5s W | 13kn WSW (onshore) |
 | Sat 26 Dec | 0.5 | 15:00 | 1.2m 6s WSW | 16kn SSW (cross) |
-| Sun 27 Dec | 2.5 | 15:00 | 1.1m 6s WNW | 12kn W (onshore) |
+| Sun 27 Dec | 1.2 | 10:00 | 1.2m 5s NW | 14kn NW (onshore) |
 | Mon 28 Dec | 2.5 | 16:00 | 1.5m 6s WNW | 13kn W (onshore) |
-| Tue 29 Dec | 0 | 09:00 | 1.5m 6s WSW | 17kn WSW (onshore) |
+| Tue 29 Dec | 0 | 09:00 | 1.5m 6s WSW | 19kn WSW (onshore) |
 | Wed 30 Dec | 4 | 09:00 | 1.8m 6s W | 16kn WSW (onshore) |
 | Thu 31 Dec | 5.5 | 09:00 | 0.8m 7s NW | 14kn SSE (offshore) |
 | Fri 01 Jan | 3 | 09:00 | 1.6m 6s NW | 17kn NW (onshore) |
@@ -39,12 +39,12 @@ _Updated 2026-12-24 00:00 UTC. Calendar spots only; the forecast page has all 14
 | Mon 21 Dec | 4 | 16:00 | 1.0m 7s NW | 9kn SW (onshore) |
 | Tue 22 Dec | 5 | 11:00 | 0.7m 7s WSW | 8kn SE (offshore) |
 | Wed 23 Dec | 1.5 | 13:00 | 1.6m 6s WSW | 18kn WSW (onshore) |
-| Thu 24 Dec | 3.8 | 13:00 | 1.7m 6s WNW | 14kn WSW (onshore) |
+| Thu 24 Dec | 3.8 | 13:00 | 1.7m 6s WNW | 15kn WSW (onshore) |
 | Fri 25 Dec | 2 | 10:00 | 1.0m 6s W | 12kn WSW (onshore) |
 | Sat 26 Dec | 0.9 | 16:00 | 1.4m 6s SW | 20kn SSW (cross) |
-| Sun 27 Dec | 5 | 09:00 | 1.8m 7s WNW | 17kn NW (onshore) |
-| Mon 28 Dec | 2.7 | 16:00 | 1.6m 7s WNW | 16kn W (onshore) |
-| Tue 29 Dec | 0.5 | 10:00 | 1.6m 6s WSW | 19kn WSW (onshore) |
+| Sun 27 Dec | 5 | 09:00 | 1.8m 7s WNW | 18kn NW (onshore) |
+| Mon 28 Dec | 3 | 09:00 | 1.7m 6s WSW | 17kn W (onshore) |
+| Tue 29 Dec | 1 | 09:00 | 1.6m 5s WSW | 18kn WSW (onshore) |
 | Wed 30 Dec | 2 | 10:00 | 1.2m 6s W | 14kn WSW (onshore) |
 | Thu 31 Dec | 6.3 | 10:00 | 1.4m 7s NNW | 19kn SE (offshore) |
 | Fri 01 Jan | 4 | 14:00 | 2.5m 8s NNW | 23kn NW (onshore) |

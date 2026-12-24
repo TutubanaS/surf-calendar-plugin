@@ -8,17 +8,18 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:6cec751b029a1a56@surf-windows
-DTSTAMP:20261224T000000Z
-DTSTART:20261224T100000Z
-DTEND:20261224T120000Z
-SUMMARY:🤏 Cortina d'Ampezzo 6/10 · 91 cm of snow · sunny · -3°C
-DESCRIPTION:Best 6/10 at 11:00. Forecast confidence: high.\n\nHour (local) 
-  score  new snow  sky           temp   wind\nThu 11:00       6      0 cm  
-  sunny           -3°C    7 km/h (g28)\nThu 12:00       5      0 cm   part
- ly sunny    -2°C    8 km/h (g35)\n\nWeather at 2360 m. Snow depth and new
+UID:6edc1a02b4362358@surf-windows
+DTSTAMP:20261224T010000Z
+DTSTART:20261224T090000Z
+DTEND:20261224T110000Z
+SUMMARY:🤏 Cortina d'Ampezzo 5/10 · 91 cm of snow · partly sunny · -4
+ °C
+DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: high.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nThu 10:00       5      0 cm  
+  partly sunny    -4°C    7 km/h (g27)\nThu 11:00       5      0 cm   part
+ ly sunny    -3°C    8 km/h (g30)\n\nWeather at 2360 m. Snow depth and new
   snow are the weather model's numbers\, not the resort's own snow report.\
- nNotes: Tofana and Faloria\, big views.\nGenerated 2026-12-24 00:00 UTC fr
+ nNotes: Tofana and Faloria\, big views.\nGenerated 2026-12-24 01:00 UTC fr
  om Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar
  -plugin/#spot=cortina
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cortina
@@ -26,41 +27,42 @@ LOCATION:Cortina d'Ampezzo
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Cortina d'Ampezzo 6/10 · 91 cm of snow · sunny · -3°C
+DESCRIPTION:🤏 Cortina d'Ampezzo 5/10 · 91 cm of snow · partly sunny ·
+  -4°C
 TRIGGER;VALUE=DATE-TIME:20261224T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:398a42fc2551d856@surf-windows
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261224T010000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T150000Z
-SUMMARY:👍 Cortina d'Ampezzo 6.5/10 · 16 cm new snow · snowing · -4°C
+SUMMARY:👍 Cortina d'Ampezzo 6.5/10 · 17 cm new snow · snowing · -5°C
 DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: high.\n\nHour (local
- )  score  new snow  sky           temp   wind\nFri 09:00     6.5     16 cm
-    snowing         -4°C    5 km/h (g32)\nFri 10:00     6.5     16 cm   sn
- owing         -4°C    6 km/h (g34)\nFri 11:00     6.5     16 cm   snowing
-          -3°C    6 km/h (g34)\nFri 12:00     6.5     16 cm   snowing     
-     -3°C    6 km/h (g34)\nFri 13:00       6     16 cm   snowing         -
- 2°C    6 km/h (g34)\nFri 14:00       6     16 cm   snowing         -2°C 
-    7 km/h (g34)\nFri 15:00       6     16 cm   snowing         -2°C    9 
- km/h (g39)\n\nWeather at 2360 m. Snow depth and new snow are the weather m
+ )  score  new snow  sky           temp   wind\nFri 09:00     6.5     17 cm
+    snowing         -5°C    4 km/h (g30)\nFri 10:00     6.5     17 cm   sn
+ owing         -4°C    5 km/h (g34)\nFri 11:00     6.5     17 cm   snowing
+          -4°C    5 km/h (g32)\nFri 12:00     6.5     18 cm   snowing     
+     -3°C    6 km/h (g34)\nFri 13:00     6.5     18 cm   snowing         -
+ 2°C    6 km/h (g35)\nFri 14:00       6     18 cm   snowing         -2°C 
+    8 km/h (g36)\nFri 15:00       6     17 cm   snowing         -2°C    7 
+ km/h (g35)\n\nWeather at 2360 m. Snow depth and new snow are the weather m
  odel's numbers\, not the resort's own snow report.\nNotes: Tofana and Falo
- ria\, big views.\nGenerated 2026-12-24 00:00 UTC from Open-Meteo.\n\nFull 
+ ria\, big views.\nGenerated 2026-12-24 01:00 UTC from Open-Meteo.\n\nFull 
  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=cortina
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cortina
 LOCATION:Cortina d'Ampezzo
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Cortina d'Ampezzo 6.5/10 · 16 cm new snow · snowing · -
- 4°C
+DESCRIPTION:👍 Cortina d'Ampezzo 6.5/10 · 17 cm new snow · snowing · -
+ 5°C
 TRIGGER;VALUE=DATE-TIME:20261225T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:615fb3a13929331f@surf-windows
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261224T010000Z
 DTSTART:20261226T100000Z
 DTEND:20261226T120000Z
 SUMMARY:🤏 Cortina d'Ampezzo 5.5/10 · 97 cm of snow · sunny · 1°C
@@ -69,7 +71,7 @@ DESCRIPTION:Best 5.5/10 at 11:00. Forecast confidence: medium.\n\nHour (loc
  cm   sunny            1°C    7 km/h (g35)\nSat 12:00     5.5      0 cm   
  sunny            1°C    6 km/h (g27)\n\nWeather at 2360 m. Snow depth and
   new snow are the weather model's numbers\, not the resort's own snow repo
- rt.\nNotes: Tofana and Faloria\, big views.\nGenerated 2026-12-24 00:00 UT
+ rt.\nNotes: Tofana and Faloria\, big views.\nGenerated 2026-12-24 01:00 UT
  C from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cale
  ndar-plugin/#spot=cortina
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cortina
@@ -83,7 +85,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:f1209a1994c3440d@surf-windows
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261224T010000Z
 DTSTART:20261226T130000Z
 DTEND:20261226T150000Z
 SUMMARY:🤏 Cortina d'Ampezzo 5.5/10 · 96 cm of snow · sunny · 1°C
@@ -92,7 +94,7 @@ DESCRIPTION:Best 5.5/10 at 14:00. Forecast confidence: medium.\n\nHour (loc
  cm   sunny            1°C    6 km/h (g24)\nSat 15:00     5.5      0 cm   
  sunny            1°C    5 km/h (g22)\n\nWeather at 2360 m. Snow depth and
   new snow are the weather model's numbers\, not the resort's own snow repo
- rt.\nNotes: Tofana and Faloria\, big views.\nGenerated 2026-12-24 00:00 UT
+ rt.\nNotes: Tofana and Faloria\, big views.\nGenerated 2026-12-24 01:00 UT
  C from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cale
  ndar-plugin/#spot=cortina
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cortina
@@ -106,7 +108,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:3f043fb622f330a8@surf-windows
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261224T010000Z
 DTSTART:20261227T080000Z
 DTEND:20261227T100000Z
 SUMMARY:🤏 Cortina d'Ampezzo 5.5/10 · 94 cm of snow · sunny · -1°C
@@ -115,7 +117,7 @@ DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
    sunny           -1°C    5 km/h (g13)\nSun 10:00     5.5      0 cm   sun
  ny           -1°C    5 km/h (g13)\n\nWeather at 2360 m. Snow depth and ne
  w snow are the weather model's numbers\, not the resort's own snow report.
- \nNotes: Tofana and Faloria\, big views.\nGenerated 2026-12-24 00:00 UTC f
+ \nNotes: Tofana and Faloria\, big views.\nGenerated 2026-12-24 01:00 UTC f
  rom Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calenda
  r-plugin/#spot=cortina
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cortina
@@ -130,7 +132,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:5081b79105e291bd@surf-windows
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261224T010000Z
 DTSTART:20261228T130000Z
 DTEND:20261228T150000Z
 SUMMARY:🤏 Cortina d'Ampezzo 5/10 · 93 cm of snow · partly sunny · -3
@@ -140,7 +142,7 @@ DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: low.\n\nHour (local)
  partly sunny    -3°C    8 km/h (g28)\nMon 15:00       5      0 cm   partl
  y sunny    -2°C    8 km/h (g28)\n\nWeather at 2360 m. Snow depth and new 
  snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Tofana and Faloria\, big views.\nGenerated 2026-12-24 00:00 UTC fro
+ Notes: Tofana and Faloria\, big views.\nGenerated 2026-12-24 01:00 UTC fro
  m Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-
  plugin/#spot=cortina
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cortina
@@ -155,7 +157,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:860b5f66a2871404@surf-windows
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261224T010000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T150000Z
 SUMMARY:🤏 Cortina d'Ampezzo 6/10 · 89 cm of snow · sunny · -6°C
@@ -169,7 +171,7 @@ DESCRIPTION:Best 6/10 at 11:00. Forecast confidence: low.\n\nHour (local)
  2 km/h (g17)\nTue 15:00       5      0 cm   partly sunny    -5°C    2 km/
  h (g17)\n\nWeather at 2360 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Tofana and Faloria
- \, big views.\nGenerated 2026-12-24 00:00 UTC from Open-Meteo.\n\nFull for
+ \, big views.\nGenerated 2026-12-24 01:00 UTC from Open-Meteo.\n\nFull for
  ecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=cortina
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cortina
 LOCATION:Cortina d'Ampezzo
