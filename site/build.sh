@@ -15,6 +15,11 @@ mv dist/forecast.tmp dist/forecast.html
 grep -q '<script src="data.js"></script>' dist/forecast.html && grep -q '<script src="ski.js"></script>' dist/forecast.html
 sed -E 's|<script src="(data\|ski)\.js"></script>|<script src="https://tutubanas.github.io/surf-calendar-plugin/\1.js"></script>|' dist/forecast.html > dist/forecast.tmp
 mv dist/forecast.tmp dist/forecast.html
+# so do the photographs of the beaches, a quarter of a megabyte each: they stay out of dist, only the words about them are in it
+rm -f dist/about/*.webp
+grep -q "^const PHOTOS = 'about/';" dist/forecast.html
+sed "s|^const PHOTOS = 'about/';|const PHOTOS = 'https://tutubanas.github.io/surf-calendar-plugin/about/';|" dist/forecast.html > dist/forecast.tmp
+mv dist/forecast.tmp dist/forecast.html
 # a browser keeps what it has: the page asks for its own files under a name that changes with them, so that a new page
 # never comes with an old style or script
 v=$(cat site/home.css site/home.js site/art/*.js site/art/*.gz site/img/* | cksum | cut -d' ' -f1)

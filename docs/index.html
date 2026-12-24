@@ -394,6 +394,73 @@ background:var(--foam);border-radius:1px;pointer-events:none}
 .dim{color:var(--muted)}
 
 .detail{overflow-x:clip}
+/* ---- a spot with a photograph opens with it, as wide as the column: the name lies over the lower left, and paper waves in
+   the page's own colour cut its foot. The banner is one element that stays while the page around it is redrawn (renderBan) */
+.detail{position:relative;--h:24.4rem}
+.detail.has-ban{background:linear-gradient(var(--sea) var(--h),var(--deep))}       /* the waves run out into exactly this colour */
+.ban{position:absolute;left:0;right:0;top:0;height:var(--h);overflow:hidden;visibility:hidden;color:#fff}
+.has-ban .ban{position:relative;visibility:visible}
+.bpic{position:absolute;inset:0;animation:show .4s ease}          /* its colour holds the place until the photograph has come */
+.bpic img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
+.bpic.in img{opacity:1}
+.bshade{position:absolute;inset:0;background:linear-gradient(rgba(14,30,38,.18),rgba(14,30,38,0) 35%,rgba(14,30,38,.72) 92%)}
+.bin{position:relative;height:100%;max-width:58rem;box-sizing:border-box;margin:0 auto;padding:0 1.25rem}
+.btext{position:absolute;left:1.25rem;width:fit-content;max-width:calc(100% - 2.5rem);bottom:3.9rem;transition:opacity .18s ease}
+.btext::before{content:"";position:absolute;z-index:-1;inset:-3.5rem -4rem -9rem -30rem;background:rgba(14,30,38,.42);filter:blur(3rem)}      /* the words carry their own soft shade, so they read on a white sky too */
+.bin{z-index:0}
+.btext h2{margin:0;font-weight:800;font-stretch:122%;font-size:3.375rem;line-height:1;letter-spacing:-.01em;white-space:nowrap;overflow-wrap:anywhere;text-shadow:0 0 1.4rem rgba(14,30,38,.45)}
+.btext h2.two{white-space:normal;text-wrap:balance}
+.btext p{margin:.7rem 0 0;max-width:36em;font-size:1.0625rem;font-weight:500;line-height:1.35;text-wrap:balance;text-shadow:0 0 .6rem rgba(14,30,38,.6)}
+.ban.swap .btext,.ban.swap .bcred{opacity:0}
+.bcred{position:absolute;right:1.25rem;bottom:2.6rem;max-width:60%;font-size:.6875rem;font-weight:500;line-height:1.2;color:rgba(255,255,255,.92);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 .4rem rgba(14,30,38,.7);transition:opacity .18s ease}
+.bcred:hover{text-decoration:underline}
+.bact{position:absolute;z-index:1;top:1.6rem;right:1.25rem;display:flex;gap:.5rem}
+.bbtn{display:inline-flex;align-items:center;gap:.45rem;box-sizing:border-box;overflow:hidden;white-space:nowrap;border:0;border-radius:999px;background:rgba(246,243,234,.95);color:#18343F;padding:.6rem 1rem;font-size:.875rem;font-weight:700;line-height:1;cursor:pointer;transition:background-color .15s ease}
+.bbtn:hover{background:#fff}
+.bbtn svg{width:1rem;height:1rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bbtn[aria-pressed=true] svg{fill:currentColor}
+.bback{display:none}
+.ban :focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:999px;box-shadow:0 0 0 7px #18343F}     /* light and dark, so one of them shows on any photograph */
+/* two sheets of paper that drift past each other: each goes on by exactly one of its waves (252 and 290 of 4000) and starts again
+   unseen, and rises and falls by a pixel or two. They are layers of their own, so nothing is drawn again while they move. */
+.bwave{position:absolute;left:0;right:0;bottom:-1px;height:2.5rem;pointer-events:none}
+.bwave svg{position:absolute;left:0;bottom:0;width:250rem;height:100%;display:block;overflow:visible}
+.bwave path{filter:drop-shadow(0 1px 2px rgba(14,34,42,.3))}
+.has-ban .bwave{animation:heave 7s ease-in-out infinite alternate}
+.has-ban .bwave svg{animation:drift1 15s linear infinite;will-change:transform}
+.has-ban .bwave svg+svg{animation:drift2 21s linear infinite}
+@keyframes drift1{to{transform:translateX(-6.3%)}}
+@keyframes drift2{from{transform:translateX(-7.25%)}}
+@keyframes heave{from{transform:translateY(-2px)} to{transform:translateY(1px)}}
+@media (prefers-reduced-motion:reduce){.has-ban .bwave,.has-ban .bwave svg{animation:none!important}}
+.has-ban .daybar{margin-top:1.4rem}
+.dh.low{display:none}
+/* ---- what there is to know about the place, and its year */
+.about{margin-top:1.75rem;container-type:inline-size}
+.about h3{margin:0 0 .9rem;font-weight:700;font-stretch:112%;font-size:1.375rem;line-height:1.15}
+.acols{display:grid;gap:1.4rem}
+.afacts{font-size:.9375rem;line-height:1.5}
+.afacts.wait{min-height:14.5rem}                      /* about what three facts take, until they have come */
+.afacts p{margin:0 0 .7rem} .afacts p:last-child{margin-bottom:0}
+.afacts b{font-weight:700}
+.awhen{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.1rem;font-size:.8125rem;line-height:1.4;color:var(--muted)}
+.awhen b{display:block;font-size:1rem;font-weight:700;line-height:1.35;color:var(--foam)}
+.awhen .hi b{color:var(--fire)}
+.awhen p{margin:0;text-wrap:balance}
+.abars{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:.3rem;align-items:end;height:5.75rem;margin-top:2rem}
+.abars i{position:relative;display:block;min-height:2px;border-radius:.25rem .25rem 0 0;background:color-mix(in srgb,var(--foam) 38%,transparent);transition:height .6s cubic-bezier(.3,.7,.2,1),background-color .4s ease}
+.abars .hi{background:var(--fire)}
+.abars em{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);padding-bottom:.15rem;font-style:normal;font-size:.75rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.amon{display:grid;grid-template-columns:repeat(12,1fr);gap:.1rem .3rem;margin-top:.35rem;text-align:center;font-size:.75rem;line-height:1.4}
+.amon b{font-weight:500} .amon .hi{font-weight:800}
+.amon span{font-size:.6875rem;color:var(--muted)}
+.acap{margin:.5rem 0 0;text-wrap:balance;font-size:.75rem;line-height:1.4;color:var(--muted)}
+.aend{margin:1.2rem 0 0;font-size:.8125rem;line-height:1.5;color:var(--muted);max-width:68ch}
+.aend+.aend{margin-top:.35rem}
+.aend a{color:var(--foam)}
+.about.new>*{animation:show .35s ease}
+@container (min-width:36rem){.acols.duo{grid-template-columns:1.15fr 1fr;gap:2.75rem} .afacts.wait{min-height:12rem}}
+@container (min-width:36rem) and (max-width:44rem){.acols.duo{gap:1.75rem}}
 /* two bars stay in reach while you scroll a spot: its name, then the days */
 .spotbar{position:sticky;top:0;z-index:7;height:0}
 .sb{position:absolute;left:0;right:0;top:0;height:2.6rem;display:flex;align-items:center;gap:.6rem;background:var(--sea);
@@ -671,8 +738,8 @@ opacity:0;transform:translateX(1.4rem);transition:opacity .3s ease,transform .45
 .modes svg{width:1.15rem;height:1.15rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .modes svg .cap{fill:currentColor;stroke:none}
 .marr svg{stroke-width:2.4}
-#verdict,#sub,#tabs,#list,#sea,.detail .wrap{transition:opacity .35s ease}
-.switching #verdict,.switching #sub,.switching #tabs,.switching #list,.switching #sea,.switching .detail .wrap{opacity:0;transition-duration:.2s}
+#verdict,#sub,#tabs,#list,#sea,.detail .wrap,.ban{transition:opacity .35s ease}
+.switching #verdict,.switching #sub,.switching #tabs,.switching #list,.switching #sea,.switching .detail .wrap,.switching .ban{opacity:0;transition-duration:.2s}
 body.ski .map{background:#E9EDF2}
 
 /* ---- the ski day card: mountains instead of waves, snow instead of rain, fog that drifts across the range */
@@ -723,7 +790,8 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
  .pick{padding-left:calc(1.5rem - 3px)}
  .list{flex:1 1 0;overflow-y:auto;min-height:5rem}
  .sea{margin-top:0}
- .wrap{padding:0 2.5rem}
+ .wrap,.bin{padding:0 2.5rem}
+ .btext{left:2.5rem;max-width:calc(100% - 5rem)} .bcred,.bact{right:2.5rem}
  .detail{min-height:100vh}
  /* the plots start where the map, the Table/Charts switch and the table start; the axis numbers hang in the page margin */
  .cdays,.cplot,.aclip{margin-left:0} .cp .hd{margin-left:0}
@@ -777,7 +845,7 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
  .sb{opacity:1;visibility:visible;transform:none;transition:none}
  .sb .burger,.sb .sbs{display:none}
  .back{display:grid}
- .daybar,.minis{order:1} .scene,.cam{order:2} .whead,.map{order:3} .winfo{order:4} .viewbar{order:5} .srcbar{order:6} .charts,.wgwrap{order:7} details.hourly{order:8}
+ .daybar,.minis{order:1} .scene,.cam,.about{order:2} .whead,.map{order:3} .winfo{order:4} .viewbar{order:5} .srcbar{order:6} .charts,.wgwrap{order:7} details.hourly{order:8}
  .dh{order:9} .note{order:10} footer{order:11}
  .dh{padding-top:1.4rem;height:auto} .dh h2,.dha [data-fav]{display:none} .dha{margin-left:0}
  .note{height:auto;display:block;margin-bottom:0}
@@ -806,6 +874,20 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
  .whead{margin-top:1rem}
  .mini{gap:.8rem;height:6rem} .minis::before{height:6.4rem} .minip{flex:0 0 7.75rem} .minit{display:none} .minir{flex:1;min-width:0;gap:.15rem;font-size:.8125rem} .miniu{margin-right:.4rem} .minir .mt{display:inline}
  .daybar{margin-top:0}
+ /* the photograph has the way back and the star on it; the bar with the name comes in once it has scrolled away */
+ .detail{--h:18.125rem}
+ .bact{left:.875rem;right:.875rem;top:.875rem;justify-content:space-between}
+ .bbtn{width:2.75rem;height:2.75rem;padding:0;justify-content:center} .bbtn svg{width:1.4rem;height:1.4rem} .bback{display:inline-flex} .bback svg{stroke-width:2.6;margin-left:-.1rem} .bsub{display:none}
+ .bfav .blab{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .btext{bottom:2.9rem} .btext h2{font-size:1.9375rem} .btext p{margin-top:.45rem;font-size:.875rem}
+ .bhook,.bcred{display:none}
+ .bwave svg{width:165rem}
+ .has-ban .spotbar{height:0}
+ .has-ban .sb{transition:transform .25s cubic-bezier(.3,.7,.2,1),visibility .25s}
+ .has-ban .spotbar:not(.stuck) .sb{visibility:hidden;transform:translateY(-100%)}
+ .has-ban .daybar{margin-top:.875rem}
+ .dh.low{display:flex}
+ .about{margin-top:1.6rem}
  .ex{display:none}
  .winfo{height:11.5rem;margin-top:.6rem}
  .whead .hd h3{font-size:1.05rem}
@@ -827,6 +909,7 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
  .lead .top{display:none}
  .finding .lead{display:none}
 }
+@media (max-height:34rem){.detail{--h:16rem}}       /* a phone on its side: the photograph leaves room for the days */
 @media (prefers-reduced-motion:reduce){
  *{animation:none!important;transition:none!important}
  .ga-bar{transform:none} .ga-draw{stroke-dashoffset:0} .ga-fade{opacity:1}
@@ -886,6 +969,7 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
 <script src="design/gear.js"></script>
 <script src="design/jokes.js"></script>
 <script src="design/gear-view.js"></script>
+<script src="about/index.js"></script>
 <script>
 (() => {
 'use strict';
@@ -2176,9 +2260,9 @@ function pickHour(i) {             // a tap on a column: that hour goes on the m
   if (key !== state.day) setDay(key, true);
   updateMap(s, h);
 }
-function checkStuck() {            // the small spot bar shows once the big name has scrolled off the top
+function checkStuck() {            // the small spot bar shows once the big name, or the photograph with it, has scrolled off the top
   const bar = document.querySelector('.spotbar'), head = document.querySelector('.dh');
-  if (bar && head) bar.classList.toggle('stuck', head.getBoundingClientRect().bottom < 0);
+  if (bar && head) bar.classList.toggle('stuck', banOn() ? bar.parentNode.getBoundingClientRect().top <= 0 : head.getBoundingClientRect().bottom < 0);
 }
 window.addEventListener('scroll', checkStuck, {passive: true});
 
@@ -2197,9 +2281,8 @@ function renderDetail() {
   const s = cur(), tz = s.tz, days = getDays(s), fav = favs.has(s.id);
   if (!days.some(d => d.key === state.day)) state.day = (days.find(d => d.dl.some(h => h.ms + HOUR > NOW)) || days[0]).key;
   const day = days.find(d => d.key === state.day), say = daySummary(s, day);
-  const facts = [s.region, countryName(s.country)].filter(Boolean).join(', ') + '. '
-    + (s.ski ? `Lifts from ${s.base} to ${s.top} m; the weather is for ${s.elev} m.` : `Faces ${compass(s.facing)}. Works on swell from ${compass(s.good[0])} round to ${compass(s.good[1])}.`)
-    + (s.notes ? ' ' + s.notes : '');
+  const facts = [s.region, countryName(s.country)].filter(Boolean).join(', ') + '. ' + layOf(s);
+  const was = placeNow();
   const tabs = days.map(d => {
     const best = maxBy(d.dl, h => h.score), name = dayName(d.ms, tz), on = (view === 'table' || state.zoom) && d.key === state.day;
     const pt = parts(d.ms, tz);
@@ -2212,9 +2295,11 @@ function renderDetail() {
     + `<button type="button" class="sbn" data-up="1">${esc(s.name)}</button>`
     + `<b class="num band-${band(top.score)}">${fmt(top.score)}<small>/10</small></b>`
     + `<button type="button" class="sbs" data-search="1" aria-label="Search ${V().many}">${LENS}</button>${starHTML(s, fav)}</div></div>`
-    + `<div class="dh"><h2>${esc(s.name)}</h2><div class="dha"><button type="button" class="follow" data-fav="${s.id}" aria-pressed="${fav}">${STAR}${fav ? 'In ' + V().my.toLowerCase() : 'Add to ' + V().my.toLowerCase()}</button>`
+    // the photograph carries the name and the buttons; on a phone the calendar stays at the foot of the page, as without one
+    + (aboutOf(s).photo ? '<div class="dh low"><div class="dha">'
+      : `<div class="dh"><h2>${esc(s.name)}</h2><div class="dha"><button type="button" class="follow" data-fav="${s.id}" aria-pressed="${fav}">${STAR}${fav ? 'In ' + V().my.toLowerCase() : 'Add to ' + V().my.toLowerCase()}</button>`)
     + `<button type="button" class="follow" data-sub="1" aria-haspopup="dialog">${CAL}Subscribe to calendar</button></div></div>`
-    + `<p class="note" title="${esc(facts)}">${esc(facts)}</p>`
+    + (aboutOf(s).photo ? '' : `<p class="note" title="${esc(facts)}">${esc(facts)}</p>`)
     + `<div class="daybar"><button type="button" class="panb" data-pan="-1" aria-label="Earlier days">‹</button>`
     + `<div class="daytabs" role="group" aria-label="Pick a day">${tabs}</div>`
     + '<button type="button" class="panb" data-pan="1" aria-label="Later days">›</button></div><div class="minis still"></div>';
@@ -2229,9 +2314,9 @@ function renderDetail() {
     + '<p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms of use</a></p>'
     + '</footer>';
   placeDetail(s, before, say, after);
-  const root = el('detail'), head = root.querySelector('.dh'), wrap = root.querySelector('.wgwrap');
-  fitName(head.querySelector('h2'));
-  root.querySelector('.spotbar').classList.toggle('stuck', head.getBoundingClientRect().bottom < 0);
+  const root = el('detail'), name = root.querySelector('.dh h2'), wrap = root.querySelector('.wgwrap');
+  if (name) fitName(name);
+  checkStuck();
   const tabsRow = root.querySelector('.daytabs');
   if (tabsRow) { tabsRow.addEventListener('scroll', edgeTabs, {passive: true}); requestAnimationFrame(edgeTabs); }
   rescale();
@@ -2243,7 +2328,194 @@ function renderDetail() {
   } else syncTabs(false);
   updateMap(s, state.hour != null && s.hrs[state.hour] ? s.hrs[state.hour] : mapHour(s, day));
   fitScene();
+  easeBan(was);
   requestAnimationFrame(() => checkMini(true));
+}
+/* ---------- the photograph of a place, and what there is to know about it
+   window.ABOUT (about/index.js, from tools/about.py) says per place whether it has a photograph and in which colour to hold
+   its place, a sentence for the banner, the busy months and the year month by month; the facts are in about/<id>.json. The
+   photograph and the facts are fetched when their place is opened. Whatever is missing is left out. */
+const PHOTOS = 'about/';                    // site/build.sh points this at GitHub Pages: Netlify counts what it hands on
+const aboutOf = s => (window.ABOUT || {})[s.id] || {};
+const calmly = () => window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+const layOf = s => (s.ski ? `Lifts from ${s.base} to ${s.top} m; the weather is for ${s.elev} m.` : `Faces ${compass(s.facing)}. Works on swell from ${compass(s.good[0])} round to ${compass(s.good[1])}.`)
+  + (s.notes ? ' ' + s.notes : '');
+function nameOf(s) {                // "Praia do Sul (Ericeira)": the name in large letters, what is in brackets with the region under it
+  const m = /^(.+?) \((.+)\)$/.exec(s.name), slug = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  // "Peniche (Supertubos)", whose id is supertubos: there the beach is the one in brackets and the town goes under it
+  const turn = m && s.id.includes(slug(m[2])) && !s.id.includes(slug(m[1]));
+  const big = m ? m[turn ? 2 : 1] : s.name, more = m ? m[turn ? 1 : 2] : '';
+  const where = [more, s.region, countryName(s.country)].filter((x, i, a) => x && x !== big && a.indexOf(x) === i);
+  return {big, where: where.join(', '), full: turn || !more || more === s.region ? big : s.name};
+}
+const banEl = document.createElement('div');
+banEl.className = 'ban';
+const paperWave = (y, long, from) => {      // one sheet: a crest every `long` px, 12 px from crest to trough
+  let d = `M${-from} 60V${y}`;          // well below the foot, so that nothing opens there as the sheet rises
+  for (let x = -from, up = -1; x < 4000; x += long / 2, up = -up) d += `c${(long * .182).toFixed(1)} 0 ${(long * .318).toFixed(1)} ${12 * up} ${long / 2} ${12 * up}`;
+  return d + 'V60Z';
+};
+banEl.innerHTML = '<div class="bpics"></div><div class="bshade"></div><div class="bin">'
+  + `<div class="bact"><button type="button" class="bbtn bback" data-home="1">${BACK}</button><button type="button" class="bbtn bfav">${STAR}<span class="blab"></span></button>`
+  + '<button type="button" class="bbtn bsub" data-sub="1" aria-haspopup="dialog">Subscribe to calendar</button></div>'
+  + '<div class="btext"><h2></h2><p><span class="bwhere"></span><span class="bhook"></span></p></div><a class="bcred" target="_blank" rel="noopener"></a></div>'
+  + `<div class="bwave" aria-hidden="true">${[[24, 252, 60, '#3B7278'], [36, 290, 200, 'var(--sea)']].map(([y, long, from, ink]) => `<svg viewBox="0 0 4000 40" preserveAspectRatio="none"><path d="${paperWave(y, long, from)}" fill="${ink}"/></svg>`).join('')}</div>`;
+const banOn = () => el('detail').classList.contains('has-ban');
+let banKey = null;
+function renderBan(s) {
+  const root = el('detail'), p = aboutOf(s).photo, at = document.body.classList, fav = favs.has(s.id), get = c => banEl.querySelector(c);
+  if (banEl.parentNode !== root) root.prepend(banEl);
+  const still = !banOn() || at.contains('nav') || at.contains('switching') || at.contains('notrans');      // nothing to change over from
+  root.classList.toggle('has-ban', !!p);
+  if (!p) { banKey = null; return; }
+  const b = get('.bfav'), wide = b.offsetWidth;
+  b.dataset.fav = s.id;
+  b.setAttribute('aria-pressed', fav);
+  get('.blab').textContent = (fav ? 'In ' : 'Add to ') + V().my.toLowerCase();
+  if (!still && wide && b.offsetWidth !== wide && !calmly()) b.animate([{width: wide + 'px'}, {width: b.offsetWidth + 'px'}], {duration: 250, easing: 'cubic-bezier(.3,.7,.2,1)'});
+  get('.bback').setAttribute('aria-label', 'Back to all ' + V().many);
+  // a phone on its home screen has a spot ready behind the list, but not open: its photograph waits until it is
+  const pic = get('.bpic:last-child');
+  if (!narrow.matches || atSpot) { if (!pic || pic.dataset.id !== s.id) banPic(s, p, still); }
+  if (banKey === s.id) return;
+  banKey = s.id;
+  const say = () => {
+    const n = nameOf(s), hook = aboutOf(s).hook, c = get('.bcred');
+    get('h2').textContent = n.big;
+    get('.bwhere').textContent = n.where;
+    get('.bhook').textContent = hook ? '. ' + hook : '';
+    c.href = p.src;
+    c.textContent = `Photo ${p.by}, ${p.lic}`;
+    fitBan();
+    banEl.classList.remove('swap');
+  };
+  clearTimeout(renderBan.t);
+  if (still) return say();
+  banEl.classList.add('swap');              // the words fade out, change, fade back in, like those of the day card
+  renderBan.t = setTimeout(say, 180);
+}
+function banPic(s, p, still) {      // the new photograph comes over the old one: first its colour, then the picture once it can be drawn whole
+  const box = banEl.querySelector('.bpics'), d = document.createElement('div'), img = new Image();
+  if (still) box.textContent = '';
+  d.className = 'bpic';
+  d.dataset.id = s.id;
+  d.style.background = p.tint;
+  if (still) d.style.animation = 'none';
+  img.alt = p.alt;
+  img.style.objectPosition = `${p.x}% ${p.y}%`;
+  img.src = PHOTOS + s.id + '.webp';
+  d.append(img);
+  box.append(d);
+  const show = () => d.classList.add('in');
+  img.decode().then(show, () => { if (img.naturalWidth) show(); });      // one that does not come leaves its colour
+  setTimeout(() => { while (d.parentNode === box && box.firstChild !== d) box.firstChild.remove(); }, 900);
+}
+function fitBan() {                 // a long name gets smaller letters, and a very long one a second line
+  const h = banEl.querySelector('h2');
+  h.className = '';
+  h.style.fontSize = '';
+  const full = parseFloat(getComputedStyle(h).fontSize), over = h.scrollWidth / Math.max(1, h.clientWidth);
+  if (over <= 1) return;
+  if (over < 1.36) h.style.fontSize = Math.floor(full / over * 10) / 10 + 'px';
+  else { h.className = 'two'; h.style.fontSize = full * .85 + 'px'; }
+}
+// what the reader is looking at, before the page is redrawn: the last of these that has reached the upper half of the screen
+function placeNow() {
+  const seen = ['.scene', '.cam', '.whead', '.viewbar'].map(c => [c, document.querySelector('#detail ' + c)]).filter(x => x[1]).map(([c, e]) => [c, e.getBoundingClientRect().top]);
+  const [at, y] = seen.filter(x => x[1] < window.innerHeight / 2).pop() || seen[0] || [];
+  return {at, y, ban: banOn()};
+}
+// from a place with a photograph to one without, or the other way: at the top the page slides to its new height with the banner
+// on it; further down nothing moves at all, however long the parts above are at the new place
+function easeBan(was) {
+  const root = el('detail'), wrap = root.querySelector(':scope > .wrap'), on = document.body.classList, now = was.at && document.querySelector('#detail ' + was.at);
+  if (!now || on.contains('nav') || on.contains('switching')) return;
+  const d = was.y - now.getBoundingClientRect().top;
+  if (was.at !== '.scene' || was.y < 0) return window.scrollBy(0, -d);
+  if (Math.abs(d) < 1 || was.ban === banOn() || calmly()) return;
+  const how = {duration: 450, easing: 'cubic-bezier(.3,.7,.2,1)'}, off = `translateY(${banOn() ? d : -d}px)`;
+  banEl.animate(banOn() ? [{transform: off, opacity: 0}, {opacity: 1, offset: .4}, {transform: 'none'}]
+    : [{visibility: 'visible', transform: 'none', opacity: 1}, {visibility: 'visible', opacity: 0, offset: .4}, {visibility: 'visible', transform: off, opacity: 0}], how);
+  wrap.animate([{transform: `translateY(${d}px)`}, {transform: 'none'}], how).onfinish = () => { checkStuck(); checkMini(); };
+}
+window.addEventListener('resize', fitBan);
+if (document.fonts) document.fonts.ready.then(fitBan);
+
+const aboutEl = document.createElement('section');
+aboutEl.className = 'about';
+const factsKept = {};                // what has come, by place; a promise while it is on its way
+let aboutKey = null;
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function monthWords(list) {          // [10, 11, 12, 1] is "October to January", [5, 7, 8, 9] "May and July to September"
+  const on = m => list.includes((m + 11) % 12 + 1), words = [];
+  if (MONTHS.every((x, i) => on(i + 1))) return 'All year';
+  for (let m = 1; m <= 12; m++) if (on(m) && !on(m - 1)) {
+    let n = 1;
+    while (on(m + n)) n++;
+    const a = MONTHS[m - 1], z = MONTHS[(m + n - 2) % 12];
+    if (n > 2) words.push(a + ' to ' + z); else words.push(...(n === 2 ? [a, z] : [a]));
+  }
+  return words.length > 1 ? words.slice(0, -1).join(', ') + ' and ' + words[words.length - 1] : words[0] || '';
+}
+const factsHTML = rows => rows.map(([a, b]) => `<p><b>${esc(a)}</b> ${esc(b)}</p>`).join('');
+function yearHTML(s, a) {            // the best months, the busy ones, and the year as twelve bars
+  const y = a.year || {}, best = y.best || [], busy = a.busy || [], good = y.good || [], water = y.water || [];
+  const top = Math.max(0, ...good), high = good.indexOf(top), n = best.length ? Math.round(best.reduce((t, m) => t + (good[m - 1] || 0), 0) / best.length) : 0;
+  const cls = i => best.includes(i + 1) ? ' class="hi"' : '', warm = water.some(t => t != null);
+  let html = '';
+  if (best.length || busy.length) html += '<div class="awhen">'
+    + (best.length ? `<p class="hi">${s.ski ? 'Best on snow' : 'Best for surf'}<b>${monthWords(best)}</b>${n ? `About ${n} good day${n === 1 ? '' : 's'} a month` : ''}</p>` : '')
+    // a summer crowd is on the sand; where the winter is the busy time it is the surfers who come
+    + (busy.length ? `<p>Busiest<b>${monthWords(busy)}</b>${!s.ski && busy.every(m => m > 5 && m < 10) ? 'On the beach, that is.' : ''}</p>` : '') + '</div>';
+  if (top > 0) html += `<div class="abars" role="img" aria-label="Days a month with good hours${warm ? ', and the water temperature' : ''}: ${MONTHS.map((m, i) => `${m} ${Math.round(good[i] || 0)}${water[i] == null ? '' : `, ${Math.round(water[i])} °C`}`).join('; ')}">`
+    + MONTHS.map((m, i) => `<i${cls(i)} style="height:${((good[i] || 0) / top * 100).toFixed(1)}%">${i === high ? `<em>${Math.round(top)}</em>` : ''}</i>`).join('') + '</div>'
+    + `<div class="amon" aria-hidden="true">${MONTHS.map((m, i) => `<b${cls(i)}>${m[0]}</b>`).join('')}${warm ? MONTHS.map((m, i) => `<span>${water[i] == null ? '' : Math.round(water[i]) + '°'}</span>`).join('') : ''}</div>`
+    + `<p class="acap">Days a month with good hours${warm ? ', water in °C' : ''}, 2023 to 2025.</p>`;
+  return html && `<div class="ayear">${html}</div>`;
+}
+function renderAbout(s) {            // under the camera; it stays as it is until another place is opened
+  const a = aboutOf(s), p = a.photo, open = !narrow.matches || atSpot;
+  const kept = factsKept[s.id], has = a.busy && location.protocol !== 'file:' && !(kept && !kept.length && !kept.then);     // a place with busy months has a file of facts
+  if (aboutKey !== s.id || !aboutEl.firstChild) {
+    aboutKey = s.id;
+    const year = yearHTML(s, a), old = [...aboutEl.querySelectorAll('.abars i')].map(i => i.style.height);
+    const facts = !has ? '' : `<div class="afacts${kept && !kept.then ? '">' + factsHTML(kept) : ' wait">'}</div>`;
+    aboutEl.innerHTML = !(facts || year || p) ? '' : `<h3>About ${esc(nameOf(s).full)}</h3>`
+      + (facts || year ? `<div class="acols${facts && year ? ' duo' : ''}">${facts}${year}</div>` : '')
+      + (p ? `<p class="aend">${esc(layOf(s))}</p><p class="aend">Photo by <a href="${esc(p.src)}" target="_blank" rel="noopener">${esc(p.by)}</a>, `
+        + (p.licurl ? `<a href="${esc(p.licurl)}" target="_blank" rel="noopener">${esc(p.lic)}</a>` : esc(p.lic)) + ', cropped.</p>' : '');
+    aboutEl.classList.remove('new');
+    void aboutEl.offsetWidth;
+    aboutEl.classList.add('new');
+    const bars = [...aboutEl.querySelectorAll('.abars i')];
+    if (old.length && bars.length) {                    // the bars grow and shrink from the last place's year into this one's
+      const to = bars.map(i => i.style.height);
+      bars.forEach((b, i) => { b.style.height = old[i]; });
+      void aboutEl.offsetWidth;
+      bars.forEach((b, i) => { b.style.height = to[i]; });
+    }
+  }
+  if (!aboutEl.firstChild) return aboutEl.remove();
+  if (camEl.nextSibling !== aboutEl) camEl.after(aboutEl);
+  if (has && open && !kept) {
+    factsKept[s.id] = fetch(`about/${s.id}.json`).then(r => r.ok ? r.json() : {}).then(j => (j.facts || {}).en || []).catch(() => null).then(rows => {
+      factsKept[s.id] = rows;                           // null: no answer, asked for again when the place is next opened
+      if (aboutKey === s.id) putFacts(rows || []);
+    });
+  }
+}
+function putFacts(rows) {            // into the room that was held for them; where it was not quite right it is eased, or made up for above the screen
+  const box = aboutEl.querySelector('.afacts.wait');
+  if (!box) return;
+  const below = aboutEl.nextElementSibling, y = below && below.getBoundingClientRect().top, h = box.offsetHeight;
+  if (!rows.length) { box.parentNode.classList.remove('duo'); box.remove(); return y < 0 ? window.scrollBy(0, below.getBoundingClientRect().top - y) : undefined; }
+  box.classList.remove('wait');
+  box.innerHTML = factsHTML(rows);
+  const now = box.offsetHeight, moved = below ? below.getBoundingClientRect().top - y : 0;
+  if (moved && y < 0) return window.scrollBy(0, moved);
+  if (calmly()) return;
+  if (moved) box.animate([{height: h + 'px', overflow: 'hidden'}, {height: now + 'px', overflow: 'hidden'}], {duration: 350, easing: 'cubic-bezier(.3,.7,.2,1)'});
+  box.animate([{opacity: 0}, {opacity: 1}], {duration: 350});
 }
 /* ---------- the live camera, under the day card
    Only players that their owners offer for embedding (spot.cam). The player is one element that stays where it
@@ -2289,20 +2561,23 @@ function placeDetail(s, before, say, after) {
   // The day card and the camera block are kept as they are while everything around them is redrawn: the card
   // eases into the new spot the way it does into another day, and a running stream is not restarted.
   const root = el('detail'), key = s.id + '|' + state.day;
-  let wrap = root.firstElementChild, scene = wrap && wrap.querySelector(':scope > .scene');
+  let wrap = root.querySelector(':scope > .wrap'), scene = wrap && wrap.querySelector(':scope > .scene');
   if (scene && scene.classList.contains('ski-scene') !== !!s.ski) scene = null;       // the other sport has another card
   if (scene) {
-    [...wrap.childNodes].forEach(n => { if (n !== scene && n !== camEl) n.remove(); });
+    [...wrap.childNodes].forEach(n => { if (n !== scene && n !== camEl && n !== aboutEl) n.remove(); });
     scene.insertAdjacentHTML('beforebegin', before);
     wrap.insertAdjacentHTML('beforeend', after);
     if (scene.dataset.key !== key) morphScene(scene, say, key);
   } else {
-    root.innerHTML = '<div class="wrap">' + before + sceneHTML(say) + after + '</div>';
-    wrap = root.firstElementChild;
+    if (wrap) wrap.remove();
+    root.insertAdjacentHTML('beforeend', '<div class="wrap">' + before + sceneHTML(say) + after + '</div>');
+    wrap = root.lastElementChild;
     scene = wrap.querySelector(':scope > .scene');
     scene.dataset.key = key;
   }
   renderCam(s, scene);
+  renderAbout(s);
+  renderBan(s);
 }
 // Three states in one frame of one size: playing here, playing on the camera's own site, or no camera.
 // A camera films today only: on any other day the frame says so, and offers the way back to today.
