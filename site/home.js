@@ -94,7 +94,7 @@ const row = DARK || root.classList.contains('film') ? null : cams($('shots'), li
 function place(q) {
   // the story takes its time over the bay (BEND more, while the arrows run), at the cameras (`cam`) and in the wind on the mountains (`gale`): p stands still at those two; `tale` is p with the wind in it
   const d = part(q, 0, DIVE), all = part(q, DIVE, 1) * END, p1 = all < .165 ? all : all < .35 + BEND ? .165 + (all - .165) * .185 / (.185 + BEND) : all - BEND, cam = clamp((p1 - .72) / CAM), tale = p1 < .72 ? p1 : Math.max(.72, p1 - CAM), gale = clamp((tale - 1.27) / GALE), p = tale < 1.27 ? tale : Math.max(1.27, tale - GALE), dive = d < 1, d2 = part(p, .97, 1.14);
-  const up2 = step(p, 1.30, 1.40), back = step(p, 1.395, 1.47), gone2 = step(p, 1.47, 1.495), out2 = p > 1.29, room = p > 1.497, rise = step(p, 1.685, 1.765), kitted = p > 1.635;
+  const up2 = step(p, 1.30, 1.40), back = step(p, 1.395, 1.47), gone2 = step(p, 1.47, 1.495), out2 = p > 1.29, room = p > 1.497, rise = step(p, 1.735, 1.815), kitted = p > 1.635;
   const winter = p > .95, shrink = step(p, .40, .475), gone = step(p, .475, .50), sway = calm.matches ? 0 : Math.sin(clock * .7) * 1.2;
   root.classList.toggle('winter', winter); root.classList.toggle('last', p > .6);
   const warm = step(p, .722, .79), cold = step(p, .8, .88), sand = [249, 224, 172], b = [227, 233, 242]; set(stage, 'background', `rgb(${[221, 228, 227].map((v, i) => Math.round(mix(mix(mix(mix(v, b[i], tone), sand[i], warm), b[i], cold), 243, step(p, 1.49, 1.535))))})`);
@@ -155,10 +155,10 @@ function place(q) {
   if (p < 1.14 || p > 1.37) for (const id of ['high', 'low']) $(id).style.visibility = 'hidden';
   if (!windy) $('gust').style.visibility = 'hidden';
   const o = step(d, .06, .24); show($('b0'), 1 - o, 0);
-  beat('c1', p, .172, .192, .214, .228); beat('c2', p, .226, .242, .268, .282); beat('c3', p, .282, .3, .335, .355); beat('b3', p, .575, .61, .69, .72); if (!DARK) beat('cams', cam, .16, .32, .84, .98); shots.forEach((el, i) => { const n = shots.length, v = step(cam, .14 + i * .03, .38 + i * .03), side = narrow ? 1 : (i % 3) - 1 || (i % 2 ? .4 : -.4); set(el, 'transform', `translate(${(side * (1 - v) * W * .3).toFixed(1)}px,${((1 - v) * H * .4).toFixed(1)}px) rotate(${([-1.6, 1.1, 1.7, 1.3, -1.2][i % 5] * (narrow ? .6 : 1) + side * 12 * (1 - v)).toFixed(2)}deg)`); }); beat('w1', tale, 1.12, 1.165, 1.275, 1.315); beat('w2', tale, 1.37, 1.42, 1.57, 1.605); beat('g1', p, 1.54, 1.575, 1.67, 1.70); beat('g2', p, 1.725, 1.765, 3, 3.1);
+  beat('c1', p, .172, .192, .214, .228); beat('c2', p, .226, .242, .268, .282); beat('c3', p, .282, .3, .335, .355); beat('b3', p, .575, .61, .69, .72); if (!DARK) beat('cams', cam, .16, .32, .84, .98); shots.forEach((el, i) => { const n = shots.length, v = step(cam, .14 + i * .03, .38 + i * .03), side = narrow ? 1 : (i % 3) - 1 || (i % 2 ? .4 : -.4); set(el, 'transform', `translate(${(side * (1 - v) * W * .3).toFixed(1)}px,${((1 - v) * H * .4).toFixed(1)}px) rotate(${([-1.6, 1.1, 1.7, 1.3, -1.2][i % 5] * (narrow ? .6 : 1) + side * 12 * (1 - v)).toFixed(2)}deg)`); }); beat('w1', tale, 1.12, 1.165, 1.275, 1.315); beat('w2', tale, 1.37, 1.42, 1.57, 1.605); beat('g1', p, 1.54, 1.575, 1.67, 1.70); beat('g2', p, 1.755, 1.80, 3, 3.1);
   // the racks
   const below = narrow && !film ? H - foot2 - 22 - ph * kn - H * .025 : 0;      // (on a phone the two that were picked stand under the phones, where there is room for them)
-  rackAt.visibility = room ? 'visible' : 'hidden'; if (room && racks) racks({W, H, k: rack.width / W, run: part(p, 1.505, 1.735), pick: step(p, 1.71, 1.785), clear: step(p, 1.70, 1.785), picks: kits.map((k, i) => below > 170 ? [k.x + (i ? 1 : -1) * W * .02, H - below + 6, Math.min(below - 34, H * .36)] : [k.x + (i ? 1 : -1) * pw * kn * (narrow ? .5 : .98), k.y - ph * kn * (narrow ? .56 : .47) , ph * kn * (narrow ? .8 : .98)]), narrow, time: clock, still: calm.matches});
+  rackAt.visibility = room ? 'visible' : 'hidden'; if (room && racks) racks({W, H, k: rack.width / W, run: part(p, 1.505, 1.735), pick: part(p, 1.70, 1.80), clear: step(p, 1.745, 1.805), picks: kits.map((k, i) => below > 170 ? [k.x + (i ? 1 : -1) * W * .02, H - below + 6, Math.min(below - 34, H * .36)] : [k.x + (i ? 1 : -1) * pw * kn * (narrow ? .5 : .98), k.y - (1 - rise) * H - ph * kn * (narrow ? .56 : .47), ph * kn * (narrow ? .8 : .98)]), narrow, time: clock, still: calm.matches});
   // sunny, snowy
   const roll = step(p, .722, .805), off = step(p, .89, .96); $('turn').style.visibility = p > .7225 && off < 1 ? 'visible' : 'hidden'; $('turn').style.opacity = 1;
   const side = pw * pair.near * .5 + coin * .2, cx = pair.x + mix(-side, side, over) - (1 - roll) * W * .3 + off * W * .3, cy = pair.y - ph * pair.near * .5 + coin * .72 - Math.sin(over * Math.PI) * coin * .75 + (1 - roll + off) * H;       // it rises, goes over the phone and sets
@@ -171,7 +171,7 @@ function place(q) {
 // Where the page rests, one screen of scrolling apart (as `all`): the opening, the question, the swell in three steps, the
 // score, the cameras, the turn from sun to snow, the mountains, the wind over them, the racks, the two that were picked. Scrolling only says which
 // of them is wanted; the way there is the clock's, WAY seconds each, so it runs evenly however the page was scrolled.
-const RESTS = [0, .03, .165 + .036 * (1 + BEND / .185), .165 + .085 * (1 + BEND / .185), .165 + .153 * (1 + BEND / .185), .68 + BEND, .72 + BEND + CAM * .62, .884 + BEND + CAM, 1.25 + BEND + CAM, 1.27 + GALE * .62 + BEND + CAM, 1.64 + GALE + BEND + CAM, 1.86 + GALE + BEND + CAM], WAY = [2.3, 1.7, 1.8, 1.8, 3, 1.9, 3, 3.4, 3, 3.6, 2];
+const RESTS = [0, .03, .165 + .036 * (1 + BEND / .185), .165 + .085 * (1 + BEND / .185), .165 + .153 * (1 + BEND / .185), .68 + BEND, .72 + BEND + CAM * .62, .884 + BEND + CAM, 1.25 + BEND + CAM, 1.27 + GALE * .62 + BEND + CAM, 1.64 + GALE + BEND + CAM, 1.86 + GALE + BEND + CAM], WAY = [2.3, 1.7, 1.8, 1.8, 3, 1.9, 3, 3.4, 3, 3.6, 2.8];
 if (DARK) { RESTS.splice(6, 1); WAY.splice(5, 1); track.querySelector('.stop:nth-last-of-type(1)').remove(); track.style.height = RESTS.length * 100 + 'svh'; }
 const toQ = v => { const i = Math.min(RESTS.length - 2, Math.max(0, Math.floor(v))), a = mix(RESTS[i], RESTS[i + 1], v - i); return v <= 0 ? 0 : i ? DIVE + a / END * (1 - DIVE) : (v - i) * (DIVE + RESTS[1] / END * (1 - DIVE)); };
 const want = () => { const v = clamp(scrollY / stage.clientHeight, 0, RESTS.length - 1); return calm.matches ? Math.round(v) : v; };
@@ -184,7 +184,7 @@ function follow(dt) {
 // Every frame the screen has is drawn: at half of them, which was tried, what moves was seen to step on a screen of 120 a
 // second. Only an opening in which nothing but the phone's own picture moves is left alone.
 let beat_ = .016, usual = .016;
-const quiet = () => step_ === want() && !speed && step_ === 0 && playing && Math.abs(tone - (showing ? 1 : 0)) < .004 && Math.hypot(hand[0] - held2[0], hand[1] - held2[1]) < 4e-4;
+const quiet = () => !dive && here === 0 && step_ === want() && !speed && step_ === 0 && playing && Math.abs(tone - (showing ? 1 : 0)) < .004 && Math.hypot(hand[0] - held2[0], hand[1] - held2[1]) < 4e-4;
 function frame(t) {
   if (!seen) return;
   requestAnimationFrame(frame);
@@ -206,18 +206,29 @@ function wind() {
 }
 let settled = 1e12;
 const held = /^#p=([\d.]+)$/.exec(location.hash);      // #p=0.3 holds the story there, for a picture
-// the header's line: a small sea as wide as there is room, and the fish on it as far along as the page
-const line = $('swim'), waves = line.querySelectorAll('path'), fish = line.querySelector('.fish'); let long = 0, was = -1;
-const sea = x => 19 + 4 * Math.sin(x / 10);
+const LAST = RESTS.length - 1;
+// The way down the side of the page: a thin sea stood on end, a stop for every scene, blue from the snow on. The fish dives along
+// it as far as the story has come; where the page rests it turns to the page again.
+const rail = $('rail'), line = $('swim'), [case_, sea_, done_] = line.querySelectorAll('path'), come = line.querySelector('#come rect'), fish = rail.querySelector('.fish');
+const SIGN = {surf: '<path d="M2 9c2.500-3 4.500-3 6.700 0s4.200 3 6.600 0 4.200-3 6.700 0M2 16c2.500-3 4.500-3 6.700 0s4.200 3 6.600 0 4.200-3 6.700 0"/>', cams: '<path d="M3 7h11v10H3zM14 10.500l7-3v9l-7-3"/>', snow: '<path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9"/>', high: '<path d="M2 19 9 6l4 6.500 2.500-3L22 19Z"/>', gear: '<path d="M8.500 21.500C5 15 5.500 7 10 2.500 14.500 7 15 15 11.500 21.500ZM18.500 4.500v16"/>'};
+const STOPS = [['The start'], ['Worth the trip?', 'surf'], ['Out at sea'], ['Round the point'], ['In the bay'], ['The score'], ['Live cameras', 'cams'], ['Sun to snow', 'snow'], ['Up the mountain', 'high'], ['The wind'], ['Lots of gear', 'gear'], ['Yours for the day']].filter((_, i) => !(DARK && i === 6)), COLD = DARK ? 6 : 7;
+const stops = STOPS.map(([name, sign], i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', name); b.className = (sign ? 'big' : '') + (i >= COLD ? ' cold' : ''); b.innerHTML = `<i>${sign ? `<svg viewBox="0 0 24 24" aria-hidden="true">${SIGN[sign]}</svg>` : ''}</i><span>${name}</span>`; b.addEventListener('click', () => { go(i); b.blur(); }); rail.append(b); return b; });
+let long = 0, was = -1, dive = 0, dived = 9, here = -1, told = 0, bend = [22, 7, 24]; const TOP = 16, side = y => bend[0] + bend[1] * Math.sin(y / bend[2]);
 function swim() {
-  const w = line.clientWidth, all = root.scrollHeight - innerHeight, k = held ? now : clamp(step_ < RESTS.length - 1.001 ? step_ * stage.clientHeight / all : scrollY / all), x = mix(18, w - 14, k), same = Math.abs(x - was) < .05 && w === long; if (same) return;
-  const d = (a, b) => { let s = `M${a} ${sea(a).toFixed(1)}`; for (let i = a + 3; i < b; i += 3) s += `L${i.toFixed(1)} ${sea(i).toFixed(1)}`; return s + `L${b.toFixed(1)} ${sea(b).toFixed(1)}`; };
-  if (w !== long) { long = w; waves[0].setAttribute('d', d(2, w - 2)); } was = x; waves[1].setAttribute('d', d(2, Math.max(3, x - 14)));
-  fish.setAttribute('transform', `translate(${x.toFixed(1)} ${(sea(x) - 1).toFixed(1)}) rotate(${(Math.cos(x / 10) * 11).toFixed(1)})`);
+  const h = Math.round(Math.min(H * (narrow ? .46 : .64), 640)); if (h !== long) {
+    long = h; bend = narrow ? [13, 3.200, 15] : [26, 7, 24]; rail.style.height = h + 'px'; let d = ''; for (let y = TOP; y <= h - TOP; y += 3) d += (d ? 'L' : 'M') + side(y).toFixed(1) + ' ' + y; for (const p of [case_, sea_, done_]) p.setAttribute('d', d);
+    const at = i => mix(TOP, h - TOP, i / LAST), g = line.querySelector('#deep'), cut = at(COLD - .5) / h; g.setAttribute('y2', h); g.children[1].setAttribute('offset', cut - .04); g.children[2].setAttribute('offset', cut + .04); stops.forEach((b, i) => { b.style.left = side(at(i)) + 'px'; b.style.top = at(i) + 'px'; }); was = -1;
+  }
+  const k = held ? now : clamp(step_ / LAST), y = mix(TOP, h - TOP, k), n = Math.round(k * LAST), rests = Math.abs(k * LAST - n) < .06;
+  dive += (clamp(speed * 1.500, -1, 1) - dive) * (1 - Math.exp(-beat_ * 7)); if (Math.abs(dive) < .002) dive = 0;
+  if (Math.abs(y - was) < .02 && dive === dived && here === (rests ? n : -1)) return; was = y; dived = dive;
+  come.setAttribute('height', (y + 20).toFixed(1)); const lean = Math.atan(bend[1] / bend[2] * Math.cos(y / bend[2])) * 57 * dive * dive;
+  fish.setAttribute('transform', `translate(${side(y).toFixed(2)} ${y.toFixed(2)}) scale(${narrow ? .62 : 1}) rotate(${(-90 * dive - lean * Math.sign(dive || 1)).toFixed(1)})`);
+  if (here !== (rests ? n : -1)) { here = rests ? n : -1; stops.forEach((b, i) => { b.classList.toggle('here', i === here); b.classList.toggle('past', i <= k * LAST + .1); b.classList.remove('told'); if (i === here) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); clearTimeout(told); if (here > 0) { stops[here].classList.add('told'); told = setTimeout(() => stops.forEach(b => b.classList.remove('told')), 1900); } }
 }
 // One stroke, one scene. A finger has the browser's own resting places for that (home.css); a wheel's notch is too short for
 // them and a trackpad's run too long, so those are counted here: a new stroke moves one on, what is left of an old one nothing.
-const LAST = RESTS.length - 1, go = i => { const H = stage.clientHeight, from = scrollY; scrollTo({top: Math.max(0, i) * H, behavior: (i > LAST || from > LAST * H + 2) && !calm.matches ? 'smooth' : 'instant'}); };
+const go = i => { const H = stage.clientHeight, from = scrollY; scrollTo({top: Math.max(0, i) * H, behavior: (i > LAST || from > LAST * H + 2) && !calm.matches ? 'smooth' : 'instant'}); };
 let strokeAt = 0, wheelAt = 0, wheelBy = 0;
 addEventListener('wheel', e => {
   if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
@@ -233,10 +244,7 @@ addEventListener('keydown', e => {
 $('down').addEventListener('click', e => { e.preventDefault(); go(1); });
 // Surf and Ski in the header go to their part of the story: the first scene at sea, and the sun that turns into a snowflake
 const PARTS = {surf: 1, ski: DARK ? 6 : 7}; document.querySelectorAll('[data-to]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(PARTS[a.dataset.to]); }));
-line.addEventListener('click', e => { const r = line.getBoundingClientRect(); go(Math.round(clamp((e.clientX - r.left - 18) / (r.width - 32)) * (root.scrollHeight - innerHeight) / stage.clientHeight)); });
-addEventListener('scroll', () => { if (!seen) swim(); }, {passive: true});
-// the fish swims in the very middle of the page: both sides of the header get the room of the wider one
-{ const sides = [document.querySelector('.name'), document.querySelector('.ways')], glass = document.querySelector('.glass'), watch = new ResizeObserver(() => { glass.style.setProperty('--side', Math.ceil(Math.max(...sides.map(e => e.offsetWidth))) + 'px'); swim(); }); sides.forEach(e => watch.observe(e)); }
+addEventListener('scroll', () => rail.classList.toggle('gone', scrollY > (LAST + .35) * stage.clientHeight), {passive: true});
 addEventListener('resize', () => { size(); swim(); }); size(); step_ = want(); now = held ? +held[1] : toQ(step_);
 new IntersectionObserver(e => { const was = seen; seen = e[0].isIntersecting; if (seen && !was) { last = performance.now(); requestAnimationFrame(frame); } }).observe(stage);
 // The page is there at once; what the later scenes need is made behind it, a piece at a time.

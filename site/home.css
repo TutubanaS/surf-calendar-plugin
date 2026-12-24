@@ -16,17 +16,32 @@ h2{font-weight:850;font-stretch:125%;font-size:clamp(1.55rem,2.7vw,2.5rem);line-
 .go{display:inline-block;white-space:nowrap;padding:.7rem 1.25rem;border-radius:999px;background:var(--ink);color:var(--foam);font-weight:700;text-decoration:none;transition:background .3s var(--out),transform .3s var(--out)}
 .go:hover{transform:scale(1.04)}.go:active{transform:scale(.98)}
 
-/* one sheet of glass, like the app's bars: the fish swims along the line as far as the page has gone */
+/* one sheet of glass, like the app's bars */
 .bar{position:fixed;z-index:20;inset:0 0 auto;padding:calc(env(safe-area-inset-top) + .9rem) var(--pad) 0;pointer-events:none}
-.glass{pointer-events:auto;display:grid;grid-template-columns:minmax(0,1fr) min(26rem,100% - 2*(var(--side,23rem) + var(--gap))) minmax(0,1fr);--gap:clamp(.7rem,2vw,1.8rem);align-items:center;gap:var(--gap);max-width:76rem;margin:0 auto;padding:.45rem;border-radius:999px;background:#FAFCFB;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),0 14px 30px -16px rgba(12,32,40,.5)}
-.name{justify-self:start;padding-left:.9rem;font-weight:850;font-stretch:122%;font-size:1.125rem;letter-spacing:-.015em;text-decoration:none;white-space:nowrap}
-.ways{justify-self:end;display:flex;align-items:center;justify-content:flex-end;gap:clamp(.7rem,1.6vw,1.4rem)}
-.swim{width:100%;height:2.4rem;overflow:visible;cursor:pointer}
-.swim path{fill:none;stroke-width:3.5;stroke-linecap:round}
-.swim .sea{stroke:#C2D0D1}
-.swim .done{stroke:var(--teal)}
-.swim .fish path{fill:#FF8E37;stroke:#FAFCFB;stroke-width:4;stroke-linejoin:round;paint-order:stroke}
-.swim .fish circle{fill:#1F4F59}
+.glass{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:76rem;margin:0 auto;padding:.45rem;border-radius:999px;background:#FAFCFB;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),0 14px 30px -16px rgba(12,32,40,.5)}
+.name{padding-left:.9rem;font-weight:850;font-stretch:122%;font-size:1.125rem;letter-spacing:-.015em;text-decoration:none;white-space:nowrap}
+.ways{display:flex;align-items:center;justify-content:flex-end;gap:clamp(.7rem,1.6vw,1.4rem)}
+.rail{position:fixed;z-index:19;right:max(.9rem,calc(50vw - 46.5rem));top:50%;width:3.2rem;transform:translateY(-46%);transition:opacity .5s var(--out)}
+.rail.gone{opacity:0;pointer-events:none}
+.swim,.diver{display:block;width:100%;height:100%;overflow:visible} .diver{position:absolute;z-index:2;inset:0;pointer-events:none}
+.swim path{fill:none;stroke-linecap:round}
+.swim .case{stroke:#FAFCFB;stroke-width:12;filter:drop-shadow(0 .25rem .35rem rgba(10,30,38,.28))}
+.swim .sea{stroke:#C6D3D4;stroke-width:4.5}
+.swim .done{stroke:url(#deep);stroke-width:4.5}
+.fish path{fill:#FF8E37;stroke:#FAFCFB;stroke-width:4;stroke-linejoin:round;paint-order:stroke}
+.fish circle{fill:#1F4F59}
+.diver .fish{filter:drop-shadow(0 .2rem .25rem rgba(10,30,38,.35))}
+/* the stops: a scrap of paper each, the ones where something new begins with its sign on it, and its name when it is there */
+.rail button{position:absolute;display:grid;place-items:center;width:2.2rem;height:2.2rem;margin:-1.1rem 0 0 -1.1rem;border:0;padding:0;background:none;color:var(--teal);cursor:pointer}
+.rail button i{display:grid;place-items:center;width:.62rem;height:.62rem;border-radius:50%;background:#FAFCFB;box-shadow:0 0 0 2px #C6D3D4;transition:transform .35s var(--out),box-shadow .35s}
+.rail button.big i{width:1.75rem;height:1.75rem;box-shadow:0 .25rem .5rem rgba(10,30,38,.28)}
+.rail button svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rail button.past:not(.big) i{box-shadow:0 0 0 2px currentColor} .rail button.cold{color:#3D67B8}
+.rail button:hover i{transform:scale(1.18)}
+.rail button.here i{transform:scale(0)}
+.rail button span{position:absolute;right:2.9rem;top:50%;padding:.34rem .8rem .4rem;border-radius:999px;background:#FAFCFB;color:var(--ink);font-family:inherit;font-weight:750;font-stretch:106%;font-size:.875rem;white-space:nowrap;box-shadow:0 .5rem 1.1rem -.3rem rgba(10,30,38,.45);opacity:0;transform:translate(.6rem,-50%);pointer-events:none;transition:opacity .3s,transform .45s var(--out)}
+.rail button:hover span,.rail button:focus-visible span,.rail button.told span{opacity:1;transform:translate(0,-50%)}
+.flat .rail{display:none}
 .glass nav{display:flex;gap:.2rem}
 .glass nav a{display:flex;align-items:center;gap:.45rem;padding:.6rem .85rem;border-radius:999px;font-weight:650;text-decoration:none;transition:background .3s var(--out)}
 .glass nav a:hover{background:rgba(18,48,58,.09)}
@@ -159,6 +174,8 @@ footer p{max-width:62ch;margin-top:.35rem}
 
 @media (max-width:68rem){.glass .go span{display:none}.glass .go{text-transform:capitalize}}
 @media (max-width:52rem){
+ /* a phone has no room beside the page: a thin line at the edge that only shows the way */
+ .rail{right:.05rem;width:1.7rem;pointer-events:none;transform:translateY(-44%)} .rail button{display:none} .swim .case{stroke-width:8} .swim .sea,.swim .done{stroke-width:3}
  .say{top:calc(env(safe-area-inset-top) + 6.4rem)}
  .say::before{inset:-3rem -2rem}
  :root{--in:var(--pad);--at:var(--pad)}
@@ -166,7 +183,7 @@ footer p{max-width:62ch;margin-top:.35rem}
  #g2 p{margin:.4rem auto .8rem;font-size:1.0625rem}
  #g1 h2{font-size:min(10vw,11vh)}
  .bar{padding:calc(env(safe-area-inset-top) + .6rem) .7rem 0}
- .glass{padding:.35rem;--gap:.6rem}
+ .glass{padding:.35rem}
  .glass nav{display:none}
  .name{padding-left:.65rem;font-size:.875rem}
  .glass .go{padding:.6rem 1.1rem;font-size:.875rem;text-transform:capitalize}
@@ -197,7 +214,6 @@ footer p{max-width:62ch;margin-top:.35rem}
 }
 @media (max-width:52rem) and (max-height:640px),(max-width:22rem){
  h2{font-size:1.4rem}
- .glass{--gap:.4rem}
  .name{padding-left:.5rem;font-size:.8rem}
  .side,#w1,#w2{padding-top:4.4rem;gap:.45rem}
  .side p,.lead,#g2 p{font-size:.9375rem;line-height:1.35}

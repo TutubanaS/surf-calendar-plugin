@@ -154,6 +154,7 @@ export async function gear(canvas, breath) {
   const g = canvas.getContext('2d'), Q = Math.min(2, Math.max(1.4, canvas.width / 900)), made = async list => { const all = []; for (const f of list) { await breath(); const it = f(Q); all.push(it); await breath(); g.drawImage(it.big, 0, 0, 4, 4); g.drawImage(it.small, 0, 0, 4, 4); } return all; };      // (points a unit: enough for the two that are shown large; each is drawn once unseen, or the chip fetches it in the middle of the way)
   const low = [await made(SURF), await made(SNOW)], high = [await made(SUITS), await made(COATS)]; g.imageSmoothingQuality = 'high';
   let drawn = '';
+  const PICKED = [[30, 0], [33, 5]], ease = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };      // (which place in the front row, and what stands there: the everyday board and the powder skis)
   const DZ = .5, N = 58, SIZE = 1 / 640;                                   // a sheet of 640 is one high; the racks' things stand half a step apart
   // `run` 0..1: from far off to standing still; `pick` 0..1: the two that step out, and where to (x, y and how tall, in pixels)
   return ({W, H, k, run, pick, picks, narrow, time, still, clear = 0, light = true}) => {      // `clear`: how far the racks have stepped back from the two that were picked
@@ -167,11 +168,17 @@ export async function gear(canvas, breath) {
       const z = z0 + n * DZ + r * DZ * .5; if (z < .82 || z > 15) continue;
       const set = s > 0 ? 1 : 0, fade = Math.min(1, (15 - z) / 7, (z - .82) / .3) * (1 - clear), x = s * rows[r], i = n * 7 + r * 3 + (s > 0 ? 2 : 0);
       const top = high[set][i % high[set].length], sway = still ? 0 : (Math.sin(n * 1.7 + r) * .02 + fast * .28 * s), [hx, hy] = at(x, 1.05, z); paint(top, hx, hy, top.tall * SIZE * .86 / z * F, sway, fade);
+      if (pick > .1 && !r && n === PICKED[set][0]) continue;
       const img = low[set][i % low[set].length], [bx, by] = at(x + s * .04, -.72 + img.tall * SIZE * .98, z); paint(img, bx, by, img.tall * SIZE * .98 / z * F, 0, fade);
     }
     // light in the middle, where the words stand (the store's picture has its own)
     if (light) { const rx = narrow ? W * .62 : Math.max(W * .34, H * .42), ry = narrow ? H * .17 : rx, glow = g.createRadialGradient(0, 0, 0, 0, 0, rx); glow.addColorStop(0, 'rgba(242,245,245,1)'); glow.addColorStop(.62, 'rgba(242,245,245,.9)'); glow.addColorStop(1, 'rgba(242,245,245,0)'); g.globalAlpha = 1; g.fillStyle = glow; g.translate(W / 2, H * (narrow ? .47 : .42)); g.scale(1, ry / rx); g.fillRect(-rx, -rx, 2 * rx, 2 * rx); g.setTransform(k, 0, 0, k, 0, 0); }
-    if (pick > 0) for (const s of [-1, 1]) { const to = picks[s > 0 ? 1 : 0], img = low[s > 0 ? 1 : 0][s > 0 ? 5 : 0], z = 2.1, [fx, fy] = at(s * (narrow ? .47 : 1.18), -.72 + img.tall * SIZE, z), fh = img.tall * SIZE / z * F, m = (a, b) => a + (b - a) * pick; paint(img, m(fx, to[0]), m(fy, to[1]) - Math.sin(pick * Math.PI) * H * .05, m(fh, to[2]), s * .13 * pick, Math.min(1, pick * 4)); }
+    // The two that were picked are the very ones that stand in the rack (PICKED): each is drawn out into the aisle, tilts, and
+    // goes to its place beside the phones. The gap it leaves stays.
+    if (pick > 0) for (const s of [-1, 1]) {
+      const [n, i] = PICKED[s > 0 ? 1 : 0], to = picks[s > 0 ? 1 : 0], img = low[s > 0 ? 1 : 0][i], a = ease(pick / .42), b = ease((pick - .3) / .7), z = (z0 + n * DZ) * (1 - .16 * a), [fx, fy] = at((s * rows[0] + s * .04) * (1 - .34 * a), -.72 + img.tall * SIZE * .98 + .07 * a, z), fh = img.tall * SIZE * .98 / z * F, m = (u, v) => u + (v - u) * b;
+      paint(img, m(fx, to[0]), m(fy, to[1]) - Math.sin(b * Math.PI) * H * .05, m(fh, to[2]), s * (.07 * a + .06 * b), Math.min(1, pick * 9));      // (it stood in the light of the middle: it comes out of that too)
+    }
     g.globalAlpha = 1;
   };
 }

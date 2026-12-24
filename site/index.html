@@ -17,12 +17,13 @@
 <body>
 <header class="bar"><div class="glass">
 <a class="name" href="#top">Fish Forecast</a>
-<svg class="swim" id="swim" aria-hidden="true"><path class="sea"/><path class="done"/><g class="fish"><g transform="scale(-1.25 1.25) translate(-16.5 -16)"><path d="M3 16C6.6 9.8 12 6.8 17.2 6.8C21.8 6.8 25 10.7 27 16C25 21.3 21.800 25.200 17.200 25.200C12 25.200 6.600 22.200 3 16ZM22.400 16L29.200 9.600C30.100 11.800 30.100 20.200 29.200 22.400Z"/><circle cx="9.600" cy="14.200" r="1.700"/></g></g></svg>
 <div class="ways"><nav aria-label="On this page"><a href="#surf" data-to="surf"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1 4c2.5-3 4.5-3 6.700 0s4.200 3 6.600 0 4.200-3 6.700 0M1 11.500c2.500-3 4.500-3 6.700 0s4.200 3 6.600 0 4.200-3 6.700 0"/></svg>Surf</a><a href="#ski" data-to="ski"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1 15 8 3l3.600 6L14 5.500 21 15Z"/></svg>Ski</a></nav>
 <a class="go" href="forecast.html"><span>Open the </span>forecast</a></div>
 </div></header>
 <main id="top">
 <!-- where the page comes to rest: one for each of RESTS in home.js. (They stand here and not in the script: without them the end of the page would be the only place to rest, and the page would open there.) -->
+<!-- how far the story has come: a way down the side of the page, the fish on it, a stop for every scene (home.js) -->
+<nav class="rail" id="rail" aria-label="The scenes of this page"><svg class="swim" id="swim" aria-hidden="true"><defs><linearGradient id="deep" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop offset="0" stop-color="#2B8790"/><stop offset="0" stop-color="#1F6F7A"/><stop offset="0" stop-color="#3D67B8"/><stop offset="1" stop-color="#5C86D6"/></linearGradient><clipPath id="come"><rect x="-20" y="-20" width="120" height="0"/></clipPath></defs><path class="case"/><path class="sea"/><path class="done" clip-path="url(#come)"/></svg><svg class="diver" aria-hidden="true"><g class="fish"><g transform="scale(1.25) translate(-16.5 -16)"><path d="M3 16C6.6 9.8 12 6.8 17.2 6.8C21.8 6.8 25 10.7 27 16C25 21.3 21.800 25.200 17.200 25.200C12 25.200 6.600 22.200 3 16ZM22.400 16L29.200 9.600C30.100 11.800 30.100 20.200 29.200 22.400Z"/><circle cx="9.600" cy="14.200" r="1.700"/></g></g></svg></nav>
 <div class="track"><i class="stop" style="--i:0"></i><i class="stop" style="--i:1"></i><i class="stop" style="--i:2"></i><i class="stop" style="--i:3"></i><i class="stop" style="--i:4"></i><i class="stop" style="--i:5"></i><i class="stop" style="--i:6"></i><i class="stop" style="--i:7"></i><i class="stop" style="--i:8"></i><i class="stop" style="--i:9"></i><i class="stop" style="--i:10"></i><i class="stop" style="--i:11"></i><div class="stage">
 <canvas id="rack" aria-hidden="true"></canvas>
 <canvas id="model" aria-hidden="true"></canvas>

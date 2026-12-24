@@ -7,7 +7,7 @@ document.documentElement.classList.add('film');
 await import('../home.js');
 const stage = document.querySelector('.stage'), add = html => { stage.insertAdjacentHTML('beforeend', html); return stage.lastElementChild; };
 const veil = add('<div class="veil"></div>'), sub = add('<p class="sub"></p>'), line = add('<svg class="line"><path class="halo"/><path class="sea"/><path class="done"/></svg>');
-line.append(document.querySelector('.swim .fish').cloneNode(true));
+{ const f = document.querySelector('.rail .fish').cloneNode(true); f.firstElementChild.setAttribute('transform', 'scale(-1.25 1.25) translate(-16.5 -16)'); line.append(f); }
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = t => t * t * (3 - 2 * t), {DIVE, END} = home;
 // where the story stands at a time: a number is the page's own, a string counts from the end of the first dive
 const path = script.path.map(([t, v]) => [t, typeof v === 'string' ? DIVE + v / END * (1 - DIVE) : v]);
