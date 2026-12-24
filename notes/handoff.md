@@ -6,7 +6,7 @@ Where the work stands, for picking it up on another computer. Written 18 Decembe
 
 - Everything is on `main`, the page included. The build on the owner's phone is a Release build of 22 December and holds all of it.
 - `infra/trigger.yml` lies untracked on the Windows computer, with a stash there with old `CLAUDE.md` and `README.md` lines about it.
-- The bot publishes 143 surf spots (NL 32, PT 48, MA 26, TR 11, ES 26) and 63 resorts.
+- The bot publishes 160 surf spots (NL 32, PT 65, MA 26, TR 11, ES 26) and 63 resorts.
 - App version 1.0; `docs/app.json` has `minimum` 1.0 and no notes.
 
 ## Done in the last days (newest first)

@@ -2,7 +2,7 @@
 
 ## Where everything comes from
 
-- **Spots:** 143 in the Netherlands, Portugal, Morocco, Türkiye and Spain (edit `spots.json`). Coordinates and beach orientation are approximate; fix a spot there if it looks off.
+- **Spots:** 160 in the Netherlands, Portugal, Morocco, Türkiye and Spain (edit `spots.json`). Coordinates and beach orientation are approximate; fix a spot there if it looks off.
 - **Data:** [Open-Meteo](https://open-meteo.com) Marine API (waves, tide, water temperature) and Forecast API (wind, weather, sunrise/sunset). Free, no API key needed. Wave height is the median of five wave models (DWD EWAM and GWAM, Météo-France, NOAA GFS-Wave, ECMWF), because a single model can be far off this close to the coast. One run asks Open-Meteo for about 930 calls, some 7,400 a day against the 10,000 the free tier allows; `marine_hours` in `config.json` sets how old the kept wave data may get. If a run cannot finish, the spots that have waited longest come first in the next one.
 - **Ski resorts:** 63 in Türkiye, Austria, Switzerland, France, Italy, Germany, Romania and Bulgaria (edit `resorts.json`). The page has a **Surf / Ski & snowboard** switch at the top.
 - **Sea floor and buoys:** depths from the [EMODnet Bathymetry](https://emodnet.ec.europa.eu/en/bathymetry) Consortium's Digital Bathymetric Model, coastlines from [OpenStreetMap](https://www.openstreetmap.org/copyright), measured waves off the Dutch coast from [Rijkswaterstaat](https://rijkswaterstaatdata.nl).

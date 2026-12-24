@@ -1,6 +1,6 @@
 <h1 align="center">Fish Forecast</h1>
 
-<p align="center">Is it worth the trip? Every hour at 143 surf spots and 63 ski resorts, scored from 0 to 10.</p>
+<p align="center">Is it worth the trip? Every hour at 160 surf spots and 63 ski resorts, scored from 0 to 10.</p>
 
 <p align="center">
   <a href="https://tutubanas.github.io/surf-calendar-plugin/"><b>Open the forecast</b></a> ·
