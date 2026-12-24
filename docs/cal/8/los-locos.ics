@@ -9,23 +9,23 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-dc0d021d6ffdd7a4@surf-windows
-DTSTAMP:20261224T100000Z
+DTSTAMP:20261224T150000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T170000Z
 SUMMARY:🔥 Los Locos (Suances) 10/10 · 2.0m 15s WNW · 3kn SSE
 DESCRIPTION:Best 10/10 at 11:00. Forecast confidence: medium. 5 wave models
   say 1.4 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  
- wind\nFri 09:00       9   2.0m 15.3s WNW   1.7m           3kn (g5)   S gla
+ wind\nFri 09:00       9   2.1m 15.2s WNW   1.7m           4kn (g5)   S gla
  ssy\nFri 10:00       9   2.0m 15.2s WNW   1.7m           4kn (g5) SSE glas
- sy\nFri 11:00      10   2.0m 15.2s WNW   1.6m           3kn (g5) SSE glass
- y\nFri 12:00      10   2.0m 15.1s WNW   1.7m           2kn (g4) ESE glassy
- \nFri 13:00      10   1.9m 14.8s WNW   1.6m           3kn (g5)   E glassy\
+ sy\nFri 11:00      10   2.0m 15.1s WNW   1.7m           3kn (g6) SSE glass
+ y\nFri 12:00      10   2.0m 15.1s WNW   1.7m           2kn (g5) ESE glassy
+ \nFri 13:00      10   2.0m 14.8s WNW   1.7m           3kn (g6)   E glassy\
  nFri 14:00      10   1.9m 14.7s WNW   1.6m           3kn (g5)   E glassy\n
- Fri 15:00       9   1.9m 14.5s WNW   1.6m           3kn (g5)  NE glassy\nF
- ri 16:00     8.5   1.9m 14.4s WNW   1.6m           3kn (g5) ENE glassy\nFr
- i 17:00     9.5   1.8m 14.4s WNW   1.6m           3kn (g5) ENE glassy\n\nN
+ Fri 15:00      10   1.9m 14.5s WNW   1.6m           3kn (g5) ENE glassy\nF
+ ri 16:00     8.5   1.9m 14.4s WNW   1.6m           4kn (g6) ENE glassy\nFr
+ i 17:00     8.5   1.8m 14.4s WNW   1.6m           5kn (g7) ENE glassy\n\nN
  otes: Swell magnet: usually bigger here than anywhere else in Cantabria.\n
- Generated 2026-12-24 10:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ Generated 2026-12-24 15:00 UTC from Open-Meteo.\n\nFull forecast: https://
  tutubanas.github.io/surf-calendar-plugin/#spot=los-locos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=los-locos
 LOCATION:Los Locos (Suances)
@@ -38,73 +38,47 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-e76ffe9e9259d3b2@surf-windows
-DTSTAMP:20261224T100000Z
+DTSTAMP:20261224T150000Z
 DTSTART:20261226T080000Z
-DTEND:20261226T110000Z
-SUMMARY:🔥 Los Locos (Suances) 8.5/10 · 1.6m 13s WNW · 4kn SSW
+DTEND:20261226T100000Z
+SUMMARY:🔥 Los Locos (Suances) 8.5/10 · 1.6m 13s WNW · 4kn SW
 DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: medium. 5 wave model
- s say 1.2 to 1.9 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nSat 09:00     8.5   1.6m 13.2s WNW   1.4m           4kn (g8) SSW gl
- assy\nSat 10:00     8.5   1.6m 13.2s WNW   1.4m           5kn (g9) SSW cro
- ss\nSat 11:00       8   1.6m 13.2s WNW   1.4m           6kn (g10)  SW onsh
- ore\n\nNotes: Swell magnet: usually bigger here than anywhere else in Cant
- abria.\nGenerated 2026-12-24 10:00 UTC from Open-Meteo.\n\nFull forecast: 
+ s say 1.1 to 1.9 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nSat 09:00     8.5   1.6m 13.1s WNW   1.4m           4kn (g7)  SW gl
+ assy\nSat 10:00     8.5   1.6m 13.1s WNW   1.4m           6kn (g10)  SW cr
+ oss\n\nNotes: Swell magnet: usually bigger here than anywhere else in Cant
+ abria.\nGenerated 2026-12-24 15:00 UTC from Open-Meteo.\n\nFull forecast: 
  https://tutubanas.github.io/surf-calendar-plugin/#spot=los-locos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=los-locos
 LOCATION:Los Locos (Suances)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Los Locos (Suances) 8.5/10 · 1.6m 13s WNW · 4kn SSW
+DESCRIPTION:🔥 Los Locos (Suances) 8.5/10 · 1.6m 13s WNW · 4kn SW
 TRIGGER;VALUE=DATE-TIME:20261226T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from8-e032328a1cfd6b45@surf-windows
-DTSTAMP:20261224T100000Z
-DTSTART:20261228T130000Z
+UID:from8-19b4e0b4cd672e7a@surf-windows
+DTSTAMP:20261224T150000Z
+DTSTART:20261228T140000Z
 DTEND:20261228T170000Z
-SUMMARY:🔥 Los Locos (Suances) 10/10 · 2.5m 13s NW · 2kn ENE
-DESCRIPTION:Best 10/10 at 14:00. Forecast confidence: low. 4 wave models sa
- y 1.9 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nMon 14:00      10   2.5m 13.3s  NW   2.2m           2kn (g5) ENE glassy
- \nMon 15:00       9   2.4m 13.4s  NW   2.2m           2kn (g5) ENE glassy\
- nMon 16:00     9.5   2.4m 12.9s  NW   2.1m           3kn (g5) ENE glassy\n
- Mon 17:00     9.5   2.3m 12.6s  NW   2.1m           2kn (g4) ESE glassy\n\
- nNotes: Swell magnet: usually bigger here than anywhere else in Cantabria.
- \nGenerated 2026-12-24 10:00 UTC from Open-Meteo.\n\nFull forecast: https:
- //tutubanas.github.io/surf-calendar-plugin/#spot=los-locos
+SUMMARY:🔥 Los Locos (Suances) 8.5/10 · 2.5m 13s NW · 2kn NNW
+DESCRIPTION:Best 8.5/10 at 16:00. Forecast confidence: low. 4 wave models s
+ ay 1.8 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nMon 15:00       8   2.5m 12.8s  NW   2.2m           2kn (g10)  NW glas
+ sy\nMon 16:00     8.5   2.5m 13.4s  NW   2.2m           2kn (g8) NNW glass
+ y\nMon 17:00       8   2.4m 12.6s  NW   2.1m           1kn (g6)   W glassy
+ \n\nNotes: Swell magnet: usually bigger here than anywhere else in Cantabr
+ ia.\nGenerated 2026-12-24 15:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://tutubanas.github.io/surf-calendar-plugin/#spot=los-locos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=los-locos
 LOCATION:Los Locos (Suances)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Los Locos (Suances) 10/10 · 2.5m 13s NW · 2kn ENE
+DESCRIPTION:🔥 Los Locos (Suances) 8.5/10 · 2.5m 13s NW · 2kn NNW
 TRIGGER;VALUE=DATE-TIME:20261228T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from8-dae882beb7102cf1@surf-windows
-DTSTAMP:20261224T100000Z
-DTSTART:20261229T080000Z
-DTEND:20261229T120000Z
-SUMMARY:🔥 Los Locos (Suances) 9/10 · 2.4m 14s NW · 4kn SSW
-DESCRIPTION:Best 9/10 at 09:00. Forecast confidence: low. 4 wave models say
-  1.9 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 09:00       9   2.4m 13.5s  NW   2.1m           4kn (g7) SSW glassy\
- nTue 10:00       9   2.4m 14.4s  NW   2.2m           4kn (g7) SSW glassy\n
- Tue 11:00       9   2.5m 14.6s  NW   2.2m           3kn (g5) SSW glassy\nT
- ue 12:00       9   2.5m 14.6s  NW   2.2m           3kn (g5) SSW glassy\n\n
- Notes: Swell magnet: usually bigger here than anywhere else in Cantabria.\
- nGenerated 2026-12-24 10:00 UTC from Open-Meteo.\n\nFull forecast: https:/
- /tutubanas.github.io/surf-calendar-plugin/#spot=los-locos
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=los-locos
-LOCATION:Los Locos (Suances)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Los Locos (Suances) 9/10 · 2.4m 14s NW · 4kn SSW
-TRIGGER;VALUE=DATE-TIME:20261229T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
