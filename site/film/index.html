@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fish Forecast: the film</title>
+<base href="../">
+<link rel="stylesheet" href="home.css">
+<style>
+/* The home page's stage as an upright film (1080 x 1920, drawn as 432 x 768): the same story, told by the subtitles.
+   Instagram lays its own things over the top and the bottom, so nothing that matters stands there. */
+.bar,.lead p:not(.where),.now,#down,.stop,#c1,#c2,#c3,#b3 p,#w1,#w2,#cams>p,#g2 p,#g2 .go,#both{display:none!important}
+.lead{top:7rem}h1,.where{font-size:3.2rem}.fin h1{font-size:2.65rem}
+#b3,#cams,#g2{padding-top:7rem}h2{font-size:1.9rem}
+#turn h2 span{top:6.4rem}
+#g1{padding-bottom:6vh}#g1 h2{font-size:3.6rem}#g2 .card{padding:1.1rem 1.6rem 1.2rem}
+.steps{width:100%;gap:.75rem}.steps li{font-size:1.0625rem}.steps b{font-size:1.35rem}
+.line{position:absolute;z-index:30;left:50%;top:3.9rem;width:15rem;height:2.4rem;transform:translateX(-50%);overflow:visible}
+.line path{fill:none;stroke-width:3.4;stroke-linecap:round}
+.line .halo{stroke:rgba(255,255,255,.82);stroke-width:9}
+.line .sea{stroke:#A9BBBD}.line .done{stroke:var(--teal)}
+.line .fish path{fill:#FF8E37;stroke:#fff;stroke-width:2.6;stroke-linejoin:round;paint-order:stroke}.line .fish circle{fill:#1F4F59}
+.sub{position:absolute;z-index:31;left:50%;bottom:17%;width:88%;transform:translateX(-50%);text-align:center;font-weight:800;font-stretch:112%;font-size:1.72rem;line-height:1.5;letter-spacing:-.015em;text-wrap:balance}
+.sub>span{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:#fff;color:var(--ink);padding:.16em .5em .2em;border-radius:.5em}
+.veil{position:absolute;inset:0;z-index:29;background:#E3E9F2;opacity:0}
+.shot{width:86vw!important}#cams{align-content:start}
+</style>
+</head>
+<body>
+<script type="module" src="film/film.js"></script>
+</body>
+</html>

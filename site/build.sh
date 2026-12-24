@@ -5,8 +5,15 @@ cd "$(dirname "$0")/.."
 rm -rf dist
 cp -R docs dist
 mv dist/index.html dist/forecast.html
-cp -R site/index.html site/img dist/
+cp -R site/index.html site/home.css site/home.js site/art site/img dist/
 # the forecast's footer gets a way back to the home page, which GitHub Pages does not have
 grep -q '<p><a href="privacy.html">Privacy</a>' dist/forecast.html
 sed 's|<p><a href="privacy.html">Privacy</a>|<p><a href="./">Home</a> · <a href="privacy.html">Privacy</a>|' dist/forecast.html > dist/forecast.tmp
 mv dist/forecast.tmp dist/forecast.html
+# a browser keeps what it has: the page asks for its own files under a name that changes with them, so that a new page
+# never comes with an old style or script
+v=$(cat site/home.css site/home.js site/art/*.js site/art/*.gz site/img/* | cksum | cut -d' ' -f1)
+for f in index.html home.js art/bay.js art/app.js; do
+  sed -E "s#(home\.css|\./flow\.js|home\.js|art/bay\.js|art/folk\.js|\./folk\.js|\./gear\.js|art/gear\.js|art/flow\.js|art/cams\.js|art/app\.js|swell\.json\.gz|model\.bin\.gz|img/[a-z0-9]+\.webp)([\"'])#\1?v=$v\2#g" "dist/$f" > dist/f.tmp
+  mv dist/f.tmp "dist/$f"
+done

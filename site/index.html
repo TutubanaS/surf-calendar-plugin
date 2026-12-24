@@ -2,249 +2,73 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fish Forecast: is it worth the trip?</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fish Forecast: surf’s up, snow’s up. Where?</title>
 <meta name="description" content="Surf and ski forecast with a score from 0 to 10 for every hour. On the web now, on the iPhone soon.">
 <meta name="theme-color" content="#0F252D">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌊%3C/text%3E%3C/svg%3E">
 <!-- The home page of the site under its own domain (netlify.toml). The forecast itself is docs/index.html, which stands
      beside this page as forecast.html there. A link that names a place or a side belongs to the forecast: -->
 <script>if (/^#(.*&)?(spot|mode|tab|q|subscribe|menu|guide|map)=/.test(location.hash)) location.replace('forecast.html' + location.hash);</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
-<style>
-:root{--deep:#0F252D;--sea:#18343F;--teal:#1F6F7A;--fog:#DDE4E3;--ink:#12303A;--foam:#F1F4F4;--fire:#FF7A2B;--fire-ink:#BF4A0A;--night:#1D2943;--pink:#FFC1D2}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--deep)}
-body{margin:0;overflow-x:hidden;background:var(--deep);color:var(--foam);font:400 1.0625rem/1.5 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
-::selection{background:var(--fire);color:var(--deep)}
-a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:.08em}
-:focus-visible{outline:3px solid var(--fire);outline-offset:3px;border-radius:6px}
-img,svg,canvas{display:block}
-.in{position:relative;z-index:2;width:min(72rem,100% - 2.8rem);margin:0 auto}
-h1,h2{margin:0;font-weight:900;font-style:italic;font-stretch:125%;text-transform:uppercase;line-height:.95;letter-spacing:-.025em;text-wrap:balance}
-h1{font-size:clamp(2.5rem,6.4vw,5.5rem)}
-h2{font-size:clamp(2rem,4.6vw,3.75rem)}
-h1 b,h2 b{font-weight:900;color:var(--hit,var(--fire))}
-p{margin:0;max-width:34rem;text-wrap:pretty}
-.lead{margin-top:1.4rem;font-size:clamp(1.0625rem,1.5vw,1.25rem);font-weight:500;color:var(--soft,#B9CFD0)}
-
-/* the top */
-.hero{position:relative;background:linear-gradient(var(--deep),var(--sea) 55%,#235263);isolation:isolate}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.bar{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0;font-weight:700;font-stretch:112%}
-.bar a{text-decoration:none;padding:.5rem 0}
-.bar a+a{text-decoration:underline}
-.first{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:3rem;align-items:center}
-.first .words{padding:2rem 0 9rem}
-.act{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;margin-top:2rem}
-.go{display:inline-block;padding:.95rem 1.6rem;border-radius:999px;background:var(--fire);color:#1B1206;font-weight:800;font-stretch:112%;text-decoration:none;transition:background .25s cubic-bezier(.16,1,.3,1),transform .25s cubic-bezier(.16,1,.3,1)}
-.go:hover{background:#FF9550;transform:translateY(-2px)}
-.go:active{transform:none}
-.soon{display:inline-flex;align-items:center;gap:.6rem;font-weight:600}
-.soon svg{width:1.05rem;height:1.6rem;flex:none}
-.now{display:grid;gap:.15rem;margin-top:2.4rem;min-height:6.6rem;max-width:30rem}
-.now a{display:grid;grid-template-columns:4rem 1fr;gap:.2rem .8rem;align-items:center;text-decoration:none;padding:.35rem 0;opacity:0;transition:opacity .6s ease}
-.now.on a{opacity:1}
-.now b{font-size:2.1rem;line-height:1;font-weight:900;font-stretch:75%;font-variant-numeric:tabular-nums;color:var(--fire)}
-.now .ski b{color:var(--pink)}
-.now strong{display:block;font-weight:700;line-height:1.25}
-.now a:hover strong{text-decoration:underline}
-.now span span{font-size:.9375rem;color:#B9CFD0}
-.now .when{white-space:nowrap}
-
-/* a phone */
-.phone{position:relative;width:min(20.5rem,78vw);aspect-ratio:1320/2868;margin:0 auto;padding:.45rem;border-radius:3rem;background:#0A1216;box-shadow:0 0 0 1px #39505A,0 2.6rem 4rem -1rem rgba(4,18,24,.6),0 .8rem 1.4rem rgba(4,18,24,.35);transform:rotate(var(--r,5deg))}
-.phone img{width:100%;height:100%;border-radius:2.55rem}
-.sunk{align-self:end;margin-bottom:-7rem;padding-top:1rem}
-.wave{position:absolute;z-index:3;left:0;bottom:-1px;width:100%;height:clamp(3rem,8vw,7.5rem)}
-
-/* one thing a stretch */
-section,.end{position:relative;isolation:isolate;margin-top:-2px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center}
-.swell{--soft:#D3E8E8;--hit:#FFD9A8;background:linear-gradient(var(--teal),#1B5F6A);overflow:hidden}
-.swell .two{padding-top:5rem}
-.swell .pic{position:relative;margin-bottom:-9rem}
-.tag{position:absolute;z-index:2;display:flex;align-items:baseline;gap:.5rem;padding:.55rem 1rem;border-radius:999px;background:#fff;color:#4F666C;font-weight:600;font-size:.9375rem;white-space:nowrap;box-shadow:0 .9rem 1.6rem -.3rem rgba(4,18,24,.45)}
-.tag b{font-size:1.4rem;line-height:1;font-weight:900;font-stretch:80%;color:var(--ink)}
-.tag.hot b{color:var(--fire-ink)}
-.why{--soft:#4F666C;--hit:var(--fire-ink);background:var(--fog);color:var(--ink)}
-.why .two{padding:6rem 0 10rem}
-.cut{overflow:hidden;border-radius:2rem;border:.4rem solid #fff;box-shadow:0 2rem 3.4rem -1.2rem rgba(18,48,58,.45);transform:rotate(var(--r,-3deg));aspect-ratio:var(--a);max-width:27rem;margin:0 auto}
-.cut img{width:100%;height:auto;margin-top:var(--up)}
-.more{margin-top:1.6rem;padding-top:1.6rem;border-top:1px solid rgba(18,48,58,.2)}
-.snow{--soft:#E4ECF8;--hit:var(--pink);background:linear-gradient(#34568F,#4669A2);overflow:hidden}
-.snow .range{position:absolute;left:0;bottom:0;width:100%;height:36%;z-index:1}
-.snow .two{padding:5rem 0 17rem}
-.snow .go{background:#fff;color:var(--night)}
-.snow .go:hover{background:var(--pink)}
-.end{background:var(--night)}
-.end .in{padding:5rem 0 3rem}
-footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.18);font-size:.9375rem;color:#B7C2D8}
-footer nav{display:flex;flex-wrap:wrap;gap:.2rem 1.5rem;margin-bottom:1rem}
-footer nav a{padding:.55rem 0;color:var(--foam);font-weight:600}
-footer p{max-width:60ch;margin-top:.4rem}
-
-@media (max-width:52rem){
- .first,.two{grid-template-columns:minmax(0,1fr);gap:2.5rem}
- .first .words{padding:1rem 0 0}
- .sunk{margin-bottom:-13rem;height:38rem}
- .swell .two{padding-top:3.5rem}
- .swell .pic{margin-bottom:-14rem}
- .why .two{padding:4rem 0 7rem}
- .swell .pic,.snow .cut{order:2}
- .snow .two{padding:3.5rem 0 8rem}
- .snow .range{height:30%}
- .end .in{padding-top:3.5rem}
- .hero{overflow:hidden}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
+<link rel="preload" href="art/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css">
+<noscript><style>.track{height:auto}.stage{position:static;height:auto;padding:6rem var(--pad)}.beat{position:static;opacity:1;visibility:visible;margin-bottom:3rem}.beat .card,.beat .lead,h1 span{position:static!important}.phone,.pill,canvas{display:none}</style></noscript>
 </head>
 <body>
+<header class="bar"><div class="glass">
+<a class="name" href="#top">Fish Forecast</a>
+<svg class="swim" id="swim" aria-hidden="true"><path class="sea"/><path class="done"/><g class="fish"><g transform="scale(-1.25 1.25) translate(-16.5 -16)"><path d="M3 16C6.6 9.8 12 6.8 17.2 6.8C21.8 6.8 25 10.7 27 16C25 21.3 21.800 25.200 17.200 25.200C12 25.200 6.600 22.200 3 16ZM22.400 16L29.200 9.600C30.100 11.800 30.100 20.200 29.200 22.400Z"/><circle cx="9.600" cy="14.200" r="1.700"/></g></g></svg>
+<div class="ways"><nav aria-label="On this page"><a href="#surf" data-to="surf"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1 4c2.5-3 4.5-3 6.700 0s4.200 3 6.600 0 4.200-3 6.700 0M1 11.500c2.500-3 4.500-3 6.700 0s4.200 3 6.600 0 4.200-3 6.700 0"/></svg>Surf</a><a href="#ski" data-to="ski"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1 15 8 3l3.600 6L14 5.500 21 15Z"/></svg>Ski</a></nav>
+<a class="go" href="forecast.html"><span>Open the </span>forecast</a></div>
+</div></header>
+<main id="top">
+<!-- where the page comes to rest: one for each of RESTS in home.js. (They stand here and not in the script: without them the end of the page would be the only place to rest, and the page would open there.) -->
+<div class="track"><i class="stop" style="--i:0"></i><i class="stop" style="--i:1"></i><i class="stop" style="--i:2"></i><i class="stop" style="--i:3"></i><i class="stop" style="--i:4"></i><i class="stop" style="--i:5"></i><i class="stop" style="--i:6"></i><i class="stop" style="--i:7"></i><i class="stop" style="--i:8"></i><i class="stop" style="--i:9"></i><i class="stop" style="--i:10"></i><i class="stop" style="--i:11"></i><div class="stage">
+<canvas id="rack" aria-hidden="true"></canvas>
+<canvas id="model" aria-hidden="true"></canvas>
+<div class="phone" id="slope" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="back"><img src="img/icon.webp" alt=""></div>
+<div class="face"><img src="img/skimap.webp" alt=""><img id="sheet3" src="img/skigear.webp" alt=""></div></div>
+<div class="phone" id="phone" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="back"><img src="img/icon.webp" alt=""></div>
+<div class="face"><img src="img/map.webp" alt=""><div id="app"><img src="img/surf.webp" alt=""><canvas class="sea"></canvas><div class="snowy_"><div class="page"><img src="img/snowpage.webp" alt=""><canvas class="sky"></canvas></div><img class="head" src="img/snowhead.webp" alt=""><img class="tabs" src="img/snowbar.webp" alt=""></div></div><img id="sheet" src="img/score.webp" alt=""><img id="kit" src="img/gear.webp" alt=""></div></div>
 
-<header class="hero" id="top">
-<canvas aria-hidden="true"></canvas>
-<div class="in">
-<div class="bar"><a href="./">Fish Forecast</a><a href="forecast.html">Forecast</a></div>
-<div class="first">
-<div class="words">
-<h1>Is it worth the <b>trip?</b></h1>
-<p class="lead">Every hour at <span id="spots">143</span> surf spots and <span id="resorts">63</span> ski resorts gets a score from 0 to 10. Have a look before you load the car.</p>
-<div class="act">
+<section class="beat" id="b0"><div class="lead" id="lead"><h1><span class="on">Surf’s up.</span><span>Snow’s up.</span></h1><p class="where">Where?</p><p>Every hour at <span class="n-surf">143</span> surf spots and <span class="n-ski">63</span> ski resorts gets a score from 0 to 10.</p></div>
+<a class="down" id="down" href="#" aria-label="Go on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg></a></section>
+
+<section class="beat say" id="c1"><h2>Out at sea it’s 2.1 m</h2><p>This is where most forecasts stop.</p></section>
+<section class="beat say" id="c2"><h2>Then it bends round the point</h2><p>Our own algorithm follows it, over the real sea floor.</p></section>
+<section class="beat say" id="c3"><h2>1.3 m reaches the bay</h2><p>The open beach, 800 metres away, gets 1.6&nbsp;m.</p></section>
+<span class="pill" id="ride"><span>The swell</span> <b class="hot">2.1 m</b></span><span class="pill" id="open">La Cathédrale <b>1.6 m</b></span>
+
+<canvas id="flow" aria-hidden="true"></canvas>
+<section class="beat side" id="b3"><h2>Why it’s a <span class="sum" id="sum">10.0</span></h2>
+<p>Every hour gets a score from 0 to 10. This one is Costa da Caparica, a Thursday at 08:00.</p>
+<ul class="steps"><li><span>Waves at the beach</span><b>+3.5</b><i></i></li><li><span>Time between waves</span><b>+3</b><i></i></li><li><span>Direction</span><b>+1</b><i></i></li><li><span>Wind</span><b>+2.5</b><i></i></li></ul></section>
+
+<!-- 57: places with `cam` in spots.json and resorts.json; 95: those with only `webcam` (December 2026) -->
+<section class="beat" id="cams"><h2>See it before you go</h2><p>57 live cameras play right in the app. 95 more places are one tap away.</p>
+<div class="shots" id="shots"></div></section>
+
+<section class="beat" id="turn"><div class="coin" id="coin" aria-hidden="true"><i><svg viewBox="0 0 200 200"><path d="M100.0 3.0L114.6 17.3L133.2 8.8L142.0 27.3L162.4 25.7L164.3 46.0L184.0 51.5L178.9 71.3L195.5 83.2L184.0 100.0L195.5 116.8L178.9 128.7L184.0 148.5L164.3 154.0L162.4 174.3L142.0 172.7L133.2 191.2L114.6 182.7L100.0 197.0L85.4 182.7L66.8 191.2L58.0 172.7L37.6 174.3L35.7 154.0L16.0 148.5L21.1 128.7L4.5 116.8L16.0 100.0L4.5 83.2L21.1 71.3L16.0 51.5L35.7 46.0L37.6 25.7L58.0 27.3L66.8 8.8L85.4 17.3Z" fill="#E9EDF2" stroke="#E9EDF2" stroke-width="5"/></svg></i><i><svg viewBox="0 0 200 200"><path d="M100.0 3.0L114.6 17.3L133.2 8.8L142.0 27.3L162.4 25.7L164.3 46.0L184.0 51.5L178.9 71.3L195.5 83.2L184.0 100.0L195.5 116.8L178.9 128.7L184.0 148.5L164.3 154.0L162.4 174.3L142.0 172.7L133.2 191.2L114.6 182.7L100.0 197.0L85.4 182.7L66.8 191.2L58.0 172.7L37.6 174.3L35.7 154.0L16.0 148.5L21.1 128.7L4.5 116.8L16.0 100.0L4.5 83.2L21.1 71.3L16.0 51.5L35.7 46.0L37.6 25.7L58.0 27.3L66.8 8.8L85.4 17.3Z" fill="#E9EDF2" stroke="#E9EDF2" stroke-width="5"/></svg></i><i><svg viewBox="0 0 200 200"><path d="M100.0 3.0L114.6 17.3L133.2 8.8L142.0 27.3L162.4 25.7L164.3 46.0L184.0 51.5L178.9 71.3L195.5 83.2L184.0 100.0L195.5 116.8L178.9 128.7L184.0 148.5L164.3 154.0L162.4 174.3L142.0 172.7L133.2 191.2L114.6 182.7L100.0 197.0L85.4 182.7L66.8 191.2L58.0 172.7L37.6 174.3L35.7 154.0L16.0 148.5L21.1 128.7L4.5 116.8L16.0 100.0L4.5 83.2L21.1 71.3L16.0 51.5L35.7 46.0L37.6 25.7L58.0 27.3L66.8 8.8L85.4 17.3Z" fill="#E9EDF2" stroke="#E9EDF2" stroke-width="5"/></svg></i><i><svg viewBox="0 0 200 200"><path d="M100.0 3.0L114.6 17.3L133.2 8.8L142.0 27.3L162.4 25.7L164.3 46.0L184.0 51.5L178.9 71.3L195.5 83.2L184.0 100.0L195.5 116.8L178.9 128.7L184.0 148.5L164.3 154.0L162.4 174.3L142.0 172.7L133.2 191.2L114.6 182.7L100.0 197.0L85.4 182.7L66.8 191.2L58.0 172.7L37.6 174.3L35.7 154.0L16.0 148.5L21.1 128.7L4.5 116.8L16.0 100.0L4.5 83.2L21.1 71.3L16.0 51.5L35.7 46.0L37.6 25.7L58.0 27.3L66.8 8.8L85.4 17.3Z" fill="#E9EDF2" stroke="#E9EDF2" stroke-width="5"/></svg></i><div class="sunny"><svg viewBox="0 0 200 200"><path d="M100.0 3.0L114.6 17.3L133.2 8.8L142.0 27.3L162.4 25.7L164.3 46.0L184.0 51.5L178.9 71.3L195.5 83.2L184.0 100.0L195.5 116.8L178.9 128.7L184.0 148.5L164.3 154.0L162.4 174.3L142.0 172.7L133.2 191.2L114.6 182.7L100.0 197.0L85.4 182.7L66.8 191.2L58.0 172.7L37.6 174.3L35.7 154.0L16.0 148.5L21.1 128.7L4.5 116.8L16.0 100.0L4.5 83.2L21.1 71.3L16.0 51.5L35.7 46.0L37.6 25.7L58.0 27.3L66.8 8.8L85.4 17.3Z" fill="#F7BE55" stroke="#FFF8EA" stroke-width="5" stroke-linejoin="round"/><circle cx="98" cy="104" r="68" fill="#D89A35" opacity=".55"/><circle cx="100" cy="100" r="68" fill="#FFD37A"/><circle cx="98" cy="104" r="50" fill="#D98A2E" opacity=".5"/><circle cx="100" cy="100" r="50" fill="#FF9A3D"/></svg></div><div class="snowy"><svg viewBox="0 0 200 200"><path d="M100.0 3.0L114.6 17.3L133.2 8.8L142.0 27.3L162.4 25.7L164.3 46.0L184.0 51.5L178.9 71.3L195.5 83.2L184.0 100.0L195.5 116.8L178.9 128.7L184.0 148.5L164.3 154.0L162.4 174.3L142.0 172.7L133.2 191.2L114.6 182.7L100.0 197.0L85.4 182.7L66.8 191.2L58.0 172.7L37.6 174.3L35.7 154.0L16.0 148.5L21.1 128.7L4.5 116.8L16.0 100.0L4.5 83.2L21.1 71.3L16.0 51.5L35.7 46.0L37.6 25.7L58.0 27.3L66.8 8.8L85.4 17.3Z" fill="#9FC0EE" stroke="#FBFCFF" stroke-width="5" stroke-linejoin="round"/><circle cx="98" cy="104" r="74" fill="#6C8FC9" opacity=".7"/><circle cx="100" cy="100" r="74" fill="#3D64AF"/><path d="M100.0 100.0L100.0 42.0M100.0 76.0L113.0 65.0M100.0 76.0L87.0 65.0M100.0 60.0L112.0 50.0M100.0 60.0L88.0 50.0M100.0 100.0L150.2 71.0M120.8 88.0L136.8 93.8M120.8 88.0L123.8 71.2M134.6 80.0L149.3 85.4M134.6 80.0L137.3 64.6M100.0 100.0L150.2 129.0M120.8 112.0L123.8 128.8M120.8 112.0L136.8 106.2M134.6 120.0L137.3 135.4M134.6 120.0L149.3 114.6M100.0 100.0L100.0 158.0M100.0 124.0L87.0 135.0M100.0 124.0L113.0 135.0M100.0 140.0L88.0 150.0M100.0 140.0L112.0 150.0M100.0 100.0L49.8 129.0M79.2 112.0L63.2 106.2M79.2 112.0L76.2 128.8M65.4 120.0L50.7 114.6M65.4 120.0L62.7 135.4M100.0 100.0L49.8 71.0M79.2 88.0L76.2 71.2M79.2 88.0L63.2 93.8M65.4 80.0L62.7 64.6M65.4 80.0L50.7 85.4" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/></svg></div></div>
+<h2><span id="sunny">From <br>sunny</span> <span id="snowy">to <br>snowy.</span></h2><p id="both">One app for both worlds.</p></section>
+
+<section class="beat side" id="w1"><h2>Snow up here, rain down there</h2><p>The village forecast says little about the slopes. Ours is for high up on the lifts, and tells you where the rain starts.</p></section>
+<section class="beat side" id="w2"><h2>Then there’s the wind</h2><p>Too much of it and the lifts stop. On this day it’s only 15&nbsp;km/h, so the score stays at 8.</p></section>
+<span class="pill" id="gust">Wind <b class="hot">15 km/h</b></span><span class="pill" id="high">On the slopes <b class="hot">38 cm</b></span><span class="pill" id="low">Below 1600 m <b>rain</b></span>
+
+
+<section class="beat" id="g1"><h2>Gear.<br>Lots of gear.</h2></section>
+<section class="beat" id="g2"><h2>It picks the right one</h2><p>Tell it what you own, and it says which of yours to take.</p></section>
+</div></div>
+
+<section class="end">
+<h2>On your iPhone soon</h2>
+<p>Free, no ads, no account. Until it is in the App Store, the forecast is right here.</p>
 <a class="go" href="forecast.html">Open the forecast</a>
-<!-- When the app is in the App Store: put Apple's own badge here and in the last section, linked to its page. -->
-<span class="soon"><svg viewBox="0 0 21 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="19" height="30" rx="4.5"/><path d="M8 5h5" stroke-linecap="round"/></svg>iPhone app coming soon</span>
-</div>
-<div class="now" id="now" aria-live="polite"></div>
-</div>
-<div class="sunk"><div class="phone" id="phone"><img src="img/home.webp" width="760" height="1651" alt="The app's first screen: the best window at your spots, and the list under it with a score each"></div></div>
-</div>
-</div>
-<svg class="wave" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#1F6F7A" d="M0 78C17 79.1 33 79.4 50 79.3C67 79.2 83 78.8 100 78.2C117 77.6 133 77.0 150 76.5C167 76.0 183 75.6 200 75.7C217 75.7 233 76.1 250 76.8C267 77.5 283 78.6 300 79.9C317 81.2 333 82.6 350 84.0C367 85.4 383 86.7 400 87.7C417 88.6 433 89.2 450 89.2C467 89.1 483 88.5 500 87.2C517 86.0 533 84.0 550 81.6C567 79.1 583 76.1 600 72.9C617 69.7 633 66.2 650 62.8C667 59.4 683 56.1 700 53.2C717 50.3 733 47.8 750 45.9C767 43.9 783 42.5 800 41.7C817 40.9 833 40.6 850 40.7C867 40.8 883 41.2 900 41.8C917 42.4 933 43.0 950 43.5C967 44.0 983 44.4 1000 44.3C1017 44.3 1033 43.9 1050 43.2C1067 42.5 1083 41.4 1100 40.1C1117 38.8 1133 37.4 1150 36.0C1167 34.6 1183 33.3 1200 32.3C1217 31.4 1233 30.8 1250 30.8C1267 30.9 1283 31.5 1300 32.8C1317 34.0 1333 36.0 1350 38.4C1367 40.9 1383 43.9 1400 47.1C1417 50.3 1433 53.8 1450 57.2C1467 60.6 1483 63.9 1500 66.8C1517 69.7 1533 72.2 1550 74.1C1567 76.1 1583 77.5 1600 78.3V120H0Z"/></svg>
-</header>
-
-<main>
-<section class="swell">
-<div class="in two">
-<div class="pic"><div class="phone" style="--r:-5deg"><img src="img/map.webp" width="760" height="1651" loading="lazy" alt="The map of Imsouane: white streaks show the swell bending round the point into the bay"></div>
-<span class="tag" style="left:0;top:35%">Open sea <b>2.1 m</b></span><span class="tag hot" style="right:0;top:43%">On the beach <b>1.3 m</b></span></div>
-<div><h2>Where the swell <b>ends up</b></h2>
-<p class="lead">Most forecasts stop at the open sea. We wrote our own algorithm to follow the waves behind headlands and harbour walls, all the way to your beach.</p></div>
-</div>
-<svg class="wave" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#DDE4E3" d="M0 84C17 83.7 33 83.0 50 80.9C67 78.8 83 75.3 100 70.8C117 66.4 133 61.0 150 56.1C167 51.2 183 46.8 200 44.1C217 41.4 233 40.4 250 41.2C267 42.0 283 44.6 300 47.9C317 51.2 333 55.2 350 58.5C367 61.9 383 64.6 400 66.3C417 68.0 433 68.7 450 69.0C467 69.4 483 69.4 500 70.2C517 71.0 533 72.5 550 75.1C567 77.7 583 81.3 600 85.1C617 88.9 633 92.8 650 95.6C667 98.3 683 99.8 700 99.3C717 98.9 733 96.5 750 92.7C767 89.0 783 83.9 800 79.0C817 74.0 833 69.2 850 65.6C867 62.0 883 59.7 900 58.5C917 57.4 933 57.5 950 57.8C967 58.0 983 58.5 1000 58.2C1017 58.0 1033 57.0 1050 55.3C1067 53.6 1083 51.3 1100 49.4C1117 47.5 1133 46.0 1150 46.1C1167 46.2 1183 47.8 1200 51.0C1217 54.3 1233 59.1 1250 64.5C1267 69.8 1283 75.6 1300 80.4C1317 85.2 1333 89.0 1350 91.0C1367 93.1 1383 93.4 1400 92.6C1417 91.8 1433 89.8 1450 87.9C1467 86.1 1483 84.3 1500 83.4C1517 82.4 1533 82.3 1550 82.7C1567 83.0 1583 83.7 1600 83.7V120H0Z"/></svg>
-</section>
-
-<section class="why">
-<div class="in two">
-<div><h2>Why it’s <b>a 10</b></h2>
-<p class="lead">Size, period, direction, wind and tide each add or take points. Tap a score in the app and it shows you the sum.</p>
-<p class="more">Like a spot? Subscribe to its calendar and only the good hours turn up in yours. You can do that <a href="forecast.html">on the website</a> today.</p></div>
-<div class="cut" style="--a:1/1.13;--up:-19%"><img src="img/score.webp" width="760" height="1651" loading="lazy" alt="The score of an hour at Costa da Caparica, step by step: waves, time between waves, direction and wind"></div>
-</div>
-<svg class="wave" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#34568F" d="M0 78C17 79.1 33 79.4 50 79.3C67 79.2 83 78.8 100 78.2C117 77.6 133 77.0 150 76.5C167 76.0 183 75.6 200 75.7C217 75.7 233 76.1 250 76.8C267 77.5 283 78.6 300 79.9C317 81.2 333 82.6 350 84.0C367 85.4 383 86.7 400 87.7C417 88.6 433 89.2 450 89.2C467 89.1 483 88.5 500 87.2C517 86.0 533 84.0 550 81.6C567 79.1 583 76.1 600 72.9C617 69.7 633 66.2 650 62.8C667 59.4 683 56.1 700 53.2C717 50.3 733 47.8 750 45.9C767 43.9 783 42.5 800 41.7C817 40.9 833 40.6 850 40.7C867 40.8 883 41.2 900 41.8C917 42.4 933 43.0 950 43.5C967 44.0 983 44.4 1000 44.3C1017 44.3 1033 43.9 1050 43.2C1067 42.5 1083 41.4 1100 40.1C1117 38.8 1133 37.4 1150 36.0C1167 34.6 1183 33.3 1200 32.3C1217 31.4 1233 30.8 1250 30.8C1267 30.9 1283 31.5 1300 32.8C1317 34.0 1333 36.0 1350 38.4C1367 40.9 1383 43.9 1400 47.1C1417 50.3 1433 53.8 1450 57.2C1467 60.6 1483 63.9 1500 66.8C1517 69.7 1533 72.2 1550 74.1C1567 76.1 1583 77.5 1600 78.3V120H0Z"/></svg>
-</section>
-
-<section class="snow">
-<svg class="range" viewBox="0 0 1320 620" preserveAspectRatio="none" aria-hidden="true"><path d="M0 420L210 180 360 300 640 20 860 260 1010 120 1320 400V620H0Z" fill="#8093BC"/><path d="M640 20L760 151 690 190 640 140 570 200 500 160ZM210 180L290 244 220 262 130 271ZM1010 120L1130 228 1040 240 960 212 905 220Z" fill="#F3F6FB"/><path d="M0 520L300 340 560 480 900 290 1320 500V620H0Z" fill="#4B5C8C"/></svg>
-<div class="in two">
-<div class="cut" style="--a:1/1.12;--up:-36%;--r:3deg"><img src="img/skihome.webp" width="760" height="1651" loading="lazy" alt="The ski side of the app: the next good day at your resorts"></div>
-<div><h2>Works for <b>winter sports</b> too</h2>
-<p class="lead">New snow, what is on the ground, sun, and wind on the lifts. Scored the same way.</p>
-<div class="act"><a class="go" href="forecast.html#mode=ski">See the slopes</a></div></div>
-</div>
-<svg class="wave" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#1D2943" d="M0 84C17 83.7 33 83.0 50 80.9C67 78.8 83 75.3 100 70.8C117 66.4 133 61.0 150 56.1C167 51.2 183 46.8 200 44.1C217 41.4 233 40.4 250 41.2C267 42.0 283 44.6 300 47.9C317 51.2 333 55.2 350 58.5C367 61.9 383 64.6 400 66.3C417 68.0 433 68.7 450 69.0C467 69.4 483 69.4 500 70.2C517 71.0 533 72.5 550 75.1C567 77.7 583 81.3 600 85.1C617 88.9 633 92.8 650 95.6C667 98.3 683 99.8 700 99.3C717 98.9 733 96.5 750 92.7C767 89.0 783 83.9 800 79.0C817 74.0 833 69.2 850 65.6C867 62.0 883 59.7 900 58.5C917 57.4 933 57.5 950 57.8C967 58.0 983 58.5 1000 58.2C1017 58.0 1033 57.0 1050 55.3C1067 53.6 1083 51.3 1100 49.4C1117 47.5 1133 46.0 1150 46.1C1167 46.2 1183 47.8 1200 51.0C1217 54.3 1233 59.1 1250 64.5C1267 69.8 1283 75.6 1300 80.4C1317 85.2 1333 89.0 1350 91.0C1367 93.1 1383 93.4 1400 92.6C1417 91.8 1433 89.8 1450 87.9C1467 86.1 1483 84.3 1500 83.4C1517 82.4 1533 82.3 1550 82.7C1567 83.0 1583 83.7 1600 83.7V120H0Z"/></svg>
+<div class="card list now" hidden></div>
+<footer><nav aria-label="About this site"><a href="terms.html">Terms and conditions</a><a href="privacy.html">Privacy</a><a href="terms.html#sources">Data sources</a><a href="mailto:tunahansari11@gmail.com">Contact</a></nav>
+<p>A forecast is a guess. Look at the sea before you get in, and read the avalanche bulletin before you leave the piste.</p><p>© 2026 Vista Technologies BV</p></footer>
 </section>
 </main>
-
-<div class="end">
-<div class="in">
-<h2>On your iPhone <b>soon</b></h2>
-<p class="lead">Free, no ads, no account. Until it is in the App Store, the forecast is right here.</p>
-<div class="act"><a class="go" href="forecast.html">Open the forecast</a></div>
-<footer>
-<nav aria-label="About this site"><a href="terms.html">Terms and conditions</a><a href="privacy.html">Privacy</a><a href="terms.html#sources">Data sources</a><a href="mailto:tunahansari11@gmail.com">Contact</a></nav>
-<p>A forecast is a guess. Look at the sea before you get in, and read the avalanche bulletin before you leave the piste.</p>
-<p>© 2026 VistaTech BV</p>
-</footer>
-</div>
-</div>
-
-<script>
-// The best of today, surf and snow, from the small file the app's widget reads. Without it the page simply says less.
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
-fetch('today.json').then(r => r.json()).then(t => {
-  const now = Date.now() / 1000, box = document.getElementById('now');
-  const clock = (s, tz) => new Intl.DateTimeFormat('en-GB', {hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: tz}).format(s * 1000);
-  const best = world => t.places.filter(p => p.world === world).map(p => {
-    const today = new Intl.DateTimeFormat('en-CA', {timeZone: p.tz, year: 'numeric', month: '2-digit', day: '2-digit'}).format(now * 1000);
-    const d = p.days.find(d => d.d === today);
-    return d && d.win && d.win[1] > now ? {p, from: d.win[0], to: d.win[1], n: d.win[2]} : null;
-  }).filter(Boolean).sort((a, b) => b.n - a.n || (b.to - b.from) - (a.to - a.from))[0];
-  const line = (w, words, cls) => w ? `<a class="${cls}" href="forecast.html#spot=${esc(w.p.id)}"><b>${w.n.toFixed(1)}</b><span><strong>${esc(w.p.name)}</strong><span>${words}, <span class="when">${clock(w.from, w.p.tz)}–${clock(w.to, w.p.tz)}</span></span></span></a>` : '';
-  box.innerHTML = line(best('surf'), 'Best surf today', 'sea') + line(best('ski'), 'Best slopes today', 'ski');
-  requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('on')));
-  for (const [id, world] of [['spots', 'surf'], ['resorts', 'ski']]) document.getElementById(id).textContent = t.places.filter(p => p.world === world).length;
-}).catch(() => {});
-
-// Swell round a headland, the way the forecast's map draws it: white wedges on the paths the water takes, and the
-// phone is the headland. The paths are the flow past a cylinder; a streak is a stretch of one, evenly in time.
-(() => {
-  const hero = document.getElementById('top'), cv = hero.querySelector('canvas'), g = cv.getContext('2d');
-  const still = matchMedia('(prefers-reduced-motion:reduce)'), tilt = -17 * Math.PI / 180, STEP = 4;
-  let W = 0, H = 0, rays = [], on = true, id = 0, seen = 0;
-  const lay = () => {
-    const box = hero.getBoundingClientRect(), ph = document.getElementById('phone').getBoundingClientRect(), tx = hero.querySelector('.words').getBoundingClientRect();
-    W = box.width; H = box.height;
-    const k = Math.min(devicePixelRatio || 1, 2);
-    cv.width = W * k; cv.height = H * k; g.setTransform(k, 0, 0, k, 0, 0);
-    const cx = ph.left - box.left + ph.width / 2, cy = ph.top - box.top + ph.height * .42, R = ph.width * .74, c = Math.cos(tilt), s = Math.sin(tilt);
-    const text = [tx.left - box.left, tx.top - box.top, tx.right - box.left, tx.bottom - box.top], far = Math.hypot(W, H);
-    rays = [];
-    for (let y0 = -far, n = 0; y0 < far; y0 += 30, n++) {
-      let x = -far, y = y0 + (n * 7.3 % 11), p = [];
-      for (let i = 0; i < 1400 && x < far; i++) {
-        const r2 = x * x + y * y, q = R * R / (r2 * r2);
-        if (r2 < R * R) break;
-        x += STEP * (1 - q * (x * x - y * y)); y -= STEP * 2 * q * x * y;
-        const X = cx + x * c - y * s, Y = cy + x * s + y * c;
-        if (X < -260 || X > W + 260 || Y < -260 || Y > H + 260) { if (p.length) break; continue; }
-        const dx = Math.max(text[0] - X, X - text[2], 0), dy = Math.max(text[1] - Y, Y - text[3], 0);
-        p.push([X, Y, Math.min(1, Math.hypot(dx, dy) / 130)]);       // nothing runs under the words
-      }
-      if (p.length > 60) rays.push({p, at: n * .618 % 1, l: 26 + n * 13 % 30, w: 2.2 + n * 5 % 3});
-    }
-  };
-  const draw = t => {
-    g.clearRect(0, 0, W, H);
-    for (const {p, at, l, w} of rays) {
-      const gap = 150;
-      for (let h = (t * 26 + at * gap) % gap; h < p.length - 1; h += gap) {
-        const at = f => { f = Math.max(0, Math.min(p.length - 1.001, f)); const i = f | 0, u = f - i, a = p[i], b = p[i + 1]; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]; };
-        const head = at(h), tail = at(h - l), ink = head[2] * Math.min(1, h / l, (p.length - 1 - h) / 24) * .62;
-        if (ink < .01) continue;
-        const L = [], K = [], n = 8;
-        for (let i = 0; i <= n; i++) {
-          const a = at(h - l + l * i / n), b = at(h - l + l * i / n + .5), z = at(h - l + l * i / n - .5), dx = b[0] - z[0], dy = b[1] - z[1], d = Math.hypot(dx, dy) || 1, half = w / 2 * i / n;
-          L.push([a[0] - dy / d * half, a[1] + dx / d * half]); K.push([a[0] + dy / d * half, a[1] - dx / d * half]);
-        }
-        const f = g.createLinearGradient(tail[0], tail[1], head[0], head[1]);
-        f.addColorStop(0, 'rgba(255,255,255,0)'); f.addColorStop(1, `rgba(255,255,255,${ink.toFixed(3)})`);
-        g.fillStyle = f; g.beginPath();
-        const a = at(h - .5), way = Math.atan2(head[1] - a[1], head[0] - a[0]);
-        L.push(...[.8, 0, -.8].map(d => [head[0] + Math.cos(way + d) * w / 2, head[1] + Math.sin(way + d) * w / 2]));     // the round front
-        L.concat(K.reverse()).forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]));
-        g.closePath(); g.fill();
-      }
-    }
-  };
-  const tick = ms => { id = 0; seen = ms / 1000; draw(seen + 40); if (on && !still.matches) id = requestAnimationFrame(tick); };
-  const go = () => { if (!id) id = requestAnimationFrame(tick); };
-  new ResizeObserver(() => { lay(); draw(seen + 40); }).observe(hero);
-  new IntersectionObserver(e => { on = e[0].isIntersecting; if (on) go(); }).observe(hero);
-  still.addEventListener('change', go);
-})();
-</script>
+<script type="module" src="home.js"></script>
 </body>
 </html>
