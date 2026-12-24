@@ -1,0 +1,46 @@
+@font-face{font-family:Archivo;src:url(../../../site/art/archivo.woff2) format('woff2');font-weight:400 900;font-stretch:62% 125%}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#777;font-family:Archivo,system-ui,sans-serif}
+#roll{display:flex;width:11880px}
+.p{position:relative;flex:none;width:1320px;height:2868px;overflow:hidden;background:var(--g,#DDE4E3);color:var(--ink,#12303A);--soft:#354E56;--hot:#BF4A0A}
+.p>canvas,.p>svg.full{position:absolute;left:0;top:0;width:1320px;height:2868px}
+#model{position:absolute;left:0;top:0;width:1320px;height:2868px;visibility:hidden;z-index:-1}
+/* the fish and how far it has come: once through the whole set */
+.swim{position:absolute;left:50%;top:92px;width:640px;height:110px;margin-left:-320px;z-index:9;overflow:visible}
+.swim path{fill:none;stroke-width:9;stroke-linecap:round}
+.words{position:absolute;left:70px;right:70px;top:236px;z-index:8;text-align:center}
+.words h2{font-weight:900;font-stretch:125%;font-size:var(--fs,150px);line-height:1;letter-spacing:-.032em}
+.words h2 span{display:block;white-space:nowrap;width:fit-content;margin:0 auto}
+.words h2 b{color:var(--hot);font-weight:900}
+.words p{margin:34px auto 0;max-width:1060px;font-size:54px;line-height:1.24;font-weight:600;color:var(--soft);text-wrap:balance}
+.halo{position:absolute;z-index:7;left:-200px;right:-200px;top:0;height:var(--h,900px);background:radial-gradient(closest-side,var(--l,rgba(240,245,243,.98)) 48%,transparent)}
+.phone{position:absolute;z-index:var(--z,5);left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1320/2868;transform:rotate(var(--r,0deg));border-radius:calc(var(--w)*.146);background:#0A1216;padding:calc(var(--w)*.0225);
+box-shadow:0 0 0 calc(var(--w)*.004) #4A606A,calc(var(--w)*.012) calc(var(--w)*.012) 0 calc(var(--w)*.004) #22343B,0 70px 110px -20px rgba(10,30,38,.55),0 20px 40px rgba(10,30,38,.3)}
+.phone img{display:block;width:100%;height:100%;border-radius:calc(var(--w)*.124)}
+.pill{position:absolute;z-index:8;display:flex;gap:26px;align-items:center;transform:translate(-50%,-100%);padding:20px 42px 24px;border-radius:999px;background:#fff;color:#12303A;font-weight:750;font-stretch:108%;font-size:48px;white-space:nowrap;box-shadow:0 0 0 10px rgba(15,37,45,.16),0 38px 60px -14px rgba(8,26,34,.7)}
+.pill b{font-weight:900;font-stretch:78%;font-size:84px;line-height:.95;letter-spacing:-.01em}
+.pill .hot{color:var(--hot)}
+.pill.stem::before{content:"";position:absolute;left:50%;top:100%;width:10px;height:72px;margin-left:-5px;background:#fff}
+.pill.stem::after{content:"";position:absolute;left:50%;top:calc(100% + 58px);width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#12303A;border:10px solid #fff}
+.pill.stem.fire::after{background:var(--hot)}
+.shot{position:absolute;z-index:var(--z,5);left:var(--x);top:var(--y);width:var(--w);transform:rotate(var(--r));padding:30px 30px 0;background:#fff;border-radius:18px;box-shadow:0 60px 90px -30px rgba(10,30,38,.5),0 4px 12px rgba(10,30,38,.2)}
+.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.shot div{display:flex;align-items:center;justify-content:space-between;padding:26px 14px 32px;font-size:52px;font-weight:850;font-stretch:112%}
+.shot em{display:flex;align-items:center;gap:18px;font-style:normal;font-size:44px;font-weight:700;font-stretch:100%}
+.shot em::before{content:"";width:30px;height:30px;border-radius:50%;background:#FF7A2B}
+.coin{position:absolute;z-index:var(--z,6);left:var(--x);top:var(--y);width:var(--w);height:var(--w);transform:rotate(var(--r,0deg));filter:drop-shadow(0 26px 34px rgba(10,30,38,.38))}
+.coin svg{display:block;width:100%;height:100%;overflow:visible}
+/* the paper calendar */
+.month{position:absolute;z-index:4;left:92px;top:860px;width:1136px;height:1300px;transform:rotate(-3deg);background:#fff;border-radius:26px;padding:120px 56px 0;box-shadow:0 70px 100px -30px rgba(10,30,38,.5),0 4px 12px rgba(10,30,38,.2)}
+.month::before{content:"";position:absolute;left:14px;right:-14px;top:14px;bottom:-14px;z-index:-1;border-radius:26px;background:#EEF2F0;box-shadow:0 30px 50px -20px rgba(10,30,38,.35)}
+.month i{position:absolute;top:-38px;width:34px;height:104px;border-radius:17px;background:linear-gradient(90deg,#93A3A7,#DDE5E6 45%,#7F9195);box-shadow:0 10px 14px -4px rgba(10,30,38,.5)}
+.month h3{font-weight:900;font-stretch:125%;font-size:84px;letter-spacing:-.03em;margin-bottom:44px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:0}
+.grid span{height:60px;font-size:36px;font-weight:700;color:#7B8E93;text-align:center}
+.grid div{position:relative;height:190px;border-top:3px solid #E3EAE8;padding-top:16px;font-size:46px;font-weight:700;text-align:center;font-stretch:88%}
+.grid .off{color:#B9C6C8}
+.grid .go::after{content:attr(data-w);position:absolute;left:5px;right:5px;bottom:14px;height:74px;border-radius:16px;background:#FF7A2B;color:#fff;font-size:50px;font-weight:900;font-stretch:76%;line-height:72px;box-shadow:0 8px 12px -4px rgba(120,50,10,.5)}
+.grid .go.fine::after{background:#2B8790}
+.note{position:absolute;z-index:8;left:80px;width:1160px;top:var(--y);display:flex;align-items:center;gap:36px;transform:rotate(2deg);background:rgba(255,255,255,.98);border-radius:64px;padding:38px 46px;font-size:48px;line-height:1.28;box-shadow:0 50px 80px -20px rgba(10,30,38,.6),0 6px 16px rgba(10,30,38,.2)}
+.note img{width:132px;height:132px;border-radius:32px}
+.note b{display:block;font-weight:800;font-stretch:106%}.note u{text-decoration:none;color:#4F666C;margin-left:auto;align-self:flex-start;font-size:40px}

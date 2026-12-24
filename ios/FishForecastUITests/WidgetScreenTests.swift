@@ -106,7 +106,7 @@ final class WidgetScreenTests: XCTestCase {
             board.swipeLeft()
             Thread.sleep(forTimeInterval: 1)
         }
-        let widget = widgets.element(boundBy: 1)
+        let widget = widgets.element(boundBy: Int(ProcessInfo.processInfo.environment["FF_WIDGET_INDEX"] ?? "1") ?? 1)       // 0: the upper one
         XCTAssertTrue(widget.isHittable, "no second Fish Forecast widget on the home screen")
         widget.press(forDuration: 1.2)
         let edit = board.buttons["Edit Widget"]
