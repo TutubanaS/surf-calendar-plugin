@@ -8,48 +8,73 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-4d34ae00598b3b24@surf-windows
-DTSTAMP:20261225T150000Z
-DTSTART:20261228T080000Z
-DTEND:20261228T110000Z
-SUMMARY:👍 Sagres (Beliche) 7.5/10 · 2.3m 14s NW · 5kn NNE
-DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: medium. 4 wave model
- s say 2.3 to 2.9 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nMon 08:00     7.5   2.3m 14.2s  NW   0.8m           5kn (g9) NNE of
- fshore\nMon 09:00     7.2   2.3m 14.2s  NW   0.8m           4kn (g7)  NE g
- lassy\nMon 10:00     6.5   2.2m 14.1s  NW   0.8m           5kn (g8) ENE gl
- assy\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/s
- agres/\nGenerated 2026-12-25 15:00 UTC from Open-Meteo.\n\nFull forecast: 
- https://tutubanas.github.io/surf-calendar-plugin/#spot=beliche
+UID:from6-dfc515fd9e93ab2f@surf-windows
+DTSTAMP:20261225T180000Z
+DTSTART:20261227T130000Z
+DTEND:20261227T150000Z
+SUMMARY:👍 Sagres (Beliche) 7/10 · 2.3m 15s NW · 20kn N
+DESCRIPTION:Best 7/10 at 13:00. Forecast confidence: medium. 5 wave models 
+ say 2.1 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nSun 13:00       7   2.3m 15.4s  NW   0.8m          20kn (g28)   N off
+ shore\nSun 14:00       7   2.3m 15.6s  NW   0.9m          21kn (g28)   N o
+ ffshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecam
+ s/sagres/\nGenerated 2026-12-25 18:00 UTC from Open-Meteo.\n\nFull forecas
+ t: https://tutubanas.github.io/surf-calendar-plugin/#spot=beliche
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=beliche
 LOCATION:Sagres (Beliche)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Sagres (Beliche) 7.5/10 · 2.3m 14s NW · 5kn NNE
+DESCRIPTION:👍 Sagres (Beliche) 7/10 · 2.3m 15s NW · 20kn N
+TRIGGER;VALUE=DATE-TIME:20261227T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-4d34ae00598b3b24@surf-windows
+DTSTAMP:20261225T180000Z
+DTSTART:20261228T080000Z
+DTEND:20261228T140000Z
+SUMMARY:👍 Sagres (Beliche) 7.5/10 · 2.4m 14s NW · 6kn NNE
+DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: medium. 5 wave model
+ s say 2.3 to 2.8 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nMon 08:00     7.5   2.4m 14.3s  NW   0.9m           6kn (g11) NNE o
+ ffshore\nMon 09:00     7.2   2.3m 14.2s  NW   0.9m           4kn (g8) NNE 
+ glassy\nMon 10:00     6.5   2.3m 14.1s  NW   0.9m           4kn (g6)  NE g
+ lassy\nMon 11:00     6.2   2.3m 14.1s  NW   0.8m           4kn (g6)  NE gl
+ assy\nMon 12:00     6.4   2.2m 13.9s  NW   0.8m           4kn (g6) ENE gla
+ ssy\nMon 13:00     7.1   2.2m 13.6s  NW   0.8m           4kn (g6)  NE glas
+ sy\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/sag
+ res/\nGenerated 2026-12-25 18:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ tps://tutubanas.github.io/surf-calendar-plugin/#spot=beliche
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=beliche
+LOCATION:Sagres (Beliche)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Sagres (Beliche) 7.5/10 · 2.4m 14s NW · 6kn NNE
 TRIGGER;VALUE=DATE-TIME:20261228T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-6a66425d7f52baa7@surf-windows
-DTSTAMP:20261225T150000Z
+DTSTAMP:20261225T180000Z
 DTSTART:20261231T080000Z
 DTEND:20261231T180000Z
-SUMMARY:🔥 Sagres (Beliche) 8/10 · 2.9m 14s NNW · 15kn N
+SUMMARY:🔥 Sagres (Beliche) 8/10 · 2.9m 15s NW · 16kn N
 DESCRIPTION:Best 8/10 at 17:00. Forecast confidence: low. 4 wave models say
-  2.7 to 3.9 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 08:00     6.2   2.6m 13.4s NNW   0.9m          14kn (g22) NNE offsho
- re\nThu 09:00     6.7   2.7m 13.3s NNW   0.9m          14kn (g23)   N offs
- hore\nThu 10:00     7.5   2.8m 14.6s NNW   0.9m          14kn (g22)   N of
- fshore\nThu 11:00     7.5   2.8m 15.0s NNW   0.9m          13kn (g21)   N 
- offshore\nThu 12:00       7   2.9m 15.0s NNW   1.0m          13kn (g20)   
- N offshore\nThu 13:00     6.4   2.9m 13.5s NNW   1.0m          13kn (g20) 
-   N offshore\nThu 14:00     6.2   2.9m 13.6s NNW   1.0m          14kn (g20
- )   N offshore\nThu 15:00     6.4   2.9m 15.0s NNW   1.0m          14kn (g
- 20)   N offshore\nThu 16:00     7.2   2.9m 13.7s NNW   1.0m          15kn 
- (g21)   N offshore\nThu 17:00       8   2.9m 13.7s NNW   1.0m          15k
- n (g21)   N offshore\n\nCheck the webcam before you go: https://beachcam.m
- eo.pt/livecams/sagres/\nGenerated 2026-12-25 15:00 UTC from Open-Meteo.\n\
+  2.8 to 3.7 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nThu 08:00     6.2   2.5m 13.3s  NW   0.9m          18kn (g27) NNE offsho
+ re\nThu 09:00     6.7   2.7m 13.3s  NW   0.9m          16kn (g27) NNE offs
+ hore\nThu 10:00     7.5   2.8m 13.5s  NW   0.9m          16kn (g26) NNE of
+ fshore\nThu 11:00     7.5   2.8m 14.0s  NW   0.9m          16kn (g26)   N 
+ offshore\nThu 12:00       7   2.9m 15.0s  NW   1.0m          16kn (g26)   
+ N offshore\nThu 13:00     6.4   2.9m 15.0s  NW   1.0m          17kn (g24) 
+   N offshore\nThu 14:00     6.2   2.9m 14.9s  NW   1.0m          18kn (g23
+ )   N offshore\nThu 15:00     6.5   2.9m 14.9s  NW   1.0m          18kn (g
+ 22)   N offshore\nThu 16:00     7.2   2.9m 14.9s  NW   1.0m          17kn 
+ (g22)   N offshore\nThu 17:00       8   2.9m 14.9s  NW   1.0m          16k
+ n (g22)   N offshore\n\nCheck the webcam before you go: https://beachcam.m
+ eo.pt/livecams/sagres/\nGenerated 2026-12-25 18:00 UTC from Open-Meteo.\n\
  nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=bel
  iche
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=beliche
@@ -57,31 +82,30 @@ LOCATION:Sagres (Beliche)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Sagres (Beliche) 8/10 · 2.9m 14s NNW · 15kn N
+DESCRIPTION:🔥 Sagres (Beliche) 8/10 · 2.9m 15s NW · 16kn N
 TRIGGER;VALUE=DATE-TIME:20261231T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-f30f8b770bfbeb97@surf-windows
-DTSTAMP:20261225T150000Z
+DTSTAMP:20261225T180000Z
 DTSTART:20270101T080000Z
-DTEND:20270101T120000Z
-SUMMARY:👍 Sagres (Beliche) 7.5/10 · 2.3m 13s NW · 12kn N
-DESCRIPTION:Best 7.5/10 at 11:00. Forecast confidence: low. 3 wave models s
- ay 2.1 to 3.6 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nFri 08:00     6.3   2.5m 13.6s  NW   0.9m          12kn (g16)  NE offs
- hore\nFri 09:00     6.2   2.4m 13.5s  NW   0.8m          12kn (g16) NNE of
- fshore\nFri 10:00     6.6   2.4m 13.4s  NW   0.8m          12kn (g17)   N 
- offshore\nFri 11:00     7.5   2.3m 13.3s  NW   0.8m          12kn (g17)   
- N offshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/live
- cams/sagres/\nGenerated 2026-12-25 15:00 UTC from Open-Meteo.\n\nFull fore
- cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=beliche
+DTEND:20270101T110000Z
+SUMMARY:👍 Sagres (Beliche) 6.6/10 · 2.4m 14s NNW · 13kn N
+DESCRIPTION:Best 6.6/10 at 10:00. Forecast confidence: low. 4 wave models s
+ ay 2.1 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nFri 08:00     6.3   2.5m 13.8s NNW   0.8m          13kn (g18)  NE offs
+ hore\nFri 09:00     6.2   2.4m 13.6s NNW   0.8m          13kn (g18)   N of
+ fshore\nFri 10:00     6.6   2.4m 13.5s NNW   0.8m          13kn (g17)   N 
+ offshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/liveca
+ ms/sagres/\nGenerated 2026-12-25 18:00 UTC from Open-Meteo.\n\nFull foreca
+ st: https://tutubanas.github.io/surf-calendar-plugin/#spot=beliche
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=beliche
 LOCATION:Sagres (Beliche)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Sagres (Beliche) 7.5/10 · 2.3m 13s NW · 12kn N
+DESCRIPTION:👍 Sagres (Beliche) 6.6/10 · 2.4m 14s NNW · 13kn N
 TRIGGER;VALUE=DATE-TIME:20270101T060000Z
 END:VALARM
 END:VEVENT

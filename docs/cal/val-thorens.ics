@@ -9,21 +9,21 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:a4ae1be3d12fc426@surf-windows
-DTSTAMP:20261225T150000Z
+DTSTAMP:20261225T180000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T150000Z
 SUMMARY:🤏 Val Thorens 5/10 · 104 cm of snow · sunny · 4°C
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high.\n\nHour (local) 
   score  new snow  sky           temp   wind\nSat 09:00       5      0 cm  
-  sunny            4°C    2 km/h (g32)\nSat 10:00       5      0 cm   sunn
- y            4°C    2 km/h (g25)\nSat 11:00       5      0 cm   sunny    
-         4°C    2 km/h (g17)\nSat 12:00       5      0 cm   sunny         
-    4°C    3 km/h (g12)\nSat 13:00       5      0 cm   sunny            4
+  sunny            4°C    3 km/h (g34)\nSat 10:00       5      0 cm   sunn
+ y            4°C    2 km/h (g26)\nSat 11:00       5      0 cm   sunny    
+         5°C    2 km/h (g18)\nSat 12:00       5      0 cm   sunny         
+    4°C    2 km/h (g13)\nSat 13:00       5      0 cm   sunny            4
  °C    3 km/h (g13)\nSat 14:00       5      0 cm   sunny            4°C  
-   3 km/h (g15)\nSat 15:00       5      0 cm   sunny            3°C    3 k
- m/h (g17)\n\nWeather at 2750 m. Snow depth and new snow are the weather mo
+   3 km/h (g17)\nSat 15:00       5      0 cm   sunny            4°C    3 k
+ m/h (g19)\n\nWeather at 2750 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Highest resort v
- illage in Europe.\nGenerated 2026-12-25 15:00 UTC from Open-Meteo.\n\nFull
+ illage in Europe.\nGenerated 2026-12-25 18:00 UTC from Open-Meteo.\n\nFull
   forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=val-thor
  ens
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=val-thorens
@@ -36,45 +36,22 @@ TRIGGER;VALUE=DATE-TIME:20261226T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:3b01f8ca402ca15c@surf-windows
-DTSTAMP:20261225T150000Z
-DTSTART:20261228T080000Z
-DTEND:20261228T100000Z
-SUMMARY:🤏 Val Thorens 6/10 · 2 cm new snow · partly sunny · -8°C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nMon 09:00       6      2 cm
-    partly sunny    -8°C   13 km/h (g63)\nMon 10:00       5      2 cm   cl
- oudy          -7°C   14 km/h (g65)\n\nWeather at 2750 m. Snow depth and n
- ew snow are the weather model's numbers\, not the resort's own snow report
- .\nNotes: Highest resort village in Europe.\nGenerated 2026-12-25 15:00 UT
- C from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cale
- ndar-plugin/#spot=val-thorens
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=val-thorens
-LOCATION:Val Thorens
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Val Thorens 6/10 · 2 cm new snow · partly sunny · -8°C
-TRIGGER;VALUE=DATE-TIME:20261228T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:27160cd58f088d42@surf-windows
-DTSTAMP:20261225T150000Z
+DTSTAMP:20261225T180000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T150000Z
-SUMMARY:👍 Val Thorens 6.5/10 · 127 cm of snow · sunny · -7°C
-DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nTue 09:00     6.5      0 cm 
-   sunny           -7°C    8 km/h (g31)\nTue 10:00     6.5      0 cm   sun
- ny           -7°C    7 km/h (g31)\nTue 11:00     6.5      0 cm   sunny   
-         -6°C    6 km/h (g27)\nTue 12:00     6.5      0 cm   sunny        
-    -6°C    5 km/h (g27)\nTue 13:00     6.5      0 cm   sunny           -5
- °C    4 km/h (g27)\nTue 14:00     6.5      0 cm   sunny           -5°C  
-   4 km/h (g22)\nTue 15:00     6.5      0 cm   sunny           -4°C    3 k
- m/h (g22)\n\nWeather at 2750 m. Snow depth and new snow are the weather mo
+SUMMARY:👍 Val Thorens 6.5/10 · 127 cm of snow · sunny · -4°C
+DESCRIPTION:Best 6.5/10 at 11:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nTue 09:00     5.5      0 cm 
+   partly sunny    -4°C    5 km/h (g19)\nTue 10:00     5.5      0 cm   par
+ tly sunny    -4°C    4 km/h (g19)\nTue 11:00     6.5      0 cm   sunny   
+         -4°C    3 km/h (g14)\nTue 12:00     6.5      0 cm   sunny        
+    -4°C    3 km/h (g14)\nTue 13:00     6.5      0 cm   sunny           -4
+ °C    3 km/h (g14)\nTue 14:00     6.5      0 cm   sunny           -3°C  
+   2 km/h (g16)\nTue 15:00     6.5      0 cm   sunny           -3°C    2 k
+ m/h (g16)\n\nWeather at 2750 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Highest resort v
- illage in Europe.\nGenerated 2026-12-25 15:00 UTC from Open-Meteo.\n\nFull
+ illage in Europe.\nGenerated 2026-12-25 18:00 UTC from Open-Meteo.\n\nFull
   forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=val-thor
  ens
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=val-thorens
@@ -82,101 +59,35 @@ LOCATION:Val Thorens
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Val Thorens 6.5/10 · 127 cm of snow · sunny · -7°C
+DESCRIPTION:👍 Val Thorens 6.5/10 · 127 cm of snow · sunny · -4°C
 TRIGGER;VALUE=DATE-TIME:20261229T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:e9cb80c8578615f5@surf-windows
-DTSTAMP:20261225T150000Z
-DTSTART:20261230T130000Z
-DTEND:20261230T150000Z
-SUMMARY:🤏 Val Thorens 5.5/10 · 5 cm new snow · snowing · -7°C
-DESCRIPTION:Best 5.5/10 at 14:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nWed 14:00     5.5      5 cm 
-   snowing         -7°C    8 km/h (g48)\nWed 15:00     5.5      7 cm   sno
- wing         -7°C   10 km/h (g48)\n\nWeather at 2750 m. Snow depth and ne
- w snow are the weather model's numbers\, not the resort's own snow report.
- \nNotes: Highest resort village in Europe.\nGenerated 2026-12-25 15:00 UTC
-  from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calen
- dar-plugin/#spot=val-thorens
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=val-thorens
-LOCATION:Val Thorens
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Val Thorens 5.5/10 · 5 cm new snow · snowing · -7°C
-TRIGGER;VALUE=DATE-TIME:20261230T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:77e7c59792c61a57@surf-windows
-DTSTAMP:20261225T150000Z
-DTSTART:20261231T080000Z
-DTEND:20261231T100000Z
-SUMMARY:🤏 Val Thorens 6.2/10 · 28 cm new snow · snowing · -12°C
-DESCRIPTION:Best 6.2/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nThu 09:00     6.2     28 cm 
-   snowing        -12°C   20 km/h (g69)\nThu 10:00     6.2     30 cm   sno
- wing        -12°C   22 km/h (g69)\n\nWeather at 2750 m. Snow depth and ne
- w snow are the weather model's numbers\, not the resort's own snow report.
- \nNotes: Highest resort village in Europe.\nGenerated 2026-12-25 15:00 UTC
-  from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calen
- dar-plugin/#spot=val-thorens
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=val-thorens
-LOCATION:Val Thorens
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Val Thorens 6.2/10 · 28 cm new snow · snowing · -12°C
-TRIGGER;VALUE=DATE-TIME:20261231T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:0cd1af8951ff9fd2@surf-windows
-DTSTAMP:20261225T150000Z
+DTSTAMP:20261225T180000Z
 DTSTART:20270101T080000Z
-DTEND:20270101T100000Z
-SUMMARY:🔥 Val Thorens 8/10 · 26 cm new snow · snowing · -10°C
-DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nFri 09:00       8     26 cm   
- snowing        -10°C   11 km/h (g58)\nFri 10:00       8     27 cm   snowi
- ng         -9°C   12 km/h (g58)\n\nWeather at 2750 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Highest resort village in Europe.\nGenerated 2026-12-25 15:00 UTC f
- rom Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calenda
- r-plugin/#spot=val-thorens
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=val-thorens
-LOCATION:Val Thorens
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Val Thorens 8/10 · 26 cm new snow · snowing · -10°C
-TRIGGER;VALUE=DATE-TIME:20270101T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c65aaea1b3e727cd@surf-windows
-DTSTAMP:20261225T150000Z
-DTSTART:20270101T110000Z
 DTEND:20270101T150000Z
-SUMMARY:🔥 Val Thorens 8/10 · 30 cm new snow · snowing · -9°C
-DESCRIPTION:Best 8/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nFri 12:00       8     30 cm   
- snowing         -9°C   12 km/h (g61)\nFri 13:00       8     30 cm   snowi
- ng         -9°C    9 km/h (g48)\nFri 14:00       8     31 cm   snowing   
-       -9°C    5 km/h (g34)\nFri 15:00       8     32 cm   snowing        
-  -9°C    5 km/h (g33)\n\nWeather at 2750 m. Snow depth and new snow are t
- he weather model's numbers\, not the resort's own snow report.\nNotes: Hig
- hest resort village in Europe.\nGenerated 2026-12-25 15:00 UTC from Open-M
- eteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#
- spot=val-thorens
+SUMMARY:🤏 Val Thorens 6/10 · 12 cm new snow · cloudy · -14°C
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nFri 09:00       6     12 cm   
+ cloudy         -14°C    9 km/h (g46)\nFri 10:00       6     11 cm   cloud
+ y         -14°C    8 km/h (g46)\nFri 11:00       5     10 cm   snowing   
+      -14°C    8 km/h (g43)\nFri 12:00       5      8 cm   snowing        
+ -14°C    9 km/h (g43)\nFri 13:00       5      7 cm   snowing        -14°
+ C   10 km/h (g43)\nFri 14:00       5      7 cm   snowing        -14°C   1
+ 2 km/h (g50)\nFri 15:00       5      6 cm   snowing        -13°C   14 km/
+ h (g50)\n\nWeather at 2750 m. Snow depth and new snow are the weather mode
+ l's numbers\, not the resort's own snow report.\nNotes: Highest resort vil
+ lage in Europe.\nGenerated 2026-12-25 18:00 UTC from Open-Meteo.\n\nFull f
+ orecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=val-thoren
+ s
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=val-thorens
 LOCATION:Val Thorens
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Val Thorens 8/10 · 30 cm new snow · snowing · -9°C
+DESCRIPTION:🤏 Val Thorens 6/10 · 12 cm new snow · cloudy · -14°C
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT

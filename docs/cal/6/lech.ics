@@ -8,17 +8,41 @@ X-WR-TIMEZONE:Europe/Vienna
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:from6-a2834ad0d07b6898@surf-windows
+DTSTAMP:20261225T180000Z
+DTSTART:20261229T120000Z
+DTEND:20261229T150000Z
+SUMMARY:👍 Lech Zürs 6.5/10 · 3 cm new snow · sunny · -3°C
+DESCRIPTION:Best 6.5/10 at 13:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nTue 13:00     6.5      3 cm 
+   sunny           -3°C    8 km/h (g19)\nTue 14:00     6.5      2 cm   sun
+ ny           -3°C    8 km/h (g19)\nTue 15:00       6      2 cm   sunny   
+         -3°C    8 km/h (g19)\n\nWeather at 2110 m. Snow depth and new sno
+ w are the weather model's numbers\, not the resort's own snow report.\nNot
+ es: Lots of snow\, quiet and upmarket.\nGenerated 2026-12-25 18:00 UTC fro
+ m Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-
+ plugin/#spot=lech
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=lech
+LOCATION:Lech Zürs
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Lech Zürs 6.5/10 · 3 cm new snow · sunny · -3°C
+TRIGGER;VALUE=DATE-TIME:20261229T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from6-bec9c90bb9345b8e@surf-windows
-DTSTAMP:20261225T150000Z
+DTSTAMP:20261225T180000Z
 DTSTART:20261231T130000Z
 DTEND:20261231T150000Z
-SUMMARY:👍 Lech Zürs 6.5/10 · 10 cm new snow · snowing · -9°C
+SUMMARY:👍 Lech Zürs 6.5/10 · 11 cm new snow · snowing · -7°C
 DESCRIPTION:Best 6.5/10 at 14:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nThu 14:00     6.5     10 cm 
-   snowing         -9°C   10 km/h (g54)\nThu 15:00     6.5     11 cm   sno
- wing         -9°C   12 km/h (g54)\n\nWeather at 2110 m. Snow depth and ne
+   score  new snow  sky           temp   wind\nThu 14:00     6.5     11 cm 
+   snowing         -7°C   14 km/h (g67)\nThu 15:00     6.5     12 cm   sno
+ wing         -8°C   12 km/h (g67)\n\nWeather at 2110 m. Snow depth and ne
  w snow are the weather model's numbers\, not the resort's own snow report.
- \nNotes: Lots of snow\, quiet and upmarket.\nGenerated 2026-12-25 15:00 UT
+ \nNotes: Lots of snow\, quiet and upmarket.\nGenerated 2026-12-25 18:00 UT
  C from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cale
  ndar-plugin/#spot=lech
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=lech
@@ -26,34 +50,34 @@ LOCATION:Lech Zürs
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Lech Zürs 6.5/10 · 10 cm new snow · snowing · -9°C
+DESCRIPTION:👍 Lech Zürs 6.5/10 · 11 cm new snow · snowing · -7°C
 TRIGGER;VALUE=DATE-TIME:20261231T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-60fe70b255b69449@surf-windows
-DTSTAMP:20261225T150000Z
+DTSTAMP:20261225T180000Z
 DTSTART:20270101T080000Z
 DTEND:20270101T150000Z
-SUMMARY:👍 Lech Zürs 7.5/10 · 22 cm new snow · snowing · -8°C
-DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nFri 09:00     7.5     22 cm 
-   snowing         -8°C   12 km/h (g55)\nFri 10:00     7.5     22 cm   sno
- wing         -8°C   12 km/h (g55)\nFri 11:00     7.5     23 cm   snowing 
-         -8°C   10 km/h (g49)\nFri 12:00     7.5     23 cm   snowing      
-    -8°C    8 km/h (g42)\nFri 13:00     7.5     23 cm   snowing         -8
- °C    6 km/h (g34)\nFri 14:00     7.5     23 cm   snowing         -8°C  
-   4 km/h (g26)\nFri 15:00     7.5     23 cm   snowing         -8°C    3 k
- m/h (g25)\n\nWeather at 2110 m. Snow depth and new snow are the weather mo
+SUMMARY:👍 Lech Zürs 6.5/10 · 14 cm new snow · snowing · -10°C
+DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nFri 09:00     6.5     14 cm 
+   snowing        -10°C    8 km/h (g34)\nFri 10:00     6.5     15 cm   sno
+ wing        -10°C    7 km/h (g34)\nFri 11:00     6.5     14 cm   cloudy  
+        -10°C    6 km/h (g28)\nFri 12:00     6.5     13 cm   cloudy       
+   -10°C    6 km/h (g28)\nFri 13:00     6.5     13 cm   cloudy         -10
+ °C    6 km/h (g28)\nFri 14:00     6.5     12 cm   snowing        -10°C  
+   6 km/h (g29)\nFri 15:00     6.5     12 cm   snowing        -10°C    5 k
+ m/h (g29)\n\nWeather at 2110 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Lots of snow\, q
- uiet and upmarket.\nGenerated 2026-12-25 15:00 UTC from Open-Meteo.\n\nFul
+ uiet and upmarket.\nGenerated 2026-12-25 18:00 UTC from Open-Meteo.\n\nFul
  l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=lech
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=lech
 LOCATION:Lech Zürs
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Lech Zürs 7.5/10 · 22 cm new snow · snowing · -8°C
+DESCRIPTION:👍 Lech Zürs 6.5/10 · 14 cm new snow · snowing · -10°C
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT

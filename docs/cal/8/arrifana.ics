@@ -7,4 +7,27 @@ X-WR-CALNAME:Surf: Arrifana (8/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-1d6a6294a0a29b6f@surf-windows
+DTSTAMP:20261225T180000Z
+DTSTART:20261228T090000Z
+DTEND:20261228T120000Z
+SUMMARY:🔥 Arrifana 8/10 · 2.6m 14s NNW · 6kn NE
+DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: medium. 5 wave models 
+ say 2.4 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 09:00       8   2.6m 14.3s NNW   1.1m           6kn (g8)  NE offs
+ hore\nMon 10:00       8   2.5m 14.2s NNW   1.1m           4kn (g5)  NE gla
+ ssy\nMon 11:00       8   2.5m 14.2s NNW   1.1m           2kn (g5) ENE glas
+ sy\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/arr
+ ifana/\nGenerated 2026-12-25 18:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://tutubanas.github.io/surf-calendar-plugin/#spot=arrifana
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=arrifana
+LOCATION:Arrifana
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Arrifana 8/10 · 2.6m 14s NNW · 6kn NE
+TRIGGER;VALUE=DATE-TIME:20261228T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

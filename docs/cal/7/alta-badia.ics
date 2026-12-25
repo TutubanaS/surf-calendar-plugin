@@ -7,28 +7,4 @@ X-WR-CALNAME:Ski: Alta Badia (7/10 and up)
 X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:from7-5555693a0e36f621@surf-windows
-DTSTAMP:20261225T150000Z
-DTSTART:20261231T080000Z
-DTEND:20261231T110000Z
-SUMMARY:👍 Alta Badia 7.5/10 · 6 cm new snow · sunny · -9°C
-DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nThu 09:00     7.5      6 cm 
-   sunny           -9°C    4 km/h (g24)\nThu 10:00     7.5      6 cm   sun
- ny           -9°C    4 km/h (g24)\nThu 11:00     7.5      6 cm   sunny   
-         -8°C    3 km/h (g21)\n\nWeather at 2290 m. Snow depth and new sno
- w are the weather model's numbers\, not the resort's own snow report.\nNot
- es: Gentle Dolomites runs and good food.\nGenerated 2026-12-25 15:00 UTC f
- rom Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calenda
- r-plugin/#spot=alta-badia
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=alta-badia
-LOCATION:Alta Badia
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Alta Badia 7.5/10 · 6 cm new snow · sunny · -9°C
-TRIGGER;VALUE=DATE-TIME:20261231T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

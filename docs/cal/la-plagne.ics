@@ -9,21 +9,21 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:9aea280d4d0abb74@surf-windows
-DTSTAMP:20261225T150000Z
+DTSTAMP:20261225T180000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T150000Z
 SUMMARY:🤏 La Plagne 5/10 · 117 cm of snow · sunny · 4°C
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high.\n\nHour (local) 
   score  new snow  sky           temp   wind\nSat 09:00       5      0 cm  
-  sunny            4°C    5 km/h (g18)\nSat 10:00       5      0 cm   sunn
- y            5°C    4 km/h (g16)\nSat 11:00       5      0 cm   sunny    
-         5°C    3 km/h (g10)\nSat 12:00       5      0 cm   sunny         
-    5°C    3 km/h (g6)\nSat 13:00       5      0 cm   sunny            5°
+  sunny            4°C    6 km/h (g18)\nSat 10:00       5      0 cm   sunn
+ y            4°C    4 km/h (g16)\nSat 11:00       5      0 cm   sunny    
+         5°C    4 km/h (g11)\nSat 12:00       5      0 cm   sunny         
+    5°C    4 km/h (g8)\nSat 13:00       5      0 cm   sunny            5°
  C    2 km/h (g7)\nSat 14:00       5      0 cm   sunny            5°C    2
-  km/h (g6)\nSat 15:00       5      0 cm   sunny            5°C    1 km/h 
- (g7)\n\nWeather at 2580 m. Snow depth and new snow are the weather model's
+  km/h (g7)\nSat 15:00       5      0 cm   sunny            5°C    1 km/h 
+ (g8)\n\nWeather at 2580 m. Snow depth and new snow are the weather model's
   numbers\, not the resort's own snow report.\nNotes: Huge and family-frien
- dly.\nGenerated 2026-12-25 15:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ dly.\nGenerated 2026-12-25 18:00 UTC from Open-Meteo.\n\nFull forecast: ht
  tps://tutubanas.github.io/surf-calendar-plugin/#spot=la-plagne
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=la-plagne
 LOCATION:La Plagne
@@ -35,147 +35,83 @@ TRIGGER;VALUE=DATE-TIME:20261226T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2f4aae2cc307d68b@surf-windows
-DTSTAMP:20261225T150000Z
-DTSTART:20261227T130000Z
-DTEND:20261227T150000Z
-SUMMARY:🤏 La Plagne 5/10 · 4 cm new snow · snowing · -9°C
-DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nSun 14:00       5      4 cm
-    snowing         -9°C   14 km/h (g53)\nSun 15:00       5      4 cm   sn
- owing         -9°C   13 km/h (g52)\n\nWeather at 2580 m. Snow depth and n
- ew snow are the weather model's numbers\, not the resort's own snow report
- .\nNotes: Huge and family-friendly.\nGenerated 2026-12-25 15:00 UTC from O
- pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
- gin/#spot=la-plagne
+UID:515db038137017d7@surf-windows
+DTSTAMP:20261225T180000Z
+DTSTART:20261228T100000Z
+DTEND:20261228T150000Z
+SUMMARY:🤏 La Plagne 5.5/10 · 132 cm of snow · partly sunny · -9°C
+DESCRIPTION:Best 5.5/10 at 11:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nMon 11:00     5.5      1 
+ cm   partly sunny    -9°C    8 km/h (g52)\nMon 12:00     5.5      1 cm   
+ partly sunny    -6°C    1 km/h (g62)\nMon 13:00     5.5      1 cm   partl
+ y sunny    -8°C    5 km/h (g53)\nMon 14:00     5.5      1 cm   partly sun
+ ny    -7°C    4 km/h (g54)\nMon 15:00     5.5      1 cm   partly sunny   
+  -7°C    4 km/h (g52)\n\nWeather at 2580 m. Snow depth and new snow are t
+ he weather model's numbers\, not the resort's own snow report.\nNotes: Hug
+ e and family-friendly.\nGenerated 2026-12-25 18:00 UTC from Open-Meteo.\n\
+ nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=la-
+ plagne
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=la-plagne
 LOCATION:La Plagne
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 La Plagne 5/10 · 4 cm new snow · snowing · -9°C
-TRIGGER;VALUE=DATE-TIME:20261227T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:a218ce959b016439@surf-windows
-DTSTAMP:20261225T150000Z
-DTSTART:20261228T080000Z
-DTEND:20261228T110000Z
-SUMMARY:🤏 La Plagne 6/10 · 3 cm new snow · partly sunny · -9°C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nMon 09:00       6      3 cm
-    partly sunny    -9°C    7 km/h (g48)\nMon 10:00       5      3 cm   cl
- oudy          -8°C    8 km/h (g49)\nMon 11:00       6      2 cm   partly 
- sunny    -8°C    7 km/h (g46)\n\nWeather at 2580 m. Snow depth and new sn
- ow are the weather model's numbers\, not the resort's own snow report.\nNo
- tes: Huge and family-friendly.\nGenerated 2026-12-25 15:00 UTC from Open-M
- eteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#
- spot=la-plagne
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=la-plagne
-LOCATION:La Plagne
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 La Plagne 6/10 · 3 cm new snow · partly sunny · -9°C
-TRIGGER;VALUE=DATE-TIME:20261228T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:7cdcffb1c96a271a@surf-windows
-DTSTAMP:20261225T150000Z
-DTSTART:20261228T120000Z
-DTEND:20261228T140000Z
-SUMMARY:🤏 La Plagne 5.5/10 · 132 cm of snow · partly sunny · -7°C
-DESCRIPTION:Best 5.5/10 at 13:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nMon 13:00     5.5      1 
- cm   partly sunny    -7°C    6 km/h (g48)\nMon 14:00     5.5      1 cm   
- partly sunny    -7°C    6 km/h (g39)\n\nWeather at 2580 m. Snow depth and
-  new snow are the weather model's numbers\, not the resort's own snow repo
- rt.\nNotes: Huge and family-friendly.\nGenerated 2026-12-25 15:00 UTC from
-  Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-p
- lugin/#spot=la-plagne
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=la-plagne
-LOCATION:La Plagne
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 La Plagne 5.5/10 · 132 cm of snow · partly sunny · -7°
+DESCRIPTION:🤏 La Plagne 5.5/10 · 132 cm of snow · partly sunny · -9°
  C
 TRIGGER;VALUE=DATE-TIME:20261228T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:41d850a811d21adf@surf-windows
-DTSTAMP:20261225T150000Z
+DTSTAMP:20261225T180000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T150000Z
-SUMMARY:👍 La Plagne 6.5/10 · 132 cm of snow · sunny · -8°C
-DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nTue 09:00     6.5      0 cm 
-   sunny           -8°C    3 km/h (g29)\nTue 10:00     6.5      0 cm   sun
- ny           -8°C    3 km/h (g29)\nTue 11:00     6.5      0 cm   sunny   
-         -7°C    4 km/h (g25)\nTue 12:00     6.5      0 cm   sunny        
-    -7°C    5 km/h (g25)\nTue 13:00     6.5      0 cm   sunny           -7
- °C    5 km/h (g25)\nTue 14:00     6.5      0 cm   sunny           -7°C  
-   5 km/h (g23)\nTue 15:00     6.5      0 cm   sunny           -6°C    5 k
- m/h (g23)\n\nWeather at 2580 m. Snow depth and new snow are the weather mo
+SUMMARY:👍 La Plagne 6.5/10 · 132 cm of snow · sunny · -6°C
+DESCRIPTION:Best 6.5/10 at 11:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nTue 09:00     5.5      0 cm 
+   partly sunny    -6°C    6 km/h (g23)\nTue 10:00     5.5      0 cm   par
+ tly sunny    -6°C    7 km/h (g23)\nTue 11:00     6.5      0 cm   sunny   
+         -6°C    6 km/h (g19)\nTue 12:00     6.5      0 cm   sunny        
+    -6°C    5 km/h (g19)\nTue 13:00     6.5      0 cm   sunny           -6
+ °C    4 km/h (g19)\nTue 14:00     6.5      0 cm   sunny           -6°C  
+   4 km/h (g22)\nTue 15:00     6.5      0 cm   sunny           -6°C    4 k
+ m/h (g22)\n\nWeather at 2580 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Huge and family-
- friendly.\nGenerated 2026-12-25 15:00 UTC from Open-Meteo.\n\nFull forecas
+ friendly.\nGenerated 2026-12-25 18:00 UTC from Open-Meteo.\n\nFull forecas
  t: https://tutubanas.github.io/surf-calendar-plugin/#spot=la-plagne
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=la-plagne
 LOCATION:La Plagne
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 La Plagne 6.5/10 · 132 cm of snow · sunny · -8°C
+DESCRIPTION:👍 La Plagne 6.5/10 · 132 cm of snow · sunny · -6°C
 TRIGGER;VALUE=DATE-TIME:20261229T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c46a7adca4c15aa7@surf-windows
-DTSTAMP:20261225T150000Z
+DTSTAMP:20261225T180000Z
 DTSTART:20270101T080000Z
-DTEND:20270101T100000Z
-SUMMARY:🔥 La Plagne 8/10 · 22 cm new snow · snowing · -9°C
-DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nFri 09:00       8     22 cm   
- snowing         -9°C   12 km/h (g69)\nFri 10:00       8     23 cm   snowi
- ng         -9°C   13 km/h (g69)\n\nWeather at 2580 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Huge and family-friendly.\nGenerated 2026-12-25 15:00 UTC from Open
- -Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin
- /#spot=la-plagne
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=la-plagne
-LOCATION:La Plagne
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 La Plagne 8/10 · 22 cm new snow · snowing · -9°C
-TRIGGER;VALUE=DATE-TIME:20270101T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:a48af3e6140d6ca9@surf-windows
-DTSTAMP:20261225T150000Z
-DTSTART:20270101T120000Z
 DTEND:20270101T150000Z
-SUMMARY:🔥 La Plagne 8/10 · 28 cm new snow · snowing · -8°C
-DESCRIPTION:Best 8/10 at 13:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nFri 13:00       8     28 cm   
- snowing         -8°C    7 km/h (g56)\nFri 14:00       8     29 cm   snowi
- ng         -8°C    2 km/h (g42)\nFri 15:00       8     29 cm   snowing   
-       -8°C    2 km/h (g45)\n\nWeather at 2580 m. Snow depth and new snow 
- are the weather model's numbers\, not the resort's own snow report.\nNotes
- : Huge and family-friendly.\nGenerated 2026-12-25 15:00 UTC from Open-Mete
- o.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spo
- t=la-plagne
+SUMMARY:🤏 La Plagne 6/10 · 13 cm new snow · cloudy · -13°C
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nFri 09:00       6     13 cm   
+ cloudy         -13°C    9 km/h (g58)\nFri 10:00       6     12 cm   cloud
+ y         -13°C    8 km/h (g58)\nFri 11:00       6     10 cm   snowing   
+      -13°C    7 km/h (g47)\nFri 12:00       5      9 cm   snowing        
+ -13°C    7 km/h (g47)\nFri 13:00       5      7 cm   snowing        -13°
+ C    8 km/h (g47)\nFri 14:00       5      7 cm   snowing        -13°C   1
+ 0 km/h (g50)\nFri 15:00       5      6 cm   snowing        -12°C   12 km/
+ h (g50)\n\nWeather at 2580 m. Snow depth and new snow are the weather mode
+ l's numbers\, not the resort's own snow report.\nNotes: Huge and family-fr
+ iendly.\nGenerated 2026-12-25 18:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://tutubanas.github.io/surf-calendar-plugin/#spot=la-plagne
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=la-plagne
 LOCATION:La Plagne
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 La Plagne 8/10 · 28 cm new snow · snowing · -8°C
+DESCRIPTION:🤏 La Plagne 6/10 · 13 cm new snow · cloudy · -13°C
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT

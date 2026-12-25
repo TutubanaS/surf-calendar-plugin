@@ -9,21 +9,21 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:7cfbd11a9a83e457@surf-windows
-DTSTAMP:20261225T150000Z
+DTSTAMP:20261225T180000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T150000Z
 SUMMARY:🤏 Oberstdorf Fellhorn 5/10 · 49 cm of snow · sunny · 4°C
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high.\n\nHour (local) 
-  score  new snow  sky           temp   wind\nSat 09:00       5      2 cm  
-  sunny            4°C    5 km/h (g7)\nSat 10:00       5      2 cm   sunny
-             4°C    5 km/h (g7)\nSat 11:00       5      2 cm   sunny      
-       5°C    4 km/h (g7)\nSat 12:00       5      2 cm   sunny            
- 5°C    2 km/h (g5)\nSat 13:00       5      2 cm   sunny            6°C  
-   1 km/h (g3)\nSat 14:00       5      2 cm   sunny            6°C    3 km
- /h (g5)\nSat 15:00       5      2 cm   sunny            6°C    6 km/h (g8
+  score  new snow  sky           temp   wind\nSat 09:00       5      1 cm  
+  sunny            4°C    6 km/h (g8)\nSat 10:00       5      1 cm   sunny
+             4°C    6 km/h (g7)\nSat 11:00       5      0 cm   sunny      
+       5°C    5 km/h (g6)\nSat 12:00       5      0 cm   sunny            
+ 6°C    5 km/h (g5)\nSat 13:00       5      0 cm   sunny            6°C  
+   4 km/h (g5)\nSat 14:00       5      0 cm   sunny            6°C    3 km
+ /h (g4)\nSat 15:00       5      0 cm   sunny            6°C    5 km/h (g6
  )\n\nWeather at 1660 m. Snow depth and new snow are the weather model's nu
  mbers\, not the resort's own snow report.\nNotes: Fellhorn and Kanzelwalz\
- , the Allgäu's biggest.\nGenerated 2026-12-25 15:00 UTC from Open-Meteo.\
+ , the Allgäu's biggest.\nGenerated 2026-12-25 18:00 UTC from Open-Meteo.\
  n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=o
  berstdorf
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=oberstdorf
@@ -36,47 +36,20 @@ TRIGGER;VALUE=DATE-TIME:20261226T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:9c3a0893f8f8d9ab@surf-windows
-DTSTAMP:20261225T150000Z
-DTSTART:20261229T110000Z
-DTEND:20261229T140000Z
-SUMMARY:🤏 Oberstdorf Fellhorn 5/10 · 2 cm new snow · partly sunny · 1
- °C
-DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 12:00       5      2 cm   
- partly sunny     1°C    2 km/h (g11)\nTue 13:00       5      2 cm   partl
- y sunny     1°C    3 km/h (g11)\nTue 14:00       5      2 cm   partly sun
- ny     1°C    3 km/h (g12)\n\nWeather at 1660 m. Snow depth and new snow 
- are the weather model's numbers\, not the resort's own snow report.\nNotes
- : Fellhorn and Kanzelwalz\, the Allgäu's biggest.\nGenerated 2026-12-25 1
- 5:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/su
- rf-calendar-plugin/#spot=oberstdorf
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=oberstdorf
-LOCATION:Oberstdorf Fellhorn
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Oberstdorf Fellhorn 5/10 · 2 cm new snow · partly sunny 
- · 1°C
-TRIGGER;VALUE=DATE-TIME:20261229T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:04e86b3ff400c51a@surf-windows
-DTSTAMP:20261225T150000Z
-DTSTART:20261231T080000Z
-DTEND:20261231T130000Z
-SUMMARY:🤏 Oberstdorf Fellhorn 5.5/10 · 6 cm new snow · snowing · -7°
- C
-DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nThu 09:00     5.5      6 cm 
-   snowing         -7°C    6 km/h (g41)\nThu 10:00     5.5      7 cm   sno
- wing         -7°C    6 km/h (g41)\nThu 11:00     5.5      8 cm   snowing 
-         -6°C    6 km/h (g69)\nThu 12:00     5.5      8 cm   snowing      
-    -6°C    8 km/h (g69)\nThu 13:00     5.5      9 cm   snowing         -5
- °C   10 km/h (g69)\n\nWeather at 1660 m. Snow depth and new snow are the 
+UID:4f83e49206154246@surf-windows
+DTSTAMP:20261225T180000Z
+DTSTART:20261229T100000Z
+DTEND:20261229T150000Z
+SUMMARY:🤏 Oberstdorf Fellhorn 5.5/10 · 4 cm new snow · sunny · 0°C
+DESCRIPTION:Best 5.5/10 at 12:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nTue 11:00       5      4 cm 
+   partly sunny    -1°C    5 km/h (g14)\nTue 12:00     5.5      4 cm   sun
+ ny            0°C    3 km/h (g14)\nTue 13:00     5.5      3 cm   sunny   
+          1°C    3 km/h (g14)\nTue 14:00     5.5      3 cm   sunny        
+     1°C    4 km/h (g11)\nTue 15:00       5      2 cm   partly sunny    -0
+ °C    4 km/h (g11)\n\nWeather at 1660 m. Snow depth and new snow are the 
  weather model's numbers\, not the resort's own snow report.\nNotes: Fellho
- rn and Kanzelwalz\, the Allgäu's biggest.\nGenerated 2026-12-25 15:00 UTC
+ rn and Kanzelwalz\, the Allgäu's biggest.\nGenerated 2026-12-25 18:00 UTC
   from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calen
  dar-plugin/#spot=oberstdorf
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=oberstdorf
@@ -84,29 +57,54 @@ LOCATION:Oberstdorf Fellhorn
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Oberstdorf Fellhorn 5.5/10 · 6 cm new snow · snowing · 
- -7°C
+DESCRIPTION:🤏 Oberstdorf Fellhorn 5.5/10 · 4 cm new snow · sunny · 0
+ °C
+TRIGGER;VALUE=DATE-TIME:20261229T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fdb99ad497ea24ac@surf-windows
+DTSTAMP:20261225T180000Z
+DTSTART:20261231T130000Z
+DTEND:20261231T150000Z
+SUMMARY:👍 Oberstdorf Fellhorn 6.5/10 · 11 cm new snow · snowing · -4
+ °C
+DESCRIPTION:Best 6.5/10 at 14:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nThu 14:00     6.5     11 cm 
+   snowing         -4°C   13 km/h (g55)\nThu 15:00     6.5     11 cm   sno
+ wing         -4°C   11 km/h (g55)\n\nWeather at 1660 m. Snow depth and ne
+ w snow are the weather model's numbers\, not the resort's own snow report.
+ \nNotes: Fellhorn and Kanzelwalz\, the Allgäu's biggest.\nGenerated 2026-
+ 12-25 18:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.githu
+ b.io/surf-calendar-plugin/#spot=oberstdorf
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=oberstdorf
+LOCATION:Oberstdorf Fellhorn
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Oberstdorf Fellhorn 6.5/10 · 11 cm new snow · snowing ·
+  -4°C
 TRIGGER;VALUE=DATE-TIME:20261231T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:3111d18ac67ce8ef@surf-windows
-DTSTAMP:20261225T150000Z
+DTSTAMP:20261225T180000Z
 DTSTART:20270101T080000Z
 DTEND:20270101T150000Z
-SUMMARY:👍 Oberstdorf Fellhorn 6.5/10 · 19 cm new snow · snowing · -6
+SUMMARY:👍 Oberstdorf Fellhorn 6.5/10 · 11 cm new snow · snowing · -8
  °C
 DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nFri 09:00     6.5     19 cm 
-   snowing         -6°C   12 km/h (g57)\nFri 10:00     6.5     19 cm   sno
- wing         -5°C   12 km/h (g57)\nFri 11:00     6.5     19 cm   snowing 
-         -5°C   10 km/h (g52)\nFri 12:00     6.5     19 cm   snowing      
-    -5°C    8 km/h (g45)\nFri 13:00       6     18 cm   snowing         -5
- °C    6 km/h (g37)\nFri 14:00       6     19 cm   snowing         -5°C  
-   4 km/h (g30)\nFri 15:00       6     19 cm   snowing         -5°C    4 k
- m/h (g31)\n\nWeather at 1660 m. Snow depth and new snow are the weather mo
+   score  new snow  sky           temp   wind\nFri 09:00     6.5     11 cm 
+   snowing         -8°C    5 km/h (g34)\nFri 10:00     6.5     12 cm   sno
+ wing         -8°C    4 km/h (g34)\nFri 11:00     6.5     12 cm   snowing 
+         -7°C    5 km/h (g46)\nFri 12:00     6.5     11 cm   snowing      
+    -6°C    6 km/h (g46)\nFri 13:00     6.5     11 cm   snowing         -6
+ °C    7 km/h (g46)\nFri 14:00     6.5     11 cm   snowing         -6°C  
+   7 km/h (g44)\nFri 15:00     6.5     11 cm   snowing         -6°C    6 k
+ m/h (g44)\n\nWeather at 1660 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Fellhorn and Kan
- zelwalz\, the Allgäu's biggest.\nGenerated 2026-12-25 15:00 UTC from Open
+ zelwalz\, the Allgäu's biggest.\nGenerated 2026-12-25 18:00 UTC from Open
  -Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin
  /#spot=oberstdorf
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=oberstdorf
@@ -114,8 +112,8 @@ LOCATION:Oberstdorf Fellhorn
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Oberstdorf Fellhorn 6.5/10 · 19 cm new snow · snowing ·
-  -6°C
+DESCRIPTION:👍 Oberstdorf Fellhorn 6.5/10 · 11 cm new snow · snowing ·
+  -8°C
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT

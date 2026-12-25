@@ -7,32 +7,4 @@ X-WR-CALNAME:Surf: Barcelona (Barceloneta)
 X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:f7c2ea0cf378ea18@surf-windows
-DTSTAMP:20261225T150000Z
-DTSTART:20261228T070000Z
-DTEND:20261228T140000Z
-SUMMARY:🤏 Barcelona (Barceloneta) 5/10 · 0.8m 7s ENE · 6kn NNW
-DESCRIPTION:Best 5/10 at 08:00. Forecast confidence: low. 4 wave models say
-  0.5 to 1.1 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 08:00       5   0.8m  6.9s ENE   0.5m           6kn (g8) NNW offshor
- e\nMon 09:00       5   0.8m  7.0s ENE   0.5m           6kn (g9)  NW offsho
- re\nMon 10:00       5   0.8m  7.1s ENE   0.5m           6kn (g9)  NW offsh
- ore\nMon 11:00       5   0.8m  7.1s ENE   0.5m           6kn (g9)  NW offs
- hore\nMon 12:00       5   0.8m  7.2s ENE   0.5m           6kn (g8) WNW off
- shore\nMon 13:00       5   0.8m  7.3s ENE   0.5m           6kn (g8)   W of
- fshore\nMon 14:00       5   0.8m  7.6s ENE   0.6m           7kn (g10) WSW 
- offshore\n\nNotes: Only breaks on an east to south-east wind swell (llevan
- t)\, mostly October to April.\nGenerated 2026-12-25 15:00 UTC from Open-Me
- teo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#s
- pot=barceloneta
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=barceloneta
-LOCATION:Barcelona (Barceloneta)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Barcelona (Barceloneta) 5/10 · 0.8m 7s ENE · 6kn NNW
-TRIGGER;VALUE=DATE-TIME:20261228T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR
