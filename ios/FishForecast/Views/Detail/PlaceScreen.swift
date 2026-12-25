@@ -10,7 +10,7 @@ struct PlaceScreen: View {
         let ref = link.ref, palette = Palette.of(ref.world)
         Group {
             if let place = store.place(ref), let data = store.dataset(ref.world), !place.days.isEmpty {
-                PlaceDetail(place: place, data: data, now: store.now, day: link.day)
+                PlaceDetail(place: place, data: data, about: store.about[place.id], now: store.now, day: link.day)
             } else {
                 ContentUnavailableView(tr("Not in the forecast"), systemImage: "questionmark.circle",
                                        description: Text(ref.world == .ski ? tr("This resort is no longer part of the forecast.") : tr("This spot is no longer part of the forecast.")))
@@ -79,10 +79,17 @@ private struct PlaceDetail: View {
     /// rest, they held the slide back by a few tenths of a second; they are made a moment after it has begun,
     /// in the room they will take, so nothing moves when they arrive.
     @State private var settled = false
+    /// The photograph, the months and the rest of what is known about the place itself. As it was when the place
+    /// opened: a banner that came in later would push the page down under the reader.
+    @State private var about: AboutEntry?
+    /// How far the page is over its photograph; nil at a place without one.
+    @State private var pose: BannerPose?
+    /// The facts about the place, for its card or its banner.
+    @State private var words = AboutWords()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// `day` is the day a list row was about, when the list was ranked for today or the weekend.
-    init(place: Place, data: Dataset, now: Date, day: Int? = nil) {
+    init(place: Place, data: Dataset, about: AboutEntry?, now: Date, day: Int? = nil) {
         self.place = place
         self.data = data
         let first = day.flatMap { place.day($0) } ?? place.currentDay(now: now) ?? place.days[0]
@@ -91,6 +98,8 @@ private struct PlaceDetail: View {
         _track = State(initialValue: DayTrack(count: place.days.count, index: place.days.firstIndex(of: first) ?? 0))
         _marker = State(initialValue: DayMarker(place.days.firstIndex(of: first) ?? 0))
         _fit = State(initialValue: ChartFit(day: place.days.firstIndex(of: first) ?? 0))
+        _about = State(initialValue: about)
+        _pose = State(initialValue: about?.photo == nil ? nil : BannerPose())
         _mapLook = AppStorage(wrappedValue: .map, MapLook.key(place.world))
         Trace.log("place init \(place.id)")       // with the first `frame scene` after it: how long a place takes to open
     }
@@ -171,6 +180,17 @@ private struct PlaceDetail: View {
                             .id("gear")
                     }
 
+                    // about the place itself; where it has a photograph, that is behind "See more" on it
+                    if let about, about.speaks, pose == nil {
+                        AboutCard(place: place, entry: about, words: words)
+                            .equatable()
+                            .gesture(swipe)
+                            .padding(.horizontal, 16)
+                            .traced("about")
+                            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Trace.space)).minY } action: { words.card(at: $0) }
+                            .id("about")
+                    }
+
                     // The map sits right above the forecast, with the notes of its hour a tap away, on the map
                     // itself: under it they were a screenful between the map and the charts.
                     MapCard(place: place, hour: hour, marker: scrub, live: settled, minScore: data.minScore, open: $showsNotes,
@@ -218,6 +238,16 @@ private struct PlaceDetail: View {
                 .padding(.top, 6)
                 .padding(.bottom, 28)
                 .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)     // as wide as the screen, whatever is in it
+                .headed {
+                    if let about, let photo = about.photo, let pose {
+                        PlaceBanner(place: place, entry: about, photo: photo, whereabouts: away(place.whereaboutsUnderName),
+                                    words: words, pose: pose, shelf: store.photos) { turn(pose, proxy) }
+                            .gesture(swipe)
+                            .overlay(alignment: .bottom) { strip(.banner).modifier(StandsIn(pose: pose, bar: false)) }
+                            .traced("banner")
+                            .id("banner")
+                    }
+                }
                 .coordinateSpace(.named(Trace.space))
             }
             .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y } action: { _, y in Trace.log("page y=\(Trace.n(y))") }
@@ -227,6 +257,13 @@ private struct PlaceDetail: View {
                          bottom: page.contentOffset.y + page.containerSize.height - page.contentInsets.bottom)
             } action: { _, zone in
                 pin.follow(zone)
+            }
+            .onScrollGeometryChange(for: ClosedRange<CGFloat>.self) { page in
+                let top = page.contentOffset.y + page.contentInsets.top       // what is seen of the page, between its bars
+                return top...max(top, page.contentOffset.y + page.containerSize.height - page.contentInsets.bottom)
+            } action: { _, seen in
+                pose?.follow(seen.lowerBound)
+                words.seen(seen)
             }
             .onScrollPhaseChange { _, phase in
                 pin.moving = phase != .idle
@@ -240,12 +277,9 @@ private struct PlaceDetail: View {
                 }
             }
             .safeAreaBar(edge: .top) {
-                DayBar(place: place, minScore: data.minScore, now: now, marker: marker, track: track,
-                       tap: { go(to: $0) }, pass: passed)
-                    // The strip is a time axis and does not grow with the phone's text beyond the usual size:
-                    // one step larger and the day beside the middle touches the "Today" button, two and it is under it.
-                    .dynamicTypeSize(...DynamicTypeSize.large)
+                StripInBar(pose: pose) { strip(.strip) }
             }
+            .modifier(BarOnBanner(pose: pose))
             .onAppear { apply(router.launch, proxy) }
             .onChange(of: router.launch) { apply(router.launch, proxy) }
         }
@@ -292,12 +326,32 @@ private struct PlaceDetail: View {
             if track.middle != index { track.go(to: index, animated: !reduceMotion) }
         }
         .onDisappear { track.stop() }
+        .task { if about?.hasFacts == true { words.came(await store.facts(place)) } }
         .task {
             try? await Task.sleep(for: .milliseconds(80))      // the first frame is out and the slide has begun
             settled = true
             try? await Task.sleep(for: .milliseconds(900))     // the place has slid in and stands still
+            pose?.wanted = true
             pin.arrived = true
             pin.rehearse()
+        }
+    }
+
+    /// The strip of days: in the bar, and at a place with a photograph also under that. One of the two is seen.
+    private func strip(_ row: DayTrack.Row) -> some View {
+        DayBar(place: place, minScore: data.minScore, now: now, marker: marker, track: track, row: row,
+               tap: { go(to: $0) }, pass: passed)
+            // The strip is a time axis and does not grow with the phone's text beyond the usual size:
+            // one step larger and the day beside the middle touches the "Today" button, two and it is under it.
+            .dynamicTypeSize(...DynamicTypeSize.large)
+    }
+
+    /// Opens the banner for the words about the place, or closes it. A page that was scrolled a little goes back
+    /// to its head in the same move: that is where the name goes.
+    private func turn(_ pose: BannerPose, _ proxy: ScrollViewProxy) {
+        withAnimation(reduceMotion ? nil : BannerPose.ease) {
+            pose.toggle()
+            proxy.scrollTo("banner", anchor: .top)
         }
     }
 
@@ -434,7 +488,11 @@ private struct PlaceDetail: View {
         Task {      // once the screen has settled, like a tap would find it
             try? await Task.sleep(for: .milliseconds(350))
             if let offset = launch.day, let wanted = place.day(place.clock.dayNumber(now) + offset) { go(to: wanted) }
-            if let section = launch.section { proxy.scrollTo(section, anchor: .top) }
+            if launch.section == "about", let pose {
+                turn(pose, proxy)
+            } else if let section = launch.section {
+                proxy.scrollTo(section, anchor: .top)
+            }
             if launch.notes == true { showsNotes = true }
             if launch.story == true {
                 let best = place.bestHour(of: launch.day.flatMap { place.day(place.clock.dayNumber(now) + $0) } ?? day)
@@ -472,7 +530,7 @@ private struct PlaceDetail: View {
     // MARK: about the place
 
     private var facts: String {
-        var text = [place.region, Lang.country(place.country, place.countryName)].filter { !$0.isEmpty }.joined(separator: ", ") + ". "
+        var text = place.whereabouts + ". "
         switch place.kind {
         case .surf(let info):
             text += tr("Faces \(Geo.compass(info.facing)). Works on swell from \(Geo.compass(info.good.start)) round to \(Geo.compass(info.good.end)).")
@@ -555,13 +613,20 @@ private struct PlaceDetail: View {
 
     // MARK: the bar
 
+    /// Where the place is, for the line under its name. How far it is comes first: a long region may be cut
+    /// short, that should not be.
+    private func away(_ region: String) -> String {
+        [store.away(place), region].compactMap(\.self).joined(separator: " · ")
+    }
+
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
         let starred = store.isFavourite(place.ref)
         // The name, and under it where the place is, right after the way back at every place. Left to itself
         // the bar puts a title that is short enough in the middle and a longer one at the leading edge:
         // "Uludağ" sat in the middle and "Scheveningen" at the side. In the bar's own two places for a title,
-        // each as wide as its place, they are at the side whatever their length.
+        // each as wide as its place, they are at the side whatever their length. At a place with a photograph
+        // they come in as the large name on it scrolls away.
         ToolbarItem(placement: .title) {
             Text(place.name)
                 .font(.headline)
@@ -570,16 +635,16 @@ private struct PlaceDetail: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("place-title")
+                .modifier(ComesIntoBar(pose: pose))
         }
         ToolbarItem(placement: .subtitle) {
-            // (how far it is comes first: a long region may be cut short, that should not be)
-            let region = [place.region, Lang.country(place.country, place.countryName)].filter { !$0.isEmpty }.joined(separator: ", ")
-            Text([store.away(place), region].compactMap(\.self).joined(separator: " · "))
+            Text(away(place.whereabouts))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityIdentifier("place-where")
+                .modifier(ComesIntoBar(pose: pose))
         }
         ToolbarItemGroup(placement: .topBarTrailing) {
             Button {

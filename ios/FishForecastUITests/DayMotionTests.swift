@@ -136,14 +136,25 @@ final class DayMotionTests: XCTestCase {
     }
 
     /// A sideways drag on the screen itself, here on the day card, goes to the next day and back, and the
-    /// strip of days turns with it. Up and down still scrolls.
+    /// strip of days turns with it. Up and down still scrolls, and the strip stays in the bar.
     @MainActor
     func testSwipeOnTheScreenChangesTheDay() {
+        swipeOnTheScreen("uludag", line: "On the mountain")
+    }
+
+    /// The same at a place that opens with a photograph: the strip goes up with it, and then it stays as well.
+    @MainActor
+    func testSwipeOnTheScreenChangesTheDayUnderAPhotograph() {
+        swipeOnTheScreen("scheveningen", line: "Wind and swell")
+    }
+
+    @MainActor
+    private func swipeOnTheScreen(_ place: String, line title: String) {
         let app = XCUIApplication()
         var arguments = ["-onboarded", "YES", "-link", "fishforecast://spot/\(place)?view=charts&day=0"]
         let environment = ProcessInfo.processInfo.environment
         if let source = environment["FF_SOURCE"] { arguments += ["-source", source] }
-        if let file = environment["FF_TRACE"] { arguments += ["-trace", "\(file).swipe.log"] }
+        if let file = environment["FF_TRACE"] { arguments += ["-trace", "\(file).swipe-\(place).log"] }
         app.launchArguments = arguments
         app.launch()
         XCTAssertTrue(app.buttons["day0"].waitForExistence(timeout: 40), "the place's screen did not open")
@@ -155,14 +166,24 @@ final class DayMotionTests: XCTestCase {
             window.coordinate(withNormalizedOffset: from)
                 .press(forDuration: 0.05, thenDragTo: window.coordinate(withNormalizedOffset: to), withVelocity: .fast, thenHoldForDuration: 0)
         }
-        drag(CGVector(dx: 0.8, dy: 0.4), CGVector(dx: 0.3, dy: 0.4))
+        // the middle of what is seen of the day card, wherever it stands
+        let card = app.descendants(matching: .any).matching(identifier: "day-card").firstMatch.frame
+        let y = (card.minY + min(card.maxY, window.frame.height * 0.85)) / 2 / window.frame.height
+        drag(CGVector(dx: 0.8, dy: y), CGVector(dx: 0.3, dy: y))
         pause(1.4)
         expectUnderLens(app, 1, "after a swipe to the left on the day card")
-        drag(CGVector(dx: 0.3, dy: 0.4), CGVector(dx: 0.8, dy: 0.4))
+        drag(CGVector(dx: 0.3, dy: y), CGVector(dx: 0.8, dy: y))
         pause(1.4)
         expectUnderLens(app, 0, "after a swipe back to the right")
 
         // up and down is still the page's
+        if app.descendants(matching: .any)["banner-name"].exists {
+            let under = app.buttons["day0"].frame.minY
+            drag(CGVector(dx: 0.5, dy: 0.8), CGVector(dx: 0.5, dy: 0.45))
+            pause(1.2)
+            XCTAssertLessThan(app.buttons["day0"].frame.minY, under - 100, "the strip of days did not go up with the photograph")
+            expectUnderLens(app, 0, "after scrolling the photograph away")
+        }
         let before = app.buttons["day0"].frame
         drag(CGVector(dx: 0.5, dy: 0.7), CGVector(dx: 0.5, dy: 0.3))
         pause(1.2)
@@ -170,7 +191,7 @@ final class DayMotionTests: XCTestCase {
         XCTAssertEqual(app.buttons["day0"].frame.minY, before.minY, accuracy: 0.6, "the strip of days moved with the page")
         // the map's own line, which names the notes behind it, has come onto the screen
         let line = app.buttons["map-notes"]
-        XCTAssertTrue(line.exists && line.label.hasPrefix("Wind and swell"), "the map has no line under it")
+        XCTAssertTrue(line.exists && line.label.hasPrefix(title), "the map has no line under it")
         XCTAssertLessThan(line.frame.maxY, window.frame.height, "the page did not scroll up to the map")
     }
 

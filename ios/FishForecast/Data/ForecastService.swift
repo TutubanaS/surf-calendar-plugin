@@ -1,4 +1,5 @@
 import Foundation
+import ImageIO
 
 /// Where everything comes from: files the bot and the owner commit to the GitHub repository.
 enum ForecastSource {
@@ -31,6 +32,8 @@ enum RepoFile: String, Sendable, CaseIterable {
     case jokes = "design/jokes.js"
     /// What the repository asks of the app itself: the oldest version it still serves.
     case app = "app.json"
+    /// Which places have a photograph, whose it is, and what the year is like there (`AboutEntry`).
+    case about = "about/index.js"
 
     init(_ world: World) { self = world == .surf ? .surf : .ski }
 
@@ -43,16 +46,20 @@ enum RepoFile: String, Sendable, CaseIterable {
 actor ForecastService {
     enum Failure: Error, LocalizedError {
         case http(Int)
+        case notAPicture
 
         var errorDescription: String? {
             switch self {
             case .http(let code): "GitHub answered with an error (\(code))."
+            case .notAPicture: "The photograph could not be read."
             }
         }
     }
 
     private let session: URLSession
     private let folder: URL
+    /// Where photographs are kept: the system may clear it when the phone is full, and they are fetched again.
+    private let pictures: URL
     private let defaults = UserDefaults.standard
 
     init() {
@@ -63,6 +70,7 @@ actor ForecastService {
         session = URLSession(configuration: config)
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         folder = base.appendingPathComponent("Forecast", isDirectory: true)
+        pictures = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("Photos", isDirectory: true)
     }
 
     private nonisolated func path(_ file: RepoFile) -> URL { folder.appendingPathComponent(file.cacheName) }
@@ -102,50 +110,90 @@ actor ForecastService {
         return await cachedText(file)
     }
 
-    // MARK: the sea around a spot
+    // MARK: about the places
 
-    /// The wave map's ground for one spot (`docs/sea/<id>.json`). Unlike the other files it is not fetched
-    /// with the forecast: there is one per spot, and only the spots whose map is looked at need theirs. The
-    /// copy on disk answers at once, with or without a connection, and is asked after once per start of the
-    /// app, for the next time; a spot without a copy is fetched now. Nothing comes back for a spot that has
-    /// no such file.
-    func sea(_ id: String) async -> Data? {
-        let name = "sea-\(id).json", url = ForecastSource.base.appendingPathComponent("sea/\(id).json")
-        let copy = folder.appendingPathComponent(name)
-        if let data = try? Data(contentsOf: copy) {
-            if seaAsked.insert(id).inserted {
-                Task { _ = try? await self.download(url, name: name, haveCopy: true, gone: true) { _ = try JSONDecoder().decode(SeaFile.self, from: $0) } }
-            }
-            return data
-        }
-        guard !seaMissing.contains(id) else { return nil }
-        seaAsked.insert(id)
-        do {
-            _ = try await download(url, name: name, haveCopy: false, gone: true) { _ = try JSONDecoder().decode(SeaFile.self, from: $0) }
-        } catch Failure.http(404) {
-            seaMissing.insert(id)       // a spot whose beach has no open water has no wave map: not asked again until the next start
-        } catch {
-            return nil                  // no connection, say: asked again the next time the map is opened
-        }
-        return try? Data(contentsOf: copy)
+    /// What is known about the places besides their forecast, as last fetched.
+    @concurrent
+    nonisolated func cachedAbout() async -> [String: AboutEntry]? {
+        guard let script = try? Data(contentsOf: path(.about)) else { return nil }
+        return try? AboutEntry.index(script: script)
     }
 
-    /// The spots asked after since the app started, and the ones GitHub has no file for.
-    private var seaAsked: Set<String> = []
-    private var seaMissing: Set<String> = []
+    /// Asks GitHub for it. Returns nil when it has not changed since the copy on disk; only a file that reads
+    /// replaces the copy.
+    func fetchAbout(haveCopy: Bool) async throws -> [String: AboutEntry]? {
+        var about: [String: AboutEntry]?
+        let changed = try await download(.about, haveCopy: haveCopy) { about = try AboutEntry.index(script: $0) }
+        return changed ? about : nil
+    }
+
+    // MARK: files of one place
+
+    // Unlike the other files these are not fetched with the forecast: there is one per place, and only the
+    // places that are opened need theirs.
+
+    /// The wave map's ground for one spot (`docs/sea/<id>.json`). Nothing for a spot whose beach has no open
+    /// water: it has no such file.
+    func sea(_ id: String) async -> Data? {
+        await kept("sea/\(id).json", in: folder) { _ = try JSONDecoder().decode(SeaFile.self, from: $0) }
+            .flatMap { try? Data(contentsOf: $0) }
+    }
+
+    /// The facts about one place (`docs/about/<id>.json`).
+    func facts(_ id: String) async -> AboutFacts? {
+        await kept("about/\(id).json", in: folder) { _ = try JSONDecoder().decode(AboutFacts.self, from: $0) }
+            .flatMap { try? Data(contentsOf: $0) }
+            .flatMap { try? JSONDecoder().decode(AboutFacts.self, from: $0) }
+    }
+
+    /// Where the copy of a place's photograph (`docs/about/<id>.webp`) lies.
+    func photo(_ id: String) async -> URL? {
+        await kept("about/\(id).webp", in: pictures) { data in
+            guard let source = CGImageSourceCreateWithData(data as CFData, nil), CGImageSourceGetCount(source) > 0 else { throw Failure.notAPicture }
+        }
+    }
+
+    /// The copy on disk of a file under `docs/`. It answers at once, with or without a connection, and is asked
+    /// after once per start of the app, for the next time; a file without a copy is fetched now. Nothing comes
+    /// back for one the repository does not have.
+    private func kept(_ path: String, in home: URL, check: @escaping @Sendable (Data) throws -> Void) async -> URL? {
+        let name = path.replacingOccurrences(of: "/", with: "-"), url = ForecastSource.base.appendingPathComponent(path)
+        let copy = home.appendingPathComponent(name)
+        if FileManager.default.fileExists(atPath: copy.path) {
+            if asked.insert(path).inserted {
+                Task { _ = try? await self.download(url, name: name, in: home, haveCopy: true, gone: true, check: check) }
+            }
+            return copy
+        }
+        guard !missing.contains(path) else { return nil }
+        asked.insert(path)
+        do {
+            _ = try await download(url, name: name, in: home, haveCopy: false, gone: true, check: check)
+        } catch Failure.http(404) {
+            missing.insert(path)        // not asked again until the next start
+        } catch {
+            return nil                  // no connection, say: asked again the next time the place is opened
+        }
+        return FileManager.default.fileExists(atPath: copy.path) ? copy : nil
+    }
+
+    /// The files asked after since the app started, and the ones GitHub does not have.
+    private var asked: Set<String> = []
+    private var missing: Set<String> = []
 
     // MARK: fetching
 
     /// Downloads a file unless the copy on disk is current, checks it, and only then replaces the copy.
     /// Returns whether there is a new copy.
     private func download(_ file: RepoFile, haveCopy: Bool, check: (Data) throws -> Void) async throws -> Bool {
-        try await download(file.url, name: file.cacheName, haveCopy: haveCopy, check: check)
+        try await download(file.url, name: file.cacheName, in: folder, haveCopy: haveCopy, check: check)
     }
 
-    /// The same for any file under `docs/`, kept under `name`. With `gone`, a file that is no longer in the
+    /// The same for any file under `docs/`, kept in `home` under `name`. With `gone`, a file that is no longer in the
     /// repository loses its copy here too.
-    private func download(_ url: URL, name: String, haveCopy: Bool, gone: Bool = false, check: (Data) throws -> Void) async throws -> Bool {
-        var target = folder.appendingPathComponent(name)
+    private func download(_ url: URL, name: String, in home: URL, haveCopy: Bool, gone: Bool = false,
+                          check: (Data) throws -> Void) async throws -> Bool {
+        var target = home.appendingPathComponent(name)
         let etagKey = "forecast.etag.\(name)"
         var request = URLRequest(url: url)
         if haveCopy, let etag = defaults.string(forKey: etagKey),
@@ -162,7 +210,7 @@ actor ForecastService {
         guard http.statusCode == 200 else { throw Failure.http(http.statusCode) }
         try check(body)
 
-        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try? FileManager.default.createDirectory(at: home, withIntermediateDirectories: true)
         try? body.write(to: target, options: .atomic)
         var values = URLResourceValues()
         values.isExcludedFromBackup = true                            // it can always be fetched again

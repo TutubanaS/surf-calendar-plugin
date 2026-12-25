@@ -2,7 +2,8 @@ import XCTest
 
 /// The name of a place in the bar at the top stands in one spot at every place: right after the way back,
 /// whether the name is four letters or thirty. Left to itself the bar puts a short title in the middle and
-/// a long one at the side.
+/// a long one at the side. A place with a photograph has its name large on it first; the page is moved up then,
+/// and the name in the bar is held to the same spot.
 final class PlaceTitleTests: XCTestCase {
     override func setUp() {
         continueAfterFailure = true
@@ -17,8 +18,16 @@ final class PlaceTitleTests: XCTestCase {
         app.launchArguments = arguments
         app.launch()
         let name = app.descendants(matching: .any)["place-title"]
-        XCTAssertTrue(name.waitForExistence(timeout: 40), "\(id): the place did not open with its name in the bar")
+        XCTAssertTrue(app.descendants(matching: .any)["day-card"].waitForExistence(timeout: 40), "\(id): the place did not open")
         Thread.sleep(forTimeInterval: 1.5)      // the screen has slid in
+        if app.descendants(matching: .any)["banner-name"].exists {
+            XCTAssertFalse(name.exists, "\(id): the name is in the bar and on the photograph")
+            let window = app.windows.firstMatch
+            window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8))
+                .press(forDuration: 0.05, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)), withVelocity: .slow, thenHoldForDuration: 0.4)
+            Thread.sleep(forTimeInterval: 0.8)
+        }
+        XCTAssertTrue(name.exists, "\(id): the bar does not name the place")
         let back = app.navigationBars.buttons.firstMatch
         let star = app.buttons.matching(NSPredicate(format: "label ENDSWITH 'my spots' OR label ENDSWITH 'my resorts'")).firstMatch
         XCTAssertTrue(back.exists && star.exists, "\(id): the bar has lost the way back or the star")

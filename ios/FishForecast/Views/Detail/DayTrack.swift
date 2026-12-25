@@ -12,6 +12,9 @@ import SwiftUI
 final class DayTrack: NSObject {
     enum Row: Hashable {
         case strip, charts
+        /// The strip of days where it stands under the photograph of a place, in the page. The one in the bar
+        /// takes over from it as it gets there; both are always on the same day.
+        case banner
         /// The words of the day card: they slide sideways with the days, a page a day, and never lead.
         case words
         /// Not a row: a finger dragged across the screen itself. It leads the way a row does.

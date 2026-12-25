@@ -38,6 +38,9 @@ final class ForecastStore {
     private(set) var outdated: AppRequirement?
     /// The notes of `docs/app.json`: words for the readers that need no new version of the app.
     private(set) var notes: [PlaceNote] = []
+    /// The places with a photograph or something to say about them (`docs/about/index.js`). Empty when it could
+    /// not be had: the places then open as they do without one.
+    private(set) var about: [String: AboutEntry] = [:]
     /// The reader's own lists of places.
     private(set) var lists: [PlaceList] = [] {
         didSet { if let data = try? JSONEncoder().encode(lists) { defaults.set(data, forKey: "lists") } }
@@ -76,6 +79,8 @@ final class ForecastStore {
     private static let sessionsKey = "sessions"
     private static let horizonKey = "horizon"
     private let locator = Locator()
+    /// The photographs of the places, made for the screen.
+    @ObservationIgnored private(set) lazy var photos = PhotoShelf(service: service)
     @ObservationIgnored private var rides: [String: OwnedGear?] = [:]
     private var designSignature: [Int] = []
     private var lastCheck: Date?
@@ -225,6 +230,20 @@ final class ForecastStore {
         return "\(place.world.rawValue) \(place.id) \(forecast) \(gear.map { ObjectIdentifier($0).hashValue } ?? 0)"
     }
 
+    /// `-photos none` leaves the photographs out, for tests and pictures of a place without one: which places
+    /// have one changes with the repository.
+    private static func asAsked(_ about: [String: AboutEntry]) -> [String: AboutEntry] {
+        #if DEBUG || TRACE
+        if UserDefaults.standard.string(forKey: "photos") == "none" {
+            return about.mapValues { entry in var entry = entry; entry.photo = nil; return entry }
+        }
+        #endif
+        return about
+    }
+
+    /// The facts about a place, from its own file.
+    func facts(_ place: Place) async -> AboutFacts? { await service.facts(place.id) }
+
     // MARK: the reader's own lists
 
     func addList(_ name: String, world: World) -> PlaceList {
@@ -369,6 +388,11 @@ final class ForecastStore {
         // the two forecasts are read off the main actor, side by side; meanwhile the gear rules are read
         // here, and each side is shown as soon as it has been read, without waiting for the other
         let reading = Task { [service] in
+            // a small file, and in first: a place a link opens with the forecast knows then whether it has a photograph
+            if let about = await service.cachedAbout() {
+                self.about = Self.asAsked(about)
+                Task { await Months.prepare() }
+            }
             await withTaskGroup(of: Dataset?.self) { group in
                 for world in World.allCases { group.addTask { await service.cached(world) } }
                 for await data in group {
@@ -405,6 +429,13 @@ final class ForecastStore {
         defer { refreshing = false }
         lastCheck = Date()
         var failure: String?
+        // asked for beside the forecast; without an answer there are the photographs there were
+        let abouts = Task { [service, haveCopy = !about.isEmpty] in
+            if let fresh = (try? await service.fetchAbout(haveCopy: haveCopy)).flatMap({ $0 }).map(Self.asAsked), fresh != self.about {
+                self.about = fresh
+                await Months.prepare()
+            }
+        }
         await withTaskGroup(of: (World, Result<Dataset?, Error>).self) { group in
             for world in World.allCases {
                 let haveCopy = datasets[world] != nil
@@ -427,6 +458,7 @@ final class ForecastStore {
         tick()
         await loadDesign(fetch: true)
         await checkVersion(fetch: true)
+        await abouts.value
         // the widget fetches its own small file; with the app just open it should not be behind it
         WidgetCenter.shared.reloadAllTimelines()
     }

@@ -1,6 +1,6 @@
 # Handoff
 
-Where the work stands, for picking it up on another computer. Written 18 December 2026, last changed 22 December. The rules for the code are in `CLAUDE.md`; this file is only the state of the work. Update it when something here is done or changes; delete it when it is no longer needed.
+Where the work stands, for picking it up on another computer. Written 18 December 2026, last changed 25 December. The rules for the code are in `CLAUDE.md`; this file is only the state of the work. Update it when something here is done or changes; delete it when it is no longer needed.
 
 ## State right now
 
@@ -10,6 +10,8 @@ Where the work stands, for picking it up on another computer. Written 18 Decembe
 - App version 1.0; `docs/app.json` has `minimum` 1.0 and no notes.
 
 ## Done in the last days (newest first)
+
+- **24 and 25 December.** Every surf spot and resort has a photograph (a few have none that is free and honest), two or three facts in eight languages and the year month by month (`docs/about/`, `year.json`, `notes/about.md`), on the page and in the app; on the owner's phone only after the next build is installed. Seventeen more spots at Ericeira. Almagreira's point was 2 km off and is right now. Open from it: Kartepe's text says its lifts have no operator (December 2026), change it when they reopen; the model sees little snow at Sarıkamış and Sestriere, so their scores and years come out low; Turkish resorts worth adding, best first: Ergan, Konaklı, Nemrut, Yıldız Dağı, Mergabütan.
 
 - **22 December.** App: how far each place is, lists sorted by distance, places open in Apple Maps or Google Maps; the wind and swell arrows in a light casing on every ground (page too), apart when they come from one way. Store pictures: nine, English for every language, made by `ios/Store/pictures/index.html`; the calendar icons in them are drawn. The long store description is still to be rewritten in plainer words. Camera picture: a CC0 photograph.
 - **Accuracy (21 December).** The forecast was measured for the first time, against six Dutch buoys and two coastal stations over eleven weeks (`tools/verify.py`), and its past forecasts in the git history against what came. Found and changed:

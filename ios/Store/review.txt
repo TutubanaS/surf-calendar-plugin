@@ -6,8 +6,8 @@ Answer: "No, we do not collect data from this app."
 Why that is true:
 • No account, no analytics, no advertising or tracking code, no third-party packages.
 • The app and its widget download public files from raw.githubusercontent.com with sessions that keep no cookies.
-  The requests carry nothing about the reader. Opening a surf spot also downloads that spot's wave map, a file named
-  after the spot; docs/privacy.html says so.
+  The requests carry nothing about the reader. Opening a surf spot or a ski resort also downloads its photograph and a
+  short text about it, and for a surf spot its wave map, in files named after the place; docs/privacy.html says so.
 • Starred places, lists, own gear, logged sessions and settings are kept on the phone (UserDefaults, declared in the
   privacy manifest with reason CA92.1) and are not sent anywhere.
 • Location is asked for only when the reader sorts by distance or picks "The nearest to me", used on the phone to

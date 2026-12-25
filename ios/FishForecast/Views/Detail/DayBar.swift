@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// The days of the forecast as one glass strip under the title, each with its best score. It works like a
 /// wheel: the chosen day is the one in the middle, the days slide under it, and every day that passes ticks.
@@ -13,10 +14,15 @@ struct DayBar: View {
     /// The day in the middle right now. Read here, so that a day passing redraws the strip and nothing else.
     let marker: DayMarker
     let track: DayTrack
+    /// Which row of the track this is: the strip in the bar, or the one under a photograph.
+    var row = DayTrack.Row.strip
     /// A day was tapped.
     let tap: (ForecastDay) -> Void
     /// Another day came to the middle under the finger. `rested` is true once the strip has stopped on it.
     let pass: (ForecastDay, _ rested: Bool) -> Void
+
+    /// The room it takes in the bar, with the air above and under it.
+    static let height: CGFloat = 64
 
     @Environment(\.palette) private var palette
     @ScaledMetric(relativeTo: .caption2) private var chipWidth: CGFloat = 60
@@ -31,7 +37,7 @@ struct DayBar: View {
         // asked for its body on every frame it moves and only hands these on
         let chips = chips
         GeometryReader { box in
-            DayWheel(chips: chips, step: chipWidth, width: box.size.width, track: track, tint: palette.tint,
+            DayWheel(chips: chips, step: chipWidth, width: box.size.width, track: track, row: row, tint: palette.tint,
                      tap: { index in if place.days.indices.contains(index) { tap(place.days[index]) } },
                      pass: { index, rested in if place.days.indices.contains(index) { pass(place.days[index], rested) } })
         }
@@ -68,7 +74,7 @@ struct DayBar: View {
         .padding(.horizontal, 16)
         .padding(.top, 2)
         .padding(.bottom, 8)
-        .sensoryFeedback(.selection, trigger: marker.index)       // a tick for every day that passes
+        .sensoryFeedback(.selection, trigger: marker.index) { _, _ in row == .strip }       // a tick for every day that passes, from one of them
     }
 
     private var selectedIndex: Int { marker.index }
@@ -98,18 +104,20 @@ private struct DayWheel: View {
     let step: CGFloat
     let width: CGFloat
     let track: DayTrack
+    let row: DayTrack.Row
     let tint: Color
     let tap: (Int) -> Void
     let pass: (Int, Bool) -> Void
 
     @State private var position: ScrollPosition
 
-    init(chips: [DayChip.Model], step: CGFloat, width: CGFloat, track: DayTrack, tint: Color,
+    init(chips: [DayChip.Model], step: CGFloat, width: CGFloat, track: DayTrack, row: DayTrack.Row, tint: Color,
          tap: @escaping (Int) -> Void, pass: @escaping (Int, Bool) -> Void) {
         self.chips = chips
         self.step = step
         self.width = width
         self.track = track
+        self.row = row
         self.tint = tint
         self.tap = tap
         self.pass = pass
@@ -129,7 +137,7 @@ private struct DayWheel: View {
             .padding(.horizontal, margin)
         }
         .scrollPosition($position)
-        .scrollTargetBehavior(DayStops(row: .strip, lead: track.lead, step: step))
+        .scrollTargetBehavior(DayStops(row: row, lead: track.lead, step: step))
         .scrollIndicators(.hidden)
         .background {
             // the lens the days pass under: glass on the glass of the strip
@@ -143,23 +151,57 @@ private struct DayWheel: View {
                                    .init(color: .black, location: 0.91), .init(color: .clear, location: 1)],
                            startPoint: .leading, endPoint: .trailing)
         }
-        .simultaneousGesture(DragGesture(minimumDistance: 0).onChanged { _ in track.touched(.strip) })
+        .gesture(TouchWatch { track.touched(row) })
         .onScrollPhaseChange { _, phase in
-            if let index = track.phase(.strip, phase) { pass(index, true) }
+            if let index = track.phase(row, phase) { pass(index, true) }
         }
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.x } action: { _, x in
-            Trace.log("strip x=\(Trace.n(x)) p=\(Trace.p(x / step))")
-            if let index = track.moved(.strip, to: x / step) { pass(index, false) }
+            Trace.log("\(row) x=\(Trace.n(x)) p=\(Trace.p(x / step))")
+            if let index = track.moved(row, to: x / step) { pass(index, false) }
         }
         .onAppear { attach() }
         .onChange(of: step) { attach() }
-        .onDisappear { track.detach(.strip) }
+        .onDisappear { track.detach(row) }
     }
 
     /// The strip takes its place from the track: a day is one step.
     private func attach() {
         let step = step
-        track.attach(.strip) { position.scrollTo(x: $0 * step) }
+        track.attach(row) { position.scrollTo(x: $0 * step) }
+    }
+}
+
+/// Says that a finger is on a view, from the moment it lands, and never takes it: it recognises nothing. A SwiftUI
+/// drag without a distance said the same, but the page's own scroll waited for it, so a stroke up the page that
+/// began on the strip under a photograph went nowhere.
+private struct TouchWatch: UIGestureRecognizerRepresentable {
+    let touched: () -> Void
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator { Coordinator() }
+
+    func makeUIGestureRecognizer(context: Context) -> Watcher {
+        let watcher = Watcher()
+        watcher.cancelsTouchesInView = false
+        watcher.delaysTouchesEnded = false
+        watcher.delegate = context.coordinator
+        watcher.touched = touched
+        return watcher
+    }
+
+    func updateUIGestureRecognizer(_ watcher: Watcher, context: Context) { watcher.touched = touched }
+
+    final class Watcher: UIGestureRecognizer {
+        var touched: () -> Void = {}
+
+        override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) { touched() }
+        override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent) { touched() }
+        override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent) { state = .failed }
+        override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent) { state = .failed }
+    }
+
+    @MainActor
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        func gestureRecognizer(_ one: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool { true }
     }
 }
 

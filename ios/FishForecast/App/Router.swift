@@ -12,7 +12,7 @@ struct DetailLaunch: Equatable, Sendable {
     var view: String?
     /// Days from today: 0 today, 1 tomorrow, −1 yesterday.
     var day: Int?
-    /// A part of the screen to scroll to: "camera", "gear", "map", "timeline" or "notes".
+    /// A part of the screen to scroll to: "camera", "gear", "about", "map", "timeline" or "notes".
     var section: String?
     var guide: Guide.Key?
     /// Start the live camera.
