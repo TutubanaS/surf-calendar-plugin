@@ -7,9 +7,9 @@ const clamp = v => Math.max(0, Math.min(1, v)), ease = t => t * t * (3 - 2 * t),
 const spin = n => { const v = Math.sin(n) * 43758.5453; return v - Math.floor(v); };
 // the map's card and its pin, the day card, and how far the mountain's page is scrolled to show its map
 const MAP = {x: 16.33, y: 180, w: 407.33, h: 259.67}, PIN = [219.83, 309.67], CARD = {w: 408, h: 365}, SCROLL = 2237 / 3;
-// seconds: two of the sea and two of the snow, by turns (the owner's measure: the words beside it never stand longer). The
+// seconds: four of the sea and four of the snow, by turns (the owner's measure; it was two and two before). The
 // snow shows its day card one time and its map the next.
-export const MELT = .4; const SEA = 2, ROUND = 4;      // (a round begins with the snow going)
+export const MELT = .4; const SEA = 4, ROUND = 8;      // (a round begins with the snow going)
 const PACE = 24, GAP = 66.6, TAIL = 38, CUT = 11;
 // what lies over the streaks on the app's map: the labels, the arrows, the pin [from x, y to x, y, how wide, how much is taken away]
 const OVER = [[44, 236, 124, 236, 34, .85], [236, 200, 312, 200, 34, .85], [170, 216, 214, 296, 20, .8], [204, 208, 213, 256, 18, .8], [219.8, 309.7, 219.9, 309.7, 26, 1], [398, 206, 398.1, 206, 40, 1]];
