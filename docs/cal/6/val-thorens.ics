@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-27160cd58f088d42@surf-windows
-DTSTAMP:20261225T100000Z
+DTSTAMP:20261225T150000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T150000Z
 SUMMARY:👍 Val Thorens 6.5/10 · 127 cm of snow · sunny · -7°C
@@ -23,7 +23,7 @@ DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
    4 km/h (g22)\nTue 15:00     6.5      0 cm   sunny           -4°C    3 k
  m/h (g22)\n\nWeather at 2750 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Highest resort v
- illage in Europe.\nGenerated 2026-12-25 10:00 UTC from Open-Meteo.\n\nFull
+ illage in Europe.\nGenerated 2026-12-25 15:00 UTC from Open-Meteo.\n\nFull
   forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=val-thor
  ens
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=val-thorens
@@ -37,7 +37,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-77e7c59792c61a57@surf-windows
-DTSTAMP:20261225T100000Z
+DTSTAMP:20261225T150000Z
 DTSTART:20261231T080000Z
 DTEND:20261231T100000Z
 SUMMARY:🤏 Val Thorens 6.2/10 · 28 cm new snow · snowing · -12°C
@@ -46,7 +46,7 @@ DESCRIPTION:Best 6.2/10 at 09:00. Forecast confidence: low.\n\nHour (local)
    snowing        -12°C   20 km/h (g69)\nThu 10:00     6.2     30 cm   sno
  wing        -12°C   22 km/h (g69)\n\nWeather at 2750 m. Snow depth and ne
  w snow are the weather model's numbers\, not the resort's own snow report.
- \nNotes: Highest resort village in Europe.\nGenerated 2026-12-25 10:00 UTC
+ \nNotes: Highest resort village in Europe.\nGenerated 2026-12-25 15:00 UTC
   from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calen
  dar-plugin/#spot=val-thorens
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=val-thorens
@@ -60,7 +60,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-0cd1af8951ff9fd2@surf-windows
-DTSTAMP:20261225T100000Z
+DTSTAMP:20261225T150000Z
 DTSTART:20270101T080000Z
 DTEND:20270101T100000Z
 SUMMARY:🔥 Val Thorens 8/10 · 26 cm new snow · snowing · -10°C
@@ -69,7 +69,7 @@ DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: low.\n\nHour (local)
  snowing        -10°C   11 km/h (g58)\nFri 10:00       8     27 cm   snowi
  ng         -9°C   12 km/h (g58)\n\nWeather at 2750 m. Snow depth and new 
  snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Highest resort village in Europe.\nGenerated 2026-12-25 10:00 UTC f
+ Notes: Highest resort village in Europe.\nGenerated 2026-12-25 15:00 UTC f
  rom Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calenda
  r-plugin/#spot=val-thorens
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=val-thorens
@@ -78,6 +78,31 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Val Thorens 8/10 · 26 cm new snow · snowing · -10°C
+TRIGGER;VALUE=DATE-TIME:20270101T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-c65aaea1b3e727cd@surf-windows
+DTSTAMP:20261225T150000Z
+DTSTART:20270101T110000Z
+DTEND:20270101T150000Z
+SUMMARY:🔥 Val Thorens 8/10 · 30 cm new snow · snowing · -9°C
+DESCRIPTION:Best 8/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nFri 12:00       8     30 cm   
+ snowing         -9°C   12 km/h (g61)\nFri 13:00       8     30 cm   snowi
+ ng         -9°C    9 km/h (g48)\nFri 14:00       8     31 cm   snowing   
+       -9°C    5 km/h (g34)\nFri 15:00       8     32 cm   snowing        
+  -9°C    5 km/h (g33)\n\nWeather at 2750 m. Snow depth and new snow are t
+ he weather model's numbers\, not the resort's own snow report.\nNotes: Hig
+ hest resort village in Europe.\nGenerated 2026-12-25 15:00 UTC from Open-M
+ eteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#
+ spot=val-thorens
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=val-thorens
+LOCATION:Val Thorens
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Val Thorens 8/10 · 30 cm new snow · snowing · -9°C
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT

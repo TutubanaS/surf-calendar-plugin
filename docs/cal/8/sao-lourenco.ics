@@ -9,19 +9,19 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-555c024a524f2e85@surf-windows
-DTSTAMP:20261225T100000Z
+DTSTAMP:20261225T150000Z
 DTSTART:20261225T120000Z
 DTEND:20261225T180000Z
-SUMMARY:🔥 São Lourenço 10/10 · 2.1m 15s WNW · 8kn ESE
+SUMMARY:🔥 São Lourenço 10/10 · 2.1m 15s WNW · 10kn ESE
 DESCRIPTION:Best 10/10 at 12:00. Forecast confidence: high. 5 wave models s
  ay 1.9 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nFri 12:00      10   2.1m 14.7s WNW   2.3m           8kn (g12) ESE offs
- hore\nFri 13:00     9.7   2.0m 14.6s WNW   2.2m           9kn (g14) ESE of
- fshore\nFri 14:00       9   2.0m 14.5s WNW   2.1m           9kn (g12) ESE 
- offshore\nFri 15:00     8.7   1.9m 14.4s WNW   2.1m           7kn (g12) ES
- E offshore\nFri 16:00       9   1.9m 14.3s WNW   2.0m           6kn (g9) E
+ nd\nFri 12:00      10   2.1m 14.8s WNW   2.3m          10kn (g17) ESE offs
+ hore\nFri 13:00     9.7   2.0m 14.7s WNW   2.2m           9kn (g14) ESE of
+ fshore\nFri 14:00       9   2.0m 14.6s WNW   2.2m           9kn (g13) ESE 
+ offshore\nFri 15:00     8.7   2.0m 14.4s WNW   2.1m           8kn (g12) ES
+ E offshore\nFri 16:00       9   1.9m 14.3s WNW   2.1m           6kn (g9) E
  SE offshore\nFri 17:00     9.8   1.9m 14.2s WNW   2.0m           6kn (g7) 
-   E offshore\n\nGenerated 2026-12-25 10:00 UTC from Open-Meteo.\n\nFull fo
+ ESE offshore\n\nGenerated 2026-12-25 15:00 UTC from Open-Meteo.\n\nFull fo
  recast: https://tutubanas.github.io/surf-calendar-plugin/#spot=sao-lourenc
  o
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sao-lourenco
@@ -29,31 +29,51 @@ LOCATION:São Lourenço
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 São Lourenço 10/10 · 2.1m 15s WNW · 8kn ESE
+DESCRIPTION:🔥 São Lourenço 10/10 · 2.1m 15s WNW · 10kn ESE
 TRIGGER;VALUE=DATE-TIME:20261225T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-21cfa48aaf5bc338@surf-windows
-DTSTAMP:20261225T100000Z
+DTSTAMP:20261225T150000Z
 DTSTART:20261229T080000Z
-DTEND:20261229T130000Z
-SUMMARY:🔥 São Lourenço 9.5/10 · 1.9m 12s NW · 5kn E
+DTEND:20261229T120000Z
+SUMMARY:🔥 São Lourenço 9.5/10 · 1.9m 12s NW · 4kn E
 DESCRIPTION:Best 9.5/10 at 09:00. Forecast confidence: low. 4 wave models s
- ay 1.8 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 08:00     9.4   1.9m 12.2s  NW   1.8m           5kn (g5)   E offsh
- ore\nTue 09:00     9.5   1.9m 12.1s  NW   1.8m           5kn (g7)   E offs
- hore\nTue 10:00     9.3   1.9m 12.1s  NW   1.7m           4kn (g7)   E gla
- ssy\nTue 11:00     8.6   1.9m 12.1s  NW   1.7m           4kn (g6)   E glas
- sy\nTue 12:00     8.2   1.9m 12.1s  NW   1.8m           2kn (g4)   E glass
- y\n\nGenerated 2026-12-25 10:00 UTC from Open-Meteo.\n\nFull forecast: htt
- ps://tutubanas.github.io/surf-calendar-plugin/#spot=sao-lourenco
+ ay 1.9 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 08:00     9.3   1.9m 12.2s  NW   1.8m           5kn (g7)   E offsh
+ ore\nTue 09:00     9.5   1.9m 12.2s  NW   1.8m           4kn (g7)   E glas
+ sy\nTue 10:00     9.3   1.9m 12.1s  NW   1.8m           3kn (g5)   E glass
+ y\nTue 11:00     8.6   1.9m 12.1s  NW   1.8m           2kn (g4) ESE glassy
+ \n\nGenerated 2026-12-25 15:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://tutubanas.github.io/surf-calendar-plugin/#spot=sao-lourenco
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sao-lourenco
 LOCATION:São Lourenço
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 São Lourenço 9.5/10 · 1.9m 12s NW · 5kn E
+DESCRIPTION:🔥 São Lourenço 9.5/10 · 1.9m 12s NW · 4kn E
+TRIGGER;VALUE=DATE-TIME:20261229T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-59f005ba045b8acc@surf-windows
+DTSTAMP:20261225T150000Z
+DTSTART:20261229T150000Z
+DTEND:20261229T170000Z
+SUMMARY:🔥 São Lourenço 8.5/10 · 1.9m 12s NW · 4kn W
+DESCRIPTION:Best 8.5/10 at 15:00. Forecast confidence: low. 4 wave models s
+ ay 1.9 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 15:00     8.5   1.9m 12.4s  NW   1.9m           4kn (g4)   W glass
+ y\nTue 16:00     8.5   1.9m 12.7s  NW   1.9m           4kn (g4)   W glassy
+ \n\nGenerated 2026-12-25 15:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://tutubanas.github.io/surf-calendar-plugin/#spot=sao-lourenco
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sao-lourenco
+LOCATION:São Lourenço
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 São Lourenço 8.5/10 · 1.9m 12s NW · 4kn W
 TRIGGER;VALUE=DATE-TIME:20261229T060000Z
 END:VALARM
 END:VEVENT

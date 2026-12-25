@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-105debe52500c779@surf-windows
-DTSTAMP:20261225T100000Z
+DTSTAMP:20261225T150000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T150000Z
 SUMMARY:🤏 Cervinia 6/10 · 105 cm of snow · sunny · -7°C
@@ -23,7 +23,7 @@ DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)
  9 km/h (g32)\nTue 15:00       6      0 cm   sunny           -6°C    8 km/
  h (g32)\n\nWeather at 3000 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: High\, long cruise
- rs\, linked with Zermatt.\nGenerated 2026-12-25 10:00 UTC from Open-Meteo.
+ rs\, linked with Zermatt.\nGenerated 2026-12-25 15:00 UTC from Open-Meteo.
  \n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=
  cervinia
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cervinia
@@ -33,6 +33,30 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🤏 Cervinia 6/10 · 105 cm of snow · sunny · -7°C
 TRIGGER;VALUE=DATE-TIME:20261229T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-d812db7093ed8984@surf-windows
+DTSTAMP:20261225T150000Z
+DTSTART:20270101T100000Z
+DTEND:20270101T130000Z
+SUMMARY:🤏 Cervinia 6/10 · 10 cm new snow · snowing · -12°C
+DESCRIPTION:Best 6/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nFri 11:00       6     10 cm   
+ snowing        -12°C    5 km/h (g66)\nFri 12:00       6     12 cm   snowi
+ ng        -12°C    4 km/h (g68)\nFri 13:00       6     12 cm   snowing   
+      -13°C    4 km/h (g69)\n\nWeather at 3000 m. Snow depth and new snow 
+ are the weather model's numbers\, not the resort's own snow report.\nNotes
+ : High\, long cruisers\, linked with Zermatt.\nGenerated 2026-12-25 15:00 
+ UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-ca
+ lendar-plugin/#spot=cervinia
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cervinia
+LOCATION:Cervinia
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Cervinia 6/10 · 10 cm new snow · snowing · -12°C
+TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

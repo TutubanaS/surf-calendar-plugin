@@ -9,24 +9,23 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-fedf28e2a339fc95@surf-windows
-DTSTAMP:20261225T100000Z
+DTSTAMP:20261225T150000Z
 DTSTART:20261228T050000Z
-DTEND:20261228T090000Z
-SUMMARY:🔥 Alanya (Kleopatra) 9/10 · 1.8m 8s SSW · 6kn NNW
-DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
-  1.2 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 08:00       9   1.8m  8.2s SSW   1.6m           6kn (g10) NNW cross\
- nMon 09:00       9   1.8m  8.2s SSW   1.5m           4kn (g9) NNW glassy\n
- Mon 10:00       9   1.7m  8.0s SSW   1.5m           6kn (g10)  NW cross\nM
- on 11:00       7   1.7m  8.0s SSW   1.5m           6kn (g10)  NW cross\n\n
- Generated 2026-12-25 10:00 UTC from Open-Meteo.\n\nFull forecast: https://
- tutubanas.github.io/surf-calendar-plugin/#spot=alanya
+DTEND:20261228T080000Z
+SUMMARY:🔥 Alanya (Kleopatra) 10/10 · 1.8m 8s SSW · 8kn NE
+DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
+ y 1.2 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nMon 08:00      10   1.8m  8.2s SSW   1.6m           8kn (g10)  NE offsh
+ ore\nMon 09:00      10   1.8m  8.2s SSW   1.5m           6kn (g10) NNE off
+ shore\nMon 10:00       9   1.7m  8.0s SSW   1.5m           7kn (g11) NNW c
+ ross\n\nGenerated 2026-12-25 15:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://tutubanas.github.io/surf-calendar-plugin/#spot=alanya
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=alanya
 LOCATION:Alanya (Kleopatra)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Alanya (Kleopatra) 9/10 · 1.8m 8s SSW · 6kn NNW
+DESCRIPTION:🔥 Alanya (Kleopatra) 10/10 · 1.8m 8s SSW · 8kn NE
 TRIGGER;VALUE=DATE-TIME:20261228T030000Z
 END:VALARM
 END:VEVENT
