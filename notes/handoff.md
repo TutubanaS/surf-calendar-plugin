@@ -68,6 +68,6 @@ Nothing of this is decided in detail. What it touches, so that the first session
   - Everything in the repository is in English; the owner writes Turkish and is answered in Turkish.
   - Pull first: the bot commits every few hours. Show a page change locally before it is pushed, at 390 and 320 pixels too.
   - Every change in the app is animated; judge motion with the trace. After a change to a screen, look at it on the surf side and on the ski side.
-  - Words shown to the reader stay positive. Commits carry no "written with Claude" or co-author line (five commits of 25 December have one by mistake).
+  - Words shown to the reader stay positive. Commits carry no "written with Claude" or co-author line (seven commits of 25 December have one by mistake).
   - What is drawn standing in water or snow goes on under the surface.
   - Test on a temporary simulator and delete it. On Windows, tests run with `PYTHONUTF8=1`.
