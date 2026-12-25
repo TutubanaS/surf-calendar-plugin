@@ -212,8 +212,8 @@ const LAST = RESTS.length - 1;
 const rail = $('rail'), line = $('swim'), [case_, sea_, done_] = line.querySelectorAll('path'), come = line.querySelector('#come rect'), fish = rail.querySelector('.fish');
 const SIGN = {surf: '<path d="M2 9c2.500-3 4.500-3 6.700 0s4.200 3 6.600 0 4.200-3 6.700 0M2 16c2.500-3 4.500-3 6.700 0s4.200 3 6.600 0 4.200-3 6.700 0"/>', cams: '<path d="M3 7h11v10H3zM14 10.500l7-3v9l-7-3"/>', snow: '<path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9"/>', high: '<path d="M2 19 9 6l4 6.500 2.500-3L22 19Z"/>', gear: '<path d="M8.500 21.500C5 15 5.500 7 10 2.500 14.500 7 15 15 11.500 21.500ZM18.500 4.500v16"/>'};
 const STOPS = [['The start'], ['Worth the trip?', 'surf'], ['Out at sea'], ['Round the point'], ['In the bay'], ['The score'], ['Live cameras', 'cams'], ['Sun to snow', 'snow'], ['Up the mountain', 'high'], ['The wind'], ['Lots of gear', 'gear'], ['Yours for the day']].filter((_, i) => !(DARK && i === 6)), COLD = DARK ? 6 : 7;
-const stops = STOPS.map(([name, sign], i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', name); b.className = (sign ? 'big' : '') + (i >= COLD ? ' cold' : ''); b.innerHTML = `<i>${sign ? `<svg viewBox="0 0 24 24" aria-hidden="true">${SIGN[sign]}</svg>` : ''}</i><span>${name}</span>`; b.addEventListener('click', () => { go(i); b.blur(); }); rail.append(b); return b; });
-let long = 0, was = -1, dive = 0, dived = 9, here = -1, told = 0, bend = [22, 7, 24]; const TOP = 16, side = y => bend[0] + bend[1] * Math.sin(y / bend[2]);
+const stops = STOPS.map(([name, sign], i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', name); b.className = (sign ? 'big' : '') + (i >= COLD ? ' cold' : ''); b.innerHTML = `<i>${sign ? `<svg viewBox="0 0 24 24" aria-hidden="true">${SIGN[sign]}</svg>` : ''}</i>`; b.addEventListener('click', () => { go(i); b.blur(); }); rail.append(b); return b; });
+let long = 0, was = -1, dive = 0, dived = 9, here = -1, bend = [22, 7, 24]; const TOP = 16, side = y => bend[0] + bend[1] * Math.sin(y / bend[2]);
 function swim() {
   const h = Math.round(Math.min(H * (narrow ? .46 : .64), 640)); if (h !== long) {
     long = h; bend = narrow ? [13, 3.200, 15] : [26, 7, 24]; rail.style.height = h + 'px'; let d = ''; for (let y = TOP; y <= h - TOP; y += 3) d += (d ? 'L' : 'M') + side(y).toFixed(1) + ' ' + y; for (const p of [case_, sea_, done_]) p.setAttribute('d', d);
@@ -224,7 +224,7 @@ function swim() {
   if (Math.abs(y - was) < .02 && dive === dived && here === (rests ? n : -1)) return; was = y; dived = dive;
   come.setAttribute('height', (y + 20).toFixed(1)); const lean = Math.atan(bend[1] / bend[2] * Math.cos(y / bend[2])) * 57 * dive * dive;
   fish.setAttribute('transform', `translate(${side(y).toFixed(2)} ${y.toFixed(2)}) scale(${narrow ? .62 : 1}) rotate(${(-90 * dive - lean * Math.sign(dive || 1)).toFixed(1)})`);
-  if (here !== (rests ? n : -1)) { here = rests ? n : -1; stops.forEach((b, i) => { b.classList.toggle('here', i === here); b.classList.toggle('past', i <= k * LAST + .1); b.classList.remove('told'); if (i === here) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); clearTimeout(told); if (here > 0) { stops[here].classList.add('told'); told = setTimeout(() => stops.forEach(b => b.classList.remove('told')), 1900); } }
+  if (here !== (rests ? n : -1)) { here = rests ? n : -1; stops.forEach((b, i) => { b.classList.toggle('here', i === here); b.classList.toggle('past', i <= k * LAST + .1); if (i === here) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); }
 }
 // One stroke, one scene. A finger has the browser's own resting places for that (home.css); a wheel's notch is too short for
 // them and a trackpad's run too long, so those are counted here: a new stroke moves one on, what is left of an old one nothing.
