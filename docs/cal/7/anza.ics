@@ -9,69 +9,92 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-95d3ceffd31128e0@surf-windows
-DTSTAMP:20261225T010000Z
+DTSTAMP:20261225T060000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T140000Z
-SUMMARY:🔥 Anza 10/10 · 1.4m 16s WNW · 10kn E
+SUMMARY:🔥 Anza 10/10 · 1.4m 16s WNW · 11kn E
 DESCRIPTION:Best 10/10 at 11:00. Forecast confidence: medium. 5 wave models
   say 1.2 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  
  wind\nFri 08:00       8   1.4m 16.4s WNW   1.4m          11kn (g15)   E of
- fshore\nFri 09:00       8   1.4m 16.4s WNW   1.4m          12kn (g16)   E 
+ fshore\nFri 09:00       8   1.4m 16.4s WNW   1.4m          12kn (g17)   E 
  offshore\nFri 10:00     8.7   1.4m 16.3s WNW   1.4m          11kn (g16)   
- E offshore\nFri 11:00      10   1.4m 16.1s WNW   1.4m          10kn (g15) 
-   E offshore\nFri 12:00      10   1.4m 15.9s WNW   1.3m           8kn (g15
+ E offshore\nFri 11:00      10   1.4m 16.1s WNW   1.4m          11kn (g16) 
+   E offshore\nFri 12:00      10   1.4m 15.9s WNW   1.3m           9kn (g15
  )   E offshore\nFri 13:00      10   1.4m 15.8s WNW   1.3m           4kn (g
- 13) ENE glassy\n\nGenerated 2026-12-25 01:00 UTC from Open-Meteo.\n\nFull 
+ 14)  NE glassy\n\nGenerated 2026-12-25 06:00 UTC from Open-Meteo.\n\nFull 
  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=anza
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=anza
 LOCATION:Anza
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Anza 10/10 · 1.4m 16s WNW · 10kn E
+DESCRIPTION:🔥 Anza 10/10 · 1.4m 16s WNW · 11kn E
 TRIGGER;VALUE=DATE-TIME:20261225T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from7-2fa1681924500a12@surf-windows
-DTSTAMP:20261225T010000Z
-DTSTART:20261228T130000Z
-DTEND:20261228T160000Z
-SUMMARY:👍 Anza 7.5/10 · 1.4m 15s NNW · 3kn SW
+UID:from7-e38b2b89c6df32ba@surf-windows
+DTSTAMP:20261225T060000Z
+DTSTART:20261226T080000Z
+DTEND:20261226T100000Z
+SUMMARY:👍 Anza 7/10 · 1.0m 14s WNW · 5kn ESE
+DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: medium. 5 wave models 
+ say 0.9 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nSat 08:00       7   1.0m 13.8s WNW   0.9m           5kn (g6) ESE offs
+ hore\nSat 09:00       7   0.9m 13.5s WNW   0.8m           6kn (g6) ESE off
+ shore\n\nGenerated 2026-12-25 06:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://tutubanas.github.io/surf-calendar-plugin/#spot=anza
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=anza
+LOCATION:Anza
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Anza 7/10 · 1.0m 14s WNW · 5kn ESE
+TRIGGER;VALUE=DATE-TIME:20261226T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-424123f5d52cdbba@surf-windows
+DTSTAMP:20261225T060000Z
+DTSTART:20261228T140000Z
+DTEND:20261228T180000Z
+SUMMARY:👍 Anza 7.5/10 · 1.4m 15s NNW · 3kn WSW
 DESCRIPTION:Best 7.5/10 at 14:00. Forecast confidence: low. 4 wave models s
  ay 1.2 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nMon 13:00     7.2   1.4m 14.7s NNW   1.1m           3kn (g8)   S glass
- y\nMon 14:00     7.5   1.4m 14.7s NNW   1.1m           3kn (g6)  SW glassy
- \nMon 15:00     7.5   1.4m 14.6s NNW   1.1m           5kn (g5)   W glassy\
- n\nGenerated 2026-12-25 01:00 UTC from Open-Meteo.\n\nFull forecast: https
+ nd\nMon 14:00     7.5   1.4m 14.7s NNW   1.1m           3kn (g5) WSW glass
+ y\nMon 15:00     7.5   1.4m 14.6s NNW   1.1m           4kn (g5)   W glassy
+ \nMon 16:00     7.5   1.4m 14.6s NNW   1.1m           4kn (g5) WNW glassy\
+ nMon 17:00       7   1.5m 14.5s NNW   1.1m           4kn (g6) WNW glassy\n
+ \nGenerated 2026-12-25 06:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //tutubanas.github.io/surf-calendar-plugin/#spot=anza
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=anza
+LOCATION:Anza
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Anza 7.5/10 · 1.4m 15s NNW · 3kn WSW
+TRIGGER;VALUE=DATE-TIME:20261228T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-9eba6697d3128f42@surf-windows
+DTSTAMP:20261225T060000Z
+DTSTART:20261229T080000Z
+DTEND:20261229T110000Z
+SUMMARY:🔥 Anza 8.5/10 · 1.2m 13s NNW · 4kn E
+DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 4 wave models s
+ ay 1.0 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 08:00     8.5   1.2m 13.3s NNW   0.9m           4kn (g7)   E glass
+ y\nTue 09:00       8   1.2m 13.2s NNW   0.8m           4kn (g6)   E glassy
+ \nTue 10:00     7.2   1.2m 13.1s NNW   0.8m           3kn (g6) ESE glassy\
+ n\nGenerated 2026-12-25 06:00 UTC from Open-Meteo.\n\nFull forecast: https
  ://tutubanas.github.io/surf-calendar-plugin/#spot=anza
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=anza
 LOCATION:Anza
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Anza 7.5/10 · 1.4m 15s NNW · 3kn SW
-TRIGGER;VALUE=DATE-TIME:20261228T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from7-9eba6697d3128f42@surf-windows
-DTSTAMP:20261225T010000Z
-DTSTART:20261229T080000Z
-DTEND:20261229T100000Z
-SUMMARY:🔥 Anza 8.5/10 · 1.2m 13s NNW · 4kn ENE
-DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 4 wave models s
- ay 1.0 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 08:00     8.5   1.2m 13.3s NNW   0.9m           4kn (g10) ENE glas
- sy\nTue 09:00       8   1.2m 13.2s NNW   0.8m           4kn (g9)   E glass
- y\n\nGenerated 2026-12-25 01:00 UTC from Open-Meteo.\n\nFull forecast: htt
- ps://tutubanas.github.io/surf-calendar-plugin/#spot=anza
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=anza
-LOCATION:Anza
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Anza 8.5/10 · 1.2m 13s NNW · 4kn ENE
+DESCRIPTION:🔥 Anza 8.5/10 · 1.2m 13s NNW · 4kn E
 TRIGGER;VALUE=DATE-TIME:20261229T060000Z
 END:VALARM
 END:VEVENT

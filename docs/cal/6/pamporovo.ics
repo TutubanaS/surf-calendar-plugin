@@ -7,4 +7,30 @@ X-WR-CALNAME:Ski: Pamporovo (6/10 and up)
 X-WR-TIMEZONE:Europe/Sofia
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from6-840cca6cef307df3@surf-windows
+DTSTAMP:20261225T060000Z
+DTSTART:20261225T070000Z
+DTEND:20261225T120000Z
+SUMMARY:🤏 Pamporovo 6/10 · 15 cm new snow · snowing · -3°C
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: high.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nFri 09:00       6     15 cm  
+  snowing         -3°C    9 km/h (g32)\nFri 10:00       6     15 cm   snow
+ ing         -3°C    8 km/h (g32)\nFri 11:00       6     14 cm   snowing  
+        -2°C    8 km/h (g31)\nFri 12:00       6     13 cm   snowing       
+   -2°C    7 km/h (g30)\nFri 13:00       6     13 cm   snowing         -2
+ °C    6 km/h (g25)\n\nWeather at 1780 m. Snow depth and new snow are the 
+ weather model's numbers\, not the resort's own snow report.\nNotes: Gentle
+  forest runs off one 1\,926 m summit: easy\, and not high.\nGenerated 2026
+ -12-25 06:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.gith
+ ub.io/surf-calendar-plugin/#spot=pamporovo
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=pamporovo
+LOCATION:Pamporovo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Pamporovo 6/10 · 15 cm new snow · snowing · -3°C
+TRIGGER;VALUE=DATE-TIME:20261225T040000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

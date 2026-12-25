@@ -7,4 +7,28 @@ X-WR-CALNAME:Ski: Mechi Chal (6/10 and up)
 X-WR-TIMEZONE:Europe/Sofia
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from6-0ca37b38b2f7fe3a@surf-windows
+DTSTAMP:20261225T060000Z
+DTSTART:20261225T070000Z
+DTEND:20261225T090000Z
+SUMMARY:🤏 Mechi Chal 6/10 · 14 cm new snow · snowing · -2°C
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: high.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nFri 09:00       6     14 cm  
+  snowing         -2°C    7 km/h (g28)\nFri 10:00       6     14 cm   snow
+ ing         -2°C    7 km/h (g28)\n\nWeather at 1630 m. Snow depth and new
+  snow are the weather model's numbers\, not the resort's own snow report.\
+ nNotes: One long chairlift above Chepelare\, on the Pamporovo lift pass\; 
+ the bottom half is low.\nGenerated 2026-12-25 06:00 UTC from Open-Meteo.\n
+ \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=me
+ chi-chal
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mechi-chal
+LOCATION:Mechi Chal
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Mechi Chal 6/10 · 14 cm new snow · snowing · -2°C
+TRIGGER;VALUE=DATE-TIME:20261225T040000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

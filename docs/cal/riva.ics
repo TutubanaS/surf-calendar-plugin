@@ -7,4 +7,25 @@ X-WR-CALNAME:Surf: Riva
 X-WR-TIMEZONE:Europe/Istanbul
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:8c7a2d771e5f8376@surf-windows
+DTSTAMP:20261225T060000Z
+DTSTART:20261228T110000Z
+DTEND:20261228T130000Z
+SUMMARY:🤏 Riva 5/10 · 1.8m 6s NNW · 11kn NNW
+DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: low. 3 wave models say
+  1.7 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 14:00       5   1.8m  6.2s NNW   1.6m          11kn (g14) NNW onshor
+ e\nMon 15:00       5   1.8m  6.4s   N   1.6m           9kn (g14) NNW onsho
+ re\n\nGenerated 2026-12-25 06:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ tps://tutubanas.github.io/surf-calendar-plugin/#spot=riva
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=riva
+LOCATION:Riva
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Riva 5/10 · 1.8m 6s NNW · 11kn NNW
+TRIGGER;VALUE=DATE-TIME:20261228T030000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

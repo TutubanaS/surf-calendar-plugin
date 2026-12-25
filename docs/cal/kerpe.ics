@@ -7,4 +7,25 @@ X-WR-CALNAME:Surf: Kerpe
 X-WR-TIMEZONE:Europe/Istanbul
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:5447b2e1d07eee94@surf-windows
+DTSTAMP:20261225T060000Z
+DTSTART:20261228T130000Z
+DTEND:20261228T150000Z
+SUMMARY:🤏 Kerpe 5/10 · 1.8m 6s NNW · 11kn NW
+DESCRIPTION:Best 5/10 at 16:00. Forecast confidence: low. 3 wave models say
+  1.6 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 16:00       5   1.8m  6.2s NNW   1.6m          11kn (g13)  NW onshor
+ e\nMon 17:00       5   1.7m  6.2s NNW   1.5m          10kn (g12)  NW onsho
+ re\n\nGenerated 2026-12-25 06:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ tps://tutubanas.github.io/surf-calendar-plugin/#spot=kerpe
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kerpe
+LOCATION:Kerpe
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Kerpe 5/10 · 1.8m 6s NNW · 11kn NW
+TRIGGER;VALUE=DATE-TIME:20261228T030000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR
