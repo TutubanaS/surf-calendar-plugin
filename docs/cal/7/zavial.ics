@@ -9,17 +9,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-d3e67c72b2cb6697@surf-windows
-DTSTAMP:20261225T060000Z
+DTSTAMP:20261225T090000Z
 DTSTART:20261226T110000Z
 DTEND:20261226T150000Z
 SUMMARY:🔥 Zavial 8.5/10 · 1.4m 13s W · 7kn N
 DESCRIPTION:Best 8.5/10 at 12:00. Forecast confidence: high. 5 wave models 
  say 1.3 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSat 11:00     7.3   1.4m 12.6s   W   0.8m           7kn (g6) NNE offs
+ ind\nSat 11:00     7.3   1.4m 12.7s   W   0.9m           7kn (g6)   N offs
  hore\nSat 12:00     8.5   1.4m 12.6s   W   0.8m           7kn (g6)   N off
  shore\nSat 13:00     8.5   1.4m 12.4s   W   0.8m           9kn (g8)   N of
- fshore\nSat 14:00     7.4   1.4m 12.4s   W   0.8m          10kn (g11) NNW 
- offshore\n\nGenerated 2026-12-25 06:00 UTC from Open-Meteo.\n\nFull foreca
+ fshore\nSat 14:00     7.4   1.4m 12.4s   W   0.8m          10kn (g11)   N 
+ offshore\n\nGenerated 2026-12-25 09:00 UTC from Open-Meteo.\n\nFull foreca
  st: https://tutubanas.github.io/surf-calendar-plugin/#spot=zavial
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zavial
 LOCATION:Zavial
@@ -32,37 +32,37 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-891089310c800350@surf-windows
-DTSTAMP:20261225T060000Z
+DTSTAMP:20261225T090000Z
 DTSTART:20261227T130000Z
 DTEND:20261227T150000Z
-SUMMARY:🔥 Zavial 8/10 · 2.3m 14s WNW · 17kn NNW
+SUMMARY:🔥 Zavial 8/10 · 2.1m 14s WNW · 17kn NNW
 DESCRIPTION:Best 8/10 at 13:00. Forecast confidence: medium. 5 wave models 
  say 1.6 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSun 13:00       8   2.3m 13.5s WNW   0.9m          17kn (g19) NNW off
- shore\nSun 14:00       8   2.3m 15.6s WNW   0.8m          17kn (g22) NNW o
- ffshore\n\nGenerated 2026-12-25 06:00 UTC from Open-Meteo.\n\nFull forecas
+ ind\nSun 13:00       8   2.1m 14.3s WNW   0.9m          17kn (g19) NNW off
+ shore\nSun 14:00       8   2.2m 14.3s WNW   0.9m          17kn (g22) NNW o
+ ffshore\n\nGenerated 2026-12-25 09:00 UTC from Open-Meteo.\n\nFull forecas
  t: https://tutubanas.github.io/surf-calendar-plugin/#spot=zavial
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zavial
 LOCATION:Zavial
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Zavial 8/10 · 2.3m 14s WNW · 17kn NNW
+DESCRIPTION:🔥 Zavial 8/10 · 2.1m 14s WNW · 17kn NNW
 TRIGGER;VALUE=DATE-TIME:20261227T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-1e96b7e89ad8386e@surf-windows
-DTSTAMP:20261225T060000Z
+DTSTAMP:20261225T090000Z
 DTSTART:20261228T080000Z
 DTEND:20261228T100000Z
 SUMMARY:🔥 Zavial 8/10 · 2.3m 14s NW · 6kn NE
-DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 4 wave models say
-  2.3 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 08:00       8   2.3m 14.3s  NW   1.0m           6kn (g8)  NE offshor
- e\nMon 09:00     7.2   2.3m 14.2s  NW   1.0m           6kn (g8)  NE offsho
- re\n\nGenerated 2026-12-25 06:00 UTC from Open-Meteo.\n\nFull forecast: ht
- tps://tutubanas.github.io/surf-calendar-plugin/#spot=zavial
+DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: medium. 4 wave models 
+ say 2.3 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 08:00       8   2.3m 14.2s  NW   1.0m           6kn (g8)  NE offs
+ hore\nMon 09:00     7.2   2.3m 14.2s  NW   1.0m           6kn (g8)  NE off
+ shore\n\nGenerated 2026-12-25 09:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://tutubanas.github.io/surf-calendar-plugin/#spot=zavial
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zavial
 LOCATION:Zavial
 TRANSP:TRANSPARENT
@@ -73,47 +73,66 @@ TRIGGER;VALUE=DATE-TIME:20261228T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:from7-c5719f3faa01ca28@surf-windows
+DTSTAMP:20261225T090000Z
+DTSTART:20261228T140000Z
+DTEND:20261228T160000Z
+SUMMARY:👍 Zavial 7/10 · 2.1m 14s NW · 7kn E
+DESCRIPTION:Best 7/10 at 14:00. Forecast confidence: low. 4 wave models say
+  2.1 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 14:00       7   2.1m 13.7s  NW   0.9m           7kn (g11)   E cross\
+ nMon 15:00       7   2.1m 13.5s  NW   0.9m           6kn (g10) ENE cross\n
+ \nGenerated 2026-12-25 09:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //tutubanas.github.io/surf-calendar-plugin/#spot=zavial
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zavial
+LOCATION:Zavial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Zavial 7/10 · 2.1m 14s NW · 7kn E
+TRIGGER;VALUE=DATE-TIME:20261228T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from7-3355ef4d484a36c7@surf-windows
-DTSTAMP:20261225T060000Z
+DTSTAMP:20261225T090000Z
 DTSTART:20261231T100000Z
 DTEND:20261231T130000Z
-SUMMARY:🔥 Zavial 8/10 · 2.9m 14s NW · 10kn N
+SUMMARY:🔥 Zavial 8/10 · 2.8m 15s NNW · 12kn N
 DESCRIPTION:Best 8/10 at 10:00. Forecast confidence: low. 4 wave models say
-  2.8 to 3.5 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 10:00       8   2.9m 14.4s  NW   1.1m          10kn (g16)   N offsho
- re\nThu 11:00       8   3.0m 14.4s  NW   1.2m          11kn (g16)   N offs
- hore\nThu 12:00       7   3.0m 14.6s  NW   1.2m          12kn (g16)   N of
- fshore\n\nGenerated 2026-12-25 06:00 UTC from Open-Meteo.\n\nFull forecast
+  2.6 to 3.3 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nThu 10:00       8   2.8m 14.6s NNW   0.8m          12kn (g15)   N offsho
+ re\nThu 11:00       8   2.8m 15.0s NNW   0.9m          12kn (g16)   N offs
+ hore\nThu 12:00       7   2.9m 15.0s NNW   0.9m          12kn (g17)   N of
+ fshore\n\nGenerated 2026-12-25 09:00 UTC from Open-Meteo.\n\nFull forecast
  : https://tutubanas.github.io/surf-calendar-plugin/#spot=zavial
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zavial
 LOCATION:Zavial
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Zavial 8/10 · 2.9m 14s NW · 10kn N
+DESCRIPTION:🔥 Zavial 8/10 · 2.8m 15s NNW · 12kn N
 TRIGGER;VALUE=DATE-TIME:20261231T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from7-4361471b01dab3ae@surf-windows
-DTSTAMP:20261225T060000Z
-DTSTART:20261231T140000Z
+UID:from7-8834e21a21ea1103@surf-windows
+DTSTAMP:20261225T090000Z
+DTSTART:20261231T160000Z
 DTEND:20261231T180000Z
-SUMMARY:🔥 Zavial 9/10 · 3.2m 15s NW · 13kn N
-DESCRIPTION:Best 9/10 at 17:00. Forecast confidence: low. 4 wave models say
-  2.8 to 3.5 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 14:00     7.2   3.1m 14.6s  NW   1.2m          15kn (g20)   N offsho
- re\nThu 15:00     7.5   3.1m 14.6s  NW   1.2m          16kn (g19)   N offs
- hore\nThu 16:00     8.2   3.1m 14.6s  NW   1.2m          15kn (g19)   N of
- fshore\nThu 17:00       9   3.2m 14.6s  NW   1.3m          13kn (g19)   N 
- offshore\n\nGenerated 2026-12-25 06:00 UTC from Open-Meteo.\n\nFull foreca
- st: https://tutubanas.github.io/surf-calendar-plugin/#spot=zavial
+SUMMARY:🔥 Zavial 8/10 · 2.9m 14s NNW · 12kn N
+DESCRIPTION:Best 8/10 at 17:00. Forecast confidence: low. 4 wave models say
+  2.7 to 3.5 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nThu 16:00     7.2   2.9m 13.6s NNW   0.9m          12kn (g18)   N offsho
+ re\nThu 17:00       8   2.9m 13.6s NNW   0.9m          12kn (g18)   N offs
+ hore\n\nGenerated 2026-12-25 09:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://tutubanas.github.io/surf-calendar-plugin/#spot=zavial
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zavial
 LOCATION:Zavial
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Zavial 9/10 · 3.2m 15s NW · 13kn N
+DESCRIPTION:🔥 Zavial 8/10 · 2.9m 14s NNW · 12kn N
 TRIGGER;VALUE=DATE-TIME:20261231T060000Z
 END:VALARM
 END:VEVENT

@@ -7,4 +7,26 @@ X-WR-CALNAME:Surf: Alanya (Kleopatra) (8/10 and up)
 X-WR-TIMEZONE:Europe/Istanbul
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-fedf28e2a339fc95@surf-windows
+DTSTAMP:20261225T090000Z
+DTSTART:20261228T050000Z
+DTEND:20261228T080000Z
+SUMMARY:🔥 Alanya (Kleopatra) 9/10 · 1.8m 8s SSW · 6kn NNW
+DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
+  1.2 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 08:00       9   1.8m  8.2s SSW   1.6m           6kn (g9) NNW cross\n
+ Mon 09:00       9   1.8m  8.2s SSW   1.5m           6kn (g9)  NW cross\nMo
+ n 10:00       9   1.7m  8.0s SSW   1.5m           6kn (g9)  NW cross\n\nGe
+ nerated 2026-12-25 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tu
+ tubanas.github.io/surf-calendar-plugin/#spot=alanya
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=alanya
+LOCATION:Alanya (Kleopatra)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Alanya (Kleopatra) 9/10 · 1.8m 8s SSW · 6kn NNW
+TRIGGER;VALUE=DATE-TIME:20261228T030000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR
