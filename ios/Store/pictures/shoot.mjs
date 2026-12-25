@@ -1,4 +1,4 @@
-// Takes the store pictures out of index.html, in a Chrome of its own: node ios/Store/pictures/shoot.mjs [en nl]
+// Takes the store pictures out of index.html, in a Chrome of its own: node ios/Store/pictures/shoot.mjs [en nl]   (English alone unless asked)
 // They go to ../screenshots/<language>/, 1320 x 2868, as the App Store wants them for a 6.9-inch iPhone.
 import {spawn} from 'node:child_process';
 import {createServer} from 'node:http';
@@ -6,7 +6,7 @@ import {mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync} from 'node:
 import {dirname, join, extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {tmpdir} from 'node:os';
-const here = dirname(fileURLToPath(import.meta.url)), root = join(here, '../../..'), W = 1320, H = 2868, langs = process.argv.slice(2).length ? process.argv.slice(2) : ['en', 'nl'];
+const here = dirname(fileURLToPath(import.meta.url)), root = join(here, '../../..'), W = 1320, H = 2868, langs = process.argv.slice(2).length ? process.argv.slice(2) : ['en'];
 const NAMES = ['trip', 'swell', 'score', 'cameras', 'sun-and-snow', 'mountain', 'gear', 'calendar', 'widget'];
 const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2'};
 const server = createServer((q, r) => { try { const f = join(root, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(root)) throw 0; const b = readFileSync(f); r.writeHead(200, {'content-type': TYPES[extname(f)] || 'application/octet-stream'}); r.end(b); } catch { r.writeHead(404); r.end(); } });
