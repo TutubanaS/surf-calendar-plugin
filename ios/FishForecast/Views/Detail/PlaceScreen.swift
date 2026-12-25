@@ -10,7 +10,8 @@ struct PlaceScreen: View {
         let ref = link.ref, palette = Palette.of(ref.world)
         Group {
             if let place = store.place(ref), let data = store.dataset(ref.world), !place.days.isEmpty {
-                PlaceDetail(place: place, data: data, about: store.about[place.id], now: store.now, day: link.day)
+                PlaceDetail(place: place, data: data, about: store.about[place.id], now: store.now, day: link.day,
+                            scene: store.hasScene(place.id))
             } else {
                 ContentUnavailableView(tr("Not in the forecast"), systemImage: "questionmark.circle",
                                        description: Text(ref.world == .ski ? tr("This resort is no longer part of the forecast.") : tr("This spot is no longer part of the forecast.")))
@@ -82,6 +83,13 @@ private struct PlaceDetail: View {
     /// The photograph, the months and the rest of what is known about the place itself. As it was when the place
     /// opened: a banner that came in later would push the page down under the reader.
     @State private var about: AboutEntry?
+    /// The scene of its own on the day card, where the place had one when it opened and its drawing can be had:
+    /// the card keeps its room from the first frame.
+    @State private var scene: AboutScene?
+    /// The drawing of that scene, once it is read, and whether the place has slid in and stands still: the web
+    /// view that shows it is made then.
+    @State private var drawing: String?
+    @State private var arrived = false
     /// How far the page is over its photograph; nil at a place without one.
     @State private var pose: BannerPose?
     /// The facts about the place, for its card or its banner.
@@ -89,7 +97,7 @@ private struct PlaceDetail: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// `day` is the day a list row was about, when the list was ranked for today or the weekend.
-    init(place: Place, data: Dataset, about: AboutEntry?, now: Date, day: Int? = nil) {
+    init(place: Place, data: Dataset, about: AboutEntry?, now: Date, day: Int? = nil, scene: Bool = true) {
         self.place = place
         self.data = data
         let first = day.flatMap { place.day($0) } ?? place.currentDay(now: now) ?? place.days[0]
@@ -99,6 +107,7 @@ private struct PlaceDetail: View {
         _marker = State(initialValue: DayMarker(place.days.firstIndex(of: first) ?? 0))
         _fit = State(initialValue: ChartFit(day: place.days.firstIndex(of: first) ?? 0))
         _about = State(initialValue: about)
+        _scene = State(initialValue: scene ? about?.scene : nil)
         _pose = State(initialValue: about?.photo == nil ? nil : BannerPose())
         _mapLook = AppStorage(wrappedValue: .map, MapLook.key(place.world))
         Trace.log("place init \(place.id)")       // with the first `frame scene` after it: how long a place takes to open
@@ -122,6 +131,7 @@ private struct PlaceDetail: View {
         let index = place.days.firstIndex(of: day) ?? 0
         let says = store.daySays(place)
         let say = says.indices.contains(index) ? says[index] : store.daySay(place, day: day)
+        let sceneDrawing: String? = arrived ? drawing : nil
         ScrollViewReader { proxy in
             ScrollView {
                 // Everything above the forecast keeps one height whatever the day says, so the table and the
@@ -129,7 +139,8 @@ private struct PlaceDetail: View {
                 // and any other day, and it waits with that until it is in view.
                 VStack(alignment: .leading, spacing: 26) {
                     SceneCard(say: say, room: says, track: track, marker: marker,
-                              scores: place.days.map { place.hours[place.bestHour(of: $0)].score }, minScore: data.minScore) {
+                              scores: place.days.map { place.hours[place.bestHour(of: $0)].score }, minScore: data.minScore,
+                              scene: scene, drawing: sceneDrawing) {
                         // the sum behind the best hour of the day on the card; where there is none to tell, the card about scores
                         let shown = place.days.indices.contains(marker.index) ? place.days[marker.index] : day
                         let best = place.bestHour(of: shown)
@@ -328,9 +339,22 @@ private struct PlaceDetail: View {
         .onDisappear { track.stop() }
         .task { if about?.hasFacts == true { words.came(await store.facts(place)) } }
         .task {
+            guard scene != nil else { return }
+            if let read = await store.scene(place) {
+                drawing = read
+            } else if !Task.isCancelled {       // no drawing after all: the plain card
+                withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.35)) { scene = nil }
+            }
+        }
+        .task {
             try? await Task.sleep(for: .milliseconds(80))      // the first frame is out and the slide has begun
             settled = true
-            try? await Task.sleep(for: .milliseconds(900))     // the place has slid in and stands still
+            try? await Task.sleep(for: .milliseconds(520))     // the slide is over: the scene's web view is made,
+            while pin.moving, !Task.isCancelled {              // between two strokes: the first one of a start takes a moment
+                try? await Task.sleep(for: .milliseconds(120))
+            }
+            arrived = true
+            try? await Task.sleep(for: .milliseconds(380))     // the place stands still
             pose?.wanted = true
             pin.arrived = true
             pin.rehearse()

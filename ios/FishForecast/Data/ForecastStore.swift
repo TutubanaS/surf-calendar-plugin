@@ -234,8 +234,15 @@ final class ForecastStore {
     /// have one changes with the repository.
     private static func asAsked(_ about: [String: AboutEntry]) -> [String: AboutEntry] {
         #if DEBUG || TRACE
-        if UserDefaults.standard.string(forKey: "photos") == "none" {
-            return about.mapValues { entry in var entry = entry; entry.photo = nil; return entry }
+        let photos = UserDefaults.standard.string(forKey: "photos") != "none"
+        let scenes = UserDefaults.standard.string(forKey: "scenes") != "none"       // `-scenes none`: the plain day card everywhere
+        if !photos || !scenes {
+            return about.mapValues { entry in
+                var entry = entry
+                if !photos { entry.photo = nil }
+                if !scenes { entry.scene = nil }
+                return entry
+            }
         }
         #endif
         return about
@@ -243,6 +250,24 @@ final class ForecastStore {
 
     /// The facts about a place, from its own file.
     func facts(_ place: Place) async -> AboutFacts? { await service.facts(place.id) }
+
+    /// The scene of its own on a place's day card: the drawing, for the web view that shows it. Nothing where
+    /// the file could not be had; such a place opens with the plain card until the app is started again.
+    func scene(_ place: Place) async -> String? {
+        if let known = scenes[place.id] { return known }
+        guard !withoutScene.contains(place.id) else { return nil }
+        let drawing = await service.scene(place.id)
+        if let drawing { scenes[place.id] = drawing } else { withoutScene.insert(place.id) }
+        return drawing
+    }
+
+    /// Whether a place's day card keeps room for a scene of its own: the index names one, and nothing says it
+    /// cannot be had.
+    func hasScene(_ id: String) -> Bool { about[id]?.scene != nil && !withoutScene.contains(id) }
+
+    /// The drawings that were read since the app started, and the places whose drawing did not come.
+    @ObservationIgnored private var scenes: [String: String] = [:]
+    @ObservationIgnored private var withoutScene: Set<String> = []
 
     // MARK: the reader's own lists
 

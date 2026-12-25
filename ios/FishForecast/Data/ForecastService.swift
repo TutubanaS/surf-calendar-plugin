@@ -47,11 +47,13 @@ actor ForecastService {
     enum Failure: Error, LocalizedError {
         case http(Int)
         case notAPicture
+        case notADrawing
 
         var errorDescription: String? {
             switch self {
             case .http(let code): "GitHub answered with an error (\(code))."
             case .notAPicture: "The photograph could not be read."
+            case .notADrawing: "The drawing could not be read."
             }
         }
     }
@@ -144,6 +146,13 @@ actor ForecastService {
         await kept("about/\(id).json", in: folder) { _ = try JSONDecoder().decode(AboutFacts.self, from: $0) }
             .flatMap { try? Data(contentsOf: $0) }
             .flatMap { try? JSONDecoder().decode(AboutFacts.self, from: $0) }
+    }
+
+    /// The scene of its own a place has on its day card (`docs/scenes/<id>.svg`), as text.
+    func scene(_ id: String) async -> String? {
+        await kept("scenes/\(id).svg", in: folder) { guard SceneFile.reads($0) else { throw Failure.notADrawing } }
+            .flatMap { try? Data(contentsOf: $0) }
+            .flatMap { SceneFile.reads($0) ? String(decoding: $0, as: UTF8.self) : nil }
     }
 
     /// Where the copy of a place's photograph (`docs/about/<id>.webp`) lies.

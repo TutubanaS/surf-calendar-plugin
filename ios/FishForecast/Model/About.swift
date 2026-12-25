@@ -15,13 +15,16 @@ struct AboutEntry: Decodable, Sendable, Equatable {
     var year: AboutYear?
     /// Whether the place has a file of facts: the index then has its busy months or the page's line about it.
     var hasFacts = false
+    /// A drawing of its own that stands behind the waves of the day card, at the few places that have one.
+    var scene: AboutScene?
 
-    private enum Key: String, CodingKey { case photo, busy, year, hook }
+    private enum Key: String, CodingKey { case photo, busy, year, hook, scene }
 
-    init(photo: AboutPhoto? = nil, busy: [Int] = [], year: AboutYear? = nil) {
+    init(photo: AboutPhoto? = nil, busy: [Int] = [], year: AboutYear? = nil, scene: AboutScene? = nil) {
         self.photo = photo
         self.busy = busy
         self.year = year
+        self.scene = scene
         hasFacts = !busy.isEmpty
     }
 
@@ -30,6 +33,7 @@ struct AboutEntry: Decodable, Sendable, Equatable {
         photo = try? box.decode(AboutPhoto.self, forKey: .photo)
         busy = Months.known((try? box.decode([Int].self, forKey: .busy)) ?? [])
         year = try? box.decode(AboutYear.self, forKey: .year)
+        scene = try? box.decode(AboutScene.self, forKey: .scene)
         hasFacts = !busy.isEmpty || box.contains(.hook)
     }
 
@@ -77,6 +81,61 @@ struct AboutPhoto: Decodable, Sendable, Equatable {
         licence = words(.lic)
         licenceURL = words(.licurl).flatMap(URL.init(string:))
         source = words(.src).flatMap(URL.init(string:))
+    }
+}
+
+/// A scene of its own on the day card (`docs/scenes/<id>.svg`, see `notes/about.md`): the pier behind the waves
+/// at Scheveningen, the eagle over its rock at Kartalkaya. The index says how the drawing lies in the card; the
+/// sums are the page's `layEgg`.
+struct AboutScene: Decodable, Sendable, Equatable {
+    /// The edge of a card wider than the drawing that it keeps to.
+    enum Edge: String, Sendable { case left, right, center }
+
+    /// The size of the drawing in its own units.
+    let width: Double
+    let height: Double
+    /// The height in the drawing that lies on the water line of the card's back wave, or on the top of the
+    /// near range on a mountain: what is under it is hidden by what the card draws in front.
+    let line: Double
+    let edge: Edge
+    /// The points the card grows for it, at the drawing's own size.
+    let room: Double
+
+    private enum Key: String, CodingKey { case w, h, line, at, room }
+
+    init(width: Double, height: Double, line: Double, edge: Edge = .right, room: Double = 0) {
+        self.width = width
+        self.height = height
+        self.line = line
+        self.edge = edge
+        self.room = room
+    }
+
+    /// A scene without a size or a line cannot be laid out and does not read; the rest has its usual answer.
+    init(from decoder: Decoder) throws {
+        let box = try decoder.container(keyedBy: Key.self)
+        width = try box.decode(Double.self, forKey: .w)
+        height = try box.decode(Double.self, forKey: .h)
+        line = try box.decode(Double.self, forKey: .line)
+        guard width > 0, height > 0, width.isFinite, height.isFinite, (0...height).contains(line) else {
+            throw DecodingError.dataCorruptedError(forKey: .w, in: box, debugDescription: "a scene without a size")
+        }
+        edge = (try? box.decode(String.self, forKey: .at)).flatMap(Edge.init(rawValue:)) ?? .right
+        room = min(max((try? box.decode(Double.self, forKey: .room)) ?? 0, 0), 200)
+    }
+
+    /// How large the drawing is on a card of a width: its own size on 390 points, a little smaller or larger
+    /// with the card, never under 0.7 or over 1.2.
+    func scale(on card: Double) -> Double { max(0.7, min(1.2, card / width)) }
+
+    /// The points a card of that width is taller for it.
+    func room(on card: Double) -> Double { (room * scale(on: card)).rounded() }
+
+    /// Where the drawing lies on a card: its size, and how far its foot is over the card's (under it, where that
+    /// is less than nothing), when `line` in the card is that far over the foot.
+    func box(on card: Double, line over: Double) -> (width: Double, height: Double, lift: Double) {
+        let k = scale(on: card)
+        return (width * k, height * k, over - (height - line) * k)
     }
 }
 

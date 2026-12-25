@@ -211,4 +211,58 @@ struct AboutTests {
         pose.toggle()
         #expect(!pose.open && pose.extra == 0 && pose.name == 1 && !pose.onDark && !pose.soft && pose.shade == 0)
     }
+
+    // MARK: a scene of its own on the day card
+
+    /// The index names a scene for a few places; a file from before them, and one whose scene is of a kind this
+    /// app does not know, read as places without one and keep the rest.
+    @Test func aSceneOfItsOwnReads() throws {
+        let all = try read("""
+        window.ABOUT={"pier":{"busy":[7,8],"scene":{"w":390,"h":190,"line":139,"at":"right","room":56}},
+        "crag":{"scene":{"w":390,"h":190,"line":166,"at":"left","room":56,"later":true}},
+        "bare":{"scene":{"w":300,"h":100,"line":80}},
+        "old":{"busy":[7,8],"hook":"A pier."},
+        "odd":{"busy":[1],"scene":"later"},
+        "sizeless":{"busy":[1],"scene":{"w":0,"h":190,"line":139,"at":"right","room":56}},
+        "lineless":{"hook":"x","scene":{"w":390,"h":190,"at":"right","room":56}},
+        "wild":{"scene":{"w":390,"h":190,"line":139,"at":"above","room":-4}}};
+        """)
+        #expect(all["pier"]?.scene == AboutScene(width: 390, height: 190, line: 139, edge: .right, room: 56))
+        #expect(all["pier"]?.busy == [7, 8])
+        #expect(all["crag"]?.scene == AboutScene(width: 390, height: 190, line: 166, edge: .left, room: 56))
+        #expect(all["bare"]?.scene == AboutScene(width: 300, height: 100, line: 80, edge: .right, room: 0))
+        #expect(all["old"] != nil && all["old"]?.scene == nil && all["old"]?.hasFacts == true)
+        #expect(all["odd"]?.scene == nil && all["odd"]?.busy == [1])
+        #expect(all["sizeless"]?.scene == nil && all["sizeless"]?.busy == [1])
+        #expect(all["lineless"]?.scene == nil && all["lineless"]?.hasFacts == true)
+        #expect(all["wild"]?.scene == AboutScene(width: 390, height: 190, line: 139, edge: .right, room: 0))
+        #expect(try read()["pier"]?.scene == nil)         // the index as it was before there were scenes
+    }
+
+    /// The sums of the page's `layEgg`: on its 350-pixel card the drawing is 350 by 170.5 and the card 50 taller.
+    @Test func aSceneLiesInTheCardAsOnThePage() {
+        let scene = AboutScene(width: 390, height: 190, line: 139, edge: .right, room: 56)
+        let page = scene.box(on: 350, line: 26.3)
+        #expect(abs(page.width - 350) < 0.05 && abs(page.height - 170.5) < 0.05)
+        #expect(abs(page.lift - (26.3 - 51 * 350 / 390)) < 0.001)
+        #expect(scene.room(on: 350) == 50 && scene.room(on: 390) == 56 && scene.room(on: 370) == 53)
+        // never under seven tenths of its size or over twelve
+        #expect(scene.scale(on: 200) == 0.7 && scene.scale(on: 1_200) == 1.2 && scene.room(on: 1_200) == 67)
+        // its line lies on the card's: the foot of the drawing is as far under it as the drawing has below its line
+        let phone = scene.box(on: 370, line: 40.6)
+        #expect(abs(phone.lift + (190 - 139) * phone.height / 190 - 40.6) < 0.001)
+    }
+
+    /// Only a drawing is taken for one, and the page it is shown in lets nothing in or out.
+    @Test func aSceneFileIsADrawing() {
+        let drawing = #"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 190"><style>.e-a{animation:e-a 1s infinite}@media (prefers-reduced-motion:reduce){.e-a{animation:none}}</style><rect class="e-a"/></svg>"#
+        #expect(SceneFile.reads(Data(drawing.utf8)) && SceneFile.reads(Data(("\n " + drawing + "\n").utf8)))
+        #expect(!SceneFile.reads(Data("<!doctype html><html><body>404</body></html>".utf8)))
+        #expect(!SceneFile.reads(Data("<html><svg></svg></html>".utf8)) && !SceneFile.reads(Data()) && !SceneFile.reads(Data("<svg>".utf8)))
+        #expect(!SceneFile.reads(Data((drawing + String(repeating: " ", count: 600_000)).utf8)))
+        let page = SceneFile.page(drawing, still: false)
+        #expect(page.contains(drawing) && page.contains("default-src 'none'") && !page.contains("<script"))
+        let still = SceneFile.page(drawing, still: true)
+        #expect(still.contains("@media all{.e-a{animation:none}}") && !still.contains("prefers-reduced-motion"))
+    }
 }

@@ -17,10 +17,20 @@ struct SceneCard: View {
     /// The best score of every day, in the order of `room`, and the score the calendar starts from.
     var scores: [Double] = []
     var minScore = 5.0
+    /// A scene of its own behind the waves, at the few places that have one (`AboutScene`): the card is taller
+    /// by its room on every day, from the first frame on, whether the drawing has come yet or not.
+    var scene: AboutScene?
+    /// The drawing itself, once it has been read and the place stands still.
+    var drawing: String?
     /// A tap on the score: how it came about.
     var explain: (() -> Void)?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var phase
     @State private var onScreen = true
+    /// Whether the scene of its own has been drawn by its web view: it fades in then.
+    @State private var sceneShown = false
+    /// Whether any of the card is in view: the scene of its own plays then, and costs nothing otherwise.
+    @State private var inSight = true
     @State private var tween = SceneTween()
     /// Whether the scene is still easing into the day just picked.
     @State private var easing = true
@@ -44,25 +54,29 @@ struct SceneCard: View {
     var body: some View {
         let say = marker.flatMap { room.indices.contains($0.index) ? room[$0.index] : nil } ?? self.say
         let look = SceneLook(say.scene)
-        ZStack(alignment: .topLeading) {
-            ForEach(room.indices, id: \.self) { index in
-                DayWords(say: room[index])
-                    .padding(.bottom, under(room[index]))       // each day asks for its words and its own sea under them
-                    .hidden()
-                    .accessibilityHidden(true)
+        VStack(spacing: 0) {
+            ZStack(alignment: .topLeading) {
+                ForEach(room.indices, id: \.self) { index in
+                    DayWords(say: room[index])
+                        .padding(.bottom, under(room[index]))       // each day asks for its words and its own sea under them
+                        .hidden()
+                        .accessibilityHidden(true)
+                }
+                if let track, slides {
+                    SlidingWords(says: room, scores: scores, look: look, track: track)
+                } else {
+                    DayWords(say: say)
+                        .padding(.bottom, room.isEmpty ? under(say) : 0)
+                        .contentTransition(.opacity)
+                        .animation(.easeInOut(duration: 0.28), value: say.head)
+                }
             }
-            if let track, slides {
-                SlidingWords(says: room, scores: scores, look: look, track: track)
-            } else {
-                DayWords(say: say)
-                    .padding(.bottom, room.isEmpty ? under(say) : 0)
-                    .contentTransition(.opacity)
-                    .animation(.easeInOut(duration: 0.28), value: say.head)
-            }
+            .foregroundStyle(look.ink)
+            .padding(.horizontal, 20)
+            .padding(.top, SceneCard.wordsTop)      // the words start under the score, the sun and the clouds
+            // the room of a scene of its own, between the words and the sea: a property of the place, not of the day
+            if let scene { SceneRoom(scene: scene) {} }
         }
-        .foregroundStyle(look.ink)
-        .padding(.horizontal, 20)
-        .padding(.top, SceneCard.wordsTop)      // the words start under the score, the sun and the clouds
         .overlay(alignment: .topLeading) {
             // The day's best score, where the eye starts. Its colour is chosen for the card's own sky, which is
             // pale in both appearances: the card's dark ink, and the colour of the best when it is among the
@@ -81,18 +95,21 @@ struct SceneCard: View {
             ZStack(alignment: .topTrailing) {
                 SkyBackdrop(look: look)
                 Heavens(look: look)
-                // a mountain without snow, rain or mist does not move once it has eased into the day: no need
-                // to draw the same picture thirty times a second
-                TimelineView(.animation(minimumInterval: 1.0 / 60, paused: reduceMotion || !onScreen || (look.isStill && !easing))) { timeline in
-                    let time = timeline.date.timeIntervalSinceReferenceDate
-                    Canvas { context, size in
-                        let now = tween.value(at: time)
-                        if look.isSki {
-                            SceneDrawing.mountains(&context, size, now, time: time)
-                        } else {
-                            SceneDrawing.sea(&context, size, now, time: time)
+                if let scene {
+                    // The card's own drawing in two sheets with the place's scene between them: behind it the rain
+                    // over the sea or the far ranges, in front of it the waves or the near range and what falls.
+                    sheet(look, part: .back)
+                    if let drawing {
+                        SceneFrame(scene: scene, isSki: look.isSki) {
+                            PlaceScene(drawing: drawing, still: reduceMotion, playing: inSight && phase == .active) { sceneShown = true }
                         }
+                        .opacity(sceneShown ? 1 : 0)
+                        .animation(reduceMotion ? nil : .easeInOut(duration: 0.5), value: sceneShown)
+                        .allowsHitTesting(false)
                     }
+                    sheet(look, part: .front)
+                } else {
+                    sheet(look, part: .all)
                 }
             }
         }
@@ -104,6 +121,8 @@ struct SceneCard: View {
         .accessibilityElement(children: .contain)       // the card as one thing with its parts inside: tests measure it
         .accessibilityIdentifier("day-card")
         .onScrollVisibilityChange(threshold: 0.05) { onScreen = $0 }
+        // the scene of its own stays until the card's last sliver has gone: it does not freeze like the waves, it leaves
+        .onScrollVisibilityChange(threshold: 0.002) { inSight = $0 }
         .onChange(of: look, initial: true) { _, new in
             tween.aim(at: SceneValues(new), now: Date.timeIntervalSinceReferenceDate, instantly: reduceMotion)
             easing = true
@@ -112,6 +131,57 @@ struct SceneCard: View {
                 try? await Task.sleep(for: .seconds(SceneTween.duration + 0.15))
                 if !Task.isCancelled { easing = false }
             }
+        }
+    }
+}
+
+extension SceneCard {
+    /// The card's drawing, or one sheet of it where a scene of its own lies between two.
+    private func sheet(_ look: SceneLook, part: SceneDrawing.Part) -> some View {
+        // a mountain without snow, rain or mist does not move once it has eased into the day: no need
+        // to draw the same picture thirty times a second. Nor does the sky over a sea without rain.
+        let rests = look.isSki ? look.isStill || (part == .back && look.fog == 0) : part == .back && !look.rain
+        return TimelineView(.animation(minimumInterval: 1.0 / 60, paused: reduceMotion || !onScreen || (rests && !easing))) { timeline in
+            let time = timeline.date.timeIntervalSinceReferenceDate
+            Canvas { context, size in
+                let now = tween.value(at: time)
+                if look.isSki {
+                    SceneDrawing.mountains(&context, size, now, time: time, part: part)
+                } else {
+                    SceneDrawing.sea(&context, size, now, time: time, part: part)
+                }
+            }
+        }
+    }
+}
+
+/// The room a card keeps for a scene of its own: as high as the scene asks for at the card's width.
+private struct SceneRoom: Layout {
+    let scene: AboutScene
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? CGFloat(scene.width)
+        return CGSize(width: width.isFinite ? width : CGFloat(scene.width), height: width.isFinite ? CGFloat(scene.room(on: Double(width))) : 0)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {}
+}
+
+/// Where a scene of its own lies in the card: the page's `layEgg`. Its line is on the water line of the back
+/// wave, or on the top of the near range, at the edge of the card it keeps to.
+private struct SceneFrame<Content: View>: View {
+    let scene: AboutScene
+    let isSki: Bool
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        GeometryReader { card in
+            let box = scene.box(on: Double(card.size.width), line: Double(SceneDrawing.line(isSki: isSki, width: card.size.width)))
+            content
+                .frame(width: CGFloat(box.width), height: CGFloat(box.height))
+                .frame(maxWidth: .infinity, maxHeight: .infinity,
+                       alignment: scene.edge == .left ? .bottomLeading : scene.edge == .center ? .bottom : .bottomTrailing)
+                .offset(y: -CGFloat(box.lift))
         }
     }
 }
@@ -481,6 +551,17 @@ enum SceneDrawing {
     static let mountainBand: CGFloat = 112
     static let mountainRoom: CGFloat = 128
 
+    /// The whole drawing, or one of the two sheets it comes in where a scene of its own lies between them: on
+    /// the sea the rain behind it and the two waves in front; on the mountain the far ranges with their mist
+    /// behind it, the near range, its trees and what falls in front.
+    enum Part { case all, back, front }
+
+    /// How far over the card's foot the line lies on which such a scene stands: the level of the back wave, or
+    /// the top of the near range.
+    static func line(isSki: Bool, width: CGFloat) -> CGFloat {
+        isSki ? 24 * max(width / 1_200, mountainBand / 170) : seaBand * (1 - 62.0 / 120)
+    }
+
     /// A fixed pseudo-random run, the same one the page uses, so the drops and trees sit where they do there.
     private struct Lehmer {
         var seed: Double
@@ -544,8 +625,11 @@ enum SceneDrawing {
 
     // MARK: the sea
 
-    static func sea(_ context: inout GraphicsContext, _ size: CGSize, _ v: SceneValues, time: Double) {
-        rain(&context, size, strength: v.rain, time: time, ink: Color(hex: 0x18343F))     // the drops vanish behind the waves
+    static func sea(_ context: inout GraphicsContext, _ size: CGSize, _ v: SceneValues, time: Double, part: Part = .all) {
+        if part != .front {
+            rain(&context, size, strength: v.rain, time: time, ink: Color(hex: 0x18343F))     // the drops vanish behind the waves
+        }
+        guard part != .back else { return }
 
         let band = seaBand, unit = band / 120, top = size.height - band
         let count = max(2, v.waves * min(1, Double(size.width) / 760))     // counted for a wide panel; a phone card fits half
@@ -636,7 +720,7 @@ enum SceneDrawing {
         return path
     }()
 
-    static func mountains(_ context: inout GraphicsContext, _ size: CGSize, _ v: SceneValues, time: Double) {
+    static func mountains(_ context: inout GraphicsContext, _ size: CGSize, _ v: SceneValues, time: Double, part: Part = .all) {
         // the drawing is 1200 by 170; it fills the bottom of the card, centred, cropped at the sides
         let band = mountainBand
         let scale = max(size.width / 1_200, band / 170)
@@ -654,9 +738,9 @@ enum SceneDrawing {
             dark.fill(shadow.applying(fit), with: .color(Color(hex: 0x1D2943, opacity: 0.2)))
         }
 
-        layer(far, rock: 0x8C9DBE, snowLine: v.capFar, snowColor: 0xF6F8FC, shadow: farShade)
+        if part != .front { layer(far, rock: 0x8C9DBE, snowLine: v.capFar, snowColor: 0xF6F8FC, shadow: farShade) }
 
-        if v.fog > 0.01 {       // two bands of mist that drift across the range, thick in the middle and gone at their edges
+        if part != .front, v.fog > 0.01 {       // two bands of mist that drift across the range, thick in the middle and gone at their edges
             let white = Color(hex: 0xF3F5F9)
             func band(y: Double, height: Double, sway: Double) {
                 let rect = CGRect(x: -300 + sway, y: y - height * 0.45, width: 1_800, height: height * 1.9).applying(fit)
@@ -675,7 +759,8 @@ enum SceneDrawing {
             band(y: 104, height: 40, sway: -90 * sin(time * .pi / 13))
         }
 
-        layer(mid, rock: 0x51628B, snowLine: v.capMid, snowColor: 0xE2E9F5, shadow: midShade)
+        if part != .front { layer(mid, rock: 0x51628B, snowLine: v.capMid, snowColor: 0xE2E9F5, shadow: midShade) }
+        guard part != .back else { return }
         context.fill(near.applying(fit), with: .color(Color(hex: 0x263250)))
         context.fill(trees.applying(fit), with: .color(Color(hex: 0x1A243B)))
 

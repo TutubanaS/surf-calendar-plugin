@@ -7,7 +7,8 @@ Why that is true:
 • No account, no analytics, no advertising or tracking code, no third-party packages.
 • The app and its widget download public files from raw.githubusercontent.com with sessions that keep no cookies.
   The requests carry nothing about the reader. Opening a surf spot or a ski resort also downloads its photograph and a
-  short text about it, and for a surf spot its wave map, in files named after the place; docs/privacy.html says so.
+  short text about it, for a surf spot its wave map and at a few places a small drawing for its day card, in files named
+  after the place; docs/privacy.html says so.
 • Starred places, lists, own gear, logged sessions and settings are kept on the phone (UserDefaults, declared in the
   privacy manifest with reason CA92.1) and are not sent anywhere.
 • Location is asked for only when the reader sorts by distance or picks "The nearest to me", used on the phone to
@@ -22,8 +23,9 @@ Tracking: No.
 AGE RATING
 All content questions: None. No user-generated content, no messaging, no advertising, no purchases, no gambling,
 no contests.
-Unrestricted web access: No. The app is not a browser: its one web view shows the camera player of the place on
-screen, and every link opens in Safari.
+Unrestricted web access: No. The app is not a browser: one web view shows the camera player of the place on
+screen, a second one a small drawing of the app's own on the day card of a few places (no script, no network, no
+touch), and every link opens in Safari.
 Expected rating: the lowest (4+).
 
 EXPORT COMPLIANCE
