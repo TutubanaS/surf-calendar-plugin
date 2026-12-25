@@ -8,31 +8,26 @@ X-WR-TIMEZONE:Europe/Istanbul
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:33400b062da4088c@surf-windows
-DTSTAMP:20261224T190000Z
-DTSTART:20261231T060000Z
-DTEND:20261231T130000Z
-SUMMARY:🤏 Palandöken 5.5/10 · 38 cm of snow · sunny · -8°C
-DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nThu 09:00     5.5      1 cm 
-   sunny           -8°C    4 km/h (g11)\nThu 10:00     5.5      0 cm   sun
- ny           -8°C    4 km/h (g10)\nThu 11:00     5.5      0 cm   sunny   
-         -6°C    4 km/h (g10)\nThu 12:00     5.5      0 cm   sunny        
-    -6°C    3 km/h (g11)\nThu 13:00     5.5      0 cm   sunny           -4
- °C    3 km/h (g11)\nThu 14:00     5.5      0 cm   sunny           -4°C  
-   3 km/h (g11)\nThu 15:00     5.5      0 cm   sunny           -4°C    2 k
- m/h (g11)\n\nWeather at 2850 m. Snow depth and new snow are the weather mo
- del's numbers\, not the resort's own snow report.\nNotes: High and dry: lo
- ng season\, cold powder.\nGenerated 2026-12-24 19:00 UTC from Open-Meteo.\
- n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=p
- alandoken
+UID:8f3715c39035b436@surf-windows
+DTSTAMP:20261225T000000Z
+DTSTART:20261229T060000Z
+DTEND:20261229T080000Z
+SUMMARY:🤏 Palandöken 5/10 · 4 cm new snow · partly sunny · -8°C
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nTue 09:00       5      4 cm   
+ partly sunny    -8°C   10 km/h (g23)\nTue 10:00       5      4 cm   partl
+ y sunny    -7°C   11 km/h (g29)\n\nWeather at 2850 m. Snow depth and new 
+ snow are the weather model's numbers\, not the resort's own snow report.\n
+ Notes: High and dry: long season\, cold powder.\nGenerated 2026-12-25 00:0
+ 0 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-
+ calendar-plugin/#spot=palandoken
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=palandoken
 LOCATION:Palandöken
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Palandöken 5.5/10 · 38 cm of snow · sunny · -8°C
-TRIGGER;VALUE=DATE-TIME:20261231T030000Z
+DESCRIPTION:🤏 Palandöken 5/10 · 4 cm new snow · partly sunny · -8°C
+TRIGGER;VALUE=DATE-TIME:20261229T030000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -9,16 +9,16 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-2933e85eaa70fefd@surf-windows
-DTSTAMP:20261224T190000Z
+DTSTAMP:20261225T000000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T100000Z
-SUMMARY:👍 Sölden 7.2/10 · 51 cm new snow · snowing · -2°C
+SUMMARY:👍 Sölden 7.2/10 · 48 cm new snow · snowing · -2°C
 DESCRIPTION:Best 7.2/10 at 09:00. Forecast confidence: high.\n\nHour (local
- )  score  new snow  sky           temp   wind\nFri 09:00     7.2     51 cm
-    snowing         -2°C   23 km/h (g65)\nFri 10:00     7.2     54 cm   sn
- owing         -2°C   26 km/h (g65)\n\nWeather at 2690 m. Snow depth and n
+ )  score  new snow  sky           temp   wind\nFri 09:00     7.2     48 cm
+    snowing         -2°C   25 km/h (g63)\nFri 10:00     7.2     52 cm   sn
+ owing         -2°C   29 km/h (g69)\n\nWeather at 2690 m. Snow depth and n
  ew snow are the weather model's numbers\, not the resort's own snow report
- .\nNotes: Two glaciers: snow from autumn on.\nGenerated 2026-12-24 19:00 U
+ .\nNotes: Two glaciers: snow from autumn on.\nGenerated 2026-12-25 00:00 U
  TC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cal
  endar-plugin/#spot=soelden
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=soelden
@@ -26,35 +26,61 @@ LOCATION:Sölden
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Sölden 7.2/10 · 51 cm new snow · snowing · -2°C
+DESCRIPTION:👍 Sölden 7.2/10 · 48 cm new snow · snowing · -2°C
 TRIGGER;VALUE=DATE-TIME:20261225T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-2079c5f5c1143dfe@surf-windows
-DTSTAMP:20261224T190000Z
+DTSTAMP:20261225T000000Z
 DTSTART:20261226T080000Z
-DTEND:20261226T140000Z
-SUMMARY:👍 Sölden 7.2/10 · 17 cm new snow · sunny · -2°C
-DESCRIPTION:Best 7.2/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nSat 09:00     7.2     17 
- cm   sunny           -2°C   18 km/h (g42)\nSat 10:00     7.2     14 cm   
- sunny           -1°C   16 km/h (g37)\nSat 11:00     7.2     11 cm   sunny
-            -1°C   15 km/h (g32)\nSat 12:00       7      8 cm   sunny     
-       -0°C   15 km/h (g29)\nSat 13:00       7      6 cm   sunny          
-   0°C   15 km/h (g29)\nSat 14:00       6      4 cm   sunny            1°
- C   15 km/h (g29)\n\nWeather at 2690 m. Snow depth and new snow are the we
- ather model's numbers\, not the resort's own snow report.\nNotes: Two glac
- iers: snow from autumn on.\nGenerated 2026-12-24 19:00 UTC from Open-Meteo
- .\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot
- =soelden
+DTEND:20261226T150000Z
+SUMMARY:👍 Sölden 7.8/10 · 17 cm new snow · sunny · -2°C
+DESCRIPTION:Best 7.8/10 at 09:00. Forecast confidence: high.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nSat 09:00     7.8     17 cm
+    sunny           -2°C   18 km/h (g45)\nSat 10:00     7.2     14 cm   su
+ nny           -2°C   17 km/h (g42)\nSat 11:00     7.2     10 cm   sunny  
+          -1°C   15 km/h (g37)\nSat 12:00       7      7 cm   sunny       
+     -0°C   14 km/h (g32)\nSat 13:00       6      5 cm   sunny            
+ 0°C   13 km/h (g30)\nSat 14:00       6      3 cm   sunny            1°C 
+   13 km/h (g28)\nSat 15:00       6      3 cm   sunny            1°C   14 
+ km/h (g28)\n\nWeather at 2690 m. Snow depth and new snow are the weather m
+ odel's numbers\, not the resort's own snow report.\nNotes: Two glaciers: s
+ now from autumn on.\nGenerated 2026-12-25 00:00 UTC from Open-Meteo.\n\nFu
+ ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=soelde
+ n
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=soelden
 LOCATION:Sölden
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Sölden 7.2/10 · 17 cm new snow · sunny · -2°C
+DESCRIPTION:👍 Sölden 7.8/10 · 17 cm new snow · sunny · -2°C
 TRIGGER;VALUE=DATE-TIME:20261226T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-dd89e312e7116367@surf-windows
+DTSTAMP:20261225T000000Z
+DTSTART:20261228T090000Z
+DTEND:20261228T130000Z
+SUMMARY:👍 Sölden 6.5/10 · 7 cm new snow · partly sunny · -7°C
+DESCRIPTION:Best 6.5/10 at 10:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nMon 10:00     6.5      7 cm 
+   partly sunny    -7°C   10 km/h (g30)\nMon 11:00     6.5      7 cm   par
+ tly sunny    -7°C   10 km/h (g25)\nMon 12:00     6.5      7 cm   partly s
+ unny    -6°C   10 km/h (g25)\nMon 13:00     6.5      7 cm   partly sunny 
+    -6°C   10 km/h (g25)\n\nWeather at 2690 m. Snow depth and new snow are
+  the weather model's numbers\, not the resort's own snow report.\nNotes: T
+ wo glaciers: snow from autumn on.\nGenerated 2026-12-25 00:00 UTC from Ope
+ n-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugi
+ n/#spot=soelden
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=soelden
+LOCATION:Sölden
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Sölden 6.5/10 · 7 cm new snow · partly sunny · -7°C
+TRIGGER;VALUE=DATE-TIME:20261228T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

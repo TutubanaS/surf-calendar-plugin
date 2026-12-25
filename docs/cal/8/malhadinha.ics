@@ -9,24 +9,24 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-c6d6819eb9ef2c31@surf-windows
-DTSTAMP:20261224T190000Z
+DTSTAMP:20261225T000000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T180000Z
 SUMMARY:🔥 Malhadinha 10/10 · 2.0m 14s WNW · 9kn ESE
 DESCRIPTION:Best 10/10 at 12:00. Forecast confidence: high. 5 wave models s
  ay 1.9 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nFri 08:00     8.5   2.2m 14.8s WNW   2.2m           8kn (g12) ESE offs
- hore\nFri 09:00     8.5   2.1m 14.8s WNW   2.1m           8kn (g11) ESE of
- fshore\nFri 10:00     8.6   2.1m 14.7s WNW   2.1m           8kn (g12) ESE 
- offshore\nFri 11:00     9.4   2.0m 14.6s WNW   2.0m           9kn (g13) ES
- E offshore\nFri 12:00      10   2.0m 14.5s WNW   2.0m           9kn (g13) 
- ESE offshore\nFri 13:00      10   1.9m 14.4s WNW   1.9m           9kn (g13
- ) ESE offshore\nFri 14:00      10   1.9m 14.3s WNW   1.9m           9kn (g
- 13) ESE offshore\nFri 15:00      10   1.8m 14.2s WNW   1.8m           8kn 
+ nd\nFri 08:00     8.5   2.2m 14.8s WNW   2.2m           8kn (g13) ESE offs
+ hore\nFri 09:00     8.5   2.1m 14.8s WNW   2.1m           7kn (g12) ESE of
+ fshore\nFri 10:00     8.6   2.1m 14.7s WNW   2.1m           7kn (g12) ESE 
+ offshore\nFri 11:00     9.4   2.0m 14.6s WNW   2.0m           9kn (g13)   
+ E offshore\nFri 12:00      10   2.0m 14.5s WNW   2.0m           9kn (g14) 
+ ESE offshore\nFri 13:00      10   1.9m 14.4s WNW   1.9m          10kn (g14
+ ) ESE offshore\nFri 14:00      10   1.9m 14.3s WNW   1.9m          10kn (g
+ 14) ESE offshore\nFri 15:00      10   1.8m 14.2s WNW   1.8m           8kn 
  (g12) ESE offshore\nFri 16:00      10   1.8m 14.2s WNW   1.8m           6k
- n (g11) ESE offshore\nFri 17:00      10   1.8m 14.0s WNW   1.7m           
- 6kn (g8) ESE offshore\n\nNotes: Left on the rocks at the north end of Foz 
- do Lizandro.\nGenerated 2026-12-24 19:00 UTC from Open-Meteo.\n\nFull fore
+ n (g10) ESE offshore\nFri 17:00      10   1.8m 14.0s WNW   1.7m           
+ 5kn (g8) ESE offshore\n\nNotes: Left on the rocks at the north end of Foz 
+ do Lizandro.\nGenerated 2026-12-25 00:00 UTC from Open-Meteo.\n\nFull fore
  cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=malhadinha
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=malhadinha
 LOCATION:Malhadinha
@@ -38,69 +38,24 @@ TRIGGER;VALUE=DATE-TIME:20261225T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from8-6b75f46518e670e8@surf-windows
-DTSTAMP:20261224T190000Z
-DTSTART:20261226T130000Z
-DTEND:20261226T150000Z
-SUMMARY:🔥 Malhadinha 8.5/10 · 1.5m 12s WNW · 7kn N
-DESCRIPTION:Best 8.5/10 at 13:00. Forecast confidence: medium. 5 wave model
- s say 1.5 to 1.7 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nSat 13:00     8.5   1.5m 12.2s WNW   1.4m           7kn (g8)   N cr
- oss\nSat 14:00     8.5   1.5m 12.2s WNW   1.4m           8kn (g10)   N cro
- ss\n\nNotes: Left on the rocks at the north end of Foz do Lizandro.\nGener
- ated 2026-12-24 19:00 UTC from Open-Meteo.\n\nFull forecast: https://tutub
+UID:from8-7faad3a3ae0cc984@surf-windows
+DTSTAMP:20261225T000000Z
+DTSTART:20261229T080000Z
+DTEND:20261229T100000Z
+SUMMARY:🔥 Malhadinha 8.5/10 · 1.9m 12s NW · 5kn E
+DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 4 wave models s
+ ay 1.8 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 08:00     8.5   1.9m 12.1s  NW   1.5m           5kn (g7)   E offsh
+ ore\nTue 09:00     8.5   1.9m 12.1s  NW   1.5m           5kn (g7)   E glas
+ sy\n\nNotes: Left on the rocks at the north end of Foz do Lizandro.\nGener
+ ated 2026-12-25 00:00 UTC from Open-Meteo.\n\nFull forecast: https://tutub
  anas.github.io/surf-calendar-plugin/#spot=malhadinha
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=malhadinha
 LOCATION:Malhadinha
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Malhadinha 8.5/10 · 1.5m 12s WNW · 7kn N
-TRIGGER;VALUE=DATE-TIME:20261226T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from8-7faad3a3ae0cc984@surf-windows
-DTSTAMP:20261224T190000Z
-DTSTART:20261229T080000Z
-DTEND:20261229T100000Z
-SUMMARY:🔥 Malhadinha 8.5/10 · 1.9m 12s NW · 4kn ENE
-DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 4 wave models s
- ay 1.8 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 08:00     8.5   1.9m 12.1s  NW   1.5m           4kn (g6) ENE glass
- y\nTue 09:00     8.5   1.9m 12.1s  NW   1.5m           4kn (g6)   E glassy
- \n\nNotes: Left on the rocks at the north end of Foz do Lizandro.\nGenerat
- ed 2026-12-24 19:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuban
- as.github.io/surf-calendar-plugin/#spot=malhadinha
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=malhadinha
-LOCATION:Malhadinha
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Malhadinha 8.5/10 · 1.9m 12s NW · 4kn ENE
-TRIGGER;VALUE=DATE-TIME:20261229T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from8-90a9d321b0cedf26@surf-windows
-DTSTAMP:20261224T190000Z
-DTSTART:20261229T150000Z
-DTEND:20261229T180000Z
-SUMMARY:🔥 Malhadinha 9.5/10 · 2.0m 13s NW · 5kn ENE
-DESCRIPTION:Best 9.5/10 at 17:00. Forecast confidence: low. 4 wave models s
- ay 1.9 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 15:00       9   1.9m 12.1s  NW   1.7m           3kn (g5) ENE glass
- y\nTue 16:00     8.5   2.0m 12.7s  NW   1.6m           4kn (g6) ENE glassy
- \nTue 17:00     9.5   2.0m 13.5s  NW   1.6m           5kn (g8) ENE glassy\
- n\nNotes: Left on the rocks at the north end of Foz do Lizandro.\nGenerate
- d 2026-12-24 19:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubana
- s.github.io/surf-calendar-plugin/#spot=malhadinha
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=malhadinha
-LOCATION:Malhadinha
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Malhadinha 9.5/10 · 2.0m 13s NW · 5kn ENE
+DESCRIPTION:🔥 Malhadinha 8.5/10 · 1.9m 12s NW · 5kn E
 TRIGGER;VALUE=DATE-TIME:20261229T060000Z
 END:VALARM
 END:VEVENT

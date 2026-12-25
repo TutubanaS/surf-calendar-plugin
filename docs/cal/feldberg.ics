@@ -8,29 +8,52 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:dd63cca386a7a238@surf-windows
+DTSTAMP:20261225T000000Z
+DTSTART:20261230T130000Z
+DTEND:20261230T150000Z
+SUMMARY:🤏 Feldberg 5/10 · 12 cm new snow · snowing · 1°C
+DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nWed 14:00       5     12 cm   
+ snowing          1°C   14 km/h (g48)\nWed 15:00       5     13 cm   snowi
+ ng          0°C   11 km/h (g48)\n\nWeather at 1280 m. Snow depth and new 
+ snow are the weather model's numbers\, not the resort's own snow report.\n
+ Notes: Highest in the Black Forest.\nGenerated 2026-12-25 00:00 UTC from O
+ pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
+ gin/#spot=feldberg
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=feldberg
+LOCATION:Feldberg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Feldberg 5/10 · 12 cm new snow · snowing · 1°C
+TRIGGER;VALUE=DATE-TIME:20261230T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:249bba2f3628a2c6@surf-windows
-DTSTAMP:20261224T190000Z
+DTSTAMP:20261225T000000Z
 DTSTART:20261231T080000Z
 DTEND:20261231T150000Z
-SUMMARY:🤏 Feldberg 5/10 · 11 cm new snow · snowing · -1°C
+SUMMARY:🤏 Feldberg 5/10 · 19 cm new snow · snowing · -3°C
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nThu 09:00       5     11 cm   
- snowing         -1°C    4 km/h (g17)\nThu 10:00       5     12 cm   snowi
- ng         -0°C    4 km/h (g17)\nThu 11:00       5     12 cm   snowing   
-       -0°C    4 km/h (g17)\nThu 12:00       5     12 cm   snowing        
-  -0°C    5 km/h (g17)\nThu 13:00       5     12 cm   snowing         -0°
- C    5 km/h (g17)\nThu 14:00       5     11 cm   snowing         -0°C    
- 6 km/h (g18)\nThu 15:00       5     10 cm   snowing         -1°C    6 km/
- h (g19)\n\nWeather at 1280 m. Snow depth and new snow are the weather mode
+ score  new snow  sky           temp   wind\nThu 09:00       5     19 cm   
+ snowing         -3°C   17 km/h (g56)\nThu 10:00       5     18 cm   snowi
+ ng         -3°C   18 km/h (g56)\nThu 11:00       5     17 cm   snowing   
+       -3°C   18 km/h (g48)\nThu 12:00       5     15 cm   snowing        
+  -3°C   18 km/h (g48)\nThu 13:00       5     14 cm   snowing         -4°
+ C   18 km/h (g48)\nThu 14:00       5     13 cm   snowing         -4°C   2
+ 0 km/h (g56)\nThu 15:00       5     12 cm   snowing         -3°C   21 km/
+ h (g56)\n\nWeather at 1280 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Highest in the Bla
- ck Forest.\nGenerated 2026-12-24 19:00 UTC from Open-Meteo.\n\nFull foreca
+ ck Forest.\nGenerated 2026-12-25 00:00 UTC from Open-Meteo.\n\nFull foreca
  st: https://tutubanas.github.io/surf-calendar-plugin/#spot=feldberg
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=feldberg
 LOCATION:Feldberg
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Feldberg 5/10 · 11 cm new snow · snowing · -1°C
+DESCRIPTION:🤏 Feldberg 5/10 · 19 cm new snow · snowing · -3°C
 TRIGGER;VALUE=DATE-TIME:20261231T050000Z
 END:VALARM
 END:VEVENT
