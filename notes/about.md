@@ -1,13 +1,13 @@
 # The photograph and the words about a spot
 
-Every spot page opens with a photograph of that very beach and has a short "About" part: two or three facts, the
+Every spot page opens with a photograph of that very beach (or mountain, in snow) and has a short "About" part: two or three facts, the
 best months for surf, the busiest months, and the year month by month. It is all in four places:
 
 | File | Who writes it | What is in it |
 |---|---|---|
 | `docs/about/<id>.json` | by hand | the photograph's credit and focus, a hook, the facts in eight languages, the busy months, the sources |
 | `docs/about/<id>.webp` | `tools/about.py photo` | the photograph, 1600 by 1000, under 260 kB |
-| `year.json` | `tools/year.py` | per spot and month: days with good hours, height at sea, water temperature; and the best months |
+| `year.json` | `tools/year.py` | per spot and month: days with good hours, height at sea, water temperature; and the best months; for a resort the days and the best months |
 | `docs/about/index.js` | `tools/about.py` | `window.ABOUT`, everything but the facts, for all spots: the page and the app read it with the forecast |
 
 The page and the app fetch `<id>.json` and `<id>.webp` when a spot is opened. A spot without a photograph keeps the

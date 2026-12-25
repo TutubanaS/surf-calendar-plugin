@@ -116,3 +116,18 @@ def test_never_more_than_two_runs_nor_eight_months():
         for m in best if len(best) > 2 else []:                 # no grey bar higher than the orange one beside it
             for beside in ((m - 2) % 12, m % 12):
                 assert beside + 1 in best or round(good[beside]) <= round(good[m - 1])
+
+
+def test_a_winter_at_a_resort():
+    """Two clear days on a metre of snow, one in the rain: two good days, and the summer is never counted."""
+    resort = {"id": "x", "name": "X", "country": "AT", "tz": "Europe/Vienna", "lat": 47.1, "lon": 10.3, "elev": 2200}
+    times = [datetime(2024, 1, 10) + timedelta(hours=i) for i in range(72)]
+    rain = [t.day == 12 for t in times]
+    winter = {"time": [t.strftime("%Y-%m-%dT%H:%M") for t in times], "temperature_2m": [4.0 if r else -6.0 for r in rain],
+              "precipitation": [2.0 if r else 0.0 for r in rain], "weather_code": [63 if r else 0 for r in rain],
+              "cloud_cover": [100 if r else 0 for r in rain], "wind_speed_10m": [5.0] * 72, "snow_depth": [1.0] * 72}
+    good, seen = year.good_ski_days(resort, [winter], {"min_score": 5.0, "min_window_hours": 2})
+    assert {d.day for d in good} == {10, 11} and {d.day for d in seen} == {10, 11, 12}
+    months = year.by_month(good, seen)
+    assert months[0] == pytest.approx(31 * 2 / 3) and months[1:] == [0.0] * 11
+    assert all(m in (11, 12, 1, 2, 3, 4) for days in year.WINTERS for m in (days[0].month, days[1].month))

@@ -2523,7 +2523,7 @@ function yearHTML(s, a) {            // the best months, the busy ones, and the 
   if (top > 0) html += `<div class="abars" role="img" aria-label="Days a month with good hours${warm ? ', and the water temperature' : ''}: ${MONTHS.map((m, i) => `${m} ${Math.round(good[i] || 0)}${water[i] == null ? '' : `, ${Math.round(water[i])} °C`}`).join('; ')}">`
     + MONTHS.map((m, i) => `<i${cls(i)} style="height:${((good[i] || 0) / top * 100).toFixed(1)}%">${i === high ? `<em>${Math.round(top)}</em>` : ''}</i>`).join('') + '</div>'
     + `<div class="amon" aria-hidden="true">${MONTHS.map((m, i) => `<b${cls(i)}>${m[0]}</b>`).join('')}${warm ? MONTHS.map((m, i) => `<span>${water[i] == null ? '' : Math.round(water[i]) + '°'}</span>`).join('') : ''}</div>`
-    + `<p class="acap">Days a month with good hours${warm ? ', water in °C' : ''}, 2023 to 2025.</p>`;
+    + `<p class="acap">Days a month with good hours${warm ? ', water in °C' : ''}, 2023 to 2025.${s.ski ? ' Natural snow only, without what the snow cannons add.' : ''}</p>`;
   return html && `<div class="ayear">${html}</div>`;
 }
 function renderAbout(s) {            // in the banner, or under the camera where there is no photograph; it stays as it is until another place is opened

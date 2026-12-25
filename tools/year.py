@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""What a year is like at every surf spot: days a month with good hours, by the bot's own rules, over 2023 to 2025.
+"""What a year is like at every surf spot and ski resort: days a month with good hours, by the bot's own rules, over 2023 to 2025.
 
-    python tools/year.py [spot-id ...]        # writes year.json; without ids every spot, with ids only those
+    python tools/year.py [id ...]        # writes year.json; without ids every spot and resort, with ids only those
 
 For a new spot run it with the spot's id (about 100 weighted calls, two minutes, less where a neighbour has been asked for
 already) and then tools/about.py, which hands the numbers to the page and the app. For all spots from nothing it takes
@@ -26,7 +26,14 @@ Where the past comes from, and how it differs from what the bot sees:
 
 Against the bot's own sums, 23 November to 22 December 2026 at 29 spots: 406 good days where all models, winds and the
 real tide give 402, one day a spot either way; in July 2026 at 12 spots 40 and 42. A day is right in nine cases of ten, a month's
-count to a day or two. What no number here knows: whether a sandbank was in place, or how many people were out."""
+count to a day or two. What no number here knows: whether a sandbank was in place, or how many people were out.
+
+A ski resort's line has "good" and "best" alone. Its hours are the ones the bot would have fetched (the same forecast
+models at the resort's own height, from Open-Meteo's archive of past forecasts), through merge_ski(), score_ski() and
+find_ski_windows() as they stand. Only November to April are asked for, because the score does not know when the lifts
+stop: the other months are 0. Snow from cannons is
+not in it, and where the model sees little snow (Sestriere, Sarikamis) the days come out low, as the bot's own scores do. A resort costs about 35 weighted calls.
+Against the bot's own scores, 25 November to 22 December 2026 at ten resorts: 233 of 248 days alike, 99 good days for 90."""
 from __future__ import annotations
 
 import gzip
@@ -64,6 +71,10 @@ KINDS = {
     "water": (sw.MARINE_URL, {}, ["sea_surface_temperature"], (FIRST, LAST)),
     "level": (sw.MARINE_URL, {}, ["sea_level_height_msl"], (date(2026, 1, 1), date(2026, 7, 15))),
 }
+# The ski months, and what score_ski() looks at.
+WINTERS = [(date(2023, 1, 1), date(2023, 4, 30)), (date(2023, 11, 1), date(2024, 4, 30)),
+           (date(2024, 11, 1), date(2025, 4, 30)), (date(2025, 11, 1), date(2025, 12, 31))]
+SNOW = [v for v in sw.SKI_VARS if v not in ("wind_direction_10m", "freezing_level_height")]
 NEAR = {"waves": 10, "blend": 10, "wind": 12, "level": 25, "water": 40}        # how many km apart two spots may lie to share one answer
 A_MINUTE = 66            # weighted calls: just under 4,000 an hour of the 5,000 the free tier allows
 
@@ -377,10 +388,36 @@ def year_of(spot: dict, at: dict[str, dict], cfg: dict, tides: dict) -> dict:
             "water": [None if x is None else round(x) for x in warm], "best": best_months(good)}
 
 
+def ask_winter(resort: dict, days: tuple[date, date]) -> dict:
+    point = {"lat": resort["lat"], "lon": resort["lon"]}
+    return kept(f"snow{resort['elev']}", point, days, lambda: sw.get_json(PAST_WIND, {
+        "latitude": point["lat"], "longitude": point["lon"], "elevation": resort["elev"], "hourly": ",".join(SNOW),
+        "timezone": "GMT", "start_date": str(days[0]), "end_date": str(days[1])})["hourly"])
+
+
+def good_ski_days(resort: dict, winters: list[dict], cfg: dict) -> tuple[set[date], set[date]]:
+    """good_days() for a resort. `winters` are hourly blocks as the forecast API gives them."""
+    tz, good, seen = sw.spot_zone(resort), set(), set()
+    for hourly in winters:
+        first, last = (date.fromisoformat(hourly["time"][i][:10]) for i in (0, -1))
+        suns = [sun(first + timedelta(days=i), resort["lat"], resort["lon"]) for i in range((last - first).days + 1)]
+        hours = sw.merge_ski({"hourly": hourly, "daily": {"sunrise": [a for a, _ in suns], "sunset": [b for _, b in suns]}}, resort)
+        if hours:
+            good |= {datetime.fromisoformat(w.start).astimezone(tz).date() for w in sw.find_ski_windows(hours, resort, cfg, hours[-1].time)}
+            seen |= {h.time.astimezone(tz).date() for h in hours if h.lifts}
+    return good, seen
+
+
+def ski_year_of(resort: dict, cfg: dict) -> dict:
+    good = by_month(*good_ski_days(resort, [ask_winter(resort, days) for days in WINTERS], cfg))
+    return {"good": [round(g) for g in good], "best": best_months(good)}
+
+
 def main(ids: list[str]) -> int:
     cfg = sw.load_config()
     spots = cfg["spots"]
-    unknown = set(ids) - {s["id"] for s in spots}
+    resorts = [r for r in cfg["resorts"] if r.get("enabled", True)]
+    unknown = set(ids) - {s["id"] for s in spots + resorts}
     if unknown:
         print("no such spot: " + ", ".join(sorted(unknown)), file=sys.stderr)
         return 1
@@ -389,17 +426,20 @@ def main(ids: list[str]) -> int:
     points = {what: shared(spots, what) for what in NEAR}
     tides: dict = {}
     done = True
-    for spot in spots:
+    for spot in spots + resorts:
         if ids and spot["id"] not in ids:
             continue
         try:
-            years[spot["id"]] = year_of(spot, {what: points[what][spot["id"]] for what in NEAR}, cfg, tides)
+            if spot["id"] in points["waves"]:
+                years[spot["id"]] = year_of(spot, {what: points[what][spot["id"]] for what in NEAR}, cfg, tides)
+            else:
+                years[spot["id"]] = ski_year_of(spot, cfg)
         except sw.QuotaExhausted as e:
             print(f"stopped at {spot['id']}: {e}. What has come is kept: run it again tomorrow.", file=sys.stderr)
             done = False
             break
         print(f"{spot['id']:26s} {sum(years[spot['id']]['good']):4d} days a year   {years[spot['id']]}", flush=True)
-    OUT.write_text("{\n" + ",\n".join(f"{json.dumps(s['id'])}: {json.dumps(years[s['id']])}" for s in spots if s["id"] in years) + "\n}\n",
+    OUT.write_text("{\n" + ",\n".join(f"{json.dumps(s['id'])}: {json.dumps(years[s['id']])}" for s in spots + resorts if s["id"] in years) + "\n}\n",
                    encoding="utf-8", newline="\n")
     print(sw.NET.report())
     return 0 if done else 1
