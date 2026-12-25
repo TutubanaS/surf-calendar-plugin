@@ -7,4 +7,28 @@ X-WR-CALNAME:Ski: Obergurgl-Hochgurgl (8/10 and up)
 X-WR-TIMEZONE:Europe/Vienna
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-339eb70ff95ac959@surf-windows
+DTSTAMP:20261225T010000Z
+DTSTART:20261226T080000Z
+DTEND:20261226T100000Z
+SUMMARY:🔥 Obergurgl-Hochgurgl 8.5/10 · 14 cm new snow · sunny · -2°C
+DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: high.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nSat 09:00     8.5     14 cm
+    sunny           -2°C   14 km/h (g46)\nSat 10:00       8     10 cm   su
+ nny           -2°C   13 km/h (g42)\n\nWeather at 2700 m. Snow depth and n
+ ew snow are the weather model's numbers\, not the resort's own snow report
+ .\nNotes: High village\, cold and reliable.\nGenerated 2026-12-25 01:00 UT
+ C from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cale
+ ndar-plugin/#spot=obergurgl
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=obergurgl
+LOCATION:Obergurgl-Hochgurgl
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Obergurgl-Hochgurgl 8.5/10 · 14 cm new snow · sunny · -
+ 2°C
+TRIGGER;VALUE=DATE-TIME:20261226T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR
