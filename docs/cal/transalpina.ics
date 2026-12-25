@@ -7,29 +7,4 @@ X-WR-CALNAME:Ski: Transalpina Ski
 X-WR-TIMEZONE:Europe/Bucharest
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:fc2e52c7e3971159@surf-windows
-DTSTAMP:20261225T180000Z
-DTSTART:20261230T100000Z
-DTEND:20261230T130000Z
-SUMMARY:🤏 Transalpina Ski 5/10 · 21 cm of snow · sunny · -1°C
-DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nWed 12:00       5      0 cm   
- sunny           -1°C    3 km/h (g27)\nWed 13:00       5      0 cm   sunny
-            -0°C    5 km/h (g28)\nWed 14:00       5      0 cm   sunny     
-        0°C    6 km/h (g30)\n\nWeather at 1760 m. Snow depth and new snow 
- are the weather model's numbers\, not the resort's own snow report.\nNotes
- : A gondola climbs to open slopes near 1\,950 m\; only a handful of runs\,
-  far from any town.\nGenerated 2026-12-25 18:00 UTC from Open-Meteo.\n\nFu
- ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=transa
- lpina
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=transalpina
-LOCATION:Transalpina Ski
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Transalpina Ski 5/10 · 21 cm of snow · sunny · -1°C
-TRIGGER;VALUE=DATE-TIME:20261230T040000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

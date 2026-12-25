@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-3de5843e84d76b0c@surf-windows
-DTSTAMP:20261225T180000Z
+DTSTAMP:20261225T210000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T110000Z
 SUMMARY:👍 Pedra Branca 7.9/10 · 1.6m 13s WNW · 4kn E
@@ -17,10 +17,10 @@ DESCRIPTION:Best 7.9/10 at 08:00. Forecast confidence: high. 5 wave models
  say 1.5 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  w
  ind\nSat 08:00     7.9   1.6m 12.6s WNW   1.4m           4kn (g6)   E glas
  sy\nSat 09:00     7.5   1.5m 12.6s WNW   1.4m           4kn (g6)   E glass
- y\nSat 10:00     7.5   1.5m 12.5s WNW   1.4m           3kn (g6) ENE glassy
+ y\nSat 10:00     7.5   1.5m 12.6s WNW   1.4m           3kn (g6) ENE glassy
  \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/erice
  ira/\nNotes: Powerful\, hollow left at Praia da Empa. Needs a quick take-o
- ff.\nGenerated 2026-12-25 18:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ff.\nGenerated 2026-12-25 21:00 UTC from Open-Meteo.\n\nFull forecast: htt
  ps://tutubanas.github.io/surf-calendar-plugin/#spot=pedra-branca
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=pedra-branca
 LOCATION:Pedra Branca
@@ -33,7 +33,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-efd8c47477fa1482@surf-windows
-DTSTAMP:20261225T180000Z
+DTSTAMP:20261225T210000Z
 DTSTART:20261226T120000Z
 DTEND:20261226T160000Z
 SUMMARY:🔥 Pedra Branca 8.5/10 · 1.5m 12s WNW · 6kn N
@@ -42,10 +42,10 @@ DESCRIPTION:Best 8.5/10 at 13:00. Forecast confidence: high. 5 wave models
  ind\nSat 12:00     7.6   1.5m 12.3s WNW   1.4m           5kn (g7) NNW glas
  sy\nSat 13:00     8.5   1.5m 12.2s WNW   1.4m           6kn (g8)   N cross
  \nSat 14:00     8.5   1.5m 12.2s WNW   1.4m           8kn (g11)   N cross\
- nSat 15:00       7   1.5m 12.2s WNW   1.4m           9kn (g12)   N cross\n
+ nSat 15:00       7   1.5m 12.3s WNW   1.4m           9kn (g12)   N cross\n
  \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/ericeir
  a/\nNotes: Powerful\, hollow left at Praia da Empa. Needs a quick take-off
- .\nGenerated 2026-12-25 18:00 UTC from Open-Meteo.\n\nFull forecast: https
+ .\nGenerated 2026-12-25 21:00 UTC from Open-Meteo.\n\nFull forecast: https
  ://tutubanas.github.io/surf-calendar-plugin/#spot=pedra-branca
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=pedra-branca
 LOCATION:Pedra Branca
@@ -57,80 +57,103 @@ TRIGGER;VALUE=DATE-TIME:20261226T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:from7-1e80cf4377799c3e@surf-windows
+DTSTAMP:20261225T210000Z
+DTSTART:20261228T080000Z
+DTEND:20261228T100000Z
+SUMMARY:🔥 Pedra Branca 8/10 · 2.7m 14s NW · 7kn NE
+DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: medium. 5 wave models 
+ say 2.5 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 08:00       8   2.7m 13.6s  NW   2.6m           7kn (g12)  NE off
+ shore\nMon 09:00     7.5   2.7m 13.5s  NW   2.6m           8kn (g12)  NE o
+ ffshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecam
+ s/ericeira/\nNotes: Powerful\, hollow left at Praia da Empa. Needs a quick
+  take-off.\nGenerated 2026-12-25 21:00 UTC from Open-Meteo.\n\nFull foreca
+ st: https://tutubanas.github.io/surf-calendar-plugin/#spot=pedra-branca
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=pedra-branca
+LOCATION:Pedra Branca
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Pedra Branca 8/10 · 2.7m 14s NW · 7kn NE
+TRIGGER;VALUE=DATE-TIME:20261228T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from7-bf2142f054068ac0@surf-windows
-DTSTAMP:20261225T180000Z
+DTSTAMP:20261225T210000Z
 DTSTART:20261228T160000Z
 DTEND:20261228T180000Z
-SUMMARY:🔥 Pedra Branca 8/10 · 2.4m 13s NNW · 8kn N
-DESCRIPTION:Best 8/10 at 17:00. Forecast confidence: medium. 4 wave models 
- say 2.2 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 16:00       7   2.4m 13.4s NNW   2.3m           8kn (g12)   N cro
- ss\nMon 17:00       8   2.4m 13.3s NNW   2.2m           8kn (g12)   N cros
+SUMMARY:🔥 Pedra Branca 8/10 · 2.4m 13s NW · 9kn N
+DESCRIPTION:Best 8/10 at 16:00. Forecast confidence: medium. 5 wave models 
+ say 2.3 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 16:00       8   2.4m 13.4s  NW   2.2m           9kn (g12)   N cro
+ ss\nMon 17:00     7.5   2.3m 13.3s  NW   2.2m           8kn (g13)   N cros
  s\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/eric
  eira/\nNotes: Powerful\, hollow left at Praia da Empa. Needs a quick take-
- off.\nGenerated 2026-12-25 18:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ off.\nGenerated 2026-12-25 21:00 UTC from Open-Meteo.\n\nFull forecast: ht
  tps://tutubanas.github.io/surf-calendar-plugin/#spot=pedra-branca
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=pedra-branca
 LOCATION:Pedra Branca
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Pedra Branca 8/10 · 2.4m 13s NNW · 8kn N
+DESCRIPTION:🔥 Pedra Branca 8/10 · 2.4m 13s NW · 9kn N
 TRIGGER;VALUE=DATE-TIME:20261228T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-f6e5a637865f82f3@surf-windows
-DTSTAMP:20261225T180000Z
+DTSTAMP:20261225T210000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T180000Z
-SUMMARY:🔥 Pedra Branca 9/10 · 1.9m 13s NW · 4kn NW
-DESCRIPTION:Best 9/10 at 17:00. Forecast confidence: low. 4 wave models say
-  1.8 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 08:00     8.5   1.9m 12.2s  NW   1.7m           5kn (g7)   E glassy\
- nTue 09:00     8.5   1.9m 12.2s  NW   1.7m           4kn (g6)   E glassy\n
- Tue 10:00     7.9   1.9m 12.1s  NW   1.7m           4kn (g6)   E glassy\nT
- ue 11:00     8.1   1.9m 12.1s  NW   1.7m           3kn (g5)   E glassy\nTu
- e 12:00       8   1.9m 12.2s  NW   1.8m           1kn (g6) ENE glassy\nTue
-  13:00       7   1.9m 12.0s  NW   1.8m           2kn (g6) NNW glassy\nTue 
- 14:00       7   1.9m 12.3s  NW   1.8m           5kn (g6) WNW glassy\nTue 1
- 5:00     8.5   1.9m 12.4s  NW   1.8m           5kn (g7) WNW glassy\nTue 16
- :00     8.5   1.9m 12.7s  NW   1.7m           5kn (g8)  NW glassy\nTue 17:
- 00       9   1.9m 13.1s  NW   1.8m           4kn (g9)  NW glassy\n\nCheck 
- the webcam before you go: https://beachcam.meo.pt/livecams/ericeira/\nNote
- s: Powerful\, hollow left at Praia da Empa. Needs a quick take-off.\nGener
- ated 2026-12-25 18:00 UTC from Open-Meteo.\n\nFull forecast: https://tutub
- anas.github.io/surf-calendar-plugin/#spot=pedra-branca
+SUMMARY:🔥 Pedra Branca 9.5/10 · 2.0m 12s NW · 5kn E
+DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: low. 4 wave models s
+ ay 1.9 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 08:00     9.5   2.0m 12.2s  NW   1.7m           5kn (g8)   E offsh
+ ore\nTue 09:00     9.5   2.0m 12.2s  NW   1.7m           5kn (g6)   E glas
+ sy\nTue 10:00     8.9   1.9m 12.1s  NW   1.7m           5kn (g6)   E glass
+ y\nTue 11:00     8.1   1.9m 12.1s  NW   1.7m           4kn (g5)   E glassy
+ \nTue 12:00       8   1.9m 12.2s  NW   1.8m           2kn (g6) ENE glassy\
+ nTue 13:00       7   1.9m 11.9s  NW   1.8m           2kn (g6) NNE glassy\n
+ Tue 14:00       7   1.9m 11.9s  NW   1.8m           4kn (g7)  NW glassy\nT
+ ue 15:00     8.5   1.9m 11.8s  NW   1.8m           4kn (g7)  NW glassy\nTu
+ e 16:00     8.5   1.9m 12.8s  NW   1.8m           4kn (g9)  NW glassy\nTue
+  17:00       9   1.9m 13.1s  NW   1.8m           4kn (g10)  NW glassy\n\nC
+ heck the webcam before you go: https://beachcam.meo.pt/livecams/ericeira/\
+ nNotes: Powerful\, hollow left at Praia da Empa. Needs a quick take-off.\n
+ Generated 2026-12-25 21:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ tutubanas.github.io/surf-calendar-plugin/#spot=pedra-branca
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=pedra-branca
 LOCATION:Pedra Branca
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Pedra Branca 9/10 · 1.9m 13s NW · 4kn NW
+DESCRIPTION:🔥 Pedra Branca 9.5/10 · 2.0m 12s NW · 5kn E
 TRIGGER;VALUE=DATE-TIME:20261229T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-bbba4287127b190c@surf-windows
-DTSTAMP:20261225T180000Z
+DTSTAMP:20261225T210000Z
 DTSTART:20261230T080000Z
 DTEND:20261230T110000Z
-SUMMARY:👍 Pedra Branca 7.5/10 · 2.0m 14s NW · 10kn NNE
+SUMMARY:👍 Pedra Branca 7.5/10 · 1.9m 14s NW · 10kn NNE
 DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: low. 4 wave models s
  ay 1.7 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 08:00     7.5   2.0m 13.7s  NW   1.9m          10kn (g11) NNE cros
- s\nWed 09:00     7.5   2.0m 13.9s  NW   1.9m          12kn (g12) NNE cross
- \nWed 10:00     7.5   2.0m 14.0s  NW   1.9m          13kn (g14)   N cross\
+ nd\nWed 08:00     7.5   1.9m 13.7s  NW   1.8m          10kn (g11) NNE cros
+ s\nWed 09:00     7.5   1.9m 13.9s  NW   1.8m          12kn (g12) NNE cross
+ \nWed 10:00     7.5   1.9m 13.9s  NW   1.8m          13kn (g14)   N cross\
  n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/ericei
  ra/\nNotes: Powerful\, hollow left at Praia da Empa. Needs a quick take-of
- f.\nGenerated 2026-12-25 18:00 UTC from Open-Meteo.\n\nFull forecast: http
+ f.\nGenerated 2026-12-25 21:00 UTC from Open-Meteo.\n\nFull forecast: http
  s://tutubanas.github.io/surf-calendar-plugin/#spot=pedra-branca
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=pedra-branca
 LOCATION:Pedra Branca
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Pedra Branca 7.5/10 · 2.0m 14s NW · 10kn NNE
+DESCRIPTION:👍 Pedra Branca 7.5/10 · 1.9m 14s NW · 10kn NNE
 TRIGGER;VALUE=DATE-TIME:20261230T060000Z
 END:VALARM
 END:VEVENT

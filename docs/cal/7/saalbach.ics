@@ -9,45 +9,19 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-61a141ee859c5e70@surf-windows
-DTSTAMP:20261225T180000Z
+DTSTAMP:20261225T210000Z
 DTSTART:20261226T080000Z
-DTEND:20261226T130000Z
-SUMMARY:🔥 Saalbach-Hinterglemm 9/10 · 25 cm new snow · sunny · 2°C
-DESCRIPTION:Best 9/10 at 12:00. Forecast confidence: high.\n\nHour (local) 
-  score  new snow  sky           temp   wind\nSat 09:00       7     32 cm  
-  cloudy           1°C    5 km/h (g21)\nSat 10:00       7     29 cm   clou
- dy           2°C    4 km/h (g16)\nSat 11:00       8     26 cm   partly su
- nny     2°C    4 km/h (g11)\nSat 12:00       9     25 cm   sunny         
-    2°C    2 km/h (g8)\nSat 13:00       9     24 cm   sunny            2°
- C    2 km/h (g6)\n\nWeather at 1730 m. Snow depth and new snow are the wea
- ther model's numbers\, not the resort's own snow report.\nNotes: Huge circ
- uit of mostly cruising runs.\nGenerated 2026-12-25 18:00 UTC from Open-Met
- eo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#sp
- ot=saalbach
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saalbach
-LOCATION:Saalbach-Hinterglemm
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Saalbach-Hinterglemm 9/10 · 25 cm new snow · sunny · 2
- °C
-TRIGGER;VALUE=DATE-TIME:20261226T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from7-fe9ce1a01e6c4bfd@surf-windows
-DTSTAMP:20261225T180000Z
-DTSTART:20261229T090000Z
-DTEND:20261229T130000Z
-SUMMARY:👍 Saalbach-Hinterglemm 7/10 · 9 cm new snow · sunny · -2°C
-DESCRIPTION:Best 7/10 at 10:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 10:00       7      9 cm   
- sunny           -2°C    2 km/h (g33)\nTue 11:00       7      8 cm   sunny
-            -1°C    0 km/h (g30)\nTue 12:00       7      8 cm   sunny     
-       -0°C    2 km/h (g30)\nTue 13:00       7      7 cm   sunny          
-   0°C    3 km/h (g30)\n\nWeather at 1730 m. Snow depth and new snow are t
+DTEND:20261226T120000Z
+SUMMARY:🔥 Saalbach-Hinterglemm 8/10 · 22 cm new snow · partly sunny ·
+  2°C
+DESCRIPTION:Best 8/10 at 12:00. Forecast confidence: high.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nSat 09:00       7     28 cm  
+  cloudy           1°C    6 km/h (g20)\nSat 10:00       7     25 cm   clou
+ dy           1°C    5 km/h (g17)\nSat 11:00       7     23 cm   cloudy   
+         2°C    4 km/h (g13)\nSat 12:00       8     22 cm   partly sunny  
+    2°C    2 km/h (g9)\n\nWeather at 1730 m. Snow depth and new snow are t
  he weather model's numbers\, not the resort's own snow report.\nNotes: Hug
- e circuit of mostly cruising runs.\nGenerated 2026-12-25 18:00 UTC from Op
+ e circuit of mostly cruising runs.\nGenerated 2026-12-25 21:00 UTC from Op
  en-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plug
  in/#spot=saalbach
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saalbach
@@ -55,7 +29,32 @@ LOCATION:Saalbach-Hinterglemm
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Saalbach-Hinterglemm 7/10 · 9 cm new snow · sunny · -2
+DESCRIPTION:🔥 Saalbach-Hinterglemm 8/10 · 22 cm new snow · partly sunn
+ y · 2°C
+TRIGGER;VALUE=DATE-TIME:20261226T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-253b10ccc0ef380c@surf-windows
+DTSTAMP:20261225T210000Z
+DTSTART:20261229T110000Z
+DTEND:20261229T140000Z
+SUMMARY:👍 Saalbach-Hinterglemm 7/10 · 8 cm new snow · sunny · -1°C
+DESCRIPTION:Best 7/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nTue 12:00       7      8 cm   
+ sunny           -1°C    1 km/h (g28)\nTue 13:00       7      7 cm   sunny
+            -0°C    0 km/h (g28)\nTue 14:00       7      6 cm   sunny     
+       -0°C    0 km/h (g26)\n\nWeather at 1730 m. Snow depth and new snow 
+ are the weather model's numbers\, not the resort's own snow report.\nNotes
+ : Huge circuit of mostly cruising runs.\nGenerated 2026-12-25 21:00 UTC fr
+ om Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar
+ -plugin/#spot=saalbach
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saalbach
+LOCATION:Saalbach-Hinterglemm
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Saalbach-Hinterglemm 7/10 · 8 cm new snow · sunny · -1
  °C
 TRIGGER;VALUE=DATE-TIME:20261229T050000Z
 END:VALARM
