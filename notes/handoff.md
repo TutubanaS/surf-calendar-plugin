@@ -11,6 +11,7 @@ Where the work stands, for picking it up on another computer. Written 18 Decembe
 
 ## Done in the last days (newest first)
 
+- **25 December.** The site has its own address, https://fishforecast.app (Porkbun, renews on 25 December 2027; certificate from Netlify, renews itself). The calendars, `feed_base` and the app's data stay on GitHub's addresses.
 - **24 and 25 December.** Every surf spot and resort has a photograph (a few have none that is free and honest), two or three facts in eight languages and the year month by month (`docs/about/`, `year.json`, `notes/about.md`), on the page and in the app; the Release build of 25 December on the owner's phone has it. Seventeen more spots at Ericeira. Almagreira's point was 2 km off and is right now. Open from it: Kartepe's text says its lifts have no operator (December 2026), change it when they reopen; the model sees little snow at Sarıkamış and Sestriere, so their scores and years come out low; Turkish resorts worth adding, best first: Ergan, Konaklı, Nemrut, Yıldız Dağı, Mergabütan.
 
 - **22 December.** App: how far each place is, lists sorted by distance, places open in Apple Maps or Google Maps; the wind and swell arrows in a light casing on every ground (page too), apart when they come from one way. Store pictures: nine, English for every language, made by `ios/Store/pictures/index.html`; the calendar icons in them are drawn. The long store description is still to be rewritten in plainer words. Camera picture: a CC0 photograph.

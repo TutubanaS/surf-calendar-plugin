@@ -3,7 +3,7 @@
 <p align="center">Is it worth the trip? Every hour at 160 surf spots and 63 ski resorts, scored from 0 to 10.</p>
 
 <p align="center">
-  <a href="https://tutubanas.github.io/surf-calendar-plugin/"><b>Open the forecast</b></a> ·
+  <a href="https://fishforecast.app/forecast.html"><b>Open the forecast</b></a> ·
   <a href="notes/scoring.md">How the score works</a> ·
   <a href="notes/running.md">Run it yourself</a>
 </p>
@@ -42,4 +42,4 @@ Try it: `python surfwindows.py` (Python 3.10 or newer, about 12 minutes), then o
 
 Weather and waves from [Open-Meteo](https://open-meteo.com), depths from [EMODnet Bathymetry](https://emodnet.ec.europa.eu/en/bathymetry), coastlines and maps from [OpenStreetMap](https://www.openstreetmap.org/copyright), buoys from [Rijkswaterstaat](https://rijkswaterstaatdata.nl). The live cameras belong to their owners.
 
-A forecast is a guess. Look at the sea before you get in, and read the avalanche bulletin before you leave the piste. [Privacy](https://tutubanas.github.io/surf-calendar-plugin/privacy.html) · [Terms of use](https://tutubanas.github.io/surf-calendar-plugin/terms.html)
+A forecast is a guess. Look at the sea before you get in, and read the avalanche bulletin before you leave the piste. [Privacy](https://fishforecast.app/privacy.html) · [Terms of use](https://fishforecast.app/terms.html)
