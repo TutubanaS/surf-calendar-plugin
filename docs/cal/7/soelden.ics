@@ -7,28 +7,4 @@ X-WR-CALNAME:Ski: Sölden (7/10 and up)
 X-WR-TIMEZONE:Europe/Vienna
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:from7-2933e85eaa70fefd@surf-windows
-DTSTAMP:20261225T090000Z
-DTSTART:20261225T080000Z
-DTEND:20261225T110000Z
-SUMMARY:👍 Sölden 7.2/10 · 42 cm new snow · snowing · -4°C
-DESCRIPTION:Best 7.2/10 at 09:00. Forecast confidence: high.\n\nHour (local
- )  score  new snow  sky           temp   wind\nFri 09:00     7.2     42 cm
-    snowing         -4°C   30 km/h (g66)\nFri 10:00     7.2     43 cm   sn
- owing         -3°C   26 km/h (g70)\nFri 11:00     7.2     46 cm   snowing
-          -2°C   26 km/h (g67)\n\nWeather at 2690 m. Snow depth and new sn
- ow are the weather model's numbers\, not the resort's own snow report.\nNo
- tes: Two glaciers: snow from autumn on.\nGenerated 2026-12-25 09:00 UTC fr
- om Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar
- -plugin/#spot=soelden
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=soelden
-LOCATION:Sölden
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Sölden 7.2/10 · 42 cm new snow · snowing · -4°C
-TRIGGER;VALUE=DATE-TIME:20261225T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

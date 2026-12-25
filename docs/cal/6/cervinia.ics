@@ -8,26 +8,30 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-4e1ff66aca9fe5f0@surf-windows
-DTSTAMP:20261225T090000Z
-DTSTART:20261229T120000Z
+UID:from6-105debe52500c779@surf-windows
+DTSTAMP:20261225T100000Z
+DTSTART:20261229T080000Z
 DTEND:20261229T150000Z
-SUMMARY:🤏 Cervinia 6/10 · 105 cm of snow · sunny · -8°C
-DESCRIPTION:Best 6/10 at 13:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 13:00       6      0 cm   
- sunny           -8°C   10 km/h (g27)\nTue 14:00       6      0 cm   sunny
-            -8°C   10 km/h (g26)\nTue 15:00       6      0 cm   sunny     
-       -8°C    9 km/h (g26)\n\nWeather at 3000 m. Snow depth and new snow 
- are the weather model's numbers\, not the resort's own snow report.\nNotes
- : High\, long cruisers\, linked with Zermatt.\nGenerated 2026-12-25 09:00 
- UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-ca
- lendar-plugin/#spot=cervinia
+SUMMARY:🤏 Cervinia 6/10 · 105 cm of snow · sunny · -7°C
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nTue 09:00       6      0 cm   
+ sunny           -7°C   10 km/h (g37)\nTue 10:00       6      0 cm   sunny
+            -7°C   11 km/h (g37)\nTue 11:00       6      0 cm   sunny     
+       -7°C   11 km/h (g35)\nTue 12:00       6      0 cm   sunny          
+  -6°C   10 km/h (g35)\nTue 13:00       6      0 cm   sunny           -6°
+ C    9 km/h (g35)\nTue 14:00       6      0 cm   sunny           -6°C    
+ 9 km/h (g32)\nTue 15:00       6      0 cm   sunny           -6°C    8 km/
+ h (g32)\n\nWeather at 3000 m. Snow depth and new snow are the weather mode
+ l's numbers\, not the resort's own snow report.\nNotes: High\, long cruise
+ rs\, linked with Zermatt.\nGenerated 2026-12-25 10:00 UTC from Open-Meteo.
+ \n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=
+ cervinia
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cervinia
 LOCATION:Cervinia
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Cervinia 6/10 · 105 cm of snow · sunny · -8°C
+DESCRIPTION:🤏 Cervinia 6/10 · 105 cm of snow · sunny · -7°C
 TRIGGER;VALUE=DATE-TIME:20261229T050000Z
 END:VALARM
 END:VEVENT
