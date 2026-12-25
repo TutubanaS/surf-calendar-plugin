@@ -1,74 +1,73 @@
 # Handoff
 
-Where the work stands, for picking it up on another computer. Written 18 December 2026, last changed 25 December. The rules for the code are in `CLAUDE.md`; this file is only the state of the work. Update it when something here is done or changes; delete it when it is no longer needed.
+Where the work stands, for picking it up on another computer. Written 18 December 2026, rewritten 25 December 2026. The rules for the code are in `CLAUDE.md`; this file is only the state of the work. Update it when something here is done or changes; delete it when it is no longer needed.
 
 ## State right now
 
-- Everything is on `main`, the page included. The build on the owner's phone is a Release build of 22 December and holds all of it.
-- `infra/trigger.yml` lies untracked on the Windows computer, with a stash there with old `CLAUDE.md` and `README.md` lines about it.
-- The bot publishes 160 surf spots (NL 32, PT 65, MA 26, TR 11, ES 26) and 63 resorts.
-- App version 1.0; `docs/app.json` has `minimum` 1.0 and no notes.
+- Everything is on `main` and pushed. Nothing is stashed, there is no other branch.
+- The bot publishes 160 surf spots (NL 32, PT 65, MA 26, TR 11, ES 26) and 63 resorts, every three hours.
+- **The site** is https://fishforecast.app (bought at Porkbun on 25 December 2026, renews 25 December 2027; DNS at Porkbun: ALIAS to `apex-loadbalancer.netlify.com`, `www` CNAME to `fish-forecast-app.netlify.app`; certificate from Netlify). GitHub Pages stays as it is for the calendars and the data.
+- **The last push was not deployed to the site on purpose** (`[skip netlify]`): about 19 deploys since 24 December are some 285 of the month's 300 Netlify credits, and the site goes offline when they are used up. Waiting on GitHub for the next deploy: the home page's new opening (the words turn every four seconds, twenty sentences under them, a sky with sun, clouds, gulls and waves, and mountains with snow and no sun while it says snow). Look at Netlify's usage page first; in January, or with credits left, "Trigger deploy" publishes it. From now on `netlify.toml` only deploys when something the site is made of has changed.
+- **The app**: version 1.0, build 1. Build 1 was uploaded to App Store Connect on 24 December (internal TestFlight works; the external group still says "No Builds Available", not solved). The owner's phone has a newer Release build, installed by cable on 25 December 13:33, with everything below. That newer state has not been uploaded: it needs build 2.
+- `docs/app.json` has `minimum` 1.0 and no notes.
 
-## Done in the last days (newest first)
+## Where the owner wants to go next (said on 25 December, nothing built yet)
 
-- **25 December, night.** A scene of its own behind the waves of the day card at Scheveningen, Praia do Sul (Ericeira) and Kartalkaya (`docs/scenes`, `tools/scenes.mjs`), on the page and in the app. The home page's new opening (four seconds a turn, twenty sentences, a sky) waits on the local branch `opening-preview` for the owner's word. Store pictures are English only.
-- **25 December.** The site has its own address, https://fishforecast.app (Porkbun, renews on 25 December 2027; certificate from Netlify, renews itself). The calendars, `feed_base` and the app's data stay on GitHub's addresses.
-- **24 and 25 December.** Every surf spot and resort has a photograph (a few have none that is free and honest), two or three facts in eight languages and the year month by month (`docs/about/`, `year.json`, `notes/about.md`), on the page and in the app; the Release build of 25 December on the owner's phone has it. Seventeen more spots at Ericeira. Almagreira's point was 2 km off and is right now. Open from it: Kartepe's text says its lifts have no operator (December 2026), change it when they reopen; the model sees little snow at Sarıkamış and Sestriere, so their scores and years come out low; Turkish resorts worth adding, best first: Ergan, Konaklı, Nemrut, Yıldız Dağı, Mergabütan.
+The repository stays open source on GitHub. The data moves to a server of the owner's own: a cheap AWS machine fetches and serves the forecast, and the app talks to it, so that users can be followed there ("kullanıcıları takip ederiz"). ArtVista, the owner's other product, already has a good database that can be used for it.
 
-- **22 December.** App: how far each place is, lists sorted by distance, places open in Apple Maps or Google Maps; the wind and swell arrows in a light casing on every ground (page too), apart when they come from one way. Store pictures: nine, English for every language, made by `ios/Store/pictures/index.html`; the calendar icons in them are drawn. The long store description is still to be rewritten in plainer words. Camera picture: a CC0 photograph.
-- **Accuracy (21 December).** The forecast was measured for the first time, against six Dutch buoys and two coastal stations over eleven weeks (`tools/verify.py`), and its past forecasts in the git history against what came. Found and changed:
-  - The wind was the land's, 3 to 5 knots low. It is now the median of four models over the water. Of the hours called 5 or more at Wijk aan Zee and Scheveningen 71 % are right by the measurements instead of 51 %, false alarms 32 instead of 82. Scores fell by half a point to a point almost everywhere.
-  - ECMWF counts three times in the wave median. Smoothing the step tables was tried and brought nothing.
-  - Dutch forecasts are worth little from the fourth day on and nothing at a week, so calendars on short seas stop at four days (`sure_days`).
-  - What gets in at a spot is the mean of the coastline's table and rays over EMODnet's depths, by period (`tools/depth.py`). At five sheltered Dutch buoys that is off by 0.17 instead of 0.28. The hand-set windows of Scheveningen, Wijk aan Zee and Imsouane's bay were left alone.
-- **The page only, from a Windows computer (19 December).** The app was not touched and does not have any of this.
-  - **Wave map.** On the surf map moving lines show the hour's swell bending towards the shore and wrapping around breakwaters and headlands, fading where less arrives and where the waves break. This took the place of the fan that was open as item 1: the owner saw three mocks and chose this one. `tools/coast.py` writes `docs/sea/<spot>.json` (sea, land and walls on a grid, plus the coastline and the walls as lines) for every spot in the same run as `coast.json`, so a new spot gets its wave map from the command that is run for it anyway; all 143 are in. The page works out the rest for the hour shown (`seaSolve`, `seaEdge`, `seaPaint`, `seaDraw`; see "The wave map" in `CLAUDE.md`). The depth is a guess from the distance to land, the guide card says so, and the score does not use any of it.
-  - **The map** can be dragged and zoomed inside a fixed field around the spot (about 21 by 11 km; nearer in there is more room to move): drag, double-click, wheel (once the map was touched, or with Ctrl), two fingers, and the buttons. Map / Satellite on the surf side. The wind arrow is as heavy as the swell arrow.
-  - **Fixed:** the left column jumped up when a picker opened while the page was scrolled (the open menu took its `sticky` away).
-- **Fetching (18 December).** A request waits 10 s instead of 30, a run has 40 minutes, and the sea is fetched for half the spots a run (`marine_share`), so every run is about 500 requests. The four runs since, the first after midnight UTC among them, all finished green and ran both sides, with a fifth to a quarter of the requests timing out and tried again (the first was checked to have all 143 spots and 63 resorts; the others were not counted).
-- The bot's commit step rebases onto a push that landed during its run, so a push no longer wastes a run.
-- Spain: 26 spots, with coast tables, tide preferences from surf guides and cameras where the owner offers one.
-- Fetching: waiting is counted once on the clock (it was counted per worker and ended most runs after a third of the list), requests are paced by weight, the place that waited longest goes first. Wave models, tide and water temperature are reused for 6 hours from a cache kept by the workflow (`marine_hours`); weather every 3 hours. About 5,700 weighted calls a day of 10,000.
-- App, place screen: charts ease to the day's own scale half a second after the days rest; the notes come up over the map on a tap; a small map stays pinned above the forecast and follows a finger held on a chart; the place's name is leading-aligned for every place.
-- App, home: the list has a dark title bar (mark, stretch, scope name, dates); one spacing between the card, the chips, the picker and the list.
-- Tide and thunderstorms are in the score (bot, page, and the app's score sum). 90 of the 106 older tidal spots and 16 of the Spanish ones name a tide.
-- Calendar events carry a 06:00 reminder; resorts link their region's avalanche bulletin; `docs/today.json` feeds the widget; `docs/privacy.html`.
-- App: session log, widget (small, medium, lock screen), large text up to xxxLarge, morning note at 06:00, eight languages read twice, store listing and screenshots in `ios/Store/`.
-- Home water (bias) only lifts an hour that does not reach 5 by itself, and no further than 5.
+Nothing of this is decided in detail. What it touches, so that the first session on it does not find out the hard way:
+
+- **Who fetches.** Today a GitHub Action runs `surfwindows.py` and commits the outputs; the page, the app (`ForecastSource`, `RepoFile`) and the widget (`TodayStore`) read them from GitHub. A server can run the same script by cron and serve the same files, which keeps the app's reading code nearly as it is. Open-Meteo counts calls per address, so a server of one's own no longer shares a quota with other people's jobs.
+- **Calendars.** People have subscribed to `https://tutubanas.github.io/surf-calendar-plugin/cal/…`. Those addresses must go on answering, whatever else moves (`feed_base`).
+- **Installed apps** read `docs/data.js` and `docs/ski.js` from `main`. They must keep getting them until `minimum` in `docs/app.json` has moved everyone on.
+- **Following users changes what the app promises.** Today it says in four places that nothing is collected: `docs/privacy.html`, `ios/Store/review.txt` (App Privacy: "No, we do not collect data"), `ios/FishForecast/PrivacyInfo.xcprivacy` and the store listing ("NO ACCOUNT, NO ADS, NO TRACKING"), and the README. All of them, and the App Privacy answers in App Store Connect, have to change before a build that sends anything goes out; in the EU it also needs a lawful ground or consent. Decide first what is followed (anonymous counts of opens and places, or accounts) and write that down here.
+- **Open-Meteo** is free for non-commercial use only. The app is published by Vista Technologies BV: ask them or take a paid plan before the store (still open, see below).
+- Ask the owner which ArtVista database is meant and how to reach it; nothing about it is in this repository.
+
+## Done on 24 and 25 December (newest first)
+
+- **A scene of its own behind the waves of the day card** at Scheveningen (the pier, the wheel, a bungee jumper), Praia do Sul in Ericeira (the hotel with the green roofs, palms, a boat) and Kartalkaya (a crag, an eagle, a chairlift). `docs/scenes/<id>.svg` from `node tools/scenes.mjs`, announced in `docs/about/index.js`; the page lays it into the card, the app shows it in a web view without script. What stands in the water goes on under it (`DEEP`): the owner saw the pier's legs in the air on a small day. Rules in `notes/about.md`.
+- **The site's own address**, see above. Store listings and README point to it.
+- **Store pictures**: English only (`ios/Store/screenshots/en/`, nine); pictures 5 and 6 show the place screen with its photograph. The Dutch ones were deleted on the owner's word.
+- **The photograph and the words about a place** (`docs/about/`, `notes/about.md`): every surf spot and resort has two or three facts in eight languages and the year month by month (`year.json`, `tools/year.py`); 157 of 160 spots and 62 of 63 resorts have a photograph. On the page and in the app ("See more" opens in the photograph). On the ski side the photograph ends in mountains, not in waves.
+- **Seventeen more spots at Ericeira.** Almagreira's point was 2 km off and is right now.
+- **The home page**: the fish's way down the side without labels; the new opening (waiting for a deploy).
 
 ## Open, in the order I would take them
 
-1. **The ocean coasts are not measured.** Everything above was proven on the North Sea. For Portugal, Spain and Morocco there are only two stormy days of Spanish buoys behind the ECMWF weight, and nothing behind the size and period tables. The owner's logged sessions in the app are the way to learn more. Spots that fell most with the new sea floor and wind, worth a word from someone who knows them: Mareta, Agadir, Hash Point, Praia da Rocha, Panoramas, Essaouira.
-   Also: the thresholds of the wind in the score were set while the wind read too low.
-2. **Spacing on the place screen.** The home screen has one spacing value now (`HomeList.gap`); the place screen (day card, camera, what to take, map, forecast) was asked for in the same breath and is not done.
-3. **The bot's runs** finish now (see above). Still open: GitHub's own schedule starts some runs hours late, and two overlapping runs once failed on the push. `infra/trigger.yml` lies untracked on the Windows computer and was not looked at.
-4. **One ski hour whose sum does not add up**: Kitzbühel, the retold sum was 2.0 against the bot's 0.5 (one of 7,497 lift hours on 16 December). Not looked into.
-5. **France and Belgium** were dropped for now by the owner. There is room: about 50 more spots fit with a reserve. Research notes from the dropped survey were scratch files and are gone.
-6. **Scale ease after a swipe** starts about 1.4 s after the finger lifts (0.9 s until the track calls it rest, plus the asked-for 0.5 s). Shorten if it feels late on the phone.
-7. **Kartalkaya memorial note**: the mechanism exists (`notes` in `docs/app.json`, `kind: "memory"`); the text is the owner's to write.
+1. **Build 2 for TestFlight and the store.** Raise `CURRENT_PROJECT_VERSION` in `ios/Config/Shared.xcconfig` to 2, archive, upload. Then the long store description should name the photographs, the facts and the year. The external TestFlight group needs the build added to it and Apple's beta review.
+2. **Open-Meteo's agreement or a paid plan**, before the store.
+3. **Look at the scenes on the phone**: are they smooth, does the drawing come back without a blank moment after scrolling away, what does it do to the battery. On a big day at Praia do Sul the app's waves cover the hotel's terrace; on a day with seven lines the topmost bird comes close to the last line.
+4. **Photographs still missing**: Killer Point, Banana Point (only a banana stall in Aourir was found: `File:MA.SS.Aourir_2018-08-11_(Awrir)_03.jpg` on Commons, not used because it is not the beach), Mechi Chal (no free winter picture). So-so ones, worth replacing with the owner's own: Palandöken, Kartalkaya, Les 2 Alpes, Șureanu, Borșa, Muntele Mic.
+5. **Texts to keep an eye on**: Kartepe's says its lifts have no operator (true in December 2026): change it when they reopen. Kartalkaya's says to ask which lifts run.
+6. **The ski numbers are low where the model sees little snow**: Sarıkamış (18 good days a year) and Sestriere (13). The year chart says "natural snow only"; the daily scores have the same weakness. In `resorts.json` the `top` of Uludağ (2543) and Palandöken (3176) are summits, the lifts end near 2135 and 3141 m.
+7. **Turkish resorts worth adding**, best first: Ergan (Erzincan), Konaklı (Erzurum), Nemrut (Bitlis), Yıldız Dağı (Sivas), Mergabütan (Hakkâri). Coordinates were lift ends from OpenStreetMap: check them.
+8. **The ocean coasts are not measured.** Everything was proven on the North Sea. For Portugal, Spain and Morocco there are only two stormy days of Spanish buoys behind the ECMWF weight. The owner's logged sessions in the app are the way to learn more. Also: the wind thresholds of the score were set while the wind read too low.
+9. **Smaller**: one flaky UI test (`BannerTests.testTheCardAboutAPlaceWithoutAPhotographIsTheSameOnEveryDay` failed once right after a fresh install, passed alone); spacing on the place screen; one Kitzbühel ski hour whose retold sum does not add up; the scale ease after a swipe starts 1.4 s after the finger lifts; the Kartalkaya memorial note in `docs/app.json` is the owner's to write; France and Belgium were dropped for now.
 
 ## Cannot be done from a session
 
-- **Publishing.** Before the app can go out: App IDs for the app and the widget and the app's record in App Store Connect, the publisher's contact details there (shown in the EU), and Open-Meteo's agreement or a paid plan (see below).
-- **Background refresh** for the morning note has never been seen working: a simulator refuses it. It needs a real phone over a night.
-- **Native readers.** Both passes over the translations were machine work. The iOS label for "Remove Alarms" could not be confirmed in any language and is described instead of quoted.
-- **Still English in every language:** a spot's own `notes` from `spots.json`, and the bot's short surf window summary.
+- **Publishing**: the publisher's contact details in App Store Connect (shown in the EU), the listing, the pictures, App Privacy, the age rating (answers in `ios/Store/review.txt`), Submit for Review.
+- **Background refresh** for the morning note has never been seen working: it needs a real phone over a night.
+- **Native readers**: every translation is machine work, the facts about the places too.
 
 ## Worth knowing
 
 - The owner's e-mail address is in the repository (`ForecastSource.mail`) and on the privacy page, by their choice.
-- An installed copy of the app that predates a scoring change tells the old sum beside the new score. Raise `MARKETING_VERSION` in `ios/Config/Shared.xcconfig`, ship, then raise `minimum` in `docs/app.json` to move old copies on.
+- Netlify's free plan: 300 credits a month, 15 a deploy, 20 a gigabyte. `[skip netlify]` in the last commit's message of a push saves a deploy.
 - The 3-hourly runs are triggered from outside by the owner (`workflow_dispatch` at minute 17); GitHub's own schedule fires only now and then.
-- Open-Meteo's free service is for non-commercial use (private or non-profit). A company's app needs their agreement or a paid plan.
+- An installed copy of the app that predates a scoring change tells the old sum beside the new score. Raise `MARKETING_VERSION`, ship, then raise `minimum` in `docs/app.json`.
+- The Mac this was written on ran out of memory and killed every process three times in one night with several simulators, builds and agents at once: one simulator, one build, and agents one after another.
 
 ## Setting up on another computer
 
-- `git clone`, then for the bot: Python 3.10 or newer with `pytest` (`python -m venv … && pip install pytest`); `node` for the two parity scripts. Earlier sessions used a venv at `/tmp/ffvenv` and a `python` shim at `/tmp/ffbin`: those are per machine and not in the repository.
-- For the app: Xcode 26 or newer. For a real phone create `ios/Config/Local.xcconfig` with `DEVELOPMENT_TEAM = <team id>` (git-ignored, so it does not come with the clone).
+- `git clone`, then for the bot: Python 3.10 or newer with `pytest` and, for `tools/about.py photo`, Pillow (`python -m venv … && pip install pytest pillow`); `node` for the parity scripts, `tools/scenes.mjs` and the store pictures.
+- Not in the repository, worth copying from the old computer if it is at hand: `tools/.cache/year/` (47 MB: three years of weather for every place; without it `tools/year.py` asks Open-Meteo for two hours and most of a day's quota) and `tools/.cache/depth/` (690 MB of sea floor for `tools/coast.py`). Both are fetched again when missing.
+- For the app: Xcode 26 or newer. For a real phone create `ios/Config/Local.xcconfig` with `DEVELOPMENT_TEAM = <team id>` (git-ignored, so it does not come with the clone). The uploaded archive is on the old Mac only.
 - How we work:
-  - Everything in the repository is in English.
+  - Everything in the repository is in English; the owner writes Turkish and is answered in Turkish.
   - Pull first: the bot commits every few hours. Show a page change locally before it is pushed, at 390 and 320 pixels too.
-  - On Windows, tests run with `PYTHONUTF8=1`.
   - Every change in the app is animated; judge motion with the trace. After a change to a screen, look at it on the surf side and on the ski side.
-  - Words shown to the reader stay positive.
-  - Test on a temporary simulator and delete it.
+  - Words shown to the reader stay positive. Commits carry no "written with Claude" or co-author line (five commits of 25 December have one by mistake).
+  - What is drawn standing in water or snow goes on under the surface.
+  - Test on a temporary simulator and delete it. On Windows, tests run with `PYTHONUTF8=1`.

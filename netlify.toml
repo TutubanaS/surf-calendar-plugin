@@ -5,8 +5,10 @@
 [build]
   command = "sh site/build.sh"
   publish = "dist"
-  # exit 0 = no deploy: the last commit is the bot's (never on the very first build, where both refs are the same)
-  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git log -1 --format=%s | grep -q '^forecast update '"
+  # exit 0 = no deploy: the last commit is the bot's, or nothing the site is made of has changed since the last deploy (the
+  # app, the tools, the notes; the files the bot writes and the photographs come from GitHub Pages). Never on the very first
+  # build, where both refs are the same; and when git cannot compare, it deploys.
+  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && { git log -1 --format=%s | grep -q '^forecast update ' || git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- site netlify.toml docs ':(exclude)docs/data.js' ':(exclude)docs/ski.js' ':(exclude)docs/today.json' ':(exclude)docs/surf.ics' ':(exclude)docs/cal' ':(exclude)docs/about/*.webp'; }"
 
 [[redirects]]
   from = "/data.js"
