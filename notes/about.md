@@ -59,3 +59,22 @@ English sentence for the wide banner, at most 80 characters.
   the Canaries the surfers come in winter.
 
 After a change: `python tools/about.py` (checks everything and writes `index.js`).
+
+## A scene of its own on the day card
+
+At a few places something stands behind the waves of the day card that is only there: the pier with its turning wheel at
+Scheveningen, the hotel with the green roofs at Praia do Sul in Ericeira, an eagle circling over its rock at Kartalkaya
+("eagle rock"). It is a surprise, so nothing on the page or in the app announces it.
+
+`node tools/scenes.mjs` draws them and writes `docs/scenes/<id>.svg`: one drawing with its own CSS animations, no script,
+no picture, no font, no filter. `python tools/about.py` then puts `scene` into `docs/about/index.js` for those places
+(`w`, `h`, `line`: the height in the drawing that lies on the water line of the back wave, or on the top of the near range
+on a mountain; `at`: the edge of a wide card it keeps to; `room`: the points the card grows for it). The forecast page lays
+the file into the card (`syncEgg`), the app shows it in a web view without JavaScript. A place without a file, and an app
+or a page that could not fetch it, has the plain card.
+
+For a new one: add a drawing and a line in `SCENES` to `tools/scenes.mjs`. Every class and animation name begins with `e-`
+(the page lays the file into its own document), nothing may come into view or leave it inside the box (on a wide card the
+box ends in the middle of the card: birds fly closed rounds, the boat turns round), and what moves has to be worth a second
+look: look at it at 390 px and on a wide screen before it goes out.
+

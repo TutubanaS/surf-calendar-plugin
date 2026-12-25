@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ABOUT = ROOT / "docs" / "about"
 YEAR = ROOT / "year.json"
+SCENES = ROOT / "docs" / "scenes"         # the drawings behind the waves of a few day cards, written by tools/scenes.mjs
 LANGS = ["en", "tr", "nl", "de", "fr", "es", "pt", "ar"]
 SIZE = (1600, 1000)
 MOST_BYTES = 260_000
@@ -106,7 +107,44 @@ def check(only: list[str]) -> int:
         for line in bad:
             print(f"{path.stem}: {line}")
         wrong += len(bad)
+    if not only:
+        for line in scene_problems():
+            print(line)
+            wrong += 1
     return wrong
+
+
+def scene_of(place: str) -> dict | None:
+    """What the page and the app have to know of a place's scene before its file has come: its size, the line in it
+    that lies on the water, the edge of a wider card it keeps to, and the room the card makes for it."""
+    path = SCENES / f"{place}.svg"
+    if not path.exists():
+        return None
+    head = path.read_text(encoding="utf-8")[:400]
+    box = re.search(r'viewBox="0 0 (\d+) (\d+)"', head)
+    said = {k: re.search(rf'data-{k}="([^"]+)"', head) for k in ("line", "at", "room")}
+    if not box or not all(said.values()):
+        raise SystemExit(f"docs/scenes/{place}.svg: no viewBox, data-line, data-at or data-room: made by tools/scenes.mjs?")
+    return {"w": int(box[1]), "h": int(box[2]), "line": int(said["line"][1]), "at": said["at"][1], "room": int(said["room"][1])}
+
+
+def scene_problems() -> list[str]:
+    """A scene is laid into the page as it is, so it may hold a drawing and its CSS and nothing else."""
+    known, bad = {s["id"] for s in places()}, []
+    for path in sorted(SCENES.glob("*.svg")):
+        text = path.read_text(encoding="utf-8")
+        if path.stem not in known:
+            bad.append(f"scenes/{path.name}: no such place in spots.json or resorts.json")
+        for no in ("<script", "href", "url(http", "@import", "<image", "<foreignObject", "filter"):
+            if no in text:
+                bad.append(f"scenes/{path.name}: has {no.strip()!r} in it")
+        for name in set(re.findall(r'class="([^"]+)"', text)):
+            if any(not c.startswith("e-") for c in name.split()):
+                bad.append(f"scenes/{path.name}: the class {name!r} does not begin with e-")
+        if re.search(r"\son[a-z]+=", text):
+            bad.append(f"scenes/{path.name}: has an event handler in it")
+        scene_of(path.stem)
+    return bad
 
 
 def build() -> str:
@@ -124,6 +162,8 @@ def build() -> str:
             entry["busy"] = data["busy"]
         if s["id"] in years:
             entry["year"] = years[s["id"]]
+        if scene_of(s["id"]):
+            entry["scene"] = scene_of(s["id"])
         if entry:
             out[s["id"]] = entry
     return "window.ABOUT=" + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n"

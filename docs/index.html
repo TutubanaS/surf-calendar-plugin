@@ -327,6 +327,12 @@ opacity:0;transform:translateX(3rem);pointer-events:none;transition:opacity .25s
  .gear-on .gearb{flex-direction:row-reverse;padding:0 .85rem 0 .45rem}}
 .scene.swap .say,.scene.swap .saymore{opacity:0}
 .sw{z-index:1}
+/* a scene of its own behind the waves, at the few places that have one (docs/scenes, tools/scenes.mjs; syncEgg) */
+.egg{position:absolute;pointer-events:none;opacity:0;transition:opacity .5s ease}
+.egg.in{opacity:1} .egg svg{display:block;width:100%;height:100%}
+.egg.right{right:0} .egg.left{left:0} .egg.center{left:50%;transform:translateX(-50%)}
+.gear-on .egg.in{opacity:0}
+.scene.has-egg::after{content:"";display:block;height:var(--room,0px)}
 .scene{min-height:19.5rem} .scene .say{margin:0 0 .4rem;position:relative;max-width:22ch;min-height:2.4em}
 .scene .saymore{position:relative;max-width:44rem;columns:17rem 2;column-gap:2.2rem}      /* side by side where the card is wide: half as high */
 .scene .saymore li{break-inside:avoid} .scene .saymore li:first-child{margin-top:0}
@@ -1910,7 +1916,7 @@ function sceneHTML0(say) {
   if (say.ski) return skiSceneHTML(say);
   const sc = sceneParts(say);
   return `<div class="${sc.cls}"><span class="sk s-sun"></span><span class="sk s-cloud"></span><span class="sk s-rain"></span>`
-    + '<span class="sun">' + SUN + '</span><span class="clouds"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></span><span class="rain">' + RAIN + '</span>'
+    + '<span class="sun">' + SUN + '</span><span class="clouds"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></span><span class="rain">' + RAIN + '</span><span class="egg"></span>'
     + `<p class="say">${esc(say.head)}</p><ul class="saymore">${linesHTML(say)}</ul>` + gearBits(say)
     + `<svg class="sw" viewBox="0 0 ${sc.W} 120" preserveAspectRatio="none" aria-hidden="true">`
     + sc.layers.map(l => `<g style="--d:${l[1]}s"><path d="${l[0]}" fill="${l[2]}"/></g>`).join('') + '</svg></div>';
@@ -1933,6 +1939,41 @@ function morphScene(scene, say, key) {      // the day card stays and eases into
     g.style.setProperty('--d', sc.layers[n][1] + 's');
   });
   if (sc.cap) scene.querySelectorAll('.mtn .cap').forEach((r, n) => { r.style.transform = `scaleY(${(sc.cap[n] / 170).toFixed(3)})`; });
+  if ((scene.querySelector('.egg') || {dataset: {}}).dataset.id) scene.classList.add('has-egg');
+}
+/* A scene of its own at a few places: the pier behind the waves at Scheveningen, the eagle over its rock at Kartalkaya.
+   window.ABOUT says which places have one (`scene`: its size, the line in it that lies on the water or on the near range,
+   the edge of a wide card it keeps to, the room the card makes for it); the drawing is docs/scenes/<id>.svg, with its own
+   CSS and no script, and is laid into the card as it is. Without a file the card is the plain one. */
+const eggs = {};
+function layEgg(scene, box, e) {
+  const w = scene.clientWidth, k = Math.max(.7, Math.min(1.2, w / e.w)), ski = scene.classList.contains('ski-scene');
+  const front = scene.querySelector(ski ? '.mtn' : '.sw'), tall = front ? front.getBoundingClientRect().height : 0;
+  // how high over the card's foot the line lies: the back wave's level, or the top of the near range
+  const line = ski ? 24 * Math.max(w / 1200, tall / 170) : tall * (1 - 62 / 120);
+  box.className = 'egg ' + e.at + (box.classList.contains('in') ? ' in' : '');
+  box.style.width = (e.w * k).toFixed(1) + 'px';
+  box.style.height = (e.h * k).toFixed(1) + 'px';
+  box.style.bottom = (line - (e.h - e.line) * k).toFixed(1) + 'px';
+  scene.style.setProperty('--room', Math.round(e.room * k) + 'px');
+}
+function syncEgg(s) {
+  const scene = document.querySelector('#detail .scene'), box = scene && scene.querySelector('.egg');
+  if (!box) return;
+  const e = aboutOf(s).scene, want = e && location.protocol !== 'file:' ? s.id : '';
+  scene.classList.toggle('has-egg', !!want);
+  if ((box.dataset.id || '') !== want) { box.dataset.id = want; box.textContent = ''; box.classList.remove('in'); }
+  if (!want) return;
+  layEgg(scene, box, e);
+  if (box.firstChild) return;
+  (eggs[want] || (eggs[want] = fetch('scenes/' + want + '.svg').then(r => r.ok ? r.text() : ''))).then(text => {
+    if (box.dataset.id !== want || box.firstChild) return;
+    const svg = text && new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
+    if (!svg || svg.nodeName !== 'svg') { box.dataset.id = ''; scene.classList.remove('has-egg'); return; }       // no file after all: the plain card
+    svg.querySelectorAll('script').forEach(x => x.remove());
+    box.append(document.importNode(svg, true));
+    requestAnimationFrame(() => box.classList.add('in'));
+  }).catch(() => {});
 }
 function setDay(key, keepScroll) {
   const s = cur(), root = el('detail'), scene = root.querySelector('.scene'), table = view === 'table';
@@ -2652,6 +2693,7 @@ function placeDetail(s, before, say, after) {
     scene = wrap.querySelector(':scope > .scene');
     scene.dataset.key = key;
   }
+  syncEgg(s);
   renderCam(s, scene);
   renderAbout(s);
   renderBan(s);
@@ -4290,6 +4332,7 @@ function skiSceneHTML(say) {
     + pan(1, 150, `<path d="${FAR}" class="far"/><path d="${FAR}" class="snowcap" clip-path="url(#cap1)"/><path d="${FAR_SHADE}" class="shade" clip-path="url(#farclip)"/>`)
     + '<g class="fogs"><rect class="fog f1" x="-300" y="70" width="1800" height="46"/><rect class="fog f2" x="-300" y="104" width="1800" height="40"/></g>'
     + pan(2, 90, `<path d="${MID}" class="mid"/><path d="${MID}" class="snowcap" clip-path="url(#cap2)"/><path d="${MID_SHADE}" class="shade" clip-path="url(#midclip)"/>`)
+    + '</svg><span class="egg"></span><svg class="mtn" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
     + pan(3, 48, `<path d="${NEAR}" class="near"/><path d="${TREES}" class="trees"/>`) + '</svg>'
     + '<span class="snow">' + SNOWFALL + '</span><span class="rain">' + RAIN + '</span></div>';
 }
@@ -4739,7 +4782,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeGuide
 document.addEventListener('click', e => { if (ddOpen && !e.target.closest('.dd')) { ddOpen = null; renderTabs(); } });
 window.addEventListener('scroll', closeGuide, true);
 let lastWidth = window.innerWidth;
-window.addEventListener('resize', () => { if (window.innerWidth !== lastWidth) { lastWidth = window.innerWidth; closeGuide(); fitScene(); } });
+window.addEventListener('resize', () => { if (window.innerWidth !== lastWidth) { lastWidth = window.innerWidth; closeGuide(); syncEgg(cur()); fitScene(); } });
 desktop.addEventListener('change', renderList);
 window.addEventListener('resize', () => { if (state.mapH) updateMap(cur(), state.mapH, true); });
 narrow.addEventListener('change', () => { renderDetail(); applyPan(true); if (!narrow.matches && menu.open) menu.close(); });
