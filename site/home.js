@@ -66,7 +66,7 @@ const SAY = [['Every hour at 160 surf spots gets a score from 0 to 10.', 'It fol
   ['Every hour at 63 ski resorts gets a score from 0 to 10.', 'The forecast is for high up on the lifts, not for the village.', 'It says where the snow turns to rain.', 'New snow, snow on the ground, sky and wind in one number.', 'Too much wind and the lifts stop. The score knows.', 'It says which skis, goggles and layers to take.', 'Live cameras show the slopes before you leave.', 'Powder days go straight into your calendar.', 'From Uludağ to Zermatt, by way of Bansko.', 'On a powder day it points you to the avalanche bulletin.']];
 const say_ = $('say'), said = [0, 0]; let saying = 0;
 const say = i => { const text = SAY[i][said[i]++ % SAY[i].length]; say_.classList.add('swap'); clearTimeout(saying); saying = setTimeout(() => { say_.textContent = text; say_.classList.remove('swap'); }, 230); };
-const dawn = $('dawn'), [cold_, sea_0, snow_0] = ['.cold', '.sea', '.snow'].map(q => dawn.querySelector(q));
+const dawn = $('dawn'), [cold_, sea_0, snow_0, sun_0] = ['.cold', '.sea', '.snow', '.sun'].map(q => dawn.querySelector(q));
 const turnTo = i => { if (i === showing) return; showing = i; if (playing) say(i); words_.forEach((w, k) => { w.classList.toggle('was', k !== i && w.classList.contains('on')); w.classList.toggle('on', k === i); }); };
 const sized = () => { if (live) live.size(pw, Math.min(devicePixelRatio || 1, 3)); };
 app(box).then(a => { live = a; sized(); live.draw(appAt); }).catch(e => console.warn(e));
@@ -106,7 +106,7 @@ function place(q) {
   const warm = step(p, .722, .79), cold = step(p, .8, .88), sand = [249, 224, 172], b = [227, 233, 242]; set(stage, 'background', `rgb(${[221, 228, 227].map((v, i) => Math.round(mix(mix(mix(mix(v, b[i], tone), sand[i], warm), b[i], cold), 243, step(p, 1.49, 1.535))))})`);
   held2 = held2.map((v, i) => v + (hand[i] - v) * (1 - Math.exp(-beat_ * 6)));
   playing = !film && !calm.matches && d < .03; tone += ((d < .05 && showing ? 1 : 0) - tone) * (1 - Math.exp(-beat_ * 3.4)); set(box, 'visibility', d < .2 ? 'visible' : 'hidden'); set(box, 'opacity', +(1 - step(d, 0, .12)).toFixed(3));
-  { const t = +tone.toFixed(2), v = 1 - step(d, .02, .16); set(dawn, 'opacity', +v.toFixed(3)); set(dawn, 'visibility', v > .01 ? 'visible' : 'hidden'); set(cold_, 'opacity', t); set(snow_0, 'opacity', t); set(sea_0, 'opacity', 1 - t); }
+  { const t = +tone.toFixed(2), v = 1 - step(d, .02, .16); set(dawn, 'opacity', +v.toFixed(3)); set(dawn, 'visibility', v > .01 ? 'visible' : 'hidden'); set(cold_, 'opacity', t); set(snow_0, 'opacity', t); set(sea_0, 'opacity', 1 - t); set(sun_0, 'opacity', 1 - t); }      // (no sun while it snows)
   const s0 = narrow ? Math.min(1, (H - words - 40) / ph) : 1, top = words + ph * s0 / 2, tilt = 1 - step(d, .02, .17), score = step(p, .52, .6), aside = step(p, .7, .73), over = step(p, .785, .885), flip = 180 * over;
   const sea = narrow ? {x: W / 2, y: top + 18, near: s0} : {x: W * .67, y: H * .54, near: 1};
   const rest = {x: narrow ? W / 2 : W * .7, y: narrow ? H - ph * .5 - H * .035 : H * .53, near: 1};
