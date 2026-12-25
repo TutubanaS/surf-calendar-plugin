@@ -9,6 +9,7 @@
 // it is hidden by what the card draws in front. `data-at` says which edge of a wider card it keeps to, `data-room`
 // how many points the card grows for it. Every class and every animation begins with "e-", because the page lays the
 // file into its own document. Nothing may come into view or leave it inside the box: on a wide card that is seen.
+// Whatever stands in water or snow is drawn on down to the foot of the file, never cut off at the line.
 // No filters: the drawing is painted again for every frame, on a phone too.
 import {mkdirSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
@@ -21,6 +22,9 @@ const L = (d, s, w, o = '') => `<path d="${d}" fill="none" stroke="${s}" stroke-
 const T = n => Array.from({length: n}, (_, i) => i);
 const G = (x, y, k, s) => `<g transform="translate(${x} ${y}) scale(${k})">${s}</g>`;
 const n1 = v => +v.toFixed(1);
+// What stands in the water goes on under it, down to the foot of the file: the card's waves are as high as the day's, and on
+// a small day legs that ended at the water line stood in the air (the owner saw that at Scheveningen on the phone).
+const DEEP = 170;
 const C = {paper: '#F6F3EA', shade: '#DDE1DA', stone: '#CFC8B6', stone2: '#B4AC98', sea: '#18343F', teal: '#3B7278', glass: '#31535C', sand: '#E8D6AE',
   green: '#3E8059', green2: '#2C6246', brick: '#B4553D', gold: '#E0A94A', bush: '#5C8A5E', bush2: '#44704C', steel: '#4B646B'};
 
@@ -43,7 +47,7 @@ function pier(len = 1180) {
     + T(20).map(i => { const a = i * Math.PI / 10; return `<g transform="translate(${n1(cx + (r + 3) * Math.cos(a))} ${n1(cy + (r + 3) * Math.sin(a))})"><g class="e-pod">${R(-6, 0, 12, 13, i % 5 ? C.glass : C.gold, 3.5)}${R(-3.5, 3, 7, 4, i % 5 ? '#8FAEB0' : '#F6E3B5', 1)}</g></g>`; }).join('')
     + `</g><circle cx="${cx}" cy="${cy}" r="11" fill="${C.glass}"/><circle cx="${cx}" cy="${cy}" r="4" fill="${C.gold}"/>`;
   // legs, then the two decks over them
-  o += T(Math.floor((len - 330) / 62)).map(i => R(350 + i * 62, -64, 8, 70, legs[i % 5])).join('') + T(20).map(i => R(n1(34 + i * 15.6), -62, 6, 68, i % 7 == 3 ? '#7C9A4E' : '#6E8287')).join('') + T(9).map(i => R(452 + i * 17, -62, 6, 68, '#6E8287')).join('');
+  o += T(Math.floor((len - 330) / 62)).map(i => R(350 + i * 62, -64, 8, 64 + DEEP, legs[i % 5])).join('') + T(20).map(i => R(n1(34 + i * 15.6), -62, 6, 62 + DEEP, i % 7 == 3 ? '#7C9A4E' : '#6E8287')).join('') + T(9).map(i => R(452 + i * 17, -62, 6, 62 + DEEP, '#6E8287')).join('');
   o += R(330, -92, len - 330, 30, C.glass) + T(Math.floor((len - 330) / 21)).map(i => `<rect class="e-pane" style="--w:${-(i * 37 % 60) / 10}s" x="${334 + i * 21}" y="-88" width="3" height="20" fill="#8FAEB0"/>`).join('')
     + R(330, -98, len - 330, 8, C.paper) + R(326, -68, len - 326, 9, C.paper) + R(444, -66, 168, 8, C.shade) + T(2).map(i => R(640 + i * 76, -116, 46, 18, C.shade, 2) + R(644 + i * 76, -111, 38, 8, C.teal)).join('');
   // people out for a walk on the upper deck
@@ -66,11 +70,11 @@ function hotel() {       // 800 wide, stands on its terrace
   };
   const pine = (x, h, w) => L(`M${x} -50V${-50 - h}`, '#5B4A3A', 4) + T(9).map(i => { const y = n1(-50 - h * (.2 + i * .09)), k = n1(w * (1 - i * .095)); return P(`M${x - k} ${y + 5}Q${x} ${y - 9} ${x + k} ${y + 5}Q${x} ${y + 1} ${x - k} ${y + 5}Z`, i % 2 ? C.bush2 : C.green2); }).join('');
   const palm = (x, h) => L(`M${x} -50Q${x + 3} ${-50 - h / 2} ${x} ${-50 - h}`, '#7A6148', 5) + T(8).map(i => { const t = Math.PI * (1.05 + i * .13); return L(`M${x} ${-50 - h}Q${n1(x + 20 * Math.cos(t))} ${n1(-50 - h + 30 * Math.sin(t))} ${n1(x + 34 * Math.cos(t))} ${n1(-50 - h + 22 * Math.sin(t) + 12)}`, C.bush, 4.5); }).join('');
-  const terrace = P('M-110 6V-34H-60V-52H800V6Z', C.stone) + T(46).map(i => R(-52 + (i * 37) % 840, -46 + ((i * 13) % 5) * 9, 18, 4, C.stone2, 1, 'opacity=".55"')).join('') + R(-64, -57, 868, 6, C.paper) + T(54).map(i => R(-60 + i * 16, -68, 3, 12, C.paper)).join('') + R(-62, -70, 862, 3, C.paper) + T(6).map(i => `<circle cx="${520 + i * 42}" cy="-26" r="7" fill="${C.sea}"/>`).join('');
+  const terrace = P(`M-110 ${DEEP}V-34H-60V-52H800V${DEEP}Z`, C.stone) + T(46).map(i => R(-52 + (i * 37) % 840, -46 + ((i * 13) % 5) * 9, 18, 4, C.stone2, 1, 'opacity=".55"')).join('') + R(-64, -57, 868, 6, C.paper) + T(54).map(i => R(-60 + i * 16, -68, 3, 12, C.paper)).join('') + R(-62, -70, 862, 3, C.paper) + T(6).map(i => `<circle cx="${520 + i * 42}" cy="-26" r="7" fill="${C.sea}"/>`).join('');
   return wing(0, 140, -150, 6) + wing(134, 250, -168, 10) + R(282, -240, 30, 16, C.paper) + R(280, -244, 34, 5, C.shade) + R(286, -236, 22, 5, C.glass) + wing(380, 400, -182, 15)
     + sway(70, 'e-pine', pine(70, 150, 30)) + sway(330, 'e-pine e-b', pine(330, 128, 28)) + sway(505, 'e-pine e-c', pine(505, 205, 40)) + sway(430, 'e-palm', palm(430, 72)) + sway(640, 'e-palm e-b', palm(640, 58)) + terrace;
 }
-const rocks = (x0, n) => T(n).map(i => { const x = x0 + i * 46, h = 16 + ((i * 29) % 19), w = 52 + ((i * 17) % 23); return P(`M${x} 10L${n1(x + w * .16)} ${n1(-h * .7)}L${n1(x + w * .45)} ${-h}L${n1(x + w * .8)} ${n1(-h * .62)}L${x + w} 10Z`, i % 2 ? C.stone2 : '#948B77'); }).join('');
+const rocks = (x0, n) => T(n).map(i => { const x = x0 + i * 46, h = 16 + ((i * 29) % 19), w = 52 + ((i * 17) % 23); return P(`M${x} ${DEEP}V10L${n1(x + w * .16)} ${n1(-h * .7)}L${n1(x + w * .45)} ${-h}L${n1(x + w * .8)} ${n1(-h * .62)}L${x + w} 10V${DEEP}Z`, i % 2 ? C.stone2 : '#948B77'); }).join('');
 const boat = `<g class="e-sail"><g class="e-turn"><g class="e-bob">${P('M-20 0L-15 8.500H14L21 0Z', C.brick)}${R(-18.5, -1.6, 38.5, 3, C.paper, 1.2)}${R(-7, -9.5, 13, 8.5, C.paper, 1.2)}${R(-4.5, -7.5, 8, 3.6, C.glass, .8)}${L('M5 -9.500V-22', C.steel, 1.4)}${P('M5.500 -22h8l-2.500 2.600 2.500 2.600h-8z', C.gold)}</g></g></g>`;
 const puff = (x, y, w) => `<g transform="translate(${x} ${y})"><g class="e-puff" style="--w:${w}s"><circle r="4.2" fill="#fff"/><circle cx="5" cy="-2.600" r="3" fill="#fff"/><circle cx="-5" cy="-2" r="2.600" fill="#fff"/><circle cx="1" cy="-6" r="2" fill="#fff"/></g></g>`;
 const ericeira = () => bird('M250 52C290 36 350 40 346 54C340 68 218 68 250 52Z', 24, -3, .8) + bird('M60 74C80 62 110 66 104 78C96 92 44 88 60 74Z', 14, 0, .7)
