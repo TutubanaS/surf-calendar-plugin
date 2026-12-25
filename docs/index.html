@@ -403,7 +403,7 @@ background:var(--foam);border-radius:1px;pointer-events:none}
 .bpic{position:absolute;inset:0;animation:show .4s ease}          /* its colour holds the place until the photograph has come */
 .bpic img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
 .bpic.in img{opacity:1}
-.bpics,.bshade,.bdark{position:absolute;left:0;right:0;top:0;height:var(--h)}      /* the photograph keeps its place and size when the banner opens */
+.bpics,.bshade,.bdark{position:absolute;left:0;right:0;top:0;height:calc(var(--h) - 3px)}      /* the photograph keeps its place and size when the banner opens */
 .bshade{background:linear-gradient(rgba(14,30,38,.18),rgba(14,30,38,0) 35%,rgba(14,30,38,.72) 92%)}
 .bdark{height:calc(var(--h) + 3px);background:linear-gradient(rgba(20,42,52,.76),var(--sea) 90%);opacity:0;transition:opacity .4s ease}
 .bin{position:relative;height:100%;max-width:58rem;box-sizing:border-box;margin:0 auto;padding:0 1.25rem}
@@ -449,6 +449,12 @@ background:var(--foam);border-radius:1px;pointer-events:none}
 @keyframes drift1{to{transform:translateX(-6.3%)}}
 @keyframes drift2{from{transform:translateX(-7.25%)}}
 @keyframes heave{from{transform:translateY(-2px)} to{transform:translateY(1px)}}
+/* on a mountain two ridges stand there instead: they never rise and fall, and slide past as slowly as those of the day card */
+.bwave.peaks,body.ski .bwave{display:none} body.ski .bwave.peaks{display:block}
+.has-ban .bwave.peaks{animation:none} .bwave .cap{filter:none}
+.has-ban .bwave.peaks svg{animation:ridge 95s linear infinite}
+.has-ban .bwave.peaks svg+svg{animation:ridge 65s linear infinite}
+@keyframes ridge{to{transform:translateX(-25%)}}
 @media (prefers-reduced-motion:reduce){.has-ban .bwave,.has-ban .bwave svg{animation:none!important}}
 .has-ban .daybar{margin-top:1.4rem}
 .dh.low{display:none}
@@ -2373,11 +2379,26 @@ const paperWave = (y, long, from) => {      // one sheet: a crest every `long` p
   for (let x = -from, up = -1; x < 4000; x += long / 2, up = -up) d += `c${(long * .182).toFixed(1)} 0 ${(long * .318).toFixed(1)} ${12 * up} ${long / 2} ${12 * up}`;
   return d + 'V60Z';
 };
+// one ridge for a resort: [x, y] of each top and each saddle, the same again every 1000; the tops above `snow` are white
+const paperRidge = (pts, snow) => {
+  const all = [0, 1, 2, 3, 4].flatMap(k => pts.map(([x, y]) => [x + k * 1000, y]));
+  const edge = `M0 60L${all.map(q => q.join(' ')).join('L')}V60Z`;
+  const caps = snow == null ? '' : all.map(([x, y], i) => {
+    const a = all[i - 1], b = all[i + 1];
+    if (!a || !b || y >= snow || a[1] < y || b[1] < y) return '';
+    const h = (snow - y), at = (q, d) => [x + (q[0] - x) * d / (q[1] - y), y + d].map(v => v.toFixed(1)).join(' ');
+    return `M${x} ${y}L${at(b, h)}L${(x + 5)} ${(y + h * .7).toFixed(1)}L${x - 3} ${(y + h * 1.15).toFixed(1)}L${x - 10} ${(y + h * .75).toFixed(1)}L${at(a, h * .95)}Z`;
+  }).join('');
+  return [edge, caps];
+};
+const RIDGES = [[[[0, 28], [70, 12], [118, 21], [190, 0], [262, 20], [318, 10], [380, 24], [470, 5], [540, 20], [610, -3], [700, 20], [752, 12], [820, 25], [905, 7]], 10, '#566B9C'],
+  [[[0, 32], [95, 17], [150, 25], [235, 9], [330, 29], [420, 19], [480, 27], [575, 6], [680, 30], [765, 15], [830, 25], [900, 18]], null, 'var(--sea)']];
 banEl.innerHTML = '<div class="bpics"></div><div class="bshade"></div><div class="bdark"></div><div class="bin">'
   + `<div class="bact"><button type="button" class="bbtn bback" data-home="1">${BACK}</button><button type="button" class="bbtn bfav">${STAR}<span class="blab"></span></button>`
   + '<button type="button" class="bbtn bsub" data-sub="1" aria-haspopup="dialog">Subscribe to calendar</button></div>'
   + '<div class="btext"><h2></h2><p><span class="bwhere"></span><span class="bhook"></span><button type="button" class="bmore" aria-expanded="false" aria-controls="babout"><span>See more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></p></div><a class="bcred" target="_blank" rel="noopener"></a><div class="babout" id="babout"></div></div>'
-  + `<div class="bfoot"><div class="bwave" aria-hidden="true">${[[24, 252, 60, '#3B7278'], [36, 290, 200, 'var(--sea)']].map(([y, long, from, ink]) => `<svg viewBox="0 0 4000 40" preserveAspectRatio="none"><path d="${paperWave(y, long, from)}" fill="${ink}"/></svg>`).join('')}</div></div>`;
+  + `<div class="bfoot"><div class="bwave" aria-hidden="true">${[[24, 252, 60, '#3B7278'], [36, 290, 200, 'var(--sea)']].map(([y, long, from, ink]) => `<svg viewBox="0 0 4000 40" preserveAspectRatio="none"><path d="${paperWave(y, long, from)}" fill="${ink}"/></svg>`).join('')}</div>`
+  + `<div class="bwave peaks" aria-hidden="true">${RIDGES.map(([pts, snow, ink]) => { const [edge, caps] = paperRidge(pts, snow); return `<svg viewBox="0 0 4000 40" preserveAspectRatio="none"><path d="${edge}" fill="${ink}"/>${caps && `<path class="cap" d="${caps}" fill="#E9F0FB"/>`}</svg>`; }).join('')}</div></div>`;
 const banOn = () => el('detail').classList.contains('has-ban');
 let banKey = null;
 function renderBan(s) {
