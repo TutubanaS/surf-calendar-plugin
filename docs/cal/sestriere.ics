@@ -8,40 +8,13 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:3a5de1aa24f4234b@surf-windows
-DTSTAMP:20261226T210000Z
-DTSTART:20261231T090000Z
-DTEND:20261231T150000Z
-SUMMARY:🤏 Sestriere 6/10 · 13 cm new snow · snowing · -4°C
-DESCRIPTION:Best 6/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nThu 10:00     5.5     11 cm   
- snowing         -3°C   12 km/h (g36)\nThu 11:00     5.5     12 cm   snowi
- ng         -3°C   12 km/h (g48)\nThu 12:00       6     13 cm   snowing   
-       -4°C   13 km/h (g43)\nThu 13:00       6     14 cm   snowing        
-  -4°C   14 km/h (g38)\nThu 14:00       6     15 cm   snowing         -4°
- C   14 km/h (g37)\nThu 15:00     5.2     15 cm   snowing         -5°C   1
- 5 km/h (g37)\n\nWeather at 2330 m. Snow depth and new snow are the weather
-  model's numbers\, not the resort's own snow report.\nNotes: Via Lattea: b
- ig\, sunny and dry.\nGenerated 2026-12-26 21:00 UTC from Open-Meteo.\n\nFu
- ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=sestri
- ere
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sestriere
-LOCATION:Sestriere
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Sestriere 6/10 · 13 cm new snow · snowing · -4°C
-TRIGGER;VALUE=DATE-TIME:20261231T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:fd097b07fb2cb643@surf-windows
 DTSTAMP:20261226T210000Z
 DTSTART:20270101T100000Z
 DTEND:20270101T120000Z
-SUMMARY:🤏 Sestriere 6/10 · 4 cm new snow · sunny · -11°C
+SUMMARY:🤏 Sestriere 6/10 · 3 cm new snow · sunny · -11°C
 DESCRIPTION:Best 6/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nFri 11:00       6      4 cm   
+ score  new snow  sky           temp   wind\nFri 11:00       6      3 cm   
  sunny          -11°C    4 km/h (g34)\nFri 12:00       5      2 cm   partl
  y sunny    -9°C    6 km/h (g34)\n\nWeather at 2330 m. Snow depth and new 
  snow are the weather model's numbers\, not the resort's own snow report.\n
@@ -53,7 +26,7 @@ LOCATION:Sestriere
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Sestriere 6/10 · 4 cm new snow · sunny · -11°C
+DESCRIPTION:🤏 Sestriere 6/10 · 3 cm new snow · sunny · -11°C
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT

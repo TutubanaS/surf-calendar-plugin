@@ -12,16 +12,16 @@ UID:de60edaca039c73c@surf-windows
 DTSTAMP:20261226T210000Z
 DTSTART:20261230T060000Z
 DTEND:20261230T130000Z
-SUMMARY:🤏 Palandöken 6/10 · 13 cm new snow · snowing · -9°C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nWed 09:00       6     13 cm   
- snowing         -9°C   10 km/h (g29)\nWed 10:00       6     12 cm   cloud
- y          -9°C    9 km/h (g18)\nWed 11:00       6     12 cm   cloudy    
-       -9°C    9 km/h (g18)\nWed 12:00       6     12 cm   cloudy         
-  -9°C    9 km/h (g18)\nWed 13:00       6     12 cm   snowing         -9°
- C    9 km/h (g20)\nWed 14:00       6     12 cm   snowing         -9°C    
- 9 km/h (g20)\nWed 15:00       6     12 cm   snowing         -9°C    9 km/
- h (g20)\n\nWeather at 2850 m. Snow depth and new snow are the weather mode
+SUMMARY:🤏 Palandöken 5/10 · 8 cm new snow · snowing · -8°C
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nWed 09:00       5      8 cm   
+ snowing         -8°C    8 km/h (g22)\nWed 10:00       5      8 cm   snowi
+ ng         -8°C    8 km/h (g21)\nWed 11:00       5      8 cm   snowing   
+       -8°C    8 km/h (g21)\nWed 12:00       5      8 cm   snowing        
+  -7°C    8 km/h (g21)\nWed 13:00       5      8 cm   snowing         -7°
+ C    8 km/h (g19)\nWed 14:00       5      7 cm   snowing         -7°C    
+ 8 km/h (g19)\nWed 15:00       5      7 cm   snowing         -7°C    8 km/
+ h (g19)\n\nWeather at 2850 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: High and dry: long
   season\, cold powder.\nGenerated 2026-12-26 21:00 UTC from Open-Meteo.\n\
  nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=pal
@@ -31,35 +31,8 @@ LOCATION:Palandöken
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Palandöken 6/10 · 13 cm new snow · snowing · -9°C
+DESCRIPTION:🤏 Palandöken 5/10 · 8 cm new snow · snowing · -8°C
 TRIGGER;VALUE=DATE-TIME:20261230T030000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:d34c2c5c15038616@surf-windows
-DTSTAMP:20261226T210000Z
-DTSTART:20261231T070000Z
-DTEND:20261231T130000Z
-SUMMARY:🤏 Palandöken 5/10 · 45 cm of snow · sunny · -14°C
-DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nThu 10:00       5      1 cm   
- sunny          -14°C   10 km/h (g26)\nThu 11:00       5      1 cm   sunny
-           -14°C   10 km/h (g26)\nThu 12:00       5      1 cm   sunny     
-      -14°C   10 km/h (g26)\nThu 13:00       5      0 cm   sunny          
- -13°C   11 km/h (g29)\nThu 14:00       5      0 cm   sunny          -12°
- C   11 km/h (g30)\nThu 15:00       5      0 cm   sunny          -12°C   1
- 1 km/h (g32)\n\nWeather at 2850 m. Snow depth and new snow are the weather
-  model's numbers\, not the resort's own snow report.\nNotes: High and dry:
-  long season\, cold powder.\nGenerated 2026-12-26 21:00 UTC from Open-Mete
- o.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spo
- t=palandoken
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=palandoken
-LOCATION:Palandöken
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Palandöken 5/10 · 45 cm of snow · sunny · -14°C
-TRIGGER;VALUE=DATE-TIME:20261231T030000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -92,7 +65,7 @@ UID:77bed6fba4097dfc@surf-windows
 DTSTAMP:20261226T210000Z
 DTSTART:20270102T060000Z
 DTEND:20270102T130000Z
-SUMMARY:🤏 Palandöken 5/10 · 11 cm of snow · sunny · -10°C
+SUMMARY:🤏 Palandöken 5/10 · 10 cm of snow · sunny · -10°C
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
  score  new snow  sky           temp   wind\nSat 09:00       5      0 cm   
  sunny          -10°C    6 km/h (g32)\nSat 10:00       5      0 cm   sunny
@@ -111,7 +84,7 @@ LOCATION:Palandöken
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Palandöken 5/10 · 11 cm of snow · sunny · -10°C
+DESCRIPTION:🤏 Palandöken 5/10 · 10 cm of snow · sunny · -10°C
 TRIGGER;VALUE=DATE-TIME:20270102T030000Z
 END:VALARM
 END:VEVENT

@@ -44,9 +44,9 @@ DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: high. 5 wave models
  NE offshore\nMon 12:00     7.8   2.6m 13.5s  NW   1.9m          10kn (g13)
    NE offshore\nMon 13:00     8.4   2.6m 13.5s  NW   1.8m           9kn (g1
  2)  NE offshore\nMon 14:00     9.5   2.5m 13.5s  NW   1.8m           8kn (
- g11)  NE offshore\nMon 15:00     9.5   2.5m 13.4s  NW   1.8m           8kn
-  (g11)  NE offshore\nMon 16:00     5.8   2.4m 13.3s  NW   1.7m           8
- kn (g11) NNE cross\nMon 17:00     5.2   2.4m 13.3s  NW   1.7m           9k
+ g12)  NE offshore\nMon 15:00     9.5   2.5m 13.4s  NW   1.8m           8kn
+  (g12)  NE offshore\nMon 16:00     5.8   2.4m 13.3s  NW   1.7m           8
+ kn (g12) NNE cross\nMon 17:00     5.2   2.4m 13.3s  NW   1.7m           9k
  n (g12) NNE cross\n\nNotes: Long right just south of the harbour. Sleeps u
  ntil the swell is big.\nGenerated 2026-12-26 21:00 UTC from Open-Meteo.\n\
  nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=fur
@@ -74,10 +74,10 @@ DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: medium. 5 wave model
  sy\nTue 11:00     7.1   2.0m 12.3s  NW   1.4m           4kn (g6) ENE glass
  y\nTue 12:00     6.7   2.0m 12.3s  NW   1.4m           4kn (g6) ENE glassy
  \nTue 13:00     6.8   1.9m 12.3s  NW   1.4m           4kn (g6) ENE glassy\
- nTue 14:00     7.4   1.9m 12.3s  NW   1.4m           3kn (g5)  NE glassy\n
+ nTue 14:00     7.4   1.9m 12.3s  NW   1.4m           2kn (g5)  NE glassy\n
  Tue 15:00     7.5   1.9m 12.3s  NW   1.4m           2kn (g3)   N glassy\nT
- ue 16:00     7.5   1.9m 12.3s  NW   1.4m           1kn (g4) NNW glassy\nTu
- e 17:00     5.7   1.9m 12.3s  NW   1.4m           4kn (g4) WNW glassy\n\nN
+ ue 16:00       7   1.9m 12.3s  NW   1.4m           1kn (g3) WNW glassy\nTu
+ e 17:00     5.7   1.9m 12.3s  NW   1.4m           4kn (g4)   W glassy\n\nN
  otes: Long right just south of the harbour. Sleeps until the swell is big.
  \nGenerated 2026-12-26 21:00 UTC from Open-Meteo.\n\nFull forecast: https:
  //tutubanas.github.io/surf-calendar-plugin/#spot=furnas
@@ -94,22 +94,23 @@ BEGIN:VEVENT
 UID:4dc26df6195c1e29@surf-windows
 DTSTAMP:20261226T210000Z
 DTSTART:20261230T080000Z
-DTEND:20261230T110000Z
-SUMMARY:👍 Furnas 7.5/10 · 1.8m 13s NW · 8kn N
-DESCRIPTION:Best 7.5/10 at 10:00. Forecast confidence: low. 4 wave models s
- ay 1.7 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 08:00     6.1   1.8m 12.8s  NW   1.3m           3kn (g7) NNE glass
- y\nWed 09:00       7   1.8m 12.7s  NW   1.3m           6kn (g12) NNE cross
- \nWed 10:00     7.5   1.8m 12.7s  NW   1.3m           8kn (g15)   N cross\
- n\nNotes: Long right just south of the harbour. Sleeps until the swell is 
- big.\nGenerated 2026-12-26 21:00 UTC from Open-Meteo.\n\nFull forecast: ht
- tps://tutubanas.github.io/surf-calendar-plugin/#spot=furnas
+DTEND:20261230T120000Z
+SUMMARY:👍 Furnas 7/10 · 1.8m 13s NW · 6kn NNE
+DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low. 4 wave models say
+  1.7 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 08:00     6.1   1.8m 12.8s  NW   1.3m           4kn (g8) NNE glassy\
+ nWed 09:00       7   1.8m 12.7s  NW   1.3m           6kn (g12) NNE cross\n
+ Wed 10:00       6   1.8m 12.7s  NW   1.3m           8kn (g15)   N cross\nW
+ ed 11:00     5.2   1.8m 12.6s  NW   1.3m           8kn (g16)   N cross\n\n
+ Notes: Long right just south of the harbour. Sleeps until the swell is big
+ .\nGenerated 2026-12-26 21:00 UTC from Open-Meteo.\n\nFull forecast: https
+ ://tutubanas.github.io/surf-calendar-plugin/#spot=furnas
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=furnas
 LOCATION:Furnas
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Furnas 7.5/10 · 1.8m 13s NW · 8kn N
+DESCRIPTION:👍 Furnas 7/10 · 1.8m 13s NW · 6kn NNE
 TRIGGER;VALUE=DATE-TIME:20261230T060000Z
 END:VALARM
 END:VEVENT

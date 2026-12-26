@@ -11,20 +11,17 @@ BEGIN:VEVENT
 UID:from8-3e6c1163689446ce@surf-windows
 DTSTAMP:20261226T210000Z
 DTSTART:20261229T080000Z
-DTEND:20261229T140000Z
+DTEND:20261229T110000Z
 SUMMARY:🔥 Crazy Left 10/10 · 2.0m 12s NW · 4kn E
 DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: medium. 5 wave models
   say 1.9 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  
  wind\nTue 08:00      10   2.0m 12.3s  NW   1.9m           4kn (g7)   E gla
  ssy\nTue 09:00     8.8   2.0m 12.3s  NW   1.9m           4kn (g7)   E glas
  sy\nTue 10:00       8   2.0m 12.3s  NW   1.9m           4kn (g6) ENE glass
- y\nTue 11:00       8   2.0m 12.3s  NW   1.9m           4kn (g6) ENE glassy
- \nTue 12:00       8   2.0m 12.3s  NW   2.0m           4kn (g6) ENE glassy\
- nTue 13:00       8   1.9m 12.3s  NW   2.0m           4kn (g6) ENE glassy\n
- \nNotes: The left beside Coxos: a hollow reef that only wakes up near high
-  water. Experienced surfers.\nGenerated 2026-12-26 21:00 UTC from Open-Met
- eo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#sp
- ot=crazy-left
+ y\n\nNotes: The left beside Coxos: a hollow reef that only wakes up near h
+ igh water. Experienced surfers.\nGenerated 2026-12-26 21:00 UTC from Open-
+ Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/
+ #spot=crazy-left
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=crazy-left
 LOCATION:Crazy Left
 TRANSP:TRANSPARENT
@@ -35,15 +32,38 @@ TRIGGER;VALUE=DATE-TIME:20261229T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:from8-c3a6b858eeb44aff@surf-windows
+DTSTAMP:20261226T210000Z
+DTSTART:20261229T120000Z
+DTEND:20261229T140000Z
+SUMMARY:🔥 Crazy Left 8/10 · 2.0m 12s NW · 4kn ENE
+DESCRIPTION:Best 8/10 at 12:00. Forecast confidence: medium. 5 wave models 
+ say 1.9 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nTue 12:00       8   2.0m 12.3s  NW   2.0m           4kn (g6) ENE glas
+ sy\nTue 13:00       8   1.9m 12.3s  NW   2.0m           4kn (g6) ENE glass
+ y\n\nNotes: The left beside Coxos: a hollow reef that only wakes up near h
+ igh water. Experienced surfers.\nGenerated 2026-12-26 21:00 UTC from Open-
+ Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/
+ #spot=crazy-left
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=crazy-left
+LOCATION:Crazy Left
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Crazy Left 8/10 · 2.0m 12s NW · 4kn ENE
+TRIGGER;VALUE=DATE-TIME:20261229T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from8-77c3c322e6357652@surf-windows
 DTSTAMP:20261226T210000Z
 DTSTART:20261229T160000Z
 DTEND:20261229T180000Z
-SUMMARY:🔥 Crazy Left 8.5/10 · 1.9m 12s NW · 1kn NNW
+SUMMARY:🔥 Crazy Left 8.5/10 · 1.9m 12s NW · 1kn WNW
 DESCRIPTION:Best 8.5/10 at 16:00. Forecast confidence: medium. 5 wave model
  s say 1.9 to 2.1 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nTue 16:00     8.5   1.9m 12.3s  NW   1.9m           1kn (g4) NNW gl
- assy\nTue 17:00     8.5   1.9m 12.3s  NW   2.0m           4kn (g4) WNW gla
+  wind\nTue 16:00     8.5   1.9m 12.3s  NW   1.9m           1kn (g3) WNW gl
+ assy\nTue 17:00     8.5   1.9m 12.3s  NW   2.0m           4kn (g4)   W gla
  ssy\n\nNotes: The left beside Coxos: a hollow reef that only wakes up near
   high water. Experienced surfers.\nGenerated 2026-12-26 21:00 UTC from Ope
  n-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugi
@@ -53,7 +73,7 @@ LOCATION:Crazy Left
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Crazy Left 8.5/10 · 1.9m 12s NW · 1kn NNW
+DESCRIPTION:🔥 Crazy Left 8.5/10 · 1.9m 12s NW · 1kn WNW
 TRIGGER;VALUE=DATE-TIME:20261229T060000Z
 END:VALARM
 END:VEVENT
@@ -62,10 +82,10 @@ UID:from8-4652493b73fe06b4@surf-windows
 DTSTAMP:20261226T210000Z
 DTSTART:20261230T080000Z
 DTEND:20261230T100000Z
-SUMMARY:🔥 Crazy Left 9.5/10 · 1.8m 13s NW · 3kn NNE
+SUMMARY:🔥 Crazy Left 9.5/10 · 1.8m 13s NW · 4kn NNE
 DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: low. 4 wave models s
  ay 1.7 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 08:00     9.5   1.8m 13.0s  NW   1.9m           3kn (g7) NNE glass
+ nd\nWed 08:00     9.5   1.8m 13.0s  NW   1.9m           4kn (g8) NNE glass
  y\nWed 09:00       9   1.8m 12.9s  NW   1.9m           6kn (g12) NNE cross
  \n\nNotes: The left beside Coxos: a hollow reef that only wakes up near hi
  gh water. Experienced surfers.\nGenerated 2026-12-26 21:00 UTC from Open-M
@@ -76,7 +96,7 @@ LOCATION:Crazy Left
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Crazy Left 9.5/10 · 1.8m 13s NW · 3kn NNE
+DESCRIPTION:🔥 Crazy Left 9.5/10 · 1.8m 13s NW · 4kn NNE
 TRIGGER;VALUE=DATE-TIME:20261230T060000Z
 END:VALARM
 END:VEVENT

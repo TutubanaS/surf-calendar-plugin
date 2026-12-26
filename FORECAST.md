@@ -18,7 +18,7 @@ Nothing surfable in the forecast. Go swimming.
 | Sat 26 Dec | 2.7 | 10:00 | 1.2m 5s W | 13kn SSW (cross) |
 | Sun 27 Dec | 3.7 | 09:00 | 1.8m 6s WNW | 17kn W (onshore) |
 | Mon 28 Dec | 4 | 16:00 | 2.3m 7s WNW | 18kn WNW (onshore) |
-| Tue 29 Dec | 2.5 | 09:00 | 1.8m 6s NW | 19kn W (onshore) |
+| Tue 29 Dec | 2.8 | 16:00 | 1.8m 6s WSW | 18kn WSW (onshore) |
 | Wed 30 Dec | 4.5 | 09:00 | 1.9m 7s W | 22kn SSW (cross) |
 | Thu 31 Dec | 2.5 | 09:00 | 1.8m 6s WNW | 21kn SW (onshore) |
 | Fri 01 Jan | 4.5 | 15:00 | 2.1m 7s W | 14kn WNW (onshore) |
@@ -41,8 +41,8 @@ Nothing surfable in the forecast. Go swimming.
 | Sun 27 Dec | 4 | 11:00 | 1.9m 6s W | 18kn W (onshore) |
 | Mon 28 Dec | 3 | 11:00 | 2.6m 7s WNW | 23kn WNW (onshore) |
 | Tue 29 Dec | 2.5 | 09:00 | 2.0m 6s W | 22kn W (onshore) |
-| Wed 30 Dec | 3.3 | 14:00 | 2.3m 7s W | 23kn SW (onshore) |
-| Thu 31 Dec | 4.8 | 10:00 | 1.8m 7s WNW | 18kn SW (onshore) |
+| Wed 30 Dec | 3.6 | 16:00 | 2.6m 7s W | 17kn WSW (onshore) |
+| Thu 31 Dec | 3.4 | 11:00 | 1.6m 7s WNW | 19kn WSW (onshore) |
 | Fri 01 Jan | 4 | 13:00 | 2.2m 6s WNW | 15kn WSW (onshore) |
 | Sat 02 Jan | 5.5 | 14:00 | 1.5m 11s NW | 14kn S (cross) |
 | Sun 03 Jan | 2.5 | 10:00 | 1.4m 6s WSW | 14kn W (onshore) |

@@ -38,12 +38,34 @@ UID:from8-7f0528e62358f37d@surf-windows
 DTSTAMP:20261226T210000Z
 DTSTART:20261229T150000Z
 DTEND:20261229T180000Z
-SUMMARY:🔥 Cave (Ericeira) 9/10 · 1.9m 12s NW · 2kn N
-DESCRIPTION:Best 9/10 at 15:00. Forecast confidence: medium. 5 wave models 
- say 1.9 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nTue 15:00       9   1.9m 12.3s  NW   1.9m           2kn (g3)   N glas
- sy\nTue 16:00     8.5   1.9m 12.3s  NW   1.9m           1kn (g4) NNW glass
- y\nTue 17:00     8.5   1.9m 12.3s  NW   1.9m           4kn (g4) WNW glassy
+SUMMARY:🔥 Cave (Ericeira) 8.5/10 · 1.9m 12s NW · 2kn N
+DESCRIPTION:Best 8.5/10 at 15:00. Forecast confidence: medium. 5 wave model
+ s say 1.9 to 2.1 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nTue 15:00     8.5   1.9m 12.3s  NW   1.9m           2kn (g3)   N gl
+ assy\nTue 16:00     8.5   1.9m 12.3s  NW   1.9m           1kn (g3) WNW gla
+ ssy\nTue 17:00     8.5   1.9m 12.3s  NW   1.9m           4kn (g4)   W glas
+ sy\n\nNotes: Slab over very shallow rock\, also called Sete Bafos. Experts
+  only.\nGenerated 2026-12-26 21:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://tutubanas.github.io/surf-calendar-plugin/#spot=ericeira-cave
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ericeira-cave
+LOCATION:Cave (Ericeira)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Cave (Ericeira) 8.5/10 · 1.9m 12s NW · 2kn N
+TRIGGER;VALUE=DATE-TIME:20261229T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-be14753fec84c4e0@surf-windows
+DTSTAMP:20261226T210000Z
+DTSTART:20261230T080000Z
+DTEND:20261230T100000Z
+SUMMARY:🔥 Cave (Ericeira) 9.5/10 · 1.8m 13s NW · 4kn NNE
+DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: low. 4 wave models s
+ ay 1.7 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 08:00     9.5   1.8m 13.0s  NW   1.8m           4kn (g8) NNE glass
+ y\nWed 09:00       9   1.8m 12.9s  NW   1.8m           6kn (g12) NNE cross
  \n\nNotes: Slab over very shallow rock\, also called Sete Bafos. Experts o
  nly.\nGenerated 2026-12-26 21:00 UTC from Open-Meteo.\n\nFull forecast: ht
  tps://tutubanas.github.io/surf-calendar-plugin/#spot=ericeira-cave
@@ -52,30 +74,7 @@ LOCATION:Cave (Ericeira)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Cave (Ericeira) 9/10 · 1.9m 12s NW · 2kn N
-TRIGGER;VALUE=DATE-TIME:20261229T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from8-be14753fec84c4e0@surf-windows
-DTSTAMP:20261226T210000Z
-DTSTART:20261230T080000Z
-DTEND:20261230T110000Z
-SUMMARY:🔥 Cave (Ericeira) 9.5/10 · 1.8m 13s NW · 3kn NNE
-DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: low. 4 wave models s
- ay 1.7 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 08:00     9.5   1.8m 13.0s  NW   1.8m           3kn (g7) NNE glass
- y\nWed 09:00       9   1.8m 12.9s  NW   1.8m           6kn (g12) NNE cross
- \nWed 10:00       9   1.8m 12.7s  NW   1.8m           8kn (g15)   N cross\
- n\nNotes: Slab over very shallow rock\, also called Sete Bafos. Experts on
- ly.\nGenerated 2026-12-26 21:00 UTC from Open-Meteo.\n\nFull forecast: htt
- ps://tutubanas.github.io/surf-calendar-plugin/#spot=ericeira-cave
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ericeira-cave
-LOCATION:Cave (Ericeira)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Cave (Ericeira) 9.5/10 · 1.8m 13s NW · 3kn NNE
+DESCRIPTION:🔥 Cave (Ericeira) 9.5/10 · 1.8m 13s NW · 4kn NNE
 TRIGGER;VALUE=DATE-TIME:20261230T060000Z
 END:VALARM
 END:VEVENT
