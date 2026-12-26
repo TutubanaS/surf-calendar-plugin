@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:87ea00fad79aeae8@surf-windows
-DTSTAMP:20261226T170000Z
+DTSTAMP:20261226T210000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T150000Z
 SUMMARY:🤏 Tignes 6/10 · 92 cm of snow · sunny · -8°C
@@ -23,7 +23,7 @@ DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: medium.\n\nHour (local
     5 km/h (g15)\nTue 15:00       6      0 cm   sunny           -5°C    5 
  km/h (g14)\n\nWeather at 2820 m. Snow depth and new snow are the weather m
  odel's numbers\, not the resort's own snow report.\nNotes: Glacier on top\
- , linked with Val d'Isère.\nGenerated 2026-12-26 17:00 UTC from Open-Mete
+ , linked with Val d'Isère.\nGenerated 2026-12-26 21:00 UTC from Open-Mete
  o.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spo
  t=tignes
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tignes
@@ -37,7 +37,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:b65c4170d81113c1@surf-windows
-DTSTAMP:20261226T170000Z
+DTSTAMP:20261226T210000Z
 DTSTART:20261230T080000Z
 DTEND:20261230T150000Z
 SUMMARY:🤏 Tignes 6/10 · 92 cm of snow · sunny · -6°C
@@ -51,7 +51,7 @@ DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)
  8 km/h (g30)\nWed 15:00       5      0 cm   partly sunny    -4°C    9 km/
  h (g30)\n\nWeather at 2820 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Glacier on top\, l
- inked with Val d'Isère.\nGenerated 2026-12-26 17:00 UTC from Open-Meteo.\
+ inked with Val d'Isère.\nGenerated 2026-12-26 21:00 UTC from Open-Meteo.\
  n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=t
  ignes
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tignes
@@ -65,7 +65,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fadcd50390032963@surf-windows
-DTSTAMP:20261226T170000Z
+DTSTAMP:20261226T210000Z
 DTSTART:20261231T080000Z
 DTEND:20261231T150000Z
 SUMMARY:👍 Tignes 6.5/10 · 11 cm new snow · snowing · -7°C
@@ -79,7 +79,7 @@ DESCRIPTION:Best 6.5/10 at 10:00. Forecast confidence: low.\n\nHour (local)
   16 km/h (g53)\nThu 15:00     5.8     14 cm   snowing        -10°C   17 k
  m/h (g53)\n\nWeather at 2820 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Glacier on top\,
-  linked with Val d'Isère.\nGenerated 2026-12-26 17:00 UTC from Open-Meteo
+  linked with Val d'Isère.\nGenerated 2026-12-26 21:00 UTC from Open-Meteo
  .\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot
  =tignes
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tignes
@@ -92,8 +92,31 @@ TRIGGER;VALUE=DATE-TIME:20261231T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:b64fe0f44bf5da61@surf-windows
+DTSTAMP:20261226T210000Z
+DTSTART:20270101T080000Z
+DTEND:20270101T100000Z
+SUMMARY:👍 Tignes 6.5/10 · 6 cm new snow · sunny · -14°C
+DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nFri 09:00     6.5      6 cm 
+   sunny          -14°C   13 km/h (g51)\nFri 10:00     5.5      4 cm   sun
+ ny          -14°C   12 km/h (g51)\n\nWeather at 2820 m. Snow depth and ne
+ w snow are the weather model's numbers\, not the resort's own snow report.
+ \nNotes: Glacier on top\, linked with Val d'Isère.\nGenerated 2026-12-26 
+ 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/s
+ urf-calendar-plugin/#spot=tignes
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tignes
+LOCATION:Tignes
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Tignes 6.5/10 · 6 cm new snow · sunny · -14°C
+TRIGGER;VALUE=DATE-TIME:20270101T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:4b77b38584a2d270@surf-windows
-DTSTAMP:20261226T170000Z
+DTSTAMP:20261226T210000Z
 DTSTART:20270102T080000Z
 DTEND:20270102T150000Z
 SUMMARY:👍 Tignes 7.8/10 · 49 cm new snow · snowing · -5°C
@@ -107,7 +130,7 @@ DESCRIPTION:Best 7.8/10 at 09:00. Forecast confidence: low.\n\nHour (local)
   16 km/h (g64)\nSat 15:00     7.8     54 cm   snowing         -4°C   17 k
  m/h (g64)\n\nWeather at 2820 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Glacier on top\,
-  linked with Val d'Isère.\nGenerated 2026-12-26 17:00 UTC from Open-Meteo
+  linked with Val d'Isère.\nGenerated 2026-12-26 21:00 UTC from Open-Meteo
  .\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot
  =tignes
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tignes
