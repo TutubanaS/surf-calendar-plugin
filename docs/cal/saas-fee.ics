@@ -9,22 +9,22 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:aadeea07306f61e2@surf-windows
-DTSTAMP:20261226T010000Z
+DTSTAMP:20261226T060000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T150000Z
 SUMMARY:🤏 Saas-Fee 5.5/10 · 78 cm of snow · sunny · 2°C
 DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: high.\n\nHour (local
  )  score  new snow  sky           temp   wind\nSat 09:00     5.5      0 cm
-    sunny            2°C    8 km/h (g18)\nSat 10:00     5.5      0 cm   su
- nny            2°C    6 km/h (g16)\nSat 11:00     5.5      0 cm   sunny  
-           3°C    4 km/h (g12)\nSat 12:00       5      0 cm   sunny       
-      3°C    3 km/h (g8)\nSat 13:00       5      0 cm   sunny            4
- °C    3 km/h (g6)\nSat 14:00       5      0 cm   sunny            4°C   
-  2 km/h (g4)\nSat 15:00       5      0 cm   sunny            3°C    4 km/
- h (g6)\n\nWeather at 3000 m. Snow depth and new snow are the weather model
- 's numbers\, not the resort's own snow report.\nNotes: Glacier resort\, sn
- ow-sure.\nGenerated 2026-12-26 01:00 UTC from Open-Meteo.\n\nFull forecast
- : https://tutubanas.github.io/surf-calendar-plugin/#spot=saas-fee
+    sunny            2°C    8 km/h (g16)\nSat 10:00     5.5      0 cm   su
+ nny            2°C    6 km/h (g15)\nSat 11:00     5.5      0 cm   sunny  
+           2°C    5 km/h (g13)\nSat 12:00     5.5      0 cm   sunny       
+      3°C    3 km/h (g10)\nSat 13:00       5      0 cm   sunny            
+ 3°C    3 km/h (g6)\nSat 14:00       5      0 cm   sunny            3°C  
+   3 km/h (g5)\nSat 15:00       5      0 cm   sunny            4°C    3 km
+ /h (g4)\n\nWeather at 3000 m. Snow depth and new snow are the weather mode
+ l's numbers\, not the resort's own snow report.\nNotes: Glacier resort\, s
+ now-sure.\nGenerated 2026-12-26 06:00 UTC from Open-Meteo.\n\nFull forecas
+ t: https://tutubanas.github.io/surf-calendar-plugin/#spot=saas-fee
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saas-fee
 LOCATION:Saas-Fee
 TRANSP:TRANSPARENT
@@ -36,21 +36,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:aa7a53b56517f694@surf-windows
-DTSTAMP:20261226T010000Z
+DTSTAMP:20261226T060000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T150000Z
 SUMMARY:🤏 Saas-Fee 6/10 · 84 cm of snow · sunny · -5°C
 DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
  score  new snow  sky           temp   wind\nTue 09:00       6      0 cm   
- sunny           -5°C    7 km/h (g24)\nTue 10:00       6      0 cm   sunny
-            -4°C    7 km/h (g24)\nTue 11:00       6      0 cm   sunny     
-       -4°C    7 km/h (g24)\nTue 12:00       6      0 cm   sunny          
-  -4°C    6 km/h (g24)\nTue 13:00       6      0 cm   sunny           -4°
- C    6 km/h (g24)\nTue 14:00       6      0 cm   sunny           -3°C    
- 7 km/h (g28)\nTue 15:00       6      0 cm   sunny           -3°C    8 km/
- h (g28)\n\nWeather at 3000 m. Snow depth and new snow are the weather mode
+ sunny           -5°C    7 km/h (g36)\nTue 10:00       6      0 cm   sunny
+            -5°C    8 km/h (g36)\nTue 11:00       6      0 cm   sunny     
+       -5°C    8 km/h (g25)\nTue 12:00       6      0 cm   sunny          
+  -4°C    7 km/h (g25)\nTue 13:00       5      0 cm   partly sunny    -4°
+ C    7 km/h (g25)\nTue 14:00       6      0 cm   sunny           -3°C    
+ 7 km/h (g25)\nTue 15:00       6      0 cm   sunny           -3°C    7 km/
+ h (g25)\n\nWeather at 3000 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Glacier resort\, s
- now-sure.\nGenerated 2026-12-26 01:00 UTC from Open-Meteo.\n\nFull forecas
+ now-sure.\nGenerated 2026-12-26 06:00 UTC from Open-Meteo.\n\nFull forecas
  t: https://tutubanas.github.io/surf-calendar-plugin/#spot=saas-fee
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saas-fee
 LOCATION:Saas-Fee
@@ -59,6 +59,54 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🤏 Saas-Fee 6/10 · 84 cm of snow · sunny · -5°C
 TRIGGER;VALUE=DATE-TIME:20261229T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:af2531df62ea2fc0@surf-windows
+DTSTAMP:20261226T060000Z
+DTSTART:20261230T080000Z
+DTEND:20261230T100000Z
+SUMMARY:🤏 Saas-Fee 6/10 · 84 cm of snow · sunny · -4°C
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nWed 09:00       6      0 cm   
+ sunny           -4°C   13 km/h (g54)\nWed 10:00       6      0 cm   sunny
+            -4°C   13 km/h (g54)\n\nWeather at 3000 m. Snow depth and new 
+ snow are the weather model's numbers\, not the resort's own snow report.\n
+ Notes: Glacier resort\, snow-sure.\nGenerated 2026-12-26 06:00 UTC from Op
+ en-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plug
+ in/#spot=saas-fee
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saas-fee
+LOCATION:Saas-Fee
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Saas-Fee 6/10 · 84 cm of snow · sunny · -4°C
+TRIGGER;VALUE=DATE-TIME:20261230T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f4086012ccd7d20d@surf-windows
+DTSTAMP:20261226T060000Z
+DTSTART:20261231T090000Z
+DTEND:20261231T130000Z
+SUMMARY:🤏 Saas-Fee 5.8/10 · 5 cm new snow · sunny · -13°C
+DESCRIPTION:Best 5.8/10 at 10:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nThu 10:00     5.8      5 cm 
+   sunny          -13°C   20 km/h (g61)\nThu 11:00     5.8      5 cm   sun
+ ny          -13°C   19 km/h (g55)\nThu 12:00     5.8      5 cm   sunny   
+        -13°C   18 km/h (g55)\nThu 13:00     5.8      5 cm   sunny        
+   -13°C   17 km/h (g55)\n\nWeather at 3000 m. Snow depth and new snow are
+  the weather model's numbers\, not the resort's own snow report.\nNotes: G
+ lacier resort\, snow-sure.\nGenerated 2026-12-26 06:00 UTC from Open-Meteo
+ .\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot
+ =saas-fee
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saas-fee
+LOCATION:Saas-Fee
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Saas-Fee 5.8/10 · 5 cm new snow · sunny · -13°C
+TRIGGER;VALUE=DATE-TIME:20261231T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

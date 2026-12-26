@@ -9,18 +9,18 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-626198ec71a67542@surf-windows
-DTSTAMP:20261226T010000Z
+DTSTAMP:20261226T060000Z
 DTSTART:20261228T150000Z
 DTEND:20261228T180000Z
-SUMMARY:🔥 Matadouro 8/10 · 2.4m 14s NW · 10kn N
+SUMMARY:🔥 Matadouro 8/10 · 2.4m 14s NW · 10kn NNE
 DESCRIPTION:Best 8/10 at 15:00. Forecast confidence: medium. 5 wave models 
  say 2.3 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 15:00       8   2.4m 13.5s  NW   2.2m          10kn (g13)   N cro
- ss\nMon 16:00       8   2.4m 13.4s  NW   2.2m          10kn (g14)   N cros
- s\nMon 17:00       8   2.3m 13.3s  NW   2.1m          10kn (g13)   N cross
+ ind\nMon 15:00       8   2.4m 13.5s  NW   2.2m          10kn (g12) NNE cro
+ ss\nMon 16:00       8   2.4m 13.4s  NW   2.2m          10kn (g12)   N cros
+ s\nMon 17:00       8   2.3m 13.3s  NW   2.1m           9kn (g13) NNE cross
  \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/matad
  ouro/\nNotes: Lefts and rights over reef and sand\, by the skate park just
-  north of the town.\nGenerated 2026-12-26 01:00 UTC from Open-Meteo.\n\nFu
+  north of the town.\nGenerated 2026-12-26 06:00 UTC from Open-Meteo.\n\nFu
  ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=matado
  uro
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=matadouro
@@ -28,76 +28,55 @@ LOCATION:Matadouro
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Matadouro 8/10 · 2.4m 14s NW · 10kn N
+DESCRIPTION:🔥 Matadouro 8/10 · 2.4m 14s NW · 10kn NNE
 TRIGGER;VALUE=DATE-TIME:20261228T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-b083e12e2e0d47ea@surf-windows
-DTSTAMP:20261226T010000Z
+DTSTAMP:20261226T060000Z
 DTSTART:20261229T080000Z
-DTEND:20261229T130000Z
-SUMMARY:🔥 Matadouro 10/10 · 2.0m 12s NW · 5kn E
+DTEND:20261229T180000Z
+SUMMARY:🔥 Matadouro 10/10 · 2.0m 12s NW · 4kn E
 DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
  y 1.9 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nTue 08:00      10   2.0m 12.2s  NW   1.6m           5kn (g8)   E offsho
- re\nTue 09:00      10   2.0m 12.2s  NW   1.6m           4kn (g8)   E glass
- y\nTue 10:00     8.9   1.9m 12.1s  NW   1.6m           4kn (g6)   E glassy
- \nTue 11:00     8.1   1.9m 12.1s  NW   1.7m           2kn (g5)   E glassy\
- nTue 12:00       8   1.9m 12.2s  NW   1.7m           1kn (g4)   E glassy\n
- \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/matadou
- ro/\nNotes: Lefts and rights over reef and sand\, by the skate park just n
- orth of the town.\nGenerated 2026-12-26 01:00 UTC from Open-Meteo.\n\nFull
-  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=matadour
- o
+ d\nTue 08:00      10   2.0m 12.2s  NW   1.7m           4kn (g6)   E glassy
+ \nTue 09:00      10   1.9m 12.2s  NW   1.7m           4kn (g6)   E glassy\
+ nTue 10:00     8.9   1.9m 11.9s  NW   1.6m           3kn (g5) ENE glassy\n
+ Tue 11:00     8.1   1.9m 11.9s  NW   1.7m           4kn (g5) ENE glassy\nT
+ ue 12:00       8   1.9m 12.2s  NW   1.7m           3kn (g5) ENE glassy\nTu
+ e 13:00       8   1.9m 12.2s  NW   1.7m           3kn (g6) ENE glassy\nTue
+  14:00     8.5   1.9m 12.2s  NW   1.7m           2kn (g6)  SE glassy\nTue 
+ 15:00     8.5   1.9m 12.4s  NW   1.7m           3kn (g7)  NW glassy\nTue 1
+ 6:00     8.5   1.9m 12.7s  NW   1.7m           4kn (g7)  NW glassy\nTue 17
+ :00       9   1.9m 13.1s  NW   1.7m           4kn (g6)  NW glassy\n\nCheck
+  the webcam before you go: https://beachcam.meo.pt/livecams/matadouro/\nNo
+ tes: Lefts and rights over reef and sand\, by the skate park just north of
+  the town.\nGenerated 2026-12-26 06:00 UTC from Open-Meteo.\n\nFull foreca
+ st: https://tutubanas.github.io/surf-calendar-plugin/#spot=matadouro
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=matadouro
 LOCATION:Matadouro
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Matadouro 10/10 · 2.0m 12s NW · 5kn E
-TRIGGER;VALUE=DATE-TIME:20261229T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from8-96c96548c8f8a0c4@surf-windows
-DTSTAMP:20261226T010000Z
-DTSTART:20261229T150000Z
-DTEND:20261229T180000Z
-SUMMARY:🔥 Matadouro 9/10 · 1.9m 13s NW · 5kn NW
-DESCRIPTION:Best 9/10 at 17:00. Forecast confidence: low. 4 wave models say
-  1.9 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 15:00     8.5   1.9m 11.8s  NW   1.7m           4kn (g9) WNW glassy\
- nTue 16:00     8.5   1.9m 12.8s  NW   1.7m           4kn (g9) WNW glassy\n
- Tue 17:00       9   1.9m 13.1s  NW   1.7m           5kn (g8)  NW onshore\n
- \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/matadou
- ro/\nNotes: Lefts and rights over reef and sand\, by the skate park just n
- orth of the town.\nGenerated 2026-12-26 01:00 UTC from Open-Meteo.\n\nFull
-  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=matadour
- o
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=matadouro
-LOCATION:Matadouro
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Matadouro 9/10 · 1.9m 13s NW · 5kn NW
+DESCRIPTION:🔥 Matadouro 10/10 · 2.0m 12s NW · 4kn E
 TRIGGER;VALUE=DATE-TIME:20261229T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-7658f2da98e0ab6e@surf-windows
-DTSTAMP:20261226T010000Z
+DTSTAMP:20261226T060000Z
 DTSTART:20261230T080000Z
 DTEND:20261230T110000Z
-SUMMARY:🔥 Matadouro 10/10 · 1.9m 14s NW · 3kn E
+SUMMARY:🔥 Matadouro 10/10 · 1.8m 13s NW · 3kn ENE
 DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
- y 1.7 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nWed 08:00      10   1.9m 13.7s  NW   1.8m           3kn (g11)   E glass
- y\nWed 09:00     9.5   1.9m 13.9s  NW   1.8m           2kn (g12) NNE glass
- y\nWed 10:00     9.5   1.9m 13.9s  NW   1.8m           4kn (g14)   N glass
+ y 1.6 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nWed 08:00      10   1.8m 12.8s  NW   1.7m           3kn (g11) ENE glass
+ y\nWed 09:00       9   1.8m 12.7s  NW   1.7m           3kn (g12) NNE glass
+ y\nWed 10:00       9   1.8m 12.6s  NW   1.6m           4kn (g12) NNE glass
  y\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/mata
  douro/\nNotes: Lefts and rights over reef and sand\, by the skate park jus
- t north of the town.\nGenerated 2026-12-26 01:00 UTC from Open-Meteo.\n\nF
+ t north of the town.\nGenerated 2026-12-26 06:00 UTC from Open-Meteo.\n\nF
  ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=matad
  ouro
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=matadouro
@@ -105,7 +84,7 @@ LOCATION:Matadouro
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Matadouro 10/10 · 1.9m 14s NW · 3kn E
+DESCRIPTION:🔥 Matadouro 10/10 · 1.8m 13s NW · 3kn ENE
 TRIGGER;VALUE=DATE-TIME:20261230T060000Z
 END:VALARM
 END:VEVENT
