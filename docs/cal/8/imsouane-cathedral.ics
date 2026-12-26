@@ -9,15 +9,15 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-e43de044405abe3a@surf-windows
-DTSTAMP:20261226T150000Z
+DTSTAMP:20261226T170000Z
 DTSTART:20261228T080000Z
 DTEND:20261228T100000Z
-SUMMARY:🔥 Imsouane (Cathédrale) 9.5/10 · 2.2m 16s NW · 4kn NNE
+SUMMARY:🔥 Imsouane (Cathédrale) 9.5/10 · 2.2m 16s NW · 4kn NE
 DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: medium. 5 wave model
  s say 1.9 to 2.4 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nMon 08:00     9.5   2.2m 15.9s  NW   2.1m           4kn (g6) NNE gl
- assy\nMon 09:00     8.3   2.2m 15.8s  NW   2.1m           3kn (g7) NNE gla
- ssy\n\nGenerated 2026-12-26 15:00 UTC from Open-Meteo.\n\nFull forecast: h
+  wind\nMon 08:00     9.5   2.2m 15.9s  NW   2.1m           4kn (g7)  NE gl
+ assy\nMon 09:00     8.3   2.2m 15.8s  NW   2.1m           4kn (g7) NNE gla
+ ssy\n\nGenerated 2026-12-26 17:00 UTC from Open-Meteo.\n\nFull forecast: h
  ttps://tutubanas.github.io/surf-calendar-plugin/#spot=imsouane-cathedral
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=imsouane-cathedr
  al
@@ -25,45 +25,22 @@ LOCATION:Imsouane (Cathédrale)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Imsouane (Cathédrale) 9.5/10 · 2.2m 16s NW · 4kn NNE
+DESCRIPTION:🔥 Imsouane (Cathédrale) 9.5/10 · 2.2m 16s NW · 4kn NE
 TRIGGER;VALUE=DATE-TIME:20261228T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-5f0915bb6e0e3dc1@surf-windows
-DTSTAMP:20261226T150000Z
+DTSTAMP:20261226T170000Z
 DTSTART:20261228T130000Z
 DTEND:20261228T160000Z
-SUMMARY:🔥 Imsouane (Cathédrale) 9/10 · 2.3m 15s NW · 4kn WNW
+SUMMARY:🔥 Imsouane (Cathédrale) 9/10 · 2.3m 15s NW · 5kn WNW
 DESCRIPTION:Best 9/10 at 13:00. Forecast confidence: medium. 5 wave models 
  say 2.0 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 13:00       9   2.3m 14.8s  NW   2.1m           4kn (g7) WNW glas
- sy\nMon 14:00       9   2.3m 14.8s  NW   2.1m           5kn (g7)  NW glass
- y\nMon 15:00       8   2.3m 14.8s  NW   2.1m           4kn (g8)  NW glassy
- \n\nGenerated 2026-12-26 15:00 UTC from Open-Meteo.\n\nFull forecast: http
- s://tutubanas.github.io/surf-calendar-plugin/#spot=imsouane-cathedral
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=imsouane-cathedr
- al
-LOCATION:Imsouane (Cathédrale)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Imsouane (Cathédrale) 9/10 · 2.3m 15s NW · 4kn WNW
-TRIGGER;VALUE=DATE-TIME:20261228T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from8-10790f0380ca232d@surf-windows
-DTSTAMP:20261226T150000Z
-DTSTART:20261229T080000Z
-DTEND:20261229T110000Z
-SUMMARY:🔥 Imsouane (Cathédrale) 10/10 · 2.1m 13s NNW · 2kn E
-DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: medium. 4 wave models
-  say 1.8 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  
- wind\nTue 08:00      10   2.1m 13.3s NNW   1.7m           2kn (g5)   E gla
- ssy\nTue 09:00      10   2.1m 13.2s NNW   1.7m           3kn (g5) SSE glas
- sy\nTue 10:00     8.1   2.0m 13.1s NNW   1.7m           2kn (g5)  SW glass
- y\n\nGenerated 2026-12-26 15:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ind\nMon 13:00       9   2.3m 14.8s  NW   2.1m           5kn (g6) WNW glas
+ sy\nMon 14:00       9   2.3m 14.8s  NW   2.1m           5kn (g7)  NW onsho
+ re\nMon 15:00       8   2.3m 14.8s  NW   2.1m           5kn (g8)  NW glass
+ y\n\nGenerated 2026-12-26 17:00 UTC from Open-Meteo.\n\nFull forecast: htt
  ps://tutubanas.github.io/surf-calendar-plugin/#spot=imsouane-cathedral
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=imsouane-cathedr
  al
@@ -71,30 +48,75 @@ LOCATION:Imsouane (Cathédrale)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Imsouane (Cathédrale) 10/10 · 2.1m 13s NNW · 2kn E
-TRIGGER;VALUE=DATE-TIME:20261229T060000Z
+DESCRIPTION:🔥 Imsouane (Cathédrale) 9/10 · 2.3m 15s NW · 5kn WNW
+TRIGGER;VALUE=DATE-TIME:20261228T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from8-19f96bbd30c55031@surf-windows
-DTSTAMP:20261226T150000Z
-DTSTART:20261229T140000Z
-DTEND:20261229T160000Z
-SUMMARY:🔥 Imsouane (Cathédrale) 8.5/10 · 1.9m 13s NNW · 5kn WNW
-DESCRIPTION:Best 8.5/10 at 14:00. Forecast confidence: medium. 4 wave model
- s say 1.7 to 1.9 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nTue 14:00     8.5   1.9m 12.7s NNW   1.6m           5kn (g7) WNW on
- shore\nTue 15:00       8   1.9m 12.6s NNW   1.6m           5kn (g8)  NW on
- shore\n\nGenerated 2026-12-26 15:00 UTC from Open-Meteo.\n\nFull forecast:
-  https://tutubanas.github.io/surf-calendar-plugin/#spot=imsouane-cathedral
+UID:from8-10790f0380ca232d@surf-windows
+DTSTAMP:20261226T170000Z
+DTSTART:20261229T080000Z
+DTEND:20261229T110000Z
+SUMMARY:🔥 Imsouane (Cathédrale) 10/10 · 2.1m 13s NNW · 4kn SE
+DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: medium. 4 wave models
+  say 1.8 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  
+ wind\nTue 08:00      10   2.1m 13.3s NNW   1.7m           4kn (g6)  SE gla
+ ssy\nTue 09:00      10   2.1m 13.2s NNW   1.7m           4kn (g6) SSE glas
+ sy\nTue 10:00     8.1   2.0m 13.1s NNW   1.7m           2kn (g6)   S glass
+ y\n\nGenerated 2026-12-26 17:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://tutubanas.github.io/surf-calendar-plugin/#spot=imsouane-cathedral
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=imsouane-cathedr
  al
 LOCATION:Imsouane (Cathédrale)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Imsouane (Cathédrale) 8.5/10 · 1.9m 13s NNW · 5kn WNW
+DESCRIPTION:🔥 Imsouane (Cathédrale) 10/10 · 2.1m 13s NNW · 4kn SE
 TRIGGER;VALUE=DATE-TIME:20261229T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-19f96bbd30c55031@surf-windows
+DTSTAMP:20261226T170000Z
+DTSTART:20261229T140000Z
+DTEND:20261229T160000Z
+SUMMARY:🔥 Imsouane (Cathédrale) 8.5/10 · 1.9m 13s NNW · 5kn NW
+DESCRIPTION:Best 8.5/10 at 14:00. Forecast confidence: medium. 4 wave model
+ s say 1.7 to 1.9 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nTue 14:00     8.5   1.9m 12.7s NNW   1.6m           5kn (g7)  NW gl
+ assy\nTue 15:00       8   1.9m 12.6s NNW   1.6m           5kn (g8)  NW gla
+ ssy\n\nGenerated 2026-12-26 17:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ttps://tutubanas.github.io/surf-calendar-plugin/#spot=imsouane-cathedral
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=imsouane-cathedr
+ al
+LOCATION:Imsouane (Cathédrale)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Imsouane (Cathédrale) 8.5/10 · 1.9m 13s NNW · 5kn NW
+TRIGGER;VALUE=DATE-TIME:20261229T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-8f08a62ef83cd6f5@surf-windows
+DTSTAMP:20261226T170000Z
+DTSTART:20270102T120000Z
+DTEND:20270102T140000Z
+SUMMARY:🔥 Imsouane (Cathédrale) 8/10 · 2.8m 13s NNW · 4kn NW
+DESCRIPTION:Best 8/10 at 12:00. Forecast confidence: low. 3 wave models say
+  2.1 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSat 12:00       8   2.8m 13.2s NNW   2.2m           4kn (g7)  NW glassy\
+ nSat 13:00       8   2.7m 13.1s NNW   2.2m           5kn (g8)  NW glassy\n
+ \nGenerated 2026-12-26 17:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //tutubanas.github.io/surf-calendar-plugin/#spot=imsouane-cathedral
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=imsouane-cathedr
+ al
+LOCATION:Imsouane (Cathédrale)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Imsouane (Cathédrale) 8/10 · 2.8m 13s NNW · 4kn NW
+TRIGGER;VALUE=DATE-TIME:20270102T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

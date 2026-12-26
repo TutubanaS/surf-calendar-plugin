@@ -8,25 +8,28 @@ X-WR-TIMEZONE:Europe/Paris
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from8-d6ed5d43cc61e7fe@surf-windows
-DTSTAMP:20261226T150000Z
-DTSTART:20270102T110000Z
+UID:from8-37cb0ac4fb74b381@surf-windows
+DTSTAMP:20261226T170000Z
+DTSTART:20270102T080000Z
 DTEND:20270102T130000Z
-SUMMARY:🔥 La Plagne 8/10 · 22 cm new snow · snowing · -11°C
-DESCRIPTION:Best 8/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nSat 12:00       8     22 cm   
- snowing        -11°C    9 km/h (g37)\nSat 13:00       8     22 cm   snowi
- ng         -9°C    6 km/h (g26)\n\nWeather at 2580 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Huge and family-friendly.\nGenerated 2026-12-26 15:00 UTC from Open
- -Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin
- /#spot=la-plagne
+SUMMARY:🔥 La Plagne 8.5/10 · 55 cm new snow · snowing · -4°C
+DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nSat 09:00     8.5     55 cm 
+   snowing         -4°C   13 km/h (g68)\nSat 10:00     8.5     56 cm   sno
+ wing         -4°C   13 km/h (g68)\nSat 11:00     8.5     58 cm   snowing 
+         -4°C   13 km/h (g70)\nSat 12:00     8.5     60 cm   snowing      
+    -4°C   13 km/h (g70)\nSat 13:00     8.5     62 cm   snowing         -4
+ °C   12 km/h (g70)\n\nWeather at 2580 m. Snow depth and new snow are the 
+ weather model's numbers\, not the resort's own snow report.\nNotes: Huge a
+ nd family-friendly.\nGenerated 2026-12-26 17:00 UTC from Open-Meteo.\n\nFu
+ ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=la-pla
+ gne
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=la-plagne
 LOCATION:La Plagne
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 La Plagne 8/10 · 22 cm new snow · snowing · -11°C
+DESCRIPTION:🔥 La Plagne 8.5/10 · 55 cm new snow · snowing · -4°C
 TRIGGER;VALUE=DATE-TIME:20270102T050000Z
 END:VALARM
 END:VEVENT

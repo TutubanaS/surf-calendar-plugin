@@ -8,27 +8,28 @@ X-WR-TIMEZONE:Europe/Vienna
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from7-62e8d845fd457b9a@surf-windows
-DTSTAMP:20261226T150000Z
-DTSTART:20270102T130000Z
-DTEND:20270102T150000Z
-SUMMARY:👍 Mayrhofen 7.5/10 · 14 cm new snow · partly sunny · -6°C
-DESCRIPTION:Best 7.5/10 at 14:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nSat 14:00     7.5     14 cm 
-   partly sunny    -6°C    6 km/h (g35)\nSat 15:00     7.5     14 cm   par
- tly sunny    -8°C    6 km/h (g37)\n\nWeather at 1880 m. Snow depth and ne
- w snow are the weather model's numbers\, not the resort's own snow report.
- \nNotes: Penken park and the Harakiri run.\nGenerated 2026-12-26 15:00 UTC
-  from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calen
- dar-plugin/#spot=mayrhofen
+UID:from7-5609b285d50fa37e@surf-windows
+DTSTAMP:20261226T170000Z
+DTSTART:20270101T100000Z
+DTEND:20270101T140000Z
+SUMMARY:🔥 Mayrhofen 8.5/10 · 16 cm new snow · sunny · -5°C
+DESCRIPTION:Best 8.5/10 at 13:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nFri 11:00     7.5     17 cm 
+   partly sunny    -7°C   10 km/h (g36)\nFri 12:00     7.5     17 cm   par
+ tly sunny    -6°C   11 km/h (g36)\nFri 13:00     8.5     16 cm   sunny   
+         -5°C   12 km/h (g36)\nFri 14:00     7.5     14 cm   partly sunny 
+    -4°C   14 km/h (g58)\n\nWeather at 1880 m. Snow depth and new snow are
+  the weather model's numbers\, not the resort's own snow report.\nNotes: P
+ enken park and the Harakiri run.\nGenerated 2026-12-26 17:00 UTC from Open
+ -Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin
+ /#spot=mayrhofen
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mayrhofen
 LOCATION:Mayrhofen
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Mayrhofen 7.5/10 · 14 cm new snow · partly sunny · -6°
- C
-TRIGGER;VALUE=DATE-TIME:20270102T050000Z
+DESCRIPTION:🔥 Mayrhofen 8.5/10 · 16 cm new snow · sunny · -5°C
+TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

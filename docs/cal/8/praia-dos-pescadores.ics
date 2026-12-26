@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-5817caa315ae06fc@surf-windows
-DTSTAMP:20261226T150000Z
+DTSTAMP:20261226T170000Z
 DTSTART:20261228T090000Z
 DTEND:20261228T110000Z
 SUMMARY:🔥 Praia dos Pescadores 8/10 · 2.7m 14s NW · 7kn NE
@@ -19,7 +19,7 @@ DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: medium. 5 wave models
  ss\nMon 10:00       8   2.7m 13.4s  NW   1.4m           8kn (g12)  NE cros
  s\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/prai
  a-dos-pescadores/\nNotes: Beside the harbour wall in the middle of the tow
- n: sheltered\, for when the rest is too big.\nGenerated 2026-12-26 15:00 U
+ n: sheltered\, for when the rest is too big.\nGenerated 2026-12-26 17:00 U
  TC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cal
  endar-plugin/#spot=praia-dos-pescadores
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-dos-pescad
@@ -30,6 +30,31 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Praia dos Pescadores 8/10 · 2.7m 14s NW · 7kn NE
 TRIGGER;VALUE=DATE-TIME:20261228T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-573d78e4654440a4@surf-windows
+DTSTAMP:20261226T170000Z
+DTSTART:20270101T130000Z
+DTEND:20270101T150000Z
+SUMMARY:🔥 Praia dos Pescadores 8/10 · 3.5m 13s NNW · 5kn N
+DESCRIPTION:Best 8/10 at 13:00. Forecast confidence: low. 4 wave models say
+  2.9 to 3.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nFri 13:00       8   3.5m 13.5s NNW   1.8m           5kn (g10)   N onshor
+ e\nFri 14:00       8   3.4m 13.4s NNW   1.8m           6kn (g10) NNW onsho
+ re\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/pra
+ ia-dos-pescadores/\nNotes: Beside the harbour wall in the middle of the to
+ wn: sheltered\, for when the rest is too big.\nGenerated 2026-12-26 17:00 
+ UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-ca
+ lendar-plugin/#spot=praia-dos-pescadores
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-dos-pescad
+ ores
+LOCATION:Praia dos Pescadores
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Praia dos Pescadores 8/10 · 3.5m 13s NNW · 5kn N
+TRIGGER;VALUE=DATE-TIME:20270101T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

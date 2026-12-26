@@ -8,24 +8,50 @@ X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-b2bc3ae35c3512bb@surf-windows
-DTSTAMP:20261226T150000Z
-DTSTART:20261229T090000Z
-DTEND:20261229T110000Z
-SUMMARY:👍 Razo 6.5/10 · 2.7m 14s NW · 4kn E
-DESCRIPTION:Best 6.5/10 at 10:00. Forecast confidence: medium. 4 wave model
- s say 2.2 to 3.0 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nTue 10:00     6.5   2.7m 13.7s  NW   2.5m           4kn (g10)   E g
- lassy\nTue 11:00     6.5   2.7m 13.5s  NW   2.5m           4kn (g9) ESE gl
- assy\n\nCheck the webcam before you go: https://www.artsurfcamp.com/webcam
- /razo/\nGenerated 2026-12-26 15:00 UTC from Open-Meteo.\n\nFull forecast: 
- https://tutubanas.github.io/surf-calendar-plugin/#spot=razo
+UID:from6-0a77865da904586e@surf-windows
+DTSTAMP:20261226T170000Z
+DTSTART:20261229T080000Z
+DTEND:20261229T140000Z
+SUMMARY:🔥 Razo 8.5/10 · 2.5m 14s NW · 7kn E
+DESCRIPTION:Best 8.5/10 at 10:00. Forecast confidence: medium. 5 wave model
+ s say 2.2 to 2.9 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nTue 09:00     7.2   2.5m 13.5s  NW   2.3m           7kn (g10)   E c
+ ross\nTue 10:00     8.5   2.5m 13.5s  NW   2.2m           7kn (g10)   E cr
+ oss\nTue 11:00     6.5   2.5m 13.6s  NW   2.3m           7kn (g10) ENE cro
+ ss\nTue 12:00     7.6   2.5m 13.5s  NW   2.2m           6kn (g10) ENE cros
+ s\nTue 13:00     6.4   2.5m 13.5s  NW   2.2m           6kn (g10)  NE onsho
+ re\nTue 14:00     6.2   2.5m 13.5s  NW   2.1m           6kn (g9)  NE onsho
+ re\n\nCheck the webcam before you go: https://www.artsurfcamp.com/webcam/r
+ azo/\nGenerated 2026-12-26 17:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ tps://tutubanas.github.io/surf-calendar-plugin/#spot=razo
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=razo
 LOCATION:Razo
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Razo 6.5/10 · 2.7m 14s NW · 4kn E
+DESCRIPTION:🔥 Razo 8.5/10 · 2.5m 14s NW · 7kn E
+TRIGGER;VALUE=DATE-TIME:20261229T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-52b8d9999cf2538d@surf-windows
+DTSTAMP:20261226T170000Z
+DTSTART:20261229T160000Z
+DTEND:20261229T180000Z
+SUMMARY:🔥 Razo 8/10 · 2.5m 14s NW · 4kn NE
+DESCRIPTION:Best 8/10 at 17:00. Forecast confidence: medium. 5 wave models 
+ say 2.2 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nTue 17:00       8   2.5m 13.5s  NW   2.1m           4kn (g8)  NE glas
+ sy\nTue 18:00     7.3   2.4m 13.5s  NW   2.1m           3kn (g7) NNW glass
+ y\n\nCheck the webcam before you go: https://www.artsurfcamp.com/webcam/ra
+ zo/\nGenerated 2026-12-26 17:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://tutubanas.github.io/surf-calendar-plugin/#spot=razo
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=razo
+LOCATION:Razo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Razo 8/10 · 2.5m 14s NW · 4kn NE
 TRIGGER;VALUE=DATE-TIME:20261229T050000Z
 END:VALARM
 END:VEVENT

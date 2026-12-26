@@ -9,45 +9,21 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:6d0edf4076c51274@surf-windows
-DTSTAMP:20261226T150000Z
+DTSTAMP:20261226T170000Z
 DTSTART:20261228T080000Z
-DTEND:20261228T110000Z
-SUMMARY:🤏 Chamonix 5/10 · 4 cm new snow · snowing · -4°C
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nMon 09:00       5      4 cm
-    snowing         -4°C    5 km/h (g30)\nMon 10:00       5      3 cm   sn
- owing         -4°C    7 km/h (g28)\nMon 11:00       5      2 cm   snowing
-          -4°C   10 km/h (g42)\n\nWeather at 2530 m. Snow depth and new sn
- ow are the weather model's numbers\, not the resort's own snow report.\nNo
- tes: Steep\, high and serious: Grands Montets.\nGenerated 2026-12-26 15:00
-  UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-c
- alendar-plugin/#spot=chamonix
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=chamonix
-LOCATION:Chamonix
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Chamonix 5/10 · 4 cm new snow · snowing · -4°C
-TRIGGER;VALUE=DATE-TIME:20261228T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:0ef582e388a11b94@surf-windows
-DTSTAMP:20261226T150000Z
-DTSTART:20261229T080000Z
-DTEND:20261229T150000Z
-SUMMARY:🤏 Chamonix 6/10 · 109 cm of snow · sunny · -4°C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nTue 09:00       6      0 cm
-    sunny           -4°C    5 km/h (g32)\nTue 10:00       6      0 cm   su
- nny           -4°C    4 km/h (g32)\nTue 11:00       6      0 cm   sunny  
-          -4°C    4 km/h (g30)\nTue 12:00       6      0 cm   sunny       
-     -2°C    4 km/h (g27)\nTue 13:00       6      0 cm   sunny           -
- 3°C    2 km/h (g25)\nTue 14:00       6      0 cm   sunny           -3°C 
-    2 km/h (g22)\nTue 15:00       6      0 cm   sunny           -3°C    4 
- km/h (g22)\n\nWeather at 2530 m. Snow depth and new snow are the weather m
+DTEND:20261228T150000Z
+SUMMARY:👍 Chamonix 7/10 · 2 cm new snow · sunny · -3°C
+DESCRIPTION:Best 7/10 at 14:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nMon 09:00       5      3 cm
+    snowing         -3°C    5 km/h (g29)\nMon 10:00       5      2 cm   sn
+ owing         -3°C    9 km/h (g30)\nMon 11:00       5      2 cm   snowing
+          -3°C   12 km/h (g32)\nMon 12:00       5      2 cm   snowing     
+     -3°C   14 km/h (g34)\nMon 13:00       5      2 cm   cloudy          -
+ 4°C   14 km/h (g35)\nMon 14:00       7      2 cm   sunny           -3°C 
+   12 km/h (g43)\nMon 15:00       6      2 cm   partly sunny    -4°C   10 
+ km/h (g50)\n\nWeather at 2530 m. Snow depth and new snow are the weather m
  odel's numbers\, not the resort's own snow report.\nNotes: Steep\, high an
- d serious: Grands Montets.\nGenerated 2026-12-26 15:00 UTC from Open-Meteo
+ d serious: Grands Montets.\nGenerated 2026-12-26 17:00 UTC from Open-Meteo
  .\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot
  =chamonix
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=chamonix
@@ -55,75 +31,80 @@ LOCATION:Chamonix
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Chamonix 6/10 · 109 cm of snow · sunny · -4°C
+DESCRIPTION:👍 Chamonix 7/10 · 2 cm new snow · sunny · -3°C
+TRIGGER;VALUE=DATE-TIME:20261228T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:0ef582e388a11b94@surf-windows
+DTSTAMP:20261226T170000Z
+DTSTART:20261229T080000Z
+DTEND:20261229T150000Z
+SUMMARY:🤏 Chamonix 6/10 · 107 cm of snow · sunny · -5°C
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nTue 09:00       6      0 cm
+    sunny           -5°C    3 km/h (g36)\nTue 10:00       6      0 cm   su
+ nny           -5°C    4 km/h (g34)\nTue 11:00       6      0 cm   sunny  
+          -4°C    4 km/h (g31)\nTue 12:00       6      0 cm   sunny       
+     -3°C    3 km/h (g27)\nTue 13:00       6      0 cm   sunny           -
+ 3°C    3 km/h (g24)\nTue 14:00     5.5      0 cm   sunny           -2°C 
+    3 km/h (g24)\nTue 15:00     5.5      0 cm   sunny           -2°C    5 
+ km/h (g23)\n\nWeather at 2530 m. Snow depth and new snow are the weather m
+ odel's numbers\, not the resort's own snow report.\nNotes: Steep\, high an
+ d serious: Grands Montets.\nGenerated 2026-12-26 17:00 UTC from Open-Meteo
+ .\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot
+ =chamonix
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=chamonix
+LOCATION:Chamonix
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Chamonix 6/10 · 107 cm of snow · sunny · -5°C
 TRIGGER;VALUE=DATE-TIME:20261229T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:b639f46cfe094037@surf-windows
-DTSTAMP:20261226T150000Z
+DTSTAMP:20261226T170000Z
 DTSTART:20261230T080000Z
 DTEND:20261230T120000Z
-SUMMARY:🤏 Chamonix 6/10 · 109 cm of snow · sunny · -2°C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nWed 09:00       6      0 cm   
- sunny           -2°C    8 km/h (g54)\nWed 10:00       6      0 cm   sunny
-            -2°C    8 km/h (g54)\nWed 11:00       6      0 cm   sunny     
-       -2°C    9 km/h (g60)\nWed 12:00       5      0 cm   partly sunny   
-  -2°C    9 km/h (g60)\n\nWeather at 2530 m. Snow depth and new snow are t
- he weather model's numbers\, not the resort's own snow report.\nNotes: Ste
- ep\, high and serious: Grands Montets.\nGenerated 2026-12-26 15:00 UTC fro
- m Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-
- plugin/#spot=chamonix
+SUMMARY:🤏 Chamonix 5.5/10 · 107 cm of snow · sunny · -2°C
+DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nWed 09:00     5.5      0 cm 
+   sunny           -2°C    7 km/h (g54)\nWed 10:00     5.5      0 cm   sun
+ ny           -2°C    8 km/h (g54)\nWed 11:00     5.5      0 cm   sunny   
+         -1°C    8 km/h (g60)\nWed 12:00     5.5      0 cm   sunny        
+    -1°C    8 km/h (g60)\n\nWeather at 2530 m. Snow depth and new snow are
+  the weather model's numbers\, not the resort's own snow report.\nNotes: S
+ teep\, high and serious: Grands Montets.\nGenerated 2026-12-26 17:00 UTC f
+ rom Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calenda
+ r-plugin/#spot=chamonix
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=chamonix
 LOCATION:Chamonix
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Chamonix 6/10 · 109 cm of snow · sunny · -2°C
+DESCRIPTION:🤏 Chamonix 5.5/10 · 107 cm of snow · sunny · -2°C
 TRIGGER;VALUE=DATE-TIME:20261230T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:686dea4c60b6b362@surf-windows
-DTSTAMP:20261226T150000Z
+DTSTAMP:20261226T170000Z
 DTSTART:20261231T080000Z
-DTEND:20261231T100000Z
-SUMMARY:👍 Chamonix 7/10 · 20 cm new snow · cloudy · -11°C
-DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nThu 09:00       7     20 cm   
- cloudy         -11°C   11 km/h (g55)\nThu 10:00       7     20 cm   cloud
- y         -11°C   11 km/h (g55)\n\nWeather at 2530 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Steep\, high and serious: Grands Montets.\nGenerated 2026-12-26 15:
- 00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf
- -calendar-plugin/#spot=chamonix
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=chamonix
-LOCATION:Chamonix
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Chamonix 7/10 · 20 cm new snow · cloudy · -11°C
-TRIGGER;VALUE=DATE-TIME:20261231T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:547b3592743ac70e@surf-windows
-DTSTAMP:20261226T150000Z
-DTSTART:20270102T080000Z
-DTEND:20270102T150000Z
-SUMMARY:🔥 Chamonix 8/10 · 30 cm new snow · snowing · -12°C
-DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nSat 09:00       8     30 cm   
- snowing        -12°C   10 km/h (g36)\nSat 10:00       7     30 cm   snowi
- ng        -12°C    9 km/h (g36)\nSat 11:00       8     30 cm   snowing   
-      -12°C    9 km/h (g46)\nSat 12:00       8     30 cm   snowing        
- -11°C    9 km/h (g46)\nSat 13:00       8     30 cm   snowing        -10°
- C    8 km/h (g48)\nSat 14:00       8     30 cm   snowing         -8°C    
- 7 km/h (g51)\nSat 15:00       8     30 cm   snowing         -9°C    7 km/
- h (g55)\n\nWeather at 2530 m. Snow depth and new snow are the weather mode
+DTEND:20261231T150000Z
+SUMMARY:🔥 Chamonix 8/10 · 20 cm new snow · snowing · -6°C
+DESCRIPTION:Best 8/10 at 10:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nThu 09:00       7     18 cm   
+ snowing         -6°C   13 km/h (g39)\nThu 10:00       8     20 cm   snowi
+ ng         -6°C   13 km/h (g39)\nThu 11:00       8     22 cm   snowing   
+       -6°C   14 km/h (g53)\nThu 12:00       8     24 cm   snowing        
+  -7°C   14 km/h (g54)\nThu 13:00       8     26 cm   snowing         -7°
+ C   15 km/h (g56)\nThu 14:00       8     26 cm   snowing         -8°C   1
+ 4 km/h (g58)\nThu 15:00       8     26 cm   snowing         -8°C   14 km/
+ h (g58)\n\nWeather at 2530 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Steep\, high and s
- erious: Grands Montets.\nGenerated 2026-12-26 15:00 UTC from Open-Meteo.\n
+ erious: Grands Montets.\nGenerated 2026-12-26 17:00 UTC from Open-Meteo.\n
  \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ch
  amonix
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=chamonix
@@ -131,8 +112,31 @@ LOCATION:Chamonix
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Chamonix 8/10 · 30 cm new snow · snowing · -12°C
-TRIGGER;VALUE=DATE-TIME:20270102T050000Z
+DESCRIPTION:🔥 Chamonix 8/10 · 20 cm new snow · snowing · -6°C
+TRIGGER;VALUE=DATE-TIME:20261231T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:34404e3a4aea2336@surf-windows
+DTSTAMP:20261226T170000Z
+DTSTART:20270101T080000Z
+DTEND:20270101T100000Z
+SUMMARY:🔥 Chamonix 8/10 · 11 cm new snow · sunny · -12°C
+DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nFri 09:00       8     11 cm   
+ sunny          -12°C   11 km/h (g64)\nFri 10:00       8     10 cm   sunny
+           -12°C   12 km/h (g64)\n\nWeather at 2530 m. Snow depth and new 
+ snow are the weather model's numbers\, not the resort's own snow report.\n
+ Notes: Steep\, high and serious: Grands Montets.\nGenerated 2026-12-26 17:
+ 00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf
+ -calendar-plugin/#spot=chamonix
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=chamonix
+LOCATION:Chamonix
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Chamonix 8/10 · 11 cm new snow · sunny · -12°C
+TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

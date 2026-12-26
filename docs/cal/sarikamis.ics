@@ -8,48 +8,46 @@ X-WR-TIMEZONE:Europe/Istanbul
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:8a069ddb5ccb593d@surf-windows
-DTSTAMP:20261226T150000Z
-DTSTART:20261230T060000Z
-DTEND:20261230T130000Z
-SUMMARY:🤏 Sarıkamış 5.2/10 · 12 cm new snow · snowing · -7°C
-DESCRIPTION:Best 5.2/10 at 15:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nWed 09:00       5      7 cm 
-   snowing         -6°C    4 km/h (g22)\nWed 10:00       5      8 cm   sno
- wing         -5°C    1 km/h (g22)\nWed 11:00       5      8 cm   snowing 
-         -5°C    5 km/h (g22)\nWed 12:00       5      9 cm   snowing      
-    -4°C   10 km/h (g22)\nWed 13:00       5     10 cm   snowing         -5
- °C   15 km/h (g49)\nWed 14:00       5     11 cm   snowing         -6°C  
-  19 km/h (g49)\nWed 15:00     5.2     12 cm   snowing         -7°C   21 k
- m/h (g49)\n\nWeather at 2490 m. Snow depth and new snow are the weather mo
- del's numbers\, not the resort's own snow report.\nNotes: Pine forest and 
- famously dry\, crystal snow.\nGenerated 2026-12-26 15:00 UTC from Open-Met
- eo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#sp
- ot=sarikamis
+UID:bc152c20cfd38246@surf-windows
+DTSTAMP:20261226T170000Z
+DTSTART:20270101T080000Z
+DTEND:20270101T130000Z
+SUMMARY:🤏 Sarıkamış 5/10 · 21 cm of snow · sunny · -12°C
+DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nFri 11:00       5      0 cm   
+ sunny          -12°C    3 km/h (g10)\nFri 12:00       5      0 cm   sunny
+           -10°C    4 km/h (g10)\nFri 13:00       5      0 cm   sunny     
+       -8°C    4 km/h (g8)\nFri 14:00       5      0 cm   sunny           
+ -8°C    4 km/h (g8)\nFri 15:00       5      0 cm   sunny           -8°C 
+    4 km/h (g8)\n\nWeather at 2490 m. Snow depth and new snow are the weath
+ er model's numbers\, not the resort's own snow report.\nNotes: Pine forest
+  and famously dry\, crystal snow.\nGenerated 2026-12-26 17:00 UTC from Ope
+ n-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugi
+ n/#spot=sarikamis
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sarikamis
 LOCATION:Sarıkamış
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Sarıkamış 5.2/10 · 12 cm new snow · snowing · -7°C
-TRIGGER;VALUE=DATE-TIME:20261230T030000Z
+DESCRIPTION:🤏 Sarıkamış 5/10 · 21 cm of snow · sunny · -12°C
+TRIGGER;VALUE=DATE-TIME:20270101T030000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:bc152c20cfd38246@surf-windows
-DTSTAMP:20261226T150000Z
-DTSTART:20270101T080000Z
-DTEND:20270101T130000Z
-SUMMARY:🤏 Sarıkamış 5/10 · 25 cm of snow · sunny · -11°C
+UID:08a81cb880584191@surf-windows
+DTSTAMP:20261226T170000Z
+DTSTART:20270102T080000Z
+DTEND:20270102T130000Z
+SUMMARY:🤏 Sarıkamış 5/10 · 20 cm of snow · sunny · -10°C
 DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nFri 11:00       5      0 cm   
- sunny          -11°C    6 km/h (g21)\nFri 12:00       5      0 cm   sunny
-            -9°C    7 km/h (g21)\nFri 13:00       5      0 cm   sunny     
-       -7°C    8 km/h (g23)\nFri 14:00       5      0 cm   sunny          
-  -7°C    8 km/h (g23)\nFri 15:00       5      0 cm   sunny           -7°
- C    7 km/h (g23)\n\nWeather at 2490 m. Snow depth and new snow are the we
+ score  new snow  sky           temp   wind\nSat 11:00       5      0 cm   
+ sunny          -10°C    7 km/h (g20)\nSat 12:00       5      0 cm   sunny
+            -7°C    8 km/h (g20)\nSat 13:00       5      0 cm   sunny     
+       -6°C    8 km/h (g22)\nSat 14:00       5      0 cm   sunny          
+  -5°C    8 km/h (g22)\nSat 15:00       5      0 cm   sunny           -6°
+ C    7 km/h (g22)\n\nWeather at 2490 m. Snow depth and new snow are the we
  ather model's numbers\, not the resort's own snow report.\nNotes: Pine for
- est and famously dry\, crystal snow.\nGenerated 2026-12-26 15:00 UTC from 
+ est and famously dry\, crystal snow.\nGenerated 2026-12-26 17:00 UTC from 
  Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-pl
  ugin/#spot=sarikamis
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sarikamis
@@ -57,8 +55,8 @@ LOCATION:Sarıkamış
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Sarıkamış 5/10 · 25 cm of snow · sunny · -11°C
-TRIGGER;VALUE=DATE-TIME:20270101T030000Z
+DESCRIPTION:🤏 Sarıkamış 5/10 · 20 cm of snow · sunny · -10°C
+TRIGGER;VALUE=DATE-TIME:20270102T030000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

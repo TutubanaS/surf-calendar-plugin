@@ -7,27 +7,4 @@ X-WR-CALNAME:Ski: Grindelwald (7/10 and up)
 X-WR-TIMEZONE:Europe/Zurich
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:from7-c89cbd833aae7e89@surf-windows
-DTSTAMP:20261226T150000Z
-DTSTART:20270102T080000Z
-DTEND:20270102T100000Z
-SUMMARY:👍 Grindelwald 7/10 · 12 cm new snow · snowing · -8°C
-DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nSat 09:00       7     12 cm   
- snowing         -8°C   12 km/h (g24)\nSat 10:00       7     12 cm   snowi
- ng         -9°C   12 km/h (g24)\n\nWeather at 2010 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Under the Eiger\, mostly cruising runs.\nGenerated 2026-12-26 15:00
-  UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-c
- alendar-plugin/#spot=grindelwald
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=grindelwald
-LOCATION:Grindelwald
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Grindelwald 7/10 · 12 cm new snow · snowing · -8°C
-TRIGGER;VALUE=DATE-TIME:20270102T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

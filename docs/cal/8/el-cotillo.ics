@@ -9,19 +9,19 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-30357b256393079c@surf-windows
-DTSTAMP:20261226T150000Z
+DTSTAMP:20261226T170000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T120000Z
-SUMMARY:🔥 El Cotillo (Fuerteventura) 8.5/10 · 2.0m 13s NNW · 8kn ENE
+SUMMARY:🔥 El Cotillo (Fuerteventura) 8.5/10 · 2.0m 13s NNW · 6kn ENE
 DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: medium. 4 wave model
  s say 1.7 to 2.2 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nTue 08:00     8.5   2.0m 13.4s NNW   1.3m           8kn (g10) ENE o
- ffshore\nTue 09:00     8.5   1.9m 13.3s NNW   1.3m           7kn (g9) ENE 
+  wind\nTue 08:00     8.5   2.0m 13.4s NNW   1.3m           6kn (g10) ENE o
+ ffshore\nTue 09:00     8.5   1.9m 13.4s NNW   1.3m           6kn (g9) ENE 
  offshore\nTue 10:00     8.5   1.9m 13.3s NNW   1.2m           6kn (g8) ENE
-  offshore\nTue 11:00     8.5   1.8m 13.2s NNW   1.2m           6kn (g8) EN
+  offshore\nTue 11:00     8.5   1.9m 13.2s NNW   1.2m           6kn (g9) EN
  E offshore\n\nCheck the webcam before you go: https://www.fuerteventurapla
  yas.com/en/webcams/el-cotillo-piedra-playa/\nNotes: Powerful beach break t
- hat often closes out once the swell is overhead.\nGenerated 2026-12-26 15:
+ hat often closes out once the swell is overhead.\nGenerated 2026-12-26 17:
  00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf
  -calendar-plugin/#spot=el-cotillo
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=el-cotillo
@@ -29,9 +29,63 @@ LOCATION:El Cotillo (Fuerteventura)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 El Cotillo (Fuerteventura) 8.5/10 · 2.0m 13s NNW · 8kn E
+DESCRIPTION:🔥 El Cotillo (Fuerteventura) 8.5/10 · 2.0m 13s NNW · 6kn E
  NE
 TRIGGER;VALUE=DATE-TIME:20261229T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-7731d4485d26b156@surf-windows
+DTSTAMP:20261226T170000Z
+DTSTART:20270102T080000Z
+DTEND:20270102T110000Z
+SUMMARY:🔥 El Cotillo (Fuerteventura) 9/10 · 3.1m 14s N · 15kn NE
+DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
+  2.9 to 3.2 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSat 08:00       9   3.1m 13.7s   N   1.7m          15kn (g18)  NE offsho
+ re\nSat 09:00       9   3.1m 13.7s   N   1.7m          15kn (g18)  NE offs
+ hore\nSat 10:00       9   3.1m 13.6s   N   1.7m          16kn (g17)  NE of
+ fshore\n\nCheck the webcam before you go: https://www.fuerteventuraplayas.
+ com/en/webcams/el-cotillo-piedra-playa/\nNotes: Powerful beach break that 
+ often closes out once the swell is overhead.\nGenerated 2026-12-26 17:00 U
+ TC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cal
+ endar-plugin/#spot=el-cotillo
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=el-cotillo
+LOCATION:El Cotillo (Fuerteventura)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 El Cotillo (Fuerteventura) 9/10 · 3.1m 14s N · 15kn NE
+TRIGGER;VALUE=DATE-TIME:20270102T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-2c6e06d8d81277e5@surf-windows
+DTSTAMP:20261226T170000Z
+DTSTART:20270102T120000Z
+DTEND:20270102T190000Z
+SUMMARY:🔥 El Cotillo (Fuerteventura) 9/10 · 3.0m 14s N · 16kn NE
+DESCRIPTION:Best 9/10 at 12:00. Forecast confidence: low. 4 wave models say
+  2.7 to 3.1 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSat 12:00       9   3.0m 13.6s   N   1.7m          16kn (g17)  NE offsho
+ re\nSat 13:00       9   3.0m 13.6s   N   1.7m          16kn (g16)  NE offs
+ hore\nSat 14:00       9   2.9m 13.5s   N   1.6m          15kn (g16)  NE of
+ fshore\nSat 15:00     8.5   2.9m 12.7s   N   1.6m          15kn (g16)  NE 
+ offshore\nSat 16:00     8.5   2.9m 13.4s   N   1.6m          15kn (g15) EN
+ E offshore\nSat 17:00     8.5   2.8m 13.3s   N   1.6m          14kn (g15) 
+ ENE offshore\nSat 18:00     8.5   2.8m 13.0s   N   1.5m          14kn (g15
+ ) ENE offshore\n\nCheck the webcam before you go: https://www.fuerteventur
+ aplayas.com/en/webcams/el-cotillo-piedra-playa/\nNotes: Powerful beach bre
+ ak that often closes out once the swell is overhead.\nGenerated 2026-12-26
+  17:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/
+ surf-calendar-plugin/#spot=el-cotillo
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=el-cotillo
+LOCATION:El Cotillo (Fuerteventura)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 El Cotillo (Fuerteventura) 9/10 · 3.0m 14s N · 16kn NE
+TRIGGER;VALUE=DATE-TIME:20270102T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -7,4 +7,29 @@ X-WR-CALNAME:Surf: El Quemao (Lanzarote) (7/10 and up)
 X-WR-TIMEZONE:Atlantic/Canary
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from7-15294fdd2743f366@surf-windows
+DTSTAMP:20261226T170000Z
+DTSTART:20261229T080000Z
+DTEND:20261229T120000Z
+SUMMARY:👍 El Quemao (Lanzarote) 7.7/10 · 2.0m 13s NNW · 8kn ENE
+DESCRIPTION:Best 7.7/10 at 08:00. Forecast confidence: medium. 4 wave model
+ s say 1.8 to 2.3 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nTue 08:00     7.7   2.0m 13.4s NNW   1.3m           8kn (g11) ENE c
+ ross\nTue 09:00       7   2.0m 13.4s NNW   1.2m           7kn (g10) ENE cr
+ oss\nTue 10:00       7   2.0m 13.3s NNW   1.2m           6kn (g9) ENE cros
+ s\nTue 11:00       7   1.9m 13.2s NNW   1.2m           6kn (g8)  NE cross\
+ n\nNotes: Heavy\, shallow lava-reef left for experts only\; needs a real n
+ orth-west groundswell.\nGenerated 2026-12-26 17:00 UTC from Open-Meteo.\n\
+ nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=el-
+ quemao
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=el-quemao
+LOCATION:El Quemao (Lanzarote)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 El Quemao (Lanzarote) 7.7/10 · 2.0m 13s NNW · 8kn ENE
+TRIGGER;VALUE=DATE-TIME:20261229T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

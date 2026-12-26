@@ -8,31 +8,125 @@ X-WR-TIMEZONE:Europe/Zurich
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-78dc8f526865e273@surf-windows
-DTSTAMP:20261226T150000Z
-DTSTART:20261229T080000Z
-DTEND:20261229T150000Z
-SUMMARY:🤏 Zermatt 6/10 · 106 cm of snow · sunny · -6°C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nTue 09:00       6      0 cm
-    sunny           -6°C   15 km/h (g49)\nTue 10:00       6      0 cm   su
- nny           -6°C   13 km/h (g40)\nTue 11:00       6      0 cm   sunny  
-          -6°C   11 km/h (g36)\nTue 12:00       6      0 cm   sunny       
-     -5°C    9 km/h (g28)\nTue 13:00       6      0 cm   sunny           -
- 5°C    8 km/h (g23)\nTue 14:00       6      0 cm   sunny           -5°C 
-    6 km/h (g15)\nTue 15:00       6      0 cm   sunny           -4°C    4 
- km/h (g15)\n\nWeather at 3120 m. Snow depth and new snow are the weather m
- odel's numbers\, not the resort's own snow report.\nNotes: Under the Matte
- rhorn\, glacier skiing up to 3\,883 m.\nGenerated 2026-12-26 15:00 UTC fro
- m Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-
- plugin/#spot=zermatt
+UID:from6-b459cab4f7dedabe@surf-windows
+DTSTAMP:20261226T170000Z
+DTSTART:20261229T090000Z
+DTEND:20261229T120000Z
+SUMMARY:🤏 Zermatt 6/10 · 105 cm of snow · sunny · -6°C
+DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nTue 10:00       6      0 cm
+    sunny           -6°C   15 km/h (g45)\nTue 11:00       6      0 cm   su
+ nny           -5°C   12 km/h (g36)\nTue 12:00       6      0 cm   sunny  
+          -5°C   10 km/h (g31)\n\nWeather at 3120 m. Snow depth and new sn
+ ow are the weather model's numbers\, not the resort's own snow report.\nNo
+ tes: Under the Matterhorn\, glacier skiing up to 3\,883 m.\nGenerated 2026
+ -12-26 17:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.gith
+ ub.io/surf-calendar-plugin/#spot=zermatt
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zermatt
 LOCATION:Zermatt
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Zermatt 6/10 · 106 cm of snow · sunny · -6°C
+DESCRIPTION:🤏 Zermatt 6/10 · 105 cm of snow · sunny · -6°C
 TRIGGER;VALUE=DATE-TIME:20261229T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-551e6a2667812daf@surf-windows
+DTSTAMP:20261226T170000Z
+DTSTART:20261229T130000Z
+DTEND:20261229T150000Z
+SUMMARY:🤏 Zermatt 6/10 · 105 cm of snow · sunny · -4°C
+DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nTue 14:00       6      0 cm
+    sunny           -4°C    9 km/h (g24)\nTue 15:00       6      0 cm   su
+ nny           -4°C    7 km/h (g23)\n\nWeather at 3120 m. Snow depth and n
+ ew snow are the weather model's numbers\, not the resort's own snow report
+ .\nNotes: Under the Matterhorn\, glacier skiing up to 3\,883 m.\nGenerated
+  2026-12-26 17:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas
+ .github.io/surf-calendar-plugin/#spot=zermatt
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zermatt
+LOCATION:Zermatt
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Zermatt 6/10 · 105 cm of snow · sunny · -4°C
+TRIGGER;VALUE=DATE-TIME:20261229T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-9d26e4955840ad4a@surf-windows
+DTSTAMP:20261226T170000Z
+DTSTART:20261230T080000Z
+DTEND:20261230T110000Z
+SUMMARY:🤏 Zermatt 6/10 · 105 cm of snow · sunny · -7°C
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nWed 09:00       6      0 cm   
+ sunny           -7°C    3 km/h (g40)\nWed 10:00       6      0 cm   sunny
+            -7°C    3 km/h (g40)\nWed 11:00       6      0 cm   sunny     
+       -8°C    4 km/h (g52)\n\nWeather at 3120 m. Snow depth and new snow 
+ are the weather model's numbers\, not the resort's own snow report.\nNotes
+ : Under the Matterhorn\, glacier skiing up to 3\,883 m.\nGenerated 2026-12
+ -26 17:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.
+ io/surf-calendar-plugin/#spot=zermatt
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zermatt
+LOCATION:Zermatt
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Zermatt 6/10 · 105 cm of snow · sunny · -7°C
+TRIGGER;VALUE=DATE-TIME:20261230T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-d37967ce79f7f435@surf-windows
+DTSTAMP:20261226T170000Z
+DTSTART:20261231T130000Z
+DTEND:20261231T150000Z
+SUMMARY:👍 Zermatt 6.5/10 · 10 cm new snow · snowing · -9°C
+DESCRIPTION:Best 6.5/10 at 14:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nThu 14:00     6.5     10 cm 
+   snowing         -9°C   14 km/h (g46)\nThu 15:00     6.5     11 cm   sno
+ wing        -10°C   15 km/h (g46)\n\nWeather at 3120 m. Snow depth and ne
+ w snow are the weather model's numbers\, not the resort's own snow report.
+ \nNotes: Under the Matterhorn\, glacier skiing up to 3\,883 m.\nGenerated 
+ 2026-12-26 17:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.
+ github.io/surf-calendar-plugin/#spot=zermatt
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zermatt
+LOCATION:Zermatt
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Zermatt 6.5/10 · 10 cm new snow · snowing · -9°C
+TRIGGER;VALUE=DATE-TIME:20261231T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-cbc3ec853e0b65e6@surf-windows
+DTSTAMP:20261226T170000Z
+DTSTART:20270102T080000Z
+DTEND:20270102T150000Z
+SUMMARY:👍 Zermatt 7.5/10 · 27 cm new snow · snowing · -6°C
+DESCRIPTION:Best 7.5/10 at 11:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nSat 09:00     6.8     26 cm 
+   snowing         -6°C   16 km/h (g69)\nSat 10:00     6.8     26 cm   sno
+ wing         -6°C   15 km/h (g69)\nSat 11:00     7.5     27 cm   snowing 
+         -6°C   14 km/h (g67)\nSat 12:00     7.5     27 cm   snowing      
+    -6°C   14 km/h (g67)\nSat 13:00     7.5     27 cm   snowing         -6
+ °C   14 km/h (g67)\nSat 14:00     7.5     27 cm   snowing         -6°C  
+  14 km/h (g70)\nSat 15:00     6.8     28 cm   snowing         -5°C   16 k
+ m/h (g70)\n\nWeather at 3120 m. Snow depth and new snow are the weather mo
+ del's numbers\, not the resort's own snow report.\nNotes: Under the Matter
+ horn\, glacier skiing up to 3\,883 m.\nGenerated 2026-12-26 17:00 UTC from
+  Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-p
+ lugin/#spot=zermatt
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zermatt
+LOCATION:Zermatt
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Zermatt 7.5/10 · 27 cm new snow · snowing · -6°C
+TRIGGER;VALUE=DATE-TIME:20270102T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
