@@ -7,4 +7,27 @@ X-WR-CALNAME:Surf: Essaouira (6/10 and up)
 X-WR-TIMEZONE:Africa/Casablanca
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from6-741e0f82e0e1586f@surf-windows
+DTSTAMP:20261226T090000Z
+DTSTART:20261228T080000Z
+DTEND:20261228T100000Z
+SUMMARY:🤏 Essaouira 6.2/10 · 2.5m 15s NW · 10kn NE
+DESCRIPTION:Best 6.2/10 at 08:00. Forecast confidence: medium. 5 wave model
+ s say 2.2 to 2.5 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nMon 08:00     6.2   2.5m 15.4s  NW   1.0m          10kn (g12)  NE o
+ ffshore\nMon 09:00       6   2.5m 15.2s  NW   1.0m          10kn (g14)  NE
+  offshore\n\nCheck the webcam before you go: https://www.vision-environnem
+ ent.com/en/webcam/morocco/marrakech-safi/2607-essaouira/\nNotes: Wide bay\
+ , usually windy.\nGenerated 2026-12-26 09:00 UTC from Open-Meteo.\n\nFull 
+ forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=essaouira
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=essaouira
+LOCATION:Essaouira
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Essaouira 6.2/10 · 2.5m 15s NW · 10kn NE
+TRIGGER;VALUE=DATE-TIME:20261228T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

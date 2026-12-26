@@ -8,6 +8,29 @@ X-WR-TIMEZONE:Africa/Casablanca
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:741e0f82e0e1586f@surf-windows
+DTSTAMP:20261226T090000Z
+DTSTART:20261228T080000Z
+DTEND:20261228T100000Z
+SUMMARY:🤏 Essaouira 6.2/10 · 2.5m 15s NW · 10kn NE
+DESCRIPTION:Best 6.2/10 at 08:00. Forecast confidence: medium. 5 wave model
+ s say 2.2 to 2.5 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nMon 08:00     6.2   2.5m 15.4s  NW   1.0m          10kn (g12)  NE o
+ ffshore\nMon 09:00       6   2.5m 15.2s  NW   1.0m          10kn (g14)  NE
+  offshore\n\nCheck the webcam before you go: https://www.vision-environnem
+ ent.com/en/webcam/morocco/marrakech-safi/2607-essaouira/\nNotes: Wide bay\
+ , usually windy.\nGenerated 2026-12-26 09:00 UTC from Open-Meteo.\n\nFull 
+ forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=essaouira
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=essaouira
+LOCATION:Essaouira
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Essaouira 6.2/10 · 2.5m 15s NW · 10kn NE
+TRIGGER;VALUE=DATE-TIME:20261228T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:98146082fb2083a5@surf-windows
 DTSTAMP:20261226T090000Z
 DTSTART:20261228T150000Z
@@ -17,7 +40,7 @@ DESCRIPTION:Best 5.5/10 at 15:00. Forecast confidence: medium. 5 wave model
  s say 2.2 to 2.5 m.\n\nHour (local)  score  at sea           at the beach 
   wind\nMon 15:00     5.5   2.5m 14.7s  NW   0.9m          11kn (g14)   N c
  ross\nMon 16:00     5.5   2.5m 14.6s  NW   0.9m          10kn (g14)   N cr
- oss\nMon 17:00       5   2.5m 14.6s  NW   0.9m           8kn (g13)   N cro
+ oss\nMon 17:00       5   2.5m 14.6s  NW   0.9m           9kn (g14)   N cro
  ss\n\nCheck the webcam before you go: https://www.vision-environnement.com
  /en/webcam/morocco/marrakech-safi/2607-essaouira/\nNotes: Wide bay\, usual
  ly windy.\nGenerated 2026-12-26 09:00 UTC from Open-Meteo.\n\nFull forecas
@@ -40,7 +63,7 @@ SUMMARY:🤏 Essaouira 5/10 · 1.9m 13s NNW · 3kn NW
 DESCRIPTION:Best 5/10 at 16:00. Forecast confidence: low. 4 wave models say
   1.8 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wind
  \nTue 16:00       5   1.9m 12.6s NNW   0.5m           3kn (g4)  NW glassy\
- nTue 17:00       5   1.9m 12.5s NNW   0.5m           3kn (g4) NNW glassy\n
+ nTue 17:00       5   1.9m 12.5s NNW   0.5m           3kn (g4)  NW glassy\n
  \nCheck the webcam before you go: https://www.vision-environnement.com/en/
  webcam/morocco/marrakech-safi/2607-essaouira/\nNotes: Wide bay\, usually w
  indy.\nGenerated 2026-12-26 09:00 UTC from Open-Meteo.\n\nFull forecast: h

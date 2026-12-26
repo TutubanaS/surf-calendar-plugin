@@ -8,28 +8,27 @@ X-WR-TIMEZONE:Europe/Zurich
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:6c737c8f2ad08d66@surf-windows
+UID:d17ec23b12d865a5@surf-windows
 DTSTAMP:20261226T090000Z
-DTSTART:20261226T100000Z
+DTSTART:20261226T110000Z
 DTEND:20261226T150000Z
-SUMMARY:🤏 Verbier 5/10 · 99 cm of snow · sunny · 4°C
-DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: high.\n\nHour (local) 
-  score  new snow  sky           temp   wind\nSat 11:00       5      0 cm  
-  sunny            4°C   13 km/h (g39)\nSat 12:00       5      0 cm   sunn
- y            5°C   10 km/h (g27)\nSat 13:00       5      0 cm   sunny    
-         5°C    7 km/h (g19)\nSat 14:00       5      0 cm   sunny         
-    6°C    5 km/h (g13)\nSat 15:00       5      0 cm   sunny            6
- °C    4 km/h (g12)\n\nWeather at 2720 m. Snow depth and new snow are the 
- weather model's numbers\, not the resort's own snow report.\nNotes: Steep 
- off-piste\, big freeride terrain.\nGenerated 2026-12-26 09:00 UTC from Ope
- n-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugi
- n/#spot=verbier
+SUMMARY:🤏 Verbier 5/10 · 99 cm of snow · sunny · 5°C
+DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: high.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nSat 12:00       5      0 cm  
+  sunny            5°C   10 km/h (g30)\nSat 13:00       5      0 cm   sunn
+ y            6°C    5 km/h (g19)\nSat 14:00       5      0 cm   sunny    
+         6°C    4 km/h (g9)\nSat 15:00       5      0 cm   sunny          
+   6°C    0 km/h (g7)\n\nWeather at 2720 m. Snow depth and new snow are th
+ e weather model's numbers\, not the resort's own snow report.\nNotes: Stee
+ p off-piste\, big freeride terrain.\nGenerated 2026-12-26 09:00 UTC from O
+ pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
+ gin/#spot=verbier
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=verbier
 LOCATION:Verbier
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Verbier 5/10 · 99 cm of snow · sunny · 4°C
+DESCRIPTION:🤏 Verbier 5/10 · 99 cm of snow · sunny · 5°C
 TRIGGER;VALUE=DATE-TIME:20261226T050000Z
 END:VALARM
 END:VEVENT
@@ -38,9 +37,9 @@ UID:80d63efb8301afc8@surf-windows
 DTSTAMP:20261226T090000Z
 DTSTART:20261228T080000Z
 DTEND:20261228T130000Z
-SUMMARY:🤏 Verbier 5.5/10 · 6 cm new snow · snowing · -5°C
+SUMMARY:🤏 Verbier 5.5/10 · 7 cm new snow · snowing · -5°C
 DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nMon 09:00     5.5      6 
+ al)  score  new snow  sky           temp   wind\nMon 09:00     5.5      7 
  cm   snowing         -5°C    7 km/h (g41)\nMon 10:00     5.5      6 cm   
  snowing         -5°C    7 km/h (g39)\nMon 11:00     5.5      5 cm   snowi
  ng         -4°C    9 km/h (g38)\nMon 12:00     5.5      5 cm   snowing   
@@ -55,7 +54,7 @@ LOCATION:Verbier
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Verbier 5.5/10 · 6 cm new snow · snowing · -5°C
+DESCRIPTION:🤏 Verbier 5.5/10 · 7 cm new snow · snowing · -5°C
 TRIGGER;VALUE=DATE-TIME:20261228T050000Z
 END:VALARM
 END:VEVENT

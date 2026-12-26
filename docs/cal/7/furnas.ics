@@ -17,11 +17,11 @@ DESCRIPTION:Best 8.5/10 at 12:00. Forecast confidence: high. 5 wave models
  say 1.5 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  w
  ind\nSat 08:00     8.3   1.5m 12.6s WNW   1.3m           4kn (g6)   E glas
  sy\nSat 09:00     7.8   1.5m 12.6s WNW   1.3m           3kn (g6)   E glass
- y\nSat 10:00     7.7   1.5m 12.5s WNW   1.3m           3kn (g6) ENE glassy
- \nSat 11:00     7.1   1.5m 12.3s WNW   1.2m           3kn (g6) NNW glassy\
- nSat 12:00     8.5   1.5m 12.3s WNW   1.2m           5kn (g7) NNW cross\nS
+ y\nSat 10:00     7.7   1.5m 12.5s WNW   1.3m           3kn (g5) ENE glassy
+ \nSat 11:00     7.1   1.5m 12.3s WNW   1.2m           3kn (g5) NNW glassy\
+ nSat 12:00     8.5   1.5m 12.3s WNW   1.2m           5kn (g8) NNW cross\nS
  at 13:00     8.5   1.5m 12.2s WNW   1.2m           7kn (g10)   N cross\nSa
- t 14:00     7.6   1.5m 12.2s WNW   1.2m           8kn (g11)   N cross\n\nN
+ t 14:00     7.6   1.5m 12.2s WNW   1.2m           8kn (g12)   N cross\n\nN
  otes: Long right just south of the harbour. Sleeps until the swell is big.
  \nGenerated 2026-12-26 09:00 UTC from Open-Meteo.\n\nFull forecast: https:
  //tutubanas.github.io/surf-calendar-plugin/#spot=furnas
@@ -88,25 +88,24 @@ TRIGGER;VALUE=DATE-TIME:20261229T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from7-650bfc43f42584ba@surf-windows
+UID:from7-f560f97ff4abe393@surf-windows
 DTSTAMP:20261226T090000Z
-DTSTART:20261229T140000Z
+DTSTART:20261229T150000Z
 DTEND:20261229T170000Z
-SUMMARY:👍 Furnas 7.4/10 · 1.9m 12s NW · 2kn ESE
-DESCRIPTION:Best 7.4/10 at 14:00. Forecast confidence: low. 4 wave models s
- ay 1.9 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 14:00     7.4   1.9m 12.2s  NW   1.3m           2kn (g4) ESE glass
- y\nTue 15:00       7   1.9m 12.4s  NW   1.3m           4kn (g5)  NW glassy
- \nTue 16:00       7   1.9m 12.7s  NW   1.3m           5kn (g5)  NW glassy\
- n\nNotes: Long right just south of the harbour. Sleeps until the swell is 
- big.\nGenerated 2026-12-26 09:00 UTC from Open-Meteo.\n\nFull forecast: ht
- tps://tutubanas.github.io/surf-calendar-plugin/#spot=furnas
+SUMMARY:👍 Furnas 7/10 · 1.9m 12s NW · 4kn WNW
+DESCRIPTION:Best 7/10 at 15:00. Forecast confidence: low. 4 wave models say
+  1.9 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 15:00       7   1.9m 12.4s  NW   1.3m           4kn (g5) WNW glassy\
+ nTue 16:00       7   1.9m 12.7s  NW   1.3m           5kn (g5)  NW glassy\n
+ \nNotes: Long right just south of the harbour. Sleeps until the swell is b
+ ig.\nGenerated 2026-12-26 09:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://tutubanas.github.io/surf-calendar-plugin/#spot=furnas
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=furnas
 LOCATION:Furnas
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Furnas 7.4/10 · 1.9m 12s NW · 2kn ESE
+DESCRIPTION:👍 Furnas 7/10 · 1.9m 12s NW · 4kn WNW
 TRIGGER;VALUE=DATE-TIME:20261229T060000Z
 END:VALARM
 END:VEVENT
