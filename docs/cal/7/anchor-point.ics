@@ -9,26 +9,50 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-b7202e500d1e997c@surf-windows
-DTSTAMP:20261226T090000Z
+DTSTAMP:20261226T150000Z
 DTSTART:20270101T110000Z
-DTEND:20270101T150000Z
-SUMMARY:👍 Anchor Point 7.5/10 · 1.6m 15s NNW · 2kn SSW
+DTEND:20270101T160000Z
+SUMMARY:👍 Anchor Point 7.5/10 · 1.7m 15s NNW · 3kn SW
 DESCRIPTION:Best 7.5/10 at 11:00. Forecast confidence: low. 4 wave models s
- ay 1.2 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nFri 11:00     7.5   1.6m 14.5s NNW   1.0m           2kn (g5) SSW glass
- y\nFri 12:00     7.5   1.7m 14.5s NNW   1.0m           3kn (g5)  SW glassy
- \nFri 13:00     7.5   1.7m 14.9s NNW   1.0m           4kn (g9) WSW glassy\
- nFri 14:00     7.5   1.7m 14.9s NNW   1.0m           5kn (g9)   W onshore\
+ ay 1.3 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nFri 11:00     7.5   1.7m 15.4s NNW   0.9m           3kn (g5)  SW glass
+ y\nFri 12:00     7.5   1.7m 15.0s NNW   1.0m           4kn (g5)  SW glassy
+ \nFri 13:00     7.5   1.8m 14.7s NNW   1.0m           5kn (g9) WSW glassy\
+ nFri 14:00     7.5   1.8m 14.7s NNW   1.1m           5kn (g9)   W onshore\
+ nFri 15:00     7.5   1.9m 14.8s NNW   1.1m           6kn (g9)   W onshore\
  n\nNotes: Classic right point\; needs a solid north-west swell.\nGenerated
-  2026-12-26 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas
+  2026-12-26 15:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas
  .github.io/surf-calendar-plugin/#spot=anchor-point
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=anchor-point
 LOCATION:Anchor Point
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Anchor Point 7.5/10 · 1.6m 15s NNW · 2kn SSW
+DESCRIPTION:👍 Anchor Point 7.5/10 · 1.7m 15s NNW · 3kn SW
 TRIGGER;VALUE=DATE-TIME:20270101T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-e50eb8b8fa471017@surf-windows
+DTSTAMP:20261226T150000Z
+DTSTART:20270102T120000Z
+DTEND:20270102T150000Z
+SUMMARY:👍 Anchor Point 7.5/10 · 1.5m 13s NNW · 4kn WSW
+DESCRIPTION:Best 7.5/10 at 12:00. Forecast confidence: low. 3 wave models s
+ ay 1.1 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSat 12:00     7.5   1.5m 13.2s NNW   0.9m           4kn (g6) WSW glass
+ y\nSat 13:00     7.5   1.5m 13.1s NNW   0.9m           4kn (g5)   W glassy
+ \nSat 14:00     7.5   1.5m 13.0s NNW   0.9m           6kn (g7) WNW onshore
+ \n\nNotes: Classic right point\; needs a solid north-west swell.\nGenerate
+ d 2026-12-26 15:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubana
+ s.github.io/surf-calendar-plugin/#spot=anchor-point
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=anchor-point
+LOCATION:Anchor Point
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Anchor Point 7.5/10 · 1.5m 13s NNW · 4kn WSW
+TRIGGER;VALUE=DATE-TIME:20270102T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

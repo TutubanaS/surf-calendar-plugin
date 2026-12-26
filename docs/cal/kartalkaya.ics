@@ -9,20 +9,20 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:4255183fca5a1c1d@surf-windows
-DTSTAMP:20261226T090000Z
+DTSTAMP:20261226T150000Z
 DTSTART:20261229T090000Z
 DTEND:20261229T130000Z
 SUMMARY:🤏 Kartalkaya 5/10 · 6 cm new snow · snowing · -5°C
-DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 12:00       5      6 cm   
- snowing         -5°C   14 km/h (g47)\nTue 13:00       5      6 cm   snowi
- ng         -6°C   11 km/h (g47)\nTue 14:00       5      5 cm   snowing   
-       -6°C   15 km/h (g49)\nTue 15:00       5      5 cm   snowing        
-  -6°C   12 km/h (g51)\n\nWeather at 2100 m. Snow depth and new snow are t
- he weather model's numbers\, not the resort's own snow report.\nNotes: For
- est runs\, wet Black Sea snow.\nGenerated 2026-12-26 09:00 UTC from Open-M
- eteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#
- spot=kartalkaya
+DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nTue 12:00       5      6 cm
+    snowing         -5°C   14 km/h (g47)\nTue 13:00       5      6 cm   sn
+ owing         -6°C   11 km/h (g47)\nTue 14:00       5      5 cm   snowing
+          -6°C   15 km/h (g49)\nTue 15:00       5      5 cm   snowing     
+     -6°C   12 km/h (g51)\n\nWeather at 2100 m. Snow depth and new snow ar
+ e the weather model's numbers\, not the resort's own snow report.\nNotes: 
+ Forest runs\, wet Black Sea snow.\nGenerated 2026-12-26 15:00 UTC from Ope
+ n-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugi
+ n/#spot=kartalkaya
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartalkaya
 LOCATION:Kartalkaya
 TRANSP:TRANSPARENT
@@ -34,7 +34,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:6d3b4fdcff809c51@surf-windows
-DTSTAMP:20261226T090000Z
+DTSTAMP:20261226T150000Z
 DTSTART:20261230T060000Z
 DTEND:20261230T130000Z
 SUMMARY:🤏 Kartalkaya 5.5/10 · 10 cm new snow · snowing · -6°C
@@ -48,7 +48,7 @@ DESCRIPTION:Best 5.5/10 at 11:00. Forecast confidence: low.\n\nHour (local)
   10 km/h (g35)\nWed 15:00       5      9 cm   cloudy          -6°C   10 k
  m/h (g35)\n\nWeather at 2100 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Forest runs\, we
- t Black Sea snow.\nGenerated 2026-12-26 09:00 UTC from Open-Meteo.\n\nFull
+ t Black Sea snow.\nGenerated 2026-12-26 15:00 UTC from Open-Meteo.\n\nFull
   forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=kartalka
  ya
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartalkaya
@@ -62,13 +62,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:3903217130115f54@surf-windows
-DTSTAMP:20261226T090000Z
+DTSTAMP:20261226T150000Z
 DTSTART:20261231T060000Z
 DTEND:20261231T130000Z
-SUMMARY:🤏 Kartalkaya 5.5/10 · 2 cm new snow · sunny · -6°C
+SUMMARY:🤏 Kartalkaya 5.5/10 · 2 cm new snow · sunny · -8°C
 DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
    score  new snow  sky           temp   wind\nThu 09:00     5.5      2 cm 
-   sunny           -6°C   10 km/h (g26)\nThu 10:00       5      2 cm   sun
+   sunny           -8°C    9 km/h (g28)\nThu 10:00       5      2 cm   sun
  ny           -4°C   10 km/h (g25)\nThu 11:00       5      1 cm   sunny   
          -2°C    9 km/h (g25)\nThu 12:00       5      0 cm   sunny        
     -0°C    9 km/h (g25)\nThu 13:00       5      0 cm   sunny            1
@@ -76,7 +76,7 @@ DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
    8 km/h (g27)\nThu 15:00       5      0 cm   sunny            1°C    9 k
  m/h (g27)\n\nWeather at 2100 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Forest runs\, we
- t Black Sea snow.\nGenerated 2026-12-26 09:00 UTC from Open-Meteo.\n\nFull
+ t Black Sea snow.\nGenerated 2026-12-26 15:00 UTC from Open-Meteo.\n\nFull
   forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=kartalka
  ya
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartalkaya
@@ -84,7 +84,7 @@ LOCATION:Kartalkaya
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Kartalkaya 5.5/10 · 2 cm new snow · sunny · -6°C
+DESCRIPTION:🤏 Kartalkaya 5.5/10 · 2 cm new snow · sunny · -8°C
 TRIGGER;VALUE=DATE-TIME:20261231T030000Z
 END:VALARM
 END:VEVENT

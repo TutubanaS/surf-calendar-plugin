@@ -7,4 +7,29 @@ X-WR-CALNAME:Surf: Praia dos Pescadores (8/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-5817caa315ae06fc@surf-windows
+DTSTAMP:20261226T150000Z
+DTSTART:20261228T090000Z
+DTEND:20261228T110000Z
+SUMMARY:🔥 Praia dos Pescadores 8/10 · 2.7m 14s NW · 7kn NE
+DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: medium. 5 wave models 
+ say 2.5 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 09:00       8   2.7m 13.5s  NW   1.4m           7kn (g12)  NE cro
+ ss\nMon 10:00       8   2.7m 13.4s  NW   1.4m           8kn (g12)  NE cros
+ s\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/prai
+ a-dos-pescadores/\nNotes: Beside the harbour wall in the middle of the tow
+ n: sheltered\, for when the rest is too big.\nGenerated 2026-12-26 15:00 U
+ TC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cal
+ endar-plugin/#spot=praia-dos-pescadores
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=praia-dos-pescad
+ ores
+LOCATION:Praia dos Pescadores
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Praia dos Pescadores 8/10 · 2.7m 14s NW · 7kn NE
+TRIGGER;VALUE=DATE-TIME:20261228T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

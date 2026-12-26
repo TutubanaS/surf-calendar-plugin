@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:de60edaca039c73c@surf-windows
-DTSTAMP:20261226T090000Z
+DTSTAMP:20261226T150000Z
 DTSTART:20261230T060000Z
 DTEND:20261230T130000Z
 SUMMARY:🤏 Palandöken 6/10 · 10 cm new snow · snowing · -8°C
@@ -23,7 +23,7 @@ DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: low.\n\nHour (local)
  2 km/h (g30)\nWed 15:00       6     12 cm   snowing         -9°C   11 km/
  h (g30)\n\nWeather at 2850 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: High and dry: long
-  season\, cold powder.\nGenerated 2026-12-26 09:00 UTC from Open-Meteo.\n\
+  season\, cold powder.\nGenerated 2026-12-26 15:00 UTC from Open-Meteo.\n\
  nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=pal
  andoken
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=palandoken
@@ -37,7 +37,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d34c2c5c15038616@surf-windows
-DTSTAMP:20261226T090000Z
+DTSTAMP:20261226T150000Z
 DTSTART:20261231T070000Z
 DTEND:20261231T130000Z
 SUMMARY:🤏 Palandöken 5.5/10 · 8 cm new snow · partly sunny · -12°C
@@ -50,7 +50,7 @@ DESCRIPTION:Best 5.5/10 at 12:00. Forecast confidence: low.\n\nHour (local)
  °C   14 km/h (g34)\nThu 15:00     5.5      6 cm   partly sunny   -12°C  
   13 km/h (g34)\n\nWeather at 2850 m. Snow depth and new snow are the weath
  er model's numbers\, not the resort's own snow report.\nNotes: High and dr
- y: long season\, cold powder.\nGenerated 2026-12-26 09:00 UTC from Open-Me
+ y: long season\, cold powder.\nGenerated 2026-12-26 15:00 UTC from Open-Me
  teo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#s
  pot=palandoken
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=palandoken
@@ -65,7 +65,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ba7c5802dea552be@surf-windows
-DTSTAMP:20261226T090000Z
+DTSTAMP:20261226T150000Z
 DTSTART:20270101T080000Z
 DTEND:20270101T130000Z
 SUMMARY:🤏 Palandöken 5/10 · 17 cm of snow · sunny · -10°C
@@ -77,7 +77,7 @@ DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: low.\n\nHour (local)
   -7°C    8 km/h (g40)\nFri 15:00       5      0 cm   sunny           -7°
  C    8 km/h (g40)\n\nWeather at 2850 m. Snow depth and new snow are the we
  ather model's numbers\, not the resort's own snow report.\nNotes: High and
-  dry: long season\, cold powder.\nGenerated 2026-12-26 09:00 UTC from Open
+  dry: long season\, cold powder.\nGenerated 2026-12-26 15:00 UTC from Open
  -Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin
  /#spot=palandoken
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=palandoken
@@ -91,7 +91,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:77bed6fba4097dfc@surf-windows
-DTSTAMP:20261226T090000Z
+DTSTAMP:20261226T150000Z
 DTSTART:20270102T060000Z
 DTEND:20270102T080000Z
 SUMMARY:🤏 Palandöken 5/10 · 16 cm of snow · sunny · -8°C
@@ -100,7 +100,7 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
  sunny           -8°C    6 km/h (g30)\nSat 10:00       5      0 cm   sunny
             -7°C    4 km/h (g26)\n\nWeather at 2850 m. Snow depth and new 
  snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: High and dry: long season\, cold powder.\nGenerated 2026-12-26 09:0
+ Notes: High and dry: long season\, cold powder.\nGenerated 2026-12-26 15:0
  0 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-
  calendar-plugin/#spot=palandoken
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=palandoken
@@ -109,6 +109,30 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🤏 Palandöken 5/10 · 16 cm of snow · sunny · -8°C
+TRIGGER;VALUE=DATE-TIME:20270102T030000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:4d528bc972563e62@surf-windows
+DTSTAMP:20261226T150000Z
+DTSTART:20270102T100000Z
+DTEND:20270102T130000Z
+SUMMARY:🤏 Palandöken 5.5/10 · 33 cm of snow · sunny · -3°C
+DESCRIPTION:Best 5.5/10 at 14:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nSat 13:00       5      0 cm 
+   sunny           -3°C    3 km/h (g20)\nSat 14:00     5.5      0 cm   sun
+ ny           -3°C    2 km/h (g16)\nSat 15:00     5.5      0 cm   sunny   
+         -3°C    3 km/h (g11)\n\nWeather at 2850 m. Snow depth and new sno
+ w are the weather model's numbers\, not the resort's own snow report.\nNot
+ es: High and dry: long season\, cold powder.\nGenerated 2026-12-26 15:00 U
+ TC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cal
+ endar-plugin/#spot=palandoken
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=palandoken
+LOCATION:Palandöken
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Palandöken 5.5/10 · 33 cm of snow · sunny · -3°C
 TRIGGER;VALUE=DATE-TIME:20270102T030000Z
 END:VALARM
 END:VEVENT
