@@ -8,28 +8,32 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from7-4855145e54fe7804@surf-windows
-DTSTAMP:20261226T060000Z
-DTSTART:20261231T120000Z
-DTEND:20261231T150000Z
-SUMMARY:👍 Cortina d'Ampezzo 7.5/10 · 22 cm new snow · snowing · -6°C
-DESCRIPTION:Best 7.5/10 at 13:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nThu 13:00     7.5     22 cm 
-   snowing         -6°C   14 km/h (g44)\nThu 14:00     7.5     22 cm   sno
- wing         -7°C   14 km/h (g48)\nThu 15:00     7.5     23 cm   snowing 
-         -7°C   13 km/h (g48)\n\nWeather at 2360 m. Snow depth and new sno
- w are the weather model's numbers\, not the resort's own snow report.\nNot
- es: Tofana and Faloria\, big views.\nGenerated 2026-12-26 06:00 UTC from O
- pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
- gin/#spot=cortina
+UID:from7-ba8ee4f2dcf9806a@surf-windows
+DTSTAMP:20261226T090000Z
+DTSTART:20270102T080000Z
+DTEND:20270102T150000Z
+SUMMARY:🔥 Cortina d'Ampezzo 8.5/10 · 25 cm new snow · partly sunny · 
+ -11°C
+DESCRIPTION:Best 8.5/10 at 14:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nSat 09:00       8     21 cm 
+   snowing         -6°C    9 km/h (g39)\nSat 10:00       8     22 cm   sno
+ wing         -6°C    7 km/h (g39)\nSat 11:00     7.5     24 cm   snowing 
+         -8°C    3 km/h (g31)\nSat 12:00     7.5     24 cm   snowing      
+    -9°C    4 km/h (g28)\nSat 13:00     7.5     25 cm   snowing        -10
+ °C    6 km/h (g24)\nSat 14:00     8.5     25 cm   partly sunny   -11°C  
+   5 km/h (g21)\nSat 15:00     8.5     25 cm   partly sunny   -12°C    5 k
+ m/h (g20)\n\nWeather at 2360 m. Snow depth and new snow are the weather mo
+ del's numbers\, not the resort's own snow report.\nNotes: Tofana and Falor
+ ia\, big views.\nGenerated 2026-12-26 09:00 UTC from Open-Meteo.\n\nFull f
+ orecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=cortina
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cortina
 LOCATION:Cortina d'Ampezzo
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Cortina d'Ampezzo 7.5/10 · 22 cm new snow · snowing · -
- 6°C
-TRIGGER;VALUE=DATE-TIME:20261231T050000Z
+DESCRIPTION:🔥 Cortina d'Ampezzo 8.5/10 · 25 cm new snow · partly sunny
+  · -11°C
+TRIGGER;VALUE=DATE-TIME:20270102T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

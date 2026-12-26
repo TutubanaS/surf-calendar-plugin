@@ -8,28 +8,26 @@ X-WR-TIMEZONE:Europe/Zurich
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from7-d1294e6fc8686303@surf-windows
-DTSTAMP:20261226T060000Z
-DTSTART:20261231T080000Z
-DTEND:20261231T120000Z
-SUMMARY:🔥 Grindelwald 8.5/10 · 10 cm new snow · sunny · -7°C
-DESCRIPTION:Best 8.5/10 at 10:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nThu 09:00     7.5     10 cm 
-   partly sunny    -7°C   12 km/h (g63)\nThu 10:00     8.5     10 cm   sun
- ny           -7°C   12 km/h (g63)\nThu 11:00     7.5     10 cm   partly s
- unny    -7°C   12 km/h (g60)\nThu 12:00     7.5     10 cm   partly sunny 
-    -7°C   11 km/h (g60)\n\nWeather at 2010 m. Snow depth and new snow are
-  the weather model's numbers\, not the resort's own snow report.\nNotes: U
- nder the Eiger\, mostly cruising runs.\nGenerated 2026-12-26 06:00 UTC fro
- m Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-
- plugin/#spot=grindelwald
+UID:from7-c89cbd833aae7e89@surf-windows
+DTSTAMP:20261226T090000Z
+DTSTART:20270102T080000Z
+DTEND:20270102T100000Z
+SUMMARY:👍 Grindelwald 7/10 · 12 cm new snow · snowing · -8°C
+DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nSat 09:00       7     12 cm   
+ snowing         -8°C   12 km/h (g24)\nSat 10:00       7     12 cm   snowi
+ ng         -9°C   12 km/h (g24)\n\nWeather at 2010 m. Snow depth and new 
+ snow are the weather model's numbers\, not the resort's own snow report.\n
+ Notes: Under the Eiger\, mostly cruising runs.\nGenerated 2026-12-26 09:00
+  UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-c
+ alendar-plugin/#spot=grindelwald
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=grindelwald
 LOCATION:Grindelwald
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Grindelwald 8.5/10 · 10 cm new snow · sunny · -7°C
-TRIGGER;VALUE=DATE-TIME:20261231T050000Z
+DESCRIPTION:👍 Grindelwald 7/10 · 12 cm new snow · snowing · -8°C
+TRIGGER;VALUE=DATE-TIME:20270102T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

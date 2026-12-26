@@ -9,73 +9,29 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-aa7a53b56517f694@surf-windows
-DTSTAMP:20261226T060000Z
+DTSTAMP:20261226T090000Z
 DTSTART:20261229T080000Z
-DTEND:20261229T120000Z
-SUMMARY:🤏 Saas-Fee 6/10 · 84 cm of snow · sunny · -5°C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 09:00       6      0 cm   
- sunny           -5°C    7 km/h (g36)\nTue 10:00       6      0 cm   sunny
-            -5°C    8 km/h (g36)\nTue 11:00       6      0 cm   sunny     
-       -5°C    8 km/h (g25)\nTue 12:00       6      0 cm   sunny          
-  -4°C    7 km/h (g25)\n\nWeather at 3000 m. Snow depth and new snow are t
- he weather model's numbers\, not the resort's own snow report.\nNotes: Gla
- cier resort\, snow-sure.\nGenerated 2026-12-26 06:00 UTC from Open-Meteo.\
- n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=s
- aas-fee
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saas-fee
-LOCATION:Saas-Fee
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Saas-Fee 6/10 · 84 cm of snow · sunny · -5°C
-TRIGGER;VALUE=DATE-TIME:20261229T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-cab4399c57094ee3@surf-windows
-DTSTAMP:20261226T060000Z
-DTSTART:20261229T130000Z
 DTEND:20261229T150000Z
-SUMMARY:🤏 Saas-Fee 6/10 · 84 cm of snow · sunny · -3°C
-DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 14:00       6      0 cm   
- sunny           -3°C    7 km/h (g25)\nTue 15:00       6      0 cm   sunny
-            -3°C    7 km/h (g25)\n\nWeather at 3000 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Glacier resort\, snow-sure.\nGenerated 2026-12-26 06:00 UTC from Op
- en-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plug
- in/#spot=saas-fee
+SUMMARY:🤏 Saas-Fee 6/10 · 85 cm of snow · sunny · -6°C
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nTue 09:00       6      0 cm
+    sunny           -6°C    8 km/h (g44)\nTue 10:00       6      0 cm   su
+ nny           -6°C    8 km/h (g42)\nTue 11:00       6      0 cm   sunny  
+          -5°C    8 km/h (g39)\nTue 12:00       6      0 cm   sunny       
+     -4°C    8 km/h (g33)\nTue 13:00       6      0 cm   sunny           -
+ 4°C    7 km/h (g28)\nTue 14:00       6      0 cm   sunny           -4°C 
+    7 km/h (g23)\nTue 15:00       6      0 cm   sunny           -4°C    7 
+ km/h (g23)\n\nWeather at 3000 m. Snow depth and new snow are the weather m
+ odel's numbers\, not the resort's own snow report.\nNotes: Glacier resort\
+ , snow-sure.\nGenerated 2026-12-26 09:00 UTC from Open-Meteo.\n\nFull fore
+ cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=saas-fee
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saas-fee
 LOCATION:Saas-Fee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Saas-Fee 6/10 · 84 cm of snow · sunny · -3°C
+DESCRIPTION:🤏 Saas-Fee 6/10 · 85 cm of snow · sunny · -6°C
 TRIGGER;VALUE=DATE-TIME:20261229T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-af2531df62ea2fc0@surf-windows
-DTSTAMP:20261226T060000Z
-DTSTART:20261230T080000Z
-DTEND:20261230T100000Z
-SUMMARY:🤏 Saas-Fee 6/10 · 84 cm of snow · sunny · -4°C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nWed 09:00       6      0 cm   
- sunny           -4°C   13 km/h (g54)\nWed 10:00       6      0 cm   sunny
-            -4°C   13 km/h (g54)\n\nWeather at 3000 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Glacier resort\, snow-sure.\nGenerated 2026-12-26 06:00 UTC from Op
- en-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plug
- in/#spot=saas-fee
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saas-fee
-LOCATION:Saas-Fee
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Saas-Fee 6/10 · 84 cm of snow · sunny · -4°C
-TRIGGER;VALUE=DATE-TIME:20261230T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

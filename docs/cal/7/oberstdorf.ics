@@ -8,19 +8,19 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from7-ba8365591380d64d@surf-windows
-DTSTAMP:20261226T060000Z
-DTSTART:20261229T080000Z
-DTEND:20261229T120000Z
-SUMMARY:👍 Oberstdorf Fellhorn 7.5/10 · 13 cm new snow · sunny · -2°C
-DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nTue 09:00     7.5     13 cm 
-   sunny           -2°C    6 km/h (g20)\nTue 10:00     7.5     12 cm   sun
- ny           -1°C    7 km/h (g20)\nTue 11:00     7.5     12 cm   sunny   
-         -1°C    6 km/h (g12)\nTue 12:00     7.5     11 cm   sunny        
-     0°C    4 km/h (g12)\n\nWeather at 1660 m. Snow depth and new snow are
+UID:from7-64f47df9bb3542db@surf-windows
+DTSTAMP:20261226T090000Z
+DTSTART:20261229T090000Z
+DTEND:20261229T130000Z
+SUMMARY:👍 Oberstdorf Fellhorn 7.5/10 · 15 cm new snow · sunny · -1°C
+DESCRIPTION:Best 7.5/10 at 10:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nTue 10:00     7.5     15 cm 
+   sunny           -1°C    4 km/h (g15)\nTue 11:00     7.5     14 cm   sun
+ ny           -0°C    3 km/h (g14)\nTue 12:00     7.5     12 cm   sunny   
+          1°C    3 km/h (g13)\nTue 13:00     7.5     11 cm   sunny        
+     1°C    2 km/h (g12)\n\nWeather at 1660 m. Snow depth and new snow are
   the weather model's numbers\, not the resort's own snow report.\nNotes: F
- ellhorn and Kanzelwalz\, the Allgäu's biggest.\nGenerated 2026-12-26 06:0
+ ellhorn and Kanzelwalz\, the Allgäu's biggest.\nGenerated 2026-12-26 09:0
  0 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-
  calendar-plugin/#spot=oberstdorf
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=oberstdorf
@@ -28,8 +28,8 @@ LOCATION:Oberstdorf Fellhorn
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Oberstdorf Fellhorn 7.5/10 · 13 cm new snow · sunny · -
- 2°C
+DESCRIPTION:👍 Oberstdorf Fellhorn 7.5/10 · 15 cm new snow · sunny · -
+ 1°C
 TRIGGER;VALUE=DATE-TIME:20261229T050000Z
 END:VALARM
 END:VEVENT
