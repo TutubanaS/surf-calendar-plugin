@@ -9,80 +9,83 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-7cca4b6494e57ef4@surf-windows
-DTSTAMP:20261225T210000Z
+DTSTAMP:20261226T010000Z
 DTSTART:20261226T080000Z
 DTEND:20261226T120000Z
-SUMMARY:🔥 Bakio 8/10 · 1.7m 13s NW · 2kn SSE
-DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: medium. 5 wave models 
- say 1.1 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSat 09:00       8   1.7m 12.9s  NW   1.3m           2kn (g7) SSE glas
- sy\nSat 10:00       8   1.7m 12.8s  NW   1.3m           3kn (g4)   S glass
- y\nSat 11:00       7   1.7m 12.9s  NW   1.3m           3kn (g5)  SW glassy
- \nSat 12:00     7.5   1.7m 13.0s  NW   1.3m           6kn (g11) WSW cross\
- n\nCheck the webcam before you go: https://pyscada.isurki.com/sum_page/bak
- io/\nGenerated 2026-12-25 21:00 UTC from Open-Meteo.\n\nFull forecast: htt
- ps://tutubanas.github.io/surf-calendar-plugin/#spot=bakio
+SUMMARY:🔥 Bakio 8/10 · 1.8m 13s NW · 3kn SE
+DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: high. 5 wave models sa
+ y 1.1 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nSat 09:00       8   1.8m 12.9s  NW   1.4m           3kn (g5)  SE glassy
+ \nSat 10:00       8   1.8m 12.9s  NW   1.4m           3kn (g5)   S glassy\
+ nSat 11:00     7.5   1.8m 13.0s  NW   1.4m           3kn (g6) WSW glassy\n
+ Sat 12:00     7.5   1.7m 13.1s  NW   1.4m           5kn (g9) WSW cross\n\n
+ Check the webcam before you go: https://pyscada.isurki.com/sum_page/bakio/
+ \nGenerated 2026-12-26 01:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //tutubanas.github.io/surf-calendar-plugin/#spot=bakio
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bakio
 LOCATION:Bakio
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Bakio 8/10 · 1.7m 13s NW · 2kn SSE
+DESCRIPTION:🔥 Bakio 8/10 · 1.8m 13s NW · 3kn SE
 TRIGGER;VALUE=DATE-TIME:20261226T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-a2467c8d93fb2505@surf-windows
-DTSTAMP:20261225T210000Z
+DTSTAMP:20261226T010000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T170000Z
-SUMMARY:🔥 Bakio 10/10 · 2.5m 13s NW · 3kn S
-DESCRIPTION:Best 10/10 at 10:00. Forecast confidence: low. 4 wave models sa
+SUMMARY:🔥 Bakio 10/10 · 2.6m 13s NW · 3kn S
+DESCRIPTION:Best 10/10 at 11:00. Forecast confidence: low. 4 wave models sa
  y 1.9 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nTue 09:00     9.5   2.5m 12.7s  NW   2.1m           2kn (g5) SSW glassy
- \nTue 10:00      10   2.5m 13.2s  NW   2.1m           3kn (g6)   S glassy\
- nTue 11:00      10   2.5m 13.5s  NW   2.2m           2kn (g6)   S glassy\n
- Tue 12:00      10   2.5m 13.7s  NW   2.2m           2kn (g6)   S glassy\nT
- ue 13:00      10   2.6m 13.9s  NW   2.2m           2kn (g5) SSE glassy\nTu
- e 14:00       9   2.6m 14.1s  NW   2.3m           3kn (g7) ESE glassy\nTue
-  15:00       7   2.6m 14.2s  NW   2.3m           3kn (g7)   E glassy\nTue 
- 16:00       7   2.6m 14.2s  NW   2.3m           4kn (g8)   E glassy\nTue 1
- 7:00       7   2.6m 14.1s  NW   2.3m           5kn (g9)   E cross\n\nCheck
-  the webcam before you go: https://pyscada.isurki.com/sum_page/bakio/\nGen
- erated 2026-12-25 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tut
- ubanas.github.io/surf-calendar-plugin/#spot=bakio
+ d\nTue 09:00     9.5   2.5m 12.3s  NW   2.1m           4kn (g6) SSE glassy
+ \nTue 10:00     9.5   2.5m 12.7s  NW   2.2m           4kn (g6)   S glassy\
+ nTue 11:00      10   2.6m 13.1s  NW   2.2m           3kn (g5)   S glassy\n
+ Tue 12:00      10   2.6m 13.6s  NW   2.2m           2kn (g4)   S glassy\nT
+ ue 13:00      10   2.6m 13.8s  NW   2.2m           2kn (g3)   S glassy\nTu
+ e 14:00       9   2.6m 14.0s  NW   2.3m           3kn (g5) ENE glassy\nTue
+  15:00       7   2.6m 14.2s  NW   2.3m           4kn (g7)   E glassy\nTue 
+ 16:00       7   2.6m 14.1s  NW   2.3m           5kn (g9)   E cross\nTue 17
+ :00       7   2.6m 14.1s  NW   2.3m           6kn (g9)   E cross\n\nCheck 
+ the webcam before you go: https://pyscada.isurki.com/sum_page/bakio/\nGene
+ rated 2026-12-26 01:00 UTC from Open-Meteo.\n\nFull forecast: https://tutu
+ banas.github.io/surf-calendar-plugin/#spot=bakio
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bakio
 LOCATION:Bakio
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Bakio 10/10 · 2.5m 13s NW · 3kn S
+DESCRIPTION:🔥 Bakio 10/10 · 2.6m 13s NW · 3kn S
 TRIGGER;VALUE=DATE-TIME:20261229T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-d127c10980770f8d@surf-windows
-DTSTAMP:20261225T210000Z
+DTSTAMP:20261226T010000Z
 DTSTART:20261230T080000Z
-DTEND:20261230T140000Z
-SUMMARY:🔥 Bakio 10/10 · 2.4m 13s NW · 7kn SSW
-DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: low. 4 wave models sa
- y 1.4 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nWed 09:00      10   2.4m 13.1s  NW   2.1m           7kn (g12) SSW offsh
- ore\nWed 10:00      10   2.4m 13.1s  NW   2.0m           7kn (g10) SSW off
- shore\nWed 11:00      10   2.4m 13.0s  NW   2.1m           8kn (g12) SSW o
- ffshore\nWed 12:00       7   2.4m 13.0s  NW   2.1m          10kn (g13) SSW
-  cross\nWed 13:00     7.5   2.5m 13.0s  NW   2.1m          10kn (g14)  SW 
- cross\nWed 14:00     7.5   2.7m 13.4s  NW   2.2m          10kn (g26) WSW c
- ross\n\nCheck the webcam before you go: https://pyscada.isurki.com/sum_pag
- e/bakio/\nGenerated 2026-12-25 21:00 UTC from Open-Meteo.\n\nFull forecast
- : https://tutubanas.github.io/surf-calendar-plugin/#spot=bakio
+DTEND:20261230T170000Z
+SUMMARY:🔥 Bakio 10/10 · 2.3m 13s NW · 4kn SSW
+DESCRIPTION:Best 10/10 at 10:00. Forecast confidence: low. 4 wave models sa
+ y 1.5 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nWed 09:00     9.5   2.4m 13.0s  NW   2.0m           4kn (g10) SSW glass
+ y\nWed 10:00      10   2.3m 13.0s  NW   2.0m           4kn (g8) SSW glassy
+ \nWed 11:00     9.5   2.3m 12.9s  NW   2.0m           5kn (g9) SSW glassy\
+ nWed 12:00     9.5   2.3m 13.0s  NW   2.0m           6kn (g9) SSW offshore
+ \nWed 13:00     8.5   2.3m 12.9s  NW   1.9m           7kn (g11) SSW cross\
+ nWed 14:00       7   2.3m 12.8s  NW   1.9m           8kn (g14)  SW cross\n
+ Wed 15:00       7   2.3m 12.8s  NW   2.0m          10kn (g14)  SW cross\nW
+ ed 16:00     7.5   2.4m 13.6s  NW   2.0m          10kn (g16)  SW cross\nWe
+ d 17:00     7.5   2.6m 13.5s  NW   2.2m          12kn (g27) WSW cross\n\nC
+ heck the webcam before you go: https://pyscada.isurki.com/sum_page/bakio/\
+ nGenerated 2026-12-26 01:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ /tutubanas.github.io/surf-calendar-plugin/#spot=bakio
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bakio
 LOCATION:Bakio
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Bakio 10/10 · 2.4m 13s NW · 7kn SSW
+DESCRIPTION:🔥 Bakio 10/10 · 2.3m 13s NW · 4kn SSW
 TRIGGER;VALUE=DATE-TIME:20261230T050000Z
 END:VALARM
 END:VEVENT
