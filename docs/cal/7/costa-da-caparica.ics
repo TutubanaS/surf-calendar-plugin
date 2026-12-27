@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-251f46f3e4c52a2f@surf-windows
-DTSTAMP:20261227T050000Z
+DTSTAMP:20261227T090000Z
 DTSTART:20261228T080000Z
 DTEND:20261228T180000Z
 SUMMARY:👍 Costa da Caparica 7.5/10 · 2.0m 14s W · 11kn NE
@@ -17,16 +17,16 @@ DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: high. 4 wave models
  say 1.1 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  w
  ind\nMon 08:00     7.5   2.0m 14.3s   W   1.1m          11kn (g18)  NE off
  shore\nMon 09:00     7.5   2.0m 14.3s   W   1.1m          11kn (g18)  NE o
- ffshore\nMon 10:00     7.5   2.0m 14.1s   W   1.0m          11kn (g18)  NE
+ ffshore\nMon 10:00     7.5   2.0m 14.1s   W   1.0m          11kn (g17)  NE
   offshore\nMon 11:00     7.5   2.0m 13.8s   W   1.0m          12kn (g17)  
  NE offshore\nMon 12:00     7.5   2.0m 13.6s   W   1.0m          11kn (g17)
    NE offshore\nMon 13:00     7.5   1.9m 13.5s   W   1.0m          10kn (g1
  6)  NE offshore\nMon 14:00     7.5   1.9m 13.5s   W   1.0m           9kn (
  g14)  NE offshore\nMon 15:00     7.5   1.9m 13.5s   W   1.0m           8kn
-  (g12)  NE offshore\nMon 16:00     7.5   1.8m 13.4s   W   0.9m           7
+  (g13)  NE offshore\nMon 16:00     7.5   1.8m 13.4s   W   0.9m           8
  kn (g12)  NE offshore\nMon 17:00     7.5   1.8m 13.4s   W   0.9m          
   7kn (g11)  NE offshore\n\nCheck the webcam before you go: https://beachca
- m.meo.pt/livecams/costa-da-caparica/\nGenerated 2026-12-27 05:00 UTC from 
+ m.meo.pt/livecams/costa-da-caparica/\nGenerated 2026-12-27 09:00 UTC from 
  Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-pl
  ugin/#spot=costa-da-caparica
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=costa-da-caparic
@@ -37,31 +37,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:👍 Costa da Caparica 7.5/10 · 2.0m 14s W · 11kn NE
 TRIGGER;VALUE=DATE-TIME:20261228T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from7-91fc53cffb5584e8@surf-windows
-DTSTAMP:20261227T050000Z
-DTSTART:20270101T090000Z
-DTEND:20270101T120000Z
-SUMMARY:👍 Costa da Caparica 7.5/10 · 2.7m 14s NW · 7kn N
-DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low. 3 wave models s
- ay 1.7 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nFri 09:00     7.5   2.7m 13.5s  NW   1.4m           7kn (g11)   N cros
- s\nFri 10:00     7.5   2.7m 13.4s  NW   1.4m           7kn (g11)   N cross
- \nFri 11:00     7.5   2.7m 13.4s  NW   1.4m           8kn (g11)   N cross\
- n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/costa-
- da-caparica/\nGenerated 2026-12-27 05:00 UTC from Open-Meteo.\n\nFull fore
- cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=costa-da-capa
- rica
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=costa-da-caparic
- a
-LOCATION:Costa da Caparica
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Costa da Caparica 7.5/10 · 2.7m 14s NW · 7kn N
-TRIGGER;VALUE=DATE-TIME:20270101T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
