@@ -8,27 +8,53 @@ X-WR-TIMEZONE:Europe/Bucharest
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:35f8acbe81f09e85@surf-windows
-DTSTAMP:20261227T090000Z
-DTSTART:20261230T070000Z
-DTEND:20261230T090000Z
-SUMMARY:🤏 Parâng 5/10 · 3 cm new snow · partly sunny · -4°C
+UID:60e60389aca1f6fe@surf-windows
+DTSTAMP:20261227T120000Z
+DTSTART:20261229T070000Z
+DTEND:20261229T100000Z
+SUMMARY:🤏 Parâng 5/10 · 5 cm new snow · snowing · -3°C
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nWed 09:00       5      3 cm
-    partly sunny    -4°C    3 km/h (g37)\nWed 10:00       5      3 cm   pa
- rtly sunny    -2°C    4 km/h (g37)\n\nWeather at 1500 m. Snow depth and n
- ew snow are the weather model's numbers\, not the resort's own snow report
- .\nNotes: Old chairlift up from Petroșani\, short drag lifts on top\; che
- ap\, and liked for freeride and touring.\nGenerated 2026-12-27 09:00 UTC f
- rom Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calenda
- r-plugin/#spot=parang
+ )  score  new snow  sky           temp   wind\nTue 09:00       5      5 cm
+    snowing         -3°C   11 km/h (g52)\nTue 10:00       5      6 cm   sn
+ owing         -3°C   10 km/h (g52)\nTue 11:00       5      6 cm   snowing
+          -2°C   10 km/h (g50)\n\nWeather at 1500 m. Snow depth and new sn
+ ow are the weather model's numbers\, not the resort's own snow report.\nNo
+ tes: Old chairlift up from Petroșani\, short drag lifts on top\; cheap\, 
+ and liked for freeride and touring.\nGenerated 2026-12-27 12:00 UTC from O
+ pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
+ gin/#spot=parang
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=parang
 LOCATION:Parâng
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Parâng 5/10 · 3 cm new snow · partly sunny · -4°C
-TRIGGER;VALUE=DATE-TIME:20261230T040000Z
+DESCRIPTION:🤏 Parâng 5/10 · 5 cm new snow · snowing · -3°C
+TRIGGER;VALUE=DATE-TIME:20261229T040000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25f36a4077f106b6@surf-windows
+DTSTAMP:20261227T120000Z
+DTSTART:20261229T110000Z
+DTEND:20261229T140000Z
+SUMMARY:🤏 Parâng 5/10 · 6 cm new snow · snowing · -2°C
+DESCRIPTION:Best 5/10 at 13:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nTue 13:00       5      6 cm
+    snowing         -2°C   11 km/h (g51)\nTue 14:00       5      6 cm   sn
+ owing         -3°C   12 km/h (g55)\nTue 15:00       5      6 cm   snowing
+          -3°C   12 km/h (g55)\n\nWeather at 1500 m. Snow depth and new sn
+ ow are the weather model's numbers\, not the resort's own snow report.\nNo
+ tes: Old chairlift up from Petroșani\, short drag lifts on top\; cheap\, 
+ and liked for freeride and touring.\nGenerated 2026-12-27 12:00 UTC from O
+ pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
+ gin/#spot=parang
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=parang
+LOCATION:Parâng
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Parâng 5/10 · 6 cm new snow · snowing · -2°C
+TRIGGER;VALUE=DATE-TIME:20261229T040000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -8,18 +8,57 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-fba3983bba31e990@surf-windows
-DTSTAMP:20261227T090000Z
-DTSTART:20261227T080000Z
-DTEND:20261227T110000Z
-SUMMARY:🤏 Praia do Norte (Ericeira) 6/10 · 2.2m 15s WNW · 19kn N
-DESCRIPTION:Best 6/10 at 08:00. Forecast confidence: high. 5 wave models sa
- y 2.2 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nSun 08:00       6   2.2m 15.4s WNW   1.9m          19kn (g26)   N cross
- \nSun 09:00       6   2.3m 16.4s WNW   2.0m          20kn (g26)   N cross\
- nSun 10:00       6   2.4m 15.5s WNW   2.2m          21kn (g28)   N cross\n
+UID:from6-3e7c3f104c38310a@surf-windows
+DTSTAMP:20261227T120000Z
+DTSTART:20261228T080000Z
+DTEND:20261228T180000Z
+SUMMARY:🔥 Praia do Norte (Ericeira) 8.8/10 · 2.5m 13s NW · 8kn NE
+DESCRIPTION:Best 8.8/10 at 15:00. Forecast confidence: high. 5 wave models 
+ say 2.3 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 08:00     7.5   2.7m 13.8s  NW   2.4m           7kn (g11)  NE cro
+ ss\nMon 09:00     7.5   2.7m 13.5s  NW   2.3m           7kn (g11)  NE cros
+ s\nMon 10:00     7.5   2.7m 13.4s  NW   2.3m           8kn (g11)  NE cross
+ \nMon 11:00       8   2.6m 13.4s  NW   2.3m           8kn (g11)  NE cross\
+ nMon 12:00       8   2.6m 13.5s  NW   2.2m           9kn (g11)  NE cross\n
+ Mon 13:00       8   2.6m 13.5s  NW   2.2m           9kn (g11)  NE cross\nM
+ on 14:00       8   2.5m 13.5s  NW   2.2m           9kn (g12)  NE cross\nMo
+ n 15:00     8.8   2.5m 13.4s  NW   2.1m           8kn (g12)  NE cross\nMon
+  16:00     7.8   2.5m 13.3s  NW   2.1m           8kn (g11) NNE cross\nMon 
+ 17:00       6   2.5m 13.2s  NW   2.1m           9kn (g13) NNE cross\n\nNot
+ es: The town beach\, also called Algodio. Sand between rocks\, with strong
+  currents.\nGenerated 2026-12-27 12:00 UTC from Open-Meteo.\n\nFull foreca
+ st: https://tutubanas.github.io/surf-calendar-plugin/#spot=ericeira-praia-
+ do-norte
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ericeira-praia-d
+ o-norte
+LOCATION:Praia do Norte (Ericeira)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Praia do Norte (Ericeira) 8.8/10 · 2.5m 13s NW · 8kn NE
+TRIGGER;VALUE=DATE-TIME:20261228T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-845550b9ea5913f0@surf-windows
+DTSTAMP:20261227T120000Z
+DTSTART:20261229T080000Z
+DTEND:20261229T180000Z
+SUMMARY:🔥 Praia do Norte (Ericeira) 10/10 · 2.0m 12s NW · 6kn E
+DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: medium. 5 wave models
+  say 2.0 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  
+ wind\nTue 08:00     8.9   2.0m 12.3s  NW   1.8m           5kn (g6) ENE gla
+ ssy\nTue 09:00      10   2.0m 12.3s  NW   1.8m           6kn (g8)   E offs
+ hore\nTue 10:00      10   2.0m 12.3s  NW   1.8m           6kn (g8)   E off
+ shore\nTue 11:00      10   2.0m 12.3s  NW   1.8m           5kn (g7)   E gl
+ assy\nTue 12:00      10   2.0m 12.3s  NW   1.8m           4kn (g7) ESE gla
+ ssy\nTue 13:00      10   2.0m 12.2s  NW   1.7m           2kn (g6)   E glas
+ sy\nTue 14:00     8.5   1.9m 12.3s  NW   1.7m           3kn (g4)  NW glass
+ y\nTue 15:00     8.5   1.9m 12.3s  NW   1.7m           4kn (g4) WNW glassy
+ \nTue 16:00     7.7   1.9m 12.7s  NW   1.7m           4kn (g4)  NW glassy\
+ nTue 17:00     6.8   1.9m 12.8s  NW   1.6m           3kn (g5)  NW glassy\n
  \nNotes: The town beach\, also called Algodio. Sand between rocks\, with s
- trong currents.\nGenerated 2026-12-27 09:00 UTC from Open-Meteo.\n\nFull f
+ trong currents.\nGenerated 2026-12-27 12:00 UTC from Open-Meteo.\n\nFull f
  orecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ericeira-p
  raia-do-norte
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ericeira-praia-d
@@ -28,102 +67,38 @@ LOCATION:Praia do Norte (Ericeira)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Praia do Norte (Ericeira) 6/10 · 2.2m 15s WNW · 19kn N
-TRIGGER;VALUE=DATE-TIME:20261227T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-3e7c3f104c38310a@surf-windows
-DTSTAMP:20261227T090000Z
-DTSTART:20261228T080000Z
-DTEND:20261228T180000Z
-SUMMARY:🔥 Praia do Norte (Ericeira) 8/10 · 2.6m 13s NW · 9kn NE
-DESCRIPTION:Best 8/10 at 11:00. Forecast confidence: high. 5 wave models sa
- y 2.4 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nMon 08:00     7.5   2.7m 13.8s  NW   2.4m           7kn (g11)  NE cross
- \nMon 09:00     7.5   2.7m 13.5s  NW   2.4m           7kn (g11)  NE cross\
- nMon 10:00     7.5   2.7m 13.4s  NW   2.3m           7kn (g11)  NE cross\n
- Mon 11:00       8   2.6m 13.4s  NW   2.3m           9kn (g11)  NE cross\nM
- on 12:00       8   2.6m 13.5s  NW   2.3m           9kn (g11)  NE cross\nMo
- n 13:00       8   2.6m 13.5s  NW   2.2m           9kn (g12)  NE cross\nMon
-  14:00       8   2.5m 13.5s  NW   2.2m          10kn (g13)  NE cross\nMon 
- 15:00     7.3   2.5m 13.4s  NW   2.1m           9kn (g13)  NE cross\nMon 1
- 6:00     6.3   2.5m 13.3s  NW   2.1m           8kn (g12) NNE cross\nMon 17
- :00       6   2.4m 13.2s  NW   2.0m           9kn (g12) NNE cross\n\nNotes
- : The town beach\, also called Algodio. Sand between rocks\, with strong c
- urrents.\nGenerated 2026-12-27 09:00 UTC from Open-Meteo.\n\nFull forecast
- : https://tutubanas.github.io/surf-calendar-plugin/#spot=ericeira-praia-do
- -norte
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ericeira-praia-d
- o-norte
-LOCATION:Praia do Norte (Ericeira)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Praia do Norte (Ericeira) 8/10 · 2.6m 13s NW · 9kn NE
-TRIGGER;VALUE=DATE-TIME:20261228T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-845550b9ea5913f0@surf-windows
-DTSTAMP:20261227T090000Z
-DTSTART:20261229T080000Z
-DTEND:20261229T180000Z
-SUMMARY:🔥 Praia do Norte (Ericeira) 10/10 · 2.0m 12s NW · 6kn ENE
-DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: medium. 5 wave models
-  say 1.9 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  
- wind\nTue 08:00     8.9   2.0m 12.3s  NW   1.7m           5kn (g8) ENE off
- shore\nTue 09:00      10   2.0m 12.3s  NW   1.7m           6kn (g8) ENE of
- fshore\nTue 10:00      10   2.0m 12.3s  NW   1.7m           5kn (g8) ENE o
- ffshore\nTue 11:00      10   2.0m 12.3s  NW   1.8m           5kn (g7)   E 
- glassy\nTue 12:00      10   2.0m 12.3s  NW   1.8m           4kn (g7)   E g
- lassy\nTue 13:00      10   2.0m 12.3s  NW   1.7m           2kn (g6)   E gl
- assy\nTue 14:00     8.5   1.9m 12.3s  NW   1.7m           2kn (g4)  NW gla
- ssy\nTue 15:00     8.5   1.9m 12.3s  NW   1.7m           3kn (g4) WNW glas
- sy\nTue 16:00     7.7   1.9m 12.7s  NW   1.7m           4kn (g4)  NW glass
- y\nTue 17:00     6.8   1.9m 12.9s  NW   1.6m           4kn (g5) NNW glassy
- \n\nNotes: The town beach\, also called Algodio. Sand between rocks\, with
-  strong currents.\nGenerated 2026-12-27 09:00 UTC from Open-Meteo.\n\nFull
-  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ericeira
- -praia-do-norte
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ericeira-praia-d
- o-norte
-LOCATION:Praia do Norte (Ericeira)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Praia do Norte (Ericeira) 10/10 · 2.0m 12s NW · 6kn ENE
+DESCRIPTION:🔥 Praia do Norte (Ericeira) 10/10 · 2.0m 12s NW · 6kn E
 TRIGGER;VALUE=DATE-TIME:20261229T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-0413a757c19ba39c@surf-windows
-DTSTAMP:20261227T090000Z
+DTSTAMP:20261227T120000Z
 DTSTART:20261230T080000Z
 DTEND:20261230T170000Z
-SUMMARY:🔥 Praia do Norte (Ericeira) 8.5/10 · 1.8m 13s NW · 7kn NNE
-DESCRIPTION:Best 8.5/10 at 10:00. Forecast confidence: medium. 4 wave model
- s say 1.6 to 2.0 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nWed 08:00     7.2   1.8m 13.2s  NW   1.6m           5kn (g8) NNE gl
- assy\nWed 09:00       8   1.8m 13.1s  NW   1.5m           6kn (g10) NNE cr
- oss\nWed 10:00     8.5   1.8m 12.8s  NW   1.5m           7kn (g10) NNE cro
- ss\nWed 11:00       6   1.8m 12.6s  NW   1.5m           9kn (g11) NNW onsh
- ore\nWed 12:00       6   1.8m 12.5s  NW   1.5m          11kn (g14) NNW ons
- hore\nWed 13:00       6   1.8m 12.5s  NW   1.6m          10kn (g14) NNW on
- shore\nWed 14:00       7   1.8m 12.4s  NW   1.5m           8kn (g13) NNW c
- ross\nWed 15:00     6.5   1.8m 13.8s  NW   1.5m           8kn (g13) NNW on
- shore\nWed 16:00       6   1.8m 12.4s  NW   1.5m           7kn (g12) NNW o
- nshore\n\nNotes: The town beach\, also called Algodio. Sand between rocks\
- , with strong currents.\nGenerated 2026-12-27 09:00 UTC from Open-Meteo.\n
- \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=er
- iceira-praia-do-norte
+SUMMARY:🔥 Praia do Norte (Ericeira) 9/10 · 1.9m 13s NW · 8kn N
+DESCRIPTION:Best 9/10 at 11:00. Forecast confidence: medium. 4 wave models 
+ say 1.7 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nWed 08:00     6.7   1.8m 12.8s  NW   1.6m           6kn (g8)  NE cros
+ s\nWed 09:00     7.5   1.8m 12.8s  NW   1.6m           7kn (g10)  NE cross
+ \nWed 10:00     8.5   1.8m 12.6s  NW   1.6m           6kn (g10)  NE cross\
+ nWed 11:00       9   1.9m 12.7s  NW   1.6m           8kn (g9)   N cross\nW
+ ed 12:00     6.5   1.9m 12.6s  NW   1.6m           9kn (g11) NNW onshore\n
+ Wed 13:00       6   1.8m 12.6s  NW   1.6m           9kn (g14) NNW onshore\
+ nWed 14:00       6   1.8m 12.5s  NW   1.6m           9kn (g13) NNW onshore
+ \nWed 15:00     6.5   1.8m 13.6s  NW   1.6m           6kn (g13) NNW onshor
+ e\nWed 16:00     6.5   1.8m 13.5s  NW   1.5m           7kn (g11) NNW onsho
+ re\n\nNotes: The town beach\, also called Algodio. Sand between rocks\, wi
+ th strong currents.\nGenerated 2026-12-27 12:00 UTC from Open-Meteo.\n\nFu
+ ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ericei
+ ra-praia-do-norte
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ericeira-praia-d
  o-norte
 LOCATION:Praia do Norte (Ericeira)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Praia do Norte (Ericeira) 8.5/10 · 1.8m 13s NW · 7kn NNE
+DESCRIPTION:🔥 Praia do Norte (Ericeira) 9/10 · 1.9m 13s NW · 8kn N
 TRIGGER;VALUE=DATE-TIME:20261230T060000Z
 END:VALARM
 END:VEVENT

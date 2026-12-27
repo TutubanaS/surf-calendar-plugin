@@ -9,46 +9,44 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-b8790227c2d56e2b@surf-windows
-DTSTAMP:20261227T090000Z
+DTSTAMP:20261227T120000Z
 DTSTART:20261229T080000Z
-DTEND:20261229T140000Z
-SUMMARY:🤏 Engelberg-Titlis 6/10 · 95 cm of snow · sunny · -4°C
+DTEND:20261229T120000Z
+SUMMARY:🤏 Engelberg-Titlis 6/10 · 100 cm of snow · sunny · -4°C
 DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: medium.\n\nHour (local
  )  score  new snow  sky           temp   wind\nTue 09:00       6      1 cm
-    sunny           -4°C   11 km/h (g41)\nTue 10:00       6      0 cm   su
- nny           -4°C   10 km/h (g40)\nTue 11:00       6      0 cm   sunny  
-          -3°C   10 km/h (g40)\nTue 12:00       6      0 cm   sunny       
-     -2°C   11 km/h (g38)\nTue 13:00       6      0 cm   sunny           -
- 2°C   10 km/h (g39)\nTue 14:00       6      0 cm   sunny           -2°C 
-    9 km/h (g34)\n\nWeather at 2350 m. Snow depth and new snow are the weat
- her model's numbers\, not the resort's own snow report.\nNotes: Titlis gla
- cier and serious freeride.\nGenerated 2026-12-27 09:00 UTC from Open-Meteo
- .\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot
- =engelberg
+    sunny           -4°C    6 km/h (g37)\nTue 10:00       6      1 cm   su
+ nny           -3°C    9 km/h (g38)\nTue 11:00       6      0 cm   sunny  
+          -3°C   10 km/h (g38)\nTue 12:00       6      0 cm   sunny       
+     -3°C    9 km/h (g35)\n\nWeather at 2350 m. Snow depth and new snow ar
+ e the weather model's numbers\, not the resort's own snow report.\nNotes: 
+ Titlis glacier and serious freeride.\nGenerated 2026-12-27 12:00 UTC from 
+ Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-pl
+ ugin/#spot=engelberg
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=engelberg
 LOCATION:Engelberg-Titlis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Engelberg-Titlis 6/10 · 95 cm of snow · sunny · -4°C
+DESCRIPTION:🤏 Engelberg-Titlis 6/10 · 100 cm of snow · sunny · -4°C
 TRIGGER;VALUE=DATE-TIME:20261229T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-64777f10fc578ddd@surf-windows
-DTSTAMP:20261227T090000Z
+DTSTAMP:20261227T120000Z
 DTSTART:20270101T100000Z
 DTEND:20270101T150000Z
-SUMMARY:👍 Engelberg-Titlis 6.5/10 · 13 cm new snow · snowing · -11°C
+SUMMARY:👍 Engelberg-Titlis 6.5/10 · 18 cm new snow · snowing · -11°C
 DESCRIPTION:Best 6.5/10 at 11:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nFri 11:00     6.5     13 cm 
-   snowing        -11°C    8 km/h (g48)\nFri 12:00     6.5     13 cm   sno
- wing        -11°C    8 km/h (g48)\nFri 13:00     6.5     13 cm   snowing 
-        -11°C    9 km/h (g48)\nFri 14:00     6.5     12 cm   cloudy       
-   -10°C   10 km/h (g56)\nFri 15:00     6.5     12 cm   cloudy         -10
+   score  new snow  sky           temp   wind\nFri 11:00     6.5     18 cm 
+   snowing        -11°C    8 km/h (g48)\nFri 12:00     6.5     17 cm   sno
+ wing        -11°C    8 km/h (g48)\nFri 13:00     6.5     16 cm   snowing 
+        -11°C    9 km/h (g48)\nFri 14:00     6.5     14 cm   cloudy       
+   -10°C   10 km/h (g56)\nFri 15:00     6.5     13 cm   cloudy         -10
  °C   11 km/h (g56)\n\nWeather at 2350 m. Snow depth and new snow are the 
  weather model's numbers\, not the resort's own snow report.\nNotes: Titlis
-  glacier and serious freeride.\nGenerated 2026-12-27 09:00 UTC from Open-M
+  glacier and serious freeride.\nGenerated 2026-12-27 12:00 UTC from Open-M
  eteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#
  spot=engelberg
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=engelberg
@@ -56,14 +54,14 @@ LOCATION:Engelberg-Titlis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Engelberg-Titlis 6.5/10 · 13 cm new snow · snowing · -1
+DESCRIPTION:👍 Engelberg-Titlis 6.5/10 · 18 cm new snow · snowing · -1
  1°C
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-b0d7c3f73fd11eb7@surf-windows
-DTSTAMP:20261227T090000Z
+DTSTAMP:20261227T120000Z
 DTSTART:20270102T100000Z
 DTEND:20270102T150000Z
 SUMMARY:🔥 Engelberg-Titlis 8.5/10 · 50 cm new snow · snowing · -3°C
@@ -75,7 +73,7 @@ DESCRIPTION:Best 8.5/10 at 11:00. Forecast confidence: low.\n\nHour (local)
     -3°C   11 km/h (g65)\nSat 15:00     8.5     56 cm   snowing         -2
  °C   12 km/h (g65)\n\nWeather at 2350 m. Snow depth and new snow are the 
  weather model's numbers\, not the resort's own snow report.\nNotes: Titlis
-  glacier and serious freeride.\nGenerated 2026-12-27 09:00 UTC from Open-M
+  glacier and serious freeride.\nGenerated 2026-12-27 12:00 UTC from Open-M
  eteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#
  spot=engelberg
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=engelberg
@@ -86,6 +84,33 @@ ACTION:DISPLAY
 DESCRIPTION:🔥 Engelberg-Titlis 8.5/10 · 50 cm new snow · snowing · -3
  °C
 TRIGGER;VALUE=DATE-TIME:20270102T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-c62fa43d3e809bde@surf-windows
+DTSTAMP:20261227T120000Z
+DTSTART:20270103T100000Z
+DTEND:20270103T150000Z
+SUMMARY:👍 Engelberg-Titlis 7/10 · 17 cm new snow · snowing · -7°C
+DESCRIPTION:Best 7/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nSun 11:00       7     17 cm   
+ snowing         -7°C    8 km/h (g44)\nSun 12:00       7     15 cm   snowi
+ ng        -10°C    3 km/h (g36)\nSun 13:00       7     13 cm   snowing   
+      -12°C    3 km/h (g28)\nSun 14:00       6     12 cm   snowing        
+ -14°C    3 km/h (g21)\nSun 15:00       6     11 cm   snowing        -14°
+ C    4 km/h (g23)\n\nWeather at 2350 m. Snow depth and new snow are the we
+ ather model's numbers\, not the resort's own snow report.\nNotes: Titlis g
+ lacier and serious freeride.\nGenerated 2026-12-27 12:00 UTC from Open-Met
+ eo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#sp
+ ot=engelberg
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=engelberg
+LOCATION:Engelberg-Titlis
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Engelberg-Titlis 7/10 · 17 cm new snow · snowing · -7°
+ C
+TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
