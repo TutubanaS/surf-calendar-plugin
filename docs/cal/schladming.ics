@@ -9,18 +9,18 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:16b8a5986889659a@surf-windows
-DTSTAMP:20261227T120000Z
+DTSTAMP:20261227T130000Z
 DTSTART:20261229T110000Z
 DTEND:20261229T150000Z
-SUMMARY:🤏 Schladming 5.5/10 · 6 cm new snow · partly sunny · 0°C
+SUMMARY:🤏 Schladming 5.5/10 · 6 cm new snow · partly sunny · -0°C
 DESCRIPTION:Best 5.5/10 at 12:00. Forecast confidence: medium.\n\nHour (loc
  al)  score  new snow  sky           temp   wind\nTue 12:00     5.5      6 
- cm   partly sunny     0°C    6 km/h (g19)\nTue 13:00     5.5      5 cm   
- partly sunny     0°C    6 km/h (g18)\nTue 14:00     5.5      4 cm   sunny
-             0°C    5 km/h (g17)\nTue 15:00     5.5      3 cm   sunny     
+ cm   partly sunny    -0°C   11 km/h (g37)\nTue 13:00     5.5      5 cm   
+ partly sunny     0°C    8 km/h (g27)\nTue 14:00     5.5      3 cm   sunny
+             0°C    5 km/h (g17)\nTue 15:00     5.5      2 cm   sunny     
        -0°C    6 km/h (g16)\n\nWeather at 1590 m. Snow depth and new snow 
  are the weather model's numbers\, not the resort's own snow report.\nNotes
- : Fast groomed runs\, night skiing.\nGenerated 2026-12-27 12:00 UTC from O
+ : Fast groomed runs\, night skiing.\nGenerated 2026-12-27 13:00 UTC from O
  pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
  gin/#spot=schladming
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=schladming
@@ -28,13 +28,14 @@ LOCATION:Schladming
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Schladming 5.5/10 · 6 cm new snow · partly sunny · 0°C
+DESCRIPTION:🤏 Schladming 5.5/10 · 6 cm new snow · partly sunny · -0°
+ C
 TRIGGER;VALUE=DATE-TIME:20261229T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:bf6a989d8d130a5b@surf-windows
-DTSTAMP:20261227T120000Z
+DTSTAMP:20261227T130000Z
 DTSTART:20270101T080000Z
 DTEND:20270101T150000Z
 SUMMARY:🔥 Schladming 9/10 · 21 cm new snow · sunny · -3°C
@@ -48,7 +49,7 @@ DESCRIPTION:Best 9/10 at 15:00. Forecast confidence: low.\n\nHour (local)
  2 km/h (g6)\nFri 15:00       9     21 cm   sunny           -3°C    2 km/h
   (g6)\n\nWeather at 1590 m. Snow depth and new snow are the weather model'
  s numbers\, not the resort's own snow report.\nNotes: Fast groomed runs\, 
- night skiing.\nGenerated 2026-12-27 12:00 UTC from Open-Meteo.\n\nFull for
+ night skiing.\nGenerated 2026-12-27 13:00 UTC from Open-Meteo.\n\nFull for
  ecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=schladming
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=schladming
 LOCATION:Schladming
