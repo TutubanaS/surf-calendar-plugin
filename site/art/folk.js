@@ -4,22 +4,22 @@
 // right. Order in the atlas: rider, rider with a ponytail, one who waits, skier, snowboarder.
 export const CELL = 512, KINDS = 5;
 
-function pen(g, flat) {
-  const lift = on => { if (flat) return; g.shadowColor = on ? 'rgba(8,24,32,.34)' : 'transparent'; g.shadowBlur = on ? 7 : 0; g.shadowOffsetX = on ? -2 : 0; g.shadowOffsetY = on ? 3 : 0; };
-  const fill = (path, color, still) => { lift(!still); g.fillStyle = color; g.fill(path); lift(false); };
-  return {
-    // through the joints [x, y, how thick]
-    limb(joints, color, still) {
-      const at = [], n = joints.length, J = i => joints[Math.max(0, Math.min(n - 1, i))];
-      for (let i = 0; i < n - 1; i++) for (let k = 0; k < 16; k++) { const t = k / 16, a = J(i - 1), b = J(i), c = J(i + 1), d = J(i + 2); at.push([0, 1, 2].map(m => .5 * (2 * b[m] + (c[m] - a[m]) * t + (2 * a[m] - 5 * b[m] + 4 * c[m] - d[m]) * t * t + (3 * b[m] - a[m] - 3 * c[m] + d[m]) * t * t * t))); }
-      at.push(J(n - 1)); const L = [], R = [];
-      at.forEach((p, i) => { const a = at[Math.max(0, i - 1)], b = at[Math.min(at.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = -(b[1] - a[1]) / l * p[2] / 2, y = (b[0] - a[0]) / l * p[2] / 2; L.push([p[0] + x, p[1] + y]); R.unshift([p[0] - x, p[1] - y]); });
-      const path = new Path2D(), e = at.at(-1), s = at[0], ea = Math.atan2(L.at(-1)[1] - e[1], L.at(-1)[0] - e[0]), sa = Math.atan2(R.at(-1)[1] - s[1], R.at(-1)[0] - s[0]);
-      L.forEach((p, i) => i ? path.lineTo(...p) : path.moveTo(...p)); path.arc(e[0], e[1], e[2] / 2, ea, ea - Math.PI, true); R.forEach(p => path.lineTo(...p)); path.arc(s[0], s[1], s[2] / 2, sa, sa - Math.PI, true); path.closePath(); fill(path, color, still);
-    },
-    shape(d, color, still, m) { const path = new Path2D(); path.addPath(new Path2D(d), m && new DOMMatrix(m)); fill(path, color, still); },
-  };
-}
+// `fill` gets every part as a path, its colour, and whether it lies flat on the one before it; `fine` is how many points a joint gets
+const pen = (fill, fine = 16) => ({
+  // through the joints [x, y, how thick]
+  limb(joints, color, still) {
+    const at = [], n = joints.length, J = i => joints[Math.max(0, Math.min(n - 1, i))];
+    for (let i = 0; i < n - 1; i++) for (let k = 0; k < fine; k++) { const t = k / fine, a = J(i - 1), b = J(i), c = J(i + 1), d = J(i + 2); at.push([0, 1, 2].map(m => .5 * (2 * b[m] + (c[m] - a[m]) * t + (2 * a[m] - 5 * b[m] + 4 * c[m] - d[m]) * t * t + (3 * b[m] - a[m] - 3 * c[m] + d[m]) * t * t * t))); }
+    at.push(J(n - 1)); const L = [], R = [];
+    at.forEach((p, i) => { const a = at[Math.max(0, i - 1)], b = at[Math.min(at.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = -(b[1] - a[1]) / l * p[2] / 2, y = (b[0] - a[0]) / l * p[2] / 2; L.push([p[0] + x, p[1] + y]); R.unshift([p[0] - x, p[1] - y]); });
+    const path = new Path2D(), e = at.at(-1), s = at[0], ea = Math.atan2(L.at(-1)[1] - e[1], L.at(-1)[0] - e[0]), sa = Math.atan2(R.at(-1)[1] - s[1], R.at(-1)[0] - s[0]);
+    L.forEach((p, i) => i ? path.lineTo(...p) : path.moveTo(...p)); path.arc(e[0], e[1], e[2] / 2, ea, ea - Math.PI, true); R.forEach(p => path.lineTo(...p)); path.arc(s[0], s[1], s[2] / 2, sa, sa - Math.PI, true); path.closePath(); fill(path, color, still);
+  },
+  shape(d, color, still, m) { let raw = cut.get(d); if (!raw) cut.set(d, raw = new Path2D(d)); let path = raw; if (m) { path = new Path2D(); path.addPath(raw, new DOMMatrix(m)); } fill(path, color, still); },
+});
+const cut = new Map();
+// the pen of the atlas: every part drops a soft shadow on what is behind it
+const soft = (g, flat) => pen((path, color, still) => { const on = !flat && !still; g.shadowColor = on ? 'rgba(8,24,32,.34)' : 'transparent'; g.shadowBlur = on ? 7 : 0; g.shadowOffsetX = on ? -2 : 0; g.shadowOffsetY = on ? 3 : 0; g.fillStyle = color; g.fill(path); g.shadowColor = 'transparent'; });
 // a head seen from the side, its middle at 0,0, looking right; and hair to go on it
 const HEAD = 'M-11 -3C-11 -11 -4 -14.500 3 -14C9.500 -13.500 13 -9 12.600 -4L15.600 1.200C16.200 2.500 15.200 3.300 13.700 3.300C14.200 5 13.700 6 13 6.600C13.300 10.500 10 12.600 5 11.800C3.500 11.500 2.500 11 1.600 10.300L1 17L-9 15L-8 7C-10 4.500 -11 1 -11 -3Z';
 const SHORT = 'M-12 4C-15 -7 -10 -17 1 -17.500C9 -18 15 -13.500 14 -7.500C10 -9.500 5 -9 1.500 -6.500C1.500 -3 .500 -1 -2 -.500C-2.500 3 -5 6 -8.500 7.500C-10.500 7 -11.500 5.500 -12 4Z';
@@ -35,17 +35,24 @@ function board(p, deck, rail) {
   p.shape('M5 164C32 161 74 163 112 161C150 159 180 153 197 147C189 160 166 171 134 175C92 180 38 178 5 164Z', deck, true);
 }
 const FAR = {suit: '#0B222B', teal: '#246A71'};
+// Low and driving forward, the leading arm out over the nose. The feet stay on the board; everything above them follows the
+// hips and the chest, which `down` (crouched 1, up -1), `on` (weight on the nose 1, on the tail -1) and the two hands move.
+function rider(p, {down = 0, on = 0, near = 0, far = 0} = {}) {
+  const skin = '#C98A5E', suit = '#17404E', hx = on * 4 - down * 2, hy = down * 7, cx = on * 8 + down * 3, cy = down * 11 + Math.abs(on) * 1.5;
+  const limb = (joints, by) => joints.map(([x, y, w], i) => { const [dx, dy] = by(i / (joints.length - 1)); return [x + dx, y + dy, w]; }), lerp = (a, b, t) => a + (b - a) * t;
+  const back = t => [lerp(cx, cx * .5 - far * 5, t), lerp(cy, cy * .3 - far * 13, t * t)], front = t => [lerp(cx, cx * .8 - Math.abs(near) * 3, t), lerp(cy, cy * .35 - near * 14, t * t)];
+  const leg = (out, t) => [hx * (1 - t) + out * down * 6 * Math.sin(Math.PI * t), hy * (1 - t) ** 1.4], body = t => [lerp(hx, cx, t), lerp(hy, cy, t)], b1 = back(1), f1 = front(1);
+  p.shape(HAND, '#B4774D', false, put(37 + b1[0], 62 + b1[1], 214 + far * 14)); p.limb(limb([[98, 87, 15], [80, 83, 14], [62, 80, 12], [48, 70, 9.5], [38, 62, 7.500]], back), FAR.suit);
+  board(p, '#FF7A2B', '#C9531A');
+  p.shape(FOOT, '#B4774D', false, put(57, 164)); p.limb(limb([[88, 122, 27], [70, 129, 25], [56, 138, 19], [55, 149, 17], [57, 161, 10.500]], t => leg(-1, t)), FAR.suit);
+  p.shape(FOOT, skin, false, put(134, 161, -4)); p.limb(limb([[90, 124, 30], [109, 121, 28], [129, 125, 20.500], [133, 140, 18.500], [133, 158, 10.500]], t => leg(1, t)), suit);
+  p.limb(limb([[86, 124, 30], [90, 111, 28], [98, 97, 29], [106, 85, 29], [111, 79, 21]], body), suit);
+  const head = put(123 + cx * 1.08, 60 + cy * .92, 6 + on * 5 - down * 4);
+  p.shape(HEAD, skin, false, head); p.shape(SHORT, '#3B2417', true, head); p.limb(limb([[106, 77, 9], [117, 80, 7]], () => [cx, cy]), '#0B222B', true);
+  p.shape(HAND, skin, false, put(168 + f1[0], 85 + f1[1], -10 - near * 16)); p.limb(limb([[107, 87, 17], [122, 96, 15.500], [138, 100, 13], [154, 93, 10.500], [167, 85, 7.500]], front), suit);
+}
 const DRAW = [
-  p => {                                                                    // low and driving forward, the leading arm out over the nose
-    const skin = '#C98A5E', suit = '#17404E';
-    p.shape(HAND, '#B4774D', false, put(37, 62, 214)); p.limb([[98, 87, 15], [80, 83, 14], [62, 80, 12], [48, 70, 9.5], [38, 62, 7.500]], FAR.suit);
-    board(p, '#FF7A2B', '#C9531A');
-    p.shape(FOOT, '#B4774D', false, put(57, 164)); p.limb([[88, 122, 27], [70, 129, 25], [56, 138, 19], [55, 149, 17], [57, 161, 10.500]], FAR.suit);
-    p.shape(FOOT, skin, false, put(134, 161, -4)); p.limb([[90, 124, 30], [109, 121, 28], [129, 125, 20.500], [133, 140, 18.500], [133, 158, 10.500]], suit);
-    p.limb([[86, 124, 30], [90, 111, 28], [98, 97, 29], [106, 85, 29], [111, 79, 21]], suit);
-    p.shape(HEAD, skin, false, put(123, 60, 6)); p.shape(SHORT, '#3B2417', true, put(123, 60, 6)); p.limb([[106, 77, 9], [117, 80, 7]], '#0B222B', true);
-    p.shape(HAND, skin, false, put(168, 85, -10)); p.limb([[107, 87, 17], [122, 96, 15.500], [138, 100, 13], [154, 93, 10.500], [167, 85, 7.500]], suit);
-  },
+  p => rider(p),
   p => {                                                                    // taller, both arms up for balance, the hair behind
     const skin = '#F0C3A0', suit = '#36939A', hair = '#8A4A22';
     p.shape(HAND, '#DDAA85', false, put(46, 47, 236)); p.limb([[97, 80, 14], [80, 78, 13], [64, 72, 11], [53, 59, 9], [47, 48, 7]], FAR.teal);
@@ -87,15 +94,34 @@ const DRAW = [
     p.shape(HAND, '#141C33', false, put(155, 146, 50)); p.limb([[103, 90, 19], [118, 105, 17], [135, 122, 14], [153, 144, 11]], coat);
   },
 ];
-export async function folk(breath) {
-  const all = document.createElement('canvas'); all.width = CELL * KINDS; all.height = CELL; const out = all.getContext('2d');
-  for (const [i, draw] of DRAW.entries()) {
-    await breath();
+// The people's paper: a row of cut-outs, those of `who`.
+export async function folk(breath, who = DRAW.map((_, i) => i)) {
+  const all = document.createElement('canvas'); all.width = CELL * who.length; all.height = CELL; const out = all.getContext('2d');
+  for (const [i, n] of who.entries()) {
+    await breath(); const draw = DRAW[n];
     const one = () => { const c = document.createElement('canvas'); c.width = c.height = CELL; const g = c.getContext('2d'); return [c, g]; }, k = CELL / 216;
-    const [c, g] = one(); g.setTransform(k, 0, 0, k, 8 * k, 6 * k); draw(pen(g));
-    const [b, f] = one(); f.setTransform(k, 0, 0, k, 8 * k, 6 * k); draw(pen(f, true));
+    const [c, g] = one(); g.setTransform(k, 0, 0, k, 8 * k, 6 * k); draw(soft(g));
+    const [b, f] = one(); f.setTransform(k, 0, 0, k, 8 * k, 6 * k); draw(soft(f, true));
     const [e, h] = one(), r = 3.8 * k; for (let a = 0; a < 48; a++) h.drawImage(b, Math.cos(a / 24 * Math.PI) * r, Math.sin(a / 24 * Math.PI) * r); h.globalCompositeOperation = 'source-in'; h.fillStyle = '#FBFCFA'; h.fillRect(0, 0, CELL, CELL);
     out.drawImage(e, i * CELL, 0); out.drawImage(c, i * CELL, 0);
   }
   return all;
+}
+// The surfer on the swell is drawn anew for every frame, so that the body moves and not a picture of it: at `time`, `size`
+// points high, `push` (0 to 1) harder at work while the swell carries on. Gives the canvas to lay down, a square of its own.
+export function surfer() {
+  const c = document.createElement('canvas'), g = c.getContext('2d'), EDGE = 7.6; let parts = [];
+  const p = pen((path, color, still) => parts.push([path, color, still]), 7);
+  return (time, size, push = 0) => {
+    const px = Math.min(1024, Math.ceil(size / 48) * 48), k = px / 216; if (c.width !== px) c.width = c.height = px; else { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, px, px); }
+    // a slow pump of the knees; the chest comes after the hips and the hands after the chest, each a little late
+    const w = time * 2.1, down = .5 * Math.sin(w) + .22 * Math.sin(w * .47 + 1) + .3 * push, on = .55 * Math.sin(w * .5 - .6) + .45 * push;
+    parts = []; rider(p, {down, on, near: .6 * Math.sin(w - .9) + .35 * Math.sin(w * .63), far: .65 * Math.sin(w - 1.5) + .3 * Math.sin(w * .71 + 2)});
+    g.setTransform(k, 0, 0, k, 8 * k, 6 * k); g.lineJoin = 'round'; g.lineWidth = EDGE; g.strokeStyle = '#FBFCFA'; for (const [path] of parts) g.stroke(path);
+    for (const [path, color, still] of parts) {
+      if (!still) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(8,24,32,.2)'; for (const d of [2.2, 4]) { g.translate(-d * .6, d); g.fill(path); g.translate(d * .6, -d); } g.globalCompositeOperation = 'source-over'; }
+      g.fillStyle = color; g.fill(path);
+    }
+    return c;
+  };
 }

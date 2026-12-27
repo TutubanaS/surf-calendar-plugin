@@ -20,7 +20,7 @@ HOME = {s["id"]: s["bias"] for s in CFG["spots"]}       # the home-water points 
 for _spot in CFG["spots"] + CFG["resorts"]:             # the tests below are about the rules themselves:
     _spot["bias"] = 0.0                                 # home water and the home mountain are judged in tests of their own
 SPOTS = {s["id"]: s for s in CFG["spots"]}
-SCHEV = SPOTS["scheveningen"]
+SCHEV = {k: v for k, v in SPOTS["scheveningen"].items() if k != "cells"}      # read at the nearest points; the grid has tests of its own
 
 
 def hr(h, t, d, wind, wdir, daylight=True, time=None):
@@ -375,8 +375,7 @@ def test_merge_uses_median_of_models():
                           "wind_gusts_10m": [8, 8]},
                "daily": {"sunrise": ["2026-11-24T07:20"], "sunset": ["2026-11-24T15:40"]}}
     a, b = sw.merge(marine, weather)
-    # ECMWF counts for more than one, but not for more than the two others together: half-way, not its outlier
-    assert (a.wave_h, a.wave_lo, a.wave_hi, a.n_models) == (1.0, 0.6, 1.3, 3)
+    assert (a.wave_h, a.wave_lo, a.wave_hi, a.n_models) == (0.7, 0.6, 1.3, 3)       # one model's outlier does not count
     assert a.wave_t == 6.0          # median of peak periods: swell 7 (ewam), wind sea 4 (gwam), 6 (ecmwf)
     assert a.wave_dir == 300        # direction from the finest model that has data
     assert (b.wave_h, b.n_models, b.wave_dir) == (1.0, 2, 320)   # ewam has run out
@@ -685,6 +684,80 @@ def test_model_with_empty_trains_does_not_flatten_the_hour():
     assert hour.surf_h == pytest.approx(1.5 * (6.5 / 8) ** 0.5, abs=0.01)
 
 
+def test_a_coarse_model_is_the_mean_of_its_grid_points_and_one_opinion():
+    # Vlieland on 25 December 2026: the nearest point of three models lies behind the island and shows half the sea
+    # a kilometre outside it. Read there they outvoted the fine ones, and 1.1 m on the buoy became 0.66 m.
+    times = ["2026-11-24T10:00"]
+    sea = {"time": times}
+    for model, h in {"ewam": 1.2, "meteofrance_wave": 1.1}.items():
+        sea |= {f"wave_height_{model}": [h], f"wave_direction_{model}": [320], f"wave_peak_period_{model}": [7.0]}
+    for model in sw.GRID_MODELS:
+        for k, (h, d, t) in enumerate([(0.6, 300, 5.0), (1.5, 330, 8.0), (0.0, 0, 0.0)]):        # behind, outside, on land
+            sea |= {f"wave_height_{model}@{k}": [h], f"wave_direction_{model}@{k}": [d], f"wave_peak_period_{model}@{k}": [t]}
+    block = {"hourly": sea, "cells": {model: [0.5, 0.4, 0.1] for model in sw.GRID_MODELS}}
+    weather = {"hourly": {"time": times, "wind_speed_10m": [5], "wind_direction_10m": [100], "wind_gusts_10m": [8]},
+               "daily": {"sunrise": ["2026-11-24T07:20"], "sunset": ["2026-11-24T15:40"]}}
+    hour, = sw.merge(block, weather, spot=SCHEV)
+    assert (hour.wave_h, hour.wave_lo, hour.wave_hi, hour.n_models) == (1.0, 1.0, 1.2, 5)       # (0.5 x 0.6 + 0.4 x 1.5) / 0.9
+    model, height, surf = sw.model_seas(block, 0, SCHEV)[1]
+    assert (model, round(height, 2)) == ("gwam", 1.0) and surf[1:] == (8.0, 330)               # the point that adds most names the swell
+    sizes = [sw.surf_of([(h, d, t)], SCHEV)[0] for h, d, t in ((0.6, 300, 5.0), (1.5, 330, 8.0))]
+    assert surf[0] == pytest.approx((0.5 * sizes[0] + 0.4 * sizes[1]) / 0.9)
+
+
+def test_the_grid_points_around_a_place():
+    around = sw.cells_around(53.35, 5.0, 0.25)
+    assert [(lat, lon, round(w, 2)) for lat, lon, w in around] == [(53.25, 5.0, 0.6), (53.25, 5.25, 0.0), (53.5, 5.0, 0.4), (53.5, 5.25, 0.0)]
+    assert sum(w for *_, w in sw.cells_around(38.96, -9.43, 0.25)) == pytest.approx(1)
+
+
+def test_every_spot_is_read_at_the_grid_points_around_it():
+    # cells.json is made by tools/cells.py: a spot that is new or whose `marine` point moved needs it run again
+    for spot in SPOTS.values():
+        assert "cells" in spot, f"run python tools/cells.py {spot['id']}"
+        for model, at in spot["cells"].items():
+            if not at:
+                continue
+            around = {(lat, lon) for lat, lon, _ in sw.cells_around(spot["marine"]["lat"], spot["marine"]["lon"], sw.GRID_MODELS[model])}
+            assert {(lat, lon) for lat, lon, _ in at} <= around, f"run python tools/cells.py {spot['id']}"
+            assert sum(w for *_, w in at) == pytest.approx(1, abs=0.01)
+        assert sum(at != [] for at in spot["cells"].values()) + 1 >= 2, spot["id"]
+
+
+def test_neighbours_share_the_grid_points_and_a_failed_one_is_made_up_for(monkeypatch):
+    here = dict(SCHEV, cells={"gwam": [[52.0, 4.0, 0.7], [52.25, 4.0, 0.3]], "ecmwf_wam025": [[52.0, 4.0, 1.0]], "ncep_gfswave025": []})
+    near = dict(here, id="near", cells={"gwam": [[52.25, 4.0, 1.0]]})
+    calls = []
+
+    def fake(url, params, waits=None, broken=()):
+        calls.append((params["models"], str(params["latitude"]).count(",") + 1))
+        if params["models"] in broken:
+            raise TimeoutError
+        def one(lat):
+            return {"hourly": {"time": ["2026-11-24T10:00"], **{v: [float(lat)] for v in params["hourly"].split(",")}}}
+        got = [one(lat) for lat in str(params["latitude"]).split(",")]
+        return got if len(got) > 1 else got[0]
+
+    monkeypatch.setattr(sw, "ACTIVE_MODELS", sw.MARINE_MODELS)
+    monkeypatch.setattr(sw, "get_json", fake)
+    cells = sw.fetch_cells([here, near], 3)
+    assert calls == [("gwam", 2), ("ecmwf_wam025", 1)] and len(cells) == 3
+    calls.clear()
+    block = sw.fetch_marine(here, 3, cells)
+    assert calls == [("ewam", 1), ("meteofrance_wave", 1)]                    # GFS has no sea there and is not asked
+    assert block["cells"] == {"gwam": [0.7, 0.3], "ecmwf_wam025": [1.0]}
+    assert block["hourly"]["wave_height_gwam@1"] == [52.25] and block["hourly"]["wave_peak_period_ecmwf_wam025@0"] == [52.0]
+    assert sw._model_suffixes(block["hourly"]) == ["_ewam", "_gwam@0", "_gwam@1", "_meteofrance_wave", "_ecmwf_wam025@0"]
+    # a request for the grid that failed: the model is asked for at the spot itself
+    monkeypatch.setattr(sw, "get_json", lambda *a, **k: fake(*a, **k, broken=("gwam",)))
+    cells = sw.fetch_cells([here, near], 3)
+    assert ("gwam", 52.0, 4.0) not in cells
+    calls.clear()
+    monkeypatch.setattr(sw, "get_json", fake)
+    block = sw.fetch_marine(here, 3, cells)
+    assert calls[0] == ("ewam,gwam", 1) and block["cells"] == {"ecmwf_wam025": [1.0]}
+
+
 def test_fetch_marine_groups_models(monkeypatch):
     calls = []
 
@@ -895,14 +968,16 @@ def fake_api(today, calls, wind=7.0, tide_fails=False, sea_wind=None):
             places = params["latitude"].count(",") + 1
             return [one] * places if places > 1 else one
         if "models" in params:
-            calls.append("waves")
+            on_grid = isinstance(params["latitude"], str)            # fetch_cells: points of one model's grid, for many spots
+            calls.append("grid" if on_grid else "waves")
             models = params["models"].split(",")
             hourly = {"time": times}
             for v in params["hourly"].split(","):
                 for model in models:
                     value = 1.4 if v.endswith("height") else 300 if v.endswith("direction") else 8.0
                     hourly[v if len(models) == 1 else f"{v}_{model}"] = [value] * n
-            return {"hourly": hourly}
+            places = params["latitude"].count(",") + 1 if on_grid else 1
+            return [{"hourly": hourly}] * places if places > 1 else {"hourly": hourly}
         if "sea_level_height_msl" in params["hourly"]:
             calls.append("tide")
             if tide_fails:
@@ -946,7 +1021,7 @@ def test_marine_cache_hit_skips_the_sea_and_gives_the_same_hours(tmp_path, sea):
     text = (tmp_path / "sea" / "scheveningen.json").read_text(encoding="utf-8")
     kept = json.loads(text)
     assert ", " not in text and kept["fetched"] == now.timestamp() and kept["tide"]["hourly"]["sea_surface_temperature"]
-    assert kept["key"] == {"v": 1, "lat": SCHEV["marine"]["lat"], "lon": SCHEV["marine"]["lon"], "forecast_days": 3,
+    assert kept["key"] == {"v": 2, "cells": None, "lat": SCHEV["marine"]["lat"], "lon": SCHEV["marine"]["lon"], "forecast_days": 3,
                            "past_days": 1, "models": {m: sw.MODEL_VARS[m] for m in sw.MARINE_MODELS}}
     assert "wave_height_ewam" in kept["marine"]["hourly"]
     # three hours later: only the weather is asked for, and the hours are the same
@@ -1033,16 +1108,16 @@ def test_a_run_with_a_marine_cache_fetches_the_sea_every_six_hours(tmp_path, sea
     for _ in range(2):
         sea.clear()
         sw.run(cfg, now, out_dir=tmp_path / "plain")
-        assert sorted(sea) == ["tide"] * 3 + ["waves"] * 9 + ["weather"] * 3 + ["wind"]
+        assert sorted(sea) == ["grid"] * 3 + ["tide"] * 3 + ["waves"] * 7 + ["weather"] * 3 + ["wind"]
     assert sorted(p.name for p in (tmp_path / "plain").iterdir()) == ["FORECAST.md", "data", "docs"]
     # with one: the first run fetches and keeps, the run three hours later asks for the weather only
     cache = tmp_path / "cache"
     sea.clear()
     sw.run(cfg, now, out_dir=tmp_path / "kept", marine_cache=cache)
-    assert sorted(sea) == ["tide"] * 3 + ["waves"] * 9 + ["weather"] * 3 + ["wind"]
+    assert sorted(sea) == ["grid"] * 3 + ["tide"] * 3 + ["waves"] * 7 + ["weather"] * 3 + ["wind"]
     assert sorted(p.name for p in cache.iterdir()) == ["mareta.json", "scheveningen.json", "zandvoort.json"]
-    assert (tmp_path / "kept" / "docs" / "data.js").read_text() == (tmp_path / "plain" / "docs" / "data.js").read_text()
-    for hours, expected in ((3, ["weather"] * 3 + ["wind"]), (6, ["tide"] * 3 + ["waves"] * 9 + ["weather"] * 3 + ["wind"]), (9, ["weather"] * 3 + ["wind"])):
+    assert (tmp_path / "kept" / "docs" / "data.js").read_bytes() == (tmp_path / "plain" / "docs" / "data.js").read_bytes()
+    for hours, expected in ((3, ["weather"] * 3 + ["wind"]), (6, ["grid"] * 3 + ["tide"] * 3 + ["waves"] * 7 + ["weather"] * 3 + ["wind"]), (9, ["weather"] * 3 + ["wind"])):
         sea.clear()
         sw.run(cfg, now + timedelta(hours=hours), out_dir=tmp_path / "kept", marine_cache=cache)
         assert sorted(sea) == expected
@@ -1069,7 +1144,7 @@ def test_a_run_fetches_the_sea_of_half_the_spots_and_the_other_half_the_next_tim
         sea.clear()
         sea.serve(now.replace(hour=0))
         sw.run(cfg, now, out_dir=out, marine_cache=cache)
-        assert sea.count("weather") == 4 and sea.count("waves") == 3 * sea.count("tide")
+        assert sea.count("weather") == 4 and sea.count("waves") == 2 * sea.count("tide") and ("grid" in sea) == ("tide" in sea)
         return [i for i in ids if json.loads((cache / f"{i}.json").read_text(encoding="utf-8"))["fetched"] == now.timestamp()]
 
     def last_hour(spot_id):
@@ -1340,6 +1415,25 @@ def test_merge_ski_splits_snow_and_rain_and_counts_new_snow():
     assert [h.time.hour for h in hours if h.lifts] == [8, 9, 11]
 
 
+def test_the_snow_on_the_ground_does_not_jump_where_one_model_takes_over_from_another(monkeypatch):
+    # Zermatt, 26 December 2026: 105 cm, then 243 when the next model began, with no snow in between
+    monkeypatch.setattr(sw, "PAST_DAYS", 1)
+    start = datetime(2026, 12, 25, tzinfo=UTC)
+    times = [(start + timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M") for h in range(120)]
+    # yesterday 80; the measurement of six in the morning makes it 95; the next model comes in over four hours on the fourth
+    # day and then loses 6 cm; it snows 10 cm in the last ten hours
+    model = [80] * 30 + [95] * 50 + [130, 165, 200, 235] + [235 - k for k in range(1, 7)] + [229] * 20 + [229 + k for k in range(1, 11)]
+    n = len(times)
+    snow = [0.0] * 110 + [1.0] * 10
+    weather = {"hourly": {"time": times, "temperature_2m": [-8] * n, "precipitation": snow, "wind_speed_10m": [5] * n,
+                          "snow_depth": [cm / 100 for cm in model]}}
+    assert n == len(model)
+    depth = [h.depth_cm for h in sw.merge_ski(weather, RESORTS["zermatt"])]
+    assert depth[29] == 80 and depth[30] == 95                   # what was measured counts
+    assert depth[80:84] == [95] * 4 and depth[95] == 89           # another model's level does not, its thaw does
+    assert depth[-1] == 99                                        # and so does what falls
+
+
 def test_resorts_file_is_valid():
     ids = list(RESORTS)
     assert len(CFG["resorts"]) == len(ids) > 30
@@ -1584,6 +1678,24 @@ def test_today_file_starts_from_nothing_on_either_side(tmp_path):
     assert [p["id"] for p in read_today(tmp_path)["places"]] == ["scheveningen"]
 
 
+def test_today_names_the_best_window_that_is_not_over():
+    # Killer Point, 25 December 2026: at four in the afternoon the widget still said 08:00 to 13:00
+    now = datetime(2026, 12, 9, 6, tzinfo=UTC)
+    hours = fake_ski_factory(datetime(2026, 12, 9, tzinfo=UTC))(RESORTS["st-anton"], 2)
+    for h in hours:
+        h.lifts, h.score = 7 <= h.time.hour < 15, 7.0 if h.time.hour < 9 else 8.0 if 11 <= h.time.hour < 13 else 4.0
+    morning, noon = (window(RESORTS["st-anton"], datetime(2026, 12, 9, start, tzinfo=UTC)) for start in (7, 11))
+    morning.end, morning.best, noon.end, noon.best = "2026-12-09T09:00:00+00:00", 7.0, "2026-12-09T13:00:00+00:00", 8.0
+    at = lambda hour: int(datetime(2026, 12, 9, hour, tzinfo=UTC).timestamp())
+    day = lambda hour, *wins: sw.today_days(RESORTS["st-anton"], hours, list(wins), now.replace(hour=hour))[0]
+    assert day(6, morning, noon)["win"] == [at(11), at(13), 8.0]            # the better one, not the first
+    assert day(8, morning)["win"] == [at(7), at(9), 7.0]                    # one that has begun
+    assert "win" not in day(9, morning) and day(9, morning)["at"] == at(11)
+    after = day(13, morning, noon)
+    assert "win" not in after and (after["best"], after["at"]) == (4.0, at(13))
+    assert day(15, morning, noon)["win"][2] == 8.0                          # nothing is left of the day: what it was
+
+
 def test_today_days_are_the_places_own_days():
     # 22:00 UTC on the 9th is one in the morning of the 10th on Uludağ and 23:00 on the 9th in St. Anton
     now = datetime(2026, 12, 9, 22, tzinfo=UTC)
@@ -1595,8 +1707,9 @@ def test_today_days_are_the_places_own_days():
     west = sw.today_days(RESORTS["st-anton"], hours, [], now)
     assert [d["d"] for d in east[:2]] == ["2026-12-10", "2026-12-11"] and [d["d"] for d in west[:2]] == ["2026-12-09", "2026-12-10"]
     at = lambda day, hour: int(datetime(2026, 12, day, hour, tzinfo=UTC).timestamp())
-    # the hour at 21:00 UTC belongs to the next day in Türkiye and to the same day in Austria
-    assert (east[0]["best"], east[0]["at"]) == (6.0, at(9, 21)) and (east[1]["best"], east[1]["at"]) == (6.0, at(10, 21))
+    # the hour at 21:00 UTC belongs to the next day in Türkiye, where it is over and the morning is still to come, and to
+    # the same day in Austria, where nothing is left of today and its best hour stays
+    assert (east[0]["best"], east[0]["at"]) == (3.0, at(10, 5)) and (east[1]["best"], east[1]["at"]) == (6.0, at(10, 21))
     assert (west[0]["best"], west[0]["at"]) == (6.0, at(9, 21)) and (west[1]["best"], west[1]["at"]) == (6.0, at(10, 21))
     # a window belongs to the day it starts on there
     late = window(RESORTS["uludag"], datetime(2026, 12, 10, 21, tzinfo=UTC))

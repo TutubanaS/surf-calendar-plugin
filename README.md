@@ -21,7 +21,7 @@ Surf in the Netherlands, Portugal, Spain, Morocco and Türkiye. Snow in the Alps
 
 ## How good is it?
 
-Measured against Dutch buoys and weather stations from October to December 2026: of the hours it called 5 or better at Wijk aan Zee and Scheveningen, 71 % were. The Atlantic spots and the ski scores have not been measured like that yet. If a score was off on a day you were there, [tell us](https://github.com/TutubanaS/surf-calendar-plugin/issues/new/choose). That is how it gets better.
+Measured against Dutch buoys and weather stations from October to December 2026: of the hours it called 5 or better at Wijk aan Zee and Scheveningen, 69 % were. The Atlantic spots and the ski scores have not been measured like that yet. If a score was off on a day you were there, [tell us](https://github.com/TutubanaS/surf-calendar-plugin/issues/new/choose). That is how it gets better.
 
 ## What is in here
 

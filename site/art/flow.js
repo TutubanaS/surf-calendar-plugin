@@ -34,14 +34,22 @@ export function flow(canvas, kept) {
   };
 }
 
-// The one swell the words are about: a band of paper laid along its way as far as it has come, with its own water running in
-// it, and a surfer on its front. `to`: how far, 0 to 1 of the way; `rider`: a drawing to put there. Says where the front is.
-export function band(g, way, {at, to, time, wide, alpha, rider, tip, k}) {
+// The one swell the words are about: a band of paper laid along its way as far as it has come, rolling a little, with its own
+// water running in it, and a surfer on its front with foam behind the board. `to`: how far, 0 to 1 of the way; `rider`: a
+// drawing to put there, [canvas, its cell, how tall]; `lively`: how much foam. Says where the front is.
+const chance = n => { const v = Math.sin(n * 91.7 + 2.3) * 24634.6345; return v - Math.floor(v); };
+// flecks of paper: every shadow first, then every fleck, each in one go
+export function flecks(g, list, alpha, shade = 'rgba(6,24,32,.26)') {
+  for (const [color, down] of [[shade, 1], ['#FBFCFA', 0]]) { const p = new Path2D(); for (const [x, y, r] of list) if (r > .3) { p.moveTo(x + r, y + down * r * .45); p.arc(x, y + down * r * .45, r, 0, 7); } g.globalAlpha = alpha; g.fillStyle = color; g.fill(p); }
+  g.globalAlpha = 1;
+}
+export function band(g, way, {at, to, time, wide, alpha, rider, tip, k, lively = 0}) {
   const last = way.length / 3 - 1, point = f => { f = Math.max(0, Math.min(last - .001, f)); const i = f | 0, u = f - i, o = 3 * i; return [way[o] + (way[o + 3] - way[o]) * u, way[o + 1] + (way[o + 4] - way[o + 1]) * u]; }, end = to * last;
+  const roll = f => lively * .2 * Math.sin(f * .17 - time * 2.4) * Math.min(1, Math.max(0, (end - f) / 26));       // how far the band lies beside its way there, in widths
   const strip = (from, till, w0, w1, color, up = 0) => {
-    const n = Math.max(6, Math.ceil((till - from) / 3)), L = [], R = []; let pts = []; for (let i = 0; i <= n; i++) { const q = point(from + (till - from) * i / n), s = at(q[0], q[1]); if (s[2] > .2) pts.push([...s, i / n]); } if (pts.length < 3) return;
-    pts.forEach((q, i) => { const b = pts[Math.min(pts.length - 1, i + 1)], c = pts[Math.max(0, i - 1)], l = Math.hypot(b[0] - c[0], b[1] - c[1]) || 1, t = (w0 + (w1 - w0) * q[4]) * q[3] / 2; L.push([q[0] - (b[1] - c[1]) / l * t, q[1] + (b[0] - c[0]) / l * t + up]); R.unshift([q[0] + (b[1] - c[1]) / l * t, q[1] - (b[0] - c[0]) / l * t + up]); });
-    const e = pts.at(-1), d = pts.at(-2), a = Math.atan2(e[1] - d[1], e[0] - d[0]), t = w1 * e[3] / 2, p = new Path2D(); L.forEach((q, i) => i ? p.lineTo(...q) : p.moveTo(...q)); p.arc(e[0], e[1] + up, t, a + Math.PI / 2, a - Math.PI / 2, true); R.forEach(q => p.lineTo(...q)); p.closePath(); g.fillStyle = color; g.fill(p);
+    const n = Math.max(6, Math.ceil((till - from) / 3)), L = [], R = []; let pts = []; for (let i = 0; i <= n; i++) { const f = from + (till - from) * i / n, q = point(f), s = at(q[0], q[1]); if (s[2] > .2) pts.push([...s, i / n, f]); } if (pts.length < 3) return;
+    pts.forEach((q, i) => { const b = pts[Math.min(pts.length - 1, i + 1)], c = pts[Math.max(0, i - 1)], l = Math.hypot(b[0] - c[0], b[1] - c[1]) || 1, t = (w0 + (w1 - w0) * q[4]) * q[3] / 2, nx = -(b[1] - c[1]) / l, ny = (b[0] - c[0]) / l, m = lively ? roll(q[5]) * wide * q[3] : 0; L.push([q[0] + nx * (m + t), q[1] + ny * (m + t) + up]); R.unshift([q[0] + nx * (m - t), q[1] + ny * (m - t) + up]); });
+    const e = pts.at(-1), d = pts.at(-2), a = Math.atan2(e[1] - d[1], e[0] - d[0]), t = w1 * e[3] / 2, m = (lively ? roll(e[5]) : 0) * wide * e[3], p = new Path2D(); L.forEach((q, i) => i ? p.lineTo(...q) : p.moveTo(...q)); p.arc(e[0] - Math.sin(a) * m, e[1] + Math.cos(a) * m + up, t, a + Math.PI / 2, a - Math.PI / 2, true); R.forEach(q => p.lineTo(...q)); p.closePath(); g.fillStyle = color; g.fill(p);
   };
   if (alpha <= 0 || to <= .02) return null; g.setTransform(k, 0, 0, k, 0, 0); g.globalAlpha = alpha;
   strip(0, end, wide * .5, wide * 1.45, 'rgba(6,24,32,.3)', 6); strip(0, end, wide * .5, wide * 1.4, '#FBFCFA'); strip(0, end - .4, wide * .25, wide, '#FF7A2B');
@@ -50,6 +58,17 @@ export function band(g, way, {at, to, time, wide, alpha, rider, tip, k}) {
   if (tip && s[2] > .2) {      // the wind has no surfer: its front is an arrow's
     const b = point(end - 5), q = at(b[0], b[1]), a = Math.atan2(s[1] - q[1], s[0] - q[0]), t = wide * s[3]; for (const [grow, color, down] of [[1.36, 'rgba(6,24,32,.3)', 6], [1.36, '#FBFCFA', 0], [1, '#FF7A2B', 0]]) { const p = new Path2D(); [[2.5 + (grow - 1) * 1.6, 0], [-.35 - (grow - 1), -1.35 * grow], [-.35 - (grow - 1), 1.35 * grow]].forEach(([u, v], i) => { const x = s[0] + (u * Math.cos(a) - v * Math.sin(a)) * t, y = s[1] + (u * Math.sin(a) + v * Math.cos(a)) * t + down; i ? p.lineTo(x, y) : p.moveTo(x, y); }); p.closePath(); g.fillStyle = color; g.fill(p); }
   }
-  if (rider && s[2] > .2) { const [img, cell, size] = rider, h = size * s[3]; g.translate(s[0], s[1]); g.rotate(Math.sin(time * 1.7) * .06); g.drawImage(img, 0, 0, cell, cell, -h * .5, -h * .87 + Math.sin(time * 2.1) * h * .012, h, h); }
+  if (rider && s[2] > .2) {
+    const [img, cell, size] = rider, h = size * s[3], bob = Math.sin(time * 2.1) * h * .014, tail = [s[0] - h * .36, s[1] - h * .03 + bob];
+    if (lively) {
+      const b = point(end - 9), q = at(b[0], b[1]), a = Math.atan2(s[1] - q[1], s[0] - q[0]), foam = [], N = 22;
+      // the wake: it opens behind the board on both sides, and shrinks as it is left behind
+      for (let i = 0; i < N; i++) { const age = (time * .62 + i / N) % 1, side = i % 2 ? 1 : -1, off = side * (.1 + .3 * age + .06 * chance(i)) * h * .5, back = age * h * (.85 + .3 * chance(i + 40)), r = h * (.03 + .018 * chance(i + 9)) * Math.min(1, age * 9) * (1 - age) ** .7; foam.push([tail[0] + h * .1 - Math.cos(a) * back - Math.sin(a) * off, tail[1] - Math.sin(a) * back + Math.cos(a) * off * .55, r]); }
+      // and the spray off the tail
+      for (let i = 0; i < 12; i++) { const t = time * 1.05 + chance(i + 70), n = Math.floor(t), u = t - n, c1 = chance(i * 7 + n), c2 = chance(i * 13 + n * 3); foam.push([tail[0] + h * .06 - (.14 + .34 * c1) * h * u, tail[1] - ((.3 + .42 * c2) * u - .62 * u * u) * h, h * .021 * (.5 + c1 * .7) * Math.min(1, u * 8) * (1 - u) ** .6 * lively]); }
+      flecks(g, foam, alpha);
+    }
+    g.globalAlpha = alpha; g.save(); g.translate(s[0], s[1]); g.rotate(Math.sin(time * 1.7) * (lively ? .045 : .06)); g.drawImage(img, 0, 0, cell, cell, -h * .5, -h * .87 + bob, h, h); g.restore();
+  }
   g.globalAlpha = 1; return f;
 }

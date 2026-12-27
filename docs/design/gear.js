@@ -29,6 +29,12 @@
      skis       {skis: width 0..1}          snowboard  {snowboard: 'twin' | 'directional' | 'powder'}
      an icon    {icon: 'suit' | 'shorts' | 'wax' | 'leash' | 'sun' | 'ear' | 'smile' | 'none' | 'goggles' | 'jacket'}
 
+   What a pick says about the day: "day" is a list of [when, sentence], and the first whose numbers hold is told, before the
+   item's own text. when: {onshore: [14, null]} means 14 or more, {size: [null, 0.3]} under 0.3; {} always holds. {wind} in a
+   sentence stands for that number (one to a sentence: the app translates it by its pattern). "Leave the board at home"
+   tells the first two that hold: a reader who is told to stay ashore wants to know why. A group can have a "day" of its own
+   for whatever is picked in it.
+
    These are rules of thumb for an average surfer or skier who has done it for a few years. They were reasoned
    out, not measured: change them where your own days say otherwise. */
 window.GEAR = {
@@ -80,38 +86,78 @@ window.GEAR = {
       // "push" decides how much board you need to get going (little push: width, foam, length), "size" how much
       // board you can still handle out there, and the wind whether there is a face left to ride.
       {label: 'Board', show: ['size', 'period', 'push', 'onshore', 'cross', 'offshore'], items: [
-        {name: 'Gun', text: 'Long, narrow and heavy, for the few who know what they are doing out there. Everyone else: binoculars.', art: {board: [1, 0.3, 'pin']},
+        {name: 'Gun', text: 'Long, narrow and heavy, for the few who know what they are doing out there. Everyone else: binoculars.',
+          day: [
+            [{}, 'Well overhead with long lines: the day it was made for.']], art: {board: [1, 0.3, 'pin']},
           fit: {size: [2.8, 3.6, null, null], period: [8, 11, null, null], onshore: [null, null, 12, 26]},
           why: {size: ['Far too much board: nothing out there needs it.', null], period: ['Big, but short and stormy: a gun wants long, clean lines.', null], onshore: [null, 'Too torn up by the wind for a board this stiff.']}},
-        {name: 'Step-up', text: 'A little longer and narrower than your everyday board: it gets in early and holds in steep faces.', art: {board: [0.82, 0.36, 'pin']},
+        {name: 'Step-up', text: 'A little longer and narrower than your everyday board: it gets in early and holds in steep faces.',
+          day: [
+            [{}, 'Overhead with {period} s between the waves: the extra length gets you in early.']], art: {board: [0.82, 0.36, 'pin']},
           fit: {size: [1.8, 2.4, 3.4, 4.4], period: [6, 9.5, null, null], onshore: [null, null, 10, 24]},
           why: {size: ['Too long and stiff for waves this size.', 'Not enough board once it is this big.'], period: ['Size without power: extra length buys nothing in waves this close together.', null], onshore: [null, 'The wind has broken the faces up: nothing to draw a line on.']}},
-        {name: 'Shortboard', text: 'Your everyday board. It wants some size, some push and a face to turn on.', art: {board: [0.66, 0.42, 'squash']},
+        {name: 'Shortboard', text: 'Your everyday board. It wants some size, some push and a face to turn on.',
+          day: [
+            [{size: [1.9, null]}, 'Overhead with real push: your everyday board has all it needs.'],
+            [{onshore: [null, 8], cross: [null, 12]}, 'Enough push and clean faces: room to turn.'],
+            [{}, 'Enough push to keep it going, though the wind puts bumps in the faces.']], art: {board: [0.66, 0.42, 'squash']},
           fit: {push: [0.8, 1.3, null, null], size: [null, null, 2.3, 3.0], onshore: [null, null, 6, 22], cross: [null, null, 10, 22], offshore: [null, null, 22, 38]},
           why: {push: ['Not enough push to get it going: you would sink and watch.', null], size: [null, 'Too little board for this size.'],
             onshore: [null, 'Wind from the sea has crumbled the faces: a shortboard needs a wall to work with.'], cross: [null, 'Wind along the beach is tearing the faces up.'], offshore: [null, 'The wind from the land is strong enough to blow you back off the wave.']}},
-        {name: 'Fish', text: 'Short, wide and flat, with two fins: fast through soft sections, at its best in small clean waves.', art: {board: [0.56, 0.6, 'swallow']},
+        {name: 'Fish', text: 'Short, wide and flat, with two fins: fast through soft sections, at its best in small clean waves.',
+          day: [
+            [{onshore: [null, 8], cross: [null, 12]}, 'Small, clean waves: just enough push for its speed.'],
+            [{}, 'Soft waves with some bumps: its width carries you over them.']], art: {board: [0.56, 0.6, 'swallow']},
           fit: {push: [0.5, 0.7, 1.4, 2.1], onshore: [null, null, 6, 16], cross: [null, null, 10, 22], offshore: [null, null, 18, 32]},
           why: {push: ['Too little push, even for a fish: go longer.', 'These waves have real push: a fish gets skittish, a board with more rail holds.'], onshore: [null, 'Two fins slide around in this much chop.'],
             cross: [null, 'Too bumpy: two fins slide around in chop.'], offshore: [null, 'A gale from the land gets under a wide, flat board.']}},
-        {name: 'Groveller', text: 'A short board made for poor waves: wide, thick and flat, so it keeps moving through the mush.', art: {board: [0.56, 0.66, 'squash']},
+        {name: 'Groveller', text: 'A short board made for poor waves: wide, thick and flat, so it keeps moving through the mush.',
+          day: [
+            [{onshore: [8, null]}, '{onshore} kn from the sea makes the waves crumble: its width keeps you moving.'],
+            [{cross: [12, null]}, 'The wind along the beach makes it bumpy: its width keeps you moving.'],
+            [{}, 'Short, weak waves: its width keeps you moving where a shortboard stops.']], art: {board: [0.56, 0.66, 'squash']},
           fit: {push: [0.5, 0.7, 1.2, 2.0], size: [null, null, 1.5, 2.2], onshore: [null, null, 15, 28], wind: [null, null, 20, 32]},
           why: {push: ['Barely any push: nothing to drive even this. Go longer.', 'These waves have real push: its flat, wide shape turns from help into handicap.'], size: [null, 'Too short and wide to hold in waves this big.'],
             onshore: [null, 'Too blown out, even for the board built for blown-out days.'], wind: [null, 'Too much wind to hold any board still.']}},
-        {name: 'Longboard', text: 'Nine feet of glide: small waves are what it is for.', art: {board: [1, 0.56, 'round']},
+        {name: 'Longboard', text: 'Nine feet of glide: small waves are what it is for.',
+          day: [
+            [{size: [null, 0.6]}, 'Small waves: length is what gets you going.'],
+            [{push: [null, 0.8]}, 'Little push in these waves: the length does the work.'],
+            [{}, 'Clean and not too big: a day for long, easy rides.']], art: {board: [1, 0.56, 'round']},
           fit: {push: [0.12, 0.3, null, null], size: [null, null, 1.0, 1.7], onshore: [null, null, 10, 22], wind: [null, null, 12, 24]},
           why: {push: ['Nothing to ride, even on a log.', null], size: [null, 'A lot of board to steer, and to get under, at this size.'], onshore: [null, 'Chop slaps a long nose around: more work than glide.'], wind: [null, 'Too windy: nine feet of board is nine feet of sail.']}},
-        {name: 'Mid-length', text: 'Seven to eight feet of easy paddling: it catches the soft ones and forgives the messy ones.', art: {board: [0.8, 0.56, 'round']},
+        {name: 'Mid-length', text: 'Seven to eight feet of easy paddling: it catches the soft ones and forgives the messy ones.',
+          day: [
+            [{onshore: [8, null]}, '{onshore} kn from the sea makes it messy: the extra length gets you in early.'],
+            [{cross: [12, null]}, 'The wind along the beach makes it messy: the extra length gets you in early.'],
+            [{push: [null, 0.8]}, 'Little push in these waves: the extra length makes up for it.'],
+            [{}, 'An easy day: it catches plenty and asks little.']], art: {board: [0.8, 0.56, 'round']},
           fit: {push: [0.3, 0.45, null, null], size: [null, null, 1.2, 2.0], onshore: [null, null, 14, 28], wind: [null, null, 16, 30]},
           why: {push: ['Even this will struggle: go longer.', null], size: [null, 'A lot of foam to control, and to get under, at this size.'], onshore: [null, 'Too blown out to enjoy on anything.'], wind: [null, 'This much wind grabs a big board and does not let go.']}},
-        {name: 'SUP, or a swim', text: 'Flat and calm. Paddle for the view.', art: {board: [1, 0.72, 'round']},
+        {name: 'SUP, or a swim', text: 'Flat and calm. Paddle for the view.',
+          day: [
+            [{}, 'No waves and little wind: flat water to paddle on.']], art: {board: [1, 0.72, 'round']},
           fit: {size: [null, null, 0.25, 0.5], wind: [null, null, 8, 18]},
           why: {size: [null, 'There are waves to surf today: leave the paddle at home.'], wind: [null, 'Too windy to paddle around on flat water.']}},
-        {name: 'Leave the board at home', level: 0.3, text: 'Nothing in the quiver suits today. Coffee, and a look at the days ahead.', art: {icon: 'none'}}
+        {name: 'Leave the board at home', level: 0.3, text: 'Nothing in the quiver suits today. Coffee, and a look at the days ahead.',
+          day: [
+            [{size: [null, 0.3]}, 'There are no waves to ride: ankle high at most.'],
+            [{size: [null, 0.3], wind: [8, null]}, 'And {wind} kn of wind is too much to paddle around on flat water.'],
+            [{onshore: [12, null]}, 'The wind blows {onshore} kn from the sea and breaks the waves up before you can ride them.'],
+            [{offshore: [22, null]}, 'The wind from the land is {offshore} kn: it holds you at the top of the wave, and you paddle against it all the way back.'],
+            [{cross: [14, null]}, 'The wind blows {cross} kn along the beach: bumps everywhere, and you drift the whole time.'],
+            [{size: [1.9, null]}, 'The waves are overhead, so getting out through the white water is hard work.'],
+            [{size: [1.4, null], period: [null, 7.5]}, 'With {period} s between the waves there is hardly a quiet moment to paddle out.'],
+            [{push: [null, 0.5]}, 'The waves have too little push to carry you.'],
+            [{size: [1.4, null]}, 'The waves are too big for your easy boards and too rough for the fast ones.']], art: {icon: 'none'}}
       ]},
       // The felt temperature (see derive above) against the usual ranges of each thickness.
       {label: 'Wetsuit', needs: ['felt'], show: ['water', 'air', 'wind', 'felt'],
         fallback: {name: 'Check the water first', text: 'We have no water temperature for this day.', art: {icon: 'suit'}},
+        day: [
+          [{water: [null, null], wind: [16, null], air: [null, 14]}, 'The water is {water} °C, and the wind makes it feel colder.'],
+          [{water: [null, null], sun: [1, null]}, 'The water is {water} °C, with the sun on your back.'],
+          [{water: [null, null]}, 'The water is {water} °C.']],
         items: [
         {name: 'Boardshorts', say: 'boardshorts', text: 'Warm water. A rash vest saves your chest and your shoulders.', art: {icon: 'shorts'},
           fit: {felt: [21.5, 24, null, null]}, why: {felt: ['Too cold for bare skin: you would last ten minutes.', null]}},
@@ -156,32 +202,53 @@ window.GEAR = {
     groups: [
       // New snow asks for width, firm snow for edges, slush for something in between.
       {label: 'Skis', show: ['fresh', 'depth', 'temp', 'gust', 'rain'], items: [
-        {name: 'Powder skis', text: '105 mm or wider underfoot, so you float instead of dig.', art: {skis: 1},
+        {name: 'Powder skis', text: '105 mm or wider underfoot, so you float instead of dig.',
+          day: [
+            [{}, '{fresh} cm of new snow: enough to float on.']], art: {skis: 1},
           fit: {fresh: [10, 25, null, null], rain: [null, null, 0.5, 8], gust: [null, null, 45, 120]},
           why: {fresh: ['Too wide for today: hard work on firm snow, with nothing to float on.', null], rain: [null, 'Rain has turned the new snow heavy: width will not save it.'], gust: [null, 'The wind has packed and scoured the new snow: less to float in than the numbers say.']}},
-        {name: 'All-mountain skis', text: '90 to 100 mm: fun in new snow and in slush, still fine on the groomed runs.', art: {skis: 0.7},
+        {name: 'All-mountain skis', text: '90 to 100 mm: fun in new snow and in slush, still fine on the groomed runs.',
+          day: [
+            [{fresh: [3, null]}, '{fresh} cm of new snow with firm runs beside it: a pair for both.'],
+            [{temp: [1, null]}, 'Hardly any new snow, and soft runs: the width rides over the slush.'],
+            [{}, 'Hardly any new snow and a mixed day: a pair that does everything.']], art: {skis: 0.7},
           fit: {fresh: [-10, 5, 25, 120]},
           why: {fresh: ['No new snow: you carry width you will not use.', 'You will wish for wider skis in this much new snow.']}},
-        {name: 'Piste carvers', text: 'Narrow skis and sharp edges, for firm groomed runs.', art: {skis: 0.3},
+        {name: 'Piste carvers', text: 'Narrow skis and sharp edges, for firm groomed runs.',
+          day: [
+            [{}, 'Hardly any new snow and firm runs: a day for edges.']], art: {skis: 0.3},
           fit: {fresh: [null, null, 3, 15], temp: [null, null, 0, 7], depth: [10, 30, null, null]},
           why: {fresh: [null, 'Narrow skis sink and fight in this much new snow.'], temp: [null, 'Slush grabs a narrow ski: something wider rides over it.'], depth: ['Thin cover: do not risk the good edges.', null]}},
-        {name: 'Rock skis', text: 'Thin cover. Take the pair you do not mind scratching.', art: {skis: 0.4},
+        {name: 'Rock skis', text: 'Thin cover. Take the pair you do not mind scratching.',
+          day: [
+            [{}, 'Only {depth} cm on the ground: stones may show through.']], art: {skis: 0.4},
           fit: {depth: [null, null, 15, 35]}, why: {depth: [null, 'There is enough snow: take your good pair.']}}
       ]},
       {label: 'Snowboard', show: ['fresh', 'depth', 'temp', 'gust', 'rain'], items: [
-        {name: 'Powder board', text: 'Long nose, short tail, bindings set back.', art: {snowboard: 'powder'},
+        {name: 'Powder board', text: 'Long nose, short tail, bindings set back.',
+          day: [
+            [{}, '{fresh} cm of new snow: enough to float on.']], art: {snowboard: 'powder'},
           fit: {fresh: [10, 25, null, null], rain: [null, null, 0.5, 8], gust: [null, null, 45, 120]},
           why: {fresh: ['A powder shape feels vague and slow on firm snow.', null], rain: [null, 'Rain has turned the new snow heavy.'], gust: [null, 'The wind has packed and scoured the new snow.']}},
-        {name: 'Directional all-mountain', text: 'Floats in the fresh, carves on the way back.', art: {snowboard: 'directional'},
+        {name: 'Directional all-mountain', text: 'Floats in the fresh, carves on the way back.',
+          day: [
+            [{fresh: [3, null]}, '{fresh} cm of new snow with firm runs beside it: a board for both.'],
+            [{}, 'Hardly any new snow and a mixed day: a board that does everything.']], art: {snowboard: 'directional'},
           fit: {fresh: [-10, 5, 25, 120]},
           why: {fresh: ['No new snow to speak of: you do not need the float.', 'More float than this would be welcome today.']}},
-        {name: 'Stiff carver', text: 'Firm snow: sharp edges and a board that holds a line.', art: {snowboard: 'directional'},
+        {name: 'Stiff carver', text: 'Firm snow: sharp edges and a board that holds a line.',
+          day: [
+            [{}, 'Hardly any new snow and firm runs: a day for edges.']], art: {snowboard: 'directional'},
           fit: {fresh: [null, null, 3, 12], temp: [null, null, 0, 6], depth: [10, 30, null, null]},
           why: {fresh: [null, 'Too much new snow for a board that wants a hard edge.'], temp: [null, 'Too soft: a stiff board ploughs in slush.'], depth: ['Thin cover: do not risk the good base.', null]}},
-        {name: 'Soft twin', text: 'Slush is playtime: butters, side hits, easy landings.', art: {snowboard: 'twin'},
+        {name: 'Soft twin', text: 'Slush is playtime: butters, side hits, easy landings.',
+          day: [
+            [{}, 'Soft snow: easy landings and slow, playful turns.']], art: {snowboard: 'twin'},
           fit: {temp: [-3, 3, null, null], fresh: [null, null, 5, 20]},
           why: {temp: ['Too cold and firm: a soft board chatters on hard snow.', null], fresh: [null, 'It sinks at the nose in this much new snow.']}},
-        {name: 'Rock board', text: 'Thin cover: the one with the scratches already in it.', art: {snowboard: 'twin'},
+        {name: 'Rock board', text: 'Thin cover: the one with the scratches already in it.',
+          day: [
+            [{}, 'Only {depth} cm on the ground: stones may show through.']], art: {snowboard: 'twin'},
           fit: {depth: [null, null, 15, 35]}, why: {depth: [null, 'There is enough snow for your good board.']}}
       ]},
       // "light" is the share of clear sky, cut down to a fifth in fog or steady snowfall.
@@ -194,7 +261,9 @@ window.GEAR = {
           fit: {bright: [null, null, 25, 50]}, why: {bright: [null, 'Too bright for it: you will squint all day.']}}
       ]},
       // The coldest it feels during lift hours, wind included.
-      {label: 'Layers', show: ['feels', 'temp', 'rain'], items: [
+      {label: 'Layers', show: ['feels', 'temp', 'rain'], day: [
+          [{feels: [null, null]}, 'It feels like {feels} °C on the lifts.']],
+        items: [
         {name: 'Your most waterproof shell', text: 'Rain. Spare gloves in the pack.', art: {icon: 'jacket'},
           fit: {rain: [0.5, 2, null, null]}, why: {rain: ['It is dry: anything that breathes beats it.', null]}},
         {name: 'Everything you own', text: 'Thick mid-layer, face mask, mittens. Warm up every few runs.', art: {icon: 'jacket'},

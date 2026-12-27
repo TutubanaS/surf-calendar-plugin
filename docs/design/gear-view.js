@@ -34,6 +34,17 @@ window.GEARVIEW = (() => {
     return groups(sport).filter(g => tops[g.label] && !(g.optional && tops[g.label].score < 0.5) && !(g.unless && tops[g.unless] && tops[g.unless].level))
       .map(g => ({label: g.label, item: tops[g.label].item, score: tops[g.label].score, row: tops[g.label], facts}));
   };
+  // what the day has to do with it: the sentences of a "day" list whose numbers hold, the first `most` of them
+  const holds = (when, facts) => Object.keys(when).every(k => facts[k] != null && (when[k][0] == null || facts[k] >= when[k][0]) && (when[k][1] == null || facts[k] < when[k][1]));
+  const ofDay = (list, facts, most = 1) => (list || []).filter(([when]) => holds(when, facts)).slice(0, most)
+    .map(([, say]) => say.replace(/\{(\w+)\}/g, (_, k) => String(Math.round(facts[k])).replace('-', '−'))).join(' ');
+  // a pick in words: why it is this one today, and what it is (`brief`: on a tile, where the first is enough). Told to leave
+  // the board at home, a reader gets the reasons and nothing else.
+  function told(g, item, facts, brief) {
+    const today = ofDay(item.day, facts, item.level != null ? 2 : 1), all = ofDay(g && g.day, facts);
+    if (item.level != null || brief && today) return today || item.text;
+    return [all, today, item.text].filter(Boolean).join(' ');
+  }
   // a pick that only half fits: the best there is, and the day's tile should say so
   const shaky = r => !r.level && r.score != null && r.score < 0.5;
   // a number in words, for the facts that have a scale of them ("chest high")
@@ -71,7 +82,7 @@ window.GEARVIEW = (() => {
     if (!g) return null;
     const list = rank(g, facts).filter((r, n) => !r.level || n === 0), top = list.length ? list[0].score : 0, home = !!(list[0] && list[0].level);
     return {label, facts: factsLine(g, facts), rows: list.map((r, n) => {
-      const text = n === 0 && !shaky(r) ? r.item.text + (r.costs.length && r.score < 0.8 ? ' ' + whyNot(r, facts) : '') : r.score >= 0.8 && !r.costs.length ? r.item.text : whyNot(r, facts);
+      const text = n === 0 && !shaky(r) ? told(g, r.item, facts) + (r.level ? '' : r.costs.length && r.score < 0.8 ? ' ' + whyNot(r, facts) : '') : r.score >= 0.8 && !r.costs.length ? r.item.text : whyNot(r, facts);
       return {grade: n > 0 && home ? 'Not today' : grade(r, n, top), name: r.item.name, text, art: r.item.art, score: r.score, on: n === 0, off: n > 0 && (home || r.score < 0.2)};
     })};
   }
@@ -131,8 +142,8 @@ window.GEARVIEW = (() => {
   const tile = (label, item) => `<div class="gear-t"><span class="gear-a">${art(item.art)}</span><div class="gear-x"><small>${esc(label)}</small><b>${esc(item.name)}</b><p>${esc(item.text)}</p></div></div>`;
   // the tiles on the card, as data: the best of every group, said to be "at a stretch" when it only half fits
   const tiles = (sport, raw) => pick(sport, raw).map(p => shaky(p.row) ? {group: p.label, label: p.label + ', at a stretch', name: p.item.name, text: whyNot(p.row, p.facts), art: p.item.art}
-    : {group: p.label, label: p.label, name: p.item.name, text: p.item.text, art: p.item.art});
+    : {group: p.label, label: p.label, name: p.item.name, text: p.score == null ? p.item.text : told(groups(sport).find(g => g.label === p.label), p.item, p.facts, true), art: p.item.art, stay: !!p.row.level});
   // (`own`, {group: what the reader calls theirs}: a pick that one of their own covers is named as theirs)
-  const html = (sport, facts, own = {}) => tiles(sport, facts).map(t => (own[t.group] ? tile(t.group, {...t, name: own[t.group]}) : tile(t.label, t)).replace('<div class="gear-t">', `<button type="button" class="gear-t" data-geargroup="${esc(t.group)}">`).replace(/<\/div>$/, '</button>')).join('');
+  const html = (sport, facts, own = {}) => tiles(sport, facts).map(t => (own[t.group] ? tile(t.group, {...t, name: own[t.group]}) : tile(t.label, t)).replace('<div class="gear-t">', `<button type="button" class="gear-t${t.stay ? ' stay' : ''}" data-geargroup="${esc(t.group)}">`).replace(/<\/div>$/, '</button>')).join('');
   return {pick, tiles, options, art, tile, html, prep, rank, rate, member, groups, fitText, factsLine, whyNot, optionsHTML, windParts, words};
 })();

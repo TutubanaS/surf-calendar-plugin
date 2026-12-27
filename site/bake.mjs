@@ -6,6 +6,7 @@
 // of Open Data on AWS (SRTM and others). Needs the network.
 import {readFileSync, writeFileSync} from 'node:fs';
 import {gzipSync, inflateSync} from 'node:zlib';
+import {tidy} from './pack.mjs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..'), html = readFileSync(join(root, 'docs/index.html'), 'utf8');
@@ -128,10 +129,10 @@ const ways = [];
   writeFileSync(join(root, 'site/art/swell.json.gz'), gzipSync(JSON.stringify(rays), {level: 9})); console.log('streaks', rays.length, 'rays', rays.reduce((n, r) => n + r.length / 4, 0), 'points');
 }
 const meta = {ways, bay: {w: GW, h: GH, cells: [CW, CH], spot: [150, 80], dir: DIR}, alps: {w: MW, h: MH}, parts: []}, bins = [];
-const put = (name, a, bits, lo, hi) => { const out = bits === 16 ? new Uint16Array(a.length) : new Uint8Array(a.length), top = bits === 16 ? 65535 : 255; a.forEach((v, i) => { out[i] = Math.round(Math.max(0, Math.min(1, (v - lo) / (hi - lo))) * top); }); meta.parts.push({name, bits, lo, hi, n: a.length}); bins.push(Buffer.from(out.buffer)); };
+const put = (name, a, w, bits, lo, hi) => { const out = bits === 16 ? new Uint16Array(a.length) : new Uint8Array(a.length), top = bits === 16 ? 65535 : 255; a.forEach((v, i) => { out[i] = Math.round(Math.max(0, Math.min(1, (v - lo) / (hi - lo))) * top); }); meta.parts.push({name, bits, lo, hi, n: a.length, w}); bins.push(tidy(out, w)); };
 const small = (a, w, h, f) => { const W = w / f, H = h / f, o = new Float32Array(W * H); for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { let s = 0; for (let v = 0; v < f; v++) for (let u = 0; u < f; u++) s += a[(j * f + v) * w + i * f + u]; o[j * W + i] = s / f / f; } return o; };
-put('T', small(T, GW, GH, 3), 16, ...range(T)); put('K', small(K, GW, GH, 3), 8, 0, 1.4); put('D', small(D, GW, GH, 3), 8, 0, 51);
-put('shore', shore, 16, -60, 60); put('land', small(land, GW, GH, 2), 8, 0, range(land)[1]); put('alps', small(alps, MW, MH, 2), 16, ...range(alps));
+put('T', small(T, GW, GH, 3), GW / 3, 16, ...range(T)); put('K', small(K, GW, GH, 3), GW / 3, 8, 0, 1.4); put('D', small(D, GW, GH, 3), GW / 3, 8, 0, 51);
+put('shore', shore, GW, 16, -60, 60); put('land', small(land, GW, GH, 2), GW / 2, 8, 0, range(land)[1]); put('alps', small(alps, MW, MH, 2), MW / 2, 16, ...range(alps));
 const head = Buffer.from(JSON.stringify(meta)), pad = Buffer.alloc((4 - (head.length + 4) % 4) % 4, 32), len = Buffer.alloc(4); len.writeUInt32LE(head.length + pad.length);
 const file = gzipSync(Buffer.concat([len, head, pad, ...bins]), {level: 9});
 writeFileSync(join(root, 'site/art/model.bin.gz'), file);

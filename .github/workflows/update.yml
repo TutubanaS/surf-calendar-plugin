@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["surfwindows.py", "config.json", "spots.json", "coast.json", "resorts.json", ".github/workflows/update.yml"]
+    paths: ["surfwindows.py", "config.json", "spots.json", "coast.json", "cells.json", "resorts.json", ".github/workflows/update.yml"]
 
 permissions:
   contents: write

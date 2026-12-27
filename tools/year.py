@@ -137,10 +137,10 @@ def ask_blend(point: dict) -> dict:
             **{k: v for k, v in params.items() if k not in ("forecast_days", "past_days")},
             "start_date": str(RECENT[0]), "end_date": str(RECENT[1])}, waits)
         try:
-            return sw.fetch_marine({"marine": point}, 1)["hourly"]
+            return sw.fetch_marine({"marine": point, "cells": point.get("cells")}, 1)
         finally:
             sw.get_json = real
-    return kept("blend", point, RECENT, fetch)
+    return kept("cells", point, RECENT, fetch)
 
 
 def km(a: dict, b: dict) -> float:
@@ -163,6 +163,8 @@ def shared(spots: list[dict], what: str) -> dict[str, dict]:
     out = {}
     for spot in spots:
         here = spot["beach" if what == "wind" else "marine"]
+        if what == "blend":
+            here = {**here, "cells": spot.get("cells")}           # the grid points the bot reads the coarse models at
         close = [p for p in points if km(p, here) <= NEAR[what] and same(p, here)]
         if not close:
             points.append(here)
@@ -205,11 +207,12 @@ def against_the_blend(blend: dict, alone: dict, model: str, spot: dict) -> tuple
     """How much bigger the bot's five models together make the surf at this beach than the one model that has the three
     years, over the same recent month; and the same for the height at sea. `blend` is that month where the bot looks for this
     spot, `alone` where the three years were asked for."""
-    alone = {key: col for key, col in alone.items() if key == "time" or key.endswith("_" + model)}
-    n = len(blend["time"])
-    calm = {"hourly": {"time": blend["time"], "wind_speed_10m": [0] * n, "wind_direction_10m": [0] * n, "wind_gusts_10m": [0] * n},
+    alone = {key: col for key, col in alone["hourly"].items() if key == "time" or key.endswith("_" + model)}
+    times = blend["hourly"]["time"]
+    n = len(times)
+    calm = {"hourly": {"time": times, "wind_speed_10m": [0] * n, "wind_direction_10m": [0] * n, "wind_gusts_10m": [0] * n},
             "daily": {"sunrise": [], "sunset": []}}
-    five, one = ({h.time: h for h in sw.merge({"hourly": block}, calm, None, spot)} for block in (blend, alone))
+    five, one = ({h.time: h for h in sw.merge(sea, calm, None, spot)} for sea in (blend, {"hourly": alone}))
     both = five.keys() & one.keys()
     ratios = []
     for what in ("surf_h", "wave_h"):

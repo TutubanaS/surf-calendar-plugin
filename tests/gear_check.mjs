@@ -112,6 +112,21 @@ for (const size of [0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.3, 1.6, 2.0, 2.5, 3.2, 4.5]) f
   check(!(size >= 0.6 && size <= 2 && period >= 7 && wind <= 6 && got === NONE), `board, ${what}: clean surfable waves and no board`);
 }
 
+// told to stay ashore, a reader is told why, in numbers of the day (the 28th of December 2026 at Scheveningen came without)
+{
+  const day = surfDay({size: 2.06, period: 7, wind: 22, angle: 13, water: 8.2, air: 10}), tile = GEARVIEW.tiles('surf', day)[0];
+  check(tile.name === NONE && tile.stay && /21 kn from the sea/.test(tile.text) && /overhead/.test(tile.text), `stay ashore: the reasons of a stormy Dutch day are missing: ${tile.text}`);
+  for (let size = 0; size <= 5; size += 0.25) for (const period of [3, 5, 7, 9, 12, 16]) for (let wind = 0; wind <= 45; wind += 5) for (let angle = 0; angle <= 180; angle += 15) {
+    const f = surfDay({size, period, wind, angle, water: 9, air: 8}), what = `${size} m, ${period} s, ${wind} kn at ${angle}°`, said = GEARVIEW.tiles('surf', f);
+    check(!/[{}]|NaN|undefined/.test(said.map(t => t.text).join(' ')), `words, ${what}: a number is missing in ${said.map(t => t.text).join(' ')}`);
+    if (said[0].stay) check(!/^(And|Nothing in)/.test(said[0].text), `stay ashore, ${what}: no reason is given: ${said[0].text}`);
+  }
+}
+for (const sport of ['surf', 'ski']) for (const g of GEAR[sport].groups) for (const list of [g.day, ...g.items.map(i => i.day)]) for (const [when, say] of list || []) {
+  check(Object.keys(when).every(k => GEAR.facts[k]), `${sport} / ${g.label}: unknown fact in "${say}"`);
+  check((say.match(/\{\w+\}/g) || []).length <= 1 && (say.match(/\{(\w+)\}/g) || []).every(k => GEAR.facts[k.slice(1, -1)]), `${sport} / ${g.label}: one number a sentence, and a known one: "${say}"`);
+}
+
 /* ---- wetsuits and wax ---- */
 const suit = d => top('surf', 'Wetsuit', surfDay(Object.assign({size: 1, period: 8}, d)));
 const expectSuit = (what, d, names) => { const got = suit(d); check(names.includes(got), `wetsuit, ${what}: expected ${names.join(' or ')}, got ${got}`); };

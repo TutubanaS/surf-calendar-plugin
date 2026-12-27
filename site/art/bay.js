@@ -2,8 +2,8 @@
 // One drawing covers the canvas; for every pixel the ray from the eye goes down through the sheets, top sheet first, and
 // stops at the first it meets. The sheets of the sea are the crests of the swell, along the arrival times the forecast's
 // own sums gave for this bay (site/bake.mjs), so they bend round the point as the real ones do.
-import {folk, KINDS} from './folk.js';
-export const N = 26, FOLK = 5;
+import {folk} from './folk.js';
+export const N = 26, FOLK = 2;
 const VERT = `#version 300 es
 in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
 const FRAG = `#version 300 es
@@ -12,7 +12,7 @@ out vec4 frag;
 uniform vec2 uRes, uShift; uniform vec3 uEye, uF, uR, uU; uniform float uFoc, uTime, uRise, uSwell, uTitle;
 uniform int uMode, uTop; uniform float uZ[26]; uniform vec3 uCol[26]; uniform vec4 uText; uniform vec3 uTextSize; uniform vec3 uHot;
 uniform sampler2D tA, tB, tT, tAlps, tText;
-uniform vec3 uShade, uUp, uN; uniform vec4 uWho[5], uHow[5]; uniform vec4 uTrail; uniform sampler2D tFolk, tTrail;
+uniform vec3 uShade, uUp, uN; uniform vec4 uWho[2], uHow[2]; uniform float uKinds, uSheen, uSkip; uniform vec4 uTrail; uniform sampler2D tFolk, tTrail;
 const vec2 SUN = vec2(-.95, -.35);
 float hash(vec2 p){ p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
 float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
@@ -27,7 +27,20 @@ vec4 person(int k, vec3 q, float lod){
   vec3 d = q - uWho[k].xyz; vec2 u = vec2(dot(d, uR), dot(d, uUp)) / uWho[k].w; float s = sin(uHow[k].z), c = cos(uHow[k].z);
   u = vec2(u.x * c + u.y * s, u.y * c - u.x * s); if (abs(uHow[k].y) < .06) return vec4(0.); u.x /= uHow[k].y;
   u = vec2(u.x + .5, .885 - u.y); if (u.x < .004 || u.y < .004 || u.x > .996 || u.y > .996) return vec4(0.);
-  return textureLod(tFolk, vec2((uHow[k].x + u.x) / 5., u.y), lod) * uHow[k].w;
+  return textureLod(tFolk, vec2((uHow[k].x + u.x) / uKinds, u.y), lod) * uHow[k].w;
+}
+// where the swell stands at a point of the sea, in waves. The arrival time is read to the last digit: the chip's own mixing of
+// neighbours is too coarse for it and cuts the crests in steps
+float phase(vec2 p, vec2 q, vec2 c){
+  vec2 g = c * vec2(720., 480.) - .5, e = floor(g), f = g - e; ivec2 o = ivec2(e);
+  float at = mix(mix(texelFetch(tT, o, 0).r, texelFetch(tT, o + ivec2(1, 0), 0).r, f.x), mix(texelFetch(tT, o + ivec2(0, 1), 0).r, texelFetch(tT, o + ivec2(1, 1), 0).r, f.x), f.y);
+  return at + dot(q - c, vec2(2.4, 1.6)) * 8.15 * .55 - uTime;
+}
+// the light on the water between the crests: it runs in with them, brighter up their backs, and breaks into glints
+float sheen(vec2 p){
+  vec2 q = vec2((p.x * 100. + 150.) / 240., (p.y * 100. + 80.) / 160.), c = clamp(q, .002, .998); float k = texture(tA, c).z, ph = phase(p, q, c), u = ph - floor(ph + .5);
+  float back = smoothstep(-.42, .02, u) * smoothstep(.2, .02, u), glint = smoothstep(.66, .8, noise(p * vec2(38., 46.) + vec2(uTime * 1.3, -uTime * .8))) * smoothstep(.45, .75, noise(p * 5. - uTime * .35));
+  return (back * .3 - .06) * smoothstep(.1, .7, k) + glint * .34 * (.35 + back);
 }
 // how far inside sheet i the point is, in the model's own units (less than zero: outside)
 float inside(int i, vec2 p){
@@ -38,20 +51,20 @@ float inside(int i, vec2 p){
   }
   if (i == 8) return uTitle > 0. ? letters(p).x - (1. - uTitle) * .03 : -1.;
   vec2 q = vec2((p.x * 100. + 150.) / 240., (p.y * 100. + 80.) / 160.), c = clamp(q, .002, .998);
-  vec4 a = texture(tA, c); vec2 b = texture(tB, c).rg;       // shore, arrival, share, height; and how steep height and arrival are
+  vec4 a = texture(tA, c);       // shore, arrival, share, height
+  if (i >= 10 && a.x > .02) return -a.x;      // (no land out at sea, no wave far inland: nothing more to look up)
+  if ((i == 5 || i == 6 || i == 9) && a.x < -.05) return a.x;
+  vec2 b = texture(tB, c).rg;       // how steep height and arrival are
   if (i <= 4) { float lev = i == 1 ? -42. : i == 2 ? -30. : i == 3 ? -18. : -8.; return max((a.w - lev) / max(b.r, 60.), -a.x); }
   if (i == 7) return -a.x;
   if (i >= 10) { float lev = 16. + float(i - 10) * 31. + (i > 14 ? float(i - 14) * 7. : 0.); return min((a.w - lev) / max(b.r, 60.), -a.x - .004 * float(i - 9)); }
-  // the arrival time is read to the last digit: the chip's own mixing of neighbours is too coarse for it and cuts the crests in steps
-  vec2 g = c * vec2(720., 480.) - .5, e = floor(g), f = g - e; ivec2 o = ivec2(e);
-  float at = mix(mix(texelFetch(tT, o, 0).r, texelFetch(tT, o + ivec2(1, 0), 0).r, f.x), mix(texelFetch(tT, o + ivec2(0, 1), 0).r, texelFetch(tT, o + ivec2(1, 1), 0).r, f.x), f.y);
-  float ph = at + dot(q - c, vec2(2.4, 1.6)) * 8.15 * .55 - uTime, n = floor(ph + .5), u = ph - n, wave = 1. / max(b.g, 4.);
+  float ph = phase(p, q, c), n = floor(ph + .5), u = ph - n, wave = 1. / max(b.g, 4.);
   float set = noise(p * 1.7 + n * vec2(5.17, 9.71)), am = a.z * smoothstep(.12, .78, set) * uSwell;
   float d = i == 5 ? .40 * smoothstep(.04, .8, am) - .035 - abs(u + .02) : i == 6 ? .27 * smoothstep(.22, 1., am) - .03 - abs(u - .06) : .155 * smoothstep(.45, 1.1, am) - .02 - abs(u - .13);
   if (i == 9 && uTitle > 0.) d -= .055 * smoothstep(-.06, .02, letters(p).x);      // the foam runs over the title, but only just
   d *= wave;
   // what runs up the beach
-  if (i >= 6) { float lap = (i == 6 ? .020 : .009) + .006 * sin(uTime * 6.283 + noise(p * 9.) * 6.); d = max(d, lap * smoothstep(.15, .7, a.z) - a.x); }
+  if (i >= 6) { float lap = (i == 6 ? .021 : .010) + (i == 6 ? .011 : .007) * sin(uTime * 6.283 + noise(p * 5.) * 5.); d = max(d, lap * smoothstep(.15, .7, a.z) - a.x); }
   return min(d, a.x + .004);
 }
 // punched-out paper snow: x is a flake, y the shadow it drops on what is behind
@@ -74,7 +87,7 @@ void main(){
   vec3 col = vec3(0.); float rem = 1.;
   // the people the ray meets, and how far off
   // (they always stand on top: no wave and no terrace covers them)
-  for (int k = 0; k < 5; k++) { if (uHow[k].w < .01) continue; float t = dot(uWho[k].xyz - uEye, uN) / dot(r, uN); if (t > 0.) { vec4 c = person(k, uEye + r * t, max(0., log2(512. * t * dot(r, uF) / uFoc / uWho[k].w))); col += rem * c.rgb; rem *= 1. - c.a; } }
+  for (int k = 0; k < 2; k++) { if (uHow[k].w < .01) continue; float t = dot(uWho[k].xyz - uEye, uN) / dot(r, uN); if (t > 0.) { vec4 c = person(k, uEye + r * t, max(0., log2(512. * t * dot(r, uF) / uFoc / uWho[k].w))); col += rem * c.rgb; rem *= 1. - c.a; } }
   vec2 snow = uMode == 1 ? flakes(gl_FragCoord.xy) * rem : vec2(0.); col += snow.x * vec3(.99, .995, 1.); rem -= snow.x;
   if (r.z < -.02 && uRise > 0.) for (int i = 25; i >= 0; i--) { if (i > uTop) continue;
     float t = (uZ[i] - uEye.z) / r.z; if (t < 0.) continue;
@@ -82,9 +95,10 @@ void main(){
     if (i == 0 && uMode == 1) cov = smoothstep(.5, 0., length(max(abs(p) - vec2(1.2, .8), 0.)));
     if (cov > 0.) {
       vec3 c = uCol[i]; if (i == 8 && uMode == 0 && letters(p).y > .5) c = uHot;
+      if (uMode == 0 && uSheen > 0. && i < 5) c *= 1. + uSheen * sheen(p);
       float sh = 0.;
-      for (int k = 1; k <= 4; k++) { int j = i + k; if (j > uTop) break; float up = uZ[j] - uZ[i], soft = .004 + up * .55; sh = max(sh, smoothstep(-soft, soft * .6, inside(j, p + SUN * up)) * (1. - .13 * float(k))); }
-      for (int k = 0; k < 5; k++) if (uHow[k].w > .01 && distance(p, uWho[k].xy) < uWho[k].w * 1.8) { vec3 q = vec3(p, uZ[i]), l = vec3(SUN, 1.); float h = dot(uWho[k].xyz - q, uN) / dot(l, uN); if (h > 0. && h < uWho[k].w * 1.4) sh = max(sh, person(k, q + l * h, 2.5).a * .85); }
+      for (int k = 1; k <= 4; k++) { int j = i + k; if (j > uTop) break; float up = uZ[j] - uZ[i], soft = .004 + up * .55; sh = max(sh, smoothstep(-soft, soft * .6, inside(j, p + SUN * up)) * (1. - .13 * float(k))); if (sh > 1. - .13 * float(k + 1)) break; }      // (what is higher still cannot make it darker)
+      for (int k = 0; k < 2; k++) if (uHow[k].w > .01 && distance(p, uWho[k].xy) < uWho[k].w * 1.8) { vec3 q = vec3(p, uZ[i]), l = vec3(SUN, 1.); float h = dot(uWho[k].xyz - q, uN) / dot(l, uN); if (h > 0. && h < uWho[k].w * 1.4) sh = max(sh, person(k, q + l * h, 2.5).a * .85); }
       if (uMode == 1 && i > 0) c = tracks(c, p);
       c *= mix(vec3(1.), uShade, sh * .72);
       if (i > 0) c = mix(c, vec3(1.), .42 * smoothstep(2.4, .5, d / px));            // the cut edge catches the light
@@ -94,7 +108,8 @@ void main(){
       if (rem < .01) break;
     }
     // the side of the sheet, where the ray goes in under its top
-    if (i > 0) {
+    // (at sea only where the edge is near enough for that; the mountain is a block with a straight wall: further out nothing of it is seen, and looking costs as much again as the sheet itself)
+    if (i > 0 && d > -px * 2. - uSkip * .05 * length(r.xy) / -r.z) {
       float th = min(uZ[i] - uZ[i - 1], i == 8 && uMode == 0 ? .03 : .05), t2 = (uZ[i] - th - uEye.z) / r.z; vec2 p2 = uEye.xy + r.xy * t2; float w = clamp(inside(i, p2) / px + .5, 0., 1.);
       if (w > 0.) { vec3 c = uCol[i]; if (i == 8 && uMode == 0 && letters(p2).y > .5) c = uHot; float lum = dot(c, vec3(.3, .5, .2)); c *= mix(uShade, vec3(1.), .1 + (uMode == 1 ? .16 : .46) * lum * lum); if (uMode == 1) c = tracks(c, p2); col += rem * w * c; rem *= 1. - w; if (rem < .01) break; }
     }
@@ -116,7 +131,10 @@ export async function load(url) {
   const all = await new Response((await fetch(url)).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), n = new DataView(all).getUint32(0, true);
   const meta = JSON.parse(new TextDecoder().decode(new Uint8Array(all, 4, n))), out = {};
   let at = 4 + n;
-  for (const p of meta.parts) { const a = p.bits === 16 ? new Uint16Array(all.slice(at, at + 2 * p.n)) : new Uint8Array(all, at, p.n), top = p.bits === 16 ? 65535 : 255; out[p.name] = Float32Array.from(a, v => p.lo + v / top * (p.hi - p.lo)); at += p.n * p.bits / 8; }
+  for (const p of meta.parts) { const a = p.bits === 16 ? new Uint16Array(p.n) : new Uint8Array(p.n), raw = new Uint8Array(all, at, p.n * p.bits / 8), w = p.w;
+    // (each number is kept as what it differs from its neighbours, the high bytes first and the low ones after: site/pack.mjs)
+    for (let i = 0; i < p.n; i++) { const x = i % w, l = x ? a[i - 1] : 0, u = i >= w ? a[i - w] : 0, d = x && i >= w ? a[i - w - 1] : 0; a[i] = (p.bits === 16 ? raw[i] << 8 | raw[p.n + i] : raw[i]) + l + u - d; }
+    const top = p.bits === 16 ? 65535 : 255; out[p.name] = Float32Array.from(a, v => p.lo + v / top * (p.hi - p.lo)); at += p.n * p.bits / 8; }
   out.meta = meta; return out;
 }
 const grow = (a, w, h, W, H) => { const o = new Float32Array(W * H); for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const x = Math.max(0, Math.min(w - 1.001, (i + .5) * w / W - .5)), y = Math.max(0, Math.min(h - 1.001, (j + .5) * h / H - .5)), q = x | 0, k = y | 0, u = x - q, v = y - k, n = k * w + q; o[j * W + i] = (a[n] * (1 - u) + a[n + 1] * u) * (1 - v) + (a[n + w] * (1 - u) + a[n + w + 1] * u) * v; } return o; };
@@ -136,7 +154,8 @@ function distance(ink, w, h) {
 
 // lets the page draw a frame between two pieces of work: together they held it still for a quarter of a second, on a phone for one
 export const breath = () => new Promise(r => setTimeout(r, 0));
-export async function bay(canvas, data) {
+// cuts: which of the people's cut-outs are wanted (all of them, or only the two who ski: a smaller picture to make and to keep)
+export async function bay(canvas, data, cuts = [0, 1, 2, 3, 4]) {
   const gl = canvas.getContext('webgl2', {alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance'});
   if (!gl) return null;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
@@ -162,7 +181,7 @@ export async function bay(canvas, data) {
   }
   let text = null, size = [1, 1, 1];
   // the people's paper
-  const paper = await folk(breath);
+  const paper = await folk(breath, cuts);
   { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, paper); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.uniform1i(u('tFolk'), 5); }
   // A run: down the mountain from a place near its top, in turns, and the line it leaves in the snow
   const steep1 = (x, y) => { const f = (a, b) => high[Math.max(0, Math.min(479, Math.round((b / 1.6 + .5) * 480))) * 720 + Math.max(0, Math.min(719, Math.round((a / 2.4 + .5) * 720)))], e = .03; return [f(x + e, y) - f(x - e, y), f(x, y + e) - f(x, y - e), f(x, y)]; };
@@ -171,12 +190,13 @@ export async function bay(canvas, data) {
   const runs = [run(.74, .43, 1.5, 24), run(.5, .2, 1.7, 19)];
   { const W = 720, H = 480, B = new Float32Array(W * H * 4); for (let i = 0; i < W * H; i++) B[4 * i + 1] = B[4 * i + 3] = 9; runs.forEach((way, k) => way.forEach(([x, y], n) => { const X = (x / 2.4 + .5) * W - .5, Y = (y / 1.6 + .5) * H - .5; for (let j = Math.floor(Y) - 3; j <= Y + 3; j++) for (let i = Math.floor(X) - 3; i <= X + 3; i++) { if (i < 0 || j < 0 || i >= W || j >= H) continue; const o = 4 * (j * W + i) + 2 * k, d = Math.hypot(i - X, j - Y); B[o] = Math.max(B[o], Math.max(0, Math.min(1, 1.75 - d))); if (d < 2.6 && B[o + 1] > 5) B[o + 1] = n / way.length; } })); tex(6, 'tTrail', W, H, 4, B); }
   // where everybody is on the slope at `sec` (the sea has nobody: the one surfer there rides the swell that is shown, art/flow.js)
-  let turned = [1, 1];
+  let turned = [1, 1], lean = [0, 0], then = 0;
   const people = (c, e) => {
-    const y = c.yaw * Math.PI / 180, rx = Math.cos(y), ry = Math.sin(y), out = [], big = e.big || 1;
+    const y = c.yaw * Math.PI / 180, rx = Math.cos(y), ry = Math.sin(y), out = [], big = e.big || 1, dt = Math.max(0, Math.min(.05, e.sec - then || 0)); then = e.sec || 0;
     if (e.mode) runs.forEach((way, i) => { const fast = way.length / 9.5, T = 12.4, s = ((e.sec + i * 6.2) % T + T) % T * fast, n = Math.min(way.length - 2, s | 0), a = way[n], b = way[n + 1], f = Math.min(1, s - n), m = way[Math.min(way.length - 1, n + 14)], dx = (m[0] - a[0]) * rx + (m[1] - a[1]) * ry, v = Math.max(0, Math.min(1, s / fast * 2, (way.length + 1.2 * fast - s) / fast)) * Math.max(0, Math.min(1, e.rise * 1.6 - .6));
-      const want = Math.max(-1, Math.min(1, dx * 60)); turned[i] += (want - turned[i]) * .12; trail[i] = s / way.length; trail[2 + i] = Math.max(0, Math.min(1, (way.length + 2.4 * fast - s) / fast)) * e.rise;
-      out.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, (a[2] + (b[2] - a[2]) * f) * e.rise * (SNOW.z[N - 1]) + .02, .185 * big, 3 + i, turned[i], 0, Math.max(0, v)]); });
+      const want = Math.max(-1, Math.min(1, dx * 60)); turned[i] += (want - turned[i]) * (1 - Math.exp(-dt * 7.5)); lean[i] += ((want - turned[i]) * -.34 - turned[i] * .1 - lean[i]) * (1 - Math.exp(-dt * 9)); const pump = Math.sin(e.sec * 5.2 + i * 2);      // (into the turn as the edges change, and a little down with every one)
+      trail[i] = s / way.length; trail[2 + i] = Math.max(0, Math.min(1, (way.length + 2.4 * fast - s) / fast)) * e.rise;
+      out.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, (a[2] + (b[2] - a[2]) * f) * e.rise * (SNOW.z[N - 1]) + .02 + .0025 * pump * big, .185 * big * (1 + .018 * pump), Math.max(0, cuts.indexOf(3 + i)), turned[i], lean[i], cuts.includes(3 + i) ? Math.max(0, v) : 0]); });
     while (out.length < FOLK) out.push([0, 0, 0, 1, 0, 1, 0, 0]);
     return out;
   };
@@ -200,7 +220,7 @@ export async function bay(canvas, data) {
       const f = [sy * ct, -cy * ct, -st], look = e.mode ? SNOW : SEA;
       gl.viewport(0, 0, W, H); gl.uniform2f(u('uRes'), W, H); gl.uniform2f(u('uShift'), c.sx * k, H - c.sy * k);
       gl.uniform3f(u('uEye'), c.x - f[0] * c.d, c.y - f[1] * c.d, (c.z || 0) - f[2] * c.d); gl.uniform3f(u('uF'), ...f); gl.uniform3f(u('uR'), cy, sy, 0); gl.uniform3f(u('uU'), sy * st, -cy * st, ct);
-      gl.uniform1f(u('uFoc'), c.s * c.d * k); gl.uniform1f(u('uTime'), e.time); gl.uniform1f(u('uRise'), e.rise); gl.uniform1f(u('uSwell'), e.swell); gl.uniform1f(u('uTitle'), e.title); gl.uniform1i(u('uMode'), e.mode); gl.uniform1i(u('uTop'), look.z.length - 1); gl.uniform3f(u('uShade'), ...look.shade);
+      gl.uniform1f(u('uFoc'), c.s * c.d * k); gl.uniform1f(u('uTime'), e.time); gl.uniform1f(u('uRise'), e.rise); gl.uniform1f(u('uSwell'), e.swell); gl.uniform1f(u('uTitle'), e.title); gl.uniform1f(u('uSheen'), e.sheen || 0); gl.uniform1f(u('uKinds'), cuts.length); gl.uniform1f(u('uSkip'), e.skip ?? (e.mode ? 1e9 : 2.5)); gl.uniform1i(u('uMode'), e.mode); gl.uniform1i(u('uTop'), look.z.length - 1); gl.uniform3f(u('uShade'), ...look.shade);
       gl.uniform1fv(u('uZ'), look.z); gl.uniform3fv(u('uCol'), look.col.flat()); gl.uniform3f(u('uHot'), 1, .478, .169);
       const q = e.at || [0, 0, 0], ta = q[2] * Math.PI / 180; gl.uniform4f(u('uText'), q[0], q[1], Math.cos(ta), Math.sin(ta)); gl.uniform3f(u('uTextSize'), ...size);
       // the cut-outs stand up and lean back towards the eye

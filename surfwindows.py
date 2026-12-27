@@ -56,11 +56,18 @@ TRAINS = ["swell_wave", "secondary_swell_wave", "wind_wave"]
 MEAN_PERIOD_MODELS = {"meteofrance_wave"}
 REGIONAL_MODELS = {"ewam"}         # cover Europe's seas only; the others are global
 MEAN_TO_PEAK = 1.18
-# How much each model counts in the median (one where nothing is said). Against buoys ECMWF's height is the best of the
-# five: at six Dutch ones (October to December 2026) it is off by 0.12 to 0.22 m where the others are by 0.14 to 0.28, and
-# it led at seven Spanish ones over two stormy days. Its period leads on the North Sea only, by a third: on an ocean
-# coast, where it sees one train and the others up to three, it counts there like any other.
-MODEL_WEIGHT = {"ecmwf_wam025": 3}
+# How much each model counts in the median of the periods on a wind-swell coast (one where nothing is said): on the North
+# Sea ECMWF's period leads by a third. On an ocean coast, where it sees one train and the others up to three, it counts
+# there like any other. The heights count alike: ECMWF's led only where a model was read in a cell half on land
+# (GRID_MODELS); read right, it adds nothing at fourteen Dutch buoys (October to December 2026) nor at 24 Spanish ones.
+PERIOD_WEIGHT = {"ecmwf_wam025": 3}
+# Models on a coarse grid (degrees between its points, 17 to 28 km here). The nearest point can lie behind an island or half
+# on land and shows half the sea: at Vlieland, Domburg, Texel and Anchor Point three models of five were read there. So
+# they are read at the up to four points around the spot and weighed by nearness, as a forecaster would read the map.
+# tools/cells.py writes cells.json with the points that are sea; it changes when a spot's `marine` point does.
+GRID_MODELS = {"gwam": 0.25, "ncep_gfswave025": 0.25, "ecmwf_wam025": 0.25}
+CELL_LEAST = 0.05       # a point that would count for less than this is left out
+CELL_BATCH = 10         # points asked for in one request
 
 # The wind at the water's edge. Asked for a beach, Open-Meteo answers for the nearest cell of land, where trees and houses
 # slow the wind: at IJmuiden that read 5 knots under the station on the pier, at Hoek van Holland 3. The cell at sea and
@@ -408,6 +415,11 @@ def load_config(root: Path = ROOT) -> dict:
             if spot["id"] in coast:
                 spot["coast"] = coast[spot["id"]]
                 spot["reach_t"] = reach_by_period(spot)
+    if (root / "cells.json").exists():       # where the coarse wave models are read (tools/cells.py), per spot id
+        cells = json.loads((root / "cells.json").read_text(encoding="utf-8"))
+        for spot in cfg["spots"]:
+            if spot["id"] in cells:
+                spot["cells"] = cells[spot["id"]]
     # Home water. A coast is judged by what it gets, not by another ocean: `bias` in config.json adds points
     # to every score of a country ("NL") or of one region of it ("NL/Zeeland", which wins); a spot can carry
     # its own. Zero where nothing is said.
@@ -473,39 +485,94 @@ class Hour:
     tide_range: float | None = None    # metres between that low and that high water
 
 
-def fetch_marine(spot: dict, days: int) -> dict:
+def cells_around(lat: float, lon: float, step: float) -> list[tuple[float, float, float]]:
+    """The four grid points around a place, (lat, lon, share), the nearer the larger the share; the shares add up to 1."""
+    i, j = math.floor(lat / step + 1e-9), math.floor(lon / step + 1e-9)
+    up, right = lat / step - i, lon / step - j
+    return [(round((i + a) * step, 4), round((j + b) * step, 4), (up if a else 1 - up) * (right if b else 1 - right))
+            for a in (0, 1) for b in (0, 1)]
+
+
+def fetch_cells(spots: list[dict], days: int) -> dict[tuple[str, float, float], dict]:
+    """The coarse wave models at every grid point these spots are read from (spot["cells"]): {(model, lat, lon): hourly
+    block}. Neighbouring spots share points, so each is asked for once. A point that is missing here (its request
+    failed) is made up for in fetch_marine."""
+    out: dict[tuple[str, float, float], dict] = {}
+    for model in ACTIVE_MODELS:
+        points = sorted({(lat, lon) for s in spots for lat, lon, _ in (s.get("cells") or {}).get(model, [])})
+        for k in range(0, len(points), CELL_BATCH):
+            some = points[k:k + CELL_BATCH]
+            try:
+                got = get_json(MARINE_URL, {
+                    "latitude": ",".join(str(lat) for lat, _ in some), "longitude": ",".join(str(lon) for _, lon in some),
+                    "hourly": ",".join(MODEL_VARS.get(model, DEFAULT_VARS)), "models": model,
+                    "forecast_days": days, "past_days": PAST_DAYS, "timezone": "GMT",
+                })
+            except QuotaExhausted:
+                return out
+            except Exception as e:
+                print(f"[warn] {model} failed at {len(some)} points of its grid: {e}", file=sys.stderr)
+                continue
+            got = got if isinstance(got, list) else [got]           # one place comes without the list
+            if len(got) != len(some):
+                print(f"[warn] {model}: {len(got)} answers for {len(some)} points", file=sys.stderr)
+                continue
+            out.update({(model, *point): one["hourly"] for point, one in zip(some, got)})
+    return out
+
+
+def fetch_marine(spot: dict, days: int, cells: dict | None = None) -> dict:
     """Wave data for a spot from every active model, as one hourly block with every key suffixed "_<model>".
+
+    A model with entries in spot["cells"] is read at those points of its grid, from `cells` (fetch_cells; asked for here
+    when not given), and has a column per point, suffixed "_<model>@0", "@1" ..., with the points' shares in the block's
+    "cells". Where one of its points is missing the model is asked for at the spot itself, like the others.
 
     One request per group of models that publish the same fields: asking every model for every field
     would cost twice the quota for columns that come back empty.
     """
+    wanted = {model: at for model, at in (spot.get("cells") or {}).items() if model in ACTIVE_MODELS and at}
+    if wanted and cells is None:
+        cells = fetch_cells([spot], days)
+    on_grid = {model: at for model, at in wanted.items() if all((model, lat, lon) in cells for lat, lon, _ in at)}
     groups: dict[tuple[str, ...], list[str]] = {}
     for model in ACTIVE_MODELS:
-        groups.setdefault(tuple(MODEL_VARS.get(model, DEFAULT_VARS)), []).append(model)
+        if model not in on_grid and (spot.get("cells") or {}).get(model) != []:       # (an empty list: no sea of its there)
+            groups.setdefault(tuple(MODEL_VARS.get(model, DEFAULT_VARS)), []).append(model)
     hourly: dict = {}
-    for names, models in groups.items():
-        part = get_json(MARINE_URL, {
-            "latitude": spot["marine"]["lat"], "longitude": spot["marine"]["lon"],
-            "hourly": ",".join(names), "models": ",".join(models),
-            "forecast_days": days, "past_days": PAST_DAYS, "timezone": "GMT",
-        })["hourly"]
-        answering = [model for model in models if model not in REGIONAL_MODELS] if len(models) > 1 else models
-        answering = answering or models
+
+    def add(part: dict, name_of) -> None:
         times = hourly.setdefault("time", part["time"])
         row = {t: i for i, t in enumerate(part["time"])}
         for key, col in part.items():
-            if key == "time":
-                continue
-            # An answer from one model comes without the suffix. That is also what a request for several gets
-            # where only one of them covers the point: off the Canary Islands "ewam,gwam" is GWAM alone.
-            name = key if any(key.endswith("_" + model) for model in models) else f"{key}_{answering[0]}"
-            hourly[name] = col if part["time"] == times else [col[row[t]] if t in row else None for t in times]
-    return {"hourly": hourly}
+            if key != "time":
+                hourly[name_of(key)] = col if part["time"] == times else [col[row[t]] if t in row else None for t in times]
+
+    for names, models in groups.items():
+        try:
+            part = get_json(MARINE_URL, {
+                "latitude": spot["marine"]["lat"], "longitude": spot["marine"]["lon"],
+                "hourly": ",".join(names), "models": ",".join(models),
+                "forecast_days": days, "past_days": PAST_DAYS, "timezone": "GMT",
+            })["hourly"]
+        except urllib.error.HTTPError as e:
+            if e.code == 400 and on_grid and set(models) <= REGIONAL_MODELS:
+                continue                                            # asked for alone outside its sea: "no data for this place"
+            raise
+        answering = [model for model in models if model not in REGIONAL_MODELS] if len(models) > 1 else models
+        answering = answering or models
+        # An answer from one model comes without the suffix. That is also what a request for several gets
+        # where only one of them covers the point: off the Canary Islands "ewam,gwam" is GWAM alone.
+        add(part, lambda key: key if any(key.endswith("_" + model) for model in models) else f"{key}_{answering[0]}")
+    for model, at in on_grid.items():
+        for k, (lat, lon, _) in enumerate(at):
+            add(cells[model, lat, lon], lambda key: f"{key.removesuffix('_' + model)}_{model}@{k}")
+    return {"hourly": hourly, "cells": {model: [share for _, _, share in at] for model, at in on_grid.items()}}
 
 
 def marine_key(spot: dict, days: int) -> dict:
     """What a kept copy of a spot's wave data has to agree with to be used again."""
-    return {"v": 1, "lat": spot["marine"]["lat"], "lon": spot["marine"]["lon"],
+    return {"v": 2, "lat": spot["marine"]["lat"], "lon": spot["marine"]["lon"], "cells": spot.get("cells"),
             "models": {model: list(MODEL_VARS.get(model, DEFAULT_VARS)) for model in ACTIVE_MODELS},
             "forecast_days": days, "past_days": PAST_DAYS}
 
@@ -664,12 +731,12 @@ def sea_turns(spots: list[dict], cache: Path, days: int, now: datetime, marine_h
 
 
 def fetch_spot(spot: dict, days: int, cache: Path | None = None, now: datetime | None = None,
-               marine_hours: float = 6, wait: bool = False, wind: dict | None = None) -> list[Hour]:
+               marine_hours: float = 6, wait: bool = False, wind: dict | None = None, cells: dict | None = None) -> list[Hour]:
     """One spot's hours. The sea (wave models, tide, water temperature) is asked for again only when the copy
     in `cache` is `marine_hours` old: the wave models run two to four times a day. The wind and the weather
     are asked for every time. Without a cache directory everything is fetched. With `wait` the sea is another
     run's turn (see sea_turns) and the copy does until it is twice that old, even if it ends a day short. `wind` is
-    the wind over the water (fetch_winds); hours it lacks keep the wind of the weather request."""
+    the wind over the water (fetch_winds); hours it lacks keep the wind of the weather request. `cells` are the coarse wave models' points (fetch_cells)."""
     if cache and now:
         kept = read_marine(cache, spot, days, now, marine_hours * (2 if wait else 1), short=wait)
     else:
@@ -681,7 +748,7 @@ def fetch_spot(spot: dict, days: int, cache: Path | None = None, now: datetime |
             if tide is not None:
                 write_marine(cache, spot, days, now, marine, tide, fetched=kept["fetched"])
     else:
-        marine = fetch_marine(spot, days)
+        marine = fetch_marine(spot, days, cells)
         tide = fetch_tide(spot, days)
         if cache and now:
             write_marine(cache, spot, days, now, marine, tide)
@@ -714,12 +781,44 @@ def weighted_median(pairs: list[tuple[float, float]]) -> float:
 
 
 def _model_suffixes(m: dict) -> list[str]:
-    """Key suffixes of the wave models in an Open-Meteo hourly block ('' when only one model was requested)."""
+    """Key suffixes of the wave models in an Open-Meteo hourly block ('' when only one model was requested); a model that
+    is read at several points of its grid has one for each, "_gwam@0", "_gwam@1"."""
     if "wave_height" in m:
         return [""]
     order = {f"_{name}": i for i, name in enumerate(MARINE_MODELS)}
     found = [k[len("wave_height"):] for k in m if k.startswith("wave_height_")]
-    return sorted(found, key=lambda sfx: order.get(sfx, len(order)))
+    return sorted(found, key=lambda sfx: (order.get(sfx.partition("@")[0], len(order)), sfx))
+
+
+def _model_of(sfx: str) -> str:
+    return sfx.lstrip("_").partition("@")[0]
+
+
+def model_seas(marine: dict, i: int, spot: dict | None) -> list[tuple[str, float, tuple[float, float, float] | None]]:
+    """What each wave model says of one hour, finest grid first: (model, height at sea, surf_of() its trains or None).
+
+    A model read at several points of its grid is one opinion: the mean of the points by their shares. The trains of
+    one point belong together, so the surf is worked out per point and the sizes are averaged; the period and the
+    direction are those of the point that adds most. A point without waves (0.0 or null: land) leaves the others to it."""
+    m, shares = marine["hourly"], marine.get("cells") or {}
+    points: dict[str, list[tuple[float, float, tuple[float, float, float] | None]]] = {}
+    for sfx in _model_suffixes(m):
+        h = m["wave_height" + sfx][i]
+        if not h or h <= 0 or m["wave_direction" + sfx][i] is None:
+            continue
+        model, _, k = sfx.lstrip("_").partition("@")
+        trains = trains_of(m, sfx, i)
+        points.setdefault(model, []).append((shares[model][int(k)] if k else 1.0, h, surf_of(trains, spot) if trains else None))
+    out = []
+    for model, at in points.items():
+        height = sum(w * h for w, h, _ in at) / sum(w for w, _, _ in at)
+        surfs = [(w, surf) for w, _, surf in at if surf]
+        if surfs:
+            _, top = max(surfs, key=lambda x: x[0] * x[1][0])
+            out.append((model, height, (sum(w * surf[0] for w, surf in surfs) / sum(w for w, _ in surfs), *top[1:])))
+        else:
+            out.append((model, height, None))
+    return out
 
 
 def trains_of(m: dict, sfx: str, i: int) -> list[tuple[float, float, float]]:
@@ -732,7 +831,7 @@ def trains_of(m: dict, sfx: str, i: int) -> list[tuple[float, float, float]]:
     def get(key):
         col = m.get(key + sfx)
         return col[i] if col else None
-    to_peak = MEAN_TO_PEAK if sfx.lstrip("_") in MEAN_PERIOD_MODELS else 1.0
+    to_peak = MEAN_TO_PEAK if _model_of(sfx) in MEAN_PERIOD_MODELS else 1.0
     sea_dir = get("wave_direction")
     out = []
     for part in TRAINS:
@@ -791,11 +890,9 @@ def merge(marine: dict, weather: dict, tide: dict | None = None, spot: dict | No
     # the state of the tide comes from the whole series here: the hours below can have gaps, and the page's are thinned
     states = dict(zip(levels, tide_states(list(levels.values()))))
     water = dict(zip(tide["hourly"]["time"], tide["hourly"].get("sea_surface_temperature") or [])) if tide else {}
-    water = dict(zip(tide["hourly"]["time"], tide["hourly"].get("sea_surface_temperature") or [])) if tide else {}
     wind_by_time = {t: i for i, t in enumerate(w["time"])}
     suns = [(parse_utc(a) - timedelta(minutes=30), parse_utc(b))
             for a, b in zip(weather["daily"]["sunrise"], weather["daily"]["sunset"]) if a and b]
-    suffixes = _model_suffixes(m)
     codes, temps = w.get("weather_code"), w.get("temperature_2m")
 
     hours = []
@@ -804,34 +901,27 @@ def merge(marine: dict, weather: dict, tide: dict | None = None, spot: dict | No
         if j is None or None in (w["wind_speed_10m"][j], w["wind_direction_10m"][j]):
             continue
         # a model that does not cover this sea answers 0.0 instead of null (GFS-Wave in the Black Sea)
-        models = [s for s in suffixes
-                  if (m["wave_height" + s][i] or 0) > 0 and m["wave_direction" + s][i] is not None]
-        if not models:
-            continue
-        heights = [m["wave_height" + s][i] for s in models]
-        weights = [max(1, min(MODEL_WEIGHT.get(s.lstrip("_"), 1), len(models) - 1)) for s in models]     # never more than all the others
-        # each model's own surf (its trains belong together), then the median of the models, the better ones counting more
-        surfs, sure = [], []
-        for s, weight in zip(models, weights):
-            trains = trains_of(m, s, i)
-            if trains:
-                surfs.append(surf_of(trains, spot))
-                sure.append(weight)
+        seas = model_seas(marine, i, spot)
+        surfs = [(model, surf) for model, _, surf in seas if surf]
         if not surfs:
             continue
+        # each model's own surf (its trains belong together), then the median of the models
+        heights = [h for _, h, _ in seas]
+        size = statistics.median(surf[0] for _, surf in surfs)
         short = (spot or {}).get("profile", "windswell") == "windswell"
-        period = weighted_median([(p, w if short else 1) for (_, p, _), w in zip(surfs, sure)])
+        period = weighted_median([(surf[1], max(1, min(PERIOD_WEIGHT.get(model, 1), len(surfs) - 1)) if short else 1)
+                                  for model, surf in surfs])         # never more than all the others
         # direction from the finest model that agrees with the others on which train makes the surf
-        direction = next((d for _, p, d in surfs if abs(p - period) <= 0.2 * period), surfs[0][2])
+        direction = next((d for _, (_, p, d) in surfs if abs(p - period) <= 0.2 * period), surfs[0][1][2])
         ts = parse_utc(t)
         level, rising, swing = states.get(t) or (None, None, None)
         hours.append(Hour(
-            time=ts, wave_h=round(weighted_median(list(zip(heights, weights))), 2), wave_t=period, wave_dir=direction,
-            surf_h=round(weighted_median([(x, w) for (x, _, _), w in zip(surfs, sure)]), 2) if spot else None,
+            time=ts, wave_h=round(statistics.median(heights), 2), wave_t=period, wave_dir=direction,
+            surf_h=round(size, 2) if spot else None,
             wind_kn=w["wind_speed_10m"][j], wind_dir=w["wind_direction_10m"][j],
             gust_kn=w["wind_gusts_10m"][j] or 0.0,
             daylight=any(a <= ts <= b for a, b in suns),
-            wave_lo=min(heights), wave_hi=max(heights), n_models=len(models),
+            wave_lo=round(min(heights), 2), wave_hi=round(max(heights), 2), n_models=len(seas),
             weather=codes[j] if codes else None, temp_c=temps[j] if temps else None, tide=levels.get(t), sst=water.get(t),
             tide_level=level, tide_rising=rising, tide_range=swing,
         ))
@@ -1073,6 +1163,14 @@ def calendar_end(item: dict, cfg: dict, now: datetime) -> str:
     return (now + timedelta(days=min(days, item.get("sure_days", days)))).isoformat()
 
 
+def put(path: Path, text: str, encoding: str = "utf-8", newline: str | None = None) -> None:
+    """Writes a file beside the old one and then puts it in its place: a full disk or a power cut halfway leaves the old
+    one whole, which the next run starts from."""
+    part = path.with_name(path.name + ".part")
+    part.write_text(text, encoding=encoding, newline=newline)
+    part.replace(path)
+
+
 def write_strict_feeds(cal: Path, item: dict, hours: list, find, cfg: dict, now: datetime, name: str, site: str) -> None:
     """docs/cal/<score>/<id>.ics: the same calendar with only the stretches that score <score> or more.
 
@@ -1082,8 +1180,7 @@ def write_strict_feeds(cal: Path, item: dict, hours: list, find, cfg: dict, now:
         ws = [replace(w, uid=f"from{n:g}-{w.uid}") for w in find(hours, item, dict(cfg, min_score=n), now)
               if w.start < horizon and w.end > now.isoformat()]
         (cal / f"{n:g}").mkdir(parents=True, exist_ok=True)
-        (cal / f"{n:g}" / f"{item['id']}.ics").write_text(
-            to_ics(ws, now, f"{name} ({n:g}/10 and up)", item.get("tz", "Europe/Amsterdam"), site,
+        put(cal / f"{n:g}" / f"{item['id']}.ics", to_ics(ws, now, f"{name} ({n:g}/10 and up)", item.get("tz", "Europe/Amsterdam"), site,
                    cfg.get("calendar_alarm")),
             encoding="utf-8", newline="")
 
@@ -1172,7 +1269,7 @@ def to_data(cfg: dict, spot_hours: dict[str, tuple[dict, list[Hour]]],
         # 3-hour block. A block keeps its best daylight hour, so a day's best score matches its windows.
         t0 = all_hours[0].time
         today = now.replace(hour=0, minute=0, second=0, microsecond=0)
-        fine_from = today - timedelta(days=1)       # yesterday is hourly too; older past days are coarse
+        fine_from = today - timedelta(days=3)       # the past days are hourly too: the server keeps each day once it has ended
         fine_to = today + timedelta(days=cfg.get("hourly_days", cfg["forecast_days"]))
         near = near_light([h.daylight for h in all_hours])
         blocks: dict = {}
@@ -1243,7 +1340,7 @@ def to_data(cfg: dict, spot_hours: dict[str, tuple[dict, list[Hour]]],
         "generated": int(now.timestamp()), "min_score": cfg["min_score"], "forecast_days": cfg["forecast_days"],
         "min_window_hours": cfg["min_window_hours"], "past_days": cfg.get("past_days", 0),
         "defaults": cfg.get("calendar_spots") or [], "feed_base": cfg.get("feed_base", ""),
-        "cal_scores": cal_scores(cfg), "home_up_to": HOME_UP_TO,
+        "cal_scores": cal_scores(cfg), "cal_days": cfg.get("calendar_days"), "home_up_to": HOME_UP_TO,
         "cal_alarm": cfg.get("calendar_alarm") or None,      # when the events' reminder goes off; the pop-up says so
         "countries": COUNTRIES,
         # the whole scoring table goes to the page: it scores a single wave model itself when the reader picks one
@@ -1293,6 +1390,9 @@ def snow_ratio(t: float) -> float:
     return 1.0 if t <= -5 else 0.8
 
 
+SEAM_CM = 3      # in one hour the snow on the ground does not grow or shrink by more than this beyond what fell
+
+
 @dataclass
 class SkiHour:
     time: datetime
@@ -1328,7 +1428,12 @@ def merge_ski(weather: dict, resort: dict) -> list[SkiHour]:
     precipitation falls as snow or rain is worked out here from that temperature, because the model's own split
     is for its smoothed terrain, which sits hundreds of metres below a ski area. For the same reason the model's
     snow depth is too low up there: the depth used is the larger of it and the snow that fell at the resort's
-    elevation over the last week, settled to 60 %."""
+    elevation over the last week, settled to 60 %.
+
+    The forecast is one weather model after another, the finest first, and each has its own idea of the snow on the ground:
+    at Zermatt 105 cm became 243 within four hours of the eighth day (26 December 2026), without a flake. So where the depth
+    of a day to come moves by more than SEAM_CM an hour beyond what fell, the level stays and only the later model's changes
+    count. Up to tomorrow it is one model, and its jumps, at six in the morning, are what was measured: they stay."""
     H = weather["hourly"]
     get = lambda k, i: (H.get(k) or [None] * len(H["time"]))[i]  # noqa: E731
     tz = spot_zone(resort)
@@ -1339,6 +1444,8 @@ def merge_ski(weather: dict, resort: dict) -> list[SkiHour]:
         sun[rise[:10]] = (parse_utc(rise), parse_utc(sset))
     hours: list[SkiHour] = []
     recent: list[tuple[datetime, float]] = []
+    ahead = f"{parse_utc(H['time'][0]) + timedelta(days=PAST_DAYS + 1):%Y-%m-%dT%H:%M}" if H["time"] else ""        # tomorrow
+    before, shift, fallen = None, 0.0, 0.0        # the model's depth last seen, what its successor is off by, the snow since (cm)
     for i, ts in enumerate(H["time"]):
         t, p, w = get("temperature_2m", i), get("precipitation", i), get("wind_speed_10m", i)
         if t is None or p is None or w is None:
@@ -1351,13 +1458,20 @@ def merge_ski(weather: dict, resort: dict) -> list[SkiHour]:
         rise, sset = sun.get(ts[:10], (None, None))
         light = rise is None or (rise - timedelta(minutes=30) <= when and when + timedelta(minutes=30) <= sset)
         depth = get("snow_depth", i)
+        fallen += snow
+        if depth is not None:
+            depth *= 100
+            if before is not None and ts >= ahead and not -SEAM_CM <= depth - before <= SEAM_CM + 1.5 * fallen:
+                shift -= depth - before
+            before, fallen = depth, 0.0
+            depth = max(0.0, depth + shift)
         feels = get("apparent_temperature", i)
         gust = get("wind_gusts_10m", i)
         hours.append(SkiHour(
             time=when, temp_c=t, feels_c=t if feels is None else feels,
             snow_cm=round(snow, 2), rain_mm=round(p * (1 - share), 2),
             fresh_cm=round(sum(s for x, s in recent if when - x < timedelta(hours=24)), 1),
-            depth_cm=None if depth is None else round(max(depth * 100, 0.6 * sum(s for _, s in recent))), wind_kmh=w,
+            depth_cm=None if depth is None else round(max(depth, 0.6 * sum(s for _, s in recent))), wind_kmh=w,
             gust_kmh=w if gust is None else gust, wind_dir=get("wind_direction_10m", i) or 0,
             lifts=lo <= local.hour < hi and light, weather=get("weather_code", i), cloud=get("cloud_cover", i),
             vis_m=get("visibility", i), freezing_m=get("freezing_level_height", i),
@@ -1468,7 +1582,7 @@ def to_ski_data(cfg: dict, resort_hours: dict[str, tuple[dict, list[SkiHour]]], 
     """docs/ski.js, the ski side of the page: window.SKI, shaped like window.SURF where it can be."""
     epoch = lambda iso: int(datetime.fromisoformat(iso).timestamp())  # noqa: E731
     today = now.replace(hour=0, minute=0, second=0, microsecond=0)
-    fine_from, fine_to = today - timedelta(days=1), today + timedelta(days=cfg.get("hourly_days", cfg["forecast_days"]))
+    fine_from, fine_to = today - timedelta(days=3), today + timedelta(days=cfg.get("hourly_days", cfg["forecast_days"]))
     out = []
     for rid, (r, all_hours) in resort_hours.items():
         # like the surf data: hourly near today and around the lift hours, the rest as 3-hour blocks. Snow and rain are
@@ -1521,7 +1635,7 @@ def to_ski_data(cfg: dict, resort_hours: dict[str, tuple[dict, list[SkiHour]]], 
         "generated": int(now.timestamp()), "min_score": cfg["min_score"], "forecast_days": cfg["forecast_days"],
         "min_window_hours": cfg["min_window_hours"], "past_days": cfg.get("past_days", 0),
         "defaults": [], "feed_base": cfg.get("feed_base", ""), "countries": SKI_COUNTRIES,
-        "cal_scores": cal_scores(cfg), "home_up_to": HOME_UP_TO, "cal_alarm": cfg.get("calendar_alarm") or None,
+        "cal_scores": cal_scores(cfg), "cal_days": cfg.get("calendar_days"), "home_up_to": HOME_UP_TO, "cal_alarm": cfg.get("calendar_alarm") or None,
         "lifts": list(LIFTS), "rules": rules, "spots": out,
     }
     return "window.SKI=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
@@ -1548,22 +1662,27 @@ def hour_says(h) -> str:
 
 def today_days(item: dict, hours: list, windows: list[Window], now: datetime) -> list[dict]:
     """The coming days of one place for docs/today.json, by the place's own clock: the best daylight (or lift)
-    hour of each day, its first window, and the conditions in a few words."""
+    hour of each day, its best window, and the conditions in a few words. Of today only what is still to come counts,
+    while there is any: a window that is over is no reason to go."""
     tz = spot_zone(item)
+    today = now.astimezone(tz).date()
+    lit = [h for h in hours if (h.lifts if isinstance(h, SkiHour) else h.daylight)]
+    left = [h for h in lit if h.time + timedelta(hours=1) > now]
+    if any(h.time.astimezone(tz).date() == today for h in left):
+        lit, windows = left, [w for w in windows if w.end > now.isoformat()]
     best: dict = {}
-    for h in hours:
-        if h.lifts if isinstance(h, SkiHour) else h.daylight:
-            d = h.time.astimezone(tz).date()
-            if d not in best or h.score > best[d].score:
-                best[d] = h
-    first: dict = {}
-    for w in sorted(windows, key=lambda w: w.start):
-        first.setdefault(datetime.fromisoformat(w.start).astimezone(tz).date(), w)
+    for h in lit:
+        d = h.time.astimezone(tz).date()
+        if d not in best or h.score > best[d].score:
+            best[d] = h
+    finest: dict = {}
+    for w in sorted(windows, key=lambda w: (-w.best, w.start)):
+        finest.setdefault(datetime.fromisoformat(w.start).astimezone(tz).date(), w)
     epoch = lambda iso: int(datetime.fromisoformat(iso).timestamp())  # noqa: E731
     days = []
     for i in range(TODAY_DAYS):
-        d = now.astimezone(tz).date() + timedelta(days=i)
-        h, w = best.get(d), first.get(d)
+        d = today + timedelta(days=i)
+        h, w = best.get(d), finest.get(d)
         day = {"d": d.isoformat(), "best": h.score if h else None, "at": int(h.time.timestamp()) if h else None}
         if w:
             day["win"] = [epoch(w.start), epoch(w.end), w.best]
@@ -1604,7 +1723,7 @@ def write_today(out_dir: Path, cfg: dict, now: datetime, world: str, got: dict[s
             places.append(place)
     data = {"generated": int(now.timestamp()), "min_score": cfg["min_score"],
             "defaults": {"surf": cfg.get("calendar_spots") or [], "ski": []}, "places": places}
-    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    put(path, json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 def run_ski(cfg: dict, now: datetime, fetch=fetch_resort, out_dir: Path = ROOT) -> dict[str, list[Window]]:
@@ -1641,10 +1760,10 @@ def run_ski(cfg: dict, now: datetime, fetch=fetch_resort, out_dir: Path = ROOT) 
     site = cfg.get("feed_base", "")
     for rid, (r, _) in resort_hours.items():
         near = [w for w in by_resort[rid] if w.start < horizon and w.end > now.isoformat()]
-        (cal / f"{rid}.ics").write_text(to_ics(near, now, f"Ski: {r['name']}", r["tz"], site, cfg.get("calendar_alarm")),
+        put(cal / f"{rid}.ics", to_ics(near, now, f"Ski: {r['name']}", r["tz"], site, cfg.get("calendar_alarm")),
                                         encoding="utf-8", newline="")
         write_strict_feeds(cal, r, resort_hours[rid][1], find_ski_windows, cfg, now, f"Ski: {r['name']}", site)
-    path.write_text(to_ski_data(cfg, resort_hours, by_resort, now, previous), encoding="utf-8")
+    put(path, to_ski_data(cfg, resort_hours, by_resort, now, previous), encoding="utf-8")
     write_today(out_dir, cfg, now, "ski", resort_hours, by_resort)
     return by_resort
 
@@ -1725,15 +1844,15 @@ def run(cfg: dict, now: datetime, fetch=fetch_spot, out_dir: Path = ROOT, marine
     previous = _read_previous(data_path, "window.SURF=")
     requests_before = NET.requests
     turn = oldest_first(spots, previous, tuple(cfg.get("calendar_spots") or ()))
-    buoys = {}
-    if fetch is fetch_spot:
+    buoys, cells, waiting, fetch_is_real = {}, {}, set(), fetch is fetch_spot
+    if fetch_is_real:
         buoys = fetch_buoys(dict(cfg, spots=spots), now)
         print(f"buoys near {len(buoys)} spots", flush=True)
         winds, plain = fetch_winds(turn, cfg["forecast_days"]), fetch
         print(f"wind over the water at {len(winds)} of {len(spots)} spots", flush=True)
 
         def fetch(spot: dict, days: int, **more) -> list[Hour]:
-            return plain(spot, days, wind=winds.get(spot["id"]), **more)
+            return plain(spot, days, wind=winds.get(spot["id"]), cells=cells, **more)
     if marine_cache is not None:
         sea_hours, with_cache = cfg.get("marine_hours", 6), fetch
         waiting = sea_turns(spots, Path(marine_cache), cfg["forecast_days"], now, sea_hours, cfg.get("marine_share", 1))
@@ -1741,6 +1860,11 @@ def run(cfg: dict, now: datetime, fetch=fetch_spot, out_dir: Path = ROOT, marine
         def fetch(spot: dict, days: int) -> list[Hour]:
             return with_cache(spot, days, cache=Path(marine_cache), now=now, marine_hours=sea_hours,
                               wait=spot["id"] in waiting)
+    if fetch_is_real:           # the grid points of the coarse wave models, once for all spots whose sea is asked for now
+        due = [s for s in turn if s["id"] not in waiting and not (
+            marine_cache is not None and read_marine(Path(marine_cache), s, cfg["forecast_days"], now, sea_hours))]
+        cells.update(fetch_cells(due, cfg["forecast_days"]))
+        print(f"coarse wave models at {len(cells)} points of their grids for {len(due)} spots", flush=True)
     # once the API quota is gone, the spots not yet asked are skipped: so the owner's spots go first, then the
     # ones that have waited longest
     results, quota = _fetch_all(turn, fetch, cfg)
@@ -1775,17 +1899,16 @@ def run(cfg: dict, now: datetime, fetch=fetch_spot, out_dir: Path = ROOT, marine
     docs, cal = out_dir / "docs", out_dir / "docs" / "cal"
     (out_dir / "data").mkdir(exist_ok=True)
     cal.mkdir(parents=True, exist_ok=True)
-    hist_path.write_text(json.dumps([asdict(w) for w in windows], indent=1, ensure_ascii=False) + "\n",
+    put(hist_path, json.dumps([asdict(w) for w in windows], indent=1, ensure_ascii=False) + "\n",
                          encoding="utf-8")
     site = cfg.get("feed_base", "")
     alarm = cfg.get("calendar_alarm")
     zones = {s["id"]: s.get("tz", "Europe/Amsterdam") for s in cfg["spots"]}       # surf.ics can hold more than one
-    (docs / "surf.ics").write_text(to_ics(windows, now, site=site, alarm=alarm, zones=zones),
+    put(docs / "surf.ics", to_ics(windows, now, site=site, alarm=alarm, zones=zones),
                                    encoding="utf-8", newline="")
     for sid, (spot, _) in spot_hours.items():
         feed = [w for w in windows if w.spot_id == sid] if sid in cal_ids else near[sid]
-        (cal / f"{sid}.ics").write_text(
-            to_ics(feed, now, f"Surf: {spot['name']}", spot.get("tz", "Europe/Amsterdam"), site, alarm),
+        put(cal / f"{sid}.ics", to_ics(feed, now, f"Surf: {spot['name']}", spot.get("tz", "Europe/Amsterdam"), site, alarm),
             encoding="utf-8", newline="")
         write_strict_feeds(cal, spot, spot_hours[sid][1], find_windows, cfg, now, f"Surf: {spot['name']}", site)
     known = {s["id"] for s in spots} | {r["id"] for r in cfg.get("resorts", []) if r.get("enabled", True)}
@@ -1796,10 +1919,9 @@ def run(cfg: dict, now: datetime, fetch=fetch_spot, out_dir: Path = ROOT, marine
     for folder in cal.iterdir():
         if folder.is_dir() and not any(folder.iterdir()):
             folder.rmdir()
-    (out_dir / "FORECAST.md").write_text(
-        to_markdown({sid: v for sid, v in spot_hours.items() if sid in cal_ids}, windows, now, len(spot_hours))
+    put(out_dir / "FORECAST.md", to_markdown({sid: v for sid, v in spot_hours.items() if sid in cal_ids}, windows, now, len(spot_hours))
         + "\n", encoding="utf-8")
-    data_path.write_text(to_data(cfg, spot_hours, by_spot, now, previous, buoys), encoding="utf-8")
+    put(data_path, to_data(cfg, spot_hours, by_spot, now, previous, buoys), encoding="utf-8")
     write_today(out_dir, cfg, now, "surf", spot_hours, by_spot)
     print(f"{sum(map(len, by_spot.values()))} window(s) at {len(fresh)} of {len(spots)} spots; "
           f"{len(windows)} in the main feed.")

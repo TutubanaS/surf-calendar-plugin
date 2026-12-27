@@ -10,7 +10,7 @@ rules, and counts how often "5 or more" was right. Standard library only; reads 
 
 What it cannot say: the models' values for past days are their shortest forecasts, so this is the best case, not a
 forecast of days ahead; the measured score is our rules fed with measured numbers, not what a surfer thought; and it is
-the North Sea only. Run it after changing MODEL_WEIGHT, WIND_MODELS or how trains are read."""
+the North Sea only. Run it after changing GRID_MODELS, PERIOD_WEIGHT, WIND_MODELS or how trains are read."""
 from __future__ import annotations
 
 import json
@@ -23,6 +23,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cells  # noqa: E402
 import surfwindows as sw  # noqa: E402
 
 BUOYS = {"ijmuiden.munitiestort.1": (52.549, 4.057), "europlatform.3": (51.998, 3.266), "eurogeul.e13": (52.009, 3.742),
@@ -85,12 +87,14 @@ def station_winds(first: date, last: date) -> dict[tuple[str, str], tuple[float,
 
 
 def models_at(lat: float, lon: float, first: date, last: date) -> dict:
-    """The bot's own requests for the sea at a point, for days that are over."""
+    """The bot's own requests for the sea at a point, for days that are over: the coarse models at the grid points around it."""
     real = sw.get_json
     sw.get_json = lambda url, params, waits=None: json.loads(ask(url, {
         **{k: v for k, v in params.items() if k not in ("forecast_days", "past_days")}, "start_date": first, "end_date": last}))
     try:
-        return sw.fetch_marine({"marine": {"lat": lat, "lon": lon}}, 1)
+        around = {model: cells.shares(at, cells.sea_points(model, [(a, b) for a, b, _ in at]))
+                  for model, at in ((model, sw.cells_around(lat, lon, step)) for model, step in sw.GRID_MODELS.items())}
+        return sw.fetch_marine({"marine": {"lat": lat, "lon": lon}, "cells": around}, 1)
     finally:
         sw.get_json = real
 
@@ -123,14 +127,18 @@ def main(argv: list[str]) -> int:
     print("\nWaves")
     seas, seen = {}, {}
     for code, (lat, lon) in BUOYS.items():
-        seas[code] = m = models_at(lat, lon, first, last)["hourly"]
+        seas[code] = sea = models_at(lat, lon, first, last)
         seen[code] = {what: buoy(code, what, first, last) for what in ("Hm0", "Tm-10", "Th0")}
         height = {t: v / 100 for t, v in seen[code]["Hm0"].items()}
         peak = {t: v * TM10_TO_PEAK for t, v in seen[code]["Tm-10"].items()}
         print(f"  {code}")
-        for sfx in sw._model_suffixes(m):
-            print(f"    {sfx[1:]:18s} {off([(h, height[t]) for t, h in zip(m['time'], m['wave_height' + sfx]) if h and t in height], 'm')}")
-        blend = sw.merge({"hourly": m}, calm(m["time"]))
+        times, by_model = sea["hourly"]["time"], {}
+        for i, t in enumerate(times):
+            for model, h, _ in sw.model_seas(sea, i, None) if t in height else ():
+                by_model.setdefault(model, []).append((h, height[t]))
+        for model, pairs in by_model.items():
+            print(f"    {model:18s} {off(pairs, 'm')}")
+        blend = sw.merge(sea, calm(times))
         for name, get, truth, unit in (("the bot's height", lambda h: h.wave_h, height, "m"),
                                        ("the bot's period", lambda h: h.wave_t, peak, "s")):
             print(f"    {name:18s} {off([(get(h), truth[key(h)]) for h in blend if key(h) in truth], unit)}")
@@ -139,7 +147,7 @@ def main(argv: list[str]) -> int:
     for sid, code, station in SPOTS:
         spot = {k: v for k, v in spots[sid].items() if k != "tide"}
         obs = seen[code]
-        hours = [h for h in sw.merge({"hourly": seas[code]}, calm(seas[code]["time"]), spot=spot) if 7 <= h.time.hour <= 17
+        hours = [h for h in sw.merge(seas[code], calm(seas[code]["hourly"]["time"]), spot=spot) if 7 <= h.time.hour <= 17
                  and all(key(h) in obs[w] for w in obs) and (station, key(h)) in measured and key(h) in winds[station, True]]
         for sea in (False, True):
             said = right = real = 0

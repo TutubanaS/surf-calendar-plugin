@@ -5,9 +5,9 @@
 // over into a snowflake, then the other phone, through the mountains on its day card into theirs, and
 // out again for their score and for what to take.
 import {bay, load, breath} from './art/bay.js';
-import {CELL} from './art/folk.js';
+import {surfer} from './art/folk.js';
 import {gear} from './art/gear.js';
-import {flow, band, even} from './art/flow.js';
+import {flow, band, even, flecks} from './art/flow.js';
 import {cams, lit} from './art/cams.js';
 import {app, MELT} from './art/app.js';
 const $ = id => document.getElementById(id), stage = document.querySelector('.stage'), track = document.querySelector('.track'), cv = $('model'), phone = $('phone'), slope = $('slope'), root = document.documentElement;
@@ -37,11 +37,12 @@ const CARD = {l: 49 / 1320, r: 1 - 1271 / 1320, t: 540 / 2868, b: 1 - 1319 / 286
 // the other phone's map lies in the same place on its screen (site/img/skimap.webp): one of the mountain model's units is this much of the screen (site/bake.mjs: 400 pixels of zoom 12 are 2.4 units; the app's map stands at zoom 12.5)
 const UNIT2 = 400 / 2.4 * Math.SQRT2 * 3 / 1320;
 
-let W = 0, H = 0, narrow = false, pw = 0, ph = 0, model = null, res = Math.min(devicePixelRatio || 1, matchMedia('(pointer:coarse)').matches ? 1.6 : 2), now = 0, last = 0, clock = 3.2, seen = true, slow = 0;
+let W = 0, H = 0, side_ = 0, narrow = false, rem = 16, pw = 0, ph = 0, model = null, res = Math.min(devicePixelRatio || 1, matchMedia('(pointer:coarse)').matches ? 1.6 : 2), now = 0, last = 0, clock = 3.2, seen = true, slow = 0;
 function size() {
   const wide = innerWidth, tall = stage.clientHeight; if (wide === W && Math.abs(tall - H) < 2) return;
-  const was = narrow; W = wide; H = tall; narrow = W < 832; pw = narrow ? Math.min(W * .68, H * (H < 640 ? .54 : .62) / 2.17) : Math.min(H * .76 / 2.17, W * .27); ph = pw * 2.1727;
-  coin = narrow ? W * .36 : H * .28; stage.style.setProperty('--pw', pw + 'px'); stage.style.setProperty('--coin', coin + 'px'); lead(); fit(); sized(); if (model && was !== narrow) name();
+  const was = narrow; W = wide; H = tall; narrow = W < 832; pw = narrow ? Math.min(W * .68, H * (H < 640 ? .54 : .62) / 2.17) : Math.min((H > 900 ? 684 + (H - 900) * .2 : H * .76) / 2.17, W * .27); ph = pw * 2.1727;      // on a tall screen the phone grows slower than the screen
+  rem = parseFloat(getComputedStyle(root).fontSize); side_ = Math.min(W, 90 * rem);      // how wide the words and the phone stand apart: with the words, not with the screen
+  coin = narrow ? W * .36 : film_() ? H * .28 : ph * .37; stage.style.setProperty('--pw', pw + 'px'); stage.style.setProperty('--coin', coin + 'px'); lead(); fit(); sized(); if (model && was !== narrow) name();
 }
 // how far down the words of the opening reach: the phones begin there
 let words = 260, coin = 200, foot2 = 300; const lead = () => { boxes = {}; const g = $('g2').lastElementChild; foot2 = g.offsetHeight + g.offsetTop; words = narrow ? $('lead').getBoundingClientRect().bottom - stage.getBoundingClientRect().top : H * .14; };
@@ -94,6 +95,18 @@ function tags(c, all, p) {
     el.style.setProperty('--dx', dx.toFixed(1) + 'px'); el.style.opacity = v; el.style.visibility = v > .01 ? 'visible' : 'hidden'; el.style.transform = `translate(${mid.toFixed(1)}px,${(g[1] - lift + (1 - v) * 14).toFixed(1)}px) translate(-50%,-50%)`;
   }
 }
+// A bubble at the surfer: beside them, or over their head where the screen is narrow. Its tail ends at them, and it opens from there.
+// `under`: how far down it may reach, where another label stands below it
+function bubble(id, v, x, y, h, under = H) {
+  const el = $(id); set(el, 'visibility', v > .01 ? 'visible' : 'hidden'); set(el, 'opacity', +Math.min(1, v * 1.4).toFixed(3)); if (v <= .01) return;
+  const [w, t] = boxes[id] || (boxes[id] = [el.offsetWidth, el.offsetHeight]), edge = narrow ? 14 : 40, right = W - (narrow ? 34 : Math.max(14, W / 2 - 50 * rem) + 96), top = narrow ? 74 : 96, beside = !narrow && x + h * .62 + w <= right;
+  const tip = !beside ? [x + h * .1, y - h * .85] : [x + h * .41, y - h * .56], left = !beside ? clamp(tip[0] - w * .5, edge, right - w) : Math.min(x + h * .62, right - w), up = !beside ? Math.max(top, Math.min(under, tip[1] - h * .2) - t) : clamp(tip[1] - t * .5, top, H - t - 24);
+  // where the way from the tip to the bubble's middle meets its edge
+  const cx = left + w / 2 - tip[0], cy = up + t / 2 - tip[1], cut = 1 - Math.min(w / 2 / Math.max(1, Math.abs(cx)), t / 2 / Math.max(1, Math.abs(cy))), long = Math.hypot(cx, cy) * Math.max(0, cut) + 6, ox = tip[0] - left, oy = tip[1] - up;
+  const tail = el.lastElementChild; tail.style.transform = `translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) rotate(${Math.atan2(cy, cx).toFixed(4)}rad) scaleX(${(long / 100).toFixed(4)})`;
+  el.style.transformOrigin = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`; el.style.transform = `translate(${left.toFixed(1)}px,${up.toFixed(1)}px) scale(${(.72 + .28 * v).toFixed(4)})`;
+}
+const during = (p, a, b, c, d) => step(p, a, b) * (1 - step(p, c, d)), ride = surfer(); let went = 0, push = 0, wentAt = 0, flurry = [], later = []; const g2_ = () => stream.getContext('2d');
 const logmix = (a, b, t) => Math.exp(mix(Math.log(a), Math.log(b), t));
 
 const row = DARK || root.classList.contains('film') ? null : cams($('shots'), lit()), shots = row ? row.shots : [...document.querySelectorAll('.shot')];
@@ -108,12 +121,12 @@ function place(q) {
   playing = !film && !calm.matches && d < .03; tone += ((d < .05 && showing ? 1 : 0) - tone) * (1 - Math.exp(-beat_ * 3.4)); set(box, 'visibility', d < .2 ? 'visible' : 'hidden'); set(box, 'opacity', +(1 - step(d, 0, .12)).toFixed(3));
   { const t = +tone.toFixed(2), v = 1 - step(d, .02, .16); set(dawn, 'opacity', +v.toFixed(3)); set(dawn, 'visibility', v > .01 ? 'visible' : 'hidden'); set(cold_, 'opacity', t); set(snow_0, 'opacity', t); set(sea_0, 'opacity', 1 - t); set(sun_0, 'opacity', 1 - t); }      // (no sun while it snows)
   const s0 = narrow ? Math.min(1, (H - words - 40) / ph) : 1, top = words + ph * s0 / 2, tilt = 1 - step(d, .02, .17), score = step(p, .52, .6), aside = step(p, .7, .73), over = step(p, .785, .885), flip = 180 * over;
-  const sea = narrow ? {x: W / 2, y: top + 18, near: s0} : {x: W * .67, y: H * .54, near: 1};
-  const rest = {x: narrow ? W / 2 : W * .7, y: narrow ? H - ph * .5 - H * .035 : H * .53, near: 1};
+  const sea = narrow ? {x: W / 2, y: top + 18, near: s0} : {x: W / 2 + side_ * .17, y: H * .54, near: 1};
+  const rest = {x: narrow ? W / 2 : W / 2 + side_ * .2, y: narrow ? H - ph * .5 - H * .035 : H * .53, near: 1};
   // between the worlds: the phone in the middle with the sun at its shoulder; it turns over and is the other phone
   const pair = {x: W / 2, y: H * (film ? .55 : narrow ? .605 : .57), near: narrow ? .8 : .92};
   // at the racks: both again, side by side, with what they would take
-  const kn = narrow ? Math.min(1, W * .44 / pw) : .8, kits = [-1, 1].map(s => ({x: W / 2 + s * pw * kn * (narrow ? .54 : .57), y: (film ? H * .3 : narrow ? foot2 + 22 : foot2 + 34) + ph * kn / 2 + (s > 0 ? H * .025 : 0) + (1 - rise) * H, near: kn}));
+  const kn = narrow ? Math.min(1, W * .44 / pw) : .8, kits = [-1, 1].map(s => ({x: W / 2 + s * pw * kn * (narrow ? .54 : .57), y: (film ? H * .3 : narrow ? foot2 + 22 : foot2 + 34 + Math.max(0, H - foot2 - ph * kn - 184) * .45) + ph * kn / 2 + (s > 0 ? H * .025 : 0) + (1 - rise) * H, near: kn}));
   const flat = DARK ? 0 : step(cam, 0, .2), steady = 1 - flat + flat * step(p, .73, .79), one = kitted ? kits[0] : dive ? into(d, CARD, sea) : {x: mix(rest.x, pair.x, aside), y: mix(rest.y + (narrow ? H * (H < 640 ? .19 : .14) * score : 0), pair.y, aside) + H * 1.1 * flat * (1 - step(p, .722, .805)), near: mix(1, pair.near, aside)};
   put(phone, d < .82 || p > .39 && flip < 90 || p > 1.675, one.x, one.y, kitted ? [-9 + sway + held2[0] * 10, 3, -2.5] : dive ? [(-17 + held2[0] * 16) * tilt, (6 - held2[1] * 10) * tilt, 4 * tilt] : [(-24 * (1 - aside) * (1 - flat) + sway * steady) * score + flip, 7 * score * (1 - aside * .7) * (1 - flat), 3 * score * (1 - aside) * (1 - flat)], one.near);
   $('sheet').style.transform = `translateY(${(100 * (1 - step(p, .535, .6) + step(p, .7, .7205))).toFixed(2)}%)`;
@@ -122,7 +135,7 @@ function place(q) {
   put(slope, (flip >= 90 && d2 < .82 || out2 && drop < 1 || p > 1.675), two.x, two.y, kitted ? [9 - sway + held2[0] * 10, 3, 2.5] : out2 ? [0, 0, 0] : [flip - 180 + (sway * 2 + held2[0] * 14) * tilt2 * over, (2 + 3 * over - held2[1] * 8) * tilt2, 0], two.near);
   // the model
   const falls = step(p, .825, .87) * (1 - step(p, .9, .945)), live = falls > 0 || (winter ? d2 > .15 && gone2 < 1 && !room : gone < 1 && d > .15); cv.style.visibility = live ? 'visible' : 'hidden'; cv.style.opacity = falls ? falls : winter ? step(d2, .16, .32) * (1 - gone2) : dive ? step(d, .16, .3) : 1 - gone;
-  const windy = winds ? step(tale, 1.31, 1.35) * (1 - step(p, 1.30, 1.335)) : 0, bent = !dive && arrows ? step(p, .15, .19) * (1 - step(p, .345, .372)) : 0;
+  const snowy = !falls && live && winter && d2 === 1 ? step(p, 1.13, 1.17) * (1 - step(p, 1.37, 1.394)) : 0, windy = winds ? step(tale, 1.31, 1.35) * (1 - step(p, 1.30, 1.335)) : 0, bent = !dive && arrows ? step(p, .15, .19) * (1 - step(p, .345, .372)) : 0;
   if (live && model) {
     let c, e;
     if (falls) { cv.style.clipPath = 'none'; c = {x: 0, y: 0, yaw: 0, pitch: 30, d: 3, s: W, sx: W / 2, sy: H / 2}; e = {mode: 1, rise: 0, title: 0, swell: 0, time: clock, sec: clock}; }      // only the snow
@@ -138,31 +151,45 @@ function place(q) {
       const f = frameOf(one, CARD), k = dive ? 1 - step(d, .32, 1) : shrink; window_(f, dive ? 1 : shrink, dive ? one.near : 0, dive ? 1 - step(d, .55, .74) : 1);
       c = eye(Math.min(p, .40), W); c.sx = mix(W * (narrow ? .5 : .5 - .05 * step(p, .1, .2)), f.x + PIN[0] * f.w, k); c.sy = mix(H * (film ? .46 : mix(narrow ? .4 : .5, narrow ? .6 : .68, step(p, .1, .2))), f.y + PIN[1] * f.h, k); c.s = logmix(c.s, UNIT * f.w, k); c.d = logmix(c.d, 14, k);
       if (dive) { const v = step(d, .34, .9); c.x *= v; c.y *= v; c.yaw *= v; c.pitch = mix(90, c.pitch, v); }
-      e = {mode: 0, rise: 1, swell: 1 - .8 * bent, title: (1 - step(p, .15, .19)) * step(d, .5, .75), time: clock * .2, at: [-.78, -.47, 135]};
+      e = {mode: 0, rise: 1, swell: 1 - .42 * bent, sheen: bent, title: (1 - step(p, .15, .19)) * step(d, .5, .75), time: clock * .2, at: [-.78, -.47, 135]};
     }
     model.draw(c, e);
+    if (snowy) {
+      const g = stream.getContext('2d'), k = stream.width / W, list = []; if (!windy) { g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H); }
+      if (!calm.matches) for (const [i, [x, y, z, tall, , way, , there]] of model.folk.entries()) {
+        if (there < .3) continue; const s = model.spot(c, [x, y, z]), h = tall * c.s * c.d / s[2], hard = there * (.45 + .55 * Math.min(1, Math.abs(way))), side = way < 0 ? 1 : -1;
+        for (let n = 0; n < 9; n++) { const t = clock * 1.9 + n / 9 + i * .37, m = Math.floor(t), u = t - m, a = Math.sin(n * 41.3 + m * 7.7), b = Math.sin(n * 17.9 + m * 3.1); list.push([s[0] + side * h * (.12 + (.3 + .16 * a) * u), s[1] - h * (.02 + (.34 + .2 * b) * u - .42 * u * u), h * .034 * (1.2 + a * .5) * Math.min(1, u * 7) * (1 - u) ** .7 * hard]); }
+      }
+      if (!windy) flurry = list; else later = list;
+    }
     if (windy) {
       const time = calm.matches ? 3 : clock, k = stream.width / W, at = (x, y) => { const g = model.spot(c, [x, y, winds.high(x, y)]); return [g[0], g[1], g[2], c.s * c.d / g[2]]; };
-      winds.arrows({W, H, k, at, time: time * 1.5, size: narrow ? .026 : .02, alpha: windy * .55}); const head = band(stream.getContext('2d'), winds.way, {at, to: mix(.12, narrow ? .6 : .62, step(tale, 1.32, 1.47)) + .3 * step(p, 1.27, 1.33), time: time * 1.5, wide: narrow ? .045 : .036, alpha: windy, k, tip: true});
+      winds.arrows({W, H, k, at, time: time * 1.5, size: narrow ? .026 : .02, alpha: windy * .55, keep: model.folk.filter(w => w[7] > .3).map(([x, y, z, tall]) => { const s = model.spot(c, [x, y, z]), h = tall * c.s * c.d / s[2]; return [s[0], s[1] - h * .42, h * .85]; })}); const head = band(stream.getContext('2d'), winds.way, {at, to: mix(.12, narrow ? .6 : .62, step(tale, 1.32, 1.47)) + .3 * step(p, 1.27, 1.33), time: time * 1.5, wide: narrow ? .045 : .036, alpha: windy, k, tip: true});
+      if (later.length) flecks(g2_(), later, snowy, 'rgba(24,44,96,.3)'); later = [];
       if (head) tags(c, [['gust', [...head, winds.high(...head)], 1.40, 1.43, 1.57, 1.60, .1 * c.s]], tale);
     }
+    if (flurry.length) { flecks(stream.getContext('2d'), flurry, snowy, 'rgba(24,44,96,.3)'); flurry = []; }
     if (bent) {
       // how far the one swell has come: out at sea, round the point, into the bay
       const go = mix(mix(mix(narrow ? .45 : .36, narrow ? .73 : .67, step(p, .168, .2)), narrow ? .81 : .79, step(p, .212, .248)), .93, step(p, .268, .312)), two = step(p, .268, .312), time = calm.matches ? 3 : clock, k = stream.width / W, at = (x, y) => { const g = model.spot(c, [x, y, .075]); return [g[0], g[1], g[2], c.s * c.d / g[2]]; };
-      arrows({W, H, k, at, time, size: narrow ? .019 : .015, alpha: bent * .34}); const g = stream.getContext('2d'), wide = narrow ? .03 : .024;
-      band(g, ways[1], {at, to: .6 + .4 * two, time, wide: wide * .8, alpha: bent * two, k}); const head = band(g, ways[0], {at, to: go, time, wide, alpha: bent, k, rider: [model.paper, CELL, narrow ? .2 : .17]});
-      // its number is said where it is known: out at sea, and in the bay
-      const there = p > .26, el = $('ride'), size = narrow ? .2 : .17; if (el.there !== there) { el.there = there; el.firstElementChild.textContent = there ? 'La Baie' : 'Open sea'; el.lastElementChild.textContent = there ? '1.3 m' : '2.1 m'; boxes = {}; }
-      if (head) tags(c, [there ? ['ride', [...head, .075], .3, .315, .345, .365, narrow ? -74 : size * .78 * c.s] : ['ride', [...head, .075], .178, .192, .214, .226, size * .78 * c.s], H > 600 && ['open', [-.2, -.19, .07], .285, .305, .345, .365]].filter(Boolean), p);
+      arrows({W, H, k, at, time, size: narrow ? .019 : .015, alpha: bent * .26}); const g = stream.getContext('2d'), wide = narrow ? .03 : .024, size = narrow ? .22 : .19;
+      // the faster the swell is carried on, the lower the surfer goes
+      { const by = Math.abs(go - went) / Math.max(.004, clock - wentAt); push += ((calm.matches || clock === wentAt ? 0 : clamp(by * 2.6)) - push) * (1 - Math.exp(-beat_ * 4)); went = go; wentAt = clock; }
+      band(g, ways[1], {at, to: .6 + .4 * two, time, wide: wide * .8, alpha: bent * two, k, lively: .7});
+      const me = ride(time, size * c.s * k, push), head = band(g, ways[0], {at, to: go, time, wide, alpha: bent, k, rider: [me, me.width, size], lively: .75 + .25 * push});
+      if (head && !film) { const [x, y, , unit] = at(...head), h = size * unit; bubble('c1', during(p, .176, .194, .212, .226), x, y, h); bubble('c2', during(p, .23, .246, .266, .281), x, y, h); bubble('c3', during(p, .29, .306, .335, .355), x, y, h, narrow && H > 600 ? at(-.2, -.19)[1] - 92 : H); }
+      // (the film has its subtitles for that, and the number alone at the surfer)
+      if (head && film) { const there = p > .26, el = $('ride'); if (el.there !== there) { el.there = there; el.firstElementChild.textContent = there ? 'La Baie' : 'Open sea'; el.lastElementChild.textContent = there ? '1.3 m' : '2.1 m'; boxes = {}; } tags(c, [there ? ['ride', [...head, .075], .3, .315, .345, .365, size * .84 * c.s] : ['ride', [...head, .075], .178, .192, .214, .226, size * .84 * c.s]], p); }
+      if (H > 600) tags(c, [['open', [-.2, -.19, .07], .285, .305, .345, .365]], p);
     }
   }
-  if (row) row.show(Math.abs(step_ - 6) < .02 && Math.abs(want() - 6) < .02, step_ > 4.5 && step_ < 8); at_.visibility = bent > 0 || windy > 0 ? 'visible' : 'hidden';
+  if (row) row.show(Math.abs(step_ - 6) < .02 && Math.abs(want() - 6) < .02, step_ > 4.5 && step_ < 8); at_.visibility = bent > 0 || windy > 0 || snowy > 0 ? 'visible' : 'hidden';
   if (H <= 600) $('open').style.visibility = 'hidden';      // (no room for a second label beside the words)
   if (p >= .38 || !bent) for (const id of ['ride', 'open']) $(id).style.visibility = 'hidden';
   if (p < 1.14 || p > 1.37) for (const id of ['high', 'low']) $(id).style.visibility = 'hidden';
   if (!windy) $('gust').style.visibility = 'hidden';
   const o = step(d, .06, .24); show($('b0'), 1 - o, 0);
-  beat('c1', p, .172, .192, .214, .228); beat('c2', p, .226, .242, .268, .282); beat('c3', p, .282, .3, .335, .355); beat('b3', p, .575, .61, .69, .72); if (!DARK) beat('cams', cam, .16, .32, .84, .98); shots.forEach((el, i) => { const n = shots.length, v = step(cam, .14 + i * .03, .38 + i * .03), side = narrow ? 1 : (i % 3) - 1 || (i % 2 ? .4 : -.4); set(el, 'transform', `translate(${(side * (1 - v) * W * .3).toFixed(1)}px,${((1 - v) * H * .4).toFixed(1)}px) rotate(${([-1.6, 1.1, 1.7, 1.3, -1.2][i % 5] * (narrow ? .6 : 1) + side * 12 * (1 - v)).toFixed(2)}deg)`); }); beat('w1', tale, 1.12, 1.165, 1.275, 1.315); beat('w2', tale, 1.37, 1.42, 1.57, 1.605); beat('g1', p, 1.54, 1.575, 1.67, 1.70); beat('g2', p, 1.755, 1.80, 3, 3.1);
+  if (!bent) for (const id of ['c1', 'c2', 'c3']) set($(id), 'visibility', 'hidden'); beat('b3', p, .575, .61, .69, .72); if (!DARK) beat('cams', cam, .16, .32, .84, .98); shots.forEach((el, i) => { const n = shots.length, v = step(cam, .14 + i * .03, .38 + i * .03), side = narrow ? 1 : (i % 3) - 1 || (i % 2 ? .4 : -.4); set(el, 'transform', `translate(${(side * (1 - v) * W * .3).toFixed(1)}px,${((1 - v) * H * .4).toFixed(1)}px) rotate(${([-1.6, 1.1, 1.7, 1.3, -1.2][i % 5] * (narrow ? .6 : 1) + side * 12 * (1 - v)).toFixed(2)}deg)`); }); beat('w1', tale, 1.12, 1.165, 1.275, 1.315); beat('w2', tale, 1.37, 1.42, 1.57, 1.605); beat('g1', p, 1.54, 1.575, 1.67, 1.70); beat('g2', p, 1.755, 1.80, 3, 3.1);
   // the racks
   const below = narrow && !film ? H - foot2 - 22 - ph * kn - H * .025 : 0;      // (on a phone the two that were picked stand under the phones, where there is room for them)
   rackAt.visibility = room ? 'visible' : 'hidden'; if (room && racks) racks({W, H, k: rack.width / W, run: part(p, 1.505, 1.735), pick: part(p, 1.70, 1.80), clear: step(p, 1.745, 1.805), picks: kits.map((k, i) => below > 170 ? [k.x + (i ? 1 : -1) * W * .02, H - below + 6, Math.min(below - 34, H * .36)] : [k.x + (i ? 1 : -1) * pw * kn * (narrow ? .5 : .98), k.y - (1 - rise) * H - ph * kn * (narrow ? .56 : .47), ph * kn * (narrow ? .8 : .98)]), narrow, time: clock, still: calm.matches});
@@ -222,7 +249,7 @@ const STOPS = [['The start'], ['Worth the trip?', 'surf'], ['Out at sea'], ['Rou
 const stops = STOPS.map(([name, sign], i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', name); b.className = (sign ? 'big' : '') + (i >= COLD ? ' cold' : ''); b.innerHTML = `<i>${sign ? `<svg viewBox="0 0 24 24" aria-hidden="true">${SIGN[sign]}</svg>` : ''}</i>`; b.addEventListener('click', () => { go(i); b.blur(); }); rail.append(b); return b; });
 let long = 0, was = -1, dive = 0, dived = 9, here = -1, bend = [22, 7, 24]; const TOP = 16, side = y => bend[0] + bend[1] * Math.sin(y / bend[2]);
 function swim() {
-  const h = Math.round(Math.min(H * (narrow ? .46 : .64), 640)); if (h !== long) {
+  const h = Math.round(Math.min(H * (narrow ? .46 : .64), 40 * rem)); if (h !== long) {
     long = h; bend = narrow ? [13, 3.200, 15] : [26, 7, 24]; rail.style.height = h + 'px'; let d = ''; for (let y = TOP; y <= h - TOP; y += 3) d += (d ? 'L' : 'M') + side(y).toFixed(1) + ' ' + y; for (const p of [case_, sea_, done_]) p.setAttribute('d', d);
     const at = i => mix(TOP, h - TOP, i / LAST), g = line.querySelector('#deep'), cut = at(COLD - .5) / h; g.setAttribute('y2', h); g.children[1].setAttribute('offset', cut - .04); g.children[2].setAttribute('offset', cut + .04); stops.forEach((b, i) => { b.style.left = side(at(i)) + 'px'; b.style.top = at(i) + 'px'; }); was = -1;
   }
@@ -258,7 +285,7 @@ new IntersectionObserver(e => { const was = seen; seen = e[0].isIntersecting; if
 requestAnimationFrame(frame);
 (async () => {
   try {
-    const [data] = await Promise.all([load('art/model.bin.gz'), document.fonts.load('900 100px Archivo')]); lead(); const made = await bay(cv, data); if (!made) throw new Error('no WebGL');
+    const [data] = await Promise.all([load('art/model.bin.gz'), document.fonts.load('900 100px Archivo')]); lead(); const made = await bay(cv, data, film_() ? undefined : [3, 4]); if (!made) throw new Error('no WebGL');
     model = made; await name(); arrows = flow(stream, data.meta.ways); ways = [23, 19].map(i => even(data.meta.ways[i], 3));      // (the one through the water of La Baie, on which the surfer stops before the sand, and the one that ends at La Cathédrale)
     if (!film_()) made.draw(eye(0, W), {mode: 0, rise: 1, swell: 1, title: 1, time: 0, at: [-.78, -.47, 135], big: 1});      // (once unseen: the first drawing of all is slow)
   } catch (e) { console.warn(e); root.classList.add('flat'); }

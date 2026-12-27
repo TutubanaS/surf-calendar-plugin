@@ -56,6 +56,8 @@ a{color:inherit;text-underline-offset:.2em}
 .top .upd{margin-left:auto}
 .verdict{font-weight:800;font-stretch:125%;font-size:1.9rem;line-height:1.06;letter-spacing:-.015em;
 margin:1.5rem 0 .75rem;text-wrap:balance;overflow-wrap:anywhere}
+.stale{margin:0;padding:.6rem 1rem;background:#FFE9DB;color:#5E2607;text-align:center;font-weight:600} .stale[hidden]{display:none}
+.stale button{margin-left:.5rem;padding:.2rem .8rem;border:1px solid currentColor;border-radius:999px;background:none;color:inherit;font:inherit;cursor:pointer}
 .sub{margin:0}
 .srow{display:flex;align-items:stretch;gap:.3rem;margin-top:1.5rem;scroll-margin-top:1rem}
 .srow .search{flex:1;min-width:0}
@@ -316,8 +318,10 @@ opacity:0;transform:translateX(3rem);pointer-events:none;transition:opacity .25s
 @media (max-width:36rem){.gearp{left:1rem;right:1rem;top:.9rem;bottom:3.6rem;gap:.4rem;grid-template-rows:auto;grid-auto-rows:minmax(0,1fr)} .gearp h4{font-size:1.05rem}
  .gearp .gear-t{display:grid;grid-template-columns:auto 1fr;align-content:center;align-items:center;gap:.3rem .45rem;padding:.45rem .6rem;background:color-mix(in srgb,#fff 68%,transparent)}
  .gearp .gear-x{display:contents} .gearp .gear-x p{display:none}
+ .gearp:has(.stay){grid-template-rows:auto auto;grid-auto-rows:minmax(0,1fr)} .gearp .gear-t.stay{padding:.5rem .7rem;gap:.15rem .45rem} .gearp .gear-t.stay .gear-x p{display:block;grid-column:1/-1;font-size:.8125rem;line-height:1.35}
  .gearp .gear-a{width:1.75rem;height:1.75rem;border-radius:.4rem} .gearp .gear-a svg{width:1.55rem;height:1.55rem} .gearp .gear-icon{width:1.1rem!important;height:1.1rem!important}
  .gearp .gear-x b{grid-column:1/-1;font-size:.875rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden} .ski-scene .gearp{bottom:3.6rem}
+ @media (max-width:23rem){.gearp h4 small{display:block;margin:0}}      /* no room beside the button: the hours go under the title */
  .scene{min-height:17.5rem!important}
  .gearb{right:.7rem;top:auto;margin-top:0;bottom:.7rem;width:auto;height:2.2rem;padding:0 .45rem 0 .85rem;display:inline-flex;align-items:center;gap:.1rem;border-radius:999px;
  background:var(--foam);color:var(--sea);opacity:1;font-family:inherit;font-weight:700;font-size:.8125rem;box-shadow:0 2px 10px rgba(0,0,0,.28)}
@@ -506,7 +510,8 @@ font-stretch:112%;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-over
 /* the small map that comes down under the days once the big one has gone, and stays while the table or the charts are read:
    it takes no room in the page, so nothing moves when it comes or goes */
 .minis{position:sticky;top:var(--under,7rem);z-index:5;height:0}
-.minis::before{content:"";position:absolute;top:0;left:-100vw;right:-100vw;height:7rem;background:var(--sea)}
+/* its ground reaches a little way up behind the days, so nothing shows through between the two */
+.minis::before{content:"";position:absolute;top:-.5rem;left:-100vw;right:-100vw;height:7.5rem;background:var(--sea)}
 .mini{position:absolute;left:0;right:0;top:0;height:6.5rem;box-sizing:border-box;display:flex;align-items:center;gap:1.4rem;padding:.4rem;border:1px solid var(--line);border-radius:.9rem;
 background:var(--deep);color:var(--foam);font:inherit;text-align:left;cursor:pointer}
 .mini,.minis::before{visibility:hidden;transform:translateY(-7.2rem);transition:transform .34s cubic-bezier(.3,.7,.2,1),visibility .34s}
@@ -714,6 +719,7 @@ background:var(--deep);color:var(--foam);box-shadow:0 1rem 3rem rgba(0,0,0,.45);
 .sbtn{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:none;color:var(--foam);
 padding:.38rem .9rem;font-size:.8125rem;font-weight:600;text-decoration:none;cursor:pointer}
 .sbtn:hover{border-color:var(--muted)}
+#sub .sbtn{color:inherit;border-color:currentColor;margin-top:.5rem}
 .sbtn.main{background:var(--foam);color:var(--sea);border-color:var(--foam)}
 .subl{margin:0;font-size:.75rem;color:var(--muted);overflow-wrap:anywhere}
 .subl code{font:inherit;color:var(--foam)}
@@ -889,7 +895,7 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
  .srcbar{flex-basis:100%;min-width:0;margin-left:0;flex-wrap:nowrap}
  .srcbar label{white-space:nowrap}
  .srcbar select{flex:1;min-width:0}
- .srcnote{display:none}
+ .srcnote:not(.srcbad){display:none}
  .scene{margin-top:.8rem;padding:.9rem 1rem 4rem}
  .scene .say{font-size:1.2rem;min-height:0}
  .saymore{font-size:.875rem;line-height:1.45}
@@ -901,7 +907,7 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
  .mapctl button{min-width:2.75rem;height:2.75rem}
  .attr{max-width:calc(100% - .6rem);box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .whead{margin-top:1rem}
- .mini{gap:.8rem;height:6rem} .minis::before{height:6.4rem} .minip{flex:0 0 7.75rem} .minit{display:none} .minir{flex:1;min-width:0;gap:.15rem;font-size:.8125rem} .miniu{margin-right:.4rem} .minir .mt{display:inline}
+ .mini{gap:.8rem;height:6rem} .minis::before{height:6.9rem} .minip{flex:0 0 7.75rem} .minit{display:none} .minir{flex:1;min-width:0;gap:.15rem;font-size:.8125rem} .miniu{margin-right:.4rem} .minir .mt{display:inline}
  .daybar{margin-top:0}
  /* the photograph has the way back and the star on it; the bar with the name comes in once it has scrolled away */
  .detail{--h:18.125rem}
@@ -945,8 +951,26 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
  .ga-bar{transform:none} .ga-draw{stroke-dashoffset:0} .ga-fade{opacity:1}
 }
 </style>
+<script>
+// The forecast is read from the first of these places; the next one is asked when it says no, or nothing for eight seconds
+const FROM = [''];
+const forecastFiles = [['data.js', 'SURF'], ['ski.js', 'SKI']].map(([file, name]) => new Promise(done => {
+  let asked = 0, failed = 0;
+  const ask = k => {
+    if (k !== asked || k === FROM.length || window[name]) return;
+    asked++;
+    const s = document.createElement('script'), late = setTimeout(() => ask(k + 1), 8000);
+    s.src = FROM[k] + file;
+    s.onload = () => { clearTimeout(late); done(); };
+    s.onerror = () => { clearTimeout(late); ask(k + 1); if (++failed === FROM.length) done(); };
+    document.head.append(s);
+  };
+  ask(0);
+}));
+</script>
 </head>
 <body>
+<p class="stale" id="stale" role="status" hidden><span></span> <button type="button">Reload</button></p>
 <div class="page">
   <aside class="side">
     <div class="pad lead">
@@ -994,22 +1018,21 @@ border-left:1px solid color-mix(in srgb,var(--foam) 30%,transparent);border-righ
   </div>
 </dialog>
 
-<script src="data.js"></script>
-<script src="ski.js"></script>
 <script src="design/gear.js"></script>
 <script src="design/jokes.js"></script>
 <script src="design/gear-view.js"></script>
 <script src="about/index.js"></script>
 <script>
-(() => {
+function forecast() {
 'use strict';
 let D = window.SURF;
 const el = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g,
   c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 if (!D || !D.spots || !D.spots.length) {
-  el('verdict').textContent = 'No forecast yet.';
-  el('sub').textContent = 'The forecast is rebuilt every 3 hours. Try again in a few minutes.';
+  el('verdict').textContent = 'We cannot reach the forecast.';
+  el('sub').textContent = 'Check your connection, or try again in a few minutes. ';
+  el('sub').append(Object.assign(document.createElement('button'), {type: 'button', className: 'sbtn', textContent: 'Try again', onclick: () => location.reload()}));
   return;
 }
 
@@ -1205,7 +1228,7 @@ let favs = loadFavs();
 const saveFavs = () => { try { localStorage.setItem(KEY, JSON.stringify([...favs])); } catch (e) { /* not fatal */ } };
 function readHash() {
   const o = {};
-  location.hash.slice(1).split('&').forEach(kv => { const i = kv.indexOf('='); if (i > 0) o[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); });
+  location.hash.slice(1).split('&').forEach(kv => { const i = kv.indexOf('='); if (i > 0) try { o[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); } catch (e) { /* a broken link opens the page without it */ } });
   return o;
 }
 const rank = s => (s.next ? 100 + s.next.best : s.best.score);
@@ -1396,6 +1419,12 @@ function refreshAll() {
   renderSea();
   renderDetail();
 }
+// a source that did not load is not left standing as the chosen one: every number is the blend again, and the picker says so
+function backToBlend() {
+  source = 'blend';
+  try { localStorage.setItem(SRC_KEY, source); } catch (e) { /* not fatal */ }
+  D.spots.forEach(s => { if (s.shown && s.shown !== 'blend') applyValues(s, null); });
+}
 async function setSource(v) {
   source = v;
   try { localStorage.setItem(SRC_KEY, v); } catch (e) { /* not fatal */ }
@@ -1403,6 +1432,7 @@ async function setSource(v) {
   state.loading = v !== 'blend';
   renderDetail();
   for (const s of todo) await ensureSource(s);
+  if (cur().srcError) backToBlend();
   D.spots.forEach(s => { if (!todo.includes(s) && s.shown && s.shown !== 'blend') applyValues(s, null); });   // the rest go back to the blend
   state.loading = false;
   refreshAll();
@@ -1413,7 +1443,7 @@ function syncSource() {       // a spot opened while a single model is chosen ge
   if (source === 'blend' || s.shown === source) return;
   state.loading = true;
   renderDetail();
-  ensureSource(s).then(() => { state.loading = false; refreshAll(); });
+  ensureSource(s).then(() => { state.loading = false; if (s.srcError) backToBlend(); refreshAll(); });
 }
 function sourceHTML(s) {
   if (!canSource) return '';
@@ -1428,11 +1458,21 @@ function sourceHTML(s) {
   }
   return `<div class="srcbar"><label for="src">Wave source</label><select id="src">`
     + SOURCES.map(x => `<option value="${x[0]}"${x[0] === source ? ' selected' : ''}>${esc(x[1])}</option>`).join('')
-    + `</select>${info('source', 'the wave sources')}${note ? `<span class="srcnote">${esc(note)}</span>` : ''}</div>`;
+    + `</select>${info('source', 'the wave sources')}${note ? `<span class="srcnote${s.srcError ? ' srcbad' : ''}" role="status">${esc(note)}</span>` : ''}</div>`;
 }
 
 /* ---------- left column */
+// A run comes every three hours. When the newest is nine hours old something is wrong, or the page has been left open: say so
+function checkAge() {
+  const old = Date.now() - D.generated * 1000 > 9 * HOUR;
+  el('stale').hidden = !old;
+  if (old) el('stale').firstElementChild.textContent = `This forecast is from ${dayName(D.generated * 1000, Intl.DateTimeFormat().resolvedOptions().timeZone, true)} ${hhmm(D.generated * 1000, Intl.DateTimeFormat().resolvedOptions().timeZone)}. A newer one may be ready.`;
+}
+el('stale').lastElementChild.onclick = () => location.reload();
+setInterval(checkAge, 5 * 6e4);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkAge(); });
 function renderSummary() {
+  checkAge();
   el('updated').textContent = 'Updated ' + new Intl.DateTimeFormat('en-GB', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}).format(D.generated * 1000);
   el('menu-upd').textContent = el('updated').textContent;
   const my = mine();
@@ -1657,6 +1697,13 @@ function tideLine(s, out) {
   if (s.tide_flow && flow !== s.tide_flow) return dayLine('fair', `${state}; best when ${s.tide_flow}`);
   return dayLine('good', `${state}, as this spot likes it`);
 }
+// The window to go for among these hours (on today the ones still ahead): the best one, the earlier of two alike, and of
+// one that has begun what is left of it. {s, e, best} in the hours' own times, or undefined.
+function winOf(s, hrs) {
+  const of = w => hrs.filter(h => h.ms >= w.s && h.ms < w.e);
+  const w = s.wins.filter(w => of(w).length).sort((a, b) => maxBy(of(b), h => h.score).score - maxBy(of(a), h => h.score).score || a.s - b.s)[0];
+  return w && {s: Math.max(w.s, of(w)[0].ms), e: w.e, best: maxBy(of(w), h => h.score).score};
+}
 function daySummary(s, d) {
   if (s.ski) return skiDaySummary(s, d);
   const tz = s.tz, L = limits(s), dk = dayKeys(tz);
@@ -1674,7 +1721,7 @@ function daySummary(s, d) {
   hrs.forEach(h => { tally[h.kind] = (tally[h.kind] || 0) + 1; });
   const kind = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0];
   const most = f => hrs.filter(f).length > hrs.length / 2;
-  const win = s.wins.find(w => d.dl.some(h => h.ms >= w.s && h.ms < w.e));
+  const win = winOf(s, hrs), past = !win && isToday && winOf(s, d.dl);      // past: the good hours of today, when they are over
 
   let tail, word;   // "… and flat" / "flat"
   if (best.score >= 8) { tail = 'with very good surf'; word = 'very good'; }
@@ -1723,6 +1770,7 @@ function daySummary(s, d) {
   if (win) lines.push(dayLine(win.best >= 8 ? 'best' : 'good', `${was ? 'Good hours were' : 'Go'} ${hhmm(win.s, tz)}–${hhmm(win.e, tz)}`, ten(win.best)));
   else lines.push(dayLine(best.score >= MIN ? 'good' : best.score >= 3 ? 'fair' : 'bad',
     was ? `Best was around ${clock}` : best.score >= MIN ? `A short chance around ${clock}` : `Best around ${clock}`, ten(best.score)));
+  if (past) lines.push(dayLine('plain', `Good hours were ${hhmm(past.s, tz)}–${hhmm(past.e, tz)}`, ten(past.best)));
   const storm = stormLine(hrs, tz, was, 'Thunder, better ashore');
   if (storm) lines.push(storm);
   const size = got * scale;
@@ -1793,8 +1841,9 @@ let gearNow = null;                 // the numbers of the day on the card, for t
 const gearHTML = say => {
   if (!window.GEARVIEW || !say.gear) return '';
   gearNow = {sport: say.ski ? 'ski' : 'surf', facts: say.gear};
-  // on a day the forecast says is not worth it, the advice is for the stubborn
-  return `<h4><button type="button" data-mygear="1" aria-haspopup="dialog">${mygear().length ? 'My gear' : 'Add my gear'}</button>${esc(say.gearPoor ? 'If you go anyway' : GEAR[gearNow.sport].title)}<small>${say.gearWhen ? esc(say.gearWhen) : ''}</small></h4>`
+  // on a day the forecast says is not worth it, the advice is for the stubborn; on one with nothing to ride at all it says so
+  const stay = GEARVIEW.tiles(gearNow.sport, say.gear).some(t => t.stay);
+  return `<h4><button type="button" data-mygear="1" aria-haspopup="dialog">${mygear().length ? 'My gear' : 'Add my gear'}</button>${esc(stay ? 'Stay ashore' : say.gearPoor ? 'If you go anyway' : GEAR[gearNow.sport].title)}<small>${say.gearWhen ? esc(say.gearWhen) : ''}</small></h4>`
     + GEARVIEW.html(gearNow.sport, say.gear, say.gearPoor ? {} : Object.fromEntries(ownGroups().map(g => [g, ownFits(g, say.gear)[0]]).filter(x => x[1] && x[1].good).map(([g, f]) => [g, 'Your ' + f.thing.name])));
 };
 /* ---------- what the reader owns
@@ -1902,12 +1951,12 @@ function openGear(label) {          // a tap on a tile: the whole group, and for
   if (!subdlg.open) subdlg.showModal();
   subdlg.scrollTop = 0;
 }
-const gearBits = say => !gearHTML(say) ? '' : `<div class="gearp">${gearHTML(say)}</div>`
+const gearBits = say => !gearHTML(say) ? '' : `<div class="gearp"${gearOpen ? '' : ' inert'}>${gearHTML(say)}</div>`
   + '<button type="button" class="gearb" data-gear="1" aria-label="What to take"><span class="gearl"><i>What to take</i><i>Back to the day</i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>';
 function toggleGear() {
   gearOpen = !gearOpen;
   const scene = document.querySelector('.scene');
-  if (scene) scene.classList.toggle('gear-on', gearOpen);
+  if (scene) { scene.classList.toggle('gear-on', gearOpen); scene.querySelector('.gearp').inert = !gearOpen; }
 }
 function sceneHTML(say) {
   return sceneHTML0(say).replace('<div class="scene', '<div class="' + (gearOpen ? 'gear-on ' : '') + 'scene');
@@ -3887,7 +3936,7 @@ function miniDraw() {
 function checkMini(still) {
   const box = document.querySelector('.minis'), bar = document.querySelector('.daybar'), map = document.querySelector('.map'), from = document.querySelector('.viewbar'), foot = document.querySelector('#detail footer');
   if (!box || !bar || !map || !from || !foot || !bar.offsetHeight) return;
-  const top = parseFloat(getComputedStyle(bar).top) + bar.offsetHeight, room = 112, under = top + 'px';
+  const top = parseFloat(getComputedStyle(bar).top) + bar.getBoundingClientRect().height, room = 112, under = top + 'px';
   if (box.under !== under) { box.under = under; box.style.setProperty('--under', under); }
   const left = map.getBoundingClientRect().bottom - top, start = from.getBoundingClientRect().top, ahead = foot.getBoundingClientRect().top - top, on = box.classList.contains('on');
   const want = left > room + 20 || ahead < room + 60 || start > innerHeight - 60 ? false : left <= room - 20 && ahead > room + 100 && start < innerHeight - 100 ? true : on;
@@ -4085,9 +4134,9 @@ function calMin() {
 }
 function subHTML(s) {
   const scores = calScores(), n = calMin(), url = feedUrl(s.id, n), what = s.ski ? 'stretch on the lifts' : 'window';
-  const few = n >= 8 ? ' Only the best days: expect few events.' : n === scores[0] ? ` That is every ${what} this page shows.` : '';
+  const few = n >= 8 ? ' Only the best days: expect few events.' : '', days = Math.min(s.sure || 99, D.cal_days || 7);      // as calendar_end() in surfwindows.py
   return `<div class="sd-top"><strong id="sd-t">Subscribe to calendar</strong><button type="button" class="x" data-subclose="1" aria-label="Close">×</button></div>`
-    + `<p class="subt">Every good ${what} at ${esc(s.name)} in the coming week becomes an event in your calendar, and it keeps itself up to date.</p>`
+    + `<p class="subt">Every good ${what} at ${esc(s.name)} in the next ${days} days becomes an event in your calendar, and it keeps itself up to date.</p>`
     + (scores.length > 1 ? `<p class="sd-l" id="sd-l">Show it in my calendar from a score of</p><div class="seg" role="group" aria-labelledby="sd-l">`
       + scores.map(v => `<button type="button" data-calmin="${v}" aria-pressed="${v === n}">${v} and up</button>`).join('') + '</div>'
       + `<p class="subt">Events are stretches of ${D.min_window_hours || 2} hours or more that score ${n}/10 or higher.${few}</p>` : '')
@@ -4219,7 +4268,7 @@ function skiDaySummary(s, d) {
   const ws = median(hrs.map(h => h.ws)), gust = Math.max.apply(null, hrs.map(h => h.wg));
   const t = median(hrs.map(h => h.tc)), feels = Math.min.apply(null, hrs.map(h => h.ta));
   const fls = hrs.map(h => h.fl).filter(v => v != null), fl = fls.length ? median(fls) : null;
-  const win = s.wins.find(w => d.dl.some(h => h.ms >= w.s && h.ms < w.e));
+  const win = winOf(s, hrs), past = !win && isToday && winOf(s, d.dl);      // past: the good hours of today, when they are over
   const sky = skiSkyOfDay(d.dl), ccs = hrs.map(h => h.cc).filter(v => v != null), cloud = ccs.length ? median(ccs) : 60;
 
   let tail, word;
@@ -4247,6 +4296,7 @@ function skiDaySummary(s, d) {
     allDay && !was ? 'Good from first lift to last' : `${was ? 'Good hours were' : 'Go'} ${hhmm(win.s, tz)}–${hhmm(win.e, tz)}`, ten(win.best)));
   else lines.push(dayLine(best.score >= MIN ? 'good' : best.score >= 3 ? 'fair' : 'bad',
     was ? `Best was around ${clock}` : best.score >= MIN ? `A short chance around ${clock}` : `Best around ${clock}`, ten(best.score)));
+  if (past) lines.push(dayLine('plain', `Good hours were ${hhmm(past.s, tz)}–${hhmm(past.e, tz)}`, ten(past.best)));
   const storm = stormLine(hrs, tz, was, 'Thunder, better indoors');
   if (storm) lines.push(storm);
   const falls = during + rain >= 1 && fl != null, rainTo = falls && fl - 300 > s.base ? Math.round((fl - 300) / 100) * 100 : null;      // where rain turns to snow, when that is on the slopes
@@ -4427,8 +4477,8 @@ const FOGGY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M2.5 
 const skySki = h => h.kind === 'fog' ? FOGGY : h.sf / Math.max(1, (h.e - h.ms) / HOUR) >= 0.3 || [71, 73, 75, 77, 85, 86].includes(h.wc) && h.rn < 0.2 ? SNOWY
   : h.rn >= 0.2 ? RAINY : h.cc == null ? skyIcon(h.wc) : h.cc < 30 ? SUN : h.cc < 70 ? PARTLY : CLOUD;
 function skiTableHTML(s) {
-  const tz = s.tz, today = dayKeys(tz).today;
-  const tint = (rgb, a) => ` style="background:rgba(${rgb},${Math.max(0, Math.min(0.85, a)).toFixed(2)})"`;
+  const tz = s.tz, today = dayKeys(tz).today, SNOW = '220,232,255';
+  const tint = (rgb, a) => ` style="background:rgba(${rgb},${Math.max(0, Math.min(0.85, a)).toFixed(2)})${rgb === SNOW && a > 0.42 ? ';color:#10223B' : ''}"`;      // deep snow is a pale cell: dark figures
   let cols = '', head = '', hours = '';
   const r = {score: '', snow: '', fresh: '', depth: '', sky: '', temp: '', feels: '', wind: '', gust: '', wdir: '', fl: ''};
   getDays(s).forEach(d => {
@@ -4439,8 +4489,8 @@ function skiTableHTML(s) {
       cols += `<col data-i="${h.i}"${h.i === state.hour ? ' class="selc"' : ''}>`;
       hours += `<th${at}hh${c}${inWin(s, h.ms) ? ' win' : ''}${NOW >= h.ms && NOW < h.e ? ' nowc' : ''}">${pad(hp(h, tz).h)}</th>`;
       r.score += `<td${at}sc ${band(h.score)}${c}">${fmt(h.score)}</td>`;
-      r.snow += `<td${at}${c}"${tint('220,232,255', h.sf / 3 * 0.8)}>${h.sf >= 0.05 ? m1(h.sf) : ''}</td>`;
-      r.fresh += `<td${at}${c}"${tint('220,232,255', h.fr / 30 * 0.8)}>${h.fr || ''}</td>`;
+      r.snow += `<td${at}${c}"${tint(SNOW, h.sf / 3 * 0.8)}>${h.sf >= 0.05 ? m1(h.sf) : ''}</td>`;
+      r.fresh += `<td${at}${c}"${tint(SNOW, h.fr / 30 * 0.8)}>${h.fr || ''}</td>`;
       r.depth += `<td${at}dimc${c}">${h.sd == null ? '' : h.sd}</td>`;
       r.sky += `<td${at}sky${c}">${skySki(h)}</td>`;
       r.temp += `<td${at}${c}"${h.tc >= 2 ? tint('229,136,114', 0.15 + h.tc / 12 * 0.5) : ''}>${Math.round(h.tc)}</td>`;
@@ -4816,7 +4866,8 @@ if (hash.day) { const d = getDays(cur())[+hash.day]; if (d) setDay(d.key); }
 if (hash.hover) demoHover(+hash.hover);
 if (hash.guide) { const b = document.querySelector(`[data-guide="${hash.guide}"]`); if (b) openGuide(b); }
 setTimeout(() => document.body.classList.remove('notrans'), 80);
-})();
+}
+Promise.all(forecastFiles).then(forecast);
 </script>
 </body>
 </html>

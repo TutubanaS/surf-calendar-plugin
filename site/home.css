@@ -4,7 +4,8 @@
 --pad:clamp(1.35rem,3.6vw,3.4rem);--in:max(7vw,calc(50vw - 36rem));--at:max(6.2vw,calc(50vw - 44rem));--out:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box}
 /* one stroke is one scene: the page comes to rest where a scene can be read */
-html{-webkit-text-size-adjust:100%;background:var(--deep);scroll-snap-type:y mandatory}
+/* every size here is in rem, so on a screen larger than a laptop's the whole page grows, a good half as fast as the screen */
+html{font-size:max(100%,min(9.6px + .446vw,8.6px + .82vh));-webkit-text-size-adjust:100%;background:var(--deep);scroll-snap-type:y mandatory}
 .stop{position:absolute;left:0;top:calc(var(--i)*100vh);top:calc(var(--i)*100svh);width:1px;height:100vh;height:100svh;scroll-snap-align:start;scroll-snap-stop:always}
 .end{scroll-snap-align:start}
 body{margin:0;color:var(--ink);font:450 1.0625rem/1.45 Archivo,system-ui,sans-serif}
@@ -21,7 +22,7 @@ h2{font-weight:850;font-stretch:125%;font-size:clamp(1.55rem,2.7vw,2.5rem);line-
 .glass{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:76rem;margin:0 auto;padding:.45rem;border-radius:999px;background:#FAFCFB;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),0 14px 30px -16px rgba(12,32,40,.5)}
 .name{padding-left:.9rem;font-weight:850;font-stretch:122%;font-size:1.125rem;letter-spacing:-.015em;text-decoration:none;white-space:nowrap}
 .ways{display:flex;align-items:center;justify-content:flex-end;gap:clamp(.7rem,1.6vw,1.4rem)}
-.rail{position:fixed;z-index:19;right:max(.9rem,calc(50vw - 46.5rem));top:50%;width:3.2rem;transform:translateY(-46%);transition:opacity .5s var(--out)}
+.rail{position:fixed;z-index:19;right:max(.9rem,calc(50vw - 50rem));top:50%;width:3.2rem;transform:translateY(-46%);transition:opacity .5s var(--out)}
 .rail.gone{opacity:0;pointer-events:none}
 .swim,.diver{display:block;width:100%;height:100%;overflow:visible} .diver{position:absolute;z-index:2;inset:0;pointer-events:none}
 .swim path{fill:none;stroke-linecap:round}
@@ -108,10 +109,13 @@ h1 span.was{transform:rotateX(92deg)}
 .list b.fine{color:var(--teal)}
 
 /* the words over the bay: in the middle, on the paper land, with nothing round them; what moves runs below */
-.say{inset:auto;left:50%;top:calc(env(safe-area-inset-top) + 17vh);width:min(46rem,88vw);margin-left:calc(min(46rem,88vw)/-2);text-align:center;color:var(--ink)}
-.say::before{content:"";position:absolute;z-index:-1;inset:-3rem -2.5rem;background:radial-gradient(closest-side,rgba(240,245,243,.97) 42%,rgba(240,245,243,0))}
-.say h2{font-size:clamp(1.8rem,3.5vw,3.3rem)}
-.say p{text-wrap:balance;margin-top:.7rem;font-size:clamp(1.0625rem,1.35vw,1.3rem);font-weight:600}
+.say{inset:auto;left:0;top:0;width:max-content;max-width:min(26rem,88vw);color:var(--ink);will-change:transform;--deep-shade:0 0 0 .3rem rgba(15,37,45,.14),0 1.4rem 2.4rem -.6rem rgba(8,26,34,.7)}
+.say div{padding:1.15rem 1.5rem 1.3rem;border-radius:1.5rem;background:#fff;box-shadow:var(--deep-shade)}
+/* the bubble's tail: from its edge to the place it is about (home.js turns it there and makes it as long as the way) */
+.say i{position:absolute;left:0;top:-1rem;width:100px;height:2rem;background:#fff;clip-path:polygon(0 50%,100% 0,100% 100%);transform-origin:0 50%}
+.say h2{font-size:clamp(1.7rem,2.3vw,2.15rem);line-height:1.08}
+.say h2 b{font-weight:900;color:var(--fire-ink);white-space:nowrap}
+.say p{text-wrap:pretty;margin-top:.55rem;font-size:1.2rem;line-height:1.35;font-weight:600;color:#2C4851}
 /* the two heights, large enough to read over moving water; a stem and a dot show the place they are about */
 .pill{position:absolute;left:0;top:0;z-index:5;display:flex;gap:.8rem;align-items:center;padding:.5rem 1.1rem .55rem;border-radius:999px;background:#fff;color:var(--ink);font-weight:750;font-stretch:108%;font-size:clamp(1rem,1.2vw,1.2rem);white-space:nowrap;box-shadow:0 0 0 .3rem rgba(15,37,45,.16),0 1.2rem 2rem -.5rem rgba(8,26,34,.7);opacity:0;will-change:transform}
 .pill::before{content:"";position:absolute;left:calc(50% + var(--dx,0px));top:100%;width:4px;height:2.4rem;background:#fff;transform:translateX(-50%)}
@@ -192,7 +196,7 @@ h1 span.was{transform:rotateX(92deg)}
 .back{background:linear-gradient(150deg,#24505B,#12303A);transform:rotateY(180deg) translateZ(calc(var(--pw)*.0335));backface-visibility:hidden;display:grid;place-items:center;inset:calc(var(--pw)*-.02)!important}
 .back img{width:34%;border-radius:24%}
 
-.end{min-height:100vh;min-height:100svh;position:relative;z-index:8;background:var(--night);color:var(--foam);padding:clamp(4rem,10vw,8rem) var(--pad) 2.5rem}
+.end{min-height:100vh;min-height:100svh;position:relative;z-index:8;background:var(--night);color:var(--foam);padding:clamp(4rem,10vw,8rem) max(var(--pad),calc(50vw - 38rem)) 2.5rem}
 .end>p{margin:1.1rem 0 1.8rem;max-width:32rem;font-size:1.1875rem;color:#C4CEE0}
 .end>.go{background:var(--fire);color:#1B1206}
 .end .list{color:var(--ink);margin-top:2.5rem;max-width:26rem}
@@ -205,8 +209,7 @@ footer p{max-width:62ch;margin-top:.35rem}
 @media (max-width:52rem){
  /* a phone has no room beside the page: a thin line at the edge that only shows the way */
  .rail{right:.05rem;width:1.7rem;pointer-events:none;transform:translateY(-44%)} .rail button{display:none} .swim .case{stroke-width:8} .swim .sea,.swim .done{stroke-width:3}
- .say{top:calc(env(safe-area-inset-top) + 6.4rem)}
- .say::before{inset:-3rem -2rem}
+ .say{max-width:min(20.5rem,calc(100vw - 2.2rem))} .say div{padding:.95rem 1.15rem 1.05rem;border-radius:1.25rem} .say h2{font-size:1.45rem} .say p{font-size:1.0625rem}
  :root{--in:var(--pad);--at:var(--pad)}
  #g2{padding-top:calc(env(safe-area-inset-top) + 4.6rem)}
  #g2 p{margin:.4rem auto .8rem;font-size:1.0625rem}

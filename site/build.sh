@@ -12,8 +12,9 @@ sed 's|<p><a href="privacy.html">Privacy</a>|<p><a href="./">Home</a> · <a href
 mv dist/forecast.tmp dist/forecast.html
 # the forecast itself, most of what a visit weighs, comes straight from our own server: Netlify's free plan counts every
 # gigabyte it hands on and closes the site when they are used up
-grep -q '<script src="data.js"></script>' dist/forecast.html && grep -q '<script src="ski.js"></script>' dist/forecast.html
-sed -E 's|<script src="(data\|ski)\.js"></script>|<script src="https://data.fishforecast.app/\1.js"></script>|' dist/forecast.html > dist/forecast.tmp
+# (when that does not answer, from the copy on GitHub Pages)
+grep -q "^const FROM = \[''\];" dist/forecast.html
+sed "s#^const FROM = \[''\];#const FROM = ['https://data.fishforecast.app/', 'https://tutubanas.github.io/surf-calendar-plugin/'];#" dist/forecast.html > dist/forecast.tmp
 mv dist/forecast.tmp dist/forecast.html
 # new calendar subscriptions go to that server too; the old addresses on GitHub Pages go on answering
 grep -q "^const BASE = D.feed_base || " dist/forecast.html
@@ -25,10 +26,10 @@ sed "s#^fetch('today.json')#fetch('https://data.fishforecast.app/today.json')#" 
 mv dist/home.tmp dist/home.js
 # the site in dist has none of the forecast's own files
 rm -rf dist/data.js dist/ski.js dist/today.json dist/surf.ics dist/cal
-# the photographs of the beaches come from GitHub Pages, a quarter of a megabyte each: they stay out of dist, only the words about them are in it
+# the photographs of the beaches come from our server too (server/deploy.sh puts them there), a quarter of a megabyte each: they stay out of dist, only the words about them are in it
 rm -f dist/about/*.webp
 grep -q "^const PHOTOS = 'about/';" dist/forecast.html
-sed "s|^const PHOTOS = 'about/';|const PHOTOS = 'https://tutubanas.github.io/surf-calendar-plugin/about/';|" dist/forecast.html > dist/forecast.tmp
+sed "s|^const PHOTOS = 'about/';|const PHOTOS = 'https://data.fishforecast.app/about/';|" dist/forecast.html > dist/forecast.tmp
 mv dist/forecast.tmp dist/forecast.html
 # a browser keeps what it has: the page asks for its own files under a name that changes with them, so that a new page
 # never comes with an old style or script
