@@ -7,4 +7,26 @@ X-WR-CALNAME:Surf: Razo (8/10 and up)
 X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-b2bc3ae35c3512bb@surf-windows
+DTSTAMP:20261227T030000Z
+DTSTART:20261229T090000Z
+DTEND:20261229T110000Z
+SUMMARY:🔥 Razo 8.5/10 · 2.7m 14s NW · 6kn E
+DESCRIPTION:Best 8.5/10 at 10:00. Forecast confidence: medium. 5 wave model
+ s say 2.3 to 2.9 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nTue 10:00     8.5   2.7m 13.5s  NW   2.2m           6kn (g12)   E c
+ ross\nTue 11:00     8.5   2.6m 13.6s  NW   2.2m           6kn (g10) ESE cr
+ oss\n\nCheck the webcam before you go: https://www.artsurfcamp.com/webcam/
+ razo/\nGenerated 2026-12-27 03:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ttps://tutubanas.github.io/surf-calendar-plugin/#spot=razo
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=razo
+LOCATION:Razo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Razo 8.5/10 · 2.7m 14s NW · 6kn E
+TRIGGER;VALUE=DATE-TIME:20261229T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

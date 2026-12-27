@@ -7,27 +7,4 @@ X-WR-CALNAME:Ski: Chamonix (8/10 and up)
 X-WR-TIMEZONE:Europe/Paris
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:from8-34404e3a4aea2336@surf-windows
-DTSTAMP:20261226T210000Z
-DTSTART:20270101T080000Z
-DTEND:20270101T100000Z
-SUMMARY:🔥 Chamonix 9/10 · 10 cm new snow · sunny · -12°C
-DESCRIPTION:Best 9/10 at 10:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nFri 09:00       8     12 cm   
- sunny          -12°C   11 km/h (g64)\nFri 10:00       9     10 cm   sunny
-           -12°C   12 km/h (g64)\n\nWeather at 2530 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Steep\, high and serious: Grands Montets.\nGenerated 2026-12-26 21:
- 00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf
- -calendar-plugin/#spot=chamonix
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=chamonix
-LOCATION:Chamonix
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Chamonix 9/10 · 10 cm new snow · sunny · -12°C
-TRIGGER;VALUE=DATE-TIME:20270101T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-a7162ff0271575ef@surf-windows
-DTSTAMP:20261226T210000Z
+DTSTAMP:20261227T030000Z
 DTSTART:20261231T090000Z
 DTEND:20261231T130000Z
 SUMMARY:👍 Chamonix 7.2/10 · 21 cm new snow · snowing · -7°C
@@ -20,7 +20,7 @@ DESCRIPTION:Best 7.2/10 at 13:00. Forecast confidence: low.\n\nHour (local)
          -7°C   14 km/h (g54)\nThu 13:00     7.2     21 cm   snowing      
     -7°C   15 km/h (g54)\n\nWeather at 2530 m. Snow depth and new snow are
   the weather model's numbers\, not the resort's own snow report.\nNotes: S
- teep\, high and serious: Grands Montets.\nGenerated 2026-12-26 21:00 UTC f
+ teep\, high and serious: Grands Montets.\nGenerated 2026-12-27 03:00 UTC f
  rom Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calenda
  r-plugin/#spot=chamonix
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=chamonix
@@ -30,29 +30,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:👍 Chamonix 7.2/10 · 21 cm new snow · snowing · -7°C
 TRIGGER;VALUE=DATE-TIME:20261231T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from7-34404e3a4aea2336@surf-windows
-DTSTAMP:20261226T210000Z
-DTSTART:20270101T080000Z
-DTEND:20270101T100000Z
-SUMMARY:🔥 Chamonix 9/10 · 10 cm new snow · sunny · -12°C
-DESCRIPTION:Best 9/10 at 10:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nFri 09:00       8     12 cm   
- sunny          -12°C   11 km/h (g64)\nFri 10:00       9     10 cm   sunny
-           -12°C   12 km/h (g64)\n\nWeather at 2530 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Steep\, high and serious: Grands Montets.\nGenerated 2026-12-26 21:
- 00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf
- -calendar-plugin/#spot=chamonix
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=chamonix
-LOCATION:Chamonix
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Chamonix 9/10 · 10 cm new snow · sunny · -12°C
-TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

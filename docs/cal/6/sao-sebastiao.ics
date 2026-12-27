@@ -9,26 +9,46 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-9c8aa99ac1fbf1a6@surf-windows
-DTSTAMP:20261226T210000Z
+DTSTAMP:20261227T030000Z
 DTSTART:20261228T080000Z
+DTEND:20261228T100000Z
+SUMMARY:🔥 São Sebastião 8.5/10 · 2.7m 14s NW · 7kn NE
+DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: high. 5 wave models 
+ say 2.5 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 08:00     8.5   2.7m 13.9s  NW   2.5m           7kn (g11)  NE off
+ shore\nMon 09:00     7.9   2.7m 13.5s  NW   2.4m           7kn (g12)  NE o
+ ffshore\n\nNotes: Several peaks over sand and rock\, under the little chur
+ ch. Fewer people than its neighbours.\nGenerated 2026-12-27 03:00 UTC from
+  Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-p
+ lugin/#spot=sao-sebastiao
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sao-sebastiao
+LOCATION:São Sebastião
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 São Sebastião 8.5/10 · 2.7m 14s NW · 7kn NE
+TRIGGER;VALUE=DATE-TIME:20261228T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-cad58fe3aff8f1e5@surf-windows
+DTSTAMP:20261227T030000Z
+DTSTART:20261228T110000Z
 DTEND:20261228T180000Z
 SUMMARY:🔥 São Sebastião 10/10 · 2.5m 14s NW · 8kn NE
 DESCRIPTION:Best 10/10 at 14:00. Forecast confidence: high. 5 wave models s
  ay 2.3 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nMon 08:00     8.5   2.7m 13.9s  NW   2.5m           7kn (g11)  NE offs
- hore\nMon 09:00     7.9   2.7m 13.5s  NW   2.4m           7kn (g11)  NE of
- fshore\nMon 10:00     7.1   2.7m 13.4s  NW   2.4m           8kn (g12)  NE 
- offshore\nMon 11:00     6.7   2.6m 13.4s  NW   2.4m          10kn (g13)  N
- E offshore\nMon 12:00     6.8   2.6m 13.5s  NW   2.3m          10kn (g13) 
-  NE offshore\nMon 13:00     7.4   2.6m 13.5s  NW   2.3m           9kn (g12
- )  NE offshore\nMon 14:00      10   2.5m 13.5s  NW   2.3m           8kn (g
- 12)  NE offshore\nMon 15:00       8   2.5m 13.4s  NW   2.2m           8kn 
- (g12)  NE cross\nMon 16:00     6.8   2.4m 13.3s  NW   2.2m           8kn (
- g12) NNE cross\nMon 17:00     6.2   2.4m 13.3s  NW   2.1m           9kn (g
- 12) NNE cross\n\nNotes: Several peaks over sand and rock\, under the littl
- e church. Fewer people than its neighbours.\nGenerated 2026-12-26 21:00 UT
- C from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cale
- ndar-plugin/#spot=sao-sebastiao
+ nd\nMon 11:00     6.7   2.6m 13.4s  NW   2.4m           9kn (g13)  NE offs
+ hore\nMon 12:00     6.8   2.6m 13.5s  NW   2.3m          10kn (g12)  NE of
+ fshore\nMon 13:00     7.4   2.6m 13.5s  NW   2.3m           9kn (g12)  NE 
+ offshore\nMon 14:00      10   2.5m 13.5s  NW   2.3m           8kn (g11)  N
+ E offshore\nMon 15:00     9.5   2.5m 13.4s  NW   2.2m           7kn (g11) 
+  NE cross\nMon 16:00     8.3   2.4m 13.3s  NW   2.2m           8kn (g11) N
+ NE cross\nMon 17:00     6.2   2.4m 13.3s  NW   2.1m           8kn (g12) NN
+ E cross\n\nNotes: Several peaks over sand and rock\, under the little chur
+ ch. Fewer people than its neighbours.\nGenerated 2026-12-27 03:00 UTC from
+  Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-p
+ lugin/#spot=sao-sebastiao
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sao-sebastiao
 LOCATION:São Sebastião
 TRANSP:TRANSPARENT
@@ -40,49 +60,24 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-c333f86c2aae7f17@surf-windows
-DTSTAMP:20261226T210000Z
+DTSTAMP:20261227T030000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T180000Z
-SUMMARY:🔥 São Sebastião 10/10 · 2.0m 12s NW · 4kn E
+SUMMARY:🔥 São Sebastião 10/10 · 2.0m 12s NW · 5kn E
 DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: medium. 5 wave models
   say 1.9 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  
- wind\nTue 08:00     9.4   2.0m 12.3s  NW   1.7m           4kn (g7)   E gla
- ssy\nTue 09:00      10   2.0m 12.3s  NW   1.7m           4kn (g7)   E glas
- sy\nTue 10:00     9.3   2.0m 12.3s  NW   1.7m           4kn (g6) ENE glass
- y\nTue 11:00     8.6   2.0m 12.3s  NW   1.7m           4kn (g6) ENE glassy
- \nTue 12:00     8.2   2.0m 12.3s  NW   1.8m           4kn (g6) ENE glassy\
- nTue 13:00     8.3   1.9m 12.3s  NW   1.7m           4kn (g6) ENE glassy\n
- Tue 14:00     7.9   1.9m 12.3s  NW   1.7m           2kn (g5)  NE glassy\nT
- ue 15:00       9   1.9m 12.3s  NW   1.7m           2kn (g3)   N glassy\nTu
- e 16:00     8.5   1.9m 12.3s  NW   1.7m           1kn (g3) WNW glassy\nTue
-  17:00     7.2   1.9m 12.3s  NW   1.7m           4kn (g4)   W glassy\n\nNo
- tes: Several peaks over sand and rock\, under the little church. Fewer peo
- ple than its neighbours.\nGenerated 2026-12-26 21:00 UTC from Open-Meteo.\
- n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=s
- ao-sebastiao
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sao-sebastiao
-LOCATION:São Sebastião
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 São Sebastião 10/10 · 2.0m 12s NW · 4kn E
-TRIGGER;VALUE=DATE-TIME:20261229T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-6e29902db24660b5@surf-windows
-DTSTAMP:20261226T210000Z
-DTSTART:20261230T080000Z
-DTEND:20261230T120000Z
-SUMMARY:🔥 São Sebastião 8.5/10 · 1.8m 13s NW · 6kn NNE
-DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: low. 4 wave models s
- ay 1.7 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 08:00     7.6   1.8m 12.8s  NW   1.6m           4kn (g8) NNE glass
- y\nWed 09:00     8.5   1.8m 12.7s  NW   1.6m           6kn (g12) NNE cross
- \nWed 10:00       7   1.8m 12.7s  NW   1.6m           8kn (g15)   N cross\
- nWed 11:00     6.2   1.8m 12.6s  NW   1.6m           8kn (g16)   N cross\n
+ wind\nTue 08:00     9.4   2.0m 12.3s  NW   1.7m           5kn (g7)   E off
+ shore\nTue 09:00      10   2.0m 12.3s  NW   1.7m           5kn (g7)   E of
+ fshore\nTue 10:00     9.3   2.0m 12.3s  NW   1.7m           4kn (g6)   E g
+ lassy\nTue 11:00     8.6   2.0m 12.3s  NW   1.7m           3kn (g5)   E gl
+ assy\nTue 12:00     8.2   2.0m 12.3s  NW   1.8m           3kn (g6)   E gla
+ ssy\nTue 13:00     7.3   1.9m 12.3s  NW   1.7m           2kn (g6) NNE glas
+ sy\nTue 14:00     7.4   1.9m 12.3s  NW   1.7m           3kn (g6)  NW glass
+ y\nTue 15:00     8.5   1.9m 12.3s  NW   1.7m           3kn (g5) SSW glassy
+ \nTue 16:00     8.5   1.9m 12.3s  NW   1.7m           4kn (g4) WSW glassy\
+ nTue 17:00     7.2   1.9m 12.3s  NW   1.7m           2kn (g4) WSW glassy\n
  \nNotes: Several peaks over sand and rock\, under the little church. Fewer
-  people than its neighbours.\nGenerated 2026-12-26 21:00 UTC from Open-Met
+  people than its neighbours.\nGenerated 2026-12-27 03:00 UTC from Open-Met
  eo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#sp
  ot=sao-sebastiao
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sao-sebastiao
@@ -90,22 +85,47 @@ LOCATION:São Sebastião
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 São Sebastião 8.5/10 · 1.8m 13s NW · 6kn NNE
+DESCRIPTION:🔥 São Sebastião 10/10 · 2.0m 12s NW · 5kn E
+TRIGGER;VALUE=DATE-TIME:20261229T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-6e29902db24660b5@surf-windows
+DTSTAMP:20261227T030000Z
+DTSTART:20261230T080000Z
+DTEND:20261230T120000Z
+SUMMARY:🔥 São Sebastião 9.5/10 · 1.8m 13s NW · 3kn NE
+DESCRIPTION:Best 9.5/10 at 09:00. Forecast confidence: low. 4 wave models s
+ ay 1.7 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 08:00     8.6   1.8m 12.8s  NW   1.6m           4kn (g6) ENE glass
+ y\nWed 09:00     9.5   1.8m 12.7s  NW   1.6m           3kn (g7)  NE glassy
+ \nWed 10:00     8.5   1.8m 12.7s  NW   1.6m           3kn (g7)  NE glassy\
+ nWed 11:00     7.7   1.8m 12.6s  NW   1.6m           5kn (g9) NNE cross\n\
+ nNotes: Several peaks over sand and rock\, under the little church. Fewer 
+ people than its neighbours.\nGenerated 2026-12-27 03:00 UTC from Open-Mete
+ o.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spo
+ t=sao-sebastiao
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sao-sebastiao
+LOCATION:São Sebastião
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 São Sebastião 9.5/10 · 1.8m 13s NW · 3kn NE
 TRIGGER;VALUE=DATE-TIME:20261230T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-0be5b523240ee0d0@surf-windows
-DTSTAMP:20261226T210000Z
+DTSTAMP:20261227T030000Z
 DTSTART:20261230T160000Z
 DTEND:20261230T180000Z
-SUMMARY:🤏 São Sebastião 6/10 · 1.7m 12s NW · 10kn NW
+SUMMARY:🤏 São Sebastião 6/10 · 1.7m 12s NW · 10kn NNW
 DESCRIPTION:Best 6/10 at 16:00. Forecast confidence: low. 4 wave models say
   1.6 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 16:00       6   1.7m 12.2s  NW   1.6m          10kn (g14)  NW onshor
- e\nWed 17:00       6   1.7m 12.2s  NW   1.6m           9kn (g17)  NW onsho
+ \nWed 16:00       6   1.7m 12.2s  NW   1.6m          10kn (g18) NNW onshor
+ e\nWed 17:00       6   1.7m 12.2s  NW   1.6m           9kn (g18) NNW onsho
  re\n\nNotes: Several peaks over sand and rock\, under the little church. F
- ewer people than its neighbours.\nGenerated 2026-12-26 21:00 UTC from Open
+ ewer people than its neighbours.\nGenerated 2026-12-27 03:00 UTC from Open
  -Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin
  /#spot=sao-sebastiao
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sao-sebastiao
@@ -113,7 +133,7 @@ LOCATION:São Sebastião
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 São Sebastião 6/10 · 1.7m 12s NW · 10kn NW
+DESCRIPTION:🤏 São Sebastião 6/10 · 1.7m 12s NW · 10kn NNW
 TRIGGER;VALUE=DATE-TIME:20261230T060000Z
 END:VALARM
 END:VEVENT
