@@ -7,4 +7,29 @@ X-WR-CALNAME:Surf: Figueira da Foz (Cabedelo) (8/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-d91c0063fd67c3f5@surf-windows
+DTSTAMP:20261227T190000Z
+DTSTART:20261228T100000Z
+DTEND:20261228T130000Z
+SUMMARY:🔥 Figueira da Foz (Cabedelo) 9/10 · 2.9m 14s NW · 9kn NE
+DESCRIPTION:Best 9/10 at 12:00. Forecast confidence: high. 5 wave models sa
+ y 1.6 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nMon 10:00     8.5   3.0m 13.7s  NW   1.3m           9kn (g12)  NE offsh
+ ore\nMon 11:00     8.5   2.9m 13.6s  NW   1.3m           8kn (g13)  NE off
+ shore\nMon 12:00       9   2.9m 13.5s  NW   1.2m           9kn (g14)  NE o
+ ffshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecam
+ s/figueira-da-foz-cabedelo/\nGenerated 2026-12-27 19:00 UTC from Open-Mete
+ o.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spo
+ t=figueira-cabedelo
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=figueira-cabedel
+ o
+LOCATION:Figueira da Foz (Cabedelo)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Figueira da Foz (Cabedelo) 9/10 · 2.9m 14s NW · 9kn NE
+TRIGGER;VALUE=DATE-TIME:20261228T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

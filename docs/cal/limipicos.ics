@@ -9,110 +9,125 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:3d7af903e2267dc2@surf-windows
-DTSTAMP:20261227T180000Z
+DTSTAMP:20261227T190000Z
 DTSTART:20261228T080000Z
-DTEND:20261228T180000Z
-SUMMARY:🔥 Limipicos 9.5/10 · 2.5m 13s NW · 8kn NNE
-DESCRIPTION:Best 9.5/10 at 15:00. Forecast confidence: high. 5 wave models 
- say 2.3 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 08:00     6.5   2.7m 13.5s  NW   2.3m           7kn (g11)  NE cro
- ss\nMon 09:00     5.5   2.7m 13.5s  NW   2.3m           8kn (g12)  NE cros
- s\nMon 10:00     5.2   2.7m 13.4s  NW   2.3m           8kn (g12)  NE cross
- \nMon 11:00       5   2.6m 13.4s  NW   2.3m          10kn (g12)  NE cross\
- nMon 12:00       6   2.6m 13.5s  NW   2.2m           9kn (g12)  NE cross\n
- Mon 13:00     6.4   2.6m 13.5s  NW   2.2m           9kn (g11)  NE cross\nM
- on 14:00       8   2.5m 13.5s  NW   2.2m           8kn (g11)  NE cross\nMo
- n 15:00     9.5   2.5m 13.4s  NW   2.1m           8kn (g10) NNE cross\nMon
-  16:00     9.5   2.5m 13.3s  NW   2.1m           7kn (g10) NNE cross\nMon 
- 17:00     9.5   2.5m 13.2s  NW   2.1m           8kn (g10) NNE cross\n\nNot
- es: Right over reef\, a walk north of Foz do Lizandro. Often busy.\nGenera
- ted 2026-12-27 18:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuba
- nas.github.io/surf-calendar-plugin/#spot=limipicos
+DTEND:20261228T100000Z
+SUMMARY:👍 Limipicos 7.5/10 · 2.9m 14s NW · 7kn NE
+DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: high. 5 wave models 
+ say 2.5 to 3.2 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 08:00     7.5   2.9m 14.1s  NW   2.5m           7kn (g11)  NE cro
+ ss\nMon 09:00     7.5   2.8m 14.0s  NW   2.5m           8kn (g12)  NE cros
+ s\n\nNotes: Right over reef\, a walk north of Foz do Lizandro. Often busy.
+ \nGenerated 2026-12-27 19:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //tutubanas.github.io/surf-calendar-plugin/#spot=limipicos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=limipicos
 LOCATION:Limipicos
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Limipicos 9.5/10 · 2.5m 13s NW · 8kn NNE
+DESCRIPTION:👍 Limipicos 7.5/10 · 2.9m 14s NW · 7kn NE
+TRIGGER;VALUE=DATE-TIME:20261228T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adf751a466a6dfd5@surf-windows
+DTSTAMP:20261227T190000Z
+DTSTART:20261228T140000Z
+DTEND:20261228T180000Z
+SUMMARY:🔥 Limipicos 9.5/10 · 2.6m 14s NW · 8kn NNE
+DESCRIPTION:Best 9.5/10 at 15:00. Forecast confidence: high. 5 wave models 
+ say 2.3 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 14:00     6.9   2.7m 13.5s  NW   2.3m           8kn (g11)  NE cro
+ ss\nMon 15:00     9.5   2.6m 13.5s  NW   2.2m           8kn (g10) NNE cros
+ s\nMon 16:00     9.5   2.6m 13.4s  NW   2.2m           7kn (g10) NNE cross
+ \nMon 17:00     9.5   2.5m 13.3s  NW   2.1m           8kn (g10) NNE cross\
+ n\nNotes: Right over reef\, a walk north of Foz do Lizandro. Often busy.\n
+ Generated 2026-12-27 19:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ tutubanas.github.io/surf-calendar-plugin/#spot=limipicos
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=limipicos
+LOCATION:Limipicos
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Limipicos 9.5/10 · 2.6m 14s NW · 8kn NNE
 TRIGGER;VALUE=DATE-TIME:20261228T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:3052b367d7485ca9@surf-windows
-DTSTAMP:20261227T180000Z
+DTSTAMP:20261227T190000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T180000Z
-SUMMARY:🔥 Limipicos 10/10 · 2.0m 12s NW · 5kn ENE
+SUMMARY:🔥 Limipicos 10/10 · 2.1m 12s NW · 5kn ENE
 DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: medium. 5 wave models
-  say 2.0 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  
- wind\nTue 08:00      10   2.0m 12.3s  NW   1.8m           5kn (g7) ENE gla
- ssy\nTue 09:00      10   2.0m 12.3s  NW   1.8m           6kn (g7)   E offs
- hore\nTue 10:00     8.9   2.0m 12.3s  NW   1.7m           5kn (g7)   E off
- shore\nTue 11:00     8.1   2.0m 12.3s  NW   1.7m           4kn (g6)   E gl
+  say 2.0 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  
+ wind\nTue 08:00      10   2.1m 12.2s  NW   1.7m           5kn (g7) ENE gla
+ ssy\nTue 09:00      10   2.1m 12.3s  NW   1.7m           6kn (g8)   E offs
+ hore\nTue 10:00     9.4   2.1m 12.3s  NW   1.7m           5kn (g7)   E off
+ shore\nTue 11:00     8.4   2.1m 12.3s  NW   1.7m           4kn (g6)   E gl
  assy\nTue 12:00       8   2.0m 12.3s  NW   1.7m           3kn (g6) ESE gla
  ssy\nTue 13:00       8   2.0m 12.3s  NW   1.7m           2kn (g6)  SE glas
- sy\nTue 14:00     7.6   1.9m 12.3s  NW   1.7m           2kn (g5)   S glass
- y\nTue 15:00     8.5   1.9m 12.3s  NW   1.7m           3kn (g3) WNW glassy
- \nTue 16:00     8.5   1.9m 12.7s  NW   1.7m           5kn (g5) WNW glassy\
- nTue 17:00     8.5   1.9m 12.8s  NW   1.7m           3kn (g6) WNW glassy\n
+ sy\nTue 14:00     7.1   2.0m 12.3s  NW   1.7m           2kn (g6)   S glass
+ y\nTue 15:00     7.5   2.0m 12.3s  NW   1.7m           3kn (g4) WNW glassy
+ \nTue 16:00     8.5   2.0m 12.7s  NW   1.7m           5kn (g5) WNW glassy\
+ nTue 17:00     8.5   2.0m 12.8s  NW   1.7m           3kn (g6) WNW glassy\n
  \nNotes: Right over reef\, a walk north of Foz do Lizandro. Often busy.\nG
- enerated 2026-12-27 18:00 UTC from Open-Meteo.\n\nFull forecast: https://t
+ enerated 2026-12-27 19:00 UTC from Open-Meteo.\n\nFull forecast: https://t
  utubanas.github.io/surf-calendar-plugin/#spot=limipicos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=limipicos
 LOCATION:Limipicos
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Limipicos 10/10 · 2.0m 12s NW · 5kn ENE
+DESCRIPTION:🔥 Limipicos 10/10 · 2.1m 12s NW · 5kn ENE
 TRIGGER;VALUE=DATE-TIME:20261229T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:029ef293d5aa59d6@surf-windows
-DTSTAMP:20261227T180000Z
+DTSTAMP:20261227T190000Z
 DTSTART:20261230T080000Z
 DTEND:20261230T140000Z
-SUMMARY:🔥 Limipicos 9.5/10 · 1.8m 13s NW · 5kn ENE
-DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: medium. 4 wave model
- s say 1.6 to 2.0 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nWed 08:00     9.5   1.8m 12.8s  NW   1.6m           5kn (g7) ENE of
- fshore\nWed 09:00     9.5   1.8m 12.8s  NW   1.6m           6kn (g7) ENE o
- ffshore\nWed 10:00     9.5   1.8m 12.6s  NW   1.6m           6kn (g9) ENE 
- offshore\nWed 11:00     7.8   1.9m 12.7s  NW   1.6m           7kn (g10) NN
- E cross\nWed 12:00     5.1   1.9m 12.6s  NW   1.6m           8kn (g11)   N
-  cross\nWed 13:00       5   1.8m 12.6s  NW   1.6m           8kn (g13)   N 
- cross\n\nNotes: Right over reef\, a walk north of Foz do Lizandro. Often b
- usy.\nGenerated 2026-12-27 18:00 UTC from Open-Meteo.\n\nFull forecast: ht
- tps://tutubanas.github.io/surf-calendar-plugin/#spot=limipicos
+SUMMARY:🔥 Limipicos 10/10 · 1.8m 14s NW · 5kn ENE
+DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: medium. 5 wave models
+  say 1.6 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  
+ wind\nWed 08:00      10   1.8m 13.6s  NW   1.6m           5kn (g7) ENE off
+ shore\nWed 09:00      10   1.8m 13.6s  NW   1.6m           6kn (g7) ENE of
+ fshore\nWed 10:00      10   1.8m 13.6s  NW   1.6m           6kn (g9) ENE o
+ ffshore\nWed 11:00     8.2   1.8m 13.5s  NW   1.6m           7kn (g10) NNE
+  cross\nWed 12:00     5.9   1.9m 13.5s  NW   1.6m           8kn (g11)   N 
+ cross\nWed 13:00     5.5   1.8m 13.5s  NW   1.6m           8kn (g12)   N c
+ ross\n\nNotes: Right over reef\, a walk north of Foz do Lizandro. Often bu
+ sy.\nGenerated 2026-12-27 19:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://tutubanas.github.io/surf-calendar-plugin/#spot=limipicos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=limipicos
 LOCATION:Limipicos
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Limipicos 9.5/10 · 1.8m 13s NW · 5kn ENE
+DESCRIPTION:🔥 Limipicos 10/10 · 1.8m 14s NW · 5kn ENE
 TRIGGER;VALUE=DATE-TIME:20261230T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:1f0987cffaeb291c@surf-windows
-DTSTAMP:20261227T180000Z
-DTSTART:20261230T150000Z
+UID:763315e57097a43a@surf-windows
+DTSTAMP:20261227T190000Z
+DTSTART:20261230T160000Z
 DTEND:20261230T180000Z
-SUMMARY:👍 Limipicos 6.5/10 · 1.8m 14s NW · 9kn NNW
-DESCRIPTION:Best 6.5/10 at 16:00. Forecast confidence: medium. 4 wave model
- s say 1.7 to 2.0 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nWed 15:00     5.1   1.8m 13.6s  NW   1.6m           8kn (g14)   N o
- nshore\nWed 16:00     6.5   1.8m 13.5s  NW   1.5m           9kn (g13) NNW 
- onshore\nWed 17:00       6   1.8m 12.3s  NW   1.6m           8kn (g14) NNW
-  onshore\n\nNotes: Right over reef\, a walk north of Foz do Lizandro. Ofte
- n busy.\nGenerated 2026-12-27 18:00 UTC from Open-Meteo.\n\nFull forecast:
-  https://tutubanas.github.io/surf-calendar-plugin/#spot=limipicos
+SUMMARY:👍 Limipicos 6.5/10 · 1.8m 13s NW · 8kn NNW
+DESCRIPTION:Best 6.5/10 at 17:00. Forecast confidence: medium. 5 wave model
+ s say 1.6 to 1.9 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nWed 16:00     5.5   1.8m 13.4s  NW   1.5m           9kn (g13) NNW o
+ nshore\nWed 17:00     6.5   1.8m 13.4s  NW   1.6m           8kn (g14) NNW 
+ onshore\n\nNotes: Right over reef\, a walk north of Foz do Lizandro. Often
+  busy.\nGenerated 2026-12-27 19:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://tutubanas.github.io/surf-calendar-plugin/#spot=limipicos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=limipicos
 LOCATION:Limipicos
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Limipicos 6.5/10 · 1.8m 14s NW · 9kn NNW
+DESCRIPTION:👍 Limipicos 6.5/10 · 1.8m 13s NW · 8kn NNW
 TRIGGER;VALUE=DATE-TIME:20261230T060000Z
 END:VALARM
 END:VEVENT
