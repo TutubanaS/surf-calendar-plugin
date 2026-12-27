@@ -9,29 +9,49 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-4d702ddea44721d0@surf-windows
-DTSTAMP:20261227T130000Z
+DTSTAMP:20261227T180000Z
 DTSTART:20270101T080000Z
-DTEND:20270101T150000Z
-SUMMARY:🔥 Val Gardena 8.5/10 · 17 cm new snow · sunny · -6°C
-DESCRIPTION:Best 8.5/10 at 13:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nFri 09:00     7.5     21 cm 
-   cloudy          -8°C    3 km/h (g18)\nFri 10:00     7.5     20 cm   clo
- udy          -8°C    4 km/h (g18)\nFri 11:00     7.5     19 cm   partly s
- unny    -8°C    5 km/h (g26)\nFri 12:00     7.5     18 cm   partly sunny 
-    -7°C    6 km/h (g26)\nFri 13:00     8.5     17 cm   sunny           -6
- °C    6 km/h (g26)\nFri 14:00     8.5     16 cm   sunny           -6°C  
-   6 km/h (g27)\nFri 15:00     8.5     14 cm   sunny           -6°C    6 k
- m/h (g27)\n\nWeather at 2090 m. Snow depth and new snow are the weather mo
- del's numbers\, not the resort's own snow report.\nNotes: Dolomiti Supersk
- i\, Sella Ronda.\nGenerated 2026-12-27 13:00 UTC from Open-Meteo.\n\nFull 
- forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=val-garde
- na
+DTEND:20270101T120000Z
+SUMMARY:👍 Val Gardena 7.5/10 · 22 cm new snow · cloudy · -7°C
+DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nFri 09:00     7.5     22 cm 
+   cloudy          -7°C    6 km/h (g27)\nFri 10:00     7.5     21 cm   clo
+ udy          -7°C    5 km/h (g27)\nFri 11:00     7.5     21 cm   snowing 
+         -7°C    5 km/h (g26)\nFri 12:00     7.5     20 cm   snowing      
+    -7°C    6 km/h (g26)\n\nWeather at 2090 m. Snow depth and new snow are
+  the weather model's numbers\, not the resort's own snow report.\nNotes: D
+ olomiti Superski\, Sella Ronda.\nGenerated 2026-12-27 18:00 UTC from Open-
+ Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/
+ #spot=val-gardena
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=val-gardena
 LOCATION:Val Gardena
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Val Gardena 8.5/10 · 17 cm new snow · sunny · -6°C
+DESCRIPTION:👍 Val Gardena 7.5/10 · 22 cm new snow · cloudy · -7°C
+TRIGGER;VALUE=DATE-TIME:20270101T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-ea19f6b720498703@surf-windows
+DTSTAMP:20261227T180000Z
+DTSTART:20270101T130000Z
+DTEND:20270101T150000Z
+SUMMARY:🔥 Val Gardena 8.5/10 · 18 cm new snow · sunny · -6°C
+DESCRIPTION:Best 8.5/10 at 14:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nFri 14:00     8.5     18 cm 
+   sunny           -6°C    6 km/h (g27)\nFri 15:00     8.5     17 cm   sun
+ ny           -6°C    6 km/h (g27)\n\nWeather at 2090 m. Snow depth and ne
+ w snow are the weather model's numbers\, not the resort's own snow report.
+ \nNotes: Dolomiti Superski\, Sella Ronda.\nGenerated 2026-12-27 18:00 UTC 
+ from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calend
+ ar-plugin/#spot=val-gardena
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=val-gardena
+LOCATION:Val Gardena
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Val Gardena 8.5/10 · 18 cm new snow · sunny · -6°C
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
