@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:eb9519088df15496@surf-windows
-DTSTAMP:20261228T180000Z
+DTSTAMP:20261228T210000Z
 DTSTART:20261229T070000Z
 DTEND:20261229T090000Z
 SUMMARY:🤏 Muntele Mic 5/10 · 14 cm new snow · snowing · -4°C
@@ -19,7 +19,7 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high.\n\nHour (local)
  ing         -4°C   18 km/h (g60)\n\nWeather at 1670 m. Snow depth and new
   snow are the weather model's numbers\, not the resort's own snow report.\
  nNotes: Six-seat chairlift and 380 m of vertical\; the biggest ski area in
-  Banat.\nGenerated 2026-12-28 18:00 UTC from Open-Meteo.\n\nFull forecast:
+  Banat.\nGenerated 2026-12-28 21:00 UTC from Open-Meteo.\n\nFull forecast:
   https://tutubanas.github.io/surf-calendar-plugin/#spot=muntele-mic
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=muntele-mic
 LOCATION:Muntele Mic
@@ -31,31 +31,26 @@ TRIGGER;VALUE=DATE-TIME:20261229T040000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:93fa6e4c5091e5e6@surf-windows
-DTSTAMP:20261228T180000Z
-DTSTART:20270104T070000Z
-DTEND:20270104T140000Z
-SUMMARY:🤏 Muntele Mic 5.5/10 · 10 cm new snow · snowing · -2°C
-DESCRIPTION:Best 5.5/10 at 11:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nMon 09:00       5      9 cm 
-   snowing         -3°C    1 km/h (g25)\nMon 10:00       5     10 cm   sno
- wing         -3°C    1 km/h (g25)\nMon 11:00     5.5     10 cm   snowing 
-         -2°C    1 km/h (g25)\nMon 12:00     5.5     11 cm   snowing      
-    -2°C    1 km/h (g24)\nMon 13:00       5     11 cm   snowing         -2
- °C    1 km/h (g24)\nMon 14:00       5     12 cm   snowing         -2°C  
-   0 km/h (g23)\nMon 15:00       5     12 cm   snowing         -2°C    0 k
- m/h (g22)\n\nWeather at 1670 m. Snow depth and new snow are the weather mo
- del's numbers\, not the resort's own snow report.\nNotes: Six-seat chairli
- ft and 380 m of vertical\; the biggest ski area in Banat.\nGenerated 2026-
- 12-28 18:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.githu
- b.io/surf-calendar-plugin/#spot=muntele-mic
+UID:aedfa9ff20b78898@surf-windows
+DTSTAMP:20261228T210000Z
+DTSTART:20270102T070000Z
+DTEND:20270102T090000Z
+SUMMARY:🤏 Muntele Mic 5/10 · 6 cm new snow · partly sunny · -1°C
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nSat 09:00       5      6 cm   
+ partly sunny    -1°C   14 km/h (g61)\nSat 10:00       5      6 cm   partl
+ y sunny    -0°C   14 km/h (g61)\n\nWeather at 1670 m. Snow depth and new 
+ snow are the weather model's numbers\, not the resort's own snow report.\n
+ Notes: Six-seat chairlift and 380 m of vertical\; the biggest ski area in 
+ Banat.\nGenerated 2026-12-28 21:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://tutubanas.github.io/surf-calendar-plugin/#spot=muntele-mic
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=muntele-mic
 LOCATION:Muntele Mic
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Muntele Mic 5.5/10 · 10 cm new snow · snowing · -2°C
-TRIGGER;VALUE=DATE-TIME:20270104T040000Z
+DESCRIPTION:🤏 Muntele Mic 5/10 · 6 cm new snow · partly sunny · -1°C
+TRIGGER;VALUE=DATE-TIME:20270102T040000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

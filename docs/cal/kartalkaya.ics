@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:5663591e1092cc58@surf-windows
-DTSTAMP:20261228T180000Z
+DTSTAMP:20261228T210000Z
 DTSTART:20261231T080000Z
 DTEND:20261231T130000Z
 SUMMARY:🤏 Kartalkaya 5/10 · 15 cm of snow · sunny · -4°C
@@ -21,7 +21,7 @@ DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: medium.\n\nHour (local
      -2°C    9 km/h (g30)\nThu 15:00       5      0 cm   sunny           -
  2°C    8 km/h (g30)\n\nWeather at 2100 m. Snow depth and new snow are the
   weather model's numbers\, not the resort's own snow report.\nNotes: Fores
- t runs\, wet Black Sea snow.\nGenerated 2026-12-28 18:00 UTC from Open-Met
+ t runs\, wet Black Sea snow.\nGenerated 2026-12-28 21:00 UTC from Open-Met
  eo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#sp
  ot=kartalkaya
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartalkaya
@@ -35,7 +35,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:20ebc2606ad2b2dc@surf-windows
-DTSTAMP:20261228T180000Z
+DTSTAMP:20261228T210000Z
 DTSTART:20270101T060000Z
 DTEND:20270101T130000Z
 SUMMARY:🤏 Kartalkaya 5/10 · 15 cm of snow · sunny · -3°C
@@ -49,7 +49,7 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
  4 km/h (g63)\nFri 15:00       5      0 cm   sunny            1°C   14 km/
  h (g63)\n\nWeather at 2100 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Forest runs\, wet 
- Black Sea snow.\nGenerated 2026-12-28 18:00 UTC from Open-Meteo.\n\nFull f
+ Black Sea snow.\nGenerated 2026-12-28 21:00 UTC from Open-Meteo.\n\nFull f
  orecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=kartalkaya
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartalkaya
 LOCATION:Kartalkaya
@@ -61,29 +61,27 @@ TRIGGER;VALUE=DATE-TIME:20270101T030000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:bcc8e4af83047211@surf-windows
-DTSTAMP:20261228T180000Z
-DTSTART:20270103T060000Z
+UID:96d64865e1b8c656@surf-windows
+DTSTAMP:20261228T210000Z
+DTSTART:20270103T090000Z
 DTEND:20270103T130000Z
-SUMMARY:🤏 Kartalkaya 5/10 · 12 cm of snow · sunny · -3°C
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nSun 09:00       5      0 cm   
- sunny           -3°C   11 km/h (g36)\nSun 10:00       5      0 cm   sunny
-            -2°C   10 km/h (g39)\nSun 11:00       5      0 cm   sunny     
-        0°C   10 km/h (g39)\nSun 12:00       5      0 cm   sunny          
-   1°C   10 km/h (g39)\nSun 13:00       5      0 cm   sunny            2°
- C   10 km/h (g44)\nSun 14:00       5      0 cm   sunny            2°C   1
- 1 km/h (g44)\nSun 15:00       5      0 cm   sunny            2°C   11 km/
- h (g44)\n\nWeather at 2100 m. Snow depth and new snow are the weather mode
- l's numbers\, not the resort's own snow report.\nNotes: Forest runs\, wet 
- Black Sea snow.\nGenerated 2026-12-28 18:00 UTC from Open-Meteo.\n\nFull f
- orecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=kartalkaya
+SUMMARY:🤏 Kartalkaya 5/10 · 12 cm of snow · sunny · 2°C
+DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nSun 12:00       5      0 cm   
+ sunny            2°C   13 km/h (g47)\nSun 13:00       5      0 cm   sunny
+             2°C   13 km/h (g45)\nSun 14:00       5      0 cm   sunny     
+        2°C   13 km/h (g45)\nSun 15:00       5      0 cm   sunny          
+   2°C   12 km/h (g45)\n\nWeather at 2100 m. Snow depth and new snow are t
+ he weather model's numbers\, not the resort's own snow report.\nNotes: For
+ est runs\, wet Black Sea snow.\nGenerated 2026-12-28 21:00 UTC from Open-M
+ eteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#
+ spot=kartalkaya
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartalkaya
 LOCATION:Kartalkaya
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Kartalkaya 5/10 · 12 cm of snow · sunny · -3°C
+DESCRIPTION:🤏 Kartalkaya 5/10 · 12 cm of snow · sunny · 2°C
 TRIGGER;VALUE=DATE-TIME:20270103T030000Z
 END:VALARM
 END:VEVENT

@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-936881c1939864ef@surf-windows
-DTSTAMP:20261228T180000Z
+DTSTAMP:20261228T210000Z
 DTSTART:20261231T090000Z
 DTEND:20261231T150000Z
 SUMMARY:🤏 Madonna di Campiglio 6/10 · 11 cm new snow · snowing · -2°
@@ -23,7 +23,7 @@ DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: medium.\n\nHour (local
  2°C   11 km/h (g56)\nThu 15:00       6     15 cm   snowing         -2°C 
     7 km/h (g50)\n\nWeather at 2190 m. Snow depth and new snow are the weat
  her model's numbers\, not the resort's own snow report.\nNotes: Dolomites 
- of Brenta\, well groomed.\nGenerated 2026-12-28 18:00 UTC from Open-Meteo.
+ of Brenta\, well groomed.\nGenerated 2026-12-28 21:00 UTC from Open-Meteo.
  \n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=
  madonna-di-campiglio
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=madonna-di-campi
@@ -39,7 +39,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-3f479e018a837a04@surf-windows
-DTSTAMP:20261228T180000Z
+DTSTAMP:20261228T210000Z
 DTSTART:20270101T080000Z
 DTEND:20270101T120000Z
 SUMMARY:👍 Madonna di Campiglio 7.5/10 · 6 cm new snow · sunny · -8°C
@@ -50,7 +50,7 @@ DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
          -8°C    6 km/h (g33)\nFri 12:00       6      2 cm   sunny        
     -8°C    6 km/h (g33)\n\nWeather at 2190 m. Snow depth and new snow are
   the weather model's numbers\, not the resort's own snow report.\nNotes: D
- olomites of Brenta\, well groomed.\nGenerated 2026-12-28 18:00 UTC from Op
+ olomites of Brenta\, well groomed.\nGenerated 2026-12-28 21:00 UTC from Op
  en-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plug
  in/#spot=madonna-di-campiglio
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=madonna-di-campi
@@ -65,20 +65,48 @@ TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:from6-ca5dcbd2fc176d68@surf-windows
+DTSTAMP:20261228T210000Z
+DTSTART:20270103T100000Z
+DTEND:20270103T150000Z
+SUMMARY:🤏 Madonna di Campiglio 6/10 · 10 cm new snow · snowing · -2°
+ C
+DESCRIPTION:Best 6/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nSun 11:00       6     10 cm   
+ snowing         -2°C    8 km/h (g27)\nSun 12:00       6     11 cm   snowi
+ ng         -2°C    8 km/h (g27)\nSun 13:00       6     12 cm   snowing   
+       -2°C    6 km/h (g27)\nSun 14:00       6     12 cm   snowing        
+  -2°C    4 km/h (g27)\nSun 15:00       6     12 cm   snowing         -1°
+ C    2 km/h (g27)\n\nWeather at 2190 m. Snow depth and new snow are the we
+ ather model's numbers\, not the resort's own snow report.\nNotes: Dolomite
+ s of Brenta\, well groomed.\nGenerated 2026-12-28 21:00 UTC from Open-Mete
+ o.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spo
+ t=madonna-di-campiglio
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=madonna-di-campi
+ glio
+LOCATION:Madonna di Campiglio
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Madonna di Campiglio 6/10 · 10 cm new snow · snowing · 
+ -2°C
+TRIGGER;VALUE=DATE-TIME:20270103T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from6-29a88255a1715432@surf-windows
-DTSTAMP:20261228T180000Z
+DTSTAMP:20261228T210000Z
 DTSTART:20270104T110000Z
 DTEND:20270104T150000Z
-SUMMARY:👍 Madonna di Campiglio 6.5/10 · 4 cm new snow · sunny · -11°
- C
+SUMMARY:👍 Madonna di Campiglio 6.5/10 · 4 cm new snow · sunny · -8°C
 DESCRIPTION:Best 6.5/10 at 12:00. Forecast confidence: low.\n\nHour (local)
    score  new snow  sky           temp   wind\nMon 12:00     6.5      4 cm 
-   sunny          -11°C    1 km/h (g20)\nMon 13:00     6.5      4 cm   sun
- ny          -10°C    1 km/h (g21)\nMon 14:00     6.5      4 cm   sunny   
-        -10°C    1 km/h (g21)\nMon 15:00     6.5      4 cm   sunny        
-   -12°C    0 km/h (g20)\n\nWeather at 2190 m. Snow depth and new snow are
+   sunny           -8°C   15 km/h (g58)\nMon 13:00     6.5      3 cm   sun
+ ny           -8°C   14 km/h (g58)\nMon 14:00     6.5      3 cm   sunny   
+         -8°C   14 km/h (g45)\nMon 15:00     6.5      3 cm   sunny        
+    -8°C   14 km/h (g45)\n\nWeather at 2190 m. Snow depth and new snow are
   the weather model's numbers\, not the resort's own snow report.\nNotes: D
- olomites of Brenta\, well groomed.\nGenerated 2026-12-28 18:00 UTC from Op
+ olomites of Brenta\, well groomed.\nGenerated 2026-12-28 21:00 UTC from Op
  en-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plug
  in/#spot=madonna-di-campiglio
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=madonna-di-campi
@@ -88,7 +116,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:👍 Madonna di Campiglio 6.5/10 · 4 cm new snow · sunny · -
- 11°C
+ 8°C
 TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT

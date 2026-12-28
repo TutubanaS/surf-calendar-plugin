@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-4e3ff1047328a398@surf-windows
-DTSTAMP:20261228T180000Z
+DTSTAMP:20261228T210000Z
 DTSTART:20261231T120000Z
 DTEND:20261231T150000Z
 SUMMARY:👍 Laax 6.5/10 · 11 cm new snow · snowing · -6°C
@@ -19,7 +19,7 @@ DESCRIPTION:Best 6.5/10 at 13:00. Forecast confidence: medium.\n\nHour (loc
  snowing         -6°C    8 km/h (g32)\nThu 15:00     6.5     12 cm   snowi
  ng         -6°C   12 km/h (g40)\n\nWeather at 2380 m. Snow depth and new 
  snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Big parks\, a snowboard favourite.\nGenerated 2026-12-28 18:00 UTC 
+ Notes: Big parks\, a snowboard favourite.\nGenerated 2026-12-28 21:00 UTC 
  from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calend
  ar-plugin/#spot=laax
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=laax
@@ -32,31 +32,8 @@ TRIGGER;VALUE=DATE-TIME:20261231T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-baff5bb924f48968@surf-windows
-DTSTAMP:20261228T180000Z
-DTSTART:20270101T080000Z
-DTEND:20270101T100000Z
-SUMMARY:👍 Laax 6.5/10 · 14 cm new snow · cloudy · -11°C
-DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nFri 09:00     6.5     14 cm 
-   cloudy         -11°C    5 km/h (g24)\nFri 10:00     6.5     12 cm   clo
- udy         -11°C    6 km/h (g24)\n\nWeather at 2380 m. Snow depth and ne
- w snow are the weather model's numbers\, not the resort's own snow report.
- \nNotes: Big parks\, a snowboard favourite.\nGenerated 2026-12-28 18:00 UT
- C from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cale
- ndar-plugin/#spot=laax
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=laax
-LOCATION:Laax
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Laax 6.5/10 · 14 cm new snow · cloudy · -11°C
-TRIGGER;VALUE=DATE-TIME:20270101T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:from6-f468579607bba6ee@surf-windows
-DTSTAMP:20261228T180000Z
+DTSTAMP:20261228T210000Z
 DTSTART:20270102T080000Z
 DTEND:20270102T150000Z
 SUMMARY:🔥 Laax 8.5/10 · 39 cm new snow · snowing · -5°C
@@ -64,13 +41,13 @@ DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
    score  new snow  sky           temp   wind\nSat 09:00     8.5     39 cm 
    snowing         -5°C   10 km/h (g41)\nSat 10:00     8.5     41 cm   sno
  wing         -4°C   10 km/h (g41)\nSat 11:00     8.5     42 cm   snowing 
-         -5°C   12 km/h (g44)\nSat 12:00     8.5     43 cm   snowing      
-    -6°C   14 km/h (g48)\nSat 13:00     7.8     44 cm   snowing         -7
- °C   17 km/h (g52)\nSat 14:00     7.8     44 cm   snowing         -8°C  
-  20 km/h (g61)\nSat 15:00     7.8     44 cm   snowing         -8°C   20 k
- m/h (g61)\n\nWeather at 2380 m. Snow depth and new snow are the weather mo
+         -4°C   10 km/h (g41)\nSat 12:00     8.5     44 cm   snowing      
+    -4°C   10 km/h (g42)\nSat 13:00     8.5     45 cm   snowing         -4
+ °C   10 km/h (g44)\nSat 14:00     8.5     46 cm   snowing         -4°C  
+  10 km/h (g45)\nSat 15:00     8.5     47 cm   snowing         -4°C   11 k
+ m/h (g45)\n\nWeather at 2380 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Big parks\, a sn
- owboard favourite.\nGenerated 2026-12-28 18:00 UTC from Open-Meteo.\n\nFul
+ owboard favourite.\nGenerated 2026-12-28 21:00 UTC from Open-Meteo.\n\nFul
  l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=laax
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=laax
 LOCATION:Laax
@@ -83,53 +60,55 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-3fa5fe2d0041d971@surf-windows
-DTSTAMP:20261228T180000Z
+DTSTAMP:20261228T210000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T150000Z
-SUMMARY:🔥 Laax 8/10 · 12 cm new snow · partly sunny · -8°C
+SUMMARY:🔥 Laax 8/10 · 20 cm new snow · snowing · -5°C
 DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nSun 09:00       8     12 cm   
- partly sunny    -8°C    6 km/h (g34)\nSun 10:00       8     10 cm   sunny
-            -8°C    6 km/h (g34)\nSun 11:00       7      8 cm   partly sun
- ny    -7°C    6 km/h (g23)\nSun 12:00       6      7 cm   cloudy         
-  -7°C    7 km/h (g23)\nSun 13:00       6      7 cm   cloudy          -6°
- C    7 km/h (g23)\nSun 14:00       6      7 cm   snowing         -6°C    
- 6 km/h (g30)\nSun 15:00       6      7 cm   snowing         -7°C    8 km/
- h (g30)\n\nWeather at 2380 m. Snow depth and new snow are the weather mode
+ score  new snow  sky           temp   wind\nSun 09:00       8     20 cm   
+ snowing         -5°C    9 km/h (g31)\nSun 10:00       7     20 cm   snowi
+ ng         -5°C   10 km/h (g31)\nSun 11:00       7     18 cm   snowing   
+       -5°C   12 km/h (g44)\nSun 12:00       7     18 cm   snowing        
+  -5°C   14 km/h (g44)\nSun 13:00     6.2     17 cm   snowing         -6°
+ C   16 km/h (g44)\nSun 14:00     6.2     16 cm   snowing         -6°C   1
+ 8 km/h (g63)\nSun 15:00     6.2     15 cm   snowing         -7°C   19 km/
+ h (g63)\n\nWeather at 2380 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Big parks\, a snow
- board favourite.\nGenerated 2026-12-28 18:00 UTC from Open-Meteo.\n\nFull 
+ board favourite.\nGenerated 2026-12-28 21:00 UTC from Open-Meteo.\n\nFull 
  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=laax
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=laax
 LOCATION:Laax
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Laax 8/10 · 12 cm new snow · partly sunny · -8°C
+DESCRIPTION:🔥 Laax 8/10 · 20 cm new snow · snowing · -5°C
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-1366dfa10c5554a1@surf-windows
-DTSTAMP:20261228T180000Z
-DTSTART:20270104T110000Z
+UID:from6-0348af7625bc3fd9@surf-windows
+DTSTAMP:20261228T210000Z
+DTSTART:20270104T080000Z
 DTEND:20270104T150000Z
-SUMMARY:🤏 Laax 6/10 · 4 cm new snow · sunny · -16°C
-DESCRIPTION:Best 6/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nMon 12:00       6      4 cm   
- sunny          -16°C    2 km/h (g14)\nMon 13:00       6      4 cm   sunny
-           -15°C    2 km/h (g14)\nMon 14:00       6      4 cm   sunny     
-      -15°C    2 km/h (g14)\nMon 15:00       6      4 cm   sunny          
- -16°C    2 km/h (g14)\n\nWeather at 2380 m. Snow depth and new snow are t
- he weather model's numbers\, not the resort's own snow report.\nNotes: Big
-  parks\, a snowboard favourite.\nGenerated 2026-12-28 18:00 UTC from Open-
- Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/
- #spot=laax
+SUMMARY:🤏 Laax 6/10 · 15 cm new snow · snowing · -13°C
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nMon 09:00       6     15 cm   
+ snowing        -13°C   12 km/h (g46)\nMon 10:00       6     14 cm   snowi
+ ng        -13°C   11 km/h (g46)\nMon 11:00       6     14 cm   snowing   
+      -13°C   10 km/h (g46)\nMon 12:00       6     14 cm   snowing        
+ -13°C   10 km/h (g46)\nMon 13:00       6     14 cm   snowing        -13°
+ C    9 km/h (g46)\nMon 14:00       6     13 cm   cloudy         -12°C    
+ 8 km/h (g40)\nMon 15:00       6     12 cm   cloudy         -12°C    8 km/
+ h (g40)\n\nWeather at 2380 m. Snow depth and new snow are the weather mode
+ l's numbers\, not the resort's own snow report.\nNotes: Big parks\, a snow
+ board favourite.\nGenerated 2026-12-28 21:00 UTC from Open-Meteo.\n\nFull 
+ forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=laax
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=laax
 LOCATION:Laax
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Laax 6/10 · 4 cm new snow · sunny · -16°C
+DESCRIPTION:🤏 Laax 6/10 · 15 cm new snow · snowing · -13°C
 TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT

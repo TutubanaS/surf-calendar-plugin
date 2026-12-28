@@ -9,22 +9,22 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:43b2650f85151a20@surf-windows
-DTSTAMP:20261228T180000Z
+DTSTAMP:20261228T210000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T160000Z
 SUMMARY:🤏 Schiermonnikoog 6/10 · 1.9m 9s NW · 22kn WSW
-DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: high. 5 wave models sa
- y 1.7 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nTue 09:00     5.2   1.9m  9.1s  NW   1.8m          23kn (g30) WSW cross
- \nTue 10:00       6   1.9m  9.1s  NW   1.8m          22kn (g29) WSW cross\
- nTue 11:00       6   1.9m  9.0s  NW   1.7m          22kn (g28) WSW cross\n
- Tue 12:00       6   1.9m  9.0s  NW   1.7m          22kn (g28) WSW cross\nT
- ue 13:00       6   1.8m  8.9s  NW   1.7m          23kn (g30) WSW cross\nTu
- e 14:00       6   1.8m  8.9s  NW   1.6m          21kn (g29) WSW cross\nTue
-  15:00       6   1.8m  8.9s  NW   1.6m          21kn (g27) WSW cross\nTue 
- 16:00       6   1.7m  8.9s  NW   1.6m          21kn (g27) WSW cross\n\nGen
- erated 2026-12-28 18:00 UTC from Open-Meteo.\n\nFull forecast: https://tut
- ubanas.github.io/surf-calendar-plugin/#spot=schiermonnikoog
+DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: medium. 5 wave models 
+ say 1.8 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nTue 09:00     5.2   1.9m  9.0s  NW   1.8m          23kn (g30) WSW cro
+ ss\nTue 10:00       6   1.9m  9.0s  NW   1.8m          22kn (g30) WSW cros
+ s\nTue 11:00       6   1.9m  9.0s  NW   1.7m          22kn (g28) WSW cross
+ \nTue 12:00       6   1.8m  9.0s  NW   1.7m          22kn (g28) WSW cross\
+ nTue 13:00       6   1.8m  9.0s  NW   1.6m          22kn (g28) WSW cross\n
+ Tue 14:00       6   1.8m  9.0s  NW   1.6m          21kn (g28) WSW cross\nT
+ ue 15:00       6   1.8m  8.9s  NW   1.6m          21kn (g27) WSW cross\nTu
+ e 16:00       6   1.7m  8.9s  NW   1.6m          21kn (g27) WSW cross\n\nG
+ enerated 2026-12-28 21:00 UTC from Open-Meteo.\n\nFull forecast: https://t
+ utubanas.github.io/surf-calendar-plugin/#spot=schiermonnikoog
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=schiermonnikoog
 LOCATION:Schiermonnikoog
 TRANSP:TRANSPARENT
@@ -35,46 +35,68 @@ TRIGGER;VALUE=DATE-TIME:20261229T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:878a67fc6f7c1388@surf-windows
-DTSTAMP:20261228T180000Z
-DTSTART:20261231T080000Z
-DTEND:20261231T100000Z
-SUMMARY:🤏 Schiermonnikoog 5/10 · 1.2m 6s WNW · 18kn SW
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 4 wave models say
-  1.1 to 1.5 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 09:00       5   1.2m  6.5s WNW   0.7m          18kn (g25)  SW offsho
- re\nThu 10:00       5   1.2m  6.5s WNW   0.7m          18kn (g26)  SW offs
- hore\n\nGenerated 2026-12-28 18:00 UTC from Open-Meteo.\n\nFull forecast: 
- https://tutubanas.github.io/surf-calendar-plugin/#spot=schiermonnikoog
+UID:8f8413beb89a972e@surf-windows
+DTSTAMP:20261228T210000Z
+DTSTART:20261230T140000Z
+DTEND:20261230T160000Z
+SUMMARY:🤏 Schiermonnikoog 5/10 · 1.1m 7s NW · 12kn WSW
+DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: medium. 5 wave models 
+ say 0.9 to 1.5 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nWed 15:00       5   1.1m  7.3s  NW   0.9m          12kn (g17) WSW cro
+ ss\nWed 16:00       5   1.1m  7.3s WNW   0.8m          11kn (g16)  SW cros
+ s\n\nGenerated 2026-12-28 21:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://tutubanas.github.io/surf-calendar-plugin/#spot=schiermonnikoog
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=schiermonnikoog
 LOCATION:Schiermonnikoog
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Schiermonnikoog 5/10 · 1.2m 6s WNW · 18kn SW
+DESCRIPTION:🤏 Schiermonnikoog 5/10 · 1.1m 7s NW · 12kn WSW
+TRIGGER;VALUE=DATE-TIME:20261230T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:878a67fc6f7c1388@surf-windows
+DTSTAMP:20261228T210000Z
+DTSTART:20261231T080000Z
+DTEND:20261231T100000Z
+SUMMARY:🤏 Schiermonnikoog 5/10 · 1.2m 7s WNW · 18kn SW
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium. 5 wave models 
+ say 1.1 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nThu 09:00       5   1.2m  6.8s WNW   0.8m          18kn (g25)  SW off
+ shore\nThu 10:00       5   1.2m  6.8s WNW   0.8m          18kn (g25)  SW o
+ ffshore\n\nGenerated 2026-12-28 21:00 UTC from Open-Meteo.\n\nFull forecas
+ t: https://tutubanas.github.io/surf-calendar-plugin/#spot=schiermonnikoog
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=schiermonnikoog
+LOCATION:Schiermonnikoog
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Schiermonnikoog 5/10 · 1.2m 7s WNW · 18kn SW
 TRIGGER;VALUE=DATE-TIME:20261231T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:a368a7263f4bd052@surf-windows
-DTSTAMP:20261228T180000Z
+DTSTAMP:20261228T210000Z
 DTSTART:20270101T120000Z
 DTEND:20270101T160000Z
-SUMMARY:👍 Schiermonnikoog 7/10 · 1.3m 8s WNW · 19kn SW
-DESCRIPTION:Best 7/10 at 13:00. Forecast confidence: low. 4 wave models say
-  1.2 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nFri 13:00       7   1.3m  7.6s WNW   0.9m          19kn (g27)  SW offsho
- re\nFri 14:00       7   1.2m  7.5s WNW   0.8m          17kn (g26) SSW offs
- hore\nFri 15:00       7   1.1m  7.4s WNW   0.8m          16kn (g26) SSW of
- fshore\nFri 16:00       7   1.0m  7.3s WNW   0.8m          16kn (g26) SSW 
- offshore\n\nGenerated 2026-12-28 18:00 UTC from Open-Meteo.\n\nFull foreca
- st: https://tutubanas.github.io/surf-calendar-plugin/#spot=schiermonnikoog
+SUMMARY:🔥 Schiermonnikoog 8.5/10 · 1.4m 8s WNW · 18kn SW
+DESCRIPTION:Best 8.5/10 at 13:00. Forecast confidence: low. 4 wave models s
+ ay 1.2 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nFri 13:00     8.5   1.4m  7.7s WNW   1.1m          18kn (g28)  SW offs
+ hore\nFri 14:00     8.5   1.4m  7.6s WNW   1.0m          17kn (g26) SSW of
+ fshore\nFri 15:00       7   1.3m  7.5s WNW   0.9m          15kn (g24) SSW 
+ offshore\nFri 16:00       7   1.2m  7.5s WNW   0.9m          15kn (g24) SS
+ W offshore\n\nGenerated 2026-12-28 21:00 UTC from Open-Meteo.\n\nFull fore
+ cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=schiermonniko
+ og
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=schiermonnikoog
 LOCATION:Schiermonnikoog
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Schiermonnikoog 7/10 · 1.3m 8s WNW · 19kn SW
+DESCRIPTION:🔥 Schiermonnikoog 8.5/10 · 1.4m 8s WNW · 18kn SW
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT

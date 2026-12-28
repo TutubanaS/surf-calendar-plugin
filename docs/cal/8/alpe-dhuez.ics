@@ -8,53 +8,49 @@ X-WR-TIMEZONE:Europe/Paris
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from8-0000c84a3915125c@surf-windows
-DTSTAMP:20261228T180000Z
-DTSTART:20270103T080000Z
-DTEND:20270103T130000Z
-SUMMARY:🔥 Alpe d'Huez 8.5/10 · 50 cm new snow · snowing · -7°C
-DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nSun 09:00     8.5     50 cm 
-   snowing         -7°C   12 km/h (g61)\nSun 10:00     8.5     47 cm   sno
- wing         -7°C   12 km/h (g61)\nSun 11:00     8.5     46 cm   snowing 
-         -7°C   13 km/h (g62)\nSun 12:00     8.5     45 cm   snowing      
-    -6°C   13 km/h (g62)\nSun 13:00     8.5     44 cm   snowing         -6
- °C   13 km/h (g62)\n\nWeather at 2600 m. Snow depth and new snow are the 
- weather model's numbers\, not the resort's own snow report.\nNotes: Sunny\
- , with the 16 km Sarenne run.\nGenerated 2026-12-28 18:00 UTC from Open-Me
- teo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#s
- pot=alpe-dhuez
+UID:from8-605a39891ac5ff94@surf-windows
+DTSTAMP:20261228T210000Z
+DTSTART:20270102T130000Z
+DTEND:20270102T150000Z
+SUMMARY:🔥 Alpe d'Huez 8.5/10 · 101 cm new snow · snowing · -3°C
+DESCRIPTION:Best 8.5/10 at 14:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nSat 14:00     8.5    101 cm 
+   snowing         -3°C   15 km/h (g68)\nSat 15:00     8.5    100 cm   sno
+ wing         -3°C   13 km/h (g68)\n\nWeather at 2600 m. Snow depth and ne
+ w snow are the weather model's numbers\, not the resort's own snow report.
+ \nNotes: Sunny\, with the 16 km Sarenne run.\nGenerated 2026-12-28 21:00 U
+ TC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cal
+ endar-plugin/#spot=alpe-dhuez
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=alpe-dhuez
 LOCATION:Alpe d'Huez
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Alpe d'Huez 8.5/10 · 50 cm new snow · snowing · -7°C
-TRIGGER;VALUE=DATE-TIME:20270103T050000Z
+DESCRIPTION:🔥 Alpe d'Huez 8.5/10 · 101 cm new snow · snowing · -3°C
+TRIGGER;VALUE=DATE-TIME:20270102T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from8-74b3064331487628@surf-windows
-DTSTAMP:20261228T180000Z
-DTSTART:20270104T110000Z
-DTEND:20270104T140000Z
-SUMMARY:🔥 Alpe d'Huez 9/10 · 10 cm new snow · sunny · -12°C
-DESCRIPTION:Best 9/10 at 14:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nMon 12:00       8     15 cm   
- sunny          -13°C    1 km/h (g21)\nMon 13:00       8     13 cm   sunny
-           -12°C    1 km/h (g21)\nMon 14:00       9     10 cm   sunny     
-      -12°C    1 km/h (g21)\n\nWeather at 2600 m. Snow depth and new snow 
- are the weather model's numbers\, not the resort's own snow report.\nNotes
- : Sunny\, with the 16 km Sarenne run.\nGenerated 2026-12-28 18:00 UTC from
-  Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-p
- lugin/#spot=alpe-dhuez
+UID:from8-347cf9f18fef501a@surf-windows
+DTSTAMP:20261228T210000Z
+DTSTART:20270103T090000Z
+DTEND:20270103T110000Z
+SUMMARY:🔥 Alpe d'Huez 8.5/10 · 56 cm new snow · snowing · -7°C
+DESCRIPTION:Best 8.5/10 at 10:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nSun 10:00     8.5     56 cm 
+   snowing         -7°C   14 km/h (g64)\nSun 11:00     8.5     56 cm   sno
+ wing         -7°C   14 km/h (g62)\n\nWeather at 2600 m. Snow depth and ne
+ w snow are the weather model's numbers\, not the resort's own snow report.
+ \nNotes: Sunny\, with the 16 km Sarenne run.\nGenerated 2026-12-28 21:00 U
+ TC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cal
+ endar-plugin/#spot=alpe-dhuez
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=alpe-dhuez
 LOCATION:Alpe d'Huez
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Alpe d'Huez 9/10 · 10 cm new snow · sunny · -12°C
-TRIGGER;VALUE=DATE-TIME:20270104T050000Z
+DESCRIPTION:🔥 Alpe d'Huez 8.5/10 · 56 cm new snow · snowing · -7°C
+TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

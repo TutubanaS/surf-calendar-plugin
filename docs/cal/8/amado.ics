@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-246b6338a5181f55@surf-windows
-DTSTAMP:20261228T180000Z
+DTSTAMP:20261228T210000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T110000Z
 SUMMARY:🔥 Carrapateira (Amado) 9/10 · 2.1m 13s NW · 3kn E
@@ -19,7 +19,7 @@ DESCRIPTION:Best 9/10 at 09:00. Forecast confidence: high. 5 wave models sa
  \nTue 09:00       9   2.1m 13.1s  NW   1.6m           3kn (g4)   E glassy\
  nTue 10:00       9   2.0m 13.0s  NW   1.5m           2kn (g4)   E glassy\n
  \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-d
- o-amado/\nGenerated 2026-12-28 18:00 UTC from Open-Meteo.\n\nFull forecast
+ o-amado/\nGenerated 2026-12-28 21:00 UTC from Open-Meteo.\n\nFull forecast
  : https://tutubanas.github.io/surf-calendar-plugin/#spot=amado
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=amado
 LOCATION:Carrapateira (Amado)
@@ -28,6 +28,28 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Carrapateira (Amado) 9/10 · 2.1m 13s NW · 3kn E
 TRIGGER;VALUE=DATE-TIME:20261229T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-3f376a74ab25521e@surf-windows
+DTSTAMP:20261228T210000Z
+DTSTART:20261230T100000Z
+DTEND:20261230T120000Z
+SUMMARY:🔥 Carrapateira (Amado) 9/10 · 1.7m 13s NW · 2kn E
+DESCRIPTION:Best 9/10 at 10:00. Forecast confidence: medium. 5 wave models 
+ say 1.5 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nWed 10:00       9   1.7m 13.1s  NW   1.3m           2kn (g4)   E glas
+ sy\nWed 11:00     8.5   1.7m 13.2s  NW   1.3m           1kn (g4)   E glass
+ y\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/prai
+ a-do-amado/\nGenerated 2026-12-28 21:00 UTC from Open-Meteo.\n\nFull forec
+ ast: https://tutubanas.github.io/surf-calendar-plugin/#spot=amado
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=amado
+LOCATION:Carrapateira (Amado)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Carrapateira (Amado) 9/10 · 1.7m 13s NW · 2kn E
+TRIGGER;VALUE=DATE-TIME:20261230T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
