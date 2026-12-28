@@ -37,7 +37,7 @@ button.gear-t:hover{background:color-mix(in srgb,#fff 70%,transparent)} button.g
 .gs-top{display:flex;align-items:center;gap:.6rem 1rem;flex-wrap:wrap}
 .gs-top b{flex:1;min-width:8rem;font-size:1.5rem;font-weight:800;font-stretch:118%;line-height:1.1;letter-spacing:-.01em}
 .gs-view{position:relative;min-height:0;border-radius:.9rem;overflow:hidden}
-.gs-view::before{content:"";position:absolute;inset:1px;background:linear-gradient(#F3E3C6 24%,#2E7F88 25%,#0E5561)} .gs-ski .gs-view::before{background:linear-gradient(#A9C9EA 14%,#EEF3FA 15%,#DDE7F4)}
+.gs-view::before{content:"";position:absolute;inset:1px;background:#18343F} .gs-ski .gs-view::before{background:#26365C}
 .gs-say{margin:0;font-size:1.0625rem;line-height:1.45;min-height:2.9em;max-width:60ch}
 .gs-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.4rem,1fr));gap:.7rem 1.3rem}
 .gs-g div{display:grid;gap:.1rem;font-size:.8125rem;line-height:1.3}

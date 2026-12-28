@@ -5,11 +5,12 @@
    that runs towards the eye, with snow as deep and as firm as the day's. Drawn with WebGL2; loaded when a row is first opened.
 
      RIDE.can()                              whether this browser can draw it
-     RIDE.open(element, {sport, name, facts, trouble, cause, still})     show it in there, or change what is shown (still: only the picture after so many seconds)
+     RIDE.open(element, {sport, name, facts, trouble, cause, still, words})     show it in there, or change what is shown (still: only the picture after so many seconds)
      RIDE.warm({sport, name, facts})         make everything ready for the first ride, out of sight
      RIDE.close()                            stop, and leave the element
    facts: the numbers of gear.js (size, period, onshore, cross, offshore / fresh, depth, temp, gust, rain)
    trouble: what goes wrong, null for nothing: 'weak' (the wave leaves it behind), 'wild' (it throws the rider off), 'empty' (nobody out)
+   words: {rewind: what the fish says while a ride is wound back to its start}, English without it
    cause: the numbers behind it with a sign for too much or too little ('onshore+', 'depth-'): the fall is one of those that belong to them (WET, WHITE) */
 window.RIDE = (() => {
   const {sin, cos, sqrt, abs, min, max, exp, PI, atan2, asin, floor, random, hypot} = Math, G = 9.81;
@@ -937,14 +938,30 @@ void main(){ vec3 d = normalize(uF + uR * v.x * uTan.x + uU * v.y * uTan.y); flo
   }
 
   /* ---- running it ---- */
-  let gone = 0, shown = false;
+  let gone = 0, shown = false, wound = false, turned = false, card = null;      // wound: the ride is over and is wound back; turned: somebody chose another one
+  // what lies behind the picture, seen while it is made and between two rides: the fish of the app on the ground of its side. When a
+  // ride is over it swims back to the start of it, with the word for that (`words.rewind`; the app hands over its own language)
+  const REWIND = 1300, FISH = 'M3 16C6.6 9.8 12 6.8 17.2 6.8C21.8 6.8 25 10.7 27 16C25 21.3 21.8 25.2 17.2 25.2C12 25.2 6.6 22.2 3 16Z', TAIL = 'M22.4 16L29.2 9.6C30.1 11.8 30.1 20.2 29.2 22.4Z', RIPPLE = 'M0 6' + 'q9 -7 18 0t18 0'.repeat(10);
+  function behind(host, w) {
+    if (!card) {
+      card = document.createElement('div'); card.className = 'rw'; card.setAttribute('aria-hidden', 'true');
+      card.innerHTML = `<style>.rw{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;overflow:hidden;color:#F4F7F6;background:#18343F;font:700 .9375rem/1.2 Archivo,-apple-system,system-ui,sans-serif}.rw.snow{background:#26365C}
+.rw svg{display:block;overflow:visible}.rw .f{width:5.5rem;height:5.5rem}.rw .r{width:9rem;height:.8rem;margin-top:-.5rem;overflow:hidden;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;opacity:.45}
+.rw p{display:flex;align-items:center;gap:.45rem;margin:.9rem 0 0;opacity:0;transform:translateY(.3rem);transition:opacity .25s,transform .25s}.rw p svg{width:1.1rem;height:.8rem;fill:currentColor}
+.rw.on p{opacity:1;transform:none}.rw.on .b{animation:rw-b .52s ease-in-out infinite alternate}.rw.on .t{transform-origin:23px 16px;animation:rw-t .2s ease-in-out infinite alternate}.rw.on .r path{animation:rw-r .55s linear infinite}.rw.on p path{animation:rw-p .5s ease-in-out infinite alternate}.rw.on p path+path{animation-delay:-.25s}
+@keyframes rw-b{from{transform:translateY(-1.2px) rotate(-3deg)}to{transform:translateY(1.2px) rotate(3deg)}}@keyframes rw-t{from{transform:scaleX(.72)}to{transform:scaleX(1.08)}}@keyframes rw-r{from{transform:translateX(-36px)}to{transform:none}}@keyframes rw-p{from{opacity:.35}to{opacity:1}}
+.rw .b{transform-origin:16px 16px}@media (prefers-reduced-motion:reduce){.rw *{animation:none!important}}</style>`
+        + `<svg class="f" viewBox="0 0 32 32"><g class="b"><path class="t" d="${TAIL}" fill="#FF8E37"/><path d="${FISH}" fill="#FF8E37"/><circle cx="9.6" cy="14.2" r="1.7" fill="#18343F"/></g></svg><svg class="r" viewBox="0 0 144 12"><path d="${RIPPLE}"/></svg><p><svg viewBox="0 0 22 16"><path d="M10 1v14L1 8z"/><path d="M21 1v14L12 8z"/></svg><span></span></p>`;
+    }
+    card.classList.toggle('snow', w.sport === 'ski'); card.querySelector('span').textContent = w.words && w.words.rewind || 'Rewinding'; if (card.parentNode !== host) host.prepend(card);
+  }
   const advance = dt => { dt = min(dt, .05); W.dt = 0; if (dt < 1e-4) return; const S = W.S, slow = S.slow > 0; rate = mix(rate, slow ? .27 : 1, near(dt, slow ? 13 : 5)); if (slow) S.slow -= dt; const n = max(1, Math.round(dt / STEP)), h = dt * rate / n; for (let i = 0; i < n; i++) W.step(h); W.dt = dt * rate; };
   function frame(now) {
     raf = requestAnimationFrame(frame); const dt = last ? (now - last) / 1000 : 0; last = now; if (!cv.clientWidth || document.hidden || !ready()) return; size();
     if (!over.held) { over.ty *= 1 - near(dt, 1.8); over.tt *= 1 - near(dt, 1.8); } over.yaw = mix(over.yaw, over.ty, near(dt, 9)); over.tilt = mix(over.tilt, over.tt, near(dt, 9));
     // from one ride to the next the picture goes for a moment
-    if (W.S.over && !gone) { gone = now; cv.style.opacity = 0; } if (gone && now - gone > 240) { gone = 0; W.S.over = 0; shown = false; if (want.next) build(want); else W.begin(); if (!ready()) return; }
-    pace(dt); advance(dt); W.draw(); if (!W.snow && !bodies['suit on']) grown('suit', false, 4); if (!shown && !gone) { shown = true; cv.style.opacity = 1; }
+    if (W.S.over && !gone) { gone = now; cv.style.opacity = 0; wound = !turned; turned = false; card.classList.toggle('on', wound); } if (gone && turned) { turned = false; if (wound) { wound = false; card.classList.remove('on'); } } if (gone && now - gone > (wound ? REWIND : 240)) { gone = 0; W.S.over = 0; shown = false; wound = false; if (want.next) build(want); else W.begin(); if (!ready()) return; }
+    pace(dt); advance(dt); W.draw(); if (!W.snow && !bodies['suit on']) grown('suit', false, 4); if (!shown && !gone) { shown = true; cv.style.opacity = 1; setTimeout(() => { if (!gone) card.classList.remove('on'); }, 300); }
   }
   function build(w) { w.next = false; W = w.sport === 'ski' ? snow(w.name) : sea(w.name); W.name = w.name; if (!W.draw) W.draw = seaDraw; W.set(w.facts, w.trouble, true, w.cause); W.begin(); rate = 1; }
   function make() {
@@ -953,10 +970,10 @@ void main(){ vec3 d = normalize(uF + uR * v.x * uTan.x + uU * v.y * uTan.y); flo
     slow = gl.getExtension('KHR_parallel_shader_compile'); cv.addEventListener('webglcontextlost', () => { cancelAnimationFrame(raf); raf = 0; gl = cv = W = hill = tiles = null; for (const o of [bodies, warmed]) for (const k in o) delete o[k]; }); drops = Drops(MAX, .5); clots = Drops(700, 1.3); mists = Drops(240, 1.2); setup(); listen(); return true;
   }
   function open(host, w) {
-    if (!cv && !make()) return false; const here = cv.parentNode === host, same = here && W && W.name === w.name && want.sport === w.sport; want = {...w}; if (!here) { cv.style.opacity = 0; host.append(cv); W = null; gone = 0; }
+    if (!cv && !make()) return false; behind(host, w); const here = cv.parentNode === host, same = here && W && W.name === w.name && want.sport === w.sport; want = {...w}; if (!here) { cv.style.opacity = 0; host.append(cv); W = null; gone = 0; turned = false; card.classList.remove('on'); }
     if (w.still != null) {      // one picture of that moment, once the programs are there (with `now` they are waited for)
       cancelAnimationFrame(raf); raf = 0; const mine = want; build(want); const look = () => { if (want !== mine || !W || !cv) return; if (!ready(w.now)) return setTimeout(look, 5); size(); const off = w.trouble === 'wild' && !w.now; for (let i = 0; i < (off ? 900 : w.still * 120); i++) { if (off && W.S.mode === 'down' && W.S.t - W.S.fell > .22) break; W.step(STEP); if (i % 2) W.pose(STEP * 2); if (W.S.over) { W.S.over = 0; W.begin(); } } W.dt = 0; W.draw(); cv.style.opacity = 1; }; look(); return true; }
-    if (!W) { build(want); shown = false; } else if (same) W.set(w.facts, w.trouble, false, w.cause); if (W && here) { want.next = !same; W.S.over = 1; }
+    if (!W) { build(want); shown = false; } else if (same) W.set(w.facts, w.trouble, false, w.cause); if (W && here) { want.next = !same; W.S.over = 1; turned = true; }
     if (!raf) { last = 0; raf = requestAnimationFrame(frame); } return true;
   }
   // made ready before anybody asks: the programs, then one small picture, because the chip only finishes them when they are used
@@ -964,7 +981,7 @@ void main(){ vec3 d = normalize(uF + uR * v.x * uTan.x + uU * v.y * uTan.y); flo
   function warm(w) {
     if (warmed[w.sport] || raf || !cv && !make()) return; warmed[w.sport] = true; build(want = {...w}); const mine = W, look = () => { if (W !== mine || raf || !gl) return; if (!ready()) return setTimeout(look, 5); cv.width = cv.height = 48; W.step(STEP); W.draw(); W = null; }; look();
   }
-  function close() { cancelAnimationFrame(raf); raf = 0; W = null; gone = 0; if (cv) cv.remove(); }      // (the canvas and its programs are kept: the next time it is there at once)
+  function close() { cancelAnimationFrame(raf); raf = 0; W = null; gone = 0; if (cv) cv.remove(); if (card) card.remove(); }      // (the canvas and its programs are kept: the next time it is there at once)
   function listen() {      // a hand turns the view a little; it comes back by itself
     let x0 = 0, y0 = 0, a = 0, b = 0; cv.addEventListener('pointerdown', e => { over.held = true; x0 = e.clientX; y0 = e.clientY; a = over.ty; b = over.tt; cv.setPointerCapture(e.pointerId); }); cv.addEventListener('pointermove', e => { if (!over.held) return; over.ty = clamp(a - (e.clientX - x0) * .005, -1.1, .8); over.tt = clamp(b + (e.clientY - y0) * .004, -.12, .6); }); for (const k of ['pointerup', 'pointercancel']) cv.addEventListener(k, () => { over.held = false; });
   }
