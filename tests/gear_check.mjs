@@ -2,11 +2,15 @@
 // and that the ranking gives the answers a surfer or skier would expect on a set of known days.
 //   node tests/gear_check.mjs
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 const require = createRequire(import.meta.url);
 globalThis.window = globalThis;
 require('../docs/design/gear.js');
 require('../docs/design/jokes.js');
 require('../docs/design/gear-view.js');
+require('../docs/design/figure.js');
+require('../docs/design/ride.js');
 
 const bad = [];
 const check = (ok, text) => { if (!ok) bad.push(text); };
@@ -47,6 +51,32 @@ for (const sport of ['surf', 'ski']) {
   for (const g of GEAR[sport].groups) check(GEARVIEW.optionsHTML(sport, g.label, {}).includes('gear-t') || g.optional, `${sport} / ${g.label}: the pop-up has nothing to show on a day without numbers`);
 }
 check(groupOf('surf', 'Wetsuit').items.every(i => i.say), 'surf / Wetsuit: every item needs "say" for the day\'s sentence');
+
+/* ---- the stage: on the day a thing is shown at its best it has to be the pick, and nothing goes wrong with it ---- */
+for (const sport of ['surf', 'ski']) for (const g of GEAR[sport].groups) {
+  const some = g.items.some(i => i.shine);
+  for (const i of g.items) {
+    const it = `${sport} / ${g.label} / ${i.name}`;
+    check(!some || i.level != null || i.shine, `${it}: the others of its group have a "shine", it has none`);
+    if (!i.shine) continue;
+    check(typeof i.shines === 'string' && i.shines.length < 125, `${it}: "shines" has to say in one line when it is at its best`);
+    Object.keys(i.shine).forEach(k => check(GEAR.facts[k], `${it}: unknown fact "${k}" in shine`));
+    const s = GEARVIEW.stage(sport, g.label, i.name, {...i.shine, wind: Math.max(i.shine.onshore || 0, i.shine.cross || 0, i.shine.offshore || 0)});
+    check(top(sport, g.label, s.best) === i.name, `${it}: on its own best day the pick is ${top(sport, g.label, s.best)}`);
+    check(s.trouble === null && s.gauges.every(x => x.best.m >= 0.8 && x.best.say), `${it}: something is wrong with it on its own best day`);
+  }
+}
+
+/* ---- a thing that throws its rider off on the stage says why, and the drawing has a fall for that ---- */
+for (const sport of ['surf', 'ski']) for (const g of GEAR[sport].groups) for (const i of g.items) {
+  if (!i.shine) continue;
+  const calm = {...i.shine, wind: Math.max(i.shine.onshore || 0, i.shine.cross || 0, i.shine.offshore || 0)};
+  for (const [k, far] of [['size', 5], ['period', 18], ['onshore', 30], ['cross', 30], ['offshore', 45], ['fresh', 60], ['fresh', 0], ['temp', 12], ['depth', 5], ['gust', 130], ['rain', 9]]) {
+    if (calm[k] == null && !(i.fit || {})[k]) continue;
+    const s = GEARVIEW.stage(sport, g.label, i.name, {...calm, [k]: far});
+    if (s.trouble === 'wild') check(s.cause.some(c => RIDE.falls[sport][c]), `${sport} / ${i.name}: thrown off by ${k} ${far}, and the stage has no fall for ${s.cause}`);
+  }
+}
 
 /* ---- the wind as the beach feels it ---- */
 const near = (a, b) => Math.abs(a - b) < 0.11;
@@ -214,6 +244,22 @@ for (const fresh of [0, 3, 8, 15, 30, 60]) for (const depth of [0, 10, 25, 60, 2
   check(!/Made for /.test(html), 'pop-up: every reason must come from the file, not from the numbers');
   for (const g of GEAR.surf.groups) check(!/undefined|NaN/.test(GEARVIEW.optionsHTML('surf', g.label, f)), `pop-up, ${g.label}: something is missing in the text`);
   for (const g of GEAR.ski.groups) check(!/undefined|NaN/.test(GEARVIEW.optionsHTML('ski', g.label, skiDay({}))), `pop-up, ${g.label}: something is missing in the text`);
+}
+
+/* ---- the person on the stage: every file is there and whole ---- */
+for (const what of ['head', 'suit', 'coat']) {
+  const at = name => new URL('../docs/design/rider/' + name, import.meta.url), b = gunzipSync(readFileSync(at(what + '.bin.gz'))), n = b.readUInt32LE(0), m = b.readUInt32LE(4), {STEP, BONES} = FIGURE;
+  check(b.length === 8 + n * STEP + m * 2, `rider/${what}.bin.gz: ${b.length} bytes do not fit ${n} points and ${m} corners`);
+  let x = 0, most = 0; for (let k = 0; k < m; k++) { x = x + b[8 + n * STEP + k] + (b[8 + n * STEP + m + k] << 8) & 65535; most = Math.max(most, x); } check(most < n, `rider/${what}.bin.gz: a corner names a point that is not there`);
+  for (let k = 20; k < 24; k++) { x = most = 0; for (let p = 0; p < n; p++) { x = x + b[8 + k * n + p] & 255; most = Math.max(most, x); } check(most < BONES.length, `rider/${what}.bin.gz: a point hangs on a bone that is not there`); }
+  for (const name of [what, what + '-n']) check(readFileSync(at(name + '.webp')).toString('latin1', 8, 12) === 'WEBP', `rider/${name}.webp is no picture`);
+  if (what === 'suit') {      // the whole foot is in its boot, and the boot hangs on the bones of the leg it is on
+    const v = new Uint8Array(n * STEP); for (let k = 0, o = 8; k < STEP; k++) for (let p = 0, y = 0; p < n; p++) v[p * STEP + k] = y = y + b[o++] & 255;
+    const at = d => p => [0, 2, 4].map(q => d.getInt16(p * STEP + q, true) / 16384), skin = at(new DataView(v.buffer)); let out = 0; for (let p = 0; p < n; p++) { const a = skin(p); if (a[1] > .004 && a[1] < .176 && Math.abs(a[0]) < .3 && FIGURE.boot(a[0] > 0 ? 1 : -1)(...a) > -.002) out++; } check(!out, `figure.js: ${out} points of the foot are not inside the boot`);
+    FIGURE.here.suit = {v}; const g = FIGURE.grow('suit'); let r; do r = g.next(); while (!r.done); const m = r.value, place = at(new DataView(m.v.buffer, m.v.byteOffset)), used = new Set(); let odd = 0;
+    for (let p = 0; p < m.v.length / STEP; p++) { const o = p * STEP, side = place(p)[0] > 0 ? 'F' : 'B'; let sum = 0; for (let q = 0; q < 4; q++) { const w = m.v[o + 24 + q]; sum += w; if (w) { const bone = BONES[m.v[o + 20 + q]]; used.add(bone); if (!bone.endsWith(side)) odd++; } } if (sum !== 255) odd++; }
+    check(!odd && ['calfF', 'footF', 'toeF', 'calfB', 'footB', 'toeB'].every(k => used.has(k)), `figure.js: the boot does not bend with the leg (${odd} points, ${[...used].join(' ')})`); delete FIGURE.here.suit;
+  }
 }
 
 for (const k of ['later', 'earlier']) check((CAM_JOKES[k] || []).length && !CAM_JOKES[k].some(j => !j[0] || !j[1]), `jokes.js: "${k}" needs [title, text] pairs`);

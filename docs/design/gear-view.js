@@ -87,14 +87,43 @@ window.GEARVIEW = (() => {
     })};
   }
   // the pop-up: that list, each row with a bar. `own` ({name of a kind: what the reader calls theirs}) marks what they have
-  function optionsHTML(sport, label, raw, own = {}) {
+  // (`stage`: the rows whose thing has a day to be shown on are buttons that open the stage, see stage() below)
+  function optionsHTML(sport, label, raw, own = {}, stage) {
     const o = options(sport, label, raw);
     if (!o) return '';
     return `<p class="gear-f">${esc(o.facts)}</p><div class="gear-o">` + o.rows.map(r => {
       const bar = r.score == null ? '' : `<i class="gear-m" aria-hidden="true"><i style="width:${Math.round(r.score * 100)}%"></i></i>`;
       return tile(r.grade, r).replace('</b>', own[r.name] ? `</b><em class="gear-y">Yours: ${esc(own[r.name])}</em>` : '</b>').replace('class="gear-t"', `class="gear-t${r.on ? ' on' : r.off ? ' off' : ''}"`).replace('</p></div></div>', `</p>${bar}</div></div>`);
-    }).join('') + '</div>';
+    }).map((row, n) => stage && staged(sport, label, o.rows[n].name) ? row.replace('<div', `<button type="button" data-ride="${esc(o.rows[n].name)}"`).replace(/<\/div>$/, '<svg class="gear-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>') : row).join('') + '</div>';
   }
+  // ---- the stage beside the ranking (design/ride.js draws it): one thing on the day it was made for ("shine"), and on this one
+  const find = (sport, label, name) => (groups(sport).find(g => g.label === label) || {items: []}).items.find(i => i.name === name);
+  const staged = (sport, label, name) => { const g = groups(sport).find(x => x.label === label), i = find(sport, label, name); return !!(g && i && (i.shine || i.level != null && g.items.some(x => x.shine))); };
+  const ENDS = {size: [0, 3], push: [0, 2.6], period: [2, 18], onshore: [0, 30], cross: [0, 30], offshore: [0, 40], wind: [0, 40], fresh: [0, 50], depth: [0, 120], temp: [-15, 12], gust: [0, 120], rain: [0, 10]};
+  // what goes wrong with it on a day, for the drawing: 'weak' (it never gets going), 'wild' (it throws you off), null when it would do
+  function trouble(r, facts) {
+    if (r.level) return 'empty';
+    if (r.score >= 0.5 || !r.costs.length) return null;
+    const c = r.costs[0];
+    if (facts.size != null) return facts.size < 0.35 || c.side === 0 && (c.key !== 'period' || facts.size < 1.5) ? 'weak' : 'wild';
+    return c.key === 'depth' ? (c.side ? null : 'wild') : c.key === 'fresh' || c.key === 'temp' ? (c.side ? 'wild' : 'weak') : c.key === 'gust' ? 'wild' : 'weak';
+  }
+  // and the numbers behind it, worst first, with a sign for too much or too little: the drawing picks the fall that belongs to them
+  const cause = r => r.costs.filter(c => c.m < 0.5 || c === r.costs[0]).map(c => c.key + (c.side ? '+' : '-'));
+  function stage(sport, label, name, raw) {
+    const g = groups(sport).find(x => x.label === label), item = find(sport, label, name), facts = prep(raw), r = rate(item, facts);
+    if (r.level) return {name, facts, trouble: 'empty', cause: [], text: told(g, item, facts), gauges: []};
+    const s = item.shine, best = prep({onshore: 0, cross: 0, offshore: 0, wind: Math.max(s.onshore || 0, s.cross || 0, s.offshore || 0), ...s});
+    const say = (k, v) => k === 'push' ? words(k, v) : k === 'size' ? `${num(k, v)}, ${words(k, v)}` : num(k, v);
+    // the wind is told once: from the sea or as a whole, whichever suits the thing less on this day
+    const spare = !item.fit.wind || !item.fit.onshore ? null : member(facts.wind, item.fit.wind) < member(facts.onshore, item.fit.onshore) ? 'onshore' : 'wind';
+    const gauges = Object.keys(item.fit).filter(k => k !== spare && facts[k] != null && best[k] != null).map(k => {
+      const f = item.fit[k], [lo, top] = ENDS[k], hi = k === 'size' && (f[2] || f[1]) > 2 ? 5 : top, at = v => Math.max(0, Math.min(1, (v - lo) / (hi - lo)));
+      return {key: k, label: F()[k][0], fit: [lo, ...f.filter(v => v != null && v > lo && v < hi), hi].map(v => [at(v), member(v, f)]), best: {at: at(best[k]), say: say(k, best[k]), m: member(best[k], f)}, day: {at: at(facts[k]), say: say(k, facts[k]), m: member(facts[k], f)}};
+    });
+    return {name, best, facts, trouble: trouble(r, facts), cause: cause(r), text: item.shines || item.text, why: r.costs.length && r.score < 0.8 ? whyNot(r, facts) : [ofDay(g.day, facts), ofDay(item.day, facts)].filter(Boolean).join(' ') || item.text, gauges};
+  }
+
   // the wind as the beach feels it: what blows from the sea, along the beach and from the land (same units as the speed)
   function windParts(speed, from, facing) {
     const rel = (((from - facing) % 360) + 540) % 360 - 180, c = Math.cos(rel * Math.PI / 180), r = x => Math.round(x * 10) / 10;
@@ -145,5 +174,5 @@ window.GEARVIEW = (() => {
     : {group: p.label, label: p.label, name: p.item.name, text: p.score == null ? p.item.text : told(groups(sport).find(g => g.label === p.label), p.item, p.facts, true), art: p.item.art, stay: !!p.row.level});
   // (`own`, {group: what the reader calls theirs}: a pick that one of their own covers is named as theirs)
   const html = (sport, facts, own = {}) => tiles(sport, facts).map(t => (own[t.group] ? tile(t.group, {...t, name: own[t.group]}) : tile(t.label, t)).replace('<div class="gear-t">', `<button type="button" class="gear-t${t.stay ? ' stay' : ''}" data-geargroup="${esc(t.group)}">`).replace(/<\/div>$/, '</button>')).join('');
-  return {pick, tiles, options, art, tile, html, prep, rank, rate, member, groups, fitText, factsLine, whyNot, optionsHTML, windParts, words};
+  return {pick, tiles, options, art, tile, html, prep, rank, rate, member, groups, fitText, factsLine, whyNot, optionsHTML, windParts, words, stage, staged, trouble};
 })();

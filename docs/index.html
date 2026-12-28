@@ -333,7 +333,7 @@ opacity:0;transform:translateX(3rem);pointer-events:none;transition:opacity .25s
 .sw{z-index:1}
 /* a scene of its own behind the waves, at the few places that have one (docs/scenes, tools/scenes.mjs; syncEgg) */
 .egg{position:absolute;pointer-events:none;opacity:0;transition:opacity .5s ease}
-.egg.in{opacity:1} .egg svg{display:block;width:100%;height:100%}
+.egg.in{opacity:1} .egg img{display:block;width:100%;height:100%}
 .egg.right{right:0} .egg.left{left:0} .egg.center{left:50%;transform:translateX(-50%)}
 .gear-on .egg.in{opacity:0}
 .scene.has-egg::after{content:"";display:block;height:var(--room,0px)}
@@ -693,6 +693,23 @@ background:color-mix(in srgb,var(--foam) 12%,transparent);color:var(--foam);font
 background:var(--deep);color:var(--foam);box-shadow:0 1rem 3rem rgba(0,0,0,.45);--muted:var(--muted-d);--line:color-mix(in srgb,var(--foam) 18%,transparent)}
 .subdlg[open]{display:grid;gap:.75rem;justify-items:start;animation:show .2s ease}
 .subdlg::backdrop{background:color-mix(in srgb,var(--deep) 60%,transparent);animation:show .2s ease}
+/* a ranking with its stage: the list on the left and what is picked in it beside it; on a phone the list is a strip over the stage */
+.subdlg .rkl{display:grid;gap:.75rem;justify-items:start;align-content:start;width:100%;min-width:0}
+.gs .gs-top .seg{width:auto} .gs .gs-top .seg button{flex:none;white-space:nowrap;padding:.45rem .9rem} .gs-top .seg[hidden]{display:none}
+.subdlg.two{overflow:hidden;width:min(72rem,calc(100vw - 1.5rem));height:min(48rem,calc(100dvh - 1.5rem));box-sizing:border-box;grid-template-columns:20.5rem minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0 1.5rem;padding:0 1.4rem 0 0}
+.two .rkl{overflow-y:auto;overscroll-behavior:contain;height:100%;box-sizing:border-box;padding:0 .3rem 1.2rem 1.4rem;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--foam) 25%,transparent) transparent}
+.two .rkl .sd-top .x{display:none} .gs .x{align-self:start}
+.two .gear-o .gear-t:not(.on) p{-webkit-line-clamp:2}
+.two .gs{width:100%;height:100%;box-sizing:border-box;padding:1.1rem 0 1.3rem}
+@media (max-width:56rem){
+ .subdlg.two{display:flex;flex-direction:column;align-items:stretch;gap:.7rem;width:calc(100vw - 1.5rem);height:min(54rem,calc(100dvh - 1.5rem));padding:0 1.1rem 1.1rem;overflow-y:auto;overscroll-behavior:contain}
+ .two .rkl,.two .gs{display:contents} .two>*>*{flex:none} .two .ownl{order:1;padding:.6rem .9rem}
+ .two .rkl .sd-top{margin-bottom:-.6rem} .two .sd-top strong{font-size:min(1.0625rem,4.1vw);white-space:nowrap} .two .rkl .sd-top .x{display:block} .two .gs .x,.two .gear-f,.two .gear-go,.two .gear-o p,.two .gear-o small{display:none}
+ .two .gear-o{display:flex;gap:.5rem;width:auto;margin:0 -1.1rem;padding:.15rem 1.1rem;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none} .two .gear-o::-webkit-scrollbar{display:none}
+ .two .gear-o .gear-t{flex:none;width:auto;max-width:11.5rem;align-items:center;padding:.4rem .8rem .4rem .4rem} .two .gear-o .gear-a{width:2.5rem;height:2.5rem} .two .gear-o .gear-x b{font-size:.875rem;line-height:1.15} .two .gear-y{max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .two .gs-top b{flex-basis:100%;font-size:1.25rem} .two .gs .gs-top .seg{flex:1} .two .gs .gs-top .seg button{flex:1} .two .gs-view{flex:1 0 min(13rem,36dvh)}
+ .two .gs-say{font-size:1rem;min-height:4.35em} .two .gs-g{grid-template-columns:1fr 1fr;gap:.6rem 1rem} .two .gs-g span{font-size:.75rem;white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){.gs-g u{transition:none}}
 .sd-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;height:3.4rem;margin-bottom:-.5rem}
 .sd-top strong{font-weight:700;font-stretch:112%;font-size:1.125rem}
 .sd-l{margin:.4rem 0 -.25rem;font-size:.8125rem;font-weight:600}
@@ -1902,6 +1919,7 @@ function ownLine(thing) {
 const sdTop = (title, back) => `<div class="sd-top"><strong id="sd-t">${title}</strong><button type="button" class="x" ${back ? 'data-mygear="1" aria-label="Back"' : 'data-subclose="1" aria-label="Close"'}>${back ? '‹' : '×'}</button></div>`;
 function openMine() {
   if (menu.open) menu.close();
+  rideOff();
   subdlg.innerHTML = sdTop('My gear') + `<div class="og">` + ownGroups().map(g => `<h5>${MANY[g][0].toUpperCase() + MANY[g].slice(1)}</h5>`
     + mygear(g).map(t => { const k = kindsOf(g).find(x => x.name === t.kind), next = ownLine(t);
       return `<button type="button" data-own="${esc(t.id)}"><span class="gear-a">${window.GEARVIEW ? GEARVIEW.art(k && k.art) : ''}</span><span><b>${esc(t.name)}</b><small>${t.name === t.kind ? '' : esc(t.kind)}</small>${next ? `<small>${next}</small>` : ''}</span></button>`; }).join('')
@@ -1946,15 +1964,53 @@ function ownAdvice(group) {              // which of theirs to take from this gr
 }
 function openGear(label) {          // a tap on a tile: the whole group, and for each other choice what is wrong with it today
   if (!gearNow) return;
-  subdlg.innerHTML = `<div class="sd-top"><strong id="sd-t">${esc(label)}, from best to worst</strong><button type="button" class="x" data-subclose="1" aria-label="Close">×</button></div>`
-    + ownAdvice(label) + GEARVIEW.optionsHTML(gearNow.sport, label, gearNow.facts, mygear(label).reduce((all, x) => ({...all, [x.kind]: all[x.kind] ? all[x.kind] + ', ' + x.name : x.name}), {}));
+  rideOff();
+  subdlg.innerHTML = `<div class="rkl"><div class="sd-top"><strong id="sd-t">${esc(label)}, from best to worst</strong><button type="button" class="x" data-subclose="1" aria-label="Close">×</button></div>`
+    + ownAdvice(label) + GEARVIEW.optionsHTML(gearNow.sport, label, gearNow.facts, mygear(label).reduce((all, x) => ({...all, [x.kind]: all[x.kind] ? all[x.kind] + ', ' + x.name : x.name}), {}), stageHere()) + '</div>';
   if (!subdlg.open) subdlg.showModal();
+  const first = subdlg.querySelector('[data-ride]');
+  if (first) { riding = {label, pick: first.dataset.ride}; openRide(riding.pick); }
   subdlg.scrollTop = 0;
+}
+/* The stage: beside a ranking of boards, skis or snowboards stands the thing it recommends, on this day, from the start; a tap on
+   another one shows that on the day it was made for. design/ride.js draws it (a wave or a slope with a person on it, moved by their
+   weight and what is under them) and design/figure.js is the person, whose body lies in
+   design/rider; all of it is fetched when "What to take" is opened. */
+let riding = {}, rideHere = null;       // {label, pick: what is recommended, name, day: this day and not its best one}
+const stageHere = () => !!window.WebGL2RenderingContext && !!window.DecompressionStream;
+const rideFile = () => rideHere = rideHere || ['design/figure.js', 'design/ride.js'].reduce((before, src) => before.then(() => new Promise((yes, no) => { const s = document.createElement('script'); s.src = src; s.onload = yes; s.onerror = () => { s.remove(); no(); }; document.head.append(s); })), Promise.resolve()).catch(e => { rideHere = null; throw e; });
+function rideWarm() {                   // the programs and the person are made while the tiles are read, so the stage is there with the ranking
+  const g = gearNow && window.GEARVIEW && stageHere() && GEARVIEW.tiles(gearNow.sport, gearNow.facts).find(t => GEARVIEW.staged(gearNow.sport, t.group, t.name));
+  if (!g) return; const x = GEARVIEW.stage(gearNow.sport, g.group, g.name, gearNow.facts), sport = gearNow.sport;
+  setTimeout(() => rideFile().then(() => { if (!riding.name) RIDE.warm({sport, name: g.name, facts: x.facts, trouble: x.best ? null : 'empty'}); }).catch(() => {}), 450);      // (after the tiles have slid in)
+}
+function rideOff() { if (window.RIDE) RIDE.close(); subdlg.classList.remove('two'); riding = {}; }
+function openRide(name) {
+  const x = GEARVIEW.stage(gearNow.sport, riding.label, name, gearNow.facts);
+  Object.assign(riding, {name, day: !x.best || name === riding.pick});
+  subdlg.querySelectorAll('[data-ride]').forEach(b => { const on = b.dataset.ride === name; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); });
+  if (!subdlg.querySelector('.gs')) {
+    subdlg.insertAdjacentHTML('beforeend', `<section class="gs${gearNow.sport === 'ski' ? ' gs-ski' : ''}" aria-live="polite"><div class="gs-top"><b></b><div class="seg"><button type="button" data-rideday="1">This day</button><button type="button" data-rideday="0">At its best</button></div><button type="button" class="x" data-subclose="1" aria-label="Close">×</button></div><div class="gs-view"></div><p class="gs-say"></p><div class="gs-g"></div></section>`);
+    subdlg.classList.add('two');
+  } else subdlg.querySelector('.sel').scrollIntoView({block: 'nearest', inline: 'center', behavior: calmly() ? 'auto' : 'smooth'});
+  subdlg.querySelector('.gs-top b').textContent = x.best ? name : 'Stay ashore';
+  subdlg.querySelector('.gs-top .seg').hidden = !x.best;
+  // how much each number suits it, as a band that is full where it is at its best; the dot is the day shown
+  subdlg.querySelector('.gs-g').innerHTML = x.gauges.map(g => `<div><span>${esc(g.label)}</span><em></em><i style="background:linear-gradient(90deg,${g.fit.map(([at, m]) => `color-mix(in srgb,var(--good) ${Math.round(12 + 88 * m)}%,transparent) ${(at * 100).toFixed(1)}%`).join()})"><u style="left:${g.best.at * 100}%"></u></i></div>`).join('');
+  showRide(x);
+}
+function showRide(x = GEARVIEW.stage(gearNow.sport, riding.label, riding.name, gearNow.facts)) {
+  const day = riding.day, wrong = day ? x.trouble : null, name = riding.name;
+  subdlg.querySelectorAll('[data-rideday]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.rideday === '1') === day));
+  subdlg.querySelector('.gs-say').textContent = day && x.best ? x.why : x.text;
+  subdlg.querySelectorAll('.gs-g div').forEach((d, i) => { const g = x.gauges[i][day ? 'day' : 'best']; d.classList.toggle('no', g.m < .5); d.querySelector('em').textContent = g.say; d.querySelector('u').style.left = g.at * 100 + '%'; });
+  rideFile().then(() => { const v = subdlg.querySelector('.gs-view'); if (v && riding.name === name && riding.day === day) RIDE.open(v, {sport: gearNow.sport, name, facts: {...(day ? x.facts : x.best), felt: x.facts.felt}, trouble: wrong, cause: wrong ? x.cause : [], ...(calmly() ? {still: wrong === 'wild' ? 3.6 : 4.4} : {})}); }).catch(() => { /* without the file the words and the bands are there */ });
 }
 const gearBits = say => !gearHTML(say) ? '' : `<div class="gearp"${gearOpen ? '' : ' inert'}>${gearHTML(say)}</div>`
   + '<button type="button" class="gearb" data-gear="1" aria-label="What to take"><span class="gearl"><i>What to take</i><i>Back to the day</i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>';
 function toggleGear() {
   gearOpen = !gearOpen;
+  if (gearOpen) rideWarm();
   const scene = document.querySelector('.scene');
   if (scene) { scene.classList.toggle('gear-on', gearOpen); scene.querySelector('.gearp').inert = !gearOpen; }
 }
@@ -1993,8 +2049,8 @@ function morphScene(scene, say, key) {      // the day card stays and eases into
 /* A scene of its own at a few places: the pier behind the waves at Scheveningen, the eagle over its rock at Kartalkaya.
    window.ABOUT says which places have one (`scene`: its size, the line in it that lies on the water or on the near range,
    the edge of a wide card it keeps to, the room the card makes for it); the drawing is docs/scenes/<id>.svg, with its own
-   CSS and no script, and is laid into the card as it is. Without a file the card is the plain one. */
-const eggs = {};
+   CSS and no script, and is laid into the card as a picture: as part of the page its hundred moving pieces kept the page busy
+   for 10 ms of every frame. Without a file the card is the plain one. */
 function layEgg(scene, box, e) {
   const w = scene.clientWidth, k = Math.max(.7, Math.min(1.2, w / e.w)), ski = scene.classList.contains('ski-scene');
   const front = scene.querySelector(ski ? '.mtn' : '.sw'), tall = front ? front.getBoundingClientRect().height : 0;
@@ -2015,14 +2071,12 @@ function syncEgg(s) {
   if (!want) return;
   layEgg(scene, box, e);
   if (box.firstChild) return;
-  (eggs[want] || (eggs[want] = fetch('scenes/' + want + '.svg').then(r => r.ok ? r.text() : ''))).then(text => {
-    if (box.dataset.id !== want || box.firstChild) return;
-    const svg = text && new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
-    if (!svg || svg.nodeName !== 'svg') { box.dataset.id = ''; scene.classList.remove('has-egg'); return; }       // no file after all: the plain card
-    svg.querySelectorAll('script').forEach(x => x.remove());
-    box.append(document.importNode(svg, true));
-    requestAnimationFrame(() => box.classList.add('in'));
-  }).catch(() => {});
+  const pic = new Image();
+  pic.alt = '';
+  pic.onload = () => requestAnimationFrame(() => { if (pic.parentNode) box.classList.add('in'); });
+  pic.onerror = () => { if (pic.parentNode) { box.dataset.id = ''; pic.remove(); scene.classList.remove('has-egg'); } };       // no file after all: the plain card
+  pic.src = 'scenes/' + want + '.svg';
+  box.append(pic);
 }
 function setDay(key, keepScroll) {
   const s = cur(), root = el('detail'), scene = root.querySelector('.scene'), table = view === 'table';
@@ -4149,6 +4203,7 @@ function subHTML(s) {
 }
 function openSub() {
   closeGuide();
+  rideOff();
   subdlg.innerHTML = subHTML(cur());
   if (!subdlg.open) subdlg.showModal();
 }
@@ -4744,7 +4799,7 @@ function toggleFav(id) {
   renderDetail();
 }
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-mygear],[data-own],[data-ownadd],[data-ownkind],[data-owndrop],[data-tomap],[data-guide],[data-pick],[data-fav],[data-day],[data-tab],[data-copy],[data-pan],[data-view],[data-up],[data-menu],[data-go],[data-search],[data-mode],[data-sub],[data-home],[data-calmin],[data-subclose],[data-dd],[data-when],[data-modestep],[data-gear],[data-geargroup],[data-mapz],[data-maplook]');
+  const t = e.target.closest('[data-mygear],[data-own],[data-ownadd],[data-ownkind],[data-owndrop],[data-tomap],[data-guide],[data-pick],[data-fav],[data-day],[data-tab],[data-copy],[data-pan],[data-view],[data-up],[data-menu],[data-go],[data-search],[data-mode],[data-sub],[data-home],[data-calmin],[data-subclose],[data-dd],[data-when],[data-modestep],[data-gear],[data-geargroup],[data-ride],[data-rideday],[data-rideback],[data-mapz],[data-maplook]');
   const cell = !t && e.target.closest('.wg [data-i]');
   if (cell) { closeGuide(); pickHour(+cell.dataset.i); return; }
   if (!t) {
@@ -4760,6 +4815,8 @@ document.addEventListener('click', e => {
   closeGuide();
   if (t.dataset.gear) return toggleGear();
   if (t.dataset.geargroup) return openGear(t.dataset.geargroup);
+  if (t.dataset.ride) return openRide(t.dataset.ride);
+  if (t.dataset.rideday) { riding.day = t.dataset.rideday === '1'; return showRide(); }
   if (t.dataset.mygear) return openMine();
   if (t.dataset.own) return openOwn({...owned.find(x => x.id === t.dataset.own)});
   if (t.dataset.ownadd) return openOwn({group: t.dataset.ownadd});
@@ -4826,6 +4883,7 @@ document.addEventListener('change', e => { if (e.target.id === 'src') setSource(
 el('q').addEventListener('input', e => { state.q = e.target.value; renderTabs(); renderList(); });
 el('more').addEventListener('click', () => { state.expanded = true; renderList(); });
 menu.addEventListener('click', e => { if (e.target === menu) menu.close(); });
+subdlg.addEventListener('close', rideOff);
 subdlg.addEventListener('submit', e => { e.preventDefault(); ownSave(false); });
 subdlg.addEventListener('click', e => { if (e.target === subdlg) subdlg.close(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeGuide(); if (ddOpen) toggleDd(ddOpen); } });
