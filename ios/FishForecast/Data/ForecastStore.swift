@@ -534,6 +534,9 @@ final class ForecastStore {
         if let engine { gear = engine }
     }
 
+    /// The files of the stage beside "What to take", each where its copy lies: asked for when that is opened.
+    func stageFiles() async -> [String: URL]? { await service.stage() }
+
     private static func builtIn() -> GearEngine? {
         func text(_ name: String) -> String? {
             Bundle.main.url(forResource: name, withExtension: "js").flatMap { try? String(contentsOf: $0, encoding: .utf8) }

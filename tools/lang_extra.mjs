@@ -27,7 +27,7 @@ for (const sport of ['surf', 'ski']) {
     // what a pick says about the day, with its number taken out
     for (const list of [g.day, ...g.items.map(i => i.day)]) (list || []).forEach(([, say]) => add(say.replace(/\{\w+\}/, '%@')));
     for (const item of [...g.items, ...(g.fallback ? [g.fallback] : [])]) {
-      add(item.name); add(item.say); sentences(item.text);
+      add(item.name); add(item.say); sentences(item.text); sentences(item.shines);      // (`shines`: what the stage says of it at its best)
       Object.values(item.why || {}).forEach(pair => pair.forEach(sentences));
     }
   }

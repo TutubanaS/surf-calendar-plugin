@@ -148,34 +148,58 @@ func key(_ text: String) -> String { text }
 
 /// A text made by `gear.js` and `gear-view.js`, which glue theirs together in English: reasons sentence
 /// after sentence, the day's numbers with " · " between them ("waves chest high · 12 s apart"). It is
-/// looked up whole, then part by part; a part with a number in it by its pattern ("%@ s apart"). What
-/// has no translation stays as it is.
+/// looked up whole, then part by part; a part with a number in it by its pattern ("%@ s apart"), also when
+/// it is one sentence of several. What has no translation stays as it is.
 func tr(lines text: String) -> String {
-    guard Lang.code != "en", !text.isEmpty else { return text }
-    if let whole = Lang.lookup(text.replacingOccurrences(of: "%", with: "%%")) { return whole }
-    if text.contains(" · ") {
-        return text.components(separatedBy: " · ").map { tr(lines: $0) }.joined(separator: " · ")
-    }
-    // a number, with its minus sign and decimals, taken out
-    if let number = text.range(of: #"−?\d+(\.\d+)?"#, options: .regularExpression) {
-        let before = String(text[..<number.lowerBound]), after = String(text[number.upperBound...]).replacingOccurrences(of: "%", with: "%%")
-        if let found = Lang.lookup(before + "%@" + after) { return Lang.fill(found, [String(text[number])]) }
-    }
-    // sentence by sentence
-    var parts: [String] = [], start = text.startIndex
-    var index = text.startIndex
-    while index < text.endIndex {
-        let next = text.index(after: index)
-        if ".!?".contains(text[index]), next < text.endIndex, text[next] == " " {
-            let after = text.index(after: next)
-            if after < text.endIndex, text[after].isUppercase || text[after].isNumber {
-                parts.append(String(text[start...index]))
-                start = after
-            }
+    guard Lang.code != "en" else { return text }
+    return Lang.lines(text) { Lang.lookup($0) }
+}
+
+extension Lang {
+    /// `tr(lines:)` against any table of a language (`lookup`: what it has for an English text or pattern).
+    static func lines(_ text: String, lookup: (String) -> String?) -> String {
+        guard !text.isEmpty else { return text }
+        if let whole = sentence(text, lookup: lookup) { return whole }
+        if text.contains(" · ") {
+            return text.components(separatedBy: " · ").map { lines($0, lookup: lookup) }.joined(separator: " · ")
         }
-        index = next
+        // sentence by sentence
+        var parts: [String] = [], start = text.startIndex
+        var index = text.startIndex
+        while index < text.endIndex {
+            let next = text.index(after: index)
+            if ".!?".contains(text[index]), next < text.endIndex, text[next] == " " {
+                let after = text.index(after: next)
+                if after < text.endIndex, text[after].isUppercase || text[after].isNumber || text[after] == "−" {
+                    parts.append(String(text[start...index]))
+                    start = after
+                }
+            }
+            index = next
+        }
+        guard !parts.isEmpty else { return text }
+        parts.append(String(text[start...]))
+        return parts.map { sentence($0, lookup: lookup) ?? $0 }.joined(separator: " ")
     }
-    guard !parts.isEmpty else { return text }
-    parts.append(String(text[start...]))
-    return parts.map { Lang.lookup($0.replacingOccurrences(of: "%", with: "%%")) ?? $0 }.joined(separator: " ")
+
+    /// One text of the scripts as a language has it: whole, or by its pattern with the first number in it
+    /// taken out ("%@ s apart"; a number with its minus sign and decimals), or with every number.
+    static func sentence(_ text: String, lookup: (String) -> String?) -> String? {
+        if let whole = lookup(text.replacingOccurrences(of: "%", with: "%%")) { return whole }
+        var numbers: [Range<String.Index>] = [], from = text.startIndex
+        while let found = text.range(of: #"−?\d+(\.\d+)?"#, options: .regularExpression, range: from..<text.endIndex) {
+            numbers.append(found)
+            from = found.upperBound
+        }
+        for taken in [Array(numbers.prefix(1)), numbers] where !taken.isEmpty {
+            var pattern = "", at = text.startIndex
+            for number in taken {
+                pattern += text[at..<number.lowerBound].replacingOccurrences(of: "%", with: "%%") + "%@"
+                at = number.upperBound
+            }
+            pattern += text[at...].replacingOccurrences(of: "%", with: "%%")
+            if let found = lookup(pattern) { return fill(found, taken.map { String(text[$0]) }) }
+        }
+        return nil
+    }
 }

@@ -162,6 +162,22 @@ actor ForecastService {
         }
     }
 
+    // MARK: the stage beside "What to take"
+
+    /// The page's own programs for the moving picture and the rider's body (`StageFiles.all`, under
+    /// `docs/design/`), each where its copy lies. They are asked for when "What to take" is first opened and
+    /// not before. Nothing comes back unless every one of them is there: half a stage is no stage.
+    func stage() async -> [String: URL]? {
+        var found: [String: URL] = [:]
+        await withTaskGroup(of: (String, URL?).self) { group in
+            for path in StageFiles.all {
+                group.addTask { (path, await self.kept(path, in: self.folder) { guard StageFiles.reads($0, path) else { throw Failure.notADrawing } }) }
+            }
+            for await (path, copy) in group { found[path] = copy }       // (one that is missing leaves no entry)
+        }
+        return found.count == StageFiles.all.count ? found : nil
+    }
+
     /// The copy on disk of a file under `docs/`. It answers at once, with or without a connection, and is asked
     /// after once per start of the app, for the next time; a file without a copy is fetched now. Nothing comes
     /// back for one the repository does not have.

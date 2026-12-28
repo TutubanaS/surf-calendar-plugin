@@ -9,10 +9,20 @@ struct GearSection: View {
     let engine: GearEngine
     /// Opens the reader's own gear, where there is a way to.
     var edit: (() -> Void)?
+    /// The reader's own gear is over this.
+    var covered = false
+    /// Brings the stage into view, after a row far down the ranking was put on it.
+    var toStage: (() -> Void)?
 
     @Environment(ForecastStore.self) private var store
     @Environment(\.palette) private var palette
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var group: String?
+    /// The stage beside the ranking: its web view, the row that is on it (the day's pick until another is
+    /// chosen) and which of its two days is shown (the row's own until the reader switches).
+    @State private var runner = StageRunner()
+    @State private var onStage: String?
+    @State private var onDay: Bool?
 
     var body: some View {
         let tiles = engine.tiles(world, say.gear)
@@ -43,14 +53,35 @@ struct GearSection: View {
                             .font(.footnote)
                             .foregroundStyle(palette.muted)
                     }
+                    // the rows that can be shown on the stage, with what the scripts say of each on this day
+                    let stages = runner.absent ? [] : ranking.rows.compactMap { engine.stage(world, group: chosen.group, name: $0.name, say.gear) }
+                    let current = stages.first { $0.name == onStage } ?? stages.first
+                    if let current {
+                        GearStageCard(world: world, rows: ranking.rows.filter { row in stages.contains { $0.name == row.name } }, stages: stages,
+                                      current: current, day: onDay ?? StageShow.opensOnDay(current, pick: stages[0].name),
+                                      runner: runner, covered: covered, choose: { show($0) }, setDay: { onDay = $0 })
+                            .id("stage")
+                            .transition(.opacity)
+                    }
                     let mine = Inventory.groups(world).contains(chosen.group) ? Inventory.fits(store.owned(world, group: chosen.group), in: ranking) : []
                     if Inventory.groups(world).contains(chosen.group) {
                         own(mine, group: chosen.group)
                     }
                     ForEach(Array(ranking.rows.enumerated()), id: \.element.id) { place, row in
-                        GearCard(place: place + 1, of: ranking.rows.count, grade: row.grade, name: row.name, text: row.text,
-                                 art: row.art, score: row.score, picked: row.on, out: row.off,
-                                 yours: mine.filter { $0.gear.kind == row.name }.map(\.gear.name))
+                        let card = GearCard(place: place + 1, of: ranking.rows.count, grade: row.grade, name: row.name, text: row.text,
+                                            art: row.art, score: row.score, picked: row.on, out: row.off,
+                                            yours: mine.filter { $0.gear.kind == row.name }.map(\.gear.name),
+                                            staged: stages.contains { $0.name == row.name } ? row.name == current?.name : nil)
+                        if stages.contains(where: { $0.name == row.name }) {
+                            Button {
+                                show(row.name)
+                                toStage?()
+                            } label: { card }
+                                .buttonStyle(.plain)
+                                .accessibilityHint(tr("Shows it in the picture"))
+                        } else {
+                            card
+                        }
                     }
                 } else {
                     GearCard(place: 1, of: 1, grade: chosen.label, name: chosen.name, text: chosen.text, art: chosen.art,
@@ -59,6 +90,19 @@ struct GearSection: View {
             }
         }
         .padding(.horizontal, 16)
+        .animation(reduceMotion ? .easeOut(duration: 0.15) : .easeInOut(duration: 0.28), value: runner.absent)
+        .onChange(of: chosen?.group) {        // another group has its own pick on its stage
+            onStage = nil
+            onDay = nil
+        }
+        .onDisappear { runner.end() }
+    }
+
+    /// Puts a row of the ranking on the stage, on the day that row opens on.
+    private func show(_ name: String) {
+        guard name != onStage else { return }
+        onStage = name
+        onDay = nil
     }
 
     private func ask(_ group: String) -> String {
@@ -189,10 +233,14 @@ struct GearSheet: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                GearSection(world: place.world, say: say, engine: engine) { showsOwn = true }
+            ScrollViewReader { proxy in
+                ScrollView {
+                    GearSection(world: place.world, say: say, engine: engine, edit: { showsOwn = true }, covered: showsOwn) {
+                        withAnimation(.easeInOut(duration: 0.35)) { proxy.scrollTo("stage", anchor: UnitPoint(x: 0.5, y: 0.015)) }
+                    }
                     .padding(.top, 8)
                     .padding(.bottom, 32)
+                }
             }
             .sheet(isPresented: $showsOwn) {
                 InventoryView(world: place.world).environment(\.palette, palette).textSizeTheAppIsMadeFor()
@@ -227,6 +275,8 @@ private struct GearCard: View {
     let out: Bool
     /// The reader's own things of this kind, by their names.
     var yours: [String] = []
+    /// Whether it is the one on the stage; nothing for a row that has no stage.
+    var staged: Bool?
     @Environment(\.palette) private var palette
 
     var body: some View {
@@ -240,6 +290,13 @@ private struct GearCard: View {
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(picked ? palette.tint : palette.muted)
                     Spacer(minLength: 4)
+                    if let staged {
+                        Image(systemName: staged ? "eye.fill" : "eye")
+                            .font(.caption)
+                            .foregroundStyle(staged ? palette.tint : palette.muted)
+                            .contentTransition(.symbolEffect(.replace))
+                            .accessibilityHidden(true)
+                    }
                     if of > 1 {
                         Text(verbatim: "\(place)/\(of)")
                             .font(.figure(.caption, weight: .medium))
@@ -281,7 +338,7 @@ private struct GearCard: View {
 }
 
 /// How well an item fits the day, as a bar.
-private struct FitBar: View {
+struct FitBar: View {
     let score: Double
     let lit: Bool
     @Environment(\.palette) private var palette

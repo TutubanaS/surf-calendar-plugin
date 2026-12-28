@@ -77,6 +77,56 @@ struct GearRanking: Decodable, Sendable, Equatable {
     let rows: [Row]
 }
 
+/// One thing on the stage beside a ranking, as `GEARVIEW.stage()` gives it: its numbers on this day and on the
+/// day it was made for, what goes wrong with it on this one, a sentence for either, and a band per number.
+struct GearStage: Decodable, Sendable, Equatable {
+    /// Where a number stands on its band (0 to 1), in words, and how well it suits the thing (0 to 1).
+    struct Mark: Decodable, Sendable, Equatable {
+        let at: Double
+        let say: String
+        let m: Double
+    }
+
+    struct Gauge: Decodable, Sendable, Equatable, Identifiable {
+        let key: String
+        let label: String
+        /// The band from end to end: places along it with how well the number there suits the thing.
+        let fit: [[Double]]
+        let best: Mark
+        let day: Mark
+
+        var id: String { key }
+    }
+
+    let name: String
+    /// The numbers of the day it was made for. Missing for the advice to take nothing: that has no such day.
+    let best: [String: Double]?
+    let facts: [String: Double]
+    /// "weak", "wild", "empty", or nothing when it would do.
+    let trouble: String?
+    let cause: [String]
+    /// What is said of it at its best.
+    let text: String
+    /// What is said of it on this day.
+    let why: String?
+    let gauges: [Gauge]
+
+    private enum Keys: String, CodingKey { case name, best, facts, trouble, cause, text, why, gauges }
+
+    init(from decoder: Decoder) throws {
+        let box = try decoder.container(keyedBy: Keys.self)
+        name = try box.decode(String.self, forKey: .name)
+        // a number the scripts could not work out arrives as null and is left out
+        best = (try? box.decode([String: Double?].self, forKey: .best))?.compactMapValues { $0 }
+        facts = try box.decode([String: Double?].self, forKey: .facts).compactMapValues { $0 }
+        trouble = try? box.decode(String.self, forKey: .trouble)
+        cause = (try? box.decode([String].self, forKey: .cause)) ?? []
+        text = try box.decode(String.self, forKey: .text)
+        why = try? box.decode(String.self, forKey: .why)
+        gauges = (try? box.decode([Gauge].self, forKey: .gauges)) ?? []
+    }
+}
+
 /// One line for the camera frame on a day that is not today: `docs/design/jokes.js`.
 struct CameraJoke: Sendable, Equatable {
     let title: String
@@ -95,6 +145,8 @@ final class GearEngine {
     private let bridge: JSValue
     /// Whether the scripts can give whole rankings (older copies of `gear-view.js` only picked).
     let ranks: Bool
+    /// Whether they know the stage beside a ranking (`GEARVIEW.staged` and `stage`, from December 2026).
+    let stages: Bool
     let later: [CameraJoke]
     let earlier: [CameraJoke]
 
@@ -121,6 +173,9 @@ final class GearEngine {
       },
       tiles: function (sport, facts) { return JSON.stringify(GEARVIEW.tiles(sport, facts)); },
       options: function (sport, label, facts) { return JSON.stringify(GEARVIEW.options(sport, label, facts)); },
+      stages: function () { return typeof GEARVIEW.staged === 'function' && typeof GEARVIEW.stage === 'function'; },
+      staged: function (sport, label, name) { return !!GEARVIEW.staged(sport, label, name); },
+      stage: function (sport, label, name, facts) { return JSON.stringify(GEARVIEW.stage(sport, label, name, facts)); },
       title: function (sport) { return (GEAR[sport] || {}).title || 'What to take'; },
       kinds: function (sport, label) {
         var group = ((GEAR[sport] || {}).groups || []).find(function (g) { return g.label === label; });
@@ -145,6 +200,7 @@ final class GearEngine {
         self.context = context
         self.bridge = bridge
         ranks = bridge.invokeMethod("ranks", withArguments: [])?.toBool() == true
+        stages = ranks && bridge.invokeMethod("stages", withArguments: [])?.toBool() == true
 
         var later = Self.spareLater, earlier = Self.spareEarlier
         if let text = bridge.invokeMethod("jokes", withArguments: [])?.toString(),
@@ -189,6 +245,8 @@ final class GearEngine {
     private var suits: [String: String?] = [:]
     private var picks: [String: [GearTile]] = [:]
     private var rankings: [String: GearRanking?] = [:]
+    private var staged: [String: Bool] = [:]
+    private var staging: [String: GearStage?] = [:]
 
     private func memo(_ name: String, _ facts: [String: Double]) -> String {
         var key = name
@@ -247,6 +305,28 @@ final class GearEngine {
         let answer = decode(GearRanking.self, bridge.invokeMethod("options", withArguments: [sport(world), group, facts]))
         if rankings.count > 500 { rankings.removeAll(keepingCapacity: true) }
         rankings[key] = answer
+        return answer
+    }
+
+    /// Whether a row of a ranking has a stage: a thing with a day it was made for, or the advice to take
+    /// nothing in a group that has such things.
+    func staged(_ world: World, group: String, name: String) -> Bool {
+        guard stages else { return false }
+        let key = "\(sport(world))|\(group)|\(name)"
+        if let known = staged[key] { return known }
+        let answer = bridge.invokeMethod("staged", withArguments: [sport(world), group, name])?.toBool() == true
+        staged[key] = answer
+        return answer
+    }
+
+    /// That row on the stage, for a day's numbers.
+    func stage(_ world: World, group: String, name: String, _ facts: [String: Double]) -> GearStage? {
+        guard staged(world, group: group, name: name) else { return nil }
+        let key = memo("\(sport(world))|\(group)|\(name)", facts)
+        if let known = staging[key] { return known }
+        let answer = decode(GearStage.self, bridge.invokeMethod("stage", withArguments: [sport(world), group, name, facts]))
+        if staging.count > 500 { staging.removeAll(keepingCapacity: true) }
+        staging[key] = answer
         return answer
     }
 }
