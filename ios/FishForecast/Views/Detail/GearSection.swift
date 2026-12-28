@@ -358,31 +358,24 @@ struct FitBar: View {
 /// skis by their width, or a symbol. The shapes are `outline()` of `docs/design/gear-view.js`.
 struct GearArtView: View {
     let art: GearArt
-    /// In a rack: so many points to a unit of the drawing whatever the room, and standing on the foot of
-    /// it, so that the things side by side have their true lengths. Otherwise the drawing fills its room.
-    var rack: Double?
+    /// Beside a name in a chip: a sign is as small as the letters there.
+    var small = false
 
     var body: some View {
         if let board = art.board {
-            BoardShape(length: board.length, width: board.width, tail: board.tail, blunt: false, lines: .stringer, rack: rack)
+            BoardShape(length: board.length, width: board.width, tail: board.tail, blunt: false, lines: .stringer)
                 .stroke(style: StrokeStyle(lineWidth: 1.6, lineCap: .round, lineJoin: .round))
         } else if let snowboard = art.snowboard {
             let shape: (Double, Double, String) = snowboard == "powder" ? (0.86, 1, "swallow")
                 : snowboard == "directional" ? (0.86, 0.9, "squash") : (0.82, 0.9, "round")
-            BoardShape(length: shape.0, width: shape.1, tail: shape.2, blunt: true, lines: .bindings, rack: rack)
+            BoardShape(length: shape.0, width: shape.1, tail: shape.2, blunt: true, lines: .bindings)
                 .stroke(style: StrokeStyle(lineWidth: 1.6, lineCap: .round, lineJoin: .round))
         } else if let skis = art.skis {
-            SkisShape(width: skis, rack: rack)
+            SkisShape(width: skis)
                 .stroke(style: StrokeStyle(lineWidth: 1.6, lineCap: .round, lineJoin: .round))
-        } else if rack != nil {
-            // a sign of its own, standing where the others stand
-            Image(systemName: Self.symbols[art.icon ?? ""] ?? "face.smiling")
-                .font(.title2)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
-                .padding(.bottom, 2)
         } else {
             Image(systemName: Self.symbols[art.icon ?? ""] ?? "face.smiling")
-                .font(.title)
+                .font(small ? .body : .title)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
@@ -404,7 +397,6 @@ private struct BoardShape: Shape {
     /// A snowboard's round nose instead of a surfboard's point.
     let blunt: Bool
     let lines: Lines
-    var rack: Double?
 
     func path(in rect: CGRect) -> Path {
         let L = 16 + 28 * length, hw = 3 + 7.5 * width, t = 24 - L / 2, b = 24 + L / 2
@@ -444,7 +436,6 @@ private struct BoardShape: Shape {
                 path.addLine(to: CGPoint(x: 30, y: y))
             }
         }
-        if let rack { return path.standing(on: b, scale: rack, in: rect) }
         return path.fitted(from: CGSize(width: 48, height: 48), into: rect)
     }
 }
@@ -452,7 +443,6 @@ private struct BoardShape: Shape {
 /// A pair of skis from above, as wide as the item says.
 private struct SkisShape: Shape {
     let width: Double
-    var rack: Double?
 
     func path(in rect: CGRect) -> Path {
         let w = 3 + 4.5 * width
@@ -468,19 +458,11 @@ private struct SkisShape: Shape {
             path.move(to: CGPoint(x: x, y: 26))
             path.addLine(to: CGPoint(x: x + w + 2, y: 26))
         }
-        if let rack { return path.standing(on: 42, scale: rack, in: rect) }
         return path.fitted(from: CGSize(width: 48, height: 48), into: rect)
     }
 }
 
 private extension Path {
-    /// A drawing made on the 48-unit canvas at a scale of its own, its foot (`on`, in units) on the foot of the room.
-    func standing(on foot: Double, scale: Double, in rect: CGRect) -> Path {
-        applying(CGAffineTransform(translationX: rect.midX, y: rect.maxY - 1)
-            .scaledBy(x: scale, y: scale)
-            .translatedBy(x: -24, y: -foot))
-    }
-
     /// Scales a drawing made on a square canvas into a rectangle, keeping its proportions and its centre.
     func fitted(from canvas: CGSize, into rect: CGRect) -> Path {
         let scale = min(rect.width / canvas.width, rect.height / canvas.height) * 1.25      // the drawings leave a wide margin

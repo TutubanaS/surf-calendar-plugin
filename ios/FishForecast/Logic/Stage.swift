@@ -118,7 +118,9 @@ struct StageOrder: Equatable, Sendable {
 
     /// The call into the page.
     var call: String {
-        var order: [String: Any] = ["sport": sport, "name": name, "facts": facts, "trouble": trouble ?? NSNull(), "cause": cause]
+        // (with what the fish says between two rides, in the reader's language)
+        var order: [String: Any] = ["sport": sport, "name": name, "facts": facts, "trouble": trouble ?? NSNull(), "cause": cause,
+                                    "words": ["rewind": tr("Rewinding")]]
         if let still { order["still"] = still }
         guard let data = try? JSONSerialization.data(withJSONObject: order, options: [.sortedKeys]) else { return "" }
         return "STAGE.open(\(String(decoding: data, as: UTF8.self)))"

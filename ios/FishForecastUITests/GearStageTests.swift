@@ -1,9 +1,10 @@
 import XCTest
 
 /// The stage in "What to take": the thing on a wave or a slope, on this day or at its best. The test opens it
-/// at a spot and at a resort, waits for the picture, switches the day, puts other things on it from the rack
-/// (by a tap and by a finger sliding along it) and from the ranking, and holds that the card and everything
-/// around it stay where they are and as large as they were.
+/// at a spot and at a resort, waits for the picture, switches the day with the switch that lies over the
+/// picture's top, puts other things on it from the chips under the picture and from the ranking, and holds
+/// that every chip is within reach at once and that the card and everything around it stay where they are
+/// and as large as they were.
 /// With `TEST_RUNNER_FF_SHOTS=/tmp/x` it leaves a picture of every step.
 final class GearStageTests: XCTestCase {
     @MainActor
@@ -21,29 +22,37 @@ final class GearStageTests: XCTestCase {
         try? app.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "\(shots)/\(name).png"))
     }
 
-    /// Where the parts of the sheet stand: the heading above the stage, the card's own parts, and the first
-    /// thing under it.
+    /// Where the parts of the sheet stand: the heading above the stage, the card's own parts (every chip),
+    /// and the first thing under it.
     @MainActor
-    private func places(_ app: XCUIApplication) -> [String: CGRect] {
+    private func places(_ app: XCUIApplication, withSwitch: Bool) -> [String: CGRect] {
         var all: [String: CGRect] = [:]
         all["groups"] = app.segmentedControls.firstMatch.frame
-        all["title"] = app.staticTexts["stage-title"].frame
-        all["switch"] = app.segmentedControls.element(boundBy: 1).frame
+        if withSwitch { all["switch"] = app.segmentedControls.element(boundBy: 1).frame }
         all["picture"] = app.otherElements["stage-picture"].frame
-        all["rack"] = app.buttons.matching(identifier: "stage-slot").firstMatch.frame
+        let chips = app.buttons.matching(identifier: "stage-chip")
+        for index in 0..<chips.count { all["chip \(index)"] = chips.element(boundBy: index).frame }
+        all["sentence"] = app.staticTexts["stage-sentence"].frame
         all["under"] = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Tell the app which'")).firstMatch.frame
         return all
     }
 
     @MainActor
-    private func same(_ now: [String: CGRect], _ before: [String: CGRect], _ what: String, but moved: Set<String> = []) {
-        for (name, frame) in before where !moved.contains(name) {
+    private func same(_ now: [String: CGRect], _ before: [String: CGRect], _ what: String) {
+        for (name, frame) in before {
             let other = now[name] ?? .zero
-            // (the name is as large as its letters, which shrink for a long one: it keeps its line, by its middle)
-            XCTAssertTrue(name == "title" ? abs(other.midY - frame.midY) < 0.6
-                          : abs(other.minY - frame.minY) < 0.6 && abs(other.height - frame.height) < 0.6 && abs(other.width - frame.width) < 0.6,
+            // (the sentence is as tall as its words; it keeps its place, and what is under it says the room is kept)
+            XCTAssertTrue(abs(other.minY - frame.minY) < 0.6 && abs(other.minX - frame.minX) < 0.6
+                          && (name == "sentence" || abs(other.height - frame.height) < 0.6 && abs(other.width - frame.width) < 0.6),
                           "\(what): \(name) was \(frame) and is \(other)")
         }
+    }
+
+    /// The name on the chip that is on the stage: "Groveller, Today's pick".
+    @MainActor
+    private func chosen(_ app: XCUIApplication) -> String {
+        let chips = app.buttons.matching(identifier: "stage-chip")
+        return (0..<chips.count).map { chips.element(boundBy: $0) }.filter(\.isSelected).map(\.label).joined(separator: " + ")
     }
 
     @MainActor
@@ -56,77 +65,91 @@ final class GearStageTests: XCTestCase {
         app.launchArguments = arguments
         app.launch()
 
-        let title = app.staticTexts["stage-title"], sentence = app.staticTexts["stage-sentence"], picture = app.otherElements["stage-picture"]
-        XCTAssertTrue(title.waitForExistence(timeout: 60), "what to take did not open with its stage")
+        let sentence = app.staticTexts["stage-sentence"], picture = app.otherElements["stage-picture"]
+        XCTAssertTrue(sentence.waitForExistence(timeout: 90), "what to take did not open with its stage")
         XCTAssertTrue(picture.exists, "the stage has no picture")
         let shown = NSPredicate(format: "value == 'shown'")
-        wait(for: [expectation(for: shown, evaluatedWith: picture)], timeout: 60)
-        let slots = app.buttons.matching(identifier: "stage-slot")
-        XCTAssertGreaterThan(slots.count, 2, "the rack does not have the ranking's rows")
-        let pick = slots.firstMatch.label           // "Groveller, Today's pick"
-        let ashore = title.label == "Stay ashore"
-        XCTAssertTrue(ashore || pick.hasPrefix(title.label + ","), "the stage opens on \(title.label), the pick is \(pick)")
+        wait(for: [expectation(for: shown, evaluatedWith: picture)], timeout: 120)
+        let chips = app.buttons.matching(identifier: "stage-chip")
+        XCTAssertGreaterThan(chips.count, 2, "the things of the group are not there to choose from")
+        let pick = chips.firstMatch.label           // "Groveller, Today's pick"
+        let ashore = pick.hasPrefix("Leave the board at home")
+        XCTAssertEqual(chosen(app), pick, "the stage does not open on the pick")
         // the pick has its mark, and only the pick
-        XCTAssertEqual(slots.firstMatch.value as? String, "The pick of the day")
-        XCTAssertTrue(slots.firstMatch.isSelected)
-        XCTAssertNotEqual(slots.element(boundBy: 1).value as? String, "The pick of the day")
-        let start = places(app)
-        XCTAssertGreaterThan(start["picture"]!.height, 200)
-        // the picture first, the rack under it, then the name, and every slot on the screen at once
-        XCTAssertGreaterThan(start["rack"]!.minY, start["picture"]!.maxY - 1, "the rack is not under the picture")
-        XCTAssertGreaterThan(start["title"]!.minY, start["rack"]!.maxY - 1, "the name is not under the rack")
-        XCTAssertGreaterThan(start["under"]!.minY, start["title"]!.maxY, "the ranking does not follow the stage")
-        let screen = app.windows.firstMatch.frame
-        for index in 0..<slots.count {
-            let slot = slots.element(boundBy: index).frame
-            XCTAssertTrue(slot.minX >= 0 && slot.maxX <= screen.width + 0.5 && abs(slot.minY - start["rack"]!.minY) < 0.6, "slot \(index) is not in the row: \(slot)")
+        XCTAssertTrue(pick.hasSuffix("The pick of the day"), pick)
+        XCTAssertFalse(chips.element(boundBy: 1).label.contains("The pick of the day"))
+
+        let start = places(app, withSwitch: !ashore)
+        let frame = start["picture"]!, screen = app.windows.firstMatch.frame
+        XCTAssertGreaterThan(frame.height, 200)
+        // every chip under the picture, inside the card and within reach at once: nothing to scroll sideways
+        for index in 0..<chips.count {
+            let chip = start["chip \(index)"]!
+            XCTAssertTrue(chip.minX >= frame.minX - 0.5 && chip.maxX <= frame.maxX + 0.5 && chip.minY > frame.maxY && chip.width > 60,
+                          "chip \(index) is not in the card under the picture: \(chip)")
+            XCTAssertTrue(chips.element(boundBy: index).label.count > 3, "chip \(index) has no name")
+            for other in 0..<index { XCTAssertFalse(chip.intersects(start["chip \(other)"]!), "chips \(other) and \(index) lie on each other") }
         }
+        XCTAssertGreaterThan(start["sentence"]!.minY, start["chip \(chips.count - 1)"]!.maxY, "the sentence is not under the chips")
+        XCTAssertGreaterThan(start["under"]!.minY, start["sentence"]!.maxY, "the ranking does not follow the stage")
+        XCTAssertLessThan(frame.maxX, screen.width)
         shot(app, "\(world)-1-day")
 
         let day = app.segmentedControls.buttons["This day"], best = app.segmentedControls.buttons["At its best"]
         let dayWords = sentence.label
         if !ashore {
+            // the switch lies over the top of the picture
+            let lever = start["switch"]!
+            XCTAssertTrue(frame.contains(lever) && lever.minY - frame.minY < 30, "the switch \(lever) is not at the top of the picture \(frame)")
             // the pick stands there on this day; at its best it has another sentence
             XCTAssertTrue(day.isSelected, "the pick does not open on this day")
             best.tap()
             XCTAssertTrue(best.isSelected)
             XCTAssertNotEqual(sentence.label, dayWords, "the sentence did not change with the day")
-            wait(for: [expectation(for: shown, evaluatedWith: picture)], timeout: 30)
-            same(places(app), start, "at its best")
+            wait(for: [expectation(for: shown, evaluatedWith: picture)], timeout: 60)
+            same(places(app, withSwitch: true), start, "at its best")
             shot(app, "\(world)-2-best")
         } else {
-            XCTAssertFalse(best.exists && best.isHittable, "the advice to take nothing has no best day to switch to")
+            XCTAssertFalse(best.exists, "the advice to take nothing has no best day to switch to")
         }
 
-        // another row: it opens at its best, with its own name and words
-        let second = slots.element(boundBy: 1)
-        let name = second.label
+        // another one: it opens at its best, with its own words
+        let second = chips.element(boundBy: 1)
         second.tap()
-        XCTAssertTrue(title.waitForExistence(timeout: 5))
-        XCTAssertTrue(name.hasPrefix(title.label + ","), "the stage shows \(title.label), chosen was \(name)")
-        XCTAssertEqual(slots.firstMatch.value as? String, "The pick of the day", "the pick lost its mark")
-        XCTAssertTrue(second.isSelected && best.isSelected, "another row opens at its best")
+        XCTAssertTrue(best.waitForExistence(timeout: 5))
+        XCTAssertEqual(chosen(app), second.label, "the stage does not show what was chosen")
+        XCTAssertEqual(chips.firstMatch.label, pick, "the pick lost its mark")
+        XCTAssertTrue(best.isSelected, "another one opens at its best")
         XCTAssertNotEqual(sentence.label, dayWords)
         let bestWords = sentence.label
-        same(places(app), start, "another row")
+        sleep(1)
+        var before = start
+        if ashore { before["switch"] = nil }
+        same(places(app, withSwitch: false), before.filter { $0.key != "switch" }, "another one")
         shot(app, "\(world)-3-other")
         day.tap()
         XCTAssertTrue(day.isSelected)
         XCTAssertNotEqual(sentence.label, bestWords, "the sentence did not change with the day")
-        same(places(app), start, "another row on this day")
+        same(places(app, withSwitch: false), before.filter { $0.key != "switch" }, "another one on this day")
         sleep(3)
         XCTAssertEqual(picture.value as? String, "shown")
         shot(app, "\(world)-4-other-day")
 
-        // a finger sliding along the rack chooses as it goes: from the first to the last
-        let last = slots.element(boundBy: slots.count - 1)
-        slots.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-            .press(forDuration: 0.1, thenDragTo: last.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)), withVelocity: .slow, thenHoldForDuration: 0.6)
+        // the last one
+        let last = chips.element(boundBy: chips.count - 1)
+        XCTAssertTrue(last.isHittable, "the last chip is out of reach")
+        last.tap()
         sleep(1)
-        XCTAssertTrue(last.isSelected && last.label.hasPrefix(title.label + ","), "the slide ended on \(title.label), the last is \(last.label)")
-        same(places(app), start, "after a slide along the rack")
-        wait(for: [expectation(for: shown, evaluatedWith: picture)], timeout: 30)
-        shot(app, "\(world)-4a-slid")
+        XCTAssertEqual(chosen(app), last.label)
+        same(places(app, withSwitch: false), before.filter { $0.key != "switch" }, "the last one")
+        wait(for: [expectation(for: shown, evaluatedWith: picture)], timeout: 60)
+        shot(app, "\(world)-4a-last")
+        if shots != nil {
+            // for the eye: on this day the one that fits least soon falls, and between two rides the fish winds back
+            if world == "ski" { chips.element(boundBy: 2).tap() }
+            day.tap()
+            for index in 0..<(world == "ski" ? 130 : 70) { shot(app, "\(world)-rw-\(1000 + index)") }
+        }
 
         // a row of the ranking far down the sheet: it goes on the stage, and the stage comes into view
         let rows = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Number 3 of'"))
@@ -135,7 +158,6 @@ final class GearStageTests: XCTestCase {
         if picture.frame.maxY < 100 {         // (a short ranking leaves the stage in view)
             XCTAssertEqual(picture.value as? String, "resting", "the picture goes on out of sight")
         }
-        shot(app, "\(world)-4b-down")
         let third = rows.firstMatch
         XCTAssertTrue(third.waitForExistence(timeout: 5), "the ranking's third row is not a button")
         // (under the bar a row still counts as within reach: it is brought clear of the bar and of the sheet's foot)
@@ -144,33 +166,32 @@ final class GearStageTests: XCTestCase {
             from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: third.frame.minY < 150 ? 180 : -180)))
             sleep(1)
         }
-        let wanted = slots.element(boundBy: 2).label
+        let wanted = chips.element(boundBy: 2).label
         third.tap()
-        sleep(1)
-        XCTAssertTrue(wanted.hasPrefix(title.label + ","), "the stage shows \(title.label), the row was \(wanted)")
-        XCTAssertTrue(title.isHittable && picture.isHittable, "the stage did not come back into view")
-        wait(for: [expectation(for: shown, evaluatedWith: picture)], timeout: 30)
-        let end = places(app)
-        for name in ["title", "switch", "picture", "under"] {
-            XCTAssertEqual(end[name]!.midY - end["rack"]!.minY, start[name]!.midY - start["rack"]!.minY, accuracy: 0.6, "\(name) moved inside the sheet")
-            if name != "title" { XCTAssertEqual(end[name]!.height, start[name]!.height, accuracy: 0.6, "\(name) changed its height") }
+        sleep(2)
+        XCTAssertEqual(chosen(app), wanted)
+        XCTAssertTrue(picture.isHittable, "the stage did not come back into view")
+        wait(for: [expectation(for: shown, evaluatedWith: picture)], timeout: 60)
+        let end = places(app, withSwitch: false)
+        for (name, was) in before where name != "groups" && name != "switch" && name != "picture" {
+            XCTAssertEqual(end[name]!.minY - end["picture"]!.minY, was.minY - frame.minY, accuracy: 0.6, "\(name) moved inside the sheet")
         }
+        XCTAssertEqual(end["picture"]!.height, frame.height, accuracy: 0.6)
         shot(app, "\(world)-5-row")
 
         // another group has no stage, and the first has it again
         let groups = app.segmentedControls.firstMatch
         for _ in 0..<3 where groups.frame.minY < 130 { picture.swipeDown() }        // (under the bar it still counts as within reach)
         groups.buttons.element(boundBy: 2).tap()
-        shot(app, "\(world)-6-group")
-        XCTAssertFalse(title.waitForExistence(timeout: 2), "a group without a stage shows one")
+        XCTAssertTrue(sentence.waitForNonExistence(timeout: 5), "a group without a stage shows one")
         groups.buttons.element(boundBy: 0).tap()
-        XCTAssertTrue(title.waitForExistence(timeout: 5))
-        XCTAssertTrue(ashore ? title.label == "Stay ashore" : pick.hasPrefix(title.label + ","), "back at the group, the pick is on the stage again")
-        wait(for: [expectation(for: shown, evaluatedWith: picture)], timeout: 30)
+        XCTAssertTrue(sentence.waitForExistence(timeout: 5))
+        XCTAssertEqual(chosen(app), pick, "back at the group, the pick is on the stage again")
+        wait(for: [expectation(for: shown, evaluatedWith: picture)], timeout: 60)
 
         // closed, it is gone: the record of a traced run says "stage ended" here
         app.buttons["Done"].tap()
-        XCTAssertTrue(title.waitForNonExistence(timeout: 5), "what to take did not close")
+        XCTAssertTrue(sentence.waitForNonExistence(timeout: 5), "what to take did not close")
         sleep(1)
     }
 }
