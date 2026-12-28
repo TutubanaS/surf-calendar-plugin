@@ -8,47 +8,44 @@ X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from8-74dc94462f193c9d@surf-windows
-DTSTAMP:20261228T090000Z
-DTSTART:20261229T080000Z
+UID:from8-50dbc90dbe0bd174@surf-windows
+DTSTAMP:20261228T110000Z
+DTSTART:20261229T110000Z
 DTEND:20261229T170000Z
-SUMMARY:🔥 Mundaka 10/10 · 2.6m 14s NW · 2kn SSW
-DESCRIPTION:Best 10/10 at 12:00. Forecast confidence: high. 5 wave models s
- ay 1.9 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 09:00       8   2.5m 13.5s  NW   1.4m           3kn (g5) SSW glass
- y\nTue 10:00       8   2.5m 13.5s  NW   1.4m           2kn (g5) SSW glassy
- \nTue 11:00     8.4   2.5m 13.5s  NW   1.4m           2kn (g5) SSW glassy\
- nTue 12:00      10   2.6m 13.5s  NW   1.5m           2kn (g5) SSW glassy\n
- Tue 13:00     8.5   2.6m 13.5s  NW   1.5m           2kn (g4)   N glassy\nT
- ue 14:00     8.5   2.6m 13.5s  NW   1.5m           2kn (g5)  NE glassy\nTu
- e 15:00     8.5   2.6m 13.5s  NW   1.5m           4kn (g6) ENE glassy\nTue
-  16:00       9   2.6m 13.5s  NW   1.5m           4kn (g8)   E glassy\nTue 
- 17:00       9   2.5m 13.5s  NW   1.5m           5kn (g7)   E glassy\n\nNot
- es: River-mouth left that only breaks around low tide and needs a solid no
- rth-west swell.\nGenerated 2026-12-28 09:00 UTC from Open-Meteo.\n\nFull f
- orecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mundaka
+SUMMARY:🔥 Mundaka 9/10 · 2.5m 14s NW · 6kn ENE
+DESCRIPTION:Best 9/10 at 17:00. Forecast confidence: high. 5 wave models sa
+ y 1.9 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nTue 12:00     8.5   2.6m 13.5s  NW   1.5m           2kn (g4)  NE glassy
+ \nTue 13:00     8.5   2.6m 13.5s  NW   1.5m           3kn (g5) ENE glassy\
+ nTue 14:00     8.5   2.6m 13.5s  NW   1.5m           3kn (g6) ENE glassy\n
+ Tue 15:00     8.5   2.6m 13.5s  NW   1.5m           4kn (g5)  NE glassy\nT
+ ue 16:00     8.5   2.6m 13.5s  NW   1.5m           5kn (g7) ENE onshore\nT
+ ue 17:00       9   2.5m 13.5s  NW   1.5m           6kn (g8) ENE cross\n\nN
+ otes: River-mouth left that only breaks around low tide and needs a solid 
+ north-west swell.\nGenerated 2026-12-28 11:00 UTC from Open-Meteo.\n\nFull
+  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mundaka
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mundaka
 LOCATION:Mundaka
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Mundaka 10/10 · 2.6m 14s NW · 2kn SSW
+DESCRIPTION:🔥 Mundaka 9/10 · 2.5m 14s NW · 6kn ENE
 TRIGGER;VALUE=DATE-TIME:20261229T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-c6626217b1d20539@surf-windows
-DTSTAMP:20261228T090000Z
+DTSTAMP:20261228T110000Z
 DTSTART:20270101T140000Z
 DTEND:20270101T170000Z
-SUMMARY:🔥 Mundaka 8.5/10 · 4.8m 13s NW · 18kn SW
+SUMMARY:🔥 Mundaka 8.5/10 · 4.8m 13s NW · 13kn SW
 DESCRIPTION:Best 8.5/10 at 17:00. Forecast confidence: low. 4 wave models s
  ay 2.9 to 5.2 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nFri 15:00       8   4.6m 13.2s  NW   2.5m          19kn (g32)  SW offs
- hore\nFri 16:00       8   4.7m 13.0s  NW   2.5m          19kn (g32)  SW of
- fshore\nFri 17:00     8.5   4.8m 13.0s  NW   2.6m          18kn (g27)  SW 
+ nd\nFri 15:00       8   4.6m 13.2s  NW   2.5m          14kn (g25) SSW offs
+ hore\nFri 16:00       8   4.7m 13.0s  NW   2.5m          14kn (g25)  SW of
+ fshore\nFri 17:00     8.5   4.8m 13.0s  NW   2.6m          13kn (g22)  SW 
  offshore\n\nNotes: River-mouth left that only breaks around low tide and n
- eeds a solid north-west swell.\nGenerated 2026-12-28 09:00 UTC from Open-M
+ eeds a solid north-west swell.\nGenerated 2026-12-28 11:00 UTC from Open-M
  eteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#
  spot=mundaka
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mundaka
@@ -56,7 +53,7 @@ LOCATION:Mundaka
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Mundaka 8.5/10 · 4.8m 13s NW · 18kn SW
+DESCRIPTION:🔥 Mundaka 8.5/10 · 4.8m 13s NW · 13kn SW
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT

@@ -9,24 +9,24 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-502298bb355a33c1@surf-windows
-DTSTAMP:20261228T090000Z
+DTSTAMP:20261228T110000Z
 DTSTART:20261229T090000Z
 DTEND:20261229T180000Z
 SUMMARY:🔥 Pantín 9.5/10 · 2.8m 14s NW · 7kn ENE
 DESCRIPTION:Best 9.5/10 at 11:00. Forecast confidence: high. 5 wave models 
  say 2.6 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  w
  ind\nTue 10:00     8.1   2.9m 13.5s  NW   2.1m           8kn (g12) ENE cro
- ss\nTue 11:00     9.5   2.8m 13.5s  NW   2.1m           7kn (g13) ENE cros
+ ss\nTue 11:00     9.5   2.8m 13.5s  NW   2.1m           7kn (g12) ENE cros
  s\nTue 12:00     9.5   2.8m 13.5s  NW   2.1m           8kn (g13) ENE cross
- \nTue 13:00       8   2.7m 13.5s  NW   2.1m           8kn (g14) ENE cross\
- nTue 14:00     9.5   2.7m 13.5s  NW   2.1m           7kn (g13) ENE cross\n
- Tue 15:00     9.5   2.6m 13.5s  NW   2.1m           6kn (g12) ENE cross\nT
- ue 16:00     9.5   2.6m 13.5s  NW   2.0m           6kn (g10) ENE cross\nTu
- e 17:00     9.5   2.6m 13.5s  NW   2.0m           7kn (g10) ENE cross\nTue
-  18:00       9   2.5m 13.5s  NW   2.0m           6kn (g10) ENE cross\n\nCh
- eck the webcam before you go: https://www.concellodevaldovino.com/\nGenera
- ted 2026-12-28 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuba
- nas.github.io/surf-calendar-plugin/#spot=pantin
+ \nTue 13:00     9.5   2.7m 13.5s  NW   2.1m           8kn (g13) ENE cross\
+ nTue 14:00     9.5   2.7m 13.5s  NW   2.1m           6kn (g12) ENE cross\n
+ Tue 15:00     9.5   2.6m 13.5s  NW   2.1m           7kn (g12)  NE cross\nT
+ ue 16:00     9.5   2.6m 13.5s  NW   2.0m           7kn (g11)  NE cross\nTu
+ e 17:00     9.5   2.6m 13.5s  NW   2.0m           6kn (g10)  NE cross\nTue
+  18:00       9   2.5m 13.5s  NW   2.0m           6kn (g9) ENE cross\n\nChe
+ ck the webcam before you go: https://www.concellodevaldovino.com/\nGenerat
+ ed 2026-12-28 11:00 UTC from Open-Meteo.\n\nFull forecast: https://tutuban
+ as.github.io/surf-calendar-plugin/#spot=pantin
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=pantin
 LOCATION:Pantín
 TRANSP:TRANSPARENT
@@ -34,6 +34,28 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Pantín 9.5/10 · 2.8m 14s NW · 7kn ENE
 TRIGGER;VALUE=DATE-TIME:20261229T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-c21289f259276d12@surf-windows
+DTSTAMP:20261228T110000Z
+DTSTART:20261230T130000Z
+DTEND:20261230T150000Z
+SUMMARY:🔥 Pantín 8/10 · 2.7m 14s NW · 13kn WSW
+DESCRIPTION:Best 8/10 at 14:00. Forecast confidence: medium. 5 wave models 
+ say 2.5 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nWed 14:00       8   2.7m 13.5s  NW   1.9m          13kn (g23) WSW cro
+ ss\nWed 15:00       8   2.7m 13.4s WNW   2.0m          11kn (g20)   W cros
+ s\n\nCheck the webcam before you go: https://www.concellodevaldovino.com/\
+ nGenerated 2026-12-28 11:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ /tutubanas.github.io/surf-calendar-plugin/#spot=pantin
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=pantin
+LOCATION:Pantín
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Pantín 8/10 · 2.7m 14s NW · 13kn WSW
+TRIGGER;VALUE=DATE-TIME:20261230T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
