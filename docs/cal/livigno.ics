@@ -9,22 +9,18 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:432818c6aa6d6db2@surf-windows
-DTSTAMP:20261228T150000Z
+DTSTAMP:20261228T180000Z
 DTSTART:20261229T080000Z
-DTEND:20261229T150000Z
+DTEND:20261229T100000Z
 SUMMARY:🤏 Livigno 5/10 · 86 cm of snow · partly sunny · -6°C
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high.\n\nHour (local) 
   score  new snow  sky           temp   wind\nTue 09:00       5      0 cm  
-  partly sunny    -6°C   10 km/h (g18)\nTue 10:00       5      0 cm   part
- ly sunny    -5°C   10 km/h (g19)\nTue 11:00       5      0 cm   partly su
- nny    -5°C    9 km/h (g18)\nTue 12:00       5      0 cm   partly sunny  
-   -4°C    8 km/h (g18)\nTue 13:00       5      0 cm   partly sunny    -3
- °C    7 km/h (g18)\nTue 14:00       5      0 cm   partly sunny    -2°C  
-   5 km/h (g16)\nTue 15:00       5      0 cm   partly sunny    -2°C    5 k
- m/h (g14)\n\nWeather at 2470 m. Snow depth and new snow are the weather mo
- del's numbers\, not the resort's own snow report.\nNotes: High and cold\, 
- good parks.\nGenerated 2026-12-28 15:00 UTC from Open-Meteo.\n\nFull forec
- ast: https://tutubanas.github.io/surf-calendar-plugin/#spot=livigno
+  partly sunny    -6°C   10 km/h (g19)\nTue 10:00       5      0 cm   part
+ ly sunny    -5°C   10 km/h (g18)\n\nWeather at 2470 m. Snow depth and new
+  snow are the weather model's numbers\, not the resort's own snow report.\
+ nNotes: High and cold\, good parks.\nGenerated 2026-12-28 18:00 UTC from O
+ pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
+ gin/#spot=livigno
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=livigno
 LOCATION:Livigno
 TRANSP:TRANSPARENT
@@ -35,89 +31,85 @@ TRIGGER;VALUE=DATE-TIME:20261229T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:a19841cf3f79f064@surf-windows
-DTSTAMP:20261228T150000Z
-DTSTART:20261230T080000Z
-DTEND:20261230T110000Z
-SUMMARY:🤏 Livigno 6/10 · 88 cm of snow · sunny · -5°C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nWed 09:00       6      0 cm
-    sunny           -5°C   12 km/h (g21)\nWed 10:00       5      0 cm   pa
- rtly sunny    -5°C   13 km/h (g23)\nWed 11:00       6      0 cm   sunny  
-          -5°C   13 km/h (g25)\n\nWeather at 2470 m. Snow depth and new sn
- ow are the weather model's numbers\, not the resort's own snow report.\nNo
- tes: High and cold\, good parks.\nGenerated 2026-12-28 15:00 UTC from Open
- -Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin
- /#spot=livigno
+UID:7f4d893fb81e8d2d@surf-windows
+DTSTAMP:20261228T180000Z
+DTSTART:20261229T110000Z
+DTEND:20261229T130000Z
+SUMMARY:🤏 Livigno 5/10 · 86 cm of snow · partly sunny · -4°C
+DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: high.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nTue 12:00       5      0 cm  
+  partly sunny    -4°C    7 km/h (g17)\nTue 13:00       5      0 cm   part
+ ly sunny    -3°C    6 km/h (g14)\n\nWeather at 2470 m. Snow depth and new
+  snow are the weather model's numbers\, not the resort's own snow report.\
+ nNotes: High and cold\, good parks.\nGenerated 2026-12-28 18:00 UTC from O
+ pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
+ gin/#spot=livigno
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=livigno
 LOCATION:Livigno
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Livigno 6/10 · 88 cm of snow · sunny · -5°C
-TRIGGER;VALUE=DATE-TIME:20261230T050000Z
+DESCRIPTION:🤏 Livigno 5/10 · 86 cm of snow · partly sunny · -4°C
+TRIGGER;VALUE=DATE-TIME:20261229T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:6b22a0112860e7dc@surf-windows
-DTSTAMP:20261228T150000Z
+DTSTAMP:20261228T180000Z
 DTSTART:20261231T080000Z
 DTEND:20261231T150000Z
-SUMMARY:👍 Livigno 6.5/10 · 11 cm new snow · snowing · -4°C
-DESCRIPTION:Best 6.5/10 at 12:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nThu 09:00     5.5      5 
- cm   snowing         -4°C   11 km/h (g32)\nThu 10:00     5.5      7 cm   
- snowing         -4°C   12 km/h (g34)\nThu 11:00     5.5      9 cm   snowi
- ng         -4°C   11 km/h (g32)\nThu 12:00     6.5     11 cm   snowing   
-       -4°C   10 km/h (g32)\nThu 13:00     6.5     14 cm   snowing        
-  -4°C    9 km/h (g27)\nThu 14:00     6.5     16 cm   snowing         -4°
- C    9 km/h (g23)\nThu 15:00     6.5     17 cm   snowing         -4°C    
- 8 km/h (g23)\n\nWeather at 2470 m. Snow depth and new snow are the weather
+SUMMARY:👍 Livigno 6.5/10 · 10 cm new snow · snowing · -5°C
+DESCRIPTION:Best 6.5/10 at 10:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nThu 09:00     5.5      9 
+ cm   snowing         -5°C    8 km/h (g24)\nThu 10:00     6.5     10 cm   
+ snowing         -5°C    7 km/h (g24)\nThu 11:00     6.5     11 cm   snowi
+ ng         -5°C    7 km/h (g22)\nThu 12:00     6.5     13 cm   snowing   
+       -5°C    6 km/h (g19)\nThu 13:00     6.5     14 cm   snowing        
+  -4°C    8 km/h (g20)\nThu 14:00     6.5     14 cm   snowing         -4°
+ C    9 km/h (g30)\nThu 15:00     6.5     15 cm   snowing         -4°C    
+ 9 km/h (g34)\n\nWeather at 2470 m. Snow depth and new snow are the weather
   model's numbers\, not the resort's own snow report.\nNotes: High and cold
- \, good parks.\nGenerated 2026-12-28 15:00 UTC from Open-Meteo.\n\nFull fo
+ \, good parks.\nGenerated 2026-12-28 18:00 UTC from Open-Meteo.\n\nFull fo
  recast: https://tutubanas.github.io/surf-calendar-plugin/#spot=livigno
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=livigno
 LOCATION:Livigno
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Livigno 6.5/10 · 11 cm new snow · snowing · -4°C
+DESCRIPTION:👍 Livigno 6.5/10 · 10 cm new snow · snowing · -5°C
 TRIGGER;VALUE=DATE-TIME:20261231T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:9bf14c2eb5d64aa9@surf-windows
-DTSTAMP:20261228T150000Z
-DTSTART:20270101T080000Z
-DTEND:20270101T150000Z
-SUMMARY:🔥 Livigno 8.5/10 · 18 cm new snow · sunny · -12°C
-DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nFri 09:00     8.5     18 cm 
-   sunny          -12°C    5 km/h (g19)\nFri 10:00     8.5     16 cm   sun
- ny          -12°C    6 km/h (g19)\nFri 11:00     8.5     14 cm   sunny   
-        -12°C    6 km/h (g19)\nFri 12:00     8.5     12 cm   sunny        
-   -11°C    7 km/h (g19)\nFri 13:00     7.5      9 cm   sunny          -11
- °C    7 km/h (g19)\nFri 14:00     7.5      7 cm   sunny          -11°C  
-   8 km/h (g26)\nFri 15:00     6.5      6 cm   partly sunny   -10°C   10 k
- m/h (g26)\n\nWeather at 2470 m. Snow depth and new snow are the weather mo
- del's numbers\, not the resort's own snow report.\nNotes: High and cold\, 
- good parks.\nGenerated 2026-12-28 15:00 UTC from Open-Meteo.\n\nFull forec
- ast: https://tutubanas.github.io/surf-calendar-plugin/#spot=livigno
+UID:00eb7d51f4a81560@surf-windows
+DTSTAMP:20261228T180000Z
+DTSTART:20270101T110000Z
+DTEND:20270101T140000Z
+SUMMARY:🤏 Livigno 5/10 · 96 cm of snow · partly sunny · -12°C
+DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nFri 12:00       5      2 cm   
+ partly sunny   -12°C   11 km/h (g29)\nFri 13:00       5      1 cm   partl
+ y sunny   -11°C   11 km/h (g29)\nFri 14:00       5      0 cm   partly sun
+ ny   -11°C   12 km/h (g38)\n\nWeather at 2470 m. Snow depth and new snow 
+ are the weather model's numbers\, not the resort's own snow report.\nNotes
+ : High and cold\, good parks.\nGenerated 2026-12-28 18:00 UTC from Open-Me
+ teo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#s
+ pot=livigno
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=livigno
 LOCATION:Livigno
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Livigno 8.5/10 · 18 cm new snow · sunny · -12°C
+DESCRIPTION:🤏 Livigno 5/10 · 96 cm of snow · partly sunny · -12°C
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:574b9f5ee60235a7@surf-windows
-DTSTAMP:20261228T150000Z
+DTSTAMP:20261228T180000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T140000Z
-SUMMARY:🤏 Livigno 6/10 · 101 cm of snow · sunny · -7°C
+SUMMARY:🤏 Livigno 6/10 · 110 cm of snow · sunny · -7°C
 DESCRIPTION:Best 6/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
  score  new snow  sky           temp   wind\nSun 09:00       5      1 cm   
  partly sunny    -8°C    5 km/h (g19)\nSun 10:00       5      1 cm   partl
@@ -127,20 +119,20 @@ DESCRIPTION:Best 6/10 at 12:00. Forecast confidence: low.\n\nHour (local)
  C   11 km/h (g30)\nSun 14:00       5      1 cm   partly sunny    -6°C   1
  1 km/h (g31)\n\nWeather at 2470 m. Snow depth and new snow are the weather
   model's numbers\, not the resort's own snow report.\nNotes: High and cold
- \, good parks.\nGenerated 2026-12-28 15:00 UTC from Open-Meteo.\n\nFull fo
+ \, good parks.\nGenerated 2026-12-28 18:00 UTC from Open-Meteo.\n\nFull fo
  recast: https://tutubanas.github.io/surf-calendar-plugin/#spot=livigno
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=livigno
 LOCATION:Livigno
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Livigno 6/10 · 101 cm of snow · sunny · -7°C
+DESCRIPTION:🤏 Livigno 6/10 · 110 cm of snow · sunny · -7°C
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ea7b2eaa4c670689@surf-windows
-DTSTAMP:20261228T150000Z
+DTSTAMP:20261228T180000Z
 DTSTART:20270104T090000Z
 DTEND:20270104T150000Z
 SUMMARY:🤏 Livigno 5.5/10 · 3 cm new snow · sunny · -20°C
@@ -153,7 +145,7 @@ DESCRIPTION:Best 5.5/10 at 10:00. Forecast confidence: low.\n\nHour (local)
  °C    4 km/h (g15)\nMon 15:00     5.5      3 cm   sunny          -17°C  
    3 km/h (g15)\n\nWeather at 2470 m. Snow depth and new snow are the weath
  er model's numbers\, not the resort's own snow report.\nNotes: High and co
- ld\, good parks.\nGenerated 2026-12-28 15:00 UTC from Open-Meteo.\n\nFull 
+ ld\, good parks.\nGenerated 2026-12-28 18:00 UTC from Open-Meteo.\n\nFull 
  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=livigno
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=livigno
 LOCATION:Livigno

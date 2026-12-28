@@ -9,22 +9,21 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-99b7cc610c3d428a@surf-windows
-DTSTAMP:20261228T150000Z
+DTSTAMP:20261228T180000Z
 DTSTART:20261229T090000Z
-DTEND:20261229T140000Z
+DTEND:20261229T130000Z
 SUMMARY:🔥 Matosinhos 8.5/10 · 1.9m 14s NW · 6kn ESE
 DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: high. 5 wave models 
  say 1.8 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  w
  ind\nTue 09:00     8.5   1.9m 13.5s  NW   1.0m           6kn (g8) ESE offs
  hore\nTue 10:00     8.5   1.9m 13.5s  NW   1.0m           5kn (g8)   E gla
  ssy\nTue 11:00     8.5   1.9m 13.5s  NW   1.0m           3kn (g6)   E glas
- sy\nTue 12:00     8.5   1.9m 13.5s  NW   1.0m           2kn (g5) ENE glass
- y\nTue 13:00     8.5   1.9m 13.5s  NW   1.0m           2kn (g5)  NE glassy
- \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia
- -de-matosinhos/\nNotes: Sheltered by the Leixões harbour wall\, so it nee
- ds a solid swell.\nGenerated 2026-12-28 15:00 UTC from Open-Meteo.\n\nFull
-  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=matosinh
- os
+ sy\nTue 12:00     8.5   1.9m 13.5s  NW   1.0m           2kn (g5)   E glass
+ y\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/prai
+ a-de-matosinhos/\nNotes: Sheltered by the Leixões harbour wall\, so it ne
+ eds a solid swell.\nGenerated 2026-12-28 18:00 UTC from Open-Meteo.\n\nFul
+ l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=matosin
+ hos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=matosinhos
 LOCATION:Matosinhos
 TRANSP:TRANSPARENT
@@ -32,31 +31,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Matosinhos 8.5/10 · 1.9m 14s NW · 6kn ESE
 TRIGGER;VALUE=DATE-TIME:20261229T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from8-5883a5035a741bdc@surf-windows
-DTSTAMP:20261228T150000Z
-DTSTART:20261230T080000Z
-DTEND:20261230T110000Z
-SUMMARY:🔥 Matosinhos 8.5/10 · 1.6m 13s WNW · 6kn E
-DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: medium. 5 wave model
- s say 1.5 to 1.8 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nWed 08:00     8.5   1.6m 13.4s WNW   0.9m           6kn (g7)   E of
- fshore\nWed 09:00     8.5   1.6m 13.4s WNW   0.9m           5kn (g7)   E o
- ffshore\nWed 10:00     8.5   1.6m 13.4s WNW   0.9m           5kn (g7)   E 
- glassy\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams
- /praia-de-matosinhos/\nNotes: Sheltered by the Leixões harbour wall\, so 
- it needs a solid swell.\nGenerated 2026-12-28 15:00 UTC from Open-Meteo.\n
- \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ma
- tosinhos
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=matosinhos
-LOCATION:Matosinhos
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Matosinhos 8.5/10 · 1.6m 13s WNW · 6kn E
-TRIGGER;VALUE=DATE-TIME:20261230T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
