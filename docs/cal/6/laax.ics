@@ -8,35 +8,59 @@ X-WR-TIMEZONE:Europe/Zurich
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-baff5bb924f48968@surf-windows
-DTSTAMP:20261228T060000Z
-DTSTART:20270101T080000Z
-DTEND:20270101T140000Z
-SUMMARY:🔥 Laax 8.5/10 · 15 cm new snow · sunny · -11°C
-DESCRIPTION:Best 8.5/10 at 13:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nFri 09:00     6.5     18 cm 
-   cloudy         -11°C    5 km/h (g22)\nFri 10:00     6.5     18 cm   clo
- udy         -11°C    4 km/h (g22)\nFri 11:00     6.5     17 cm   cloudy  
-        -11°C    4 km/h (g24)\nFri 12:00     7.5     16 cm   partly sunny 
-   -11°C    5 km/h (g24)\nFri 13:00     8.5     15 cm   sunny          -11
- °C    7 km/h (g24)\nFri 14:00     7.5     12 cm   partly sunny   -11°C  
-   8 km/h (g36)\n\nWeather at 2380 m. Snow depth and new snow are the weath
- er model's numbers\, not the resort's own snow report.\nNotes: Big parks\,
-  a snowboard favourite.\nGenerated 2026-12-28 06:00 UTC from Open-Meteo.\n
- \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=la
- ax
+UID:from6-b7fb1bf4a92ae0d4@surf-windows
+DTSTAMP:20261228T090000Z
+DTSTART:20261229T120000Z
+DTEND:20261229T150000Z
+SUMMARY:🤏 Laax 6/10 · 92 cm of snow · sunny · -3°C
+DESCRIPTION:Best 6/10 at 13:00. Forecast confidence: high.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nTue 13:00       6      0 cm  
+  sunny           -3°C    9 km/h (g27)\nTue 14:00       6      0 cm   sunn
+ y           -2°C    8 km/h (g24)\nTue 15:00       6      0 cm   sunny    
+        -2°C   10 km/h (g27)\n\nWeather at 2380 m. Snow depth and new snow
+  are the weather model's numbers\, not the resort's own snow report.\nNote
+ s: Big parks\, a snowboard favourite.\nGenerated 2026-12-28 09:00 UTC from
+  Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-p
+ lugin/#spot=laax
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=laax
 LOCATION:Laax
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Laax 8.5/10 · 15 cm new snow · sunny · -11°C
+DESCRIPTION:🤏 Laax 6/10 · 92 cm of snow · sunny · -3°C
+TRIGGER;VALUE=DATE-TIME:20261229T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-baff5bb924f48968@surf-windows
+DTSTAMP:20261228T090000Z
+DTSTART:20270101T080000Z
+DTEND:20270101T150000Z
+SUMMARY:🔥 Laax 8.5/10 · 17 cm new snow · sunny · -10°C
+DESCRIPTION:Best 8.5/10 at 12:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nFri 09:00     6.5     19 cm 
+   cloudy         -11°C    3 km/h (g22)\nFri 10:00     7.5     19 cm   par
+ tly sunny   -11°C    6 km/h (g22)\nFri 11:00     7.5     18 cm   partly s
+ unny   -11°C    9 km/h (g46)\nFri 12:00     8.5     17 cm   sunny        
+   -10°C   12 km/h (g46)\nFri 13:00     8.5     16 cm   sunny           -9
+ °C   14 km/h (g46)\nFri 14:00     7.8     13 cm   sunny           -9°C  
+  16 km/h (g57)\nFri 15:00     6.8     10 cm   sunny           -8°C   17 k
+ m/h (g57)\n\nWeather at 2380 m. Snow depth and new snow are the weather mo
+ del's numbers\, not the resort's own snow report.\nNotes: Big parks\, a sn
+ owboard favourite.\nGenerated 2026-12-28 09:00 UTC from Open-Meteo.\n\nFul
+ l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=laax
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=laax
+LOCATION:Laax
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Laax 8.5/10 · 17 cm new snow · sunny · -10°C
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-3fa5fe2d0041d971@surf-windows
-DTSTAMP:20261228T060000Z
+DTSTAMP:20261228T090000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T110000Z
 SUMMARY:👍 Laax 7.5/10 · 7 cm new snow · sunny · -8°C
@@ -46,7 +70,7 @@ DESCRIPTION:Best 7.5/10 at 10:00. Forecast confidence: low.\n\nHour (local)
  ny           -8°C    6 km/h (g34)\nSun 11:00     6.5      7 cm   partly s
  unny    -7°C    6 km/h (g23)\n\nWeather at 2380 m. Snow depth and new sno
  w are the weather model's numbers\, not the resort's own snow report.\nNot
- es: Big parks\, a snowboard favourite.\nGenerated 2026-12-28 06:00 UTC fro
+ es: Big parks\, a snowboard favourite.\nGenerated 2026-12-28 09:00 UTC fro
  m Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-
  plugin/#spot=laax
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=laax

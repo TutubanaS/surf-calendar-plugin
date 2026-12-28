@@ -9,29 +9,30 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-4e811389fa5e1a54@surf-windows
-DTSTAMP:20261228T060000Z
+DTSTAMP:20261228T090000Z
 DTSTART:20270101T080000Z
-DTEND:20270101T140000Z
-SUMMARY:👍 Garmisch-Partenkirchen 7/10 · 14 cm new snow · partly sunny 
- · -4°C
-DESCRIPTION:Best 7/10 at 13:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nFri 09:00       6     14 cm   
- snowing         -6°C    7 km/h (g50)\nFri 10:00       6     14 cm   snowi
- ng         -6°C    7 km/h (g50)\nFri 11:00       6     14 cm   cloudy    
-       -5°C    7 km/h (g47)\nFri 12:00       6     14 cm   cloudy         
-  -4°C    7 km/h (g47)\nFri 13:00       7     14 cm   partly sunny    -4°
- C    7 km/h (g47)\nFri 14:00       6     12 cm   cloudy          -4°C    
- 6 km/h (g46)\n\nWeather at 1620 m. Snow depth and new snow are the weather
-  model's numbers\, not the resort's own snow report.\nNotes: Kandahar Worl
- d Cup run.\nGenerated 2026-12-28 06:00 UTC from Open-Meteo.\n\nFull foreca
- st: https://tutubanas.github.io/surf-calendar-plugin/#spot=garmisch
+DTEND:20270101T150000Z
+SUMMARY:🔥 Garmisch-Partenkirchen 8/10 · 13 cm new snow · sunny · -5°
+ C
+DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nFri 09:00       8     13 cm   
+ sunny           -5°C   10 km/h (g57)\nFri 10:00       8     13 cm   sunny
+            -5°C   10 km/h (g57)\nFri 11:00       8     13 cm   sunny     
+       -4°C    9 km/h (g54)\nFri 12:00       8     13 cm   sunny          
+  -4°C    9 km/h (g54)\nFri 13:00       8     13 cm   sunny           -3°
+ C   10 km/h (g54)\nFri 14:00       8     11 cm   sunny           -3°C   1
+ 1 km/h (g67)\nFri 15:00       7      9 cm   sunny           -3°C   13 km/
+ h (g67)\n\nWeather at 1620 m. Snow depth and new snow are the weather mode
+ l's numbers\, not the resort's own snow report.\nNotes: Kandahar World Cup
+  run.\nGenerated 2026-12-28 09:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ttps://tutubanas.github.io/surf-calendar-plugin/#spot=garmisch
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=garmisch
 LOCATION:Garmisch-Partenkirchen
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Garmisch-Partenkirchen 7/10 · 14 cm new snow · partly su
- nny · -4°C
+DESCRIPTION:🔥 Garmisch-Partenkirchen 8/10 · 13 cm new snow · sunny · 
+ -5°C
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
