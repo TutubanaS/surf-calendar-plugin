@@ -1,6 +1,6 @@
 # Fish Forecast
 
-_Updated 2026-12-28 00:00 UTC. Calendar spots only; the forecast page has all 160._
+_Updated 2026-12-28 01:00 UTC. Calendar spots only; the forecast page has all 160._
 
 ## Upcoming windows
 
