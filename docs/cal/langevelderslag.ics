@@ -8,23 +8,46 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:80c2b7138a2ad79f@surf-windows
-DTSTAMP:20261228T210000Z
-DTSTART:20270101T100000Z
+UID:30d185501f1e86bf@surf-windows
+DTSTAMP:20261228T220000Z
+DTSTART:20270101T080000Z
 DTEND:20270101T120000Z
-SUMMARY:🤏 Langevelderslag 5/10 · 1.9m 7s WNW · 19kn SW
-DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: low. 3 wave models say
-  1.5 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nFri 11:00       5   1.9m  6.5s WNW   1.6m          19kn (g28)  SW cross\
- nFri 12:00       5   1.8m  6.6s WNW   1.5m          18kn (g28) SSW cross\n
- \nGenerated 2026-12-28 21:00 UTC from Open-Meteo.\n\nFull forecast: https:
- //tutubanas.github.io/surf-calendar-plugin/#spot=langevelderslag
+SUMMARY:🤏 Langevelderslag 5/10 · 2.0m 7s WNW · 21kn SW
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 3 wave models say
+  1.7 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nFri 09:00       5   2.0m  6.7s WNW   1.8m          21kn (g29)  SW cross\
+ nFri 10:00       5   2.0m  6.7s WNW   1.7m          18kn (g28) SSW cross\n
+ Fri 11:00       5   1.9m  6.5s WNW   1.6m          19kn (g28) SSW cross\nF
+ ri 12:00       5   1.8m  6.6s WNW   1.5m          18kn (g28)   S cross\n\n
+ Generated 2026-12-28 22:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ tutubanas.github.io/surf-calendar-plugin/#spot=langevelderslag
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=langevelderslag
 LOCATION:Langevelderslag
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Langevelderslag 5/10 · 1.9m 7s WNW · 19kn SW
+DESCRIPTION:🤏 Langevelderslag 5/10 · 2.0m 7s WNW · 21kn SW
+TRIGGER;VALUE=DATE-TIME:20270101T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ab14ccace9c11fbb@surf-windows
+DTSTAMP:20261228T220000Z
+DTSTART:20270101T140000Z
+DTEND:20270101T160000Z
+SUMMARY:👍 Langevelderslag 6.7/10 · 1.5m 7s WNW · 14kn SE
+DESCRIPTION:Best 6.7/10 at 15:00. Forecast confidence: low. 3 wave models s
+ ay 0.9 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nFri 15:00     6.7   1.5m  6.6s WNW   1.2m          14kn (g24)  SE offs
+ hore\nFri 16:00     6.6   1.4m  6.6s   W   1.1m          12kn (g23) ESE of
+ fshore\n\nGenerated 2026-12-28 22:00 UTC from Open-Meteo.\n\nFull forecast
+ : https://tutubanas.github.io/surf-calendar-plugin/#spot=langevelderslag
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=langevelderslag
+LOCATION:Langevelderslag
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Langevelderslag 6.7/10 · 1.5m 7s WNW · 14kn SE
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT

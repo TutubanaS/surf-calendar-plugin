@@ -8,36 +8,64 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:83b3af5f37db1a90@surf-windows
+DTSTAMP:20261228T220000Z
+DTSTART:20270102T080000Z
+DTEND:20270102T150000Z
+SUMMARY:🤏 Winterberg 6/10 · 20 cm new snow · cloudy · -1°C
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nSat 09:00       6     20 cm   
+ cloudy          -1°C   13 km/h (g37)\nSat 10:00       6     20 cm   cloud
+ y          -1°C   12 km/h (g37)\nSat 11:00       5     20 cm   snowing   
+       -1°C   12 km/h (g45)\nSat 12:00       5     19 cm   snowing        
+  -1°C   13 km/h (g45)\nSat 13:00       5     19 cm   snowing         -1°
+ C   14 km/h (g45)\nSat 14:00       5     17 cm   cloudy          -1°C   1
+ 2 km/h (g32)\nSat 15:00       5     15 cm   cloudy          -2°C   11 km/
+ h (g32)\n\nWeather at 780 m. Snow depth and new snow are the weather model
+ 's numbers\, not the resort's own snow report.\nNotes: Closest real ski ar
+ ea to the Netherlands. Low: snow cannons do the work.\nGenerated 2026-12-2
+ 8 22:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io
+ /surf-calendar-plugin/#spot=winterberg
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=winterberg
+LOCATION:Winterberg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Winterberg 6/10 · 20 cm new snow · cloudy · -1°C
+TRIGGER;VALUE=DATE-TIME:20270102T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:180effe5ad8409b3@surf-windows
-DTSTAMP:20261228T210000Z
+DTSTAMP:20261228T220000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T150000Z
-SUMMARY:🤏 Winterberg 5.5/10 · 11 cm new snow · snowing · -2°C
+SUMMARY:🤏 Winterberg 5.5/10 · 12 cm new snow · snowing · -2°C
 DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nSun 09:00     5.5     11 cm 
-   snowing         -2°C    9 km/h (g38)\nSun 10:00     5.5     13 cm   sno
- wing         -2°C   10 km/h (g38)\nSun 11:00     5.5     14 cm   snowing 
+   score  new snow  sky           temp   wind\nSun 09:00     5.5     12 cm 
+   snowing         -2°C    9 km/h (g38)\nSun 10:00     5.5     14 cm   sno
+ wing         -2°C   10 km/h (g38)\nSun 11:00     5.5     15 cm   snowing 
          -3°C   12 km/h (g50)\nSun 12:00       5     15 cm   snowing      
-    -3°C   15 km/h (g50)\nSun 13:00       5     15 cm   snowing         -3
+    -3°C   15 km/h (g50)\nSun 13:00       5     16 cm   snowing         -3
  °C   17 km/h (g50)\nSun 14:00       5     16 cm   snowing         -3°C  
-  18 km/h (g52)\nSun 15:00       5     16 cm   snowing         -4°C   18 k
+  18 km/h (g52)\nSun 15:00       5     17 cm   snowing         -4°C   18 k
  m/h (g52)\n\nWeather at 780 m. Snow depth and new snow are the weather mod
  el's numbers\, not the resort's own snow report.\nNotes: Closest real ski 
  area to the Netherlands. Low: snow cannons do the work.\nGenerated 2026-12
- -28 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.
+ -28 22:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.
  io/surf-calendar-plugin/#spot=winterberg
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=winterberg
 LOCATION:Winterberg
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Winterberg 5.5/10 · 11 cm new snow · snowing · -2°C
+DESCRIPTION:🤏 Winterberg 5.5/10 · 12 cm new snow · snowing · -2°C
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:89f849ba534744bd@surf-windows
-DTSTAMP:20261228T210000Z
+DTSTAMP:20261228T220000Z
 DTSTART:20270104T080000Z
 DTEND:20270104T140000Z
 SUMMARY:🤏 Winterberg 5.5/10 · 2 cm new snow · sunny · -3°C
@@ -51,7 +79,7 @@ DESCRIPTION:Best 5.5/10 at 13:00. Forecast confidence: low.\n\nHour (local)
    4 km/h (g15)\n\nWeather at 780 m. Snow depth and new snow are the weathe
  r model's numbers\, not the resort's own snow report.\nNotes: Closest real
   ski area to the Netherlands. Low: snow cannons do the work.\nGenerated 20
- 26-12-28 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.gi
+ 26-12-28 22:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.gi
  thub.io/surf-calendar-plugin/#spot=winterberg
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=winterberg
 LOCATION:Winterberg

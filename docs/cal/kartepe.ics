@@ -9,16 +9,16 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:0e51aa8b147eed2d@surf-windows
-DTSTAMP:20261228T210000Z
+DTSTAMP:20261228T220000Z
 DTSTART:20261229T060000Z
 DTEND:20261229T080000Z
 SUMMARY:🤏 Kartepe 5/10 · 6 cm new snow · snowing · -3°C
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high.\n\nHour (local) 
   score  new snow  sky           temp   wind\nTue 09:00       5      6 cm  
-  snowing         -3°C    3 km/h (g18)\nTue 10:00       5      5 cm   snow
- ing         -3°C    3 km/h (g21)\n\nWeather at 1600 m. Snow depth and new
+  snowing         -3°C    2 km/h (g20)\nTue 10:00       5      5 cm   snow
+ ing         -3°C    3 km/h (g17)\n\nWeather at 1600 m. Snow depth and new
   snow are the weather model's numbers\, not the resort's own snow report.\
- nNotes: Low: rain is never far away.\nGenerated 2026-12-28 21:00 UTC from 
+ nNotes: Low: rain is never far away.\nGenerated 2026-12-28 22:00 UTC from 
  Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-pl
  ugin/#spot=kartepe
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartepe
@@ -31,22 +31,45 @@ TRIGGER;VALUE=DATE-TIME:20261229T030000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:41b9a33055f78999@surf-windows
+DTSTAMP:20261228T220000Z
+DTSTART:20261230T060000Z
+DTEND:20261230T080000Z
+SUMMARY:🤏 Kartepe 5/10 · 20 cm of snow · sunny · -4°C
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nWed 09:00       5      1 cm  
+  sunny           -4°C    3 km/h (g17)\nWed 10:00       5      1 cm   sunn
+ y           -3°C    3 km/h (g16)\n\nWeather at 1600 m. Snow depth and new
+  snow are the weather model's numbers\, not the resort's own snow report.\
+ nNotes: Low: rain is never far away.\nGenerated 2026-12-28 22:00 UTC from 
+ Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-pl
+ ugin/#spot=kartepe
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartepe
+LOCATION:Kartepe
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Kartepe 5/10 · 20 cm of snow · sunny · -4°C
+TRIGGER;VALUE=DATE-TIME:20261230T030000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:411673c624d00ef4@surf-windows
-DTSTAMP:20261228T210000Z
+DTSTAMP:20261228T220000Z
 DTSTART:20261231T060000Z
 DTEND:20261231T130000Z
 SUMMARY:🤏 Kartepe 5/10 · 20 cm of snow · sunny · -3°C
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium.\n\nHour (local
  )  score  new snow  sky           temp   wind\nThu 09:00       5      0 cm
-    sunny           -3°C    9 km/h (g21)\nThu 10:00       5      0 cm   su
- nny           -2°C   10 km/h (g25)\nThu 11:00       5      0 cm   sunny  
-          -1°C   12 km/h (g30)\nThu 12:00       5      0 cm   sunny       
-     -0°C   12 km/h (g31)\nThu 13:00       5      0 cm   sunny            
- 1°C   13 km/h (g34)\nThu 14:00       5      0 cm   sunny            1°C 
-   13 km/h (g34)\nThu 15:00       5      0 cm   sunny            2°C   12 
- km/h (g34)\n\nWeather at 1600 m. Snow depth and new snow are the weather m
+    sunny           -3°C    8 km/h (g19)\nThu 10:00       5      0 cm   su
+ nny           -2°C   10 km/h (g23)\nThu 11:00       5      0 cm   sunny  
+          -1°C   10 km/h (g26)\nThu 12:00       5      0 cm   sunny       
+      0°C   11 km/h (g30)\nThu 13:00       5      0 cm   sunny            
+ 1°C   12 km/h (g31)\nThu 14:00       5      0 cm   sunny            2°C 
+   12 km/h (g32)\nThu 15:00       5      0 cm   sunny            2°C   12 
+ km/h (g35)\n\nWeather at 1600 m. Snow depth and new snow are the weather m
  odel's numbers\, not the resort's own snow report.\nNotes: Low: rain is ne
- ver far away.\nGenerated 2026-12-28 21:00 UTC from Open-Meteo.\n\nFull for
+ ver far away.\nGenerated 2026-12-28 22:00 UTC from Open-Meteo.\n\nFull for
  ecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=kartepe
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartepe
 LOCATION:Kartepe
@@ -55,31 +78,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🤏 Kartepe 5/10 · 20 cm of snow · sunny · -3°C
 TRIGGER;VALUE=DATE-TIME:20261231T030000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:fe405d2313ab31fd@surf-windows
-DTSTAMP:20261228T210000Z
-DTSTART:20270101T060000Z
-DTEND:20270101T100000Z
-SUMMARY:🤏 Kartepe 5/10 · 20 cm of snow · sunny · -0°C
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nFri 09:00       5      0 cm   
- sunny           -0°C   12 km/h (g40)\nFri 10:00       5      0 cm   sunny
-             0°C   13 km/h (g51)\nFri 11:00       5      0 cm   sunny     
-        2°C   14 km/h (g51)\nFri 12:00       5      0 cm   sunny          
-   2°C   14 km/h (g51)\n\nWeather at 1600 m. Snow depth and new snow are t
- he weather model's numbers\, not the resort's own snow report.\nNotes: Low
- : rain is never far away.\nGenerated 2026-12-28 21:00 UTC from Open-Meteo.
- \n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=
- kartepe
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartepe
-LOCATION:Kartepe
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Kartepe 5/10 · 20 cm of snow · sunny · -0°C
-TRIGGER;VALUE=DATE-TIME:20270101T030000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
