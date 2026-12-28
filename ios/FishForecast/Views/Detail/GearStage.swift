@@ -2,9 +2,10 @@ import SwiftUI
 import WebKit
 
 /// The stage beside a ranking of boards, skis or snowboards: the thing on a wave or a slope with a rider on
-/// it, on this day or on the day it was made for, with its name, the switch between the two days, a sentence
-/// and a band per number. The words and bands are the app's own; the picture is the page's (`StagePicture`).
-/// The card is as high for every row and either day: it keeps room for the longest sentence and the most bands.
+/// it, on this day or on the day it was made for. The picture comes first (the page's own, `StagePicture`),
+/// under it the rack with every thing of the group, then the chosen one's name with the switch between its
+/// two days, a sentence and a band per number. The card is as high for every row and either day: it keeps
+/// room for the longest name, the longest sentence and the most bands.
 struct GearStageCard: View {
     let world: World
     /// The rows that have a stage, best first, each with what the scripts say of it on this day.
@@ -23,6 +24,11 @@ struct GearStageCard: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     @State private var inSight = true
+    /// The way the choice last moved along the rack: the name slides in from there.
+    @State private var forward = true
+    /// A finger is sliding along the rack: the picture waits until it rests or lifts.
+    @State private var sliding = false
+    @State private var waiting: Task<Void, Never>?
 
     private var change: Animation { reduceMotion ? .easeOut(duration: 0.15) : .easeInOut(duration: 0.28) }
 
@@ -30,36 +36,7 @@ struct GearStageCard: View {
         let show = StageShow(current, day: day)
         let order = StageOrder(current, world: world, day: show.day, still: reduceMotion)
         let playing = inSight && scenePhase == .active && !covered
-        VStack(alignment: .leading, spacing: 12) {
-            chips
-            Text(show.title)
-                .font(.display(.title2))
-                .foregroundStyle(palette.ink)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-                .contentTransition(.opacity)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("stage-title")
-            ZStack {
-                Picker(tr("Day shown"), selection: Binding(get: { show.day }, set: setDay)) {
-                    Text(tr("This day")).tag(true)
-                    Text(tr("At its best")).tag(false)
-                }
-                .pickerStyle(.segmented)
-                .opacity(show.hasBest ? 1 : 0)
-                .disabled(!show.hasBest)
-                .accessibilityHidden(!show.hasBest)
-                // the advice to take nothing has one day only: what it is called in the ranking stands there
-                Text(tr(word: current.name))
-                    .font(.subheadline)
-                    .foregroundStyle(palette.muted)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .opacity(show.hasBest ? 0 : 1)
-                    .accessibilityHidden(show.hasBest)
-            }
+        VStack(alignment: .leading, spacing: 0) {
             ZStack {
                 LinearGradient(stops: world == .ski
                     ? [.init(color: Color(hex: 0xA9C9EA), location: 0.14), .init(color: Color(hex: 0xEEF3FA), location: 0.15), .init(color: Color(hex: 0xDDE7F4), location: 1)]
@@ -73,75 +50,116 @@ struct GearStageCard: View {
                 guard let page = box.bounds(of: .scrollView), box.size.height > 1 else { return true }
                 return page.intersects(box.frame(in: .local).insetBy(dx: 0, dy: 8))
             } action: { inSight = $0 }
-            .clipShape(.rect(cornerRadius: 14, style: .continuous))
-            ZStack(alignment: .topLeading) {
-                ForEach(Array(Set(stages.flatMap(StageShow.sentences))).sorted(), id: \.self) { longest in
-                    Text(longest).hidden().accessibilityHidden(true)
-                }
-                Text(show.sentence)
-                    .contentTransition(.opacity)
-                    .accessibilityIdentifier("stage-sentence")
-            }
-            .font(.callout)
-            .foregroundStyle(palette.ink)
-            .multilineTextAlignment(.leading)
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            ZStack(alignment: .topLeading) {
-                bands(Array(repeating: nil, count: stages.map(\.gauges.count).max() ?? 0)).hidden().accessibilityHidden(true)
-                bands(show.bands)
-            }
-        }
-        .padding(14)
-        .background(palette.surface, in: .rect(cornerRadius: 22, style: .continuous))
-        .animation(change, value: show)
-        .onChange(of: order, initial: true) { runner.show(order) }
-        .onChange(of: playing, initial: true) { runner.playing = playing }
-        .task { await runner.begin(store) }
-        .onDisappear { runner.playing = false }
-    }
-
-    /// The rows of the ranking that can be shown, side by side: a tap puts one on the stage.
-    private var chips: some View {
-        ScrollViewReader { proxy in
-            ScrollView(.horizontal) {
-                HStack(spacing: 8) {
-                    ForEach(rows) { row in
-                        let on = row.name == current.name
-                        Button { choose(row.name) } label: {
-                            HStack(spacing: 8) {
-                                GearArtView(art: row.art)
-                                    .frame(width: 20, height: 30)
-                                VStack(alignment: .leading, spacing: 5) {
-                                    Text(tr(word: row.name))
-                                        .font(.subheadline.weight(.semibold))
-                                        .lineLimit(1)
-                                    if let score = row.score { FitBar(score: score, lit: !row.off).frame(minWidth: 44) }
-                                }
-                                .fixedSize()
-                            }
-                            .foregroundStyle(row.off && !on ? palette.muted : palette.ink)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 7)
-                            .background(on ? palette.tint.opacity(0.16) : palette.ink.opacity(0.06), in: .rect(cornerRadius: 14, style: .continuous))
-                            .overlay { RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(palette.tint.opacity(on ? 0.7 : 0), lineWidth: 1.5) }
-                            .contentShape(.rect(cornerRadius: 14, style: .continuous))
-                        }
-                        .buttonStyle(.plain)
-                        .id(row.name)
-                        .accessibilityAddTraits(on ? .isSelected : [])
-                        .accessibilityHint(tr("Shows it in the picture"))
-                        .accessibilityIdentifier("stage-chip")
+            GearRack(rows: rows, chosen: current.name, sliding: $sliding, still: reduceMotion) { pick($0) }
+                .padding(.horizontal, 10)
+                .padding(.top, 10)
+            VStack(alignment: .leading, spacing: 12) {
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .center, spacing: 12) {
+                        name(show)
+                        daySwitch(show).fixedSize()
+                    }
+                    VStack(alignment: .leading, spacing: 10) {
+                        name(show)
+                        daySwitch(show)
                     }
                 }
+                ZStack(alignment: .topLeading) {
+                    ForEach(Array(Set(stages.flatMap(StageShow.sentences))).sorted(), id: \.self) { longest in
+                        Text(longest).hidden().accessibilityHidden(true)
+                    }
+                    Text(show.sentence)
+                        .contentTransition(.opacity)
+                        .accessibilityIdentifier("stage-sentence")
+                }
+                .font(.callout)
+                .foregroundStyle(palette.ink)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                ZStack(alignment: .topLeading) {
+                    bands(Array(repeating: nil, count: stages.map(\.gauges.count).max() ?? 0)).hidden().accessibilityHidden(true)
+                    bands(show.bands)
+                }
             }
-            .contentMargins(.horizontal, 14, for: .scrollContent)
-            .scrollIndicators(.hidden)
-            .padding(.horizontal, -14)
-            .onChange(of: current.name) {
-                withAnimation(change) { proxy.scrollTo(current.name, anchor: .center) }
+            .padding(.horizontal, 14)
+            .padding(.top, 10)
+            .padding(.bottom, 14)
+        }
+        .background(palette.surface)
+        .clipShape(.rect(cornerRadius: 22, style: .continuous))
+        .animation(change, value: show)
+        .sensoryFeedback(.selection, trigger: current.name)
+        .onChange(of: order, initial: true) { old, new in
+            waiting?.cancel()
+            guard sliding, old.name != new.name else { return runner.show(new) }
+            // a finger on its way along the rack: the picture follows where it rests
+            waiting = Task {
+                try? await Task.sleep(for: .milliseconds(250))
+                if !Task.isCancelled { runner.show(new) }
             }
         }
+        .onChange(of: sliding) {
+            guard !sliding else { return }          // lifted: the picture follows now
+            waiting?.cancel()
+            runner.show(order)
+        }
+        .onChange(of: playing, initial: true) { runner.playing = playing }
+        .task { await runner.begin(store) }
+        .onDisappear {
+            waiting?.cancel()
+            runner.playing = false
+        }
+    }
+
+    private func pick(_ name: String) {
+        guard name != current.name, let from = rows.firstIndex(where: { $0.name == current.name }),
+              let to = rows.firstIndex(where: { $0.name == name }) else { return }
+        forward = to > from
+        withAnimation(change) { choose(name) }
+    }
+
+    /// The chosen thing's name; another slides in from the side the choice moved to. Its room is the same for
+    /// every thing of the group, so the line is laid out one way whichever is chosen: it asks for the width of
+    /// the group's longest name at two thirds of its size (a long name shrinks before it would wrap), and the
+    /// switch stands beside it where that fits.
+    private func name(_ show: StageShow) -> some View {
+        ZStack(alignment: .leading) {
+            ForEach(Array(Set(stages.map { StageShow($0, day: true).title })).sorted(), id: \.self) { longest in
+                Text(longest).font(.display(.subheadline))
+            }
+            Text(verbatim: " ").font(.display(.title2))
+        }
+        .lineLimit(1)
+        .hidden()
+        .accessibilityHidden(true)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .overlay(alignment: .leading) {
+            Text(show.title)
+                .font(.display(.title2))
+                .foregroundStyle(palette.ink)
+                .lineLimit(1)
+                .minimumScaleFactor(0.55)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .id(show.title)
+                .transition(reduceMotion ? .opacity : .asymmetric(
+                    insertion: .offset(x: forward ? 28 : -28).combined(with: .opacity),
+                    removal: .offset(x: forward ? -28 : 28).combined(with: .opacity)))
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("stage-title")
+        }
+    }
+
+    /// This day or at its best. The advice to take nothing has one day only: the switch keeps its room and is gone.
+    private func daySwitch(_ show: StageShow) -> some View {
+        Picker(tr("Day shown"), selection: Binding(get: { show.day }, set: setDay)) {
+            Text(tr("This day")).tag(true)
+            Text(tr("At its best")).tag(false)
+        }
+        .pickerStyle(.segmented)
+        .opacity(show.hasBest ? 1 : 0)
+        .disabled(!show.hasBest)
+        .accessibilityHidden(!show.hasBest)
     }
 
     /// The bands two abreast; without a band, the room of one.
@@ -151,6 +169,99 @@ struct GearStageCard: View {
                 StageBand(band: band ?? StageShow.Band(key: "", label: " ", say: " ", at: 0, low: false, fit: []), still: reduceMotion)
             }
         }
+    }
+}
+
+/// The rack under the picture: every thing of the group side by side, best first, each standing upright as
+/// its own outline at its true length beside the others, with a bar for how well it fits the day and a mark
+/// on the day's pick. The one on the stage is lifted and in the accent colour. A tap chooses, and so does a
+/// finger sliding along it. One height whatever the group; with few things the slots are wider and centred.
+private struct GearRack: View {
+    let rows: [GearRanking.Row]
+    let chosen: String
+    @Binding var sliding: Bool
+    let still: Bool
+    let choose: (String) -> Void
+
+    @Environment(\.palette) private var palette
+    @Namespace private var ground
+    /// Whether a stroke that began on the rack runs along it (and not up or down the sheet).
+    @State private var along: Bool?
+
+    /// Points for one unit of the drawings (`outline()` of gear-view.js draws on 48 units): a gun is 72 points long.
+    private static let scale = 1.64
+    private static let tall: CGFloat = 76
+    private static let lift: CGFloat = 6
+
+    var body: some View {
+        GeometryReader { box in
+            let slot = min(68, box.size.width / CGFloat(max(1, rows.count)))
+            HStack(spacing: 0) {
+                ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
+                    let on = row.name == chosen
+                    Button { choose(row.name) } label: {
+                        VStack(spacing: 5) {
+                            GearArtView(art: row.art, rack: Self.scale)
+                                .foregroundStyle(on ? palette.tint : row.off ? palette.muted.opacity(0.75) : palette.ink.opacity(0.8))
+                                .frame(width: slot, height: Self.tall)
+                                .offset(y: on ? 0 : Self.lift)
+                            FitBar(score: row.score ?? 0, lit: !row.off)
+                                .frame(width: max(12, slot - 14))
+                                .padding(.top, Self.lift)
+                            // the day's pick, whichever stands on the stage
+                            Image(systemName: "checkmark")
+                                .font(.system(size: 8, weight: .heavy))
+                                .foregroundStyle(palette.tint)
+                                .opacity(index == 0 ? 1 : 0)
+                                .frame(height: 8)
+                        }
+                        .padding(.vertical, 7)
+                        .frame(width: slot)
+                        .background {
+                            if on {
+                                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                    .fill(palette.tint.opacity(0.14))
+                                    .padding(.horizontal, 1)
+                                    .matchedGeometryEffect(id: "ground", in: ground)
+                            }
+                        }
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("\(tr(word: row.name)), \(tr(word: row.grade))")
+                    .accessibilityValue(index == 0 ? tr("The pick of the day") : "")
+                    .accessibilityAddTraits(on ? .isSelected : [])
+                    .accessibilityHint(tr("Shows it in the picture"))
+                    .accessibilityAdjustableAction { way in step(way == .increment ? 1 : -1) }
+                    .accessibilityIdentifier("stage-slot")
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .contentShape(.rect)
+            // a finger sliding along the rack chooses as it goes; one that sets off up or down scrolls the sheet
+            .simultaneousGesture(DragGesture(minimumDistance: 10)
+                .onChanged { drag in
+                    if along == nil { along = abs(drag.translation.width) > abs(drag.translation.height) }
+                    guard along == true, !rows.isEmpty else { return }
+                    sliding = true
+                    let first = (box.size.width - slot * CGFloat(rows.count)) / 2
+                    let index = min(rows.count - 1, max(0, Int((drag.location.x - first) / slot)))
+                    if rows[index].name != chosen { choose(rows[index].name) }
+                }
+                .onEnded { _ in
+                    along = nil
+                    sliding = false
+                })
+        }
+        .frame(height: Self.tall + Self.lift + 5 + 5 + 5 + 8 + 14)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(tr("Choose what stands in the picture"))
+        .accessibilityIdentifier("stage-rack")
+    }
+
+    private func step(_ by: Int) {
+        guard let at = rows.firstIndex(where: { $0.name == chosen }), rows.indices.contains(at + by) else { return }
+        choose(rows[at + by].name)
     }
 }
 
