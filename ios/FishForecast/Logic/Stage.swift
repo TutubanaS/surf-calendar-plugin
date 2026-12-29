@@ -10,8 +10,12 @@ enum StageFiles {
     static let shim = "stage.js"
 
     static let programs = ["design/figure.js", "design/ride.js"]
+    /// What `figure.js` asks for: head, wetsuit and coat with their two pictures each, and what is worn on the
+    /// snow, which it paints itself.
     static let body = ["coat", "head", "suit"].flatMap { ["design/rider/\($0).bin.gz", "design/rider/\($0).webp", "design/rider/\($0)-n.webp"] }
-    /// By their path under `docs/`.
+        + ["design/rider/snow.bin.gz"]
+    /// By their path under `docs/`: what is fetched before the stage opens. The scripts may ask for more under
+    /// `design/rider/` than this build knows; that is fetched when they do (`isRider`, `StageShelf.extra`).
     static let all = programs + body
 
     /// Whether a downloaded file is what its name says: a script that has its object in it, a packed body, a picture.
@@ -22,11 +26,18 @@ enum StageFiles {
         return String(decoding: data, as: UTF8.self).contains(path.hasSuffix("figure.js") ? "window.FIGURE" : "window.RIDE")
     }
 
-    /// The file a web view's request is for: one of the list, by its exact address. Nothing else is answered.
+    /// Whether a path is a rider's file by its name alone: a plain name right under `design/rider/` with one of
+    /// the two endings the scripts read there.
+    static func isRider(_ path: String) -> Bool {
+        path.wholeMatch(of: /design\/rider\/[A-Za-z0-9][A-Za-z0-9_\-]{0,39}(\.bin\.gz|\.webp)/) != nil
+    }
+
+    /// The file a web view's request is for: one of the list or a rider's file, by its exact address. Nothing
+    /// else is answered.
     static func path(of url: URL) -> String? {
         guard url.scheme == scheme, url.host == "app", url.query == nil else { return nil }
         let path = String(url.path.dropFirst())
-        return all.contains(path) ? path : nil
+        return all.contains(path) || isRider(path) ? path : nil
     }
 
     /// The stage's own page, with or without the mark that asks it to count its frames.
@@ -81,13 +92,21 @@ enum StageFiles {
             if (!can) return;
             clearInterval(watch);
             try { RIDE.open(host, w); } catch (e) { tell({error: String(e)}); return; }
+            // (whether it can be ridden: on these numbers, and on those it was made for)
+            tell({rides: !!RIDE.rides && RIDE.rides(w), made: !!RIDE.rides && !!w.best && RIDE.rides({...w, facts: w.best})});
             watch = setInterval(() => { if (seen()) { clearInterval(watch); tell({shown: w.name}); } }, 40);
           }
           function close() { clearInterval(watch); if (can) try { RIDE.close(); } catch (e) {} }
+          // the reader rides: how far, whether they lie in the snow or the water, and what it was
+          if (window.RIDE) RIDE.say = r => tell({ride: r.m, down: !!r.down, how: r.how || '', power: r.power || 0, airs: r.airs || 0, flew: r.flew || 0});
+          function steer(degrees) { if (can && RIDE.steer) RIDE.steer(degrees); }
           window.addEventListener('error', e => tell({error: String(e.message)}));
           window.addEventListener('unhandledrejection', e => tell({error: String(e.reason)}));
           tell({can});
-          return {open, close};
+          // how fine the picture is drawn for sixty a second: the app remembers it, so the next one does not begin with finding out
+          const pace = k => { if (can && RIDE.ease) { RIDE.ease.k = Math.min(1, Math.max(0.5, k)); drawn = RIDE.ease.k; } }; let drawn = 1;
+          if (can && RIDE.ease) setInterval(() => { if (RIDE.ease.k !== drawn) { drawn = RIDE.ease.k; tell({pace: drawn}); } }, 1000);
+          return {open, close, steer, pace};
         })();
         """
 }
@@ -101,10 +120,14 @@ struct StageOrder: Equatable, Sendable {
     let cause: [String]
     /// Under Reduce Motion: one picture, of the ride after so many seconds.
     let still: Double?
+    /// The numbers it was made for, from which the page says whether that day can be ridden.
+    let best: [String: Double]?
+    /// The reader rides it: nothing goes wrong by itself then, and the tilt of the phone says where to.
+    let play: Bool
 
     /// As the page's `showRide` puts it together: on this day the day's numbers and what goes wrong, at its
     /// best the numbers it was made for and nothing going wrong; how cold it feels is the day's either way.
-    init(_ stage: GearStage, world: World, day: Bool, still: Bool) {
+    init(_ stage: GearStage, world: World, day: Bool, still: Bool, play: Bool = false) {
         let wrong = day ? stage.trouble : nil
         var facts = day ? stage.facts : stage.best ?? stage.facts
         facts["felt"] = stage.facts["felt"]
@@ -114,6 +137,8 @@ struct StageOrder: Equatable, Sendable {
         trouble = wrong
         cause = wrong == nil ? [] : stage.cause
         self.still = still ? (wrong == "wild" ? 3.6 : 4.4) : nil
+        best = stage.best
+        self.play = play && !still
     }
 
     /// The call into the page.
@@ -122,6 +147,8 @@ struct StageOrder: Equatable, Sendable {
         var order: [String: Any] = ["sport": sport, "name": name, "facts": facts, "trouble": trouble ?? NSNull(), "cause": cause,
                                     "words": ["rewind": tr("Rewinding")]]
         if let still { order["still"] = still }
+        if let best { order["best"] = best }
+        if play { order["play"] = true }
         guard let data = try? JSONSerialization.data(withJSONObject: order, options: [.sortedKeys]) else { return "" }
         return "STAGE.open(\(String(decoding: data, as: UTF8.self)))"
     }

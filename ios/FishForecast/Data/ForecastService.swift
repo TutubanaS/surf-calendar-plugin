@@ -28,6 +28,8 @@ enum RepoFile: String, Sendable, CaseIterable {
     /// What to take: the rules, and the code of the page that ranks them.
     case gear = "design/gear.js"
     case gearView = "design/gear-view.js"
+    /// The book of the boards: how each is made, and why.
+    case boards = "design/boards.js"
     /// What the camera frame says on a day that is not today.
     case jokes = "design/jokes.js"
     /// What the repository asks of the app itself: the oldest version it still serves.
@@ -72,6 +74,18 @@ actor ForecastService {
         session = URLSession(configuration: config)
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         folder = base.appendingPathComponent("Forecast", isDirectory: true)
+        stage = StageShelf(home: base.appendingPathComponent("Stage", isDirectory: true),
+                           settle: ["localhost", "127.0.0.1"].contains(ForecastSource.base.host()) ? 2 : 330) { [session] path, tag in
+            var request = URLRequest(url: ForecastSource.base.appendingPathComponent(path))
+            if let tag { request.setValue(tag, forHTTPHeaderField: "If-None-Match") }
+            let (body, response) = try await session.data(for: request)
+            switch (response as? HTTPURLResponse)?.statusCode {
+            case 200: return .file(body, tag: (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "ETag"))
+            case 304: return .same
+            case 404: return .gone
+            case let code: throw Failure.http(code ?? 0)
+            }
+        }
         pictures = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("Photos", isDirectory: true)
     }
 
@@ -164,19 +178,9 @@ actor ForecastService {
 
     // MARK: the stage beside "What to take"
 
-    /// The page's own programs for the moving picture and the rider's body (`StageFiles.all`, under
-    /// `docs/design/`), each where its copy lies. They are asked for when "What to take" is first opened and
-    /// not before. Nothing comes back unless every one of them is there: half a stage is no stage.
-    func stage() async -> [String: URL]? {
-        var found: [String: URL] = [:]
-        await withTaskGroup(of: (String, URL?).self) { group in
-            for path in StageFiles.all {
-                group.addTask { (path, await self.kept(path, in: self.folder) { guard StageFiles.reads($0, path) else { throw Failure.notADrawing } }) }
-            }
-            for await (path, copy) in group { found[path] = copy }       // (one that is missing leaves no entry)
-        }
-        return found.count == StageFiles.all.count ? found : nil
-    }
+    /// The page's own programs for the moving picture and the rider's body (`StageFiles`, under `docs/design/`).
+    /// They are asked for when "What to take" is first opened and not before, and kept as whole sets.
+    nonisolated let stage: StageShelf
 
     /// The copy on disk of a file under `docs/`. It answers at once, with or without a connection, and is asked
     /// after once per start of the app, for the next time; a file without a copy is fetched now. Nothing comes
@@ -205,6 +209,15 @@ actor ForecastService {
     /// The files asked after since the app started, and the ones GitHub does not have.
     private var asked: Set<String> = []
     private var missing: Set<String> = []
+
+    /// The stage's files as versions before 29 December 2026 kept them, one by one beside the others.
+    func dropOldStage() {
+        for path in StageFiles.all {
+            let name = path.replacingOccurrences(of: "/", with: "-")
+            try? FileManager.default.removeItem(at: folder.appendingPathComponent(name))
+            defaults.removeObject(forKey: "forecast.etag.\(name)")
+        }
+    }
 
     // MARK: fetching
 

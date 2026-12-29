@@ -143,6 +143,11 @@ enum DaySummary {
         return DayLine(best >= minScore ? .good : best >= 3 ? .fair : .bad, words, "\(Num.short(best))/10")
     }
 
+    /// Today's good hours, when they are over and the line above is about the ones still ahead.
+    private static func pastLine(_ clock: PlaceClock, _ window: ForecastWindow) -> DayLine {
+        DayLine(.plain, tr("Good hours were \(clock.hhmm(window.start))–\(clock.hhmm(window.end))"), "\(Num.short(window.best))/10")
+    }
+
     /// Lightning caps an hour's score (`rules.thunder`), so the day says when: the hours with a thunderstorm among
     /// the ones that count. `stormLine()` of the page.
     private static func stormLine(_ place: Place, _ hrs: [Int], codes: Set<Int>, weather: (Int) -> Int, was: Bool, words: String) -> DayLine? {
@@ -247,23 +252,31 @@ enum DaySummary {
         let hrs = isToday && !ahead.isEmpty ? ahead : day.light
         let best = hrs.firstMax { core[$0].score } ?? day.all.lowerBound
         let bestScore = core[best].score
-        let wh = hrs.map { sea[$0].height }.median
-        let wt = hrs.map { sea[$0].period }.median
-        let ws = Int(hrs.map { Double(sea[$0].wind) }.median)
-        let got = hrs.map { sea[$0].surf }.median                                     // what actually breaks at the beach
+        let window = place.window(among: hrs)
+        let past = window == nil && isToday ? place.window(among: Array(day.light)) : nil     // the good hours of today, when they are over
+        // Everything the card says about the sea is about the hours you would be out: the day's window, else the best
+        // hour and the ones beside it. (It used to be the middle of the whole day, and a wind that turned at three was
+        // told as the one of the morning.)
+        let bestAt = hrs.firstIndex(of: best) ?? 0
+        let inWindow = window.map { w in hrs.filter { w.contains(core[$0].time) } } ?? []
+        let out = inWindow.isEmpty ? Array(hrs[max(0, bestAt - 1)..<min(hrs.count, bestAt + 2)]) : inWindow
+        func mid(_ value: (Int) -> Double) -> Double { out.map(value).median }
+        let wh = mid { sea[$0].height }
+        let wt = mid { sea[$0].period }
+        let ws = Num.int(mid { Double(sea[$0].wind) })
+        let got = mid { sea[$0].surf }                                                // what actually breaks at the beach
         // an ocean coast's sizes are metres of a 12 s swell: in the same waves as a wind-swell coast they read a fifth smaller
         let scale = ((profile.referencePeriod ?? 8) / 8).squareRoot()
-        let open = hrs.map { exposure * info.reach(sea[$0].swellDir, period: sea[$0].period) }.median           // how much of the swell the coast lets in
+        let open = mid { exposure * info.reach(sea[$0].swellDir, period: sea[$0].period) }           // how much of the swell the coast lets in
 
-        // the commonest wind of the day; on a tie the one seen first
+        // the commonest wind of those hours; on a tie the one seen first
         var order: [WindKind] = [], tally: [WindKind: Int] = [:]
-        for i in hrs {
+        for i in out {
             if tally[sea[i].kind] == nil { order.append(sea[i].kind) }
             tally[sea[i].kind, default: 0] += 1
         }
         let kind = order.firstMax { Double(tally[$0] ?? 0) } ?? .cross
-        func most(_ test: (Int) -> Bool) -> Bool { hrs.filter(test).count * 2 > hrs.count }
-        let window = place.window(on: day)
+        func most(_ test: (Int) -> Bool) -> Bool { out.filter(test).count * 2 > out.count }
 
         let tail: String, word: String
         if bestScore >= 8 { tail = tr("with very good surf"); word = key("very good") }
@@ -298,13 +311,8 @@ enum DaySummary {
         let airTop = airs.max()
         let water = seas.isEmpty ? nil : Optional(Num.int(seas.median))
 
-        // What to take is judged on the hours you would be out: the day's window, else the best hour and the ones
-        // beside it. The wind is split into what blows from the sea, along the beach and from the land.
+        // What to take is judged on the same hours. The wind is split into what blows from the sea, along the beach and from the land.
         let at = clock.hhmm(core[best].time)
-        let bestAt = hrs.firstIndex(of: best) ?? 0
-        let inWindow = window.map { w in hrs.filter { w.contains(core[$0].time) } } ?? []
-        let out = inWindow.isEmpty ? Array(hrs[max(0, bestAt - 1)..<min(hrs.count, bestAt + 2)]) : inWindow
-        func mid(_ value: (Int) -> Double) -> Double { out.map(value).median }
         let parts = out.map { windParts(speed: Double(sea[$0].wind), from: sea[$0].windDir, facing: info.facing) }
         var gear: [String: Double] = [
             "size": mid { sea[$0].surf } * scale, "period": mid { sea[$0].period }, "wind": mid { Double(sea[$0].wind) },
@@ -322,6 +330,7 @@ enum DaySummary {
         // the notes over the map and in the sum behind the score.
         let was = gone || done
         var lines = [whenLine(clock, window: window, allDay: false, was: was, at: at, best: bestScore, minScore: minScore)]
+        if let past { lines.append(pastLine(clock, past)) }
         if let storm = stormLine(place, hrs, codes: info.rules?.thunder ?? [], weather: { sea[$0].weather }, was: was,
                                  words: tr("Thunder, better ashore")) {
             lines.append(storm)
@@ -427,7 +436,8 @@ enum DaySummary {
         let feels = hrs.map { snowHours[$0].feels }.min() ?? 0
         let levels = hrs.compactMap { snowHours[$0].freezing }.map(Double.init)
         let freezing = levels.isEmpty ? nil : Optional(levels.median)
-        let window = place.window(on: day)
+        let window = place.window(among: hrs)
+        let past = window == nil && isToday ? place.window(among: Array(day.light)) : nil     // the good hours of today, when they are over
         let sky = skiSkyOfDay(place, info, day.light)
 
         let tail: String, word: String
@@ -460,6 +470,7 @@ enum DaySummary {
         }
         let was = gone || done
         var lines = [whenLine(clock, window: window, allDay: allDay, was: was, at: clock.hhmm(core[best].time), best: bestScore, minScore: minScore)]
+        if let past { lines.append(pastLine(clock, past)) }
         if let storm = stormLine(place, hrs, codes: info.rules?.thunder ?? [], weather: { snowHours[$0].weather }, was: was,
                                  words: tr("Thunder, better indoors")) {
             lines.append(storm)

@@ -153,7 +153,7 @@ struct Stage {
             try Data(path.utf8).write(to: copy)
             files[path] = copy
         }
-        #expect(StageFiles.all.count == 11)
+        #expect(StageFiles.all.count == 12)
         func ask(_ address: String) -> (body: Data, kind: String)? { StageFiles.answer(to: URL(string: address)!, from: files) }
 
         let page = try #require(ask("fishstage://app/index.html"))
@@ -165,10 +165,15 @@ struct Stage {
         #expect(ask("fishstage://app/design/rider/head-n.webp")?.kind == "image/webp")
         for refused in ["https://example.com/design/ride.js", "fishstage://elsewhere/design/ride.js", "fishstage://app/design/gear.js",
                         "fishstage://app/design/../design/ride.js", "fishstage://app/design/ride.js?x=1", "fishstage://app/", "fishstage://app/index.html?other",
-                        "file:///etc/passwd", "fishstage://app/design/rider/LICENSE.txt"] {
+                        "file:///etc/passwd", "fishstage://app/design/rider/LICENSE.txt", "fishstage://app/design/rider/unheard.bin.gz",
+                        "fishstage://app/design/rider/..%2Fride.js"] {
             #expect(ask(refused) == nil, "\(refused)")
         }
         #expect(StageFiles.isPage(StageFiles.page) && !StageFiles.isPage(URL(string: "https://fishforecast.app/index.html")!))
+        // a rider file this build does not know has a path the app may fetch, and nothing else has
+        #expect(StageFiles.path(of: URL(string: "fishstage://app/design/rider/unheard.bin.gz")!) == "design/rider/unheard.bin.gz")
+        #expect(StageFiles.path(of: URL(string: "fishstage://app/design/boards.js")!) == nil)
+        #expect(StageFiles.path(of: URL(string: "fishstage://app/design/rider/..%2Fride.js")!) == nil)
         // a file that is missing is not answered
         #expect(StageFiles.answer(to: URL(string: "fishstage://app/design/ride.js")!, from: [:]) == nil)
 
@@ -191,6 +196,13 @@ struct Stage {
     }
 
     // MARK: the words in another language
+
+    /// Every file the page's rider script can ask for is on the list: head, wetsuit and coat with their pictures,
+    /// and the clothes for the snow.
+    @Test func theListIsWhatTheScriptsAskFor() {
+        #expect(Set(StageFiles.body) == ["coat", "head", "suit"].reduce(into: ["design/rider/snow.bin.gz"]) { $0.formUnion(["design/rider/\($1).bin.gz", "design/rider/\($1).webp", "design/rider/\($1)-n.webp"]) })
+        #expect(StageFiles.body.allSatisfy(StageFiles.isRider))
+    }
 
     /// The texts of the scripts in Turkish, from the app's own table: the reasons under the tiles and the
     /// rows (added to `gear.js` on 27 December 2026), with their numbers, also as one sentence of several.

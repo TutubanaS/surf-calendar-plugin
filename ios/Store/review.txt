@@ -48,6 +48,9 @@ first start, after seven short questions (which side, which places, how it shoul
 • Location is optional. It is asked for when the reader sorts a list by distance (the round button beside the row of
   stretches on a home screen, "Nearest first"), or picks "The nearest to me" for the card at the top. It is used on
   the phone to show how far each place is, and is neither stored nor sent.
+• "Ride it yourself" on the moving picture in "What to take" steers the surfer or the skier by tilting the phone (a
+  finger drawn across the picture does the same). The app reads the device's gravity direction (Core Motion) only
+  while that runs; nothing of it is stored or sent. The furthest ride is kept in UserDefaults.
 • Notifications are local. "Morning note at 06:00" (the button at the top right of a home screen) plans one note a
   day for the coming week from the forecast on the phone. The "fetch" background mode lets the system wake the app
   to download a newer forecast before that note.

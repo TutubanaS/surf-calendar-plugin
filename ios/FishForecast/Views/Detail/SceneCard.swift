@@ -3,6 +3,11 @@ import SwiftUI
 /// The day as a small view of the place: for surf a sea whose wave size, spacing and chop follow
 /// the forecast, for ski a range whose snow line follows the snow on the ground. The sky follows
 /// the weather, and the sentence says the same in words. Drawn like the page's day card.
+extension EnvironmentValues {
+    /// Whether a sheet with a moving picture of its own lies over the page.
+    @Entry var underSheet = false
+}
+
 struct SceneCard: View {
     let say: DaySay
     /// Every day of the place in words. The card is as tall as the longest of them needs, so it keeps its
@@ -26,6 +31,8 @@ struct SceneCard: View {
     var explain: (() -> Void)?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var phase
+    /// A sheet lies over the page: nothing in it moves meanwhile, the sheet has a moving picture of its own.
+    @Environment(\.underSheet) private var underSheet
     @State private var onScreen = true
     /// Whether the scene of its own has been drawn by its web view: it fades in then.
     @State private var sceneShown = false
@@ -101,7 +108,7 @@ struct SceneCard: View {
                     sheet(look, part: .back)
                     if let drawing {
                         SceneFrame(scene: scene, isSki: look.isSki) {
-                            PlaceScene(drawing: drawing, still: reduceMotion, playing: inSight && phase == .active) { sceneShown = true }
+                            PlaceScene(drawing: drawing, still: reduceMotion, playing: inSight && phase == .active && !underSheet) { sceneShown = true }
                         }
                         .opacity(sceneShown ? 1 : 0)
                         .animation(reduceMotion ? nil : .easeInOut(duration: 0.5), value: sceneShown)
@@ -141,7 +148,7 @@ extension SceneCard {
         // a mountain without snow, rain or mist does not move once it has eased into the day: no need
         // to draw the same picture thirty times a second. Nor does the sky over a sea without rain.
         let rests = look.isSki ? look.isStill || (part == .back && look.fog == 0) : part == .back && !look.rain
-        return TimelineView(.animation(minimumInterval: 1.0 / 60, paused: reduceMotion || !onScreen || (rests && !easing))) { timeline in
+        return TimelineView(.animation(minimumInterval: 1.0 / 60, paused: reduceMotion || underSheet || !onScreen || (rests && !easing))) { timeline in
             let time = timeline.date.timeIntervalSinceReferenceDate
             Canvas { context, size in
                 let now = tween.value(at: time)

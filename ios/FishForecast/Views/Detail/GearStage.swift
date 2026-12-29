@@ -1,10 +1,11 @@
+import CoreMotion
 import SwiftUI
 import WebKit
 
 /// The stage beside a ranking of boards, skis or snowboards: the thing on a wave or a slope with a rider on
 /// it, on this day or on the day it was made for. The picture comes first (the page's own, `StagePicture`)
 /// with the switch between the two days laid over its top; under it every thing of the group as a chip with
-/// its drawing and its name, then a sentence and a band per number. The card is as high for every choice and
+/// its drawing, its name and its bar in one row from best to worst, then a sentence and a band per number. The card is as high for every choice and
 /// either day: the chips are the same whichever is chosen, and it keeps room for the longest sentence and the
 /// most bands.
 struct GearStageCard: View {
@@ -12,36 +13,44 @@ struct GearStageCard: View {
     /// The rows that have a stage, best first, each with what the scripts say of it on this day.
     let rows: [GearRanking.Row]
     let stages: [GearStage]
+    /// What the reader owns of this group: their names by the kind.
+    var yours: [String: [String]] = [:]
     let current: GearStage
     let day: Bool
     let runner: StageRunner
     /// The reader's own gear is over the sheet: nothing moves under it.
     let covered: Bool
+    /// The group is the snowboards: the button that hands them over says so.
+    var boarding = false
     let choose: (String) -> Void
     let setDay: (Bool) -> Void
+    /// The way to the book of the boards, for a group that has one: whether the thing on the stage has a page in
+    /// it, and what leads there.
+    var book: (has: Bool, open: () -> Void)?
 
     @Environment(ForecastStore.self) private var store
     @Environment(\.palette) private var palette
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     @State private var inSight = true
+    /// The reader rides: the tilt of the phone steers whoever is on the stage. Before that a small card says how.
+    @State private var riding = false
+    @State private var learning = false
+    /// Whether the picture can be ridden at all: on the day shown, or on the one the thing was made for.
+    private var rideable: Bool { !reduceMotion && (runner.rides.now || runner.rides.made) }
+    /// Whether the row of chips goes on to the left and to the right of what is seen.
+    @State private var more = [false, true]
 
     private var change: Animation { reduceMotion ? .easeOut(duration: 0.15) : .easeInOut(duration: 0.28) }
 
     var body: some View {
         let show = StageShow(current, day: day)
-        let order = StageOrder(current, world: world, day: show.day, still: reduceMotion)
+        let order = StageOrder(current, world: world, day: show.day, still: reduceMotion, play: riding && rideable)
         let playing = inSight && scenePhase == .active && !covered
         VStack(alignment: .leading, spacing: 0) {
             ZStack {
-                // the ground the picture comes over, and the one its own card has between two rides: the fish on
-                // the side's dark, so nothing changes when the web view's card lies over it
+                // the ground the picture comes over; the fish swims in on it with the web view's own card
                 Color(hex: world == .ski ? 0x26365C : 0x18343F)
-                FishShape().fill(Color(hex: 0xFF8E37))
-                    .overlay { FishShape.eye.fill(Color(hex: world == .ski ? 0x26365C : 0x18343F)) }
-                    .frame(width: 88, height: 88)
-                    .offset(y: -15)             // (where the card's fish swims, over its ripple and its words)
-                    .accessibilityHidden(true)
                 StagePicture(runner: runner)
             }
             .aspectRatio(8 / 7, contentMode: .fit)
@@ -51,28 +60,48 @@ struct GearStageCard: View {
                 return page.intersects(box.frame(in: .local).insetBy(dx: 0, dy: 8))
             } action: { inSight = $0 }
             .overlay(alignment: .top) {
-                // this day or at its best, over the top of the picture. The advice to take nothing has one day only.
-                if show.hasBest {
-                    Picker(tr("Day shown"), selection: Binding(get: { show.day }, set: setDay)) {
-                        Text(tr("This day")).tag(true)
-                        Text(tr("At its best")).tag(false)
+                // over the top of the picture: this day or at its best, and beside it the way to ride it. The advice to
+                // take nothing has one day only. Where the two do not fit beside each other it has a shorter name.
+                if !riding, !learning {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 8) {
+                            if show.hasBest { days(show) }
+                            if rideable { ride(rideName) }
+                        }
+                        HStack(spacing: 8) {
+                            if show.hasBest { days(show) }
+                            if rideable { ride(tr("Ride it")) }
+                        }
+                        VStack(spacing: 8) {
+                            if show.hasBest { days(show) }
+                            if rideable { ride(rideName) }
+                        }
                     }
-                    .pickerStyle(.segmented)
-                    .fixedSize()
-                    .padding(3)
-                    .background(.regularMaterial, in: .capsule)
                     .padding(.top, 10)
                     .padding(.horizontal, 10)
                     .transition(.opacity)
                 }
             }
-            VStack(alignment: .leading, spacing: 12) {
-                StageFlow(spacing: 7) {
-                    ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
-                        chip(row, pick: index == 0)
+            .overlay {
+                if riding {
+                    RideOverlay(runner: runner, waves: world == .surf) { withAnimation(change) { riding = false } }
+                        .transition(.opacity)
+                } else if learning {
+                    RideLesson(title: rideName, waves: world == .surf) {
+                        withAnimation(change) {
+                            learning = false
+                            riding = true
+                        }
+                    } close: {
+                        withAnimation(change) { learning = false }
                     }
+                    .transition(.opacity)
                 }
-                .accessibilityElement(children: .contain)
+            }
+            .animation(change, value: riding)
+            .animation(change, value: rideable)
+            VStack(alignment: .leading, spacing: 12) {
+                chips.padding(.horizontal, -14)
                 ZStack(alignment: .topLeading) {
                     ForEach(Array(Set(stages.flatMap(StageShow.sentences))).sorted(), id: \.self) { longest in
                         Text(longest).hidden().accessibilityHidden(true)
@@ -90,8 +119,26 @@ struct GearStageCard: View {
                     bands(Array(repeating: nil, count: stages.map(\.gauges.count).max() ?? 0)).hidden().accessibilityHidden(true)
                     bands(show.bands)
                 }
+                if let book {
+                    Button(action: book.open) {
+                        HStack(spacing: 6) {
+                            Text(tr("How it is made, and why"))
+                            Image(systemName: "chevron.down").font(.footnote.weight(.bold)).accessibilityHidden(true)
+                        }
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(palette.tint)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .opacity(book.has ? 1 : 0)              // (the advice to take nothing has no page: its room stays)
+                    .disabled(!book.has)
+                    .accessibilityHidden(!book.has)
+                    .accessibilityIdentifier("stage-book")
+                }
             }
             .padding(14)
+            .padding(.bottom, book == nil ? 0 : -8)
         }
         .background(palette.surface)
         .clipShape(.rect(cornerRadius: 22, style: .continuous))
@@ -99,12 +146,95 @@ struct GearStageCard: View {
         .sensoryFeedback(.selection, trigger: current.name)
         .onChange(of: order, initial: true) { runner.show(order) }
         .onChange(of: playing, initial: true) { runner.playing = playing }
+        .onChange(of: riding && playing && rideable) { _, now in runner.riding = now }
+        .onChange(of: rideable) { _, can in
+            guard !can else { return }
+            riding = false
+            learning = false
+        }
+        .onChange(of: runner.shown) { _, shown in       // (for measuring a ride on a real phone, which nobody holds then)
+            if shown, rideable, Trace.on, UserDefaults.standard.bool(forKey: "ride") { riding = true }
+        }
         .task { await runner.begin(store) }
-        .onDisappear { runner.playing = false }
+        .onDisappear {
+            runner.riding = false
+            runner.playing = false
+        }
+    }
+
+    private func days(_ show: StageShow) -> some View {
+        Picker(tr("Day shown"), selection: Binding(get: { show.day }, set: setDay)) {
+            Text(tr("This day")).tag(true)
+            Text(tr("At its best")).tag(false)
+        }
+        .pickerStyle(.segmented)
+        .fixedSize()
+        .padding(3)
+        .background(.regularMaterial, in: .capsule)
+    }
+
+    private var rideName: String { world == .surf ? tr("Surf yourself") : boarding ? tr("Snowboard yourself") : tr("Ski yourself") }
+
+    private func ride(_ name: String) -> some View {
+        Button {
+            // a day without a wave to ride: the one the board was made for
+            if !runner.rides.now { setDay(false) }
+            withAnimation(change) { learning = true }
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "gamecontroller.fill").font(.footnote)
+                Text(name).font(.footnote.weight(.semibold)).lineLimit(1)
+            }
+            .fixedSize()
+            .foregroundStyle(.primary)
+            .padding(.horizontal, 12)
+            .frame(minHeight: 38)
+            .background(.regularMaterial, in: .capsule)
+            .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(rideName)
+        .accessibilityIdentifier("ride-start")
+        .transition(.opacity)
+    }
+
+    /// Every thing of the group in one row, best to worst, that is moved sideways: it runs from edge to edge of
+    /// the card and fades out on the side that has more. The one on the stage is brought to the middle.
+    private var chips: some View {
+        ScrollViewReader { row in
+            ScrollView(.horizontal) {
+                HStack(spacing: 8) {
+                    ForEach(Array(rows.enumerated()), id: \.element.id) { index, item in
+                        chip(item, pick: index == 0).id(item.name)
+                    }
+                }
+            }
+            .scrollIndicators(.hidden)
+            .contentMargins(.horizontal, 14, for: .scrollContent)
+            .onScrollGeometryChange(for: [Bool].self) { box in
+                [box.contentOffset.x + box.contentInsets.leading > 4,
+                 box.contentOffset.x + box.containerSize.width - box.contentInsets.trailing < box.contentSize.width - 4]
+            } action: { _, now in more = now }
+            .mask {
+                HStack(spacing: 0) {
+                    LinearGradient(colors: [.black.opacity(more[0] ? 0 : 1), .black], startPoint: .leading, endPoint: .trailing).frame(width: 30)
+                    Color.black
+                    LinearGradient(colors: [.black, .black.opacity(more[1] ? 0 : 1)], startPoint: .leading, endPoint: .trailing).frame(width: 30)
+                }
+                .animation(.easeOut(duration: 0.2), value: more)
+            }
+            .onChange(of: current.name) { _, name in
+                withAnimation(change) { row.scrollTo(name, anchor: .center) }
+            }
+            .onAppear { row.scrollTo(current.name, anchor: .center) }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("stage-chips")
     }
 
     /// One thing of the group: its drawing, its name, how well it fits the day, and a check on the day's
-    /// pick. The one on the stage stands on the accent's ground. It is as wide as its name, whichever is chosen.
+    /// pick. The one on the stage stands on the accent's ground. It is as wide as its name, whichever is chosen,
+    /// but never narrow: the bars are there to be held against each other.
     private func chip(_ row: GearRanking.Row, pick: Bool) -> some View {
         let on = row.name == current.name
         return Button {
@@ -113,19 +243,25 @@ struct GearStageCard: View {
         } label: {
             HStack(spacing: 7) {
                 GearArtView(art: row.art, small: true)
-                    .frame(width: 18, height: 28)
-                VStack(alignment: .leading, spacing: 4) {
+                    .frame(width: 22, height: 36)
+                VStack(alignment: .leading, spacing: 6) {
                     HStack(spacing: 4) {
                         Text(tr(word: row.name))
                             .font(.subheadline.weight(.semibold))
                             .lineLimit(1)
-                            .minimumScaleFactor(0.7)
+                            .fixedSize()
                         if pick {
                             Image(systemName: "checkmark")
                                 .font(.caption2.weight(.heavy))
                                 .foregroundStyle(palette.tint)
                         }
+                        if yours[row.name] != nil {
+                            Image(systemName: "person.fill")
+                                .font(.caption2)
+                                .foregroundStyle(palette.tint)
+                        }
                     }
+                    .frame(minWidth: 88, alignment: .leading)
                     FitBar(score: row.score ?? 0, lit: !row.off)
                 }
             }
@@ -138,7 +274,8 @@ struct GearStageCard: View {
             .contentShape(.rect(cornerRadius: 13, style: .continuous))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(pick ? "\(tr(word: row.name)), \(tr(word: row.grade)), \(tr("The pick of the day"))" : "\(tr(word: row.name)), \(tr(word: row.grade))")
+        .accessibilityLabel(([tr(word: row.name), tr(word: row.grade)] + (pick ? [tr("The pick of the day")] : [])
+                             + (yours[row.name].map { [tr("Yours: \($0.joined(separator: ", "))")] } ?? [])).joined(separator: ", "))
         .accessibilityAddTraits(on ? .isSelected : [])
         .accessibilityRemoveTraits(on ? [] : .isSelected)       // (said outright: the pick, chosen from the start, kept the trait)
         .accessibilityHint(tr("Shows it in the picture"))
@@ -155,38 +292,183 @@ struct GearStageCard: View {
     }
 }
 
-/// Chips side by side, as many as fit a row, then the next row. A chip wider than the row gets the row.
-private struct StageFlow: Layout {
-    var spacing: CGFloat = 8
+/// How it goes, before the first metre: what a tilt of the phone does, and on the waves how to get speed and what to do
+/// with it. It lies over the picture, which goes on under it.
+private struct RideLesson: View {
+    let title: String
+    let waves: Bool
+    let start: () -> Void
+    let close: () -> Void
+    @Environment(\.palette) private var palette
 
-    private func rows(_ subviews: Subviews, in width: CGFloat) -> (frames: [CGRect], size: CGSize) {
-        var frames: [CGRect] = [], x: CGFloat = 0, y: CGFloat = 0, tall: CGFloat = 0, wide: CGFloat = 0
-        for view in subviews {
-            var size = view.sizeThatFits(.unspecified)
-            if size.width > width { size = view.sizeThatFits(ProposedViewSize(width: width, height: nil)) }
-            if x > 0, x + size.width > width + 0.5 {
-                x = 0
-                y += tall + spacing
-                tall = 0
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack {
+                Text(title).font(.headline)
+                Spacer(minLength: 8)
+                Button(action: close) {
+                    Image(systemName: "xmark").font(.footnote.weight(.bold)).frame(width: 44, height: 44).contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(tr("Close"))
+                .padding(.trailing, -12)
             }
-            frames.append(CGRect(origin: CGPoint(x: x, y: y), size: size))
-            x += size.width + spacing
-            tall = max(tall, size.height)
-            wide = max(wide, x - spacing)
+            Spacer(minLength: 0)
+            VStack(alignment: .leading, spacing: 13) {
+                if waves {
+                    step(tr("Tilt right to go down the wave, left to go up it."), .tilt(0.9))
+                    step(tr("Swing left and right in a quick rhythm: you pump, and the bar fills."), .tilt(0.38))
+                    step(tr("Bar full? Go left over the lip and fly. Tilt right to land."), .sign("arrow.up.right"))
+                    step(tr("Stay ahead of the white water."), .sign("water.waves"))
+                } else {
+                    step(tr("Tilt left and right to turn."), .tilt(0.9))
+                    step(tr("Go round the stones and the trees."), .sign("tree.fill"))
+                    step(tr("Turn across the slope to slow down."), .sign("arrow.turn.up.left"))
+                }
+            }
+            Spacer(minLength: 0)
+            Button(action: start) {
+                Text(tr("Go"))
+                    .font(.headline)
+                    .foregroundStyle(palette.surface)
+                    .frame(maxWidth: .infinity, minHeight: 46)
+                    .background(palette.tint, in: .capsule)
+                    .contentShape(.capsule)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("ride-go")
         }
-        return (frames, CGSize(width: wide, height: y + tall))
+        .padding(.horizontal, 18)
+        .padding(.top, 4)
+        .padding(.bottom, 14)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(.regularMaterial)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("ride-lesson")
     }
 
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let width = proposal.width ?? .infinity
-        let size = rows(subviews, in: width).size
-        return CGSize(width: width.isFinite ? width : size.width, height: size.height)
+    private enum Mark { case tilt(Double), sign(String) }
+
+    private func step(_ text: String, _ mark: Mark) -> some View {
+        HStack(alignment: .center, spacing: 14) {
+            Group {
+                switch mark {
+                case .tilt(let seconds): TiltingPhone(seconds: seconds)
+                case .sign(let name): Image(systemName: name)
+                }
+            }
+            .font(.title3.weight(.semibold))
+            .foregroundStyle(palette.tint)
+            .frame(width: 30, height: 26)
+            .accessibilityHidden(true)
+            Text(text).font(.subheadline).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
+/// A phone that is tilted from one side to the other and back.
+private struct TiltingPhone: View {
+    let seconds: Double
+    @State private var right = false
+
+    var body: some View {
+        Image(systemName: "iphone.gen3")
+            .rotationEffect(.degrees(right ? 24 : -24))
+            .animation(.easeInOut(duration: seconds).repeatForever(autoreverses: true), value: right)
+            .onAppear { right = true }
+    }
+}
+
+/// What lies over the picture while the reader rides: how far they have come, how far they ever came, on the waves
+/// how much speed they have pumped up, and the way out. After a fall it begins again by itself.
+private struct RideOverlay: View {
+    let runner: StageRunner
+    let waves: Bool
+    let stop: () -> Void
+    @State private var flown: String?
+
+    var body: some View {
+        let ride = runner.ride
+        let word = ride.down ? ride.record ? tr("Your best so far!") : tr("And again, from the top") : flown
+        VStack {
+            ZStack {
+                if let word {
+                    Text(word)
+                        .font(.subheadline.weight(.semibold))
+                        .contentTransition(.opacity)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .background(.regularMaterial, in: .capsule)
+                        .transition(.opacity.combined(with: .offset(y: -8)))
+                }
+            }
+            .padding(.top, 10)
+            Spacer(minLength: 0)
+            HStack(alignment: .bottom, spacing: 10) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("\(ride.metres) m")
+                        .font(.figure(.title2))
+                        .contentTransition(.numericText(value: Double(ride.metres)))
+                        .accessibilityIdentifier("ride-metres")
+                    if ride.best > 0 {
+                        Text(tr("Best \(ride.best) m"))
+                            .font(.caption.weight(.semibold))
+                            .opacity(0.75)
+                            .transition(.opacity)
+                    }
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 6)
+                .frame(minWidth: 84, minHeight: 44, alignment: .leading)
+                .background(.regularMaterial, in: .rect(cornerRadius: 16, style: .continuous))
+                .animation(.easeInOut(duration: 0.3), value: ride.best)
+                .animation(.linear(duration: 0.12), value: ride.metres)
+                .accessibilityElement(children: .contain)
+                if waves { power(ride.power) } else { Spacer(minLength: 0) }
+                Button(action: stop) {
+                    Image(systemName: "xmark")
+                        .font(.body.weight(.bold))
+                        .frame(width: 44, height: 44)
+                        .background(.regularMaterial, in: .circle)
+                        .contentShape(.circle)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(tr("Stop riding"))
+                .accessibilityIdentifier("ride-stop")
+            }
+            .padding(12)
+        }
+        .foregroundStyle(.primary)
+        .animation(.easeInOut(duration: 0.3), value: word)
+        .sensoryFeedback(.impact(weight: .heavy), trigger: ride.falls)
+        .sensoryFeedback(.impact(weight: .medium), trigger: ride.airs)
+        .sensoryFeedback(.impact(weight: .light), trigger: ride.power >= 1)
+        .task(id: ride.airs) {
+            guard ride.airs > 0 else { return flown = nil }
+            flown = tr("Air! \(Num.one(ride.flew)) s")
+            try? await Task.sleep(for: .seconds(1.8))
+            if !Task.isCancelled { flown = nil }
+        }
     }
 
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        for (view, frame) in zip(subviews, rows(subviews, in: bounds.width).frames) {
-            view.place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY), proposal: ProposedViewSize(frame.size))
+    /// What has been pumped up: a bar that turns to the colour of the best once it is enough to fly.
+    private func power(_ full: Double) -> some View {
+        GeometryReader { box in
+            ZStack(alignment: .leading) {
+                Capsule().fill(.regularMaterial)
+                Capsule()
+                    .fill(full >= 1 ? Color(hex: 0xFF8E37) : Color.primary.opacity(0.75))
+                    .frame(width: max(12, (box.size.width - 6) * min(1, full)))
+                    .padding(3)
+                    .animation(.easeOut(duration: 0.18), value: full)
+            }
         }
+        .frame(height: 16)
+        .padding(.bottom, 14)
+        .accessibilityElement()
+        .accessibilityLabel(tr("Speed for an air"))
+        .accessibilityValue("\(Int(min(1, full) * 100)) %")
+        .accessibilityIdentifier("ride-power")
     }
 }
 
@@ -272,6 +554,68 @@ final class StageRunner {
     /// A picture is there to be seen.
     private(set) var shown = false
 
+    /// Whether what is on the stage can be ridden: on the numbers shown, and on those it was made for.
+    private(set) var rides = (now: false, made: false)
+    /// The reader's ride: how far down the slope or along the wave, and the furthest on this side, which stays on the phone.
+    struct Ride: Equatable {
+        var metres = 0, best = 0, falls = 0, airs = 0
+        var down = false, record = false
+        /// What has been pumped up, 0 to 1, and how many seconds the last air was.
+        var power = 0.0, flew = 0.0
+    }
+    private(set) var ride = Ride()
+    @ObservationIgnored private let motion = CMMotionManager()
+
+    /// The reader rides. The phone says how far it is tilted to the side, and stays awake, because nobody touches it.
+    @ObservationIgnored var riding = false {
+        didSet {
+            guard riding != oldValue else { return }
+            Trace.log(riding ? "stage ridden" : "stage rides by itself")
+            UIApplication.shared.isIdleTimerDisabled = riding
+            if riding {
+                ride = Ride(best: UserDefaults.standard.integer(forKey: bestKey))
+                guard motion.isDeviceMotionAvailable else { return }
+                motion.deviceMotionUpdateInterval = 1 / 50
+                motion.startDeviceMotionUpdates(to: .main) { [weak self] now, _ in
+                    guard let gravity = now?.gravity else { return }
+                    MainActor.assumeIsolated { self?.steer(gravity.x) }
+                }
+            } else {
+                motion.stopDeviceMotionUpdates()
+            }
+        }
+    }
+
+    private var paceKey: String { "stage.pace.\(want?.sport ?? "surf")" }
+    private var bestKey: String { "ride.best.\(want?.sport ?? "surf")" }
+
+    /// How much of the earth's pull goes to the phone's side is the sine of its tilt, however far it leans back.
+    private func steer(_ side: Double) {
+        guard loaded, let web else { return }
+        let degrees = asin(min(1, max(-1, side))) * 180 / .pi
+        web.evaluateJavaScript("STAGE.steer(\(String(format: "%.2f", degrees)))")
+    }
+
+    private func rode(_ metres: Double, down: Bool, _ message: [String: Any]) {
+        guard riding else { return }
+        var now = ride
+        if !(down && ride.down) { now.metres = Int(metres) }        // (whoever has fallen slides on; it is where they fell that counts)
+        now.power = ((message["power"] as? Double ?? 0) * 50).rounded() / 50
+        now.airs = message["airs"] as? Int ?? 0
+        now.flew = message["flew"] as? Double ?? 0
+        if down, !ride.down {
+            now.falls += 1
+            now.record = now.metres > now.best
+            if now.record {
+                now.best = now.metres
+                UserDefaults.standard.set(now.best, forKey: bestKey)
+            }
+            Trace.log("ride fell metres=\(now.metres)")
+        }
+        now.down = down
+        if now != ride { ride = now }
+    }
+
     /// Once a web view has said it cannot draw the stage, no later one is made to ask again.
     @ObservationIgnored private static var unable = false
 
@@ -306,14 +650,14 @@ final class StageRunner {
         began = true
         asked = CACurrentMediaTime()
         Trace.log("stage asked")
-        guard let files = await store.stageFiles() else {
+        guard let set = await store.stageFiles() else {
             Trace.log("stage files none")
             absent = true
             return
         }
         Trace.log("stage files ms=\(ms(asked))")
         let start = CACurrentMediaTime()
-        let keeper = Keeper(files: files) { [weak self] in self?.heard($0) } ended: { [weak self] in self?.reload() }
+        let keeper = Keeper(files: set.files) { await store.stageExtra($0, in: set.id) } heard: { [weak self] in self?.heard($0) } ended: { [weak self] in self?.reload() }
         let settings = WKWebViewConfiguration()
         settings.websiteDataStore = .nonPersistent()
         settings.setURLSchemeHandler(keeper, forURLScheme: StageFiles.scheme)
@@ -361,6 +705,7 @@ final class StageRunner {
 
     /// Lets go of the web view and everything it made.
     func end() {
+        riding = false
         guard let web else { return }
         Trace.log("stage ended")
         web.evaluateJavaScript("window.STAGE && STAGE.close()")
@@ -412,6 +757,8 @@ final class StageRunner {
             Trace.log("stage can=\(can) ms=\(ms(asked))")
             if can {
                 loaded = true
+                let known = UserDefaults.standard.double(forKey: paceKey), age = Date.now.timeIntervalSince1970 - UserDefaults.standard.double(forKey: paceKey + ".at")
+                if known > 0, age < 86_400 { web?.evaluateJavaScript("STAGE.pace(\(known))") }        // (a day later it tries at full sharpness again)
                 push()
             } else {
                 Self.unable = true
@@ -419,6 +766,13 @@ final class StageRunner {
                 end()
             }
         }
+        if let pace = message["pace"] as? Double {
+            Trace.log("stage pace \(pace)")
+            UserDefaults.standard.set(pace, forKey: paceKey)
+            UserDefaults.standard.set(Date.now.timeIntervalSince1970, forKey: paceKey + ".at")
+        }
+        if let now = message["rides"] as? Bool { rides = (now, message["made"] as? Bool ?? false) }
+        if let metres = message["ride"] as? Double { rode(metres, down: message["down"] as? Bool ?? false, message) }
         if let name = message["shown"] as? String {
             Trace.log("stage shown name=\(name) ms=\(ms(asked))")
             shown = true
@@ -433,31 +787,52 @@ final class StageRunner {
     /// Answers the web view: its files, where it may go, what its page says.
     @MainActor
     private final class Keeper: NSObject, WKURLSchemeHandler, WKNavigationDelegate {
-        let files: [String: URL]
+        private var files: [String: URL]
+        /// Fetches a rider file that is not among them.
+        private let extra: (String) async -> URL?
+        /// The requests that are still waiting for an answer.
+        private var open: Set<ObjectIdentifier> = []
         let heard: ([String: Any]) -> Void
         let ended: () -> Void
 
-        init(files: [String: URL], heard: @escaping ([String: Any]) -> Void, ended: @escaping () -> Void) {
+        init(files: [String: URL], extra: @escaping (String) async -> URL?, heard: @escaping ([String: Any]) -> Void, ended: @escaping () -> Void) {
             self.files = files
+            self.extra = extra
             self.heard = heard
             self.ended = ended
         }
 
         func webView(_ webView: WKWebView, start task: any WKURLSchemeTask) {
-            guard let url = task.request.url, let answer = StageFiles.answer(to: url, from: files),
-                  let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: [
-                      "Content-Type": answer.kind, "Content-Length": "\(answer.body.count)", "Cache-Control": "no-store",
-                  ]) else {
-                Trace.log("stage refused \(task.request.url?.absoluteString ?? "")")
-                task.didFailWithError(URLError(.fileDoesNotExist))
-                return
+            guard let url = task.request.url else { return refuse(task) }
+            if let answer = StageFiles.answer(to: url, from: files) { return give(answer, to: task, url) }
+            // a rider file this build does not know: the app fetches it, the web view only waits
+            guard let path = StageFiles.path(of: url), files[path] == nil, StageFiles.isRider(path) else { return refuse(task) }
+            let id = ObjectIdentifier(task)
+            open.insert(id)
+            Task {
+                let copy = await extra(path)
+                Trace.log("stage extra \(path) \(copy == nil ? "none" : "fetched")")
+                if let copy { files[path] = copy }
+                guard open.remove(id) != nil else { return }        // (WebKit no longer waits for it)
+                if let answer = StageFiles.answer(to: url, from: files) { give(answer, to: task, url) } else { refuse(task) }
             }
+        }
+
+        func webView(_ webView: WKWebView, stop task: any WKURLSchemeTask) { open.remove(ObjectIdentifier(task)) }
+
+        private func give(_ answer: (body: Data, kind: String), to task: any WKURLSchemeTask, _ url: URL) {
+            guard let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: [
+                "Content-Type": answer.kind, "Content-Length": "\(answer.body.count)", "Cache-Control": "no-store",
+            ]) else { return refuse(task) }
             task.didReceive(response)
             task.didReceive(answer.body)
             task.didFinish()
         }
 
-        func webView(_ webView: WKWebView, stop task: any WKURLSchemeTask) {}
+        private func refuse(_ task: any WKURLSchemeTask) {
+            Trace.log("stage refused \(task.request.url?.absoluteString ?? "")")
+            task.didFailWithError(URLError(.fileDoesNotExist))
+        }
 
         /// Only the stage's own page is shown: nothing in it leads anywhere.
         func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {

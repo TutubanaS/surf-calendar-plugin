@@ -10,8 +10,10 @@ enum Trace {
     #if DEBUG || TRACE
     private static let file: FileHandle? = {
         guard let path = UserDefaults.standard.string(forKey: "trace"), !path.isEmpty else { return nil }
-        FileManager.default.createFile(atPath: path, contents: nil)
-        return FileHandle(forWritingAtPath: path)
+        // (a bare name lands in the app's own tmp folder: on a phone nothing else can be written, and it is fetched from there)
+        let file = path.contains("/") ? path : NSTemporaryDirectory() + path
+        FileManager.default.createFile(atPath: file, contents: nil)
+        return FileHandle(forWritingAtPath: file)
     }()
     private static let start = CACurrentMediaTime()
     private static let lock = NSLock()

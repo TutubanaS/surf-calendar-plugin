@@ -512,8 +512,8 @@ final class ForecastStore {
     /// a connection, and they take over when the repository's copy cannot rank (an older `gear-view.js`).
     private func loadDesign(fetch: Bool) async {
         var texts: [RepoFile: String] = [:]
-        await withTaskGroup(of: (RepoFile, String?).self) { group in       // the three files are asked for together
-            for file in [RepoFile.gear, .gearView, .jokes] {
+        await withTaskGroup(of: (RepoFile, String?).self) { group in       // the files are asked for together
+            for file in [RepoFile.gear, .gearView, .jokes, .boards] {
                 group.addTask { [service] in
                     let fetched = fetch ? (try? await service.text(file)) ?? nil : nil
                     if let fetched { return (file, fetched) }
@@ -522,12 +522,12 @@ final class ForecastStore {
             }
             for await (file, text) in group { texts[file] = text }
         }
-        let signature = [texts[.gear] ?? "", texts[.gearView] ?? "", texts[.jokes] ?? ""].map(\.hashValue)
+        let signature = [texts[.gear] ?? "", texts[.gearView] ?? "", texts[.jokes] ?? "", texts[.boards] ?? ""].map(\.hashValue)
         guard gear == nil || signature != designSignature else { return }       // nothing changed: keep the engine that is running
         designSignature = signature
         var engine = Trace.time("gear engine") {
             texts[.gear].flatMap { rules in
-                texts[.gearView].flatMap { view in GearEngine(gear: rules, view: view, jokes: texts[.jokes]) }
+                texts[.gearView].flatMap { view in GearEngine(gear: rules, view: view, jokes: texts[.jokes], boards: texts[.boards]) }
             }
         }
         if engine?.ranks != true, let own = Self.builtIn(), own.ranks || engine == nil { engine = own }
@@ -535,7 +535,13 @@ final class ForecastStore {
     }
 
     /// The files of the stage beside "What to take", each where its copy lies: asked for when that is opened.
-    func stageFiles() async -> [String: URL]? { await service.stage() }
+    func stageFiles() async -> StageShelf.Handout? {
+        await service.dropOldStage()
+        return await service.stage.files()
+    }
+
+    /// One more rider file for that set, which the page's scripts ask for and this build does not know.
+    func stageExtra(_ path: String, in set: String) async -> URL? { await service.stage.extra(path, in: set) }
 
     private static func builtIn() -> GearEngine? {
         func text(_ name: String) -> String? {

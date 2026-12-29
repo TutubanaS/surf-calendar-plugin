@@ -422,6 +422,17 @@ final class Place: Identifiable, Sendable {
         windows.first { w in day.light.contains { w.contains(hours[$0].time) } }
     }
 
+    /// The window to go for among these hours (on today the ones still ahead): the best one, the earlier of two
+    /// alike, and of one that has begun what is left of it. `winOf()` of the page.
+    func window(among hrs: [Int]) -> ForecastWindow? {
+        let left = windows.compactMap { w -> ForecastWindow? in
+            let own = hrs.filter { w.contains(hours[$0].time) }
+            guard let first = own.first, let best = own.map({ hours[$0].score }).max() else { return nil }
+            return ForecastWindow(start: max(w.start, hours[first].time), end: w.end, best: best, cond: w.cond, conf: w.conf)
+        }
+        return left.firstMax { $0.best }
+    }
+
     func day(_ id: Int) -> ForecastDay? {
         days.first { $0.id == id }
     }

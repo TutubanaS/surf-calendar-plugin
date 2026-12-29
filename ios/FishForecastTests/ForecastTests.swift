@@ -34,7 +34,7 @@ private enum Fixtures {
 /// word for word.
 ///
 /// When the rules or the wording change in `surfwindows.py` and the page, change the Swift port with them and
-/// capture again: serve `docs/`, and for the fixture places read off the page the list line and score for each
+/// capture again: `node ios/Tools/page_fixtures.mjs` for the day card, and for the rest serve `docs/`, and for the fixture places read off the page the list line and score for each
 /// "When", the map notes, and for every day the card's headline and its lines (each as "verdict|words|number"),
 /// the "What to take" tiles and the camera frame; save them with `Date.now()`, those places cut from the data
 /// files, and `docs/design/*.js` of that moment. The card's lines were captured again later with the page run at
@@ -88,9 +88,19 @@ private struct PageLines: Decodable {
         let lines: [String]
     }
 
+    /// The same places at a later moment: while a window runs, and after it.
+    struct Moment: Decodable {
+        let now: Double
+        let surf: [String: [Day]]
+        let ski: [String: [Day]]
+
+        func side(_ world: World) -> [String: [Day]] { world == .ski ? ski : surf }
+    }
+
     let now: Double
     let surf: [String: [Day]]
     let ski: [String: [Day]]
+    let later: [Moment]
 
     func side(_ world: World) -> [String: [Day]] { world == .ski ? ski : surf }
 }
@@ -182,6 +192,30 @@ struct PageParity {
             #expect(seen.contains("viana-cabedelo buoy") && !seen.contains("scheveningen buoy"))
             #expect(seen.isSuperset(of: ["scheveningen early", "barceloneta early"]) && !seen.contains("pantin early"))
         }
+    }
+
+    /// The same days at later moments: the card is about the hours still ahead, of a window that has begun it tells
+    /// what is left, and good hours that are over get a line of their own.
+    @Test(arguments: World.allCases)
+    func dayLinesLaterThatDay(_ world: World) throws {
+        let page = try JSONDecoder().decode(PageLines.self, from: Fixtures.file("lines.json")), engine = try Fixtures.engine()
+        let data = try Payload.decode(world, script: Fixtures.file(world == .ski ? "lines-ski.js" : "lines-data.js"))
+        #expect(page.later.count >= 3)
+        var over = 0
+        for moment in page.later {
+            let now = Date(timeIntervalSince1970: moment.now)
+            for place in data.places {
+                let expected = try #require(moment.side(world)[place.id])
+                #expect(place.days.count == expected.count, "\(place.id)")
+                for (day, want) in zip(place.days, expected) {
+                    let say = DaySummary.make(place, day: day, now: now, minScore: data.minScore) { engine.suitName($0) }
+                    #expect(say.head == want.head, "\(place.id) \(want.day) at \(now)")
+                    #expect(say.written == want.lines, "\(place.id) \(want.day) at \(now)")
+                    over += say.lines.filter { $0.verdict == .plain && $0.text.hasPrefix("Good hours were") }.count
+                }
+            }
+        }
+        #expect(over > 0)
     }
 
     /// The notes beside the map, for the hour a place opens on.

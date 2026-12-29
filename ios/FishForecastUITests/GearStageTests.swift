@@ -2,8 +2,8 @@ import XCTest
 
 /// The stage in "What to take": the thing on a wave or a slope, on this day or at its best. The test opens it
 /// at a spot and at a resort, waits for the picture, switches the day with the switch that lies over the
-/// picture's top, puts other things on it from the chips under the picture and from the ranking, and holds
-/// that every chip is within reach at once and that the card and everything around it stay where they are
+/// picture's top, puts other things on it from the chips under the picture, and holds
+/// that the chips stand in one row, that the last is reached by moving it sideways, and that the card and everything around it stay where they are
 /// and as large as they were.
 /// With `TEST_RUNNER_FF_SHOTS=/tmp/x` it leaves a picture of every step.
 final class GearStageTests: XCTestCase {
@@ -31,7 +31,8 @@ final class GearStageTests: XCTestCase {
         if withSwitch { all["switch"] = app.segmentedControls.element(boundBy: 1).frame }
         all["picture"] = app.otherElements["stage-picture"].frame
         let chips = app.buttons.matching(identifier: "stage-chip")
-        for index in 0..<chips.count { all["chip \(index)"] = chips.element(boundBy: index).frame }
+        // (the row of chips moves sideways by itself to the one that is chosen: its place and height are held here)
+        all["chips"] = CGRect(x: all["picture"]!.minX, y: chips.firstMatch.frame.minY, width: 1, height: chips.firstMatch.frame.height)
         all["sentence"] = app.staticTexts["stage-sentence"].frame
         all["under"] = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Tell the app which'")).firstMatch.frame
         return all
@@ -82,15 +83,13 @@ final class GearStageTests: XCTestCase {
         let start = places(app, withSwitch: !ashore)
         let frame = start["picture"]!, screen = app.windows.firstMatch.frame
         XCTAssertGreaterThan(frame.height, 200)
-        // every chip under the picture, inside the card and within reach at once: nothing to scroll sideways
-        for index in 0..<chips.count {
-            let chip = start["chip \(index)"]!
-            XCTAssertTrue(chip.minX >= frame.minX - 0.5 && chip.maxX <= frame.maxX + 0.5 && chip.minY > frame.maxY && chip.width > 60,
-                          "chip \(index) is not in the card under the picture: \(chip)")
-            XCTAssertTrue(chips.element(boundBy: index).label.count > 3, "chip \(index) has no name")
-            for other in 0..<index { XCTAssertFalse(chip.intersects(start["chip \(other)"]!), "chips \(other) and \(index) lie on each other") }
+        // one row under the picture, best to worst from left to right, every name whole; more of them than fit are reached by moving it
+        let row = (0..<chips.count).map { chips.element(boundBy: $0) }
+        for (index, chip) in row.enumerated() {
+            XCTAssertTrue(abs(chip.frame.minY - row[0].frame.minY) < 0.6 && chip.frame.minY > frame.maxY && chip.frame.width > 100, "chip \(index) is not in the row: \(chip.frame)")
+            if index > 0 { XCTAssertGreaterThan(chip.frame.minX, row[index - 1].frame.maxX, "chip \(index) does not follow the one before it") }
         }
-        XCTAssertGreaterThan(start["sentence"]!.minY, start["chip \(chips.count - 1)"]!.maxY, "the sentence is not under the chips")
+        XCTAssertGreaterThan(start["sentence"]!.minY, start["chips"]!.maxY, "the sentence is not under the chips")
         XCTAssertGreaterThan(start["under"]!.minY, start["sentence"]!.maxY, "the ranking does not follow the stage")
         XCTAssertLessThan(frame.maxX, screen.width)
         shot(app, "\(world)-1-day")
@@ -137,7 +136,13 @@ final class GearStageTests: XCTestCase {
 
         // the last one
         let last = chips.element(boundBy: chips.count - 1)
-        XCTAssertTrue(last.isHittable, "the last chip is out of reach")
+        for _ in 0..<5 where last.frame.maxX > frame.maxX {        // moved sideways, the row alone moves
+            let from = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: frame.maxX - 60, dy: start["chips"]!.midY))
+            from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: -230, dy: 0)))
+            sleep(1)
+        }
+        same(places(app, withSwitch: false), before.filter { $0.key != "switch" }, "the row moved sideways")
+        XCTAssertTrue(last.isHittable && last.frame.maxX <= frame.maxX + 0.5, "the last chip is out of reach: \(last.frame)")
         last.tap()
         sleep(1)
         XCTAssertEqual(chosen(app), last.label)
@@ -151,33 +156,8 @@ final class GearStageTests: XCTestCase {
             for index in 0..<(world == "ski" ? 130 : 70) { shot(app, "\(world)-rw-\(1000 + index)") }
         }
 
-        // a row of the ranking far down the sheet: it goes on the stage, and the stage comes into view
-        let rows = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Number 3 of'"))
-        app.swipeUp()
-        app.swipeUp()
-        if picture.frame.maxY < 100 {         // (a short ranking leaves the stage in view)
-            XCTAssertEqual(picture.value as? String, "resting", "the picture goes on out of sight")
-        }
-        let third = rows.firstMatch
-        XCTAssertTrue(third.waitForExistence(timeout: 5), "the ranking's third row is not a button")
-        // (under the bar a row still counts as within reach: it is brought clear of the bar and of the sheet's foot)
-        for _ in 0..<4 where third.frame.minY < 150 || third.frame.maxY > screen.height - 40 {
-            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55))
-            from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: third.frame.minY < 150 ? 180 : -180)))
-            sleep(1)
-        }
-        let wanted = chips.element(boundBy: 2).label
-        third.tap()
-        sleep(2)
-        XCTAssertEqual(chosen(app), wanted)
-        XCTAssertTrue(picture.isHittable, "the stage did not come back into view")
-        wait(for: [expectation(for: shown, evaluatedWith: picture)], timeout: 60)
-        let end = places(app, withSwitch: false)
-        for (name, was) in before where name != "groups" && name != "switch" && name != "picture" {
-            XCTAssertEqual(end[name]!.minY - end["picture"]!.minY, was.minY - frame.minY, accuracy: 0.6, "\(name) moved inside the sheet")
-        }
-        XCTAssertEqual(end["picture"]!.height, frame.height, accuracy: 0.6)
-        shot(app, "\(world)-5-row")
+        // the things are chosen in one place: no second list of them under the stage
+        XCTAssertEqual(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] 'Number 3 of'")).count, 0, "the ranking stands there a second time")
 
         // another group has no stage, and the first has it again
         let groups = app.segmentedControls.firstMatch

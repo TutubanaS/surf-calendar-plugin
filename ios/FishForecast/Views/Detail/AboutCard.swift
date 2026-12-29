@@ -265,7 +265,8 @@ final class AboutWords {
     }
 
     private func show() {
-        guard let waiting, card >= view.lowerBound else { return }
+        // (a page that was brought to the card stands at its top to within a third of a point, on either side)
+        guard let waiting, card >= view.lowerBound - 4 else { return }
         self.waiting = nil
         // eased only where it is seen: under the screen it would cost the place that is sliding in its frames
         let calm = card > view.upperBound || UIAccessibility.isReduceMotionEnabled

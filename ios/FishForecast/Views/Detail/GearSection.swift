@@ -11,8 +11,8 @@ struct GearSection: View {
     var edit: (() -> Void)?
     /// The reader's own gear is over this.
     var covered = false
-    /// Brings the stage into view, after a row far down the ranking was put on it.
-    var toStage: (() -> Void)?
+    /// Brings a part of the book of the boards into view: its beginning ("book") or one of its numbered parts.
+    var toBook: ((String) -> Void)?
 
     @Environment(ForecastStore.self) private var store
     @Environment(\.palette) private var palette
@@ -23,6 +23,16 @@ struct GearSection: View {
     @State private var runner = StageRunner()
     @State private var onStage: String?
     @State private var onDay: Bool?
+    /// The book is made when the reader comes near it, and not with the sheet.
+    @State private var reached = false
+    /// Whether the book's room is near the screen's foot, and whether the reader has moved the page: it is made
+    /// once both are so. (What stands above it comes in pieces, so its room alone moves before anybody has.)
+    @State private var close = false
+    @State private var setOff = false
+    @State private var began: CGFloat?
+    /// The board whose page is shown. It follows the stage a moment later, so that a tap on a chip only has the stage to change.
+    @State private var opened: String?
+    @State private var doing = ""
 
     var body: some View {
         let tiles = engine.tiles(world, say.gear)
@@ -48,40 +58,41 @@ struct GearSection: View {
             }
             if let chosen {
                 if let ranking = engine.ranking(world, group: chosen.group, say.gear), !ranking.rows.isEmpty {
-                    if !ranking.facts.isEmpty {
+                    // the rows that can be shown on the stage, with what the scripts say of each on this day
+                    let stages = runner.absent ? [] : ranking.rows.compactMap { engine.stage(world, group: chosen.group, name: $0.name, say.gear) }
+                    let current = stages.first { $0.name == onStage } ?? stages.first
+                    let mine = Inventory.groups(world).contains(chosen.group) ? Inventory.fits(store.owned(world, group: chosen.group), in: ranking) : []
+                    // On a stage the numbers are its bands and the things its row of chips: said once, chosen in one place.
+                    if current == nil, !ranking.facts.isEmpty {
                         Text(tr(lines: ranking.facts))
                             .font(.footnote)
                             .foregroundStyle(palette.muted)
                     }
-                    // the rows that can be shown on the stage, with what the scripts say of each on this day
-                    let stages = runner.absent ? [] : ranking.rows.compactMap { engine.stage(world, group: chosen.group, name: $0.name, say.gear) }
-                    let current = stages.first { $0.name == onStage } ?? stages.first
                     if let current {
                         GearStageCard(world: world, rows: ranking.rows.filter { row in stages.contains { $0.name == row.name } }, stages: stages,
+                                      yours: Dictionary(grouping: mine.map(\.gear), by: \.kind).mapValues { $0.map(\.name) },
                                       current: current, day: onDay ?? StageShow.opensOnDay(current, pick: stages[0].name),
-                                      runner: runner, covered: covered, choose: { show($0) }, setDay: { onDay = $0 })
+                                      runner: runner, covered: covered, boarding: chosen.group == "Snowboard", choose: { show($0) }, setDay: { onDay = $0 },
+                                      book: door(stages, current))
                             .id("stage")
                             .transition(.opacity)
                     }
-                    let mine = Inventory.groups(world).contains(chosen.group) ? Inventory.fits(store.owned(world, group: chosen.group), in: ranking) : []
                     if Inventory.groups(world).contains(chosen.group) {
                         own(mine, group: chosen.group)
                     }
-                    ForEach(Array(ranking.rows.enumerated()), id: \.element.id) { place, row in
-                        let card = GearCard(place: place + 1, of: ranking.rows.count, grade: row.grade, name: row.name, text: row.text,
-                                            art: row.art, score: row.score, picked: row.on, out: row.off,
-                                            yours: mine.filter { $0.gear.kind == row.name }.map(\.gear.name),
-                                            staged: stages.contains { $0.name == row.name } ? row.name == current?.name : nil)
-                        if stages.contains(where: { $0.name == row.name }) {
-                            Button {
-                                show(row.name)
-                                toStage?()
-                            } label: { card }
-                                .buttonStyle(.plain)
-                                .accessibilityHint(tr("Shows it in the picture"))
-                        } else {
-                            card
+                    if current == nil {
+                        ForEach(Array(ranking.rows.enumerated()), id: \.element.id) { place, row in
+                            GearCard(place: place + 1, of: ranking.rows.count, grade: row.grade, name: row.name, text: row.text,
+                                     art: row.art, score: row.score, picked: row.on, out: row.off,
+                                     yours: mine.filter { $0.gear.kind == row.name }.map(\.gear.name))
                         }
+                    }
+                    if let current, engine.board(current.name) != nil {
+                        book(engine.board(opened ?? current.name) ?? engine.board(current.name)!)
+                            .task(id: current.name) {
+                                if opened != nil { try? await Task.sleep(for: .milliseconds(450)) }
+                                if !Task.isCancelled { opened = current.name }
+                            }
                     }
                 } else {
                     GearCard(place: 1, of: 1, grade: chosen.label, name: chosen.name, text: chosen.text, art: chosen.art,
@@ -90,6 +101,12 @@ struct GearSection: View {
             }
         }
         .padding(.horizontal, 16)
+        .onGeometryChange(for: CGFloat.self) { box in
+            (box.bounds(of: .scrollView)?.minY ?? 0).rounded()
+        } action: { at in
+            guard !reached else { return }
+            if let began { if at > began + 12 { setOff = true; if close { reached = true } } } else { began = at }
+        }
         .animation(reduceMotion ? .easeOut(duration: 0.15) : .easeInOut(duration: 0.28), value: runner.absent)
         .onChange(of: chosen?.group) {        // another group has its own pick on its stage
             onStage = nil
@@ -103,6 +120,40 @@ struct GearSection: View {
         guard name != onStage else { return }
         onStage = name
         onDay = nil
+    }
+
+    /// The way to the book, for a group with a board that has a page in it.
+    private func door(_ stages: [GearStage], _ current: GearStage) -> (has: Bool, open: () -> Void)? {
+        guard stages.contains(where: { engine.board($0.name) != nil }) else { return nil }
+        return (engine.board(current.name) != nil, openBook)
+    }
+
+    /// The page about the board on the stage, or the room for it until the reader comes near.
+    @ViewBuilder
+    private func book(_ page: BoardPage) -> some View {
+        if reached {
+            BoardBookView(page: page, engine: engine, facts: say.gear, doing: $doing) { toBook?($0) }
+                .id("book")
+        } else {
+            Color.clear
+                .frame(height: 1_600)
+                .id("book")
+                .onGeometryChange(for: Bool.self) { box in
+                    (box.bounds(of: .scrollView)?.maxY ?? -.infinity) > -240        // (under 0: its beginning is that far below the screen)
+                } action: { close in
+                    self.close = close
+                    if close, setOff { reached = true }
+                }
+        }
+    }
+
+    private func openBook() {
+        reached = true
+        // (made first: the way there leads to what it is, not to its empty room)
+        Task {
+            try? await Task.sleep(for: .milliseconds(30))
+            toBook?("book")
+        }
     }
 
     private func ask(_ group: String) -> String {
@@ -229,15 +280,16 @@ struct GearSheet: View {
 
     @Environment(\.palette) private var palette
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showsOwn = false
 
     var body: some View {
         NavigationStack {
             ScrollViewReader { proxy in
                 ScrollView {
-                    GearSection(world: place.world, say: say, engine: engine, edit: { showsOwn = true }, covered: showsOwn) {
-                        withAnimation(.easeInOut(duration: 0.35)) { proxy.scrollTo("stage", anchor: UnitPoint(x: 0.5, y: 0.015)) }
-                    }
+                    GearSection(world: place.world, say: say, engine: engine, edit: { showsOwn = true }, covered: showsOwn, toBook: { part in
+                        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.5)) { proxy.scrollTo(part, anchor: UnitPoint(x: 0.5, y: part == "book" ? 0 : 0.3)) }
+                    })
                     .padding(.top, 8)
                     .padding(.bottom, 32)
                 }
@@ -275,8 +327,6 @@ private struct GearCard: View {
     let out: Bool
     /// The reader's own things of this kind, by their names.
     var yours: [String] = []
-    /// Whether it is the one on the stage; nothing for a row that has no stage.
-    var staged: Bool?
     @Environment(\.palette) private var palette
 
     var body: some View {
@@ -290,13 +340,6 @@ private struct GearCard: View {
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(picked ? palette.tint : palette.muted)
                     Spacer(minLength: 4)
-                    if let staged {
-                        Image(systemName: staged ? "eye.fill" : "eye")
-                            .font(.caption)
-                            .foregroundStyle(staged ? palette.tint : palette.muted)
-                            .contentTransition(.symbolEffect(.replace))
-                            .accessibilityHidden(true)
-                    }
                     if of > 1 {
                         Text(verbatim: "\(place)/\(of)")
                             .font(.figure(.caption, weight: .medium))

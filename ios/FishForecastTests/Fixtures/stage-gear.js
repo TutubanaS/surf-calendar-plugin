@@ -115,7 +115,8 @@ window.GEAR = {
             onshore: [null, 'Wind from the sea has crumbled the faces: a shortboard needs a wall to work with.'], cross: [null, 'Wind along the beach is tearing the faces up.'], offshore: [null, 'The wind from the land is strong enough to blow you back off the wave.']}},
         {name: 'Fish', text: 'Short, wide and flat, with two fins: fast through soft sections, at its best in small clean waves.',
           day: [
-            [{onshore: [null, 8], cross: [null, 12]}, 'Small, clean waves: just enough push for its speed.'],
+            [{onshore: [null, 8], cross: [null, 12], size: [null, 0.9]}, 'Small, clean waves: just enough push for its speed.'],
+            [{onshore: [null, 8], cross: [null, 12]}, 'Clean waves with some push: it runs down the line.'],
             [{}, 'Soft waves with some bumps: its width carries you over them.']], art: {board: [0.56, 0.6, 'swallow']},
           shine: {size: 1, period: 10, offshore: 3},
           shines: 'Shines in small, clean waves with a little push: flat and wide, it flies down the line where a shortboard sinks.',

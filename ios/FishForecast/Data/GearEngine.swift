@@ -147,6 +147,8 @@ final class GearEngine {
     let ranks: Bool
     /// Whether they know the stage beside a ranking (`GEARVIEW.staged` and `stage`, from December 2026).
     let stages: Bool
+    /// The book of the boards (`docs/design/boards.js`), read when a page of it is first asked for.
+    private var unread: String?
     let later: [CameraJoke]
     let earlier: [CameraJoke]
 
@@ -182,12 +184,29 @@ final class GearEngine {
         var items = group ? group.items.filter(function (i) { return i.fit; }) : [];
         return JSON.stringify(items.map(function (i) { return {name: i.name, text: i.text || '', art: i.art || {}}; }));
       },
+      sizeWord: function (v) { return GEARVIEW.words('size', v); },
+      boards: function () { return JSON.stringify(typeof BOARDBOOK === 'object' && BOARDBOOK.BOOK && BOARDBOOK.WEIGHT && BOARDBOOK.LIKE && BOARDBOOK.ASK ? Object.keys(BOARDBOOK.BOOK) : []); },
+      board: function (name) {
+        var B = BOARDBOOK, b = B.BOOK[name], a = B.ASK[name], r = B.BOOK[a.with], S = B.SOURCES || {};
+        var size = function (b) { return {l: b.l, w: b.w, t: b.t, tail: b.tail, nose: b.nose, rock: b.rock, fins: b.fins}; };
+        var pair = function (p) { return {title: p[0], text: p[1]}; };
+        return JSON.stringify({name: name, size: size(b), sum: b.sum, use: b.use, parts: b.parts.map(function (p) { return {at: p[0], title: p[1], why: p[2]}; }),
+          past: b.past.map(pair), from: (b.from || []).filter(function (k) { return S[k]; }).map(function (k) { return pair(S[k]); }),
+          doings: B.WEIGHT[name].map(function (w) { return {name: w[0], how: w[1], press: w[2]}; }), like: B.LIKE[name],
+          rival: {name: a.with, size: size(r), like: B.LIKE[a.with]}, says: a.says, more: a.more.map(pair)});
+      },
+      verdict: function (one, two, v) { return String(BOARDBOOK.verdict(one, two, v)); },
+      reasons: function (name) {
+        var g = GEARVIEW.groups('surf').find(function (g) { return g.label === 'Board'; }), i = g && g.items.find(function (i) { return i.name === name; }), out = [];
+        Object.keys((i && i.why) || {}).forEach(function (k) { [].concat(i.why[k]).forEach(function (s) { if (typeof s === 'string') out.push(s); }); });
+        return JSON.stringify(out);
+      },
       jokes: function () { return JSON.stringify(window.CAM_JOKES || null); }
     };
     """
 
     /// Nil when the scripts do not load: the app then goes without the ranking, as the page does.
-    init?(gear: String, view: String, jokes: String?) {
+    init?(gear: String, view: String, jokes: String?, boards: String? = nil) {
         guard let context = JSContext() else { return nil }
         context.exceptionHandler = { _, _ in }              // a script that throws leaves its part out; nothing to recover
         context.evaluateScript("var window = this;")
@@ -199,6 +218,7 @@ final class GearEngine {
               bridge.invokeMethod("ready", withArguments: [])?.toBool() == true else { return nil }
         self.context = context
         self.bridge = bridge
+        unread = boards
         ranks = bridge.invokeMethod("ranks", withArguments: [])?.toBool() == true
         stages = ranks && bridge.invokeMethod("stages", withArguments: [])?.toBool() == true
 
@@ -328,5 +348,50 @@ final class GearEngine {
         if staging.count > 500 { staging.removeAll(keepingCapacity: true) }
         staging[key] = answer
         return answer
+    }
+
+    // MARK: the book of the boards
+
+    /// The boards that have a page, by their names in `gear.js`. None without the file, or with one of another make.
+    private(set) lazy var boards: [String] = {
+        guard let script = unread else { return [] }
+        unread = nil
+        return Trace.time("board book") {
+            context.evaluateScript(script)
+            return decode([String].self, bridge.invokeMethod("boards", withArguments: [])) ?? []
+        }
+    }()
+    private var pages: [String: BoardPage?] = [:]
+    private var reasons: [String: [String]] = [:]
+
+    /// A board's page, when it has one that can be shown whole.
+    func board(_ name: String) -> BoardPage? {
+        guard boards.contains(name) else { return nil }
+        if let known = pages[name] { return known }
+        let page = decode(BoardPage.self, bridge.invokeMethod("board", withArguments: [name])).flatMap { $0.whole ? $0 : nil }
+        pages[name] = page
+        return page
+    }
+
+    /// Which of the two boards to take on a day, by the same sum as the ranking.
+    func verdict(_ one: String, _ two: String, _ day: BoardDay) -> BoardVerdict? {
+        guard !boards.isEmpty, let answer = bridge.invokeMethod("verdict", withArguments: [one, two, day.values]), answer.isString else { return nil }
+        return answer.toString().flatMap { BoardVerdict(html: $0) }
+    }
+
+    /// Everything `gear.js` can hold against a board: the verdict keeps room for the longest.
+    func reasons(against name: String) -> [String] {
+        if let known = reasons[name] { return known }
+        let answer = decode([String].self, bridge.invokeMethod("reasons", withArguments: [name])) ?? []
+        reasons[name] = answer
+        return answer
+    }
+
+    /// "1.2 m, chest high"
+    func sizeWords(_ metres: Double) -> String {
+        let word = bridge.invokeMethod("sizeWord", withArguments: [metres]), number = String(format: "%.1f", metres)
+        guard let word, word.isString, let text = word.toString() else { return "\(number) m" }
+        let said = tr(word: text)
+        return tr("\(number) m, \(said)")
     }
 }

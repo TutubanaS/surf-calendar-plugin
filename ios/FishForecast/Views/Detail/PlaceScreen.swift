@@ -337,7 +337,9 @@ private struct PlaceDetail: View {
             if track.middle != index { track.go(to: index, animated: !reduceMotion) }
         }
         .onDisappear { track.stop() }
-        .task { if about?.hasFacts == true { words.came(await store.facts(place)) } }
+        .task(id: about?.hasFacts == true) {        // (on a first start the index comes after the place has opened)
+            if about?.hasFacts == true { words.came(await store.facts(place)) }
+        }
         .task {
             guard scene != nil else { return }
             if let read = await store.scene(place) {
