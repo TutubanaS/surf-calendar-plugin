@@ -9,21 +9,21 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:d1294e6fc8686303@surf-windows
-DTSTAMP:20261229T030000Z
+DTSTAMP:20261229T060000Z
 DTSTART:20261231T080000Z
 DTEND:20261231T150000Z
-SUMMARY:🤏 Grindelwald 5.5/10 · 5 cm new snow · snowing · -3°C
-DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
+SUMMARY:👍 Grindelwald 6.5/10 · 11 cm new snow · snowing · -4°C
+DESCRIPTION:Best 6.5/10 at 14:00. Forecast confidence: medium.\n\nHour (loc
  al)  score  new snow  sky           temp   wind\nThu 09:00     5.5      5 
- cm   snowing         -3°C    7 km/h (g18)\nThu 10:00     5.5      7 cm   
- snowing         -4°C    9 km/h (g22)\nThu 11:00     5.5      8 cm   snowi
- ng         -4°C    5 km/h (g23)\nThu 12:00     5.5      8 cm   snowing   
-       -3°C   10 km/h (g30)\nThu 13:00     5.5      8 cm   cloudy         
-  -3°C    9 km/h (g30)\nThu 14:00     5.5      9 cm   snowing         -4°
- C   11 km/h (g45)\nThu 15:00     5.5     10 cm   snowing         -5°C   1
- 2 km/h (g44)\n\nWeather at 2010 m. Snow depth and new snow are the weather
+ cm   snowing         -3°C    6 km/h (g17)\nThu 10:00     5.5      7 cm   
+ snowing         -3°C    8 km/h (g25)\nThu 11:00     5.5      7 cm   cloud
+ y          -2°C   12 km/h (g32)\nThu 12:00     5.5      7 cm   cloudy    
+       -3°C    7 km/h (g33)\nThu 13:00     5.8     10 cm   snowing        
+  -4°C   19 km/h (g46)\nThu 14:00     6.5     11 cm   snowing         -4°
+ C   12 km/h (g53)\nThu 15:00     6.5     12 cm   snowing         -5°C   1
+ 1 km/h (g52)\n\nWeather at 2010 m. Snow depth and new snow are the weather
   model's numbers\, not the resort's own snow report.\nNotes: Under the Eig
- er\, mostly cruising runs.\nGenerated 2026-12-29 03:00 UTC from Open-Meteo
+ er\, mostly cruising runs.\nGenerated 2026-12-29 06:00 UTC from Open-Meteo
  .\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot
  =grindelwald
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=grindelwald
@@ -31,90 +31,8 @@ LOCATION:Grindelwald
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Grindelwald 5.5/10 · 5 cm new snow · snowing · -3°C
+DESCRIPTION:👍 Grindelwald 6.5/10 · 11 cm new snow · snowing · -4°C
 TRIGGER;VALUE=DATE-TIME:20261231T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c89cbd833aae7e89@surf-windows
-DTSTAMP:20261229T030000Z
-DTSTART:20270102T080000Z
-DTEND:20270102T150000Z
-SUMMARY:👍 Grindelwald 7/10 · 16 cm new snow · snowing · -5°C
-DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nSat 09:00       7     16 cm   
- snowing         -5°C   12 km/h (g37)\nSat 10:00       7     16 cm   snowi
- ng         -4°C   11 km/h (g37)\nSat 11:00       7     16 cm   snowing   
-       -4°C   10 km/h (g27)\nSat 12:00       7     16 cm   snowing        
-  -3°C    8 km/h (g27)\nSat 13:00     6.5     16 cm   snowing         -2°
- C    7 km/h (g27)\nSat 14:00     6.5     16 cm   snowing         -2°C    
- 7 km/h (g23)\nSat 15:00     6.5     16 cm   snowing         -2°C    7 km/
- h (g23)\n\nWeather at 2010 m. Snow depth and new snow are the weather mode
- l's numbers\, not the resort's own snow report.\nNotes: Under the Eiger\, 
- mostly cruising runs.\nGenerated 2026-12-29 03:00 UTC from Open-Meteo.\n\n
- Full forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=grin
- delwald
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=grindelwald
-LOCATION:Grindelwald
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Grindelwald 7/10 · 16 cm new snow · snowing · -5°C
-TRIGGER;VALUE=DATE-TIME:20270102T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:905751e3d3105474@surf-windows
-DTSTAMP:20261229T030000Z
-DTSTART:20270103T080000Z
-DTEND:20270103T150000Z
-SUMMARY:🔥 Grindelwald 8/10 · 21 cm new snow · snowing · -2°C
-DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nSun 09:00       8     21 cm   
- snowing         -2°C   12 km/h (g59)\nSun 10:00       8     22 cm   snowi
- ng         -3°C   12 km/h (g59)\nSun 11:00       8     24 cm   snowing   
-       -3°C   12 km/h (g44)\nSun 12:00       8     26 cm   snowing        
-  -4°C   12 km/h (g44)\nSun 13:00       8     28 cm   snowing         -4°
- C   13 km/h (g44)\nSun 14:00     7.2     30 cm   snowing         -5°C   1
- 6 km/h (g66)\nSun 15:00     7.2     32 cm   snowing         -6°C   20 km/
- h (g66)\n\nWeather at 2010 m. Snow depth and new snow are the weather mode
- l's numbers\, not the resort's own snow report.\nNotes: Under the Eiger\, 
- mostly cruising runs.\nGenerated 2026-12-29 03:00 UTC from Open-Meteo.\n\n
- Full forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=grin
- delwald
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=grindelwald
-LOCATION:Grindelwald
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Grindelwald 8/10 · 21 cm new snow · snowing · -2°C
-TRIGGER;VALUE=DATE-TIME:20270103T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:8e48b0c3ca0a8393@surf-windows
-DTSTAMP:20261229T030000Z
-DTSTART:20270104T100000Z
-DTEND:20270104T150000Z
-SUMMARY:🔥 Grindelwald 8/10 · 29 cm new snow · cloudy · -12°C
-DESCRIPTION:Best 8/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nMon 11:00       8     29 cm   
- cloudy         -12°C   11 km/h (g39)\nMon 12:00       8     27 cm   cloud
- y         -12°C    9 km/h (g39)\nMon 13:00       8     25 cm   cloudy    
-      -12°C    8 km/h (g39)\nMon 14:00       8     23 cm   cloudy         
- -11°C    7 km/h (g49)\nMon 15:00       8     20 cm   cloudy         -11°
- C    7 km/h (g49)\n\nWeather at 2010 m. Snow depth and new snow are the we
- ather model's numbers\, not the resort's own snow report.\nNotes: Under th
- e Eiger\, mostly cruising runs.\nGenerated 2026-12-29 03:00 UTC from Open-
- Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/
- #spot=grindelwald
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=grindelwald
-LOCATION:Grindelwald
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Grindelwald 8/10 · 29 cm new snow · cloudy · -12°C
-TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
