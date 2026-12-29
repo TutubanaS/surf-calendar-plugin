@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rider lab</title>
+<!-- A test screen for the surfer of "What to take" (docs/design/ride.js). Not part of the site.
+     Serve the repository's root and open /tools/rider-lab.html. The sliders move RIDE.tune while the surfer rides; "Copy settings" gives the line for TUNE in ride.js. -->
+<style>
+  :root { --ink: #0F252D; --panel: #17333D; --line: #2C4D58; --pale: #E7F0EE; --quiet: #9DB6BB; --go: #FF7A2B; color-scheme: dark }
+  * { box-sizing: border-box } body { margin: 0; height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) 21rem; background: var(--ink); color: var(--pale); font: 15px/1.35 system-ui, sans-serif }
+  main { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; min-width: 0; min-height: 0 }
+  #view { position: relative; min-height: 0; overflow: hidden; touch-action: none; cursor: grab } #view canvas { touch-action: none !important }
+  #bar { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; padding: .75rem 1rem; border-top: 1px solid var(--line) }
+  #time { display: flex; gap: 1rem; align-items: center; padding: 0 1rem .75rem } #time input { flex: 1; min-width: 0; height: 38px; accent-color: var(--go) } #now { min-width: 4.2em; text-align: right }
+  .set { display: flex; gap: 2px; border-radius: 9px; overflow: hidden }
+  button, select { font: inherit; color: var(--pale); background: var(--panel); border: 0; padding: .5rem .8rem; min-height: 38px; cursor: pointer; border-radius: 0 } .set button:only-child, select, aside button { border-radius: 9px }
+  button:hover { background: #21454f } button[aria-pressed=true] { background: var(--pale); color: var(--ink) } :focus-visible { outline: 2px solid var(--go); outline-offset: 2px }
+  aside { overflow: auto; border-left: 1px solid var(--line); padding: 1rem } h1 { font-size: 1.15rem; margin: 0 0 .75rem } h2 { font-size: .95rem; margin: 1.3rem 0 .3rem }
+  label { display: grid; grid-template-columns: 1fr auto; margin: .65rem 0 0 } label input { grid-column: 1 / -1; width: 100%; accent-color: var(--go); margin: .3rem 0 0 } output { font-variant-numeric: tabular-nums; color: var(--quiet) }
+  p { color: var(--quiet); margin: .3rem 0 } #turn { width: 100%; height: 130px; display: block; background: var(--panel); border-radius: 9px } .key { display: flex; gap: .9rem; margin-top: .4rem } .key i { display: inline-block; width: .8rem; height: 3px; margin-right: .35rem; vertical-align: middle }
+  #tools { display: flex; gap: .5rem; margin-top: 1.2rem } #said { min-height: 1.4em }
+  @media (max-width: 760px) { body { display: block; height: auto } main { height: 88dvh; grid-template-columns: minmax(0, 1fr) } .set { flex-wrap: wrap } #time { gap: .6rem } aside { border: 0 } }
+</style>
+<main>
+  <div id="view"></div>
+  <div id="bar">
+    <select id="board" aria-label="Board"></select>
+    <select id="day" aria-label="Day"><option value="clean">Clean day</option><option value="wind">Windy day</option><option value="big">Big day</option></select>
+    <div class="set" id="speed" role="group" aria-label="Speed"><button data-v=".15">Very slow</button><button data-v=".4">Slow</button><button data-v="1" aria-pressed="true">Normal</button></div>
+    <div class="set" id="cue" role="group" aria-label="Go to"><button data-v=".5">Pop-up</button><button data-v="3.2">Turns</button><button data-v="fall">Fall</button><button data-v="home">Stay ashore</button></div>
+    <div class="set" id="from" role="group" aria-label="Look from"><button data-v="site" aria-pressed="true">As on the site</button><button data-v="0">Front</button><button data-v="1.57">Nose</button><button data-v="3.14">Back</button><button data-v="top">Above</button></div>
+    <div class="set"><button id="water" aria-pressed="true">Water</button><button id="other">Another ride</button></div>
+  </div>
+  <div id="time"><div class="set"><button id="back" aria-label="One step back">&#9664;</button><button id="play">Pause</button><button id="fore" aria-label="One step on">&#9654;</button></div><input id="at" type="range" min="0" max="20" step=".0166667" value="0" aria-label="Moment of the ride"><output id="now">0.0 s</output></div>
+</main>
+<aside>
+  <h1>Rider lab</h1>
+  <p>Drag to look from another side, scroll to come nearer. Pull the bar under the picture to go back in time. Keys: space stops, left and right go a step.</p>
+  <h2>Who turns first</h2>
+  <canvas id="turn"></canvas>
+  <p class="key"><span><i style="background:#FF7A2B"></i>Shoulders</span><span><i style="background:#F2C14B"></i>Hips</span><span><i style="background:#7DE8CB"></i>Board</span></p>
+  <div id="sliders"></div>
+  <div id="tools"><button id="copy">Copy settings</button><button id="reset">Start again</button></div>
+  <p id="said" role="status"></p>
+</aside>
+<script>
+// the same ride again and again: ride.js takes its chance from here, and going back in time is riding the same way once more
+let seed = 7, dice = seed; Math.random = () => { dice = dice + 0x6D2B79F5 | 0; let t = Math.imul(dice ^ dice >>> 15, 1 | dice); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+</script>
+<div id="made" style="position:fixed;right:10px;bottom:8px;font:12px system-ui;opacity:.75;pointer-events:none;z-index:9"></div>
+<script>
+// always the files as they are now: python's little server says nothing about keeping them, and a browser then goes on showing old ones
+for (const f of ['figure', 'ride']) document.write('<script src="../docs/design/' + f + '.js?v=' + Date.now() + '"><\/script>');
+fetch('../docs/design/ride.js?at=' + Date.now(), {method: 'HEAD', cache: 'no-store'}).then(r => { document.getElementById('made').textContent = 'ride.js of ' + new Date(r.headers.get('last-modified')).toLocaleTimeString(); });
+</script>
+<script>
+const $ = s => document.querySelector(s), view = $('#view'), H = RIDE.hand, T = RIDE.tune, first = {...T}, KEY = 'rider-lab';
+const BOARDS = ['Shortboard', 'Fish', 'Groveller', 'Mid-length', 'Longboard', 'Step-up', 'Gun'];
+const DAYS = {clean: {size: 1.5, period: 11, onshore: 0, cross: 0, offshore: 8}, wind: {size: 1.5, period: 6, onshore: 12, cross: 14, offshore: 0}, big: {size: 2.6, period: 14, onshore: 0, cross: 0, offshore: 10}};
+const GROUPS = [['Shoulders and arms', [['twist', 'Shoulders turn', 0, 1.1, .02], ['arms', 'Arms change in a turn', 0, 1, .05], ['loose', 'Arms loose', 0, 1, .05], ['lift', 'Arms higher', -35, 35, 1], ['fore', 'Arms to the front', -40, 40, 1]]],
+  ['Body', [['ahead', 'Body goes earlier', -.4, .4, .02], ['hips', 'Hips turn', 0, .8, .02], ['low', 'Knees bent', -.3, .4, .02], ['bend', 'Back bent', .4, 1.6, .05], ['stance', 'Feet apart', .45, .85, .01], ['heel', 'Back heel up', 0, 2, .05]]],
+  ['Board', [['turns', 'Turns take longer', .7, 2.4, .05], ['bumps', 'Bumps felt', 0, 2, .05]]]];
+let trouble = null, keep = {}; try { keep = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {} for (const k in keep) if (k in T) T[k] = keep[k];
+$('#board').innerHTML = BOARDS.map(b => `<option>${b}</option>`).join('');
+const press = (box, b) => box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+const facts = () => ({...DAYS[$('#day').value], felt: 15});
+// the ride as it was before its first step; from there it is ridden again up to any moment. Every tick has its own chance, so it does not matter where a drawing came between
+let zero = null, clock = 0, end = 20, playing = true, speed = 1, owed = 0; const TICK = 1 / 60, copy = o => structuredClone(o);
+function fresh() { RIDE.open(view, {sport: 'surf', name: $('#board').value, facts: facts(), trouble, cause: []}); H.speed = 0; }
+function start() { const W = RIDE.world; if (!W) return; W.set(facts(), trouble, true, []); zero = {W, S: copy(W.S), R: copy(W.R)}; again(); end = 20; if (trouble) { while (clock < 20 && !W.S.over) tick(W); end = clock - TICK; } $('#at').max = end; }
+function again() { const {W, S, R} = zero; for (const [to, from] of [[W.S, S], [W.R, R]]) { for (const k in to) if (!(k in from)) delete to[k]; Object.assign(to, copy(from)); } dice = seed; W.S.over = 0; W.begin(); clock = 0; log.length = 0; }
+function tick(W) { dice = seed + Math.round(clock / TICK) * 7919; W.step(TICK / 2); W.step(TICK / 2); W.pose(TICK); clock += TICK; note(); }
+function go(t) { if (!zero) return; t = Math.max(0, Math.min(end, t)); if (t < clock - TICK / 2) again(); while (clock < t - TICK / 2) tick(zero.W); show(); }
+const show = () => { $('#at').value = clock; $('#now').textContent = clock.toFixed(1) + ' s'; }, run = on => { playing = on; $('#play').textContent = on ? 'Pause' : 'Play'; };
+function ride(ms) { requestAnimationFrame(ride); const dt = Math.min(.05, (ms - (ride.was || ms)) / 1000); ride.was = ms; if (!zero || zero.W !== RIDE.world) { if (RIDE.world) start(); return; } if (!playing) return; owed += dt * speed; while (owed >= TICK) { owed -= TICK; if (clock >= end - TICK) go(0); else tick(zero.W); } show(); }
+const anew = t => { start(); go(t || 0); run(true); };
+$('#board').onchange = () => { zero = null; fresh(); }; $('#day').onchange = () => anew(clock); $('#other').onclick = () => { seed += 101; anew(); };
+$('#speed').onclick = e => { const b = e.target.closest('button'); if (b) { speed = +b.dataset.v; press($('#speed'), b); run(true); } };
+$('#play').onclick = () => run(!playing); $('#back').onclick = () => { run(false); go(clock - 2 * TICK); }; $('#fore').onclick = () => { run(false); go(clock + 2 * TICK); };
+$('#at').oninput = e => { run(false); go(+e.target.value); };
+addEventListener('keydown', e => { if (e.target.matches('select, aside input')) return; const f = {' ': '#play', ArrowLeft: '#back', ArrowRight: '#fore'}[e.key]; if (f && !(e.key === ' ' && e.target.matches('button'))) { e.preventDefault(); $(f).click(); } });
+$('#cue').onclick = e => { const b = e.target.closest('button'); if (!b) return; const home = b.dataset.v === 'home', fall = b.dataset.v === 'fall', was = trouble; trouble = fall ? 'wild' : home ? 'empty' : null; if (fall && was) seed += 101; if (was !== trouble || fall) start(); go(fall ? zero.W.S.falls - .6 : home ? 0 : +b.dataset.v); if (fall) { const at = zero.W.S.falls; go(at - .6); } run(true); };
+const aim = v => { H.near = v === 'site' ? 0 : H.near || 5.2; if (v === 'top') { H.yaw = 0; H.tilt = 1.35; } else if (v !== 'site') { H.yaw = +v; H.tilt = .12; } };
+$('#from').onclick = e => { const b = e.target.closest('button'); if (b) { aim(b.dataset.v); press($('#from'), b); } };
+$('#water').onclick = e => { H.bare = !H.bare; e.target.setAttribute('aria-pressed', !H.bare); };
+let hold = null; view.addEventListener('pointerdown', e => { hold = [e.clientX, e.clientY, H.yaw || 0, H.tilt || 0]; }, true);
+addEventListener('pointermove', e => { if (!hold || !H.near) return; if (Math.hypot(e.clientX - hold[0], e.clientY - hold[1]) > 3) press($('#from'), null); H.yaw = hold[2] - (e.clientX - hold[0]) * .008; H.tilt = Math.max(-.5, Math.min(1.45, hold[3] + (e.clientY - hold[1]) * .006)); }); addEventListener('pointerup', () => { hold = null; }); addEventListener('pointercancel', () => { hold = null; });
+view.addEventListener('wheel', e => { if (!H.near) return; e.preventDefault(); H.near = Math.max(2, Math.min(14, H.near * Math.exp(e.deltaY * .001))); }, {passive: false});
+const say = (k, v) => v.toFixed(['lift', 'fore'].includes(k) ? 0 : 2);
+function sliders() { $('#sliders').innerHTML = GROUPS.map(([h, l]) => `<h2>${h}</h2>` + l.map(([k, n, a, b, s]) => `<label>${n}<output id="o-${k}">${say(k, T[k])}</output><input type="range" data-k="${k}" min="${a}" max="${b}" step="${s}" value="${T[k]}"></label>`).join('')).join(''); }
+$('#sliders').oninput = e => { const k = e.target.dataset.k; T[k] = +e.target.value; $('#o-' + k).textContent = say(k, T[k]); localStorage.setItem(KEY, JSON.stringify(T)); if (!playing) { const t = clock; again(); go(t); } };
+$('#copy').onclick = async () => { const t = 'const TUNE = {' + Object.entries(T).map(([k, v]) => k + ': ' + +v.toFixed(2)).join(', ') + '};'; try { await navigator.clipboard.writeText(t); $('#said').textContent = 'Copied. Paste it in the chat.'; } catch { $('#said').textContent = t; } };
+$('#reset').onclick = () => { Object.assign(T, first); localStorage.removeItem(KEY); sliders(); if (!playing) { const t = clock; again(); go(t); } $('#said').textContent = 'Back to the settings in ride.js.'; };
+// who turns first: how far shoulders and hips are turned against the board, and how fast the board turns
+const log = [], pen = $('#turn').getContext('2d'); let last = -1;
+function note() { const W = RIDE.world; if (!W || !W.S || W.S.mode !== 'go') return; const t = W.S.t; if (t === last || t < 2.6) return; if (t < last) log.length = 0; last = t; const tau = W.S.soft.tau, seat = W.S.soft.seatT; if (!tau) return; log.push([t, tau.p[0], seat.p[0], W.R.w / 1.2]); while (log.length && log[0][0] < t - 5) log.shift(); }
+function plot() { requestAnimationFrame(plot); const c = pen.canvas, r = devicePixelRatio, w = c.clientWidth * r, h = c.clientHeight * r; if (c.width !== w) { c.width = w; c.height = h; } pen.clearRect(0, 0, w, h); pen.strokeStyle = '#2C4D58'; pen.lineWidth = r; pen.beginPath(); pen.moveTo(0, h / 2); pen.lineTo(w, h / 2); pen.stroke(); if (log.length < 2) return; const end = log.at(-1)[0];
+  [[3, '#7DE8CB'], [2, '#F2C14B'], [1, '#FF7A2B']].forEach(([i, col]) => { const top = Math.max(.15, ...log.map(l => Math.abs(l[i]))); pen.strokeStyle = col; pen.lineWidth = 2 * r; pen.beginPath(); log.forEach((l, n) => pen[n ? 'lineTo' : 'moveTo'](w - (end - l[0]) / 5 * w, h / 2 - l[i] / top * h * .42)); pen.stroke(); }); }
+H.bare = false; H.speed = 0; aim('site'); sliders(); fresh(); plot(); requestAnimationFrame(ride);
+</script>
+</html>

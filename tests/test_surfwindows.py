@@ -206,6 +206,16 @@ def events(path):
     return path.read_bytes().decode().count("BEGIN:VEVENT")
 
 
+def test_a_window_ends_at_sunset():
+    # 1 January 2027 at Scheveningen: the hour from 16:00 is light when it begins, the sun is gone at 16:41
+    start, sunset = datetime(2027, 1, 1, 13, tzinfo=UTC), datetime(2027, 1, 1, 15, 41, tzinfo=UTC)
+    hours = [hr(1.4, 8, 305, 7, 110, time=start + timedelta(hours=i)) for i in range(3)]
+    hours[-1].dark = sunset
+    assert [(w.start, w.end) for w in sw.find_windows(hours, SCHEV, CFG, start)] == [(start.isoformat(), sunset.isoformat())]
+    hours[-1].dark = None
+    assert sw.find_windows(hours, SCHEV, CFG, start)[0].end == (start + timedelta(hours=3)).isoformat()
+
+
 def test_end_to_end(tmp_path):
     now = datetime(2026, 11, 23, 4, tzinfo=UTC)
     cfg = dict(CFG, spots=[SCHEV])

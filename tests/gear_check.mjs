@@ -253,12 +253,43 @@ for (const what of ['head', 'suit', 'coat']) {
   let x = 0, most = 0; for (let k = 0; k < m; k++) { x = x + b[8 + n * STEP + k] + (b[8 + n * STEP + m + k] << 8) & 65535; most = Math.max(most, x); } check(most < n, `rider/${what}.bin.gz: a corner names a point that is not there`);
   for (let k = 20; k < 24; k++) { x = most = 0; for (let p = 0; p < n; p++) { x = x + b[8 + k * n + p] & 255; most = Math.max(most, x); } check(most < BONES.length, `rider/${what}.bin.gz: a point hangs on a bone that is not there`); }
   for (const name of [what, what + '-n']) check(readFileSync(at(name + '.webp')).toString('latin1', 8, 12) === 'WEBP', `rider/${name}.webp is no picture`);
+  if (what === 'head') {      // the curls grow out of it
+    const v = new Uint8Array(n * STEP), i = new Uint16Array(m); for (let k = 0, o = 8; k < STEP; k++) for (let p = 0, y = 0; p < n; p++) v[p * STEP + k] = y = y + b[o++] & 255;
+    for (let k = 0, y = 0; k < m; k++) i[k] = y = y + b[8 + n * STEP + k] + (b[8 + n * STEP + m + k] << 8) & 65535; FIGURE.here.head = {v, i};
+  }
   if (what === 'suit') {      // the whole foot is in its boot, and the boot hangs on the bones of the leg it is on
     const v = new Uint8Array(n * STEP); for (let k = 0, o = 8; k < STEP; k++) for (let p = 0, y = 0; p < n; p++) v[p * STEP + k] = y = y + b[o++] & 255;
     const at = d => p => [0, 2, 4].map(q => d.getInt16(p * STEP + q, true) / 16384), skin = at(new DataView(v.buffer)); let out = 0; for (let p = 0; p < n; p++) { const a = skin(p); if (a[1] > .004 && a[1] < .176 && Math.abs(a[0]) < .3 && FIGURE.boot(a[0] > 0 ? 1 : -1)(...a) > -.002) out++; } check(!out, `figure.js: ${out} points of the foot are not inside the boot`);
     FIGURE.here.suit = {v}; const g = FIGURE.grow('suit'); let r; do r = g.next(); while (!r.done); const m = r.value, place = at(new DataView(m.v.buffer, m.v.byteOffset)), used = new Set(); let odd = 0;
-    for (let p = 0; p < m.v.length / STEP; p++) { const o = p * STEP, side = place(p)[0] > 0 ? 'F' : 'B'; let sum = 0; for (let q = 0; q < 4; q++) { const w = m.v[o + 24 + q]; sum += w; if (w) { const bone = BONES[m.v[o + 20 + q]]; used.add(bone); if (!bone.endsWith(side)) odd++; } } if (sum !== 255) odd++; }
-    check(!odd && ['calfF', 'footF', 'toeF', 'calfB', 'footB', 'toeB'].every(k => used.has(k)), `figure.js: the boot does not bend with the leg (${odd} points, ${[...used].join(' ')})`); delete FIGURE.here.suit;
+    const boots = m.i.slice(m.parts.boots[0], m.parts.boots[0] + m.parts.boots[1]), curls = m.i.slice(m.parts.curls[0], m.parts.curls[0] + m.parts.curls[1]);
+    check(m.v.length / STEP < 65536, 'figure.js: more points than a corner can name'); check(curls.length > 20000 && curls.every(p => BONES[m.v[p * STEP + 20]] === 'head' && place(p)[1] > 1.58 && place(p)[1] < 1.92), 'figure.js: the curls are not on the head');
+    for (const p of new Set(boots)) { const o = p * STEP, side = place(p)[0] > 0 ? 'F' : 'B'; let sum = 0; for (let q = 0; q < 4; q++) { const w = m.v[o + 24 + q]; sum += w; if (w) { const bone = BONES[m.v[o + 20 + q]]; used.add(bone); if (!bone.endsWith(side)) odd++; } } if (sum !== 255) odd++; }
+    check(!odd && ['calfF', 'footF', 'toeF', 'calfB', 'footB', 'toeB'].every(k => used.has(k)), `figure.js: the boot does not bend with the leg (${odd} points, ${[...used].join(' ')})`); delete FIGURE.here.suit; delete FIGURE.here.head;
+  }
+}
+
+{      // what is worn on the snow (tools/wear.mjs): every part is there, every corner names a point and every point a bone
+  const b = gunzipSync(readFileSync(new URL('../docs/design/rider/snow.bin.gz', import.meta.url))), n = b.readUInt32LE(0), m = b.readUInt32LE(4), {STEP, BONES, WORN} = FIGURE, count = WORN.map((_, k) => b.readUInt32LE(8 + k * 4)), from = 8 + WORN.length * 4;
+  const parts = readFileSync(new URL('../tools/wear.mjs', import.meta.url), 'utf8').match(/export const PARTS = \[([^\]]+)\]/)[1].replace(/['\s]/g, '');
+  check(WORN.join() === parts, 'figure.js and tools/wear.mjs do not name the same things in the same order'); check(b.length === from + n * STEP + m * 2, `rider/snow.bin.gz: ${b.length} bytes do not fit ${n} points and ${m} corners`);
+  check(count.every(c => c > 0 && c % 3 === 0) && count.reduce((a, c) => a + c, 0) === m, 'rider/snow.bin.gz: the parts do not add up'); check(n * 2 < 65536, 'rider/snow.bin.gz: more points than a corner can name');
+  let x = 0, most = 0; for (let k = 0; k < m; k++) { x = x + b[from + n * STEP + k] + (b[from + n * STEP + m + k] << 8) & 65535; most = Math.max(most, x); } check(most < n, 'rider/snow.bin.gz: a corner names a point that is not there');
+  for (let k = 20; k < 24; k++) { x = most = 0; for (let p = 0; p < n; p++) { x = x + b[from + k * n + p] & 255; most = Math.max(most, x); } check(most < BONES.length, 'rider/snow.bin.gz: a point hangs on a bone that is not there'); }
+}
+
+/* ---- the book of the boards: every board on the stage has a page, and it is the board the stage rides ---- */
+{
+  require('../docs/design/boards.js'); const {BOOK, SOURCES, WEIGHT, LIKE, ASK, verdict} = window.BOARDBOOK, ride = readFileSync(new URL('../docs/design/ride.js', import.meta.url), 'utf8');
+  // the sliders between two boards: a clean day with some push is the fish's, a small one either's, a day blown out from the sea the groveller's, and a flat one nobody's
+  for (const [v, want] of [[{size: 1.5, period: 10, wind: 6, from: 180}, 'Take the fish.'], [{size: 0.9, period: 9, wind: 6, from: 180}, 'Either one.'], [{size: 1, period: 7, wind: 14, from: 0}, 'Take the groveller.'], [{size: 0.3, period: 4, wind: 30, from: 0}, 'Neither.']])
+    for (const two of [['Fish', 'Groveller'], ['Groveller', 'Fish']]) { const got = verdict(...two, v); check(got.startsWith('<b>' + want), `boards.js, sliders at ${JSON.stringify(v)}: ${got.slice(0, 60)}`); }
+  for (const i of groupOf('surf', 'Board').items.filter(i => i.shine)) {
+    const b = BOOK[i.name]; if (!b) { check(false, `boards.js: nothing about "${i.name}"`); continue; } const row = ride.split('\n').find(l => l.trim().startsWith(`'${i.name}': {l:`)) || '', num = k => +(row.match(new RegExp(`\\b${k}: ([.\\d]+)`)) || [])[1];
+    for (const k of ['l', 'w', 't', 'nose', 'rock', 'fins']) check(b[k] === num(k), `boards.js, ${i.name}: ${k} is ${b[k]}, the stage has ${num(k)}`); check(row.includes(`tail: '${b.tail}'`), `boards.js, ${i.name}: another tail than on the stage`);
+    check(b.parts.length === 4 && new Set(b.parts.map(p => p[0])).size === 4 && b.parts.every(p => ['nose', 'rail', 'tail', 'fins', 'rocker'].includes(p[0])), `boards.js, ${i.name}: four parts, each in a place of its own`); check(b.past.length > 1 && b.from.length && b.from.every(k => SOURCES[k]), `boards.js, ${i.name}: history and sources`);
+    check((WEIGHT[i.name] || []).length > 1 && WEIGHT[i.name].every(([a, b, s]) => a && b && s.length === 2 && s.every(([, t, side, m]) => t > 0 && t < 1 && Math.abs(side) < 1 && m > 0 && m <= 1)), `boards.js, ${i.name}: where the weight lies`);
+    check((LIKE[i.name] || []).length === 4 && ASK[i.name] && BOOK[ASK[i.name].with] && ASK[i.name].with !== i.name && ASK[i.name].more.length > 1 && ASK[i.name].more.every(([q, a]) => q.endsWith('?') && a), `boards.js, ${i.name}: its questions`);
+    check(!/undefined|NaN/.test(window.BOARDBOOK.html(i.name)), `boards.js, ${i.name}: something is missing on its page`);
   }
 }
 

@@ -700,14 +700,16 @@ background:var(--deep);color:var(--foam);box-shadow:0 1rem 3rem rgba(0,0,0,.45);
 .two .rkl{overflow-y:auto;overscroll-behavior:contain;height:100%;box-sizing:border-box;padding:0 .3rem 1.2rem 1.4rem;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--foam) 25%,transparent) transparent}
 .two .rkl .sd-top .x{display:none} .gs .x{align-self:start}
 .two .gear-o .gear-t:not(.on) p{-webkit-line-clamp:2}
-.two .gs{width:100%;height:100%;box-sizing:border-box;padding:1.1rem 0 1.3rem}
+.two .gs{display:block;width:100%;height:100%;box-sizing:border-box;padding:0 .7rem 0 0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--foam) 25%,transparent) transparent;--head:4.4rem}
+.two .gs-top{position:sticky;top:0;z-index:3;box-sizing:border-box;min-height:var(--head);padding:1.1rem 0 .7rem;background:var(--deep)} .two .gs1{height:calc(100% - var(--head));box-sizing:border-box;padding-bottom:.6rem} .two .bb{scroll-margin-top:var(--head)}
 @media (max-width:56rem){
  .subdlg.two{display:flex;flex-direction:column;align-items:stretch;gap:.7rem;width:calc(100vw - 1.5rem);height:min(54rem,calc(100dvh - 1.5rem));padding:0 1.1rem 1.1rem;overflow-y:auto;overscroll-behavior:contain}
- .two .rkl,.two .gs{display:contents} .two>*>*{flex:none} .two .ownl{order:1;padding:.6rem .9rem}
+ .two .rkl,.two .gs,.two .gs1{display:contents} .two>*>*,.two .gs1>*{flex:none} .two .gs-top{position:static;min-height:0;padding:0} .two .bb{order:2;scroll-margin-top:3.6rem} .two .bb-go{align-self:center}
+ .two .rkl .sd-top{position:sticky;top:0;z-index:3;background:var(--deep)} .two .ownl{order:1;padding:.6rem .9rem}
  .two .rkl .sd-top{margin-bottom:-.6rem} .two .sd-top strong{font-size:min(1.0625rem,4.1vw);white-space:nowrap} .two .rkl .sd-top .x{display:block} .two .gs .x,.two .gear-f,.two .gear-go,.two .gear-o p,.two .gear-o small{display:none}
  .two .gear-o{display:flex;gap:.5rem;width:auto;margin:0 -1.1rem;padding:.15rem 1.1rem;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none} .two .gear-o::-webkit-scrollbar{display:none}
  .two .gear-o .gear-t{flex:none;width:auto;max-width:11.5rem;align-items:center;padding:.4rem .8rem .4rem .4rem} .two .gear-o .gear-a{width:2.5rem;height:2.5rem} .two .gear-o .gear-x b{font-size:.875rem;line-height:1.15} .two .gear-y{max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- .two .gs-top b{flex-basis:100%;font-size:1.25rem} .two .gs .gs-top .seg{flex:1} .two .gs .gs-top .seg button{flex:1} .two .gs-view{flex:1 0 min(13rem,36dvh)}
+ .two .gs-top b{flex-basis:100%;font-size:1.25rem} .two .gs .gs-top .seg{flex:1} .two .gs .gs-top .seg button{flex:1} .two .gs .gs-view{flex:none;height:clamp(13rem,40dvh,24rem)}
  .two .gs-say{font-size:1rem;min-height:4.35em} .two .gs-g{grid-template-columns:1fr 1fr;gap:.6rem 1rem} .two .gs-g span{font-size:.75rem;white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){.gs-g u{transition:none}}
 .sd-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;height:3.4rem;margin-bottom:-.5rem}
@@ -1369,7 +1371,8 @@ function windowsOf(s) {       // runs of good daylight hours, like find_windows(
   const close = () => {
     if (run.length && run[run.length - 1].e - run[0].ms >= D.min_window_hours * HOUR) {
       const top = maxBy(run, h => h.score), lead = (run[0].ms - NOW) / DAY;
-      out.push({s: run[0].ms, e: run[run.length - 1].e, best: top.score, conf: lead < 1.5 ? 'high' : lead < 3 ? 'medium' : 'low',
+      const last = run[run.length - 1], dark = (s.dark || []).find(t => t * 1000 > last.ms && t * 1000 < last.e);       // a window ends at sunset
+      out.push({s: run[0].ms, e: dark ? dark * 1000 : last.e, best: top.score, conf: lead < 1.5 ? 'high' : lead < 3 ? 'medium' : 'low',
                 cond: `${m1(top.wh)}m ${Math.round(top.wt)}s ${compass(top.wd)}, ${top.ws}kn ${compass(top.wdir)}`});
     }
     run = [];
@@ -1729,16 +1732,20 @@ function daySummary(s, d) {
   const done = isToday && !ahead.length;
   const hrs = isToday && ahead.length ? ahead : d.dl;
   const best = maxBy(hrs, h => h.score);
-  const wh = median(hrs.map(h => h.wh)), wt = median(hrs.map(h => h.wt)), ws = median(hrs.map(h => h.ws));
-  const P = D.profiles[s.profile] || D.profiles.windswell;
-  const got = median(hrs.map(h => h.sf));                           // what actually breaks at the beach
-  const scale = Math.sqrt((P.ref_t || 8) / 8);                      // an ocean coast's sizes are metres of a 12 s swell: in the same waves as a wind-swell coast they read a fifth smaller
-  const open = median(hrs.map(h => (s.exposure || 1) * reach(s, h.wd, h.wt)));   // how much of the swell the coast lets in
-  const tally = {};
-  hrs.forEach(h => { tally[h.kind] = (tally[h.kind] || 0) + 1; });
-  const kind = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0];
-  const most = f => hrs.filter(f).length > hrs.length / 2;
   const win = winOf(s, hrs), past = !win && isToday && winOf(s, d.dl);      // past: the good hours of today, when they are over
+  // Everything the card says about the sea is about the hours you would be out: the day's window, else the best hour and the ones
+  // beside it. It used to be the middle of the whole day, and a wind that turned at three was told as the one of the morning.
+  const at = hrs.indexOf(best), inWin = win ? hrs.filter(h => h.ms >= win.s && h.ms < win.e) : [];
+  const out = inWin.length ? inWin : hrs.slice(Math.max(0, at - 1), at + 2), mid = f => median(out.map(f));
+  const wh = mid(h => h.wh), wt = mid(h => h.wt), ws = Math.round(mid(h => h.ws));
+  const P = D.profiles[s.profile] || D.profiles.windswell;
+  const got = mid(h => h.sf);                           // what actually breaks at the beach
+  const scale = Math.sqrt((P.ref_t || 8) / 8);                      // an ocean coast's sizes are metres of a 12 s swell: in the same waves as a wind-swell coast they read a fifth smaller
+  const open = mid(h => (s.exposure || 1) * reach(s, h.wd, h.wt));   // how much of the swell the coast lets in
+  const tally = {};
+  out.forEach(h => { tally[h.kind] = (tally[h.kind] || 0) + 1; });
+  const kind = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0];
+  const most = f => out.filter(f).length > out.length / 2;
 
   let tail, word;   // "… and flat" / "flat"
   if (best.score >= 8) { tail = 'with very good surf'; word = 'very good'; }
@@ -1765,12 +1772,10 @@ function daySummary(s, d) {
     : d.key === dk.tomorrow ? 'Tomorrow looks' : FL[tz].format(d.ms) + ' looks';
   const head = sky ? `${subject} ${sky}${sky.includes(' with ') ? ',' : ''} ${tail}.` : `${subject} ${word}.`;
 
-  // What to take is judged on the hours you would be out: the day's window, else the best hour and the ones beside it.
+  // What to take is judged on the same hours.
   // The wind is split into what blows from the sea, along the beach and from the land (design/gear.js ranks on these).
   const temps = d.dl.map(h => h.tc).filter(t => t != null), seas = d.all.map(h => h.sst).filter(v => v != null);
   const air = temps.length ? Math.max.apply(null, temps) : null, sea = seas.length ? Math.round(median(seas)) : null;
-  const at = hrs.indexOf(best), inWin = win ? hrs.filter(h => h.ms >= win.s && h.ms < win.e) : [];
-  const out = inWin.length ? inWin : hrs.slice(Math.max(0, at - 1), at + 2), mid = f => median(out.map(f));
   const airs = out.map(h => h.tc).filter(t => t != null);
   let gear = null;
   if (window.GEARVIEW) {
@@ -1990,14 +1995,21 @@ function openRide(name) {
   Object.assign(riding, {name, day: !x.best || name === riding.pick});
   subdlg.querySelectorAll('[data-ride]').forEach(b => { const on = b.dataset.ride === name; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); });
   if (!subdlg.querySelector('.gs')) {
-    subdlg.insertAdjacentHTML('beforeend', `<section class="gs${gearNow.sport === 'ski' ? ' gs-ski' : ''}" aria-live="polite"><div class="gs-top"><b></b><div class="seg"><button type="button" data-rideday="1">This day</button><button type="button" data-rideday="0">At its best</button></div><button type="button" class="x" data-subclose="1" aria-label="Close">×</button></div><div class="gs-view"></div><p class="gs-say"></p><div class="gs-g"></div></section>`);
+    subdlg.insertAdjacentHTML('beforeend', `<section class="gs${gearNow.sport === 'ski' ? ' gs-ski' : ''}" aria-live="polite"><div class="gs-top"><b></b><div class="seg"><button type="button" data-rideday="1">This day</button><button type="button" data-rideday="0">At its best</button></div><button type="button" class="x" data-subclose="1" aria-label="Close">×</button></div><div class="gs1"><div class="gs-view"></div><p class="gs-say"></p><div class="gs-g"></div><button type="button" class="bb-go" data-book="1" hidden>How it is made, and why<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><article class="bb" aria-live="off"></article></section>`);
     subdlg.classList.add('two');
   } else subdlg.querySelector('.sel').scrollIntoView({block: 'nearest', inline: 'center', behavior: calmly() ? 'auto' : 'smooth'});
   subdlg.querySelector('.gs-top b').textContent = x.best ? name : 'Stay ashore';
   subdlg.querySelector('.gs-top .seg').hidden = !x.best;
   // how much each number suits it, as a band that is full where it is at its best; the dot is the day shown
   subdlg.querySelector('.gs-g').innerHTML = x.gauges.map(g => `<div><span>${esc(g.label)}</span><em></em><i style="background:linear-gradient(90deg,${g.fit.map(([at, m]) => `color-mix(in srgb,var(--good) ${Math.round(12 + 88 * m)}%,transparent) ${(at * 100).toFixed(1)}%`).join()})"><u style="left:${g.best.at * 100}%"></u></i></div>`).join('');
-  showRide(x);
+  showRide(x); showBook(x.best ? name : '');
+}
+/* Under the stage of a board: its drawing, what it is for, why it is made that way and where it comes from (design/boards.js, fetched with the first one). The skis have none yet. */
+let bookHere = null; const bookFile = () => bookHere = bookHere || new Promise((yes, no) => { const s = document.createElement('script'); s.src = 'design/boards.js'; s.onload = yes; s.onerror = () => { s.remove(); bookHere = null; no(); }; document.head.append(s); });
+function showBook(name) {
+  const at = subdlg.querySelector('.bb'), go = subdlg.querySelector('.bb-go'), put = html => { at.innerHTML = html; go.hidden = !html; };
+  if (gearNow.sport !== 'surf' || !name) return put('');
+  bookFile().then(() => { if (at.isConnected && riding.name === name) put(BOARDBOOK.html(name, gearNow.facts)); }).catch(() => put(''));
 }
 function showRide(x = GEARVIEW.stage(gearNow.sport, riding.label, riding.name, gearNow.facts)) {
   const day = riding.day, wrong = day ? x.trouble : null, name = riding.name;
@@ -4799,7 +4811,7 @@ function toggleFav(id) {
   renderDetail();
 }
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-mygear],[data-own],[data-ownadd],[data-ownkind],[data-owndrop],[data-tomap],[data-guide],[data-pick],[data-fav],[data-day],[data-tab],[data-copy],[data-pan],[data-view],[data-up],[data-menu],[data-go],[data-search],[data-mode],[data-sub],[data-home],[data-calmin],[data-subclose],[data-dd],[data-when],[data-modestep],[data-gear],[data-geargroup],[data-ride],[data-rideday],[data-rideback],[data-mapz],[data-maplook]');
+  const t = e.target.closest('[data-book],[data-mygear],[data-own],[data-ownadd],[data-ownkind],[data-owndrop],[data-tomap],[data-guide],[data-pick],[data-fav],[data-day],[data-tab],[data-copy],[data-pan],[data-view],[data-up],[data-menu],[data-go],[data-search],[data-mode],[data-sub],[data-home],[data-calmin],[data-subclose],[data-dd],[data-when],[data-modestep],[data-gear],[data-geargroup],[data-ride],[data-rideday],[data-rideback],[data-mapz],[data-maplook]');
   const cell = !t && e.target.closest('.wg [data-i]');
   if (cell) { closeGuide(); pickHour(+cell.dataset.i); return; }
   if (!t) {
@@ -4816,6 +4828,7 @@ document.addEventListener('click', e => {
   if (t.dataset.gear) return toggleGear();
   if (t.dataset.geargroup) return openGear(t.dataset.geargroup);
   if (t.dataset.ride) return openRide(t.dataset.ride);
+  if (t.dataset.book) return subdlg.querySelector('.bb').scrollIntoView({block: 'start', behavior: calmly() ? 'auto' : 'smooth'});
   if (t.dataset.rideday) { riding.day = t.dataset.rideday === '1'; return showRide(); }
   if (t.dataset.mygear) return openMine();
   if (t.dataset.own) return openOwn({...owned.find(x => x.id === t.dataset.own)});

@@ -483,6 +483,7 @@ class Hour:
     tide_level: float | None = None    # where the hour stands in the tide: 0 at low water, 1 at high water (tide_states)
     tide_rising: bool | None = None
     tide_range: float | None = None    # metres between that low and that high water
+    dark: datetime | None = None       # the sunset, in the hour it falls in: a window ends there
 
 
 def cells_around(lat: float, lon: float, step: float) -> list[tuple[float, float, float]]:
@@ -920,7 +921,7 @@ def merge(marine: dict, weather: dict, tide: dict | None = None, spot: dict | No
             surf_h=round(size, 2) if spot else None,
             wind_kn=w["wind_speed_10m"][j], wind_dir=w["wind_direction_10m"][j],
             gust_kn=w["wind_gusts_10m"][j] or 0.0,
-            daylight=any(a <= ts <= b for a, b in suns),
+            daylight=any(a <= ts <= b for a, b in suns), dark=next((b for _, b in suns if ts < b < ts + timedelta(hours=1)), None),
             wave_lo=round(min(heights), 2), wave_hi=round(max(heights), 2), n_models=len(seas),
             weather=codes[j] if codes else None, temp_c=temps[j] if temps else None, tide=levels.get(t), sst=water.get(t),
             tide_level=level, tide_rising=rising, tide_range=swing,
@@ -1075,7 +1076,7 @@ def find_windows(hours: list[Hour], spot: dict, cfg: dict, now: datetime) -> lis
         if len(run) < cfg["min_window_hours"]:
             continue
         top = max(run, key=lambda x: x.score)
-        start, end = run[0].time, run[-1].time + timedelta(hours=1)
+        start, end = run[0].time, run[-1].dark or run[-1].time + timedelta(hours=1)      # nobody is sent out after sunset
         lead_days = (start - now).total_seconds() / 86400
         short_sea = "sure_days" in spot         # its waves are made by the wind of the day, which is known later
         conf = "high" if lead_days < (1 if short_sea else 1.5) else "medium" if lead_days < (2.5 if short_sea else 3) else "low"
@@ -1297,6 +1298,7 @@ def to_data(cfg: dict, spot_hours: dict[str, tuple[dict, list[Hour]]],
             "tide_pref": spot.get("tide") if spot.get("tide") in TIDE["bands"] else None,    # the tide it works at, if it says
             "tide_flow": spot.get("tide_flow") if spot.get("tide") in TIDE["bands"] else None,
             "tide_out": spot.get("tide_out") if spot.get("tide") in TIDE["bands"] else None,         # what the wrong one costs here, where that is not the table's
+            "dark": [int(h.dark.timestamp()) for h in all_hours if h.dark],      # the sunsets, for the windows the page finds itself
             "buoy": {k: v for k, v in (buoys or {}).get(sid, {}).items() if v is not None} or None,     # the last measurement near it
             "sure": spot.get("sure_days"),                   # days ahead this coast's forecast is worth planning by, where that is said
             "at": int(now.timestamp()),                      # the run that fetched this; the next run starts with the oldest
