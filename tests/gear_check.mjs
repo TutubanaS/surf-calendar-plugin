@@ -289,6 +289,7 @@ for (const what of ['head', 'suit', 'coat']) {
     check(b.parts.length === 4 && new Set(b.parts.map(p => p[0])).size === 4 && b.parts.every(p => ['nose', 'rail', 'tail', 'fins', 'rocker'].includes(p[0])), `boards.js, ${i.name}: four parts, each in a place of its own`); check(b.past.length > 1 && b.from.length && b.from.every(k => SOURCES[k]), `boards.js, ${i.name}: history and sources`);
     check((WEIGHT[i.name] || []).length > 1 && WEIGHT[i.name].every(([a, b, s]) => a && b && s.length === 2 && s.every(([, t, side, m]) => t > 0 && t < 1 && Math.abs(side) < 1 && m > 0 && m <= 1)), `boards.js, ${i.name}: where the weight lies`);
     check((LIKE[i.name] || []).length === 4 && ASK[i.name] && BOOK[ASK[i.name].with] && ASK[i.name].with !== i.name && ASK[i.name].more.length > 1 && ASK[i.name].more.every(([q, a]) => q.endsWith('?') && a), `boards.js, ${i.name}: its questions`);
+    const page = window.BOARDBOOK.html(i.name), ids = [...page.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); check((page.match(/data-weight=/g) || []).length === WEIGHT[i.name].length && (page.match(/class="bb-w8 on"/g) || []).length === 3 && new Set(ids).size === ids.length, `boards.js, ${i.name}: a button for each thing one does, and one of them on the drawing`);
     check(!/undefined|NaN/.test(window.BOARDBOOK.html(i.name)), `boards.js, ${i.name}: something is missing on its page`);
   }
 }
