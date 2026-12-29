@@ -9,20 +9,20 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:ea728bc4caa2a7e2@surf-windows
-DTSTAMP:20261229T000000Z
+DTSTAMP:20261229T030000Z
 DTSTART:20261229T090000Z
 DTEND:20261229T150000Z
-SUMMARY:🤏 Mayrhofen 5.5/10 · 64 cm of snow · sunny · -1°C
+SUMMARY:🤏 Mayrhofen 5.5/10 · 64 cm of snow · sunny · -2°C
 DESCRIPTION:Best 5.5/10 at 11:00. Forecast confidence: high.\n\nHour (local
  )  score  new snow  sky           temp   wind\nTue 10:00       5      0 cm
-    partly sunny    -2°C    1 km/h (g18)\nTue 11:00     5.5      0 cm   su
- nny           -1°C    2 km/h (g22)\nTue 12:00     5.5      0 cm   sunny  
-          -1°C    1 km/h (g22)\nTue 13:00     5.5      0 cm   sunny       
-     -0°C    2 km/h (g23)\nTue 14:00     5.5      0 cm   sunny            
- 0°C    2 km/h (g23)\nTue 15:00     5.5      0 cm   sunny            0°C 
-    2 km/h (g24)\n\nWeather at 1880 m. Snow depth and new snow are the weat
+    partly sunny    -3°C    4 km/h (g19)\nTue 11:00     5.5      0 cm   su
+ nny           -2°C    2 km/h (g20)\nTue 12:00     5.5      0 cm   sunny  
+          -1°C    1 km/h (g21)\nTue 13:00     5.5      0 cm   sunny       
+     -1°C    2 km/h (g21)\nTue 14:00     5.5      0 cm   sunny           -
+ 0°C    1 km/h (g21)\nTue 15:00     5.5      0 cm   sunny            0°C 
+    1 km/h (g19)\n\nWeather at 1880 m. Snow depth and new snow are the weat
  her model's numbers\, not the resort's own snow report.\nNotes: Penken par
- k and the Harakiri run.\nGenerated 2026-12-29 00:00 UTC from Open-Meteo.\n
+ k and the Harakiri run.\nGenerated 2026-12-29 03:00 UTC from Open-Meteo.\n
  \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ma
  yrhofen
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mayrhofen
@@ -30,13 +30,13 @@ LOCATION:Mayrhofen
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Mayrhofen 5.5/10 · 64 cm of snow · sunny · -1°C
+DESCRIPTION:🤏 Mayrhofen 5.5/10 · 64 cm of snow · sunny · -2°C
 TRIGGER;VALUE=DATE-TIME:20261229T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:80830b6b534294fd@surf-windows
-DTSTAMP:20261229T000000Z
+DTSTAMP:20261229T030000Z
 DTSTART:20261231T130000Z
 DTEND:20261231T150000Z
 SUMMARY:🤏 Mayrhofen 5.5/10 · 6 cm new snow · snowing · -3°C
@@ -45,7 +45,7 @@ DESCRIPTION:Best 5.5/10 at 14:00. Forecast confidence: medium.\n\nHour (loc
  cm   snowing         -3°C    9 km/h (g28)\nThu 15:00     5.5      9 cm   
  snowing         -4°C    8 km/h (g28)\n\nWeather at 1880 m. Snow depth and
   new snow are the weather model's numbers\, not the resort's own snow repo
- rt.\nNotes: Penken park and the Harakiri run.\nGenerated 2026-12-29 00:00 
+ rt.\nNotes: Penken park and the Harakiri run.\nGenerated 2026-12-29 03:00 
  UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-ca
  lendar-plugin/#spot=mayrhofen
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mayrhofen
@@ -59,7 +59,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:90d1231cdbcbea2e@surf-windows
-DTSTAMP:20261229T000000Z
+DTSTAMP:20261229T030000Z
 DTSTART:20270101T080000Z
 DTEND:20270101T100000Z
 SUMMARY:🔥 Mayrhofen 8.5/10 · 16 cm new snow · sunny · -6°C
@@ -68,7 +68,7 @@ DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
    sunny           -6°C   10 km/h (g43)\nFri 10:00     8.5     16 cm   sun
  ny           -6°C   11 km/h (g43)\n\nWeather at 1880 m. Snow depth and ne
  w snow are the weather model's numbers\, not the resort's own snow report.
- \nNotes: Penken park and the Harakiri run.\nGenerated 2026-12-29 00:00 UTC
+ \nNotes: Penken park and the Harakiri run.\nGenerated 2026-12-29 03:00 UTC
   from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calen
  dar-plugin/#spot=mayrhofen
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mayrhofen
@@ -82,7 +82,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:3225d60e88280648@surf-windows
-DTSTAMP:20261229T000000Z
+DTSTAMP:20261229T030000Z
 DTSTART:20270102T110000Z
 DTEND:20270102T140000Z
 SUMMARY:🤏 Mayrhofen 5/10 · 78 cm of snow · partly sunny · -6°C
@@ -92,7 +92,7 @@ DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low.\n\nHour (local)
  y sunny    -6°C    4 km/h (g30)\nSat 14:00       5      0 cm   partly sun
  ny    -6°C    2 km/h (g38)\n\nWeather at 1880 m. Snow depth and new snow 
  are the weather model's numbers\, not the resort's own snow report.\nNotes
- : Penken park and the Harakiri run.\nGenerated 2026-12-29 00:00 UTC from O
+ : Penken park and the Harakiri run.\nGenerated 2026-12-29 03:00 UTC from O
  pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
  gin/#spot=mayrhofen
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mayrhofen
@@ -106,7 +106,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:db5a4d28b393b705@surf-windows
-DTSTAMP:20261229T000000Z
+DTSTAMP:20261229T030000Z
 DTSTART:20270103T110000Z
 DTEND:20270103T150000Z
 SUMMARY:👍 Mayrhofen 6.5/10 · 12 cm new snow · snowing · -2°C
@@ -117,7 +117,7 @@ DESCRIPTION:Best 6.5/10 at 14:00. Forecast confidence: low.\n\nHour (local)
          -2°C   12 km/h (g38)\nSun 15:00     6.5     14 cm   snowing      
     -3°C   12 km/h (g38)\n\nWeather at 1880 m. Snow depth and new snow are
   the weather model's numbers\, not the resort's own snow report.\nNotes: P
- enken park and the Harakiri run.\nGenerated 2026-12-29 00:00 UTC from Open
+ enken park and the Harakiri run.\nGenerated 2026-12-29 03:00 UTC from Open
  -Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin
  /#spot=mayrhofen
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mayrhofen
@@ -131,7 +131,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:9427101a7b144ca2@surf-windows
-DTSTAMP:20261229T000000Z
+DTSTAMP:20261229T030000Z
 DTSTART:20270104T080000Z
 DTEND:20270104T150000Z
 SUMMARY:👍 Mayrhofen 7.5/10 · 28 cm new snow · snowing · -10°C
@@ -145,7 +145,7 @@ DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
    9 km/h (g26)\nMon 15:00     6.5     18 cm   snowing         -8°C    9 k
  m/h (g26)\n\nWeather at 1880 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Penken park and 
- the Harakiri run.\nGenerated 2026-12-29 00:00 UTC from Open-Meteo.\n\nFull
+ the Harakiri run.\nGenerated 2026-12-29 03:00 UTC from Open-Meteo.\n\nFull
   forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mayrhofe
  n
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mayrhofen

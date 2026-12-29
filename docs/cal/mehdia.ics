@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:180f907ad3555b22@surf-windows
-DTSTAMP:20261229T000000Z
+DTSTAMP:20261229T030000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T172500Z
 SUMMARY:🔥 Mehdia 10/10 · 1.7m 13s NW · 4kn ESE
@@ -19,13 +19,13 @@ DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: high. 5 wave models s
  y\nTue 09:00      10   1.7m 13.2s  NW   1.7m           4kn (g5) ESE glassy
  \nTue 10:00     9.8   1.6m 13.2s  NW   1.6m           3kn (g5) ESE glassy\
  nTue 11:00     9.1   1.6m 13.2s  NW   1.6m           2kn (g6)   E glassy\n
- Tue 12:00     6.7   1.6m 13.2s  NW   1.6m           4kn (g5)   N glassy\nT
+ Tue 12:00     6.7   1.6m 13.2s  NW   1.6m           3kn (g5) NNW glassy\nT
  ue 13:00     6.8   1.6m 13.2s  NW   1.6m           4kn (g6) NNW glassy\nTu
- e 14:00     7.4   1.6m 13.2s  NW   1.6m           4kn (g5) NNW glassy\nTue
+ e 14:00     7.4   1.6m 13.2s  NW   1.6m           4kn (g6) NNW glassy\nTue
   15:00     8.5   1.5m 13.2s  NW   1.6m           4kn (g5) NNW glassy\nTue 
  16:00     8.5   1.5m 13.2s  NW   1.6m           3kn (g5) NNW glassy\nTue 1
  7:00     7.3   1.5m 13.2s  NW   1.5m           3kn (g5) NNW glassy\n\nGene
- rated 2026-12-29 00:00 UTC from Open-Meteo.\n\nFull forecast: https://tutu
+ rated 2026-12-29 03:00 UTC from Open-Meteo.\n\nFull forecast: https://tutu
  banas.github.io/surf-calendar-plugin/#spot=mehdia
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mehdia
 LOCATION:Mehdia
@@ -38,18 +38,18 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:5f16345e5837c94d@surf-windows
-DTSTAMP:20261229T000000Z
+DTSTAMP:20261229T030000Z
 DTSTART:20261230T080000Z
 DTEND:20261230T130000Z
 SUMMARY:🔥 Mehdia 9/10 · 1.3m 14s NW · 6kn S
 DESCRIPTION:Best 9/10 at 10:00. Forecast confidence: high. 5 wave models sa
  y 1.2 to 1.5 m.\n\nHour (local)  score  at sea           at the beach  win
  d\nWed 08:00     7.1   1.3m 12.8s  NW   1.5m           5kn (g7)   S glassy
- \nWed 09:00     7.9   1.3m 12.7s  NW   1.6m           6kn (g8)   S cross\n
+ \nWed 09:00     7.9   1.3m 12.7s  NW   1.6m           5kn (g8)   S cross\n
  Wed 10:00       9   1.3m 13.5s  NW   1.4m           6kn (g9)   S cross\nWe
  d 11:00     8.2   1.3m 13.4s  NW   1.4m           7kn (g10) SSW cross\nWed
   12:00     7.5   1.3m 13.4s  NW   1.4m           7kn (g10)  SW cross\n\nGe
- nerated 2026-12-29 00:00 UTC from Open-Meteo.\n\nFull forecast: https://tu
+ nerated 2026-12-29 03:00 UTC from Open-Meteo.\n\nFull forecast: https://tu
  tubanas.github.io/surf-calendar-plugin/#spot=mehdia
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mehdia
 LOCATION:Mehdia
@@ -62,40 +62,62 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:b610cab32f05e809@surf-windows
-DTSTAMP:20261229T000000Z
+DTSTAMP:20261229T030000Z
 DTSTART:20261230T160000Z
 DTEND:20261230T172600Z
-SUMMARY:🤏 Mehdia 6/10 · 1.4m 13s NW · 8kn WSW
+SUMMARY:🤏 Mehdia 6/10 · 1.4m 13s NW · 7kn WSW
 DESCRIPTION:Best 6/10 at 16:00. Forecast confidence: medium. 5 wave models 
  say 1.2 to 1.5 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nWed 16:00       6   1.4m 12.8s  NW   1.3m           8kn (g11) WSW ons
- hore\nWed 17:00       6   1.4m 12.7s  NW   1.3m           8kn (g11) WSW on
- shore\n\nGenerated 2026-12-29 00:00 UTC from Open-Meteo.\n\nFull forecast:
+ ind\nWed 16:00       6   1.4m 12.8s  NW   1.3m           7kn (g11) WSW ons
+ hore\nWed 17:00       6   1.4m 12.7s  NW   1.3m           7kn (g11) WSW on
+ shore\n\nGenerated 2026-12-29 03:00 UTC from Open-Meteo.\n\nFull forecast:
   https://tutubanas.github.io/surf-calendar-plugin/#spot=mehdia
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mehdia
 LOCATION:Mehdia
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Mehdia 6/10 · 1.4m 13s NW · 8kn WSW
+DESCRIPTION:🤏 Mehdia 6/10 · 1.4m 13s NW · 7kn WSW
 TRIGGER;VALUE=DATE-TIME:20261230T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:ebd3b36f4ffe2612@surf-windows
+DTSTAMP:20261229T030000Z
+DTSTART:20261231T090000Z
+DTEND:20261231T120000Z
+SUMMARY:👍 Mehdia 7.1/10 · 1.1m 13s NW · 5kn NNW
+DESCRIPTION:Best 7.1/10 at 09:00. Forecast confidence: medium. 5 wave model
+ s say 1.1 to 1.3 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nThu 09:00     7.1   1.1m 13.3s  NW   1.2m           5kn (g10) NNW o
+ nshore\nThu 10:00     6.9   1.1m 13.3s  NW   1.1m           6kn (g10)   N 
+ onshore\nThu 11:00     5.5   1.2m 13.3s  NW   1.1m           8kn (g11)   N
+  onshore\n\nGenerated 2026-12-29 03:00 UTC from Open-Meteo.\n\nFull foreca
+ st: https://tutubanas.github.io/surf-calendar-plugin/#spot=mehdia
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mehdia
+LOCATION:Mehdia
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Mehdia 7.1/10 · 1.1m 13s NW · 5kn NNW
+TRIGGER;VALUE=DATE-TIME:20261231T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:7ad759b9f62d37b5@surf-windows
-DTSTAMP:20261229T000000Z
+DTSTAMP:20261229T030000Z
 DTSTART:20270101T080000Z
 DTEND:20270101T140000Z
 SUMMARY:👍 Mehdia 7.7/10 · 2.2m 14s NW · 4kn ENE
 DESCRIPTION:Best 7.7/10 at 11:00. Forecast confidence: low. 4 wave models s
  ay 2.1 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wi
  nd\nFri 08:00     7.1   2.1m 15.4s  NW   2.3m           7kn (g9) ESE offsh
- ore\nFri 09:00     6.7   2.1m 15.1s  NW   2.3m           6kn (g9) ESE offs
- hore\nFri 10:00       7   2.2m 13.6s  NW   2.4m           5kn (g9)   E off
- shore\nFri 11:00     7.7   2.2m 13.7s  NW   2.4m           4kn (g9) ENE gl
- assy\nFri 12:00     7.5   2.2m 13.8s  NW   2.4m           5kn (g9)  NE gla
- ssy\nFri 13:00     6.8   2.2m 15.0s  NW   2.4m           6kn (g11) NNE cro
- ss\n\nGenerated 2026-12-29 00:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ ore\nFri 09:00     6.7   2.1m 15.1s  NW   2.3m           6kn (g8) ESE offs
+ hore\nFri 10:00       7   2.2m 13.6s  NW   2.4m           5kn (g8)   E off
+ shore\nFri 11:00     7.7   2.2m 13.7s  NW   2.4m           4kn (g8) ENE gl
+ assy\nFri 12:00     7.5   2.2m 13.8s  NW   2.4m           5kn (g8)  NE gla
+ ssy\nFri 13:00     6.8   2.2m 15.0s  NW   2.4m           6kn (g10) NNE cro
+ ss\n\nGenerated 2026-12-29 03:00 UTC from Open-Meteo.\n\nFull forecast: ht
  tps://tutubanas.github.io/surf-calendar-plugin/#spot=mehdia
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mehdia
 LOCATION:Mehdia
@@ -108,24 +130,22 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ff5b7ebb8a5a3006@surf-windows
-DTSTAMP:20261229T000000Z
+DTSTAMP:20261229T030000Z
 DTSTART:20270102T080000Z
-DTEND:20270102T172800Z
+DTEND:20270102T160000Z
 SUMMARY:🔥 Mehdia 10/10 · 1.7m 14s NW · 3kn SE
 DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
  y 1.5 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  win
  d\nSat 08:00      10   1.7m 13.5s  NW   1.8m           3kn (g4)  SE glassy
  \nSat 09:00     9.1   1.7m 13.5s  NW   1.8m           4kn (g4)  SE glassy\
- nSat 10:00     8.7   1.7m 13.4s  NW   1.7m           4kn (g3)  SE glassy\n
- Sat 11:00     8.9   1.6m 13.4s  NW   1.7m           3kn (g3) SSE glassy\nS
+ nSat 10:00     8.7   1.7m 13.4s  NW   1.7m           4kn (g4)  SE glassy\n
+ Sat 11:00     8.9   1.6m 13.4s  NW   1.7m           3kn (g4) SSE glassy\nS
  at 12:00     8.1   1.6m 13.4s  NW   1.7m           2kn (g3) WSW glassy\nSa
- t 13:00       9   1.6m 13.3s  NW   1.6m           4kn (g6)   W glassy\nSat
-  14:00     8.5   1.6m 13.2s  NW   1.6m           3kn (g6) WNW glassy\nSat 
- 15:00     7.2   1.5m 13.1s  NW   1.6m           3kn (g7) WNW glassy\nSat 1
- 6:00     6.2   1.5m 12.9s  NW   1.5m           4kn (g8) WNW glassy\nSat 17
- :00     6.2   1.5m 12.9s  NW   1.5m           4kn (g9)   W glassy\n\nGener
- ated 2026-12-29 00:00 UTC from Open-Meteo.\n\nFull forecast: https://tutub
- anas.github.io/surf-calendar-plugin/#spot=mehdia
+ t 13:00       9   1.6m 13.3s  NW   1.6m           6kn (g6)   W onshore\nSa
+ t 14:00     6.5   1.6m 13.2s  NW   1.6m           6kn (g7) WNW onshore\nSa
+ t 15:00     5.2   1.5m 13.1s  NW   1.6m           7kn (g8) WNW onshore\n\n
+ Generated 2026-12-29 03:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ tutubanas.github.io/surf-calendar-plugin/#spot=mehdia
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mehdia
 LOCATION:Mehdia
 TRANSP:TRANSPARENT
@@ -137,18 +157,17 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:b4d26a920c6d4886@surf-windows
-DTSTAMP:20261229T000000Z
+DTSTAMP:20261229T030000Z
 DTSTART:20270103T080000Z
-DTEND:20270103T120000Z
+DTEND:20270103T110000Z
 SUMMARY:👍 Mehdia 7/10 · 1.6m 12s NW · 10kn SSW
 DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: low. 4 wave models say
   1.2 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
  \nSun 08:00       7   1.6m 11.6s  NW   1.5m          10kn (g13) SSW cross\
  nSun 09:00       7   1.6m 11.4s  NW   1.5m          10kn (g13) SSW cross\n
- Sun 10:00     5.7   1.6m 11.4s  NW   1.5m          10kn (g12) SSW cross\nS
- un 11:00     5.2   1.6m 11.4s  NW   1.5m          11kn (g12)  SW cross\n\n
- Generated 2026-12-29 00:00 UTC from Open-Meteo.\n\nFull forecast: https://
- tutubanas.github.io/surf-calendar-plugin/#spot=mehdia
+ Sun 10:00     5.7   1.6m 11.4s  NW   1.5m          10kn (g12)  SW cross\n\
+ nGenerated 2026-12-29 03:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ /tutubanas.github.io/surf-calendar-plugin/#spot=mehdia
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mehdia
 LOCATION:Mehdia
 TRANSP:TRANSPARENT
@@ -159,31 +178,32 @@ TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:4fa90164985d5dcb@surf-windows
-DTSTAMP:20261229T000000Z
-DTSTART:20270103T140000Z
+UID:e58481c08016086b@surf-windows
+DTSTAMP:20261229T030000Z
+DTSTART:20270103T130000Z
 DTEND:20270103T172900Z
-SUMMARY:👍 Mehdia 7.2/10 · 1.7m 11s NW · 6kn W
+SUMMARY:👍 Mehdia 7.2/10 · 1.7m 11s NW · 6kn WNW
 DESCRIPTION:Best 7.2/10 at 16:00. Forecast confidence: low. 4 wave models s
  ay 1.4 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nSun 14:00       6   1.7m 11.2s  NW   1.6m          10kn (g10) WSW onsh
- ore\nSun 15:00     6.5   1.7m 11.2s  NW   1.6m           8kn (g10)   W ons
- hore\nSun 16:00     7.2   1.7m 11.2s  NW   1.6m           6kn (g13)   W on
- shore\nSun 17:00     6.7   1.8m 11.1s  NW   1.6m           6kn (g16)  NW o
- nshore\n\nGenerated 2026-12-29 00:00 UTC from Open-Meteo.\n\nFull forecast
- : https://tutubanas.github.io/surf-calendar-plugin/#spot=mehdia
+ nd\nSun 13:00     5.1   1.7m 11.3s  NW   1.6m          10kn (g11)   W onsh
+ ore\nSun 14:00       6   1.7m 11.2s  NW   1.6m          11kn (g10) WNW ons
+ hore\nSun 15:00     6.5   1.7m 11.2s  NW   1.6m          11kn (g10) WNW on
+ shore\nSun 16:00     7.2   1.7m 11.2s  NW   1.6m           6kn (g13) WNW o
+ nshore\nSun 17:00     6.7   1.8m 11.1s  NW   1.6m           6kn (g16) NNW 
+ onshore\n\nGenerated 2026-12-29 03:00 UTC from Open-Meteo.\n\nFull forecas
+ t: https://tutubanas.github.io/surf-calendar-plugin/#spot=mehdia
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mehdia
 LOCATION:Mehdia
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Mehdia 7.2/10 · 1.7m 11s NW · 6kn W
+DESCRIPTION:👍 Mehdia 7.2/10 · 1.7m 11s NW · 6kn WNW
 TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:9a12a637b19a7040@surf-windows
-DTSTAMP:20261229T000000Z
+DTSTAMP:20261229T030000Z
 DTSTART:20270104T080000Z
 DTEND:20270104T130000Z
 SUMMARY:🔥 Mehdia 8.5/10 · 1.6m 11s NW · 4kn E
@@ -194,7 +214,7 @@ DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: low. 4 wave models s
  \nMon 10:00     7.5   1.5m 10.8s  NW   1.4m           4kn (g8) ENE glassy\
  nMon 11:00     5.6   1.5m 10.7s  NW   1.4m           5kn (g8)   N onshore\
  nMon 12:00     5.2   1.5m 10.7s  NW   1.4m           6kn (g8)   N onshore\
- n\nGenerated 2026-12-29 00:00 UTC from Open-Meteo.\n\nFull forecast: https
+ n\nGenerated 2026-12-29 03:00 UTC from Open-Meteo.\n\nFull forecast: https
  ://tutubanas.github.io/surf-calendar-plugin/#spot=mehdia
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mehdia
 LOCATION:Mehdia

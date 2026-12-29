@@ -8,33 +8,58 @@ X-WR-TIMEZONE:Europe/Vienna
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:e05c99edf0c85d2b@surf-windows
-DTSTAMP:20261229T000000Z
-DTSTART:20261229T120000Z
+UID:253b10ccc0ef380c@surf-windows
+DTSTAMP:20261229T030000Z
+DTSTART:20261229T110000Z
 DTEND:20261229T150000Z
-SUMMARY:🤏 Saalbach-Hinterglemm 5/10 · 53 cm of snow · sunny · 0°C
-DESCRIPTION:Best 5/10 at 13:00. Forecast confidence: high.\n\nHour (local) 
-  score  new snow  sky           temp   wind\nTue 13:00       5      1 cm  
-  sunny            0°C    8 km/h (g30)\nTue 14:00       5      1 cm   sunn
- y            0°C    7 km/h (g30)\nTue 15:00       5      1 cm   sunny    
-         0°C    7 km/h (g29)\n\nWeather at 1730 m. Snow depth and new snow
-  are the weather model's numbers\, not the resort's own snow report.\nNote
- s: Huge circuit of mostly cruising runs.\nGenerated 2026-12-29 00:00 UTC f
- rom Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calenda
- r-plugin/#spot=saalbach
+SUMMARY:🤏 Saalbach-Hinterglemm 5/10 · 53 cm of snow · sunny · -0°C
+DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: high.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nTue 12:00       5      1 cm  
+  sunny           -0°C    7 km/h (g27)\nTue 13:00       5      1 cm   sunn
+ y           -0°C    7 km/h (g27)\nTue 14:00       5      1 cm   sunny    
+         0°C    7 km/h (g26)\nTue 15:00       5      1 cm   sunny         
+    0°C    6 km/h (g25)\n\nWeather at 1730 m. Snow depth and new snow are 
+ the weather model's numbers\, not the resort's own snow report.\nNotes: Hu
+ ge circuit of mostly cruising runs.\nGenerated 2026-12-29 03:00 UTC from O
+ pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
+ gin/#spot=saalbach
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saalbach
 LOCATION:Saalbach-Hinterglemm
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Saalbach-Hinterglemm 5/10 · 53 cm of snow · sunny · 0°
- C
+DESCRIPTION:🤏 Saalbach-Hinterglemm 5/10 · 53 cm of snow · sunny · -0
+ °C
 TRIGGER;VALUE=DATE-TIME:20261229T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:dc1d2ece3d3bc6d4@surf-windows
+DTSTAMP:20261229T030000Z
+DTSTART:20261230T100000Z
+DTEND:20261230T120000Z
+SUMMARY:🤏 Saalbach-Hinterglemm 5/10 · 51 cm of snow · sunny · -1°C
+DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: high.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nWed 11:00       5      0 cm  
+  sunny           -1°C    4 km/h (g19)\nWed 12:00       5      0 cm   sunn
+ y           -0°C    4 km/h (g16)\n\nWeather at 1730 m. Snow depth and new
+  snow are the weather model's numbers\, not the resort's own snow report.\
+ nNotes: Huge circuit of mostly cruising runs.\nGenerated 2026-12-29 03:00 
+ UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-ca
+ lendar-plugin/#spot=saalbach
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saalbach
+LOCATION:Saalbach-Hinterglemm
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Saalbach-Hinterglemm 5/10 · 51 cm of snow · sunny · -1
+ °C
+TRIGGER;VALUE=DATE-TIME:20261230T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:3ee559fbf6cf8093@surf-windows
-DTSTAMP:20261229T000000Z
+DTSTAMP:20261229T030000Z
 DTSTART:20261231T130000Z
 DTEND:20261231T150000Z
 SUMMARY:🤏 Saalbach-Hinterglemm 5/10 · 5 cm new snow · snowing · -3°C
@@ -43,7 +68,7 @@ DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: medium.\n\nHour (local
     snowing         -3°C    8 km/h (g43)\nThu 15:00       5      7 cm   sn
  owing         -3°C    8 km/h (g45)\n\nWeather at 1730 m. Snow depth and n
  ew snow are the weather model's numbers\, not the resort's own snow report
- .\nNotes: Huge circuit of mostly cruising runs.\nGenerated 2026-12-29 00:0
+ .\nNotes: Huge circuit of mostly cruising runs.\nGenerated 2026-12-29 03:0
  0 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-
  calendar-plugin/#spot=saalbach
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saalbach
@@ -58,22 +83,22 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:617474e3b732ab7e@surf-windows
-DTSTAMP:20261229T000000Z
+DTSTAMP:20261229T030000Z
 DTSTART:20270101T080000Z
 DTEND:20270101T150000Z
-SUMMARY:🔥 Saalbach-Hinterglemm 8.5/10 · 15 cm new snow · sunny · -7°
+SUMMARY:🔥 Saalbach-Hinterglemm 8.5/10 · 14 cm new snow · sunny · -4°
  C
-DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nFri 09:00     8.5     15 cm 
-   sunny           -7°C    5 km/h (g32)\nFri 10:00     8.5     15 cm   sun
- ny           -7°C    7 km/h (g32)\nFri 11:00     8.5     15 cm   sunny   
+DESCRIPTION:Best 8.5/10 at 12:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nFri 09:00       5     15 cm 
+   foggy           -7°C    5 km/h (g32)\nFri 10:00       5     15 cm   fog
+ gy           -7°C    7 km/h (g32)\nFri 11:00       5     15 cm   foggy   
          -6°C    8 km/h (g53)\nFri 12:00     8.5     14 cm   sunny        
     -4°C    8 km/h (g53)\nFri 13:00     8.5     11 cm   sunny           -3
  °C   10 km/h (g53)\nFri 14:00       6      9 cm   partly sunny    -2°C  
   12 km/h (g66)\nFri 15:00       6      7 cm   partly sunny    -1°C   14 k
  m/h (g66)\n\nWeather at 1730 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Huge circuit of 
- mostly cruising runs.\nGenerated 2026-12-29 00:00 UTC from Open-Meteo.\n\n
+ mostly cruising runs.\nGenerated 2026-12-29 03:00 UTC from Open-Meteo.\n\n
  Full forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=saal
  bach
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saalbach
@@ -81,14 +106,14 @@ LOCATION:Saalbach-Hinterglemm
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Saalbach-Hinterglemm 8.5/10 · 15 cm new snow · sunny · 
- -7°C
+DESCRIPTION:🔥 Saalbach-Hinterglemm 8.5/10 · 14 cm new snow · sunny · 
+ -4°C
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:05071a773f3859f1@surf-windows
-DTSTAMP:20261229T000000Z
+DTSTAMP:20261229T030000Z
 DTSTART:20270102T100000Z
 DTEND:20270102T150000Z
 SUMMARY:🤏 Saalbach-Hinterglemm 6/10 · 60 cm of snow · sunny · -4°C
@@ -100,7 +125,7 @@ DESCRIPTION:Best 6/10 at 13:00. Forecast confidence: low.\n\nHour (local)
   -4°C    7 km/h (g25)\nSat 15:00       5      0 cm   partly sunny    -4°
  C    6 km/h (g25)\n\nWeather at 1730 m. Snow depth and new snow are the we
  ather model's numbers\, not the resort's own snow report.\nNotes: Huge cir
- cuit of mostly cruising runs.\nGenerated 2026-12-29 00:00 UTC from Open-Me
+ cuit of mostly cruising runs.\nGenerated 2026-12-29 03:00 UTC from Open-Me
  teo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#s
  pot=saalbach
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saalbach
@@ -115,7 +140,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:b9490ad48dcd478a@surf-windows
-DTSTAMP:20261229T000000Z
+DTSTAMP:20261229T030000Z
 DTSTART:20270103T120000Z
 DTEND:20270103T150000Z
 SUMMARY:👍 Saalbach-Hinterglemm 6.5/10 · 11 cm new snow · snowing · -2
@@ -126,7 +151,7 @@ DESCRIPTION:Best 6.5/10 at 15:00. Forecast confidence: low.\n\nHour (local)
  wing         -2°C    6 km/h (g32)\nSun 15:00     6.5     11 cm   snowing 
          -2°C    5 km/h (g32)\n\nWeather at 1730 m. Snow depth and new sno
  w are the weather model's numbers\, not the resort's own snow report.\nNot
- es: Huge circuit of mostly cruising runs.\nGenerated 2026-12-29 00:00 UTC 
+ es: Huge circuit of mostly cruising runs.\nGenerated 2026-12-29 03:00 UTC 
  from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calend
  ar-plugin/#spot=saalbach
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saalbach
@@ -141,7 +166,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:91d3d546a6c6698a@surf-windows
-DTSTAMP:20261229T000000Z
+DTSTAMP:20261229T030000Z
 DTSTART:20270104T080000Z
 DTEND:20270104T150000Z
 SUMMARY:👍 Saalbach-Hinterglemm 7.5/10 · 25 cm new snow · snowing · -8
@@ -156,7 +181,7 @@ DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
    7 km/h (g31)\nMon 15:00     6.5     18 cm   snowing         -7°C    7 k
  m/h (g31)\n\nWeather at 1730 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Huge circuit of 
- mostly cruising runs.\nGenerated 2026-12-29 00:00 UTC from Open-Meteo.\n\n
+ mostly cruising runs.\nGenerated 2026-12-29 03:00 UTC from Open-Meteo.\n\n
  Full forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=saal
  bach
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saalbach
