@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-bf5b6e6d880e5caa@surf-windows
-DTSTAMP:20261229T060000Z
+DTSTAMP:20261229T070000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T172200Z
 SUMMARY:🔥 Almagreira 10/10 · 2.4m 14s NW · 2kn ESE
@@ -19,13 +19,13 @@ DESCRIPTION:Best 10/10 at 11:00. Forecast confidence: high. 5 wave models s
  y\nTue 09:00       8   2.4m 13.5s  NW   2.4m           4kn (g4) ESE glassy
  \nTue 10:00       8   2.4m 13.5s  NW   2.3m           3kn (g4)  SE glassy\
  nTue 11:00      10   2.4m 13.5s  NW   2.2m           2kn (g5) ESE glassy\n
- Tue 12:00      10   2.3m 13.5s  NW   2.2m           3kn (g5)   E glassy\nT
+ Tue 12:00      10   2.3m 13.5s  NW   2.2m           3kn (g6)   E glassy\nT
  ue 13:00      10   2.3m 13.5s  NW   2.2m           3kn (g6)   E glassy\nTu
  e 14:00       9   2.3m 13.5s  NW   2.2m           3kn (g6) ENE glassy\nTue
   15:00     8.5   2.3m 13.5s  NW   2.2m           3kn (g6) NNE glassy\nTue 
  16:00     8.5   2.2m 13.5s  NW   2.1m           5kn (g6)   N onshore\nTue 
  17:00     8.5   2.2m 13.5s  NW   2.1m           5kn (g6)   N onshore\n\nGe
- nerated 2026-12-29 06:00 UTC from Open-Meteo.\n\nFull forecast: https://tu
+ nerated 2026-12-29 07:00 UTC from Open-Meteo.\n\nFull forecast: https://tu
  tubanas.github.io/surf-calendar-plugin/#spot=almagreira
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=almagreira
 LOCATION:Almagreira
@@ -38,7 +38,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-6dce512df17734bd@surf-windows
-DTSTAMP:20261229T060000Z
+DTSTAMP:20261229T070000Z
 DTSTART:20261230T080000Z
 DTEND:20261230T172200Z
 SUMMARY:🔥 Almagreira 9/10 · 2.1m 14s NW · 6kn NNE
@@ -46,16 +46,16 @@ DESCRIPTION:Best 9/10 at 10:00. Forecast confidence: high. 5 wave models sa
  y 1.7 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  win
  d\nWed 08:00     8.5   2.1m 13.6s  NW   2.0m           2kn (g6)   W glassy
  \nWed 09:00     8.5   2.1m 13.6s  NW   2.0m           4kn (g8) NNE glassy\
- nWed 10:00       9   2.1m 13.6s  NW   2.0m           6kn (g10) NNE cross\n
- Wed 11:00     6.5   2.1m 13.7s  NW   2.0m           8kn (g11)   N onshore\
- nWed 12:00     6.5   2.1m 13.7s  NW   2.0m          12kn (g14)   N onshore
- \nWed 13:00     6.5   2.0m 13.7s  NW   2.0m          12kn (g15)   N onshor
- e\nWed 14:00     6.5   2.0m 13.7s  NW   2.0m          11kn (g15)   N onsho
- re\nWed 15:00     6.5   2.0m 13.5s  NW   1.9m           9kn (g13)   N onsh
- ore\nWed 16:00     6.5   2.0m 13.6s  NW   1.9m           9kn (g12) NNW ons
- hore\nWed 17:00     6.5   2.0m 13.6s  NW   1.9m           8kn (g12) NNW on
- shore\n\nGenerated 2026-12-29 06:00 UTC from Open-Meteo.\n\nFull forecast:
-  https://tutubanas.github.io/surf-calendar-plugin/#spot=almagreira
+ nWed 10:00       9   2.1m 13.6s  NW   2.0m           6kn (g9) NNE cross\nW
+ ed 11:00     6.5   2.1m 13.7s  NW   2.0m           8kn (g10)   N onshore\n
+ Wed 12:00     6.5   2.1m 13.7s  NW   2.0m          12kn (g14)   N onshore\
+ nWed 13:00     6.5   2.0m 13.7s  NW   2.0m          12kn (g15)   N onshore
+ \nWed 14:00     6.5   2.0m 13.7s  NW   2.0m          11kn (g15)   N onshor
+ e\nWed 15:00     6.5   2.0m 13.5s  NW   1.9m           9kn (g13)   N onsho
+ re\nWed 16:00     6.5   2.0m 13.6s  NW   1.9m           9kn (g12) NNW onsh
+ ore\nWed 17:00     6.5   2.0m 13.6s  NW   1.9m           8kn (g12) NNW ons
+ hore\n\nGenerated 2026-12-29 07:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://tutubanas.github.io/surf-calendar-plugin/#spot=almagreira
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=almagreira
 LOCATION:Almagreira
 TRANSP:TRANSPARENT
@@ -63,49 +63,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Almagreira 9/10 · 2.1m 14s NW · 6kn NNE
 TRIGGER;VALUE=DATE-TIME:20261230T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-9b50dabfb00e4b9e@surf-windows
-DTSTAMP:20261229T060000Z
-DTSTART:20270104T120000Z
-DTEND:20270104T150000Z
-SUMMARY:👍 Almagreira 7/10 · 2.1m 10s NW · 6kn WNW
-DESCRIPTION:Best 7/10 at 12:00. Forecast confidence: low. 4 wave models say
-  1.9 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 12:00       7   2.1m  9.8s  NW   1.7m           6kn (g9) WNW onshore
- \nMon 13:00       7   2.0m  9.8s  NW   1.7m           6kn (g11)   W onshor
- e\nMon 14:00       7   2.0m  9.8s  NW   1.7m           6kn (g11)   W onsho
- re\n\nGenerated 2026-12-29 06:00 UTC from Open-Meteo.\n\nFull forecast: ht
- tps://tutubanas.github.io/surf-calendar-plugin/#spot=almagreira
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=almagreira
-LOCATION:Almagreira
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Almagreira 7/10 · 2.1m 10s NW · 6kn WNW
-TRIGGER;VALUE=DATE-TIME:20270104T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-78328f8a6ba4625a@surf-windows
-DTSTAMP:20261229T060000Z
-DTSTART:20270104T160000Z
-DTEND:20270104T172600Z
-SUMMARY:👍 Almagreira 7/10 · 1.9m 10s NW · 6kn W
-DESCRIPTION:Best 7/10 at 16:00. Forecast confidence: low. 4 wave models say
-  1.9 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 16:00       7   1.9m  9.9s  NW   1.6m           6kn (g9)   W onshore
- \nMon 17:00       7   1.9m  9.9s  NW   1.6m           6kn (g9)   W onshore
- \n\nGenerated 2026-12-29 06:00 UTC from Open-Meteo.\n\nFull forecast: http
- s://tutubanas.github.io/surf-calendar-plugin/#spot=almagreira
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=almagreira
-LOCATION:Almagreira
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Almagreira 7/10 · 1.9m 10s NW · 6kn W
-TRIGGER;VALUE=DATE-TIME:20270104T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
