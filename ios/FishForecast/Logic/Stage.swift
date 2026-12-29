@@ -105,7 +105,7 @@ enum StageFiles {
           window.addEventListener('unhandledrejection', e => tell({error: String(e.reason)}));
           tell({can});
           // how fine the picture is drawn for sixty a second: the app remembers it, so the next one does not begin with finding out
-          const pace = k => { if (can && RIDE.ease) { RIDE.ease.k = Math.min(1, Math.max(0.64, k)); drawn = RIDE.ease.k; } };
+          const pace = k => { if (can && RIDE.ease) { RIDE.ease.k = Math.min(1, Math.max(0.8, k)); drawn = RIDE.ease.k; } };
           const look = () => { if (RIDE.ease && RIDE.ease.k !== drawn) { drawn = RIDE.ease.k; tell({pace: drawn}); } };
           // a phone that is hot gets thirty pictures a second
           const calm = on => { if (can) RIDE.calm = !!on; };
