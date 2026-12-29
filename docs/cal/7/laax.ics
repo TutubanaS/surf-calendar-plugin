@@ -8,30 +8,27 @@ X-WR-TIMEZONE:Europe/Zurich
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from7-f468579607bba6ee@surf-windows
-DTSTAMP:20261229T210000Z
-DTSTART:20270102T080000Z
-DTEND:20270102T150000Z
-SUMMARY:🔥 Laax 8.5/10 · 13 cm new snow · sunny · -12°C
-DESCRIPTION:Best 8.5/10 at 13:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nSat 09:00     7.5     13 cm 
-   sunny          -12°C   10 km/h (g29)\nSat 10:00     7.5     13 cm   sun
- ny          -12°C    7 km/h (g29)\nSat 11:00     7.5     13 cm   sunny   
-        -12°C    6 km/h (g24)\nSat 12:00     7.5     13 cm   sunny        
-   -12°C    5 km/h (g24)\nSat 13:00     8.5     13 cm   sunny          -12
- °C    4 km/h (g24)\nSat 14:00     7.5     13 cm   partly sunny   -12°C  
-   3 km/h (g20)\nSat 15:00     7.5     13 cm   partly sunny   -12°C    3 k
- m/h (g20)\n\nWeather at 2380 m. Snow depth and new snow are the weather mo
- del's numbers\, not the resort's own snow report.\nNotes: Big parks\, a sn
- owboard favourite.\nGenerated 2026-12-29 21:00 UTC from Open-Meteo.\n\nFul
- l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=laax
+UID:from7-cdef853a0ee65e78@surf-windows
+DTSTAMP:20261229T230000Z
+DTSTART:20270101T090000Z
+DTEND:20270101T120000Z
+SUMMARY:👍 Laax 7.5/10 · 13 cm new snow · partly sunny · -12°C
+DESCRIPTION:Best 7.5/10 at 10:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nFri 10:00     7.5     13 
+ cm   partly sunny   -12°C    6 km/h (g28)\nFri 11:00     7.5     12 cm   
+ partly sunny   -11°C    8 km/h (g32)\nFri 12:00     7.5     11 cm   partl
+ y sunny   -10°C   10 km/h (g43)\n\nWeather at 2380 m. Snow depth and new 
+ snow are the weather model's numbers\, not the resort's own snow report.\n
+ Notes: Big parks\, a snowboard favourite.\nGenerated 2026-12-29 23:00 UTC 
+ from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calend
+ ar-plugin/#spot=laax
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=laax
 LOCATION:Laax
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Laax 8.5/10 · 13 cm new snow · sunny · -12°C
-TRIGGER;VALUE=DATE-TIME:20270102T050000Z
+DESCRIPTION:👍 Laax 7.5/10 · 13 cm new snow · partly sunny · -12°C
+TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

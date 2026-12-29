@@ -8,25 +8,28 @@ X-WR-TIMEZONE:Europe/Zurich
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from8-b18c72e20391bbc7@surf-windows
-DTSTAMP:20261229T210000Z
-DTSTART:20270102T110000Z
+UID:from8-dda6b917fd676992@surf-windows
+DTSTAMP:20261229T230000Z
+DTSTART:20270102T080000Z
 DTEND:20270102T130000Z
-SUMMARY:🔥 Saas-Fee 8.5/10 · 21 cm new snow · sunny · -14°C
-DESCRIPTION:Best 8.5/10 at 12:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nSat 12:00     8.5     21 cm 
-   sunny          -14°C   12 km/h (g68)\nSat 13:00     8.5     21 cm   sun
- ny          -14°C   12 km/h (g68)\n\nWeather at 3000 m. Snow depth and ne
- w snow are the weather model's numbers\, not the resort's own snow report.
- \nNotes: Glacier resort\, snow-sure.\nGenerated 2026-12-29 21:00 UTC from 
- Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-pl
- ugin/#spot=saas-fee
+SUMMARY:🔥 Saas-Fee 8.5/10 · 35 cm new snow · snowing · -8°C
+DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nSat 09:00     8.5     35 cm 
+   snowing         -8°C   13 km/h (g64)\nSat 10:00     8.5     37 cm   sno
+ wing         -8°C   13 km/h (g64)\nSat 11:00     8.5     38 cm   snowing 
+         -7°C   13 km/h (g62)\nSat 12:00     8.5     40 cm   snowing      
+    -7°C   14 km/h (g62)\nSat 13:00     8.5     41 cm   snowing         -7
+ °C   14 km/h (g62)\n\nWeather at 3000 m. Snow depth and new snow are the 
+ weather model's numbers\, not the resort's own snow report.\nNotes: Glacie
+ r resort\, snow-sure.\nGenerated 2026-12-29 23:00 UTC from Open-Meteo.\n\n
+ Full forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=saas
+ -fee
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saas-fee
 LOCATION:Saas-Fee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Saas-Fee 8.5/10 · 21 cm new snow · sunny · -14°C
+DESCRIPTION:🔥 Saas-Fee 8.5/10 · 35 cm new snow · snowing · -8°C
 TRIGGER;VALUE=DATE-TIME:20270102T050000Z
 END:VALARM
 END:VEVENT

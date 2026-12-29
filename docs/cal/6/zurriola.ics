@@ -9,54 +9,31 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-3052bff7834f0379@surf-windows
-DTSTAMP:20261229T210000Z
+DTSTAMP:20261229T230000Z
 DTSTART:20261230T080000Z
 DTEND:20261230T164000Z
-SUMMARY:🔥 San Sebastián (Zurriola) 9/10 · 2.0m 13s NW · 7kn WSW
-DESCRIPTION:Best 9/10 at 16:00. Forecast confidence: high. 5 wave models sa
- y 1.7 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nWed 09:00       8   2.1m 13.5s  NW   1.4m           4kn (g6) SSW glassy
- \nWed 10:00       8   2.1m 13.5s  NW   1.4m           4kn (g6) SSW glassy\
- nWed 11:00     7.5   2.1m 13.5s  NW   1.4m           4kn (g6) WSW glassy\n
- Wed 12:00     8.5   2.1m 13.4s  NW   1.3m           6kn (g8) WSW cross\nWe
- d 13:00     8.5   2.1m 13.3s  NW   1.3m           5kn (g8) WSW glassy\nWed
-  14:00     8.5   2.0m 13.2s  NW   1.3m           5kn (g8) WSW cross\nWed 1
- 5:00     6.5   2.0m 13.2s  NW   1.3m           6kn (g9)   W onshore\nWed 1
- 6:00       9   2.0m 13.2s  NW   1.3m           7kn (g10) WSW cross\nWed 17
- :00       9   2.0m 13.2s  NW   1.3m           6kn (g10)  SW cross\n\nCheck
-  the webcam before you go: https://webcamzurriola.com/\nGenerated 2026-12-
- 29 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.i
- o/surf-calendar-plugin/#spot=zurriola
+SUMMARY:🔥 San Sebastián (Zurriola) 9/10 · 2.0m 13s NW · 6kn SW
+DESCRIPTION:Best 9/10 at 17:00. Forecast confidence: high. 5 wave models sa
+ y 1.6 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nWed 09:00       8   2.1m 13.5s  NW   1.4m           5kn (g6) SSW glassy
+ \nWed 10:00       7   2.1m 13.5s  NW   1.4m           4kn (g6) SSW glassy\
+ nWed 11:00     7.5   2.1m 13.4s  NW   1.4m           5kn (g7)  SW glassy\n
+ Wed 12:00     8.5   2.1m 13.3s  NW   1.3m           5kn (g7)  SW cross\nWe
+ d 13:00     8.5   2.1m 13.2s  NW   1.3m           6kn (g9)  SW cross\nWed 
+ 14:00     8.5   2.0m 13.1s  NW   1.3m           5kn (g8) WSW cross\nWed 15
+ :00     8.5   2.0m 13.0s  NW   1.3m           5kn (g8)   W onshore\nWed 16
+ :00     8.5   2.0m 12.9s  NW   1.3m           6kn (g10)   W cross\nWed 17:
+ 00       9   2.0m 13.1s  NW   1.3m           6kn (g9)  SW cross\n\nCheck t
+ he webcam before you go: https://webcamzurriola.com/\nGenerated 2026-12-29
+  23:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/
+ surf-calendar-plugin/#spot=zurriola
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zurriola
 LOCATION:San Sebastián (Zurriola)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 San Sebastián (Zurriola) 9/10 · 2.0m 13s NW · 7kn WSW
+DESCRIPTION:🔥 San Sebastián (Zurriola) 9/10 · 2.0m 13s NW · 6kn SW
 TRIGGER;VALUE=DATE-TIME:20261230T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-dc592097738db04a@surf-windows
-DTSTAMP:20261229T210000Z
-DTSTART:20270104T080000Z
-DTEND:20270104T100000Z
-SUMMARY:👍 San Sebastián (Zurriola) 7.5/10 · 2.0m 10s NW · 15kn SSW
-DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low. 4 wave models s
- ay 1.6 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nMon 09:00     7.5   2.0m  9.6s  NW   1.2m          15kn (g13) SSW offs
- hore\nMon 10:00     6.5   1.9m  9.9s  NW   1.1m          15kn (g13) SSW of
- fshore\n\nCheck the webcam before you go: https://webcamzurriola.com/\nGen
- erated 2026-12-29 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tut
- ubanas.github.io/surf-calendar-plugin/#spot=zurriola
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zurriola
-LOCATION:San Sebastián (Zurriola)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 San Sebastián (Zurriola) 7.5/10 · 2.0m 10s NW · 15kn SS
- W
-TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
