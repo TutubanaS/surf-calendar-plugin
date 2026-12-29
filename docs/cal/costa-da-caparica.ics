@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:3d892b36b9fd7636@surf-windows
-DTSTAMP:20261229T120000Z
+DTSTAMP:20261229T150000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T172300Z
 SUMMARY:👍 Costa da Caparica 7.5/10 · 1.4m 14s W · 8kn ENE
@@ -22,11 +22,11 @@ DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: medium. 5 wave model
   ENE offshore\nTue 12:00     7.5   1.4m 13.5s   W   0.8m           6kn (g1
  0) ENE offshore\nTue 13:00     7.5   1.4m 13.5s   W   0.8m           5kn (
  g9) ENE offshore\nTue 14:00     7.5   1.4m 13.5s   W   0.8m           4kn 
- (g7) ENE glassy\nTue 15:00     7.5   1.4m 13.5s   W   0.8m           2kn (
+ (g6)   E glassy\nTue 15:00     7.5   1.4m 13.5s   W   0.8m           2kn (
  g5) ENE glassy\nTue 16:00     6.5   1.4m 13.5s   W   0.8m           2kn (g
  4)  SE glassy\nTue 17:00     6.5   1.4m 13.5s   W   0.8m           2kn (g4
  )   N glassy\n\nCheck the webcam before you go: https://beachcam.meo.pt/li
- vecams/costa-da-caparica/\nGenerated 2026-12-29 12:00 UTC from Open-Meteo.
+ vecams/costa-da-caparica/\nGenerated 2026-12-29 15:00 UTC from Open-Meteo.
  \n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=
  costa-da-caparica
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=costa-da-caparic
@@ -41,20 +41,20 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:4d8dd60c1340b3d0@surf-windows
-DTSTAMP:20261229T120000Z
+DTSTAMP:20261229T150000Z
 DTSTART:20261230T080000Z
 DTEND:20261230T140000Z
-SUMMARY:🤏 Costa da Caparica 5/10 · 1.2m 13s W · 3kn NE
+SUMMARY:🤏 Costa da Caparica 5/10 · 1.2m 13s W · 3kn ENE
 DESCRIPTION:Best 5/10 at 08:00. Forecast confidence: medium. 5 wave models 
  say 0.9 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nWed 08:00       5   1.2m 13.0s   W   0.7m           3kn (g5)  NE glas
- sy\nWed 09:00       5   1.2m 13.1s   W   0.7m           3kn (g5)  NE glass
+ ind\nWed 08:00       5   1.2m 12.9s   W   0.7m           3kn (g5) ENE glas
+ sy\nWed 09:00       5   1.2m 12.9s   W   0.7m           3kn (g5)  NE glass
  y\nWed 10:00       5   1.2m 13.1s   W   0.7m           3kn (g5)  NE glassy
  \nWed 11:00       5   1.2m 13.1s   W   0.7m           2kn (g5)  NE glassy\
- nWed 12:00       5   1.2m 13.1s   W   0.7m           2kn (g5)  NE glassy\n
+ nWed 12:00       5   1.2m 13.2s   W   0.7m           3kn (g5)  NE glassy\n
  Wed 13:00       5   1.2m 14.4s   W   0.7m           3kn (g5)   W glassy\n\
  nCheck the webcam before you go: https://beachcam.meo.pt/livecams/costa-da
- -caparica/\nGenerated 2026-12-29 12:00 UTC from Open-Meteo.\n\nFull foreca
+ -caparica/\nGenerated 2026-12-29 15:00 UTC from Open-Meteo.\n\nFull foreca
  st: https://tutubanas.github.io/surf-calendar-plugin/#spot=costa-da-capari
  ca
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=costa-da-caparic
@@ -63,26 +63,26 @@ LOCATION:Costa da Caparica
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Costa da Caparica 5/10 · 1.2m 13s W · 3kn NE
+DESCRIPTION:🤏 Costa da Caparica 5/10 · 1.2m 13s W · 3kn ENE
 TRIGGER;VALUE=DATE-TIME:20261230T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ec6909ee6bb402f3@surf-windows
-DTSTAMP:20261229T120000Z
+DTSTAMP:20261229T150000Z
 DTSTART:20261231T080000Z
 DTEND:20261231T140000Z
-SUMMARY:🤏 Costa da Caparica 5/10 · 1.5m 14s W · 11kn N
+SUMMARY:🤏 Costa da Caparica 5/10 · 1.5m 13s W · 11kn N
 DESCRIPTION:Best 5/10 at 08:00. Forecast confidence: low. 5 wave models say
-  1.0 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 08:00       5   1.5m 13.5s   W   0.8m          11kn (g15)   N cross\
- nThu 09:00       5   1.6m 13.5s   W   0.8m          10kn (g15)   N cross\n
- Thu 10:00       5   1.7m 14.2s   W   0.9m          10kn (g14)   N cross\nT
- hu 11:00       5   1.8m 15.4s   W   1.0m          11kn (g16)   N cross\nTh
- u 12:00       5   1.8m 16.2s   W   1.1m          13kn (g17)   N cross\nThu
+  1.0 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nThu 08:00       5   1.5m 13.3s   W   0.8m          11kn (g16)   N cross\
+ nThu 09:00       5   1.6m 13.5s   W   0.8m          11kn (g16)   N cross\n
+ Thu 10:00       5   1.7m 13.5s   W   0.9m          11kn (g15)   N cross\nT
+ hu 11:00       5   1.8m 15.4s   W   1.0m          12kn (g17)   N cross\nTh
+ u 12:00       5   1.8m 16.2s   W   1.1m          13kn (g18)   N cross\nThu
   13:00       5   2.0m 16.1s   W   1.1m          13kn (g19)   N cross\n\nCh
  eck the webcam before you go: https://beachcam.meo.pt/livecams/costa-da-ca
- parica/\nGenerated 2026-12-29 12:00 UTC from Open-Meteo.\n\nFull forecast:
+ parica/\nGenerated 2026-12-29 15:00 UTC from Open-Meteo.\n\nFull forecast:
   https://tutubanas.github.io/surf-calendar-plugin/#spot=costa-da-caparica
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=costa-da-caparic
  a
@@ -90,34 +90,35 @@ LOCATION:Costa da Caparica
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Costa da Caparica 5/10 · 1.5m 14s W · 11kn N
+DESCRIPTION:🤏 Costa da Caparica 5/10 · 1.5m 13s W · 11kn N
 TRIGGER;VALUE=DATE-TIME:20261231T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e766510cd79f71c5@surf-windows
-DTSTAMP:20261229T120000Z
+DTSTAMP:20261229T150000Z
 DTSTART:20270101T080000Z
-DTEND:20270101T130000Z
-SUMMARY:👍 Costa da Caparica 7.5/10 · 2.7m 15s NW · 2kn NNE
+DTEND:20270101T140000Z
+SUMMARY:👍 Costa da Caparica 7.5/10 · 2.7m 15s NW · 3kn NNE
 DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: medium. 4 wave model
  s say 2.2 to 3.3 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nFri 08:00     7.5   2.7m 14.6s  NW   1.3m           2kn (g5) NNE gl
- assy\nFri 09:00     7.5   2.7m 14.6s  NW   1.3m           2kn (g4) NNE gla
- ssy\nFri 10:00     7.5   2.6m 14.6s  NW   1.2m           2kn (g5) NNW glas
- sy\nFri 11:00       7   2.6m 14.5s  NW   1.2m           4kn (g6)  NW glass
+  wind\nFri 08:00     7.5   2.7m 14.6s  NW   1.3m           3kn (g7) NNE gl
+ assy\nFri 09:00     7.5   2.7m 14.6s  NW   1.3m           3kn (g8) NNE gla
+ ssy\nFri 10:00     7.5   2.6m 14.6s  NW   1.3m           4kn (g8) NNW glas
+ sy\nFri 11:00       7   2.6m 14.5s  NW   1.3m           4kn (g7)  NW glass
  y\nFri 12:00       7   2.5m 14.4s  NW   1.2m           6kn (g9) WNW onshor
- e\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/cost
- a-da-caparica/\nGenerated 2026-12-29 12:00 UTC from Open-Meteo.\n\nFull fo
- recast: https://tutubanas.github.io/surf-calendar-plugin/#spot=costa-da-ca
- parica
+ e\nFri 13:00       5   2.5m 14.4s  NW   1.2m           7kn (g11) WNW onsho
+ re\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/cos
+ ta-da-caparica/\nGenerated 2026-12-29 15:00 UTC from Open-Meteo.\n\nFull f
+ orecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=costa-da-c
+ aparica
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=costa-da-caparic
  a
 LOCATION:Costa da Caparica
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Costa da Caparica 7.5/10 · 2.7m 15s NW · 2kn NNE
+DESCRIPTION:👍 Costa da Caparica 7.5/10 · 2.7m 15s NW · 3kn NNE
 TRIGGER;VALUE=DATE-TIME:20270101T060000Z
 END:VALARM
 END:VEVENT
