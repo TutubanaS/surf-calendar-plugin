@@ -22,9 +22,6 @@ struct GearStageCard: View {
     let covered: Bool
     /// The group is the snowboards: the button that hands them over says so.
     var boarding = false
-    /// How much of the sheet is seen: the picture grows to nearly all of it for whoever rides, and `grow` tells the sheet.
-    var room = CGSize.zero
-    var grow: (Bool) -> Void = { _ in }
     let choose: (String) -> Void
     let setDay: (Bool) -> Void
     /// The way to the book of the boards, for a group that has one: whether the thing on the stage has a page in
@@ -36,27 +33,22 @@ struct GearStageCard: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     @State private var inSight = true
-    /// The reader rides: the tilt of the phone steers whoever is on the stage. Before that a small card says how.
+    /// The picture fills the whole screen (`RideScreen`): first how it goes, then the ride, in which the tilt of the
+    /// phone steers whoever is on the stage.
+    @State private var full = false
     @State private var riding = false
-    @State private var learning = false
+    @Namespace private var zoom
     /// Whether the picture can be ridden at all: on the day shown, or on the one the thing was made for.
     private var rideable: Bool { !reduceMotion && (runner.rides.now || runner.rides.made) }
     /// Whether the row of chips goes on to the left and to the right of what is seen.
     @State private var more = [false, true]
 
-    /// The picture's shape: 8 to 7 in the card, and nearly the whole sheet from the lesson to the end of the ride.
-    private var grown: Bool { riding || learning }
-    private var shape: CGFloat {
-        guard grown, room.width > 100, room.height > 400 else { return 8 / 7 }
-        return min(8 / 7, (room.width - 32) / (room.height - 60 - 6))
-    }
-
-    private var change: Animation { reduceMotion ? .easeOut(duration: 0.15) : .easeInOut(duration: grown ? 0.45 : 0.28) }
+    private var change: Animation { reduceMotion ? .easeOut(duration: 0.15) : .easeInOut(duration: 0.28) }
 
     var body: some View {
         let show = StageShow(current, day: day)
         let order = StageOrder(current, world: world, day: show.day, still: reduceMotion, play: riding && rideable)
-        let playing = inSight && scenePhase == .active && !covered
+        let playing = (inSight || full) && scenePhase == .active && !covered
         VStack(alignment: .leading, spacing: 0) {
             controls(show)
             ZStack {
@@ -64,30 +56,13 @@ struct GearStageCard: View {
                 Color(hex: world == .ski ? 0x26365C : 0x18343F)
                 StagePicture(runner: runner)
             }
-            .aspectRatio(shape, contentMode: .fit)
+            .aspectRatio(8 / 7, contentMode: .fit)
+            .matchedTransitionSource(id: "stage", in: zoom)
             .onGeometryChange(for: Bool.self) { box in
                 // whether any of the picture is in the sheet's page
                 guard let page = box.bounds(of: .scrollView), box.size.height > 1 else { return true }
                 return page.intersects(box.frame(in: .local).insetBy(dx: 0, dy: 8))
             } action: { inSight = $0 }
-            .overlay {
-                if riding {
-                    RideOverlay(runner: runner, waves: world == .surf)
-                        .transition(.opacity)
-                } else if learning {
-                    RideLesson(title: rideName, waves: world == .surf) {
-                        withAnimation(change) {
-                            learning = false
-                            riding = true
-                        }
-                    } close: {
-                        withAnimation(change) { learning = false }
-                    }
-                    .transition(.opacity)
-                }
-            }
-            .animation(change, value: riding)
-            .animation(change, value: rideable)
             VStack(alignment: .leading, spacing: 12) {
                 chips.padding(.horizontal, -14)
                 ZStack(alignment: .topLeading) {
@@ -127,69 +102,71 @@ struct GearStageCard: View {
             }
             .padding(14)
             .padding(.bottom, book == nil ? 0 : -8)
-            .opacity(grown ? 0 : 1)
-            .allowsHitTesting(!grown)
-            .accessibilityHidden(grown)
         }
         // (the card has round corners, but nothing in it is cut by them: a clip over the moving picture made the phone lay the whole card together twice for every picture)
         .background(palette.surface, in: .rect(cornerRadius: 22, style: .continuous))
         .animation(change, value: show)
         .sensoryFeedback(.selection, trigger: current.name)
         .onChange(of: order, initial: true) { runner.show(order) }
-        .onChange(of: grown) { _, now in grow(now) }
         .onChange(of: playing, initial: true) { runner.playing = playing }
         .onChange(of: riding && playing && rideable) { _, now in runner.riding = now }
         .onChange(of: Power.shared.sparing, initial: true) { _, sparing in runner.calm = sparing }
-        .onChange(of: runner.alone) { _, alone in if alone { withAnimation(change) { riding = false } } }
+        .onChange(of: runner.alone) { _, alone in if alone { leave() } }
         .onChange(of: rideable) { _, can in
-            guard !can else { return }
-            riding = false
-            learning = false
+            if !can { leave() }
         }
         .onChange(of: runner.shown) { _, shown in       // (for measuring a ride on a real phone, which nobody holds then)
-            if shown, rideable, Trace.on, UserDefaults.standard.bool(forKey: "ride") { riding = true }
+            if shown, rideable, Trace.on, UserDefaults.standard.bool(forKey: "ride"), !full {
+                enter()
+                riding = true
+            }
         }
         .task { await runner.begin(store) }
         .onDisappear {
+            guard !full else { return }         // (the ride lies over it)
             runner.riding = false
             runner.playing = false
         }
+        .fullScreenCover(isPresented: $full, onDismiss: { runner.wide = false }) {
+            RideScreen(runner: runner, name: tr(word: current.name), title: rideName, waves: world == .surf, riding: riding) {
+                withAnimation(change) { riding = true }
+            } leave: {
+                leave()
+            }
+            .navigationTransition(.zoom(sourceID: "stage", in: zoom))
+            .environment(\.palette, palette)
+            .textSizeTheAppIsMadeFor()
+        }
+    }
+
+    /// The picture goes over into the screen of its own; it stays the one picture there is.
+    private func enter() {
+        runner.wide = true
+        full = true
+    }
+
+    private func leave() {
+        riding = false
+        runner.wide = false
+        full = false
     }
 
     /// The row over the picture, on the card and not on the picture: this day or at its best, and beside it the way to
-    /// ride it, which is the way out while they do. It is as high whatever stands in it. The advice to take nothing has
+    /// ride it. It is as high whatever stands in it. The advice to take nothing has
     /// one day only. Where the two do not fit beside each other the button has a shorter name.
     private func controls(_ show: StageShow) -> some View {
-        Group {
-            if grown {
-                // whoever rides has one way out and nothing else to press: another day or another board would begin another ride
-                HStack(spacing: 10) {
-                    Text(tr(word: current.name))
-                        .font(.headline)
-                        .foregroundStyle(palette.ink)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                    Spacer(minLength: 0)
-                    if riding { ride(tr("Stop")) }
-                }
-                .transition(.opacity)
-            } else {
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 10) {
-                        days(show)
-                        if rideable { ride(rideName) }
-                    }
-                    HStack(spacing: 10) {
-                        days(show)
-                        if rideable { ride(tr("Ride it")) }
-                    }
-                }
-                .transition(.opacity)
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 10) {
+                days(show)
+                if rideable { ride(rideName) }
+            }
+            HStack(spacing: 10) {
+                days(show)
+                if rideable { ride(tr("Ride it")) }
             }
         }
         .frame(maxWidth: .infinity, minHeight: 60, maxHeight: 60)
         .padding(.horizontal, 14)
-        .animation(change, value: riding)
         .animation(change, value: rideable)
     }
 
@@ -215,32 +192,25 @@ struct GearStageCard: View {
 
     private func ride(_ name: String) -> some View {
         Button {
-            if riding || learning {
-                withAnimation(change) {
-                    riding = false
-                    learning = false
-                }
-                return
-            }
             // a day without a wave to ride: the one the board was made for
             if !runner.rides.now { setDay(false) }
-            withAnimation(change) { learning = true }
+            enter()
         } label: {
             HStack(spacing: 6) {
-                Image(systemName: riding ? "stop.fill" : "gamecontroller.fill").font(.footnote)
+                Image(systemName: "gamecontroller.fill").font(.footnote)
                 Text(name).font(.footnote.weight(.semibold)).lineLimit(1)
             }
             .fixedSize()
-            .foregroundStyle(riding ? palette.surface : palette.tint)
+            .foregroundStyle(palette.tint)
             .padding(.horizontal, 13)
             .frame(minHeight: 34)
-            .background(riding ? palette.tint : palette.tint.opacity(0.14), in: .capsule)
+            .background(palette.tint.opacity(0.14), in: .capsule)
             .frame(minHeight: 44)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(riding ? tr("Stop riding") : rideName)
-        .accessibilityIdentifier(riding ? "ride-stop" : "ride-start")
+        .accessibilityLabel(rideName)
+        .accessibilityIdentifier("ride-start")
         .transition(.opacity)
     }
 
@@ -338,6 +308,80 @@ struct GearStageCard: View {
     }
 }
 
+/// The ride over the whole screen: the picture from edge to edge, over it first how it goes, and then a head with what
+/// is ridden and the one thing to press, the way out. Another board or another day would begin another ride.
+private struct RideScreen: View {
+    let runner: StageRunner
+    let name: String
+    let title: String
+    let waves: Bool
+    let riding: Bool
+    let start: () -> Void
+    let leave: () -> Void
+    @Environment(\.palette) private var palette
+
+    var body: some View {
+        ZStack {
+            Color(hex: waves ? 0x18343F : 0x26365C)
+            StagePicture(runner: runner, wide: true)
+        }
+        .ignoresSafeArea()
+        .overlay {
+            if riding {
+                VStack(spacing: 0) {
+                    head
+                    RideOverlay(runner: runner, waves: waves)
+                }
+                .transition(.opacity)
+            } else {
+                RideLesson(title: title, waves: waves, start: start, close: leave)
+                    .transition(.opacity)
+            }
+        }
+        .animation(.easeInOut(duration: 0.35), value: riding)
+        .onGeometryChange(for: [CGFloat].self) { [$0.safeAreaInsets.top, $0.safeAreaInsets.bottom] } action: { edge in
+            runner.inset = [edge[0] + 52, edge[1] + 58]        // (the camera's frame at the start stands between the head and the metres)
+        }
+        .statusBarHidden()
+        .persistentSystemOverlays(.hidden)
+        .interactiveDismissDisabled()
+    }
+
+    private var head: some View {
+        HStack(spacing: 12) {
+            Text(name)
+                .font(.headline)
+                .foregroundStyle(.white)
+                .shadow(color: .black.opacity(0.35), radius: 3, y: 1)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+            Spacer(minLength: 0)
+            Button(action: leave) {
+                Label(tr("Stop"), systemImage: "stop.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(palette.ink)
+                    .padding(.horizontal, 16)
+                    .frame(minHeight: 38)
+                    .background(palette.surface.opacity(0.9), in: .capsule)
+                    .frame(minHeight: 44)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(tr("Stop riding"))
+            .accessibilityIdentifier("ride-stop")
+        }
+        .padding(.horizontal, 18)
+        .frame(height: 48)
+        .background(alignment: .bottom) {
+            LinearGradient(colors: [.black.opacity(0.34), .black.opacity(0)], startPoint: .top, endPoint: .bottom)
+                .frame(height: 150)
+                .offset(y: 30)
+                .ignoresSafeArea()
+                .allowsHitTesting(false)
+        }
+    }
+}
+
 /// How it goes, before the first metre: what a tilt of the phone does, and on the waves how to get speed and what to do
 /// with it. It lies over the picture, which goes on under it.
 private struct RideLesson: View {
@@ -395,7 +439,7 @@ private struct RideLesson: View {
         .padding(.top, 4)
         .padding(.bottom, 14)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(palette.surface.opacity(0.94), in: .rect)        // (said outright: left to itself it takes the card's round corners)
+        .background(palette.surface.opacity(0.94))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("ride-lesson")
     }
@@ -463,22 +507,19 @@ private struct RideOverlay: View {
                     Text("\(ride.metres) m")
                         .font(.figure(.title2))
                         .accessibilityIdentifier("ride-metres")
-                    if ride.best > 0 {
-                        Text(tr("Best \(ride.best) m"))
-                            .font(.caption.weight(.semibold))
-                            .opacity(0.75)
-                            .transition(.opacity)
-                    }
+                    Text(ride.down && ride.best > 0 ? tr("Best \(ride.best) m") : "\(ride.speed) km/h")
+                        .font(.caption.weight(.semibold).monospacedDigit())
+                        .opacity(0.75)
                 }
                 .padding(.horizontal, 14)
                 .padding(.vertical, 6)
-                .frame(minWidth: 84, minHeight: 44, alignment: .leading)
+                .frame(minWidth: 104, minHeight: 44, alignment: .leading)
                 .background(palette.surface.opacity(0.88), in: .rect(cornerRadius: 16, style: .continuous))
-                .animation(.easeInOut(duration: 0.3), value: ride.best)
                 .accessibilityElement(children: .contain)
                 power(ride)
             }
-            .padding(12)
+            .padding(.horizontal, 18)
+            .padding(.bottom, 6)
         }
         .foregroundStyle(.primary)
         .animation(.easeInOut(duration: 0.3), value: word)
@@ -565,6 +606,8 @@ private struct StageBand: View {
 /// Where the moving picture goes: a box the runner puts its web view into while it plays.
 private struct StagePicture: UIViewRepresentable {
     let runner: StageRunner
+    /// The place on the screen of the ride, and not the one in the card.
+    var wide = false
 
     func makeUIView(context: Context) -> UIView {
         let box = UIView()
@@ -572,13 +615,13 @@ private struct StagePicture: UIViewRepresentable {
         box.clipsToBounds = true
         // the sentence under it says what it shows; the box has a name for the tests
         box.isAccessibilityElement = false
-        box.accessibilityIdentifier = "stage-picture"
-        runner.settle(in: box)
+        box.accessibilityIdentifier = wide ? "ride-picture" : "stage-picture"
+        runner.settle(in: box, wide: wide)
         return box
     }
 
     func updateUIView(_ box: UIView, context: Context) {
-        runner.settle(in: box)
+        runner.settle(in: box, wide: wide)
     }
 
     static func dismantleUIView(_ box: UIView, coordinator: ()) {
@@ -604,6 +647,8 @@ final class StageRunner {
     /// The reader's ride: how far down the slope or along the wave, and the furthest on this side, which stays on the phone.
     struct Ride: Equatable {
         var metres = 0, best = 0, falls = 0, airs = 0, gates = 0, turns = 0
+        /// Kilometres an hour.
+        var speed = 0
         var down = false, record = false, turbo = false, flip = false
         /// What has been pumped up, 0 to 1, and how many seconds the last air was.
         var power = 0.0, flew = 0.0
@@ -663,6 +708,7 @@ final class StageRunner {
         now.airs = message["airs"] as? Int ?? 0
         now.flew = message["flew"] as? Double ?? 0
         now.gates = message["gates"] as? Int ?? 0
+        if let v = message["v"] as? Double, v.isFinite { now.speed = Int((v * 3.6).rounded()) }
         now.turns = message["turns"] as? Int ?? 0
         now.flip = message["flip"] as? Bool ?? false
         now.turbo = message["turbo"] as? Bool ?? false
@@ -686,7 +732,27 @@ final class StageRunner {
 
     @ObservationIgnored private var web: WKWebView?
     @ObservationIgnored private var keeper: Keeper?
-    @ObservationIgnored private weak var box: UIView?
+    @ObservationIgnored private weak var card: UIView?
+    @ObservationIgnored private weak var screen: UIView?
+    private var box: UIView? { wide ? screen : card }
+
+    /// The picture is on the screen of the ride. There is one web view, and it goes from one place to the other.
+    @ObservationIgnored var wide = false {
+        didSet {
+            guard wide != oldValue else { return }
+            // the last picture stays where it was while one place goes over into the other
+            if let web, let from = oldValue ? screen : card, web.superview === from, let still = web.snapshotView(afterScreenUpdates: false) {
+                still.frame = from.bounds
+                still.tag = Self.still
+                from.addSubview(still)
+            }
+            place()
+        }
+    }
+    private static let still = 77
+
+    /// How far from the screen's upper and lower edge the frame of the camera stands that is switched on.
+    @ObservationIgnored var inset: [CGFloat] = [0, 0]
     @ObservationIgnored private var began = false
     @ObservationIgnored private var loaded = false
     @ObservationIgnored private var want: StageOrder?
@@ -762,10 +828,9 @@ final class StageRunner {
     }
 
     /// The box of the card, when there is one (again).
-    func settle(in box: UIView) {
-        guard self.box !== box || (playing && web?.superview !== box) else { return }
-        self.box = box
-        place()
+    func settle(in box: UIView, wide: Bool) {
+        if wide { screen = box } else { card = box }
+        if wide == self.wide { place() }
     }
 
     /// Lets go of the web view and everything it made.
@@ -800,6 +865,7 @@ final class StageRunner {
 
     private func place() {
         guard playing, let web, let box, web.superview !== box else { return }
+        box.subviews.filter { $0.tag == Self.still }.forEach { $0.removeFromSuperview() }
         web.frame = box.bounds
         box.addSubview(web)
         tell()
@@ -809,6 +875,7 @@ final class StageRunner {
         guard loaded, playing, let web, let want, want != sent, !want.goesOn(from: sent) else { return }
         sent = want
         asked = CACurrentMediaTime()
+        if want.play { web.evaluateJavaScript("STAGE.inset(\(inset[0]), \(inset[1]))") }
         web.evaluateJavaScript(want.call)
     }
 

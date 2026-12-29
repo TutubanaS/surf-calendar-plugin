@@ -29,21 +29,21 @@ final class RideTests: XCTestCase {
         let go = app.buttons["ride-go"]
         XCTAssertTrue(go.waitForExistence(timeout: 5), "nothing says how it goes")
         sleep(1)
-        let large = picture.frame, screen = app.windows.firstMatch.frame
-        XCTAssertTrue(large.height > frame.height * 1.6 && large.maxY <= screen.maxY, "the picture did not grow: \(large)")
-        XCTAssertTrue(large.contains(go.frame), "the lesson \(go.frame) is larger than the picture \(large)")
+        let whole = app.otherElements["ride-picture"], large = whole.frame, screen = app.windows.firstMatch.frame
+        XCTAssertEqual(large, screen, "the picture does not fill the screen")
+        XCTAssertTrue(screen.contains(go.frame) && go.isHittable, "the way on \(go.frame) is not on the screen")
         shot(app, "ride-\(world)-2-lesson")
         go.tap()
         XCTAssertTrue(metres.waitForExistence(timeout: 10), "the metres do not count")
-        XCTAssertFalse(start.exists)
         shot(app, "ride-\(world)-3-start")
         XCTAssertTrue(app.descendants(matching: .any)["ride-power"].exists, "the bar is not there")
-        // nothing else to press while they ride: no other day, no other board, no way out of the sheet
-        XCTAssertFalse(app.segmentedControls.buttons["This day"].exists || app.segmentedControls.buttons["Bu gün"].exists, "the days are still there")
-        XCTAssertEqual(app.buttons.matching(identifier: "stage-chip").allElementsBoundByIndex.filter(\.isHittable).count, 0, "another board can be chosen")
-        XCTAssertFalse(app.navigationBars.buttons["Done"].exists || app.navigationBars.buttons["Bitti"].exists, "the sheet can be left")
+        // nothing else to press while they ride: no other day, no other board, no way out of the sheet. (Quickly: a ride nobody steers for 25 s ends itself)
+        for (what, thing) in [("another board", app.buttons.matching(identifier: "stage-chip").firstMatch), ("another day", app.segmentedControls.firstMatch), ("the way out of the sheet", app.navigationBars.buttons.firstMatch)] {
+            XCTAssertFalse(thing.exists && thing.isHittable, "\(what) can be pressed")
+        }
+        XCTAssertTrue(stop.isHittable)
         var seen: [Int] = [], fell = false
-        let middle = picture.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        let middle = whole.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         for turn in 0..<16 {
             middle.press(forDuration: 0.02, thenDragTo: middle.withOffset(CGVector(dx: turn % 2 == 0 ? 70 : -70, dy: 0)), withVelocity: .fast, thenHoldForDuration: 0.6)
             let now = Int(metres.label.prefix { $0.isNumber }) ?? -1
@@ -53,7 +53,7 @@ final class RideTests: XCTestCase {
         }
         XCTAssertGreaterThan(seen.max() ?? 0, 15, "\(seen)")
         XCTAssertTrue(fell || seen.count(where: { $0 > 60 }) > 0, "neither a fall nor a long ride: \(seen)")
-        XCTAssertEqual(picture.frame, large, "the picture moved")
+        XCTAssertEqual(whole.frame, large, "the picture moved")
         stop.tap()
         XCTAssertTrue(start.waitForExistence(timeout: 5), "there is no way out")
         XCTAssertFalse(metres.exists)

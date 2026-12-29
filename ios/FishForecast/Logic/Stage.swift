@@ -80,7 +80,7 @@ enum StageFiles {
         window.STAGE = (() => {
           const tell = m => { try { webkit.messageHandlers.stage.postMessage(m); } catch (e) {} };
           const host = document.getElementById('v');
-          let can = false, watch = 0, ticks = 0, drawn = 1;
+          let can = false, watch = 0, ticks = 0, drawn = 1, edge = [0, 0];
           if (location.search.includes('trace')) {
             const raf = window.requestAnimationFrame.bind(window); let n = 0, cost = 0, since = performance.now();
             window.requestAnimationFrame = f => raf(t => { const a = performance.now(); f(t); const b = performance.now(); cost += b - a; n++;
@@ -91,6 +91,7 @@ enum StageFiles {
           function open(w) {
             if (!can) return;
             clearInterval(watch); clearInterval(ticks); ticks = setInterval(look, 1000);
+            if (w.play) w.inset = edge;
             try { RIDE.open(host, w); } catch (e) { tell({error: String(e)}); return; }
             // (whether it can be ridden: on these numbers, and on those it was made for)
             tell({rides: !!RIDE.rides && RIDE.rides(w), made: !!RIDE.rides && !!w.best && RIDE.rides({...w, facts: w.best})});
@@ -99,17 +100,17 @@ enum StageFiles {
           function close() { clearInterval(watch); clearInterval(ticks); if (can) try { RIDE.close(); } catch (e) {} }
           // the reader rides: how far, whether they lie in the snow or the water, and what it was
           if (window.RIDE) RIDE.say = r => tell({ride: r.m, down: !!r.down, how: r.how || '', power: r.power || 0, airs: r.airs || 0, flew: r.flew || 0,
-            gates: r.gates || 0, turns: r.turns || 0, flip: !!r.flip, turbo: !!r.turbo, left: r.left || 0});
+            gates: r.gates || 0, turns: r.turns || 0, flip: !!r.flip, turbo: !!r.turbo, left: r.left || 0, v: r.v || 0});
           function steer(degrees) { if (can && RIDE.steer) RIDE.steer(degrees); }
           window.addEventListener('error', e => tell({error: String(e.message)}));
           window.addEventListener('unhandledrejection', e => tell({error: String(e.reason)}));
           tell({can});
           // how fine the picture is drawn for sixty a second: the app remembers it, so the next one does not begin with finding out
-          const pace = k => { if (can && RIDE.ease) { RIDE.ease.k = Math.min(1, Math.max(0.8, k)); drawn = RIDE.ease.k; } };
+          const pace = k => { if (can && RIDE.ease) { RIDE.ease.k = Math.min(1, Math.max(0.7, k)); drawn = RIDE.ease.k; } };
           const look = () => { if (RIDE.ease && RIDE.ease.k !== drawn) { drawn = RIDE.ease.k; tell({pace: drawn}); } };
           // a phone that is hot gets thirty pictures a second
           const calm = on => { if (can) RIDE.calm = !!on; };
-          return {open, close, steer, pace, calm};
+          return {open, close, steer, pace, calm, inset: (top, foot) => { edge = [top, foot]; }};
         })();
         """
 }
