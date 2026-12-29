@@ -9,61 +9,31 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-9a6f40ca34f1b13a@surf-windows
-DTSTAMP:20261229T070000Z
+DTSTAMP:20261229T120000Z
 DTSTART:20270101T080000Z
 DTEND:20270101T110000Z
-SUMMARY:👍 Davos Klosters 6.5/10 · 10 cm new snow · partly sunny · -12
- °C
-DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nFri 09:00     6.5     10 cm 
-   partly sunny   -12°C    7 km/h (g26)\nFri 10:00     6.5      9 cm   par
- tly sunny   -12°C    9 km/h (g26)\nFri 11:00     6.5      8 cm   partly s
- unny   -11°C   12 km/h (g45)\n\nWeather at 2420 m. Snow depth and new sno
- w are the weather model's numbers\, not the resort's own snow report.\nNot
- es: Parsenn: long runs down to the valley.\nGenerated 2026-12-29 07:00 UTC
-  from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calen
- dar-plugin/#spot=davos
+SUMMARY:🔥 Davos Klosters 8.5/10 · 13 cm new snow · sunny · -12°C
+DESCRIPTION:Best 8.5/10 at 10:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nFri 09:00     7.5     14 
+ cm   sunny          -13°C    8 km/h (g24)\nFri 10:00     8.5     13 cm   
+ sunny          -12°C    9 km/h (g26)\nFri 11:00     8.5     12 cm   sunny
+           -11°C   14 km/h (g34)\n\nWeather at 2420 m. Snow depth and new 
+ snow are the weather model's numbers\, not the resort's own snow report.\n
+ Notes: Parsenn: long runs down to the valley.\nGenerated 2026-12-29 12:00 
+ UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-ca
+ lendar-plugin/#spot=davos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=davos
 LOCATION:Davos Klosters
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Davos Klosters 6.5/10 · 10 cm new snow · partly sunny ·
-  -12°C
+DESCRIPTION:🔥 Davos Klosters 8.5/10 · 13 cm new snow · sunny · -12°C
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-992e29cdc7dc6e1b@surf-windows
-DTSTAMP:20261229T070000Z
-DTSTART:20270102T080000Z
-DTEND:20270102T150000Z
-SUMMARY:👍 Davos Klosters 6.5/10 · 20 cm new snow · cloudy · -4°C
-DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nSat 09:00     6.5     20 cm 
-   cloudy          -4°C   11 km/h (g33)\nSat 10:00     6.5     20 cm   clo
- udy          -3°C   13 km/h (g33)\nSat 11:00     6.5     20 cm   cloudy  
-         -3°C   14 km/h (g37)\nSat 12:00       6     20 cm   cloudy       
-    -2°C   14 km/h (g37)\nSat 13:00       6     20 cm   cloudy          -1
- °C   14 km/h (g37)\nSat 14:00       6     20 cm   cloudy          -1°C  
-  13 km/h (g39)\nSat 15:00       6     20 cm   cloudy          -1°C   12 k
- m/h (g39)\n\nWeather at 2420 m. Snow depth and new snow are the weather mo
- del's numbers\, not the resort's own snow report.\nNotes: Parsenn: long ru
- ns down to the valley.\nGenerated 2026-12-29 07:00 UTC from Open-Meteo.\n\
- nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=dav
- os
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=davos
-LOCATION:Davos Klosters
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Davos Klosters 6.5/10 · 20 cm new snow · cloudy · -4°C
-TRIGGER;VALUE=DATE-TIME:20270102T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:from6-47ac8d78b96f70a8@surf-windows
-DTSTAMP:20261229T070000Z
+DTSTAMP:20261229T120000Z
 DTSTART:20270104T080000Z
 DTEND:20270104T150000Z
 SUMMARY:👍 Davos Klosters 7.5/10 · 11 cm new snow · sunny · -15°C
@@ -77,7 +47,7 @@ DESCRIPTION:Best 7.5/10 at 10:00. Forecast confidence: low.\n\nHour (local)
    6 km/h (g31)\nMon 15:00     6.5      6 cm   sunny          -13°C    8 k
  m/h (g31)\n\nWeather at 2420 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Parsenn: long ru
- ns down to the valley.\nGenerated 2026-12-29 07:00 UTC from Open-Meteo.\n\
+ ns down to the valley.\nGenerated 2026-12-29 12:00 UTC from Open-Meteo.\n\
  nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=dav
  os
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=davos
@@ -87,6 +57,33 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:👍 Davos Klosters 7.5/10 · 11 cm new snow · sunny · -15°C
 TRIGGER;VALUE=DATE-TIME:20270104T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-970d70ec9e2db538@surf-windows
+DTSTAMP:20261229T120000Z
+DTSTART:20270105T080000Z
+DTEND:20270105T150000Z
+SUMMARY:🤏 Davos Klosters 6/10 · 6 cm new snow · cloudy · -10°C
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nTue 09:00       6      6 cm   
+ cloudy         -10°C    6 km/h (g39)\nTue 10:00       6      6 cm   cloud
+ y         -10°C    3 km/h (g39)\nTue 11:00       6      6 cm   cloudy    
+      -10°C    2 km/h (g32)\nTue 12:00       6      6 cm   cloudy         
+ -10°C    3 km/h (g29)\nTue 13:00       6      6 cm   cloudy          -9°
+ C    4 km/h (g26)\nTue 14:00       6      7 cm   snowing         -8°C    
+ 5 km/h (g24)\nTue 15:00       6      7 cm   snowing         -9°C    4 km/
+ h (g24)\n\nWeather at 2420 m. Snow depth and new snow are the weather mode
+ l's numbers\, not the resort's own snow report.\nNotes: Parsenn: long runs
+  down to the valley.\nGenerated 2026-12-29 12:00 UTC from Open-Meteo.\n\nF
+ ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=davos
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=davos
+LOCATION:Davos Klosters
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Davos Klosters 6/10 · 6 cm new snow · cloudy · -10°C
+TRIGGER;VALUE=DATE-TIME:20270105T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

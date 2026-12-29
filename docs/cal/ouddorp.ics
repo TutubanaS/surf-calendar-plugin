@@ -8,18 +8,17 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:4bcd833ad090874f@surf-windows
-DTSTAMP:20261229T070000Z
-DTSTART:20270101T130000Z
-DTEND:20270101T154400Z
-SUMMARY:🤏 Ouddorp 6/10 · 1.0m 7s W · 17kn SE
-DESCRIPTION:Best 6/10 at 15:00. Forecast confidence: low. 4 wave models say
-  0.8 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nFri 14:00     5.5   1.1m  6.7s   W   0.8m          19kn (g28) SSE offsho
- re\nFri 15:00       6   1.0m  6.9s   W   0.7m          17kn (g29)  SE offs
- hore\nFri 16:00       5   1.0m  6.8s   W   0.7m          17kn (g26)  SE of
+UID:e38cf8f45982f5d0@surf-windows
+DTSTAMP:20261229T120000Z
+DTSTART:20270101T110000Z
+DTEND:20270101T130000Z
+SUMMARY:🤏 Ouddorp 5.5/10 · 1.2m 6s WNW · 18kn S
+DESCRIPTION:Best 5.5/10 at 12:00. Forecast confidence: low. 4 wave models s
+ ay 1.1 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nFri 12:00     5.5   1.2m  6.1s WNW   0.9m          18kn (g25)   S offs
+ hore\nFri 13:00     5.5   1.1m  6.0s   W   0.8m          17kn (g26) SSE of
  fshore\n\nCheck the webcam before you go: https://www.natural-high.nl/webc
- am-brouwersdam/#webcamouddorpduin\nGenerated 2026-12-29 07:00 UTC from Ope
+ am-brouwersdam/#webcamouddorpduin\nGenerated 2026-12-29 12:00 UTC from Ope
  n-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugi
  n/#spot=ouddorp
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ouddorp
@@ -27,7 +26,7 @@ LOCATION:Ouddorp
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Ouddorp 6/10 · 1.0m 7s W · 17kn SE
+DESCRIPTION:🤏 Ouddorp 5.5/10 · 1.2m 6s WNW · 18kn S
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT

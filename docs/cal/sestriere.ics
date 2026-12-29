@@ -9,56 +9,29 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:b3b5e1097747db3a@surf-windows
-DTSTAMP:20261229T070000Z
+DTSTAMP:20261229T120000Z
 DTSTART:20270102T080000Z
 DTEND:20270102T150000Z
-SUMMARY:🤏 Sestriere 5.8/10 · 20 cm new snow · snowing · -1°C
-DESCRIPTION:Best 5.8/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nSat 09:00     5.8     20 cm 
-   snowing         -1°C   17 km/h (g63)\nSat 10:00     5.8     20 cm   sno
- wing         -1°C   16 km/h (g63)\nSat 11:00     5.8     21 cm   snowing 
-         -1°C   16 km/h (g63)\nSat 12:00     5.8     21 cm   snowing      
-    -1°C   16 km/h (g63)\nSat 13:00     5.8     21 cm   snowing         -1
- °C   16 km/h (g63)\nSat 14:00     5.8     21 cm   snowing         -1°C  
-  17 km/h (g69)\nSat 15:00     5.8     21 cm   snowing         -2°C   18 k
- m/h (g69)\n\nWeather at 2330 m. Snow depth and new snow are the weather mo
- del's numbers\, not the resort's own snow report.\nNotes: Via Lattea: big\
- , sunny and dry.\nGenerated 2026-12-29 07:00 UTC from Open-Meteo.\n\nFull 
- forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=sestriere
+SUMMARY:👍 Sestriere 7/10 · 28 cm new snow · snowing · -3°C
+DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nSat 09:00       7     28 cm   
+ snowing         -3°C   14 km/h (g56)\nSat 10:00       7     29 cm   snowi
+ ng         -2°C   13 km/h (g56)\nSat 11:00     6.5     29 cm   snowing   
+       -2°C   12 km/h (g55)\nSat 12:00     6.5     29 cm   snowing        
+  -2°C   12 km/h (g55)\nSat 13:00     6.5     30 cm   snowing         -1°
+ C   13 km/h (g55)\nSat 14:00     5.8     29 cm   snowing         -1°C   1
+ 5 km/h (g67)\nSat 15:00     5.8     28 cm   snowing         -1°C   18 km/
+ h (g67)\n\nWeather at 2330 m. Snow depth and new snow are the weather mode
+ l's numbers\, not the resort's own snow report.\nNotes: Via Lattea: big\, 
+ sunny and dry.\nGenerated 2026-12-29 12:00 UTC from Open-Meteo.\n\nFull fo
+ recast: https://tutubanas.github.io/surf-calendar-plugin/#spot=sestriere
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sestriere
 LOCATION:Sestriere
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Sestriere 5.8/10 · 20 cm new snow · snowing · -1°C
+DESCRIPTION:👍 Sestriere 7/10 · 28 cm new snow · snowing · -3°C
 TRIGGER;VALUE=DATE-TIME:20270102T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:7c6da11a619eedf9@surf-windows
-DTSTAMP:20261229T070000Z
-DTSTART:20270103T080000Z
-DTEND:20270103T150000Z
-SUMMARY:🤏 Sestriere 5.2/10 · 16 cm new snow · snowing · -8°C
-DESCRIPTION:Best 5.2/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nSun 09:00     5.2     16 cm 
-   snowing         -8°C   18 km/h (g51)\nSun 10:00     5.2     16 cm   sno
- wing         -8°C   21 km/h (g51)\nSun 11:00     5.2     15 cm   cloudy  
-         -9°C   24 km/h (g59)\nSun 12:00     5.2     15 cm   cloudy       
-    -9°C   28 km/h (g59)\nSun 13:00     5.2     15 cm   cloudy          -9
- °C   29 km/h (g59)\nSun 14:00     5.2     14 cm   cloudy         -10°C  
-  29 km/h (g62)\nSun 15:00     5.2     14 cm   cloudy         -10°C   27 k
- m/h (g62)\n\nWeather at 2330 m. Snow depth and new snow are the weather mo
- del's numbers\, not the resort's own snow report.\nNotes: Via Lattea: big\
- , sunny and dry.\nGenerated 2026-12-29 07:00 UTC from Open-Meteo.\n\nFull 
- forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=sestriere
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=sestriere
-LOCATION:Sestriere
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Sestriere 5.2/10 · 16 cm new snow · snowing · -8°C
-TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

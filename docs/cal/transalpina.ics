@@ -8,8 +8,33 @@ X-WR-TIMEZONE:Europe/Bucharest
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:ec11366e0756ae7f@surf-windows
+DTSTAMP:20261229T120000Z
+DTSTART:20270103T100000Z
+DTEND:20270103T140000Z
+SUMMARY:🤏 Transalpina Ski 5/10 · 11 cm new snow · cloudy · 0°C
+DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nSun 12:00       5     11 cm   
+ cloudy           0°C   15 km/h (g53)\nSun 13:00       5     11 cm   cloud
+ y           1°C   14 km/h (g53)\nSun 14:00       5     11 cm   cloudy    
+        1°C   13 km/h (g53)\nSun 15:00       5     11 cm   cloudy         
+   1°C   13 km/h (g46)\n\nWeather at 1760 m. Snow depth and new snow are t
+ he weather model's numbers\, not the resort's own snow report.\nNotes: A g
+ ondola climbs to open slopes near 1\,950 m\; only a handful of runs\, far 
+ from any town.\nGenerated 2026-12-29 12:00 UTC from Open-Meteo.\n\nFull fo
+ recast: https://tutubanas.github.io/surf-calendar-plugin/#spot=transalpina
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=transalpina
+LOCATION:Transalpina Ski
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Transalpina Ski 5/10 · 11 cm new snow · cloudy · 0°C
+TRIGGER;VALUE=DATE-TIME:20270103T040000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:06dc27db7cad6425@surf-windows
-DTSTAMP:20261229T070000Z
+DTSTAMP:20261229T120000Z
 DTSTART:20270104T070000Z
 DTEND:20270104T100000Z
 SUMMARY:🤏 Transalpina Ski 5/10 · 12 cm new snow · snowing · 1°C
@@ -20,7 +45,7 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
         1°C   11 km/h (g42)\n\nWeather at 1760 m. Snow depth and new snow 
  are the weather model's numbers\, not the resort's own snow report.\nNotes
  : A gondola climbs to open slopes near 1\,950 m\; only a handful of runs\,
-  far from any town.\nGenerated 2026-12-29 07:00 UTC from Open-Meteo.\n\nFu
+  far from any town.\nGenerated 2026-12-29 12:00 UTC from Open-Meteo.\n\nFu
  ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=transa
  lpina
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=transalpina
@@ -30,6 +55,34 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🤏 Transalpina Ski 5/10 · 12 cm new snow · snowing · 1°C
 TRIGGER;VALUE=DATE-TIME:20270104T040000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:0e97df1c4894970e@surf-windows
+DTSTAMP:20261229T120000Z
+DTSTART:20270105T070000Z
+DTEND:20270105T140000Z
+SUMMARY:🤏 Transalpina Ski 5/10 · 14 cm new snow · snowing · -0°C
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nTue 09:00       5     14 cm   
+ snowing         -0°C    8 km/h (g37)\nTue 10:00       5     14 cm   snowi
+ ng         -0°C    8 km/h (g37)\nTue 11:00       5     14 cm   snowing   
+       -0°C    9 km/h (g37)\nTue 12:00       5     14 cm   snowing        
+  -0°C    9 km/h (g37)\nTue 13:00       5     14 cm   snowing         -0°
+ C    9 km/h (g35)\nTue 14:00       5     15 cm   snowing         -0°C    
+ 9 km/h (g33)\nTue 15:00       5     15 cm   snowing         -1°C    9 km/
+ h (g31)\n\nWeather at 1760 m. Snow depth and new snow are the weather mode
+ l's numbers\, not the resort's own snow report.\nNotes: A gondola climbs t
+ o open slopes near 1\,950 m\; only a handful of runs\, far from any town.\
+ nGenerated 2026-12-29 12:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ /tutubanas.github.io/surf-calendar-plugin/#spot=transalpina
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=transalpina
+LOCATION:Transalpina Ski
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Transalpina Ski 5/10 · 14 cm new snow · snowing · -0°C
+TRIGGER;VALUE=DATE-TIME:20270105T040000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
