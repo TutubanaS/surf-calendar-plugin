@@ -8,8 +8,32 @@ X-WR-TIMEZONE:Europe/Sofia
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:from6-c54289bcd0b9d4dc@surf-windows
+DTSTAMP:20261229T170000Z
+DTSTART:20270102T070000Z
+DTEND:20270102T100000Z
+SUMMARY:👍 Bansko 7/10 · 8 cm new snow · sunny · -3°C
+DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nSat 09:00       7      8 cm   
+ sunny           -3°C    9 km/h (g63)\nSat 10:00       7      8 cm   sunny
+            -2°C   11 km/h (g63)\nSat 11:00     6.5      8 cm   sunny     
+       -2°C   12 km/h (g63)\n\nWeather at 2020 m. Snow depth and new snow 
+ are the weather model's numbers\, not the resort's own snow report.\nNotes
+ : Bulgaria's biggest: 1\,500 m of vertical\, but one gondola from town and
+  a queue for it.\nGenerated 2026-12-29 17:00 UTC from Open-Meteo.\n\nFull 
+ forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=bansko
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bansko
+LOCATION:Bansko
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Bansko 7/10 · 8 cm new snow · sunny · -3°C
+TRIGGER;VALUE=DATE-TIME:20270102T040000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from6-fefabaca5bd565f3@surf-windows
-DTSTAMP:20261229T150000Z
+DTSTAMP:20261229T170000Z
 DTSTART:20270105T070000Z
 DTEND:20270105T140000Z
 SUMMARY:🔥 Bansko 8.5/10 · 41 cm new snow · partly sunny · -3°C
@@ -24,7 +48,7 @@ DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
  m/h (g44)\n\nWeather at 2020 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Bulgaria's bigge
  st: 1\,500 m of vertical\, but one gondola from town and a queue for it.\n
- Generated 2026-12-29 15:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ Generated 2026-12-29 17:00 UTC from Open-Meteo.\n\nFull forecast: https://
  tutubanas.github.io/surf-calendar-plugin/#spot=bansko
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bansko
 LOCATION:Bansko

@@ -8,17 +8,17 @@ X-WR-TIMEZONE:Europe/Paris
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-8b354e44f2497d8d@surf-windows
-DTSTAMP:20261229T150000Z
-DTSTART:20261231T130000Z
-DTEND:20261231T150000Z
-SUMMARY:🔥 Alpe d'Huez 8.5/10 · 36 cm new snow · cloudy · -9°C
-DESCRIPTION:Best 8.5/10 at 15:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nThu 14:00     7.8     36 
- cm   snowing         -9°C   15 km/h (g57)\nThu 15:00     8.5     36 cm   
- cloudy          -9°C   13 km/h (g50)\n\nWeather at 2600 m. Snow depth and
+UID:from6-21bea5a04d1f488a@surf-windows
+DTSTAMP:20261229T170000Z
+DTSTART:20270101T080000Z
+DTEND:20270101T100000Z
+SUMMARY:🤏 Alpe d'Huez 6.2/10 · 12 cm new snow · snowing · -11°C
+DESCRIPTION:Best 6.2/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nFri 09:00     6.2     12 
+ cm   snowing        -11°C   19 km/h (g64)\nFri 10:00     6.2     13 cm   
+ snowing        -11°C   20 km/h (g70)\n\nWeather at 2600 m. Snow depth and
   new snow are the weather model's numbers\, not the resort's own snow repo
- rt.\nNotes: Sunny\, with the 16 km Sarenne run.\nGenerated 2026-12-29 15:0
+ rt.\nNotes: Sunny\, with the 16 km Sarenne run.\nGenerated 2026-12-29 17:0
  0 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-
  calendar-plugin/#spot=alpe-dhuez
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=alpe-dhuez
@@ -26,27 +26,27 @@ LOCATION:Alpe d'Huez
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Alpe d'Huez 8.5/10 · 36 cm new snow · cloudy · -9°C
-TRIGGER;VALUE=DATE-TIME:20261231T050000Z
+DESCRIPTION:🤏 Alpe d'Huez 6.2/10 · 12 cm new snow · snowing · -11°C
+TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-de01261fdb998be7@surf-windows
-DTSTAMP:20261229T150000Z
+DTSTAMP:20261229T170000Z
 DTSTART:20270102T080000Z
 DTEND:20270102T150000Z
-SUMMARY:🔥 Alpe d'Huez 8.5/10 · 92 cm new snow · snowing · -4°C
-DESCRIPTION:Best 8.5/10 at 10:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nSat 09:00     7.8     90 cm 
-   snowing         -5°C   15 km/h (g52)\nSat 10:00     8.5     92 cm   sno
- wing         -4°C   14 km/h (g52)\nSat 11:00     8.5     94 cm   snowing 
-         -4°C   14 km/h (g51)\nSat 12:00     8.5     95 cm   snowing      
-    -4°C   13 km/h (g51)\nSat 13:00     8.5     95 cm   snowing         -4
- °C   14 km/h (g51)\nSat 14:00     8.5     92 cm   snowing         -4°C  
-  13 km/h (g54)\nSat 15:00     8.5     89 cm   snowing         -4°C   13 k
- m/h (g54)\n\nWeather at 2600 m. Snow depth and new snow are the weather mo
+SUMMARY:🔥 Alpe d'Huez 10/10 · 49 cm new snow · sunny · -9°C
+DESCRIPTION:Best 10/10 at 13:00. Forecast confidence: low.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nSat 09:00     8.5     56 cm  
+  cloudy          -9°C   14 km/h (g57)\nSat 10:00     8.5     56 cm   clou
+ dy          -9°C   15 km/h (g57)\nSat 11:00     9.5     54 cm   partly su
+ nny    -9°C   13 km/h (g47)\nSat 12:00     9.5     52 cm   partly sunny  
+   -9°C   11 km/h (g47)\nSat 13:00      10     49 cm   sunny           -9
+ °C    9 km/h (g47)\nSat 14:00     9.5     46 cm   partly sunny    -9°C  
+   8 km/h (g33)\nSat 15:00     9.5     41 cm   partly sunny    -9°C    8 k
+ m/h (g33)\n\nWeather at 2600 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Sunny\, with the
-  16 km Sarenne run.\nGenerated 2026-12-29 15:00 UTC from Open-Meteo.\n\nFu
+  16 km Sarenne run.\nGenerated 2026-12-29 17:00 UTC from Open-Meteo.\n\nFu
  ll forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=alpe-d
  huez
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=alpe-dhuez
@@ -54,13 +54,13 @@ LOCATION:Alpe d'Huez
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Alpe d'Huez 8.5/10 · 92 cm new snow · snowing · -4°C
+DESCRIPTION:🔥 Alpe d'Huez 10/10 · 49 cm new snow · sunny · -9°C
 TRIGGER;VALUE=DATE-TIME:20270102T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-0c1eb60f3e92e833@surf-windows
-DTSTAMP:20261229T150000Z
+DTSTAMP:20261229T170000Z
 DTSTART:20270105T100000Z
 DTEND:20270105T150000Z
 SUMMARY:🔥 Alpe d'Huez 8/10 · 21 cm new snow · snowing · -10°C
@@ -72,7 +72,7 @@ DESCRIPTION:Best 8/10 at 14:00. Forecast confidence: low.\n\nHour (local)
  -10°C    8 km/h (g49)\nTue 15:00       8     22 cm   snowing        -10°
  C    9 km/h (g55)\n\nWeather at 2600 m. Snow depth and new snow are the we
  ather model's numbers\, not the resort's own snow report.\nNotes: Sunny\, 
- with the 16 km Sarenne run.\nGenerated 2026-12-29 15:00 UTC from Open-Mete
+ with the 16 km Sarenne run.\nGenerated 2026-12-29 17:00 UTC from Open-Mete
  o.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spo
  t=alpe-dhuez
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=alpe-dhuez

@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:17281fbf6eebec46@surf-windows
-DTSTAMP:20261229T150000Z
+DTSTAMP:20261229T170000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T172200Z
 SUMMARY:🔥 Baleal (Lagide) 8.5/10 · 2.4m 14s NW · 3kn ESE
@@ -19,14 +19,14 @@ DESCRIPTION:Best 8.5/10 at 10:00. Forecast confidence: high. 5 wave models
  sy\nTue 09:00       7   2.4m 12.9s  NW   1.3m           3kn (g6)   E glass
  y\nTue 10:00     8.5   2.4m 13.5s  NW   1.3m           3kn (g5) ESE glassy
  \nTue 11:00       8   2.3m 13.5s  NW   1.3m           4kn (g5) ESE glassy\
- nTue 12:00     7.4   2.3m 13.5s  NW   1.3m           4kn (g5) ESE glassy\n
- Tue 13:00     7.2   2.3m 13.5s  NW   1.3m           2kn (g4) ESE glassy\nT
+ nTue 12:00     7.4   2.3m 13.5s  NW   1.3m           4kn (g5)  SE glassy\n
+ Tue 13:00     7.2   2.3m 13.5s  NW   1.3m           2kn (g4)  SE glassy\nT
  ue 14:00       6   2.3m 13.5s  NW   1.3m           2kn (g4) NNW glassy\nTu
  e 15:00     6.8   2.3m 13.5s  NW   1.3m           3kn (g4) NNW glassy\nTue
-  16:00     7.5   2.2m 13.5s  NW   1.2m           4kn (g6)   N glassy\nTue 
+  16:00     7.5   2.2m 13.5s  NW   1.2m           4kn (g6) NNW glassy\nTue 
  17:00     6.8   2.2m 13.5s  NW   1.2m           5kn (g6)   N glassy\n\nChe
  ck the webcam before you go: https://beachcam.meo.pt/livecams/lagide/\nGen
- erated 2026-12-29 15:00 UTC from Open-Meteo.\n\nFull forecast: https://tut
+ erated 2026-12-29 17:00 UTC from Open-Meteo.\n\nFull forecast: https://tut
  ubanas.github.io/surf-calendar-plugin/#spot=baleal-lagide
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=baleal-lagide
 LOCATION:Baleal (Lagide)
@@ -38,18 +38,40 @@ TRIGGER;VALUE=DATE-TIME:20261229T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:b1db4b0d63ed0cdd@surf-windows
+DTSTAMP:20261229T170000Z
+DTSTART:20261230T090000Z
+DTEND:20261230T110000Z
+SUMMARY:🤏 Baleal (Lagide) 6/10 · 2.0m 13s NW · 5kn N
+DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: high. 5 wave models sa
+ y 1.7 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nWed 09:00     5.3   2.0m 13.2s  NW   1.1m           5kn (g7)   N glassy
+ \nWed 10:00       6   2.0m 13.2s  NW   1.1m           5kn (g7)   N onshore
+ \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/lagid
+ e/\nGenerated 2026-12-29 17:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://tutubanas.github.io/surf-calendar-plugin/#spot=baleal-lagide
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=baleal-lagide
+LOCATION:Baleal (Lagide)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Baleal (Lagide) 6/10 · 2.0m 13s NW · 5kn N
+TRIGGER;VALUE=DATE-TIME:20261230T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:96bdb86994c29d25@surf-windows
-DTSTAMP:20261229T150000Z
+DTSTAMP:20261229T170000Z
 DTSTART:20270101T120000Z
 DTEND:20270101T150000Z
 SUMMARY:🤏 Baleal (Lagide) 5.5/10 · 3.6m 14s NNW · 10kn NW
 DESCRIPTION:Best 5.5/10 at 12:00. Forecast confidence: medium. 4 wave model
  s say 3.1 to 3.9 m.\n\nHour (local)  score  at sea           at the beach 
   wind\nFri 12:00     5.5   3.6m 14.2s NNW   2.1m          10kn (g14)  NW o
- nshore\nFri 13:00     5.5   3.6m 14.1s NNW   2.1m          10kn (g15)  NW 
- onshore\nFri 14:00       5   3.5m 13.7s  NW   2.0m          10kn (g14) WNW
+ nshore\nFri 13:00     5.5   3.6m 14.1s NNW   2.1m          10kn (g14)  NW 
+ onshore\nFri 14:00       5   3.5m 13.7s  NW   2.0m          10kn (g15) WNW
   onshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/liveca
- ms/lagide/\nGenerated 2026-12-29 15:00 UTC from Open-Meteo.\n\nFull foreca
+ ms/lagide/\nGenerated 2026-12-29 17:00 UTC from Open-Meteo.\n\nFull foreca
  st: https://tutubanas.github.io/surf-calendar-plugin/#spot=baleal-lagide
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=baleal-lagide
 LOCATION:Baleal (Lagide)
@@ -62,23 +84,23 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:feabd3b882f45e06@surf-windows
-DTSTAMP:20261229T150000Z
+DTSTAMP:20261229T170000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T100000Z
-SUMMARY:🤏 Baleal (Lagide) 5/10 · 2.8m 11s NW · 10kn NNW
+SUMMARY:🤏 Baleal (Lagide) 5/10 · 2.8m 11s NW · 10kn NW
 DESCRIPTION:Best 5/10 at 08:00. Forecast confidence: low. 4 wave models say
   2.8 to 3.1 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 08:00       5   2.8m 11.3s  NW   1.4m          10kn (g17) NNW onshor
- e\nSun 09:00       5   2.8m 11.1s  NW   1.3m          10kn (g16) NNW onsho
+ \nSun 08:00       5   2.8m 11.3s  NW   1.4m          10kn (g17)  NW onshor
+ e\nSun 09:00       5   2.8m 11.1s  NW   1.3m           9kn (g15)  NW onsho
  re\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/lag
- ide/\nGenerated 2026-12-29 15:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ ide/\nGenerated 2026-12-29 17:00 UTC from Open-Meteo.\n\nFull forecast: ht
  tps://tutubanas.github.io/surf-calendar-plugin/#spot=baleal-lagide
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=baleal-lagide
 LOCATION:Baleal (Lagide)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Baleal (Lagide) 5/10 · 2.8m 11s NW · 10kn NNW
+DESCRIPTION:🤏 Baleal (Lagide) 5/10 · 2.8m 11s NW · 10kn NW
 TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT

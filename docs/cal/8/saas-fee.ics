@@ -8,29 +8,25 @@ X-WR-TIMEZONE:Europe/Zurich
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from8-dda6b917fd676992@surf-windows
-DTSTAMP:20261229T150000Z
-DTSTART:20270102T080000Z
-DTEND:20270102T150000Z
-SUMMARY:🔥 Saas-Fee 8/10 · 30 cm new snow · snowing · -9°C
-DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nSat 09:00       8     30 cm   
- snowing         -9°C   14 km/h (g68)\nSat 10:00       8     30 cm   snowi
- ng         -8°C   13 km/h (g68)\nSat 11:00       8     30 cm   snowing   
-       -8°C   13 km/h (g65)\nSat 12:00       8     30 cm   snowing        
-  -7°C   12 km/h (g65)\nSat 13:00       8     31 cm   snowing         -7°
- C   13 km/h (g65)\nSat 14:00       8     30 cm   snowing         -7°C   1
- 3 km/h (g61)\nSat 15:00       8     30 cm   snowing         -7°C   14 km/
- h (g61)\n\nWeather at 3000 m. Snow depth and new snow are the weather mode
- l's numbers\, not the resort's own snow report.\nNotes: Glacier resort\, s
- now-sure.\nGenerated 2026-12-29 15:00 UTC from Open-Meteo.\n\nFull forecas
- t: https://tutubanas.github.io/surf-calendar-plugin/#spot=saas-fee
+UID:from8-b18c72e20391bbc7@surf-windows
+DTSTAMP:20261229T170000Z
+DTSTART:20270102T110000Z
+DTEND:20270102T130000Z
+SUMMARY:🔥 Saas-Fee 8.5/10 · 21 cm new snow · sunny · -14°C
+DESCRIPTION:Best 8.5/10 at 12:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nSat 12:00     8.5     21 cm 
+   sunny          -14°C   12 km/h (g68)\nSat 13:00     8.5     21 cm   sun
+ ny          -14°C   12 km/h (g68)\n\nWeather at 3000 m. Snow depth and ne
+ w snow are the weather model's numbers\, not the resort's own snow report.
+ \nNotes: Glacier resort\, snow-sure.\nGenerated 2026-12-29 17:00 UTC from 
+ Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-pl
+ ugin/#spot=saas-fee
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=saas-fee
 LOCATION:Saas-Fee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Saas-Fee 8/10 · 30 cm new snow · snowing · -9°C
+DESCRIPTION:🔥 Saas-Fee 8.5/10 · 21 cm new snow · sunny · -14°C
 TRIGGER;VALUE=DATE-TIME:20270102T050000Z
 END:VALARM
 END:VEVENT

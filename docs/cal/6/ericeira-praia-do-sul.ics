@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-1dffae95356a141c@surf-windows
-DTSTAMP:20261229T150000Z
+DTSTAMP:20261229T170000Z
 DTSTART:20261229T080000Z
 DTEND:20261229T172300Z
 SUMMARY:🔥 Praia do Sul (Ericeira) 9.5/10 · 2.3m 13s NW · 4kn E
@@ -20,14 +20,14 @@ DESCRIPTION:Best 9.5/10 at 10:00. Forecast confidence: high. 5 wave models
  shore\nTue 10:00     9.5   2.3m 13.1s  NW   1.8m           4kn (g8)   E gl
  assy\nTue 11:00     9.5   2.3m 13.1s  NW   1.8m           2kn (g5) ESE gla
  ssy\nTue 12:00     9.5   2.3m 13.1s  NW   1.8m           1kn (g3) ESE glas
- sy\nTue 13:00       8   2.2m 13.2s  NW   1.8m           2kn (g3) WNW glass
- y\nTue 14:00       8   2.2m 13.5s  NW   1.8m           2kn (g4) WNW glassy
- \nTue 15:00       8   2.2m 13.5s  NW   1.7m           3kn (g4)  NW glassy\
- nTue 16:00       8   2.2m 13.5s  NW   1.7m           3kn (g5)  NW glassy\n
- Tue 17:00     6.7   2.2m 13.5s  NW   1.6m           3kn (g5)  NW glassy\n\
+ sy\nTue 13:00       8   2.2m 13.2s  NW   1.8m           2kn (g3)   W glass
+ y\nTue 14:00       8   2.2m 13.5s  NW   1.8m           2kn (g4)   W glassy
+ \nTue 15:00       8   2.2m 13.5s  NW   1.7m           2kn (g4) WNW glassy\
+ nTue 16:00       8   2.2m 13.5s  NW   1.7m           2kn (g4) WNW glassy\n
+ Tue 17:00     6.7   2.2m 13.5s  NW   1.6m           2kn (g4)  NW glassy\n\
  nCheck the webcam before you go: https://beachcam.meo.pt/livecams/ericeira
  -praia-do-sul/\nNotes: Town beach in the shelter of the harbour\, gentle o
- n most days.\nGenerated 2026-12-29 15:00 UTC from Open-Meteo.\n\nFull fore
+ n most days.\nGenerated 2026-12-29 17:00 UTC from Open-Meteo.\n\nFull fore
  cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ericeira-prai
  a-do-sul
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ericeira-praia-d
@@ -41,19 +41,20 @@ TRIGGER;VALUE=DATE-TIME:20261229T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-cca27be285425844@surf-windows
-DTSTAMP:20261229T150000Z
-DTSTART:20261230T090000Z
+UID:from6-9338ea26983e0200@surf-windows
+DTSTAMP:20261229T170000Z
+DTSTART:20261230T080000Z
 DTEND:20261230T120000Z
-SUMMARY:🔥 Praia do Sul (Ericeira) 8/10 · 1.9m 13s NW · 4kn NNE
+SUMMARY:🔥 Praia do Sul (Ericeira) 8/10 · 1.9m 13s NW · 3kn NE
 DESCRIPTION:Best 8/10 at 10:00. Forecast confidence: high. 5 wave models sa
  y 1.6 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nWed 09:00     6.6   1.9m 13.0s  NW   1.5m           4kn (g5) NNE glassy
- \nWed 10:00       8   1.9m 13.1s  NW   1.5m           4kn (g8) NNE glassy\
- nWed 11:00       8   1.9m 13.1s  NW   1.4m           6kn (g9)   N cross\n\
+ d\nWed 08:00     6.5   1.9m 12.9s  NW   1.6m           3kn (g4)   E glassy
+ \nWed 09:00     7.6   1.9m 13.0s  NW   1.5m           3kn (g6) ENE glassy\
+ nWed 10:00       8   1.9m 13.1s  NW   1.5m           3kn (g6)  NE glassy\n
+ Wed 11:00       8   1.9m 13.1s  NW   1.4m           3kn (g6)   N glassy\n\
  nCheck the webcam before you go: https://beachcam.meo.pt/livecams/ericeira
  -praia-do-sul/\nNotes: Town beach in the shelter of the harbour\, gentle o
- n most days.\nGenerated 2026-12-29 15:00 UTC from Open-Meteo.\n\nFull fore
+ n most days.\nGenerated 2026-12-29 17:00 UTC from Open-Meteo.\n\nFull fore
  cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ericeira-prai
  a-do-sul
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ericeira-praia-d
@@ -62,7 +63,34 @@ LOCATION:Praia do Sul (Ericeira)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Praia do Sul (Ericeira) 8/10 · 1.9m 13s NW · 4kn NNE
+DESCRIPTION:🔥 Praia do Sul (Ericeira) 8/10 · 1.9m 13s NW · 3kn NE
+TRIGGER;VALUE=DATE-TIME:20261230T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-1d575975703b8931@surf-windows
+DTSTAMP:20261229T170000Z
+DTSTART:20261230T130000Z
+DTEND:20261230T170000Z
+SUMMARY:👍 Praia do Sul (Ericeira) 6.5/10 · 1.9m 13s NW · 10kn N
+DESCRIPTION:Best 6.5/10 at 13:00. Forecast confidence: high. 5 wave models 
+ say 1.6 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nWed 13:00     6.5   1.9m 13.2s  NW   1.4m          10kn (g12)   N cro
+ ss\nWed 14:00     6.5   1.9m 13.2s  NW   1.4m          11kn (g14)   N cros
+ s\nWed 15:00     6.5   1.9m 13.2s  NW   1.4m          12kn (g15)   N cross
+ \nWed 16:00     6.5   1.9m 13.2s  NW   1.4m          11kn (g14)   N cross\
+ n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/ericei
+ ra-praia-do-sul/\nNotes: Town beach in the shelter of the harbour\, gentle
+  on most days.\nGenerated 2026-12-29 17:00 UTC from Open-Meteo.\n\nFull fo
+ recast: https://tutubanas.github.io/surf-calendar-plugin/#spot=ericeira-pr
+ aia-do-sul
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ericeira-praia-d
+ o-sul
+LOCATION:Praia do Sul (Ericeira)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Praia do Sul (Ericeira) 6.5/10 · 1.9m 13s NW · 10kn N
 TRIGGER;VALUE=DATE-TIME:20261230T060000Z
 END:VALARM
 END:VEVENT
