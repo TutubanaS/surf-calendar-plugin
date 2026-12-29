@@ -313,11 +313,14 @@ struct GearSheet: View {
             .navigationTitle(place.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(tr("Done")) { dismiss() }
-                }
-                ToolbarItem(placement: .topBarLeading) {
-                    Button(tr("My gear"), systemImage: place.world == .ski ? "skis.fill" : "surfboard.fill") { showsOwn = true }
+                // (while somebody rides there is only the way out of the ride)
+                if !grown {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button(tr("Done")) { dismiss() }
+                    }
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button(tr("My gear"), systemImage: place.world == .ski ? "skis.fill" : "surfboard.fill") { showsOwn = true }
+                    }
                 }
             }
         }

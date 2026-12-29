@@ -48,7 +48,7 @@ struct GearStageCard: View {
     private var grown: Bool { riding || learning }
     private var shape: CGFloat {
         guard grown, room.width > 100, room.height > 400 else { return 8 / 7 }
-        return min(8 / 7, (room.width - 32) / (room.height - 60 - 16))
+        return min(8 / 7, (room.width - 32) / (room.height - 60 - 6))
     }
 
     private var change: Animation { reduceMotion ? .easeOut(duration: 0.15) : .easeInOut(duration: grown ? 0.45 : 0.28) }
@@ -127,9 +127,12 @@ struct GearStageCard: View {
             }
             .padding(14)
             .padding(.bottom, book == nil ? 0 : -8)
+            .opacity(grown ? 0 : 1)
+            .allowsHitTesting(!grown)
+            .accessibilityHidden(grown)
         }
-        .background(palette.surface)
-        .clipShape(.rect(cornerRadius: 22, style: .continuous))
+        // (the card has round corners, but nothing in it is cut by them: a clip over the moving picture made the phone lay the whole card together twice for every picture)
+        .background(palette.surface, in: .rect(cornerRadius: 22, style: .continuous))
         .animation(change, value: show)
         .sensoryFeedback(.selection, trigger: current.name)
         .onChange(of: order, initial: true) { runner.show(order) }
@@ -157,14 +160,31 @@ struct GearStageCard: View {
     /// ride it, which is the way out while they do. It is as high whatever stands in it. The advice to take nothing has
     /// one day only. Where the two do not fit beside each other the button has a shorter name.
     private func controls(_ show: StageShow) -> some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 10) {
-                days(show)
-                if rideable { ride(riding ? tr("Stop") : rideName) }
-            }
-            HStack(spacing: 10) {
-                days(show)
-                if rideable { ride(riding ? tr("Stop") : tr("Ride it")) }
+        Group {
+            if grown {
+                // whoever rides has one way out and nothing else to press: another day or another board would begin another ride
+                HStack(spacing: 10) {
+                    Text(tr(word: current.name))
+                        .font(.headline)
+                        .foregroundStyle(palette.ink)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                    Spacer(minLength: 0)
+                    if riding { ride(tr("Stop")) }
+                }
+                .transition(.opacity)
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 10) {
+                        days(show)
+                        if rideable { ride(rideName) }
+                    }
+                    HStack(spacing: 10) {
+                        days(show)
+                        if rideable { ride(tr("Ride it")) }
+                    }
+                }
+                .transition(.opacity)
             }
         }
         .frame(maxWidth: .infinity, minHeight: 60, maxHeight: 60)
@@ -375,7 +395,7 @@ private struct RideLesson: View {
         .padding(.top, 4)
         .padding(.bottom, 14)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(palette.surface.opacity(0.94))
+        .background(palette.surface.opacity(0.94), in: .rect)        // (said outright: left to itself it takes the card's round corners)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("ride-lesson")
     }
