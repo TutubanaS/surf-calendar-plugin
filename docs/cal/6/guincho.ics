@@ -9,24 +9,24 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-1192aabd755c5db3@surf-windows
-DTSTAMP:20261228T220000Z
+DTSTAMP:20261229T000000Z
 DTSTART:20261229T080000Z
-DTEND:20261229T180000Z
+DTEND:20261229T172400Z
 SUMMARY:🔥 Guincho 9.5/10 · 2.2m 14s NW · 4kn E
 DESCRIPTION:Best 9.5/10 at 12:00. Forecast confidence: high. 5 wave models 
  say 1.9 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  w
  ind\nTue 08:00     7.5   2.3m 12.9s  NW   2.1m           4kn (g6)   E glas
  sy\nTue 09:00       9   2.3m 12.9s  NW   2.1m           4kn (g6)   E glass
  y\nTue 10:00       9   2.2m 12.9s  NW   2.1m           4kn (g6)   E glassy
- \nTue 11:00       9   2.2m 12.9s  NW   2.1m           4kn (g6)   E glassy\
- nTue 12:00     9.5   2.2m 13.5s  NW   2.0m           4kn (g6)   E glassy\n
+ \nTue 11:00       9   2.2m 12.9s  NW   2.1m           4kn (g5)   E glassy\
+ nTue 12:00     9.5   2.2m 13.5s  NW   2.0m           4kn (g5)   E glassy\n
  Tue 13:00       9   2.2m 13.5s  NW   2.0m           2kn (g5) ESE glassy\nT
- ue 14:00       8   2.2m 13.4s  NW   2.0m           2kn (g4)   S glassy\nTu
+ ue 14:00       8   2.2m 13.4s  NW   2.0m           2kn (g3)   S glassy\nTu
  e 15:00       8   2.2m 13.5s  NW   2.0m           2kn (g4) SSW glassy\nTue
   16:00     7.5   2.2m 13.5s  NW   1.9m           2kn (g4)  SW glassy\nTue 
- 17:00     6.7   2.2m 13.5s  NW   1.9m           2kn (g4)   W glassy\n\nChe
+ 17:00     6.7   2.2m 13.5s  NW   1.9m           2kn (g4) WNW glassy\n\nChe
  ck the webcam before you go: https://beachcam.meo.pt/livecams/praia-do-gui
- ncho/\nGenerated 2026-12-28 22:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ncho/\nGenerated 2026-12-29 00:00 UTC from Open-Meteo.\n\nFull forecast: h
  ttps://tutubanas.github.io/surf-calendar-plugin/#spot=guincho
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=guincho
 LOCATION:Guincho
@@ -39,28 +39,50 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-0f617a1de27dc13a@surf-windows
-DTSTAMP:20261228T220000Z
+DTSTAMP:20261229T000000Z
 DTSTART:20261230T080000Z
 DTEND:20261230T140000Z
-SUMMARY:🔥 Guincho 9.5/10 · 1.9m 13s NW · 3kn ENE
+SUMMARY:🔥 Guincho 9.5/10 · 1.9m 13s NW · 4kn ENE
 DESCRIPTION:Best 9.5/10 at 11:00. Forecast confidence: high. 5 wave models 
  say 1.6 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nWed 08:00     7.5   1.9m 13.3s  NW   1.7m           2kn (g3)   E glas
- sy\nWed 09:00     7.1   1.9m 13.3s  NW   1.7m           2kn (g3) ENE glass
- y\nWed 10:00     8.5   1.9m 13.3s  NW   1.7m           3kn (g5)  NE glassy
- \nWed 11:00     9.5   1.9m 13.3s  NW   1.7m           3kn (g5) ENE glassy\
- nWed 12:00       8   1.9m 13.3s  NW   1.7m           2kn (g5) WNW glassy\n
+ ind\nWed 08:00     6.5   1.9m 13.3s  NW   1.7m           2kn (g4)  NE glas
+ sy\nWed 09:00     7.1   1.9m 13.3s  NW   1.7m           3kn (g3)  NE glass
+ y\nWed 10:00     8.5   1.9m 13.3s  NW   1.7m           4kn (g5)  NE glassy
+ \nWed 11:00     9.5   1.9m 13.3s  NW   1.7m           4kn (g5) ENE glassy\
+ nWed 12:00       8   1.9m 13.3s  NW   1.7m           4kn (g5) WNW glassy\n
  Wed 13:00       8   1.9m 13.3s  NW   1.7m           5kn (g7) NNW onshore\n
  \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-d
- o-guincho/\nGenerated 2026-12-28 22:00 UTC from Open-Meteo.\n\nFull foreca
+ o-guincho/\nGenerated 2026-12-29 00:00 UTC from Open-Meteo.\n\nFull foreca
  st: https://tutubanas.github.io/surf-calendar-plugin/#spot=guincho
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=guincho
 LOCATION:Guincho
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Guincho 9.5/10 · 1.9m 13s NW · 3kn ENE
+DESCRIPTION:🔥 Guincho 9.5/10 · 1.9m 13s NW · 4kn ENE
 TRIGGER;VALUE=DATE-TIME:20261230T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-45f41fd2efe614e8@surf-windows
+DTSTAMP:20261229T000000Z
+DTSTART:20270104T160000Z
+DTEND:20270104T172900Z
+SUMMARY:🤏 Guincho 6/10 · 1.8m 10s NW · 4kn WNW
+DESCRIPTION:Best 6/10 at 16:00. Forecast confidence: low. 4 wave models say
+  1.6 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 16:00       6   1.8m  9.8s  NW   1.3m           4kn (g15) WNW glassy
+ \nMon 17:00       6   1.8m  9.9s  NW   1.3m           5kn (g15)  NW onshor
+ e\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/prai
+ a-do-guincho/\nGenerated 2026-12-29 00:00 UTC from Open-Meteo.\n\nFull for
+ ecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=guincho
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=guincho
+LOCATION:Guincho
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Guincho 6/10 · 1.8m 10s NW · 4kn WNW
+TRIGGER;VALUE=DATE-TIME:20270104T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
