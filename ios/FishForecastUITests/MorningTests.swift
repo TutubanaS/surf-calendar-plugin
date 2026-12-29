@@ -43,10 +43,10 @@ final class MorningTests: XCTestCase {
         return nil
     }
 
-    /// The banner on the home screen, by the score every note carries.
+    /// The banner on the home screen, by the score every note carries. (A widget there has a "/10" of its own, which stands alone.)
     @MainActor
     private func banner() -> XCUIElement {
-        board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '/10'")).firstMatch
+        board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '/10' AND label != '/10'")).firstMatch
     }
 
     @MainActor

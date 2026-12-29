@@ -201,7 +201,7 @@ private struct IntroScene {
         var values = SceneValues()
         values.capFar = 96
         values.capMid = 110
-        SceneDrawing.mountains(&range, CGSize(width: w, height: band - 46), values, time: t)
+        for part in [SceneDrawing.Part.far, .middle, .near] { SceneDrawing.mountains(&range, CGSize(width: w, height: band - 46), values, part: part) }
 
         // the slope in front: white, falling to the right, with a track cut into it
         func slope(_ x: CGFloat) -> CGFloat { top + 104 + (x / w) * 82 + CGFloat(sin(Double(x / w) * 5.2)) * 7 }

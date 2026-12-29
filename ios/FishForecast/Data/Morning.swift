@@ -18,6 +18,13 @@ enum Morning {
 
     static var isOn: Bool { UserDefaults.standard.bool(forKey: "morning") }
 
+    /// The earliest the system should wake the app for a newer forecast: it is only for the note at six, so in the
+    /// night before it, twice at most, and never during the day. At midnight, which leaves the system hours to pick
+    /// a good moment (on the charger, on Wi-Fi), and once more from three, when the bot has published again.
+    static func nextWake(after now: Date, calendar: Calendar = .current) -> Date? {
+        [hour - 6, hour - 3].compactMap { calendar.nextDate(after: now, matching: DateComponents(hour: $0, minute: 0), matchingPolicy: .nextTime) }.min()
+    }
+
     /// Asks the reader once whether notes may be shown. False when they said no.
     static func allow() async -> Bool {
         (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false

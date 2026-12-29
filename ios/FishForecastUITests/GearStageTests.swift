@@ -97,9 +97,9 @@ final class GearStageTests: XCTestCase {
         let day = app.segmentedControls.buttons["This day"], best = app.segmentedControls.buttons["At its best"]
         let dayWords = sentence.label
         if !ashore {
-            // the switch lies over the top of the picture
+            // the switch stands over the picture and not on it
             let lever = start["switch"]!
-            XCTAssertTrue(frame.contains(lever) && lever.minY - frame.minY < 30, "the switch \(lever) is not at the top of the picture \(frame)")
+            XCTAssertTrue(lever.maxY <= frame.minY && frame.minY - lever.maxY < 30, "the switch \(lever) does not stand over the picture \(frame)")
             // the pick stands there on this day; at its best it has another sentence
             XCTAssertTrue(day.isSelected, "the pick does not open on this day")
             best.tap()

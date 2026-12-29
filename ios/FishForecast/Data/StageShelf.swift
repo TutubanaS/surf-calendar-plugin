@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 
 /// The stage's files on the phone (`StageFiles`), kept as whole sets.
 ///
@@ -89,11 +90,17 @@ actor StageShelf {
             let ripe = state.next.map { clock().timeIntervalSince($0.made) >= settle } ?? false
             let asking = Task { await self.renew() }
             if ripe {
-                await withTaskGroup(of: Void.self) { group in
-                    group.addTask { await asking.value }
-                    group.addTask { try? await Task.sleep(for: .seconds(1.5)) }
-                    await group.next()
-                    group.cancelAll()
+                // (not a task group: that waits for all of its tasks, and on a weak line the asking takes very long)
+                await withCheckedContinuation { go in
+                    let once = Once(go)
+                    Task {
+                        _ = await asking.value
+                        once.done()
+                    }
+                    Task {
+                        try? await Task.sleep(for: .seconds(1.5))
+                        once.done()
+                    }
                 }
             }
         }
@@ -285,5 +292,20 @@ actor StageShelf {
         for name in (try? FileManager.default.contentsOfDirectory(atPath: home.path)) ?? [] where !used.contains(name) {
             try? FileManager.default.removeItem(at: home.appendingPathComponent(name))
         }
+    }
+}
+
+/// Lets somebody go on, once, whoever says so first.
+private final class Once: Sendable {
+    private let waiting: Mutex<CheckedContinuation<Void, Never>?>
+
+    init(_ go: CheckedContinuation<Void, Never>) { waiting = Mutex(go) }
+
+    func done() {
+        let go = waiting.withLock { held in
+            defer { held = nil }
+            return held
+        }
+        go?.resume()
     }
 }

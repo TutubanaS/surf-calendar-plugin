@@ -85,6 +85,9 @@ final class ForecastStore {
     private var designSignature: [Int] = []
     private var lastCheck: Date?
     private var started = false
+    /// The copies on disk have been read. Before that nothing is asked of GitHub: without them it would send
+    /// everything whole, a megabyte the phone has already.
+    private var opened = false
     private var refreshing = false
     /// Worked out once per place and forecast, and asked for on every redraw of a place's screen.
     @ObservationIgnored private var said: [String: [DaySay]] = [:]
@@ -428,16 +431,27 @@ final class ForecastStore {
         await loadDesign(fetch: false)
         await checkVersion(fetch: false)
         await reading.value
+        opened = true
         await refresh()
     }
 
-    /// Back in front, or five more minutes gone by: the clock moves on, and after a quarter of
-    /// an hour the forecast is checked again.
+    /// Back in front, or five more minutes gone by: the clock moves on, and when it is time for it the forecast
+    /// is checked again.
     func catchUp() async {
-        guard started else { return }
+        guard opened else { return }
         tick()
-        if let lastCheck, Date().timeIntervalSince(lastCheck) < 15 * 60 { return }
+        let known = World.allCases.map { datasets[$0]?.generated }
+        guard Self.isTimeToAsk(last: lastCheck, failed: refreshError != nil, forecasts: known, now: Date()) else { return }
         await refresh()
+    }
+
+    /// The forecast is rebuilt every three hours: while both are younger than that there is no newer one to be had,
+    /// and once an hour is enough for the words and rules that come beside it. Otherwise, and after an attempt that
+    /// failed, it is asked for again after a quarter of an hour.
+    nonisolated static func isTimeToAsk(last: Date?, failed: Bool, forecasts: [Date?], now: Date) -> Bool {
+        guard let last else { return true }
+        let newest = !failed && forecasts.allSatisfy { $0.map { now.timeIntervalSince($0) < 3 * 3_600 } ?? false }
+        return now.timeIntervalSince(last) >= (newest ? 60 : 15) * 60
     }
 
     /// Runs for as long as the app is open, so "now" and "today" never go stale on screen.
@@ -484,8 +498,14 @@ final class ForecastStore {
         await loadDesign(fetch: true)
         await checkVersion(fetch: true)
         await abouts.value
-        // the widget fetches its own small file; with the app just open it should not be behind it
-        WidgetCenter.shared.reloadAllTimelines()
+        // the widget fetches its own small file; with the app just open it should not be behind it. It is told once
+        // of every forecast: woken for one it has, it would only fetch the same file again
+        let known = World.allCases.map { "\(datasets[$0]?.generated.timeIntervalSince1970 ?? 0)" }.joined(separator: " ")
+        if known != defaults.string(forKey: "widget.told") {
+            defaults.set(known, forKey: "widget.told")
+            WidgetCenter.shared.reloadAllTimelines()
+            Trace.log("widget told")
+        }
     }
 
     /// Reads what the repository asks of the app, from the copy on disk or afresh. A file that cannot be had
@@ -568,8 +588,12 @@ final class ForecastStore {
         for world in World.allCases { summarize(world) }
     }
 
+    /// The clock moves on. Everything on screen is worked out against it and drawn again when it does, so a glance at
+    /// another app and back, or a check right after the start, does not count as a step.
     private func tick() {
-        now = Date()
+        let time = Date()
+        guard abs(time.timeIntervalSince(now)) >= 60 else { return }
+        now = time
         for world in World.allCases { summarize(world) }
     }
 

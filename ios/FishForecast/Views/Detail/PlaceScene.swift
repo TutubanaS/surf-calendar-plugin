@@ -21,20 +21,23 @@ enum SceneFile {
             <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
             <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
             <style>html,body{margin:0;padding:0;background:transparent;overflow:hidden;-webkit-user-select:none;-webkit-touch-callout:none}
-            svg{display:block;position:fixed;left:0;top:0;width:100%;height:100%}</style></head><body>\(drawing)</body></html>
+            svg{display:block;position:fixed;left:0;top:0;width:100%;height:100%}
+            .held *{animation-play-state:paused!important}</style></head><body>\(drawing)</body></html>
             """
     }
 }
 
 /// A scene of its own behind the waves of the day card: the drawing in a web view that runs no script, fetches
 /// nothing, goes nowhere and takes no touch. It plays while `playing`: off screen and with the app away the web
-/// view is taken out of the window, which is what stops WebKit drawing it, and put back as it was. A change of
-/// day changes nothing here, so the drawing is loaded once for a place.
+/// view is taken out of the window, which is what stops WebKit drawing it, and put back as it was. While `held` (a
+/// sheet lies over the page, the phone saves power) it stays where it is and stands still, and goes on from there.
+/// A change of day changes nothing here, so the drawing is loaded once for a place.
 struct PlaceScene: UIViewRepresentable {
     let drawing: String
     /// Whether it moves at all: not under Reduce Motion.
     let still: Bool
     let playing: Bool
+    var held = false
     /// Called once the drawing is there to be seen.
     let shown: () -> Void
 
@@ -101,6 +104,7 @@ struct PlaceScene: UIViewRepresentable {
             web.removeFromSuperview()
             Trace.log("scene rests")
         }
+        keeper.hold(held)
         keeper.tell()
     }
 
@@ -120,6 +124,20 @@ struct PlaceScene: UIViewRepresentable {
         var page: String?
         var loaded = false
         var shown: (() -> Void)?
+        private var held = false
+
+        /// Stops the drawing's motion where it is, or lets it go on. (The app may do this to a page that runs no
+        /// script of its own.)
+        func hold(_ now: Bool) {
+            guard now != held else { return }
+            held = now
+            if loaded { halt() }
+        }
+
+        private func halt() {
+            web?.evaluateJavaScript("document.documentElement.classList.toggle('held', \(held))")
+            Trace.log(held ? "scene held" : "scene goes on")
+        }
 
         /// What the tests read off the box: whether the drawing has come, and whether it is in the window.
         func tell() {
@@ -135,6 +153,7 @@ struct PlaceScene: UIViewRepresentable {
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             loaded = true
+            if held { halt() }
             tell()
             Trace.log("scene shown")
             shown?()

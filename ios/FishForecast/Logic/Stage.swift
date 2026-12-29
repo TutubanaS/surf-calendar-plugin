@@ -80,7 +80,7 @@ enum StageFiles {
         window.STAGE = (() => {
           const tell = m => { try { webkit.messageHandlers.stage.postMessage(m); } catch (e) {} };
           const host = document.getElementById('v');
-          let can = false, watch = 0;
+          let can = false, watch = 0, ticks = 0, drawn = 1;
           if (location.search.includes('trace')) {
             const raf = window.requestAnimationFrame.bind(window); let n = 0, cost = 0, since = performance.now();
             window.requestAnimationFrame = f => raf(t => { const a = performance.now(); f(t); const b = performance.now(); cost += b - a; n++;
@@ -90,23 +90,26 @@ enum StageFiles {
           const seen = () => { const c = host.querySelector('canvas'); return !!c && c.style.opacity === '1'; };
           function open(w) {
             if (!can) return;
-            clearInterval(watch);
+            clearInterval(watch); clearInterval(ticks); ticks = setInterval(look, 1000);
             try { RIDE.open(host, w); } catch (e) { tell({error: String(e)}); return; }
             // (whether it can be ridden: on these numbers, and on those it was made for)
             tell({rides: !!RIDE.rides && RIDE.rides(w), made: !!RIDE.rides && !!w.best && RIDE.rides({...w, facts: w.best})});
             watch = setInterval(() => { if (seen()) { clearInterval(watch); tell({shown: w.name}); } }, 40);
           }
-          function close() { clearInterval(watch); if (can) try { RIDE.close(); } catch (e) {} }
+          function close() { clearInterval(watch); clearInterval(ticks); if (can) try { RIDE.close(); } catch (e) {} }
           // the reader rides: how far, whether they lie in the snow or the water, and what it was
-          if (window.RIDE) RIDE.say = r => tell({ride: r.m, down: !!r.down, how: r.how || '', power: r.power || 0, airs: r.airs || 0, flew: r.flew || 0});
+          if (window.RIDE) RIDE.say = r => tell({ride: r.m, down: !!r.down, how: r.how || '', power: r.power || 0, airs: r.airs || 0, flew: r.flew || 0,
+            gates: r.gates || 0, turns: r.turns || 0, turbo: !!r.turbo, left: r.left || 0});
           function steer(degrees) { if (can && RIDE.steer) RIDE.steer(degrees); }
           window.addEventListener('error', e => tell({error: String(e.message)}));
           window.addEventListener('unhandledrejection', e => tell({error: String(e.reason)}));
           tell({can});
           // how fine the picture is drawn for sixty a second: the app remembers it, so the next one does not begin with finding out
-          const pace = k => { if (can && RIDE.ease) { RIDE.ease.k = Math.min(1, Math.max(0.5, k)); drawn = RIDE.ease.k; } }; let drawn = 1;
-          if (can && RIDE.ease) setInterval(() => { if (RIDE.ease.k !== drawn) { drawn = RIDE.ease.k; tell({pace: drawn}); } }, 1000);
-          return {open, close, steer, pace};
+          const pace = k => { if (can && RIDE.ease) { RIDE.ease.k = Math.min(1, Math.max(0.5, k)); drawn = RIDE.ease.k; } };
+          const look = () => { if (RIDE.ease && RIDE.ease.k !== drawn) { drawn = RIDE.ease.k; tell({pace: drawn}); } };
+          // a phone that is hot gets thirty pictures a second
+          const calm = on => { if (can) RIDE.calm = !!on; };
+          return {open, close, steer, pace, calm};
         })();
         """
 }
@@ -124,6 +127,8 @@ struct StageOrder: Equatable, Sendable {
     let best: [String: Double]?
     /// The reader rides it: nothing goes wrong by itself then, and the tilt of the phone says where to.
     let play: Bool
+    /// This day, or the one it was made for.
+    let day: Bool
 
     /// As the page's `showRide` puts it together: on this day the day's numbers and what goes wrong, at its
     /// best the numbers it was made for and nothing going wrong; how cold it feels is the day's either way.
@@ -139,6 +144,14 @@ struct StageOrder: Equatable, Sendable {
         self.still = still ? (wrong == "wild" ? 3.6 : 4.4) : nil
         best = stage.best
         self.play = play && !still
+        self.day = day
+    }
+
+    /// The same ride goes on: another hour or a newer forecast changes the day's numbers, and that must not throw
+    /// anybody who is riding back to the start.
+    func goesOn(from other: StageOrder?) -> Bool {
+        guard let other else { return false }
+        return play && other.play && sport == other.sport && name == other.name && day == other.day
     }
 
     /// The call into the page.

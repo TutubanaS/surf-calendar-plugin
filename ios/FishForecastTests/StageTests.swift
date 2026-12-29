@@ -114,6 +114,14 @@ struct Stage {
         let sent = try #require(JSONSerialization.jsonObject(with: Data(best.call.dropFirst(11).dropLast(1).utf8)) as? [String: Any])
         #expect(sent["sport"] as? String == "surf" && sent["name"] as? String == "Longboard" && sent["trouble"] is NSNull)
         #expect((sent["facts"] as? [String: Double])?["size"] == stage.best?["size"] && sent["still"] == nil)
+        // the reader rides it: said to the page, with the numbers it was made for, and never under Reduce Motion
+        #expect(sent["play"] == nil && (sent["best"] as? [String: Double])?["size"] == stage.best?["size"])
+        #expect(StageOrder(stage, world: .surf, day: false, still: false, play: true).call.contains("\"play\":true"))
+        #expect(!StageOrder(stage, world: .surf, day: false, still: true, play: true).play)
+        // another hour's numbers do not throw a rider back to the start; the other day, and the end of the ride, do
+        let ridden = StageOrder(stage, world: .surf, day: false, still: false, play: true)
+        #expect(ridden.goesOn(from: ridden) && !ridden.goesOn(from: nil) && !best.goesOn(from: ridden))
+        #expect(!StageOrder(stage, world: .surf, day: true, still: false, play: true).goesOn(from: ridden))
         // what the fish says between two rides goes along, in the reader's language
         #expect((sent["words"] as? [String: String])?["rewind"] == "Rewinding")
         let skis = try #require(engine.ranking(.ski, group: "Skis", powder)).rows[0].name

@@ -16,6 +16,8 @@ struct PaperWaves: UIViewRepresentable {
     let behind: Color
     /// Off while nobody sees them, and under Reduce Motion.
     let drifting: Bool
+    /// They stand still where they are, and go on from there: under a sheet, and while the phone saves power.
+    var held = false
 
     static let height: CGFloat = 36
 
@@ -25,6 +27,7 @@ struct PaperWaves: UIViewRepresentable {
         view.paint(front: ground.resolve(in: context.environment).cgColor, back: behind.resolve(in: context.environment).cgColor,
                    snow: Color(light: 0xF4F8FF, dark: 0xC3D0EA).resolve(in: context.environment).cgColor)
         view.drifting = drifting
+        view.held = held
     }
 }
 
@@ -66,6 +69,12 @@ final class PaperWavesView: UIView {
 
     var drifting = false {
         didSet { if drifting != oldValue { drift() } }
+    }
+
+    var held = false {
+        didSet {
+            if held != oldValue { layers.forEach { $0.stand(still: held) } }
+        }
     }
 
     init(_ world: World) {
@@ -190,6 +199,8 @@ final class PaperWavesView: UIView {
                 moves.append(("up", up))
             }
             for (name, move) in moves {
+                // a fifth of a point in a sixtieth of a second: a screen that can show 120 pictures a second need not
+                move.preferredFrameRateRange = CAFrameRateRange(minimum: 30, maximum: 60, preferred: 60)
                 move.repeatCount = .infinity
                 move.isRemovedOnCompletion = false       // it goes on where it was when the app comes back
                 paper.add(move, forKey: name)

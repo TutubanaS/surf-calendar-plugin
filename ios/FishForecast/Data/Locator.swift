@@ -21,12 +21,21 @@ final class Locator: NSObject, CLLocationManagerDelegate {
     /// The last position the phone itself remembers: there at once, and good enough until a fresh one comes.
     var last: CLLocation? { allowed ? manager.location : nil }
 
-    /// The position, or nil when the reader says no or it cannot be had.
+    /// How long a position is good for: what it is used for is counted in whole kilometres.
+    static let fresh: TimeInterval = 5 * 60
+
+    /// The position, or nil when the reader says no or it cannot be had. One the phone has known for less than
+    /// five minutes will do: it is not made to look again each time the app comes back.
     func once() async -> CLLocation? {
         if manager.authorizationStatus == .denied || manager.authorizationStatus == .restricted { return nil }
+        if let last, abs(last.timestamp.timeIntervalSinceNow) < Self.fresh { return last }
         return await withCheckedContinuation { waiter in
             waiting.append(waiter)
-            if manager.authorizationStatus == .notDetermined { manager.requestWhenInUseAuthorization() } else { manager.requestLocation() }
+            if manager.authorizationStatus == .notDetermined {
+                manager.requestWhenInUseAuthorization()
+            } else if waiting.count == 1 {        // (the phone is looking already for whoever asked before)
+                manager.requestLocation()
+            }
         }
     }
 

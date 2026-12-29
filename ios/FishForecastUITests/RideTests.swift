@@ -24,7 +24,7 @@ final class RideTests: XCTestCase {
         XCTAssertTrue(start.waitForExistence(timeout: 90), "there is no way to ride it")
         let frame = picture.frame, sentence = app.staticTexts["stage-sentence"].frame.minY
         shot(app, "ride-\(world)-1-button")
-        XCTAssertTrue(start.isHittable && frame.contains(start.frame), "the button \(start.frame) is not on the picture \(frame)")
+        XCTAssertTrue(start.isHittable && start.frame.maxY <= frame.minY + 1, "the button \(start.frame) does not stand over the picture \(frame)")
         start.tap()
         let go = app.buttons["ride-go"]
         XCTAssertTrue(go.waitForExistence(timeout: 5), "nothing says how it goes")
@@ -35,7 +35,7 @@ final class RideTests: XCTestCase {
         XCTAssertTrue(metres.waitForExistence(timeout: 10), "the metres do not count")
         XCTAssertFalse(start.exists)
         shot(app, "ride-\(world)-3-start")
-        XCTAssertEqual(app.descendants(matching: .any)["ride-power"].exists, world == "surf")
+        XCTAssertTrue(app.descendants(matching: .any)["ride-power"].exists, "the bar is not there")
         var seen: [Int] = [], fell = false
         let middle = picture.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         for turn in 0..<16 {

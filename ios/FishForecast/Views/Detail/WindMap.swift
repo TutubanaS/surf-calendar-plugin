@@ -12,6 +12,8 @@ struct WindMap: View {
     /// and it sits below the first screenful: a place opens without it, and it is made a moment later.
     var live = true
     let stage: MapStage
+    /// Whether the notes lie over it, all the way up: the map is a blur behind them, and nothing on it moves.
+    var hushed = false
     /// A single tap on the map itself.
     let tap: () -> Void
     @Environment(\.palette) private var palette
@@ -22,11 +24,12 @@ struct WindMap: View {
 
     static let height: CGFloat = 260
 
-    init(place: Place, hour: Int, live: Bool = true, stage: MapStage, tap: @escaping () -> Void) {
+    init(place: Place, hour: Int, live: Bool = true, stage: MapStage, hushed: Bool = false, tap: @escaping () -> Void) {
         self.place = place
         self.hour = hour
         self.live = live
         self.stage = stage
+        self.hushed = hushed
         self.tap = tap
         _look = AppStorage(wrappedValue: .map, MapLook.key(place.world))
     }
@@ -46,7 +49,7 @@ struct WindMap: View {
         #endif
         // the map is the same picture for every hour: only what lies on it is made again when the hour changes
         return MapPicture(place: place, live: live, look: look, dark: scheme == .dark, swell: swell, high: high,
-                   still: reduceMotion, stage: stage, engine: store.sea, tap: tap)
+                   still: reduceMotion, hushed: hushed, stage: stage, engine: store.sea, tap: tap)
             .equatable()
             .overlay { ArrowOverlay(arrows: arrows, palette: palette, stage: stage, casing: look == .satellite ? .white : palette.surface).allowsHitTesting(false) }
             .overlay(alignment: .topLeading) { north.allowsHitTesting(false) }
@@ -188,21 +191,23 @@ private struct MapPicture: View, Equatable {
     let swell: SeaSwell?
     let high: Double
     let still: Bool
+    let hushed: Bool
     let stage: MapStage
     let engine: SeaEngine
     let tap: () -> Void
     @Environment(\.palette) private var palette
+    @Environment(\.underSheet) private var underSheet
 
     nonisolated static func == (a: MapPicture, b: MapPicture) -> Bool {
         a.live == b.live && a.place.id == b.place.id && a.place.world == b.place.world
             && a.place.latitude == b.place.latitude && a.place.longitude == b.place.longitude
-            && a.look == b.look && a.dark == b.dark && a.swell == b.swell && a.high == b.high && a.still == b.still
+            && a.look == b.look && a.dark == b.dark && a.swell == b.swell && a.high == b.high && a.still == b.still && a.hushed == b.hushed
     }
 
     var body: some View {
         if live, place.latitude != nil, place.longitude != nil {
             MapGround(place: place, look: look, dark: dark, swell: swell, high: high, still: still,
-                      stage: stage, engine: engine, tap: tap)
+                      covered: hushed || underSheet, sparing: Power.shared.sparing, stage: stage, engine: engine, tap: tap)
         } else {
             palette.surface        // the map's place until the map is made, and at a place without coordinates
                 .contentShape(.rect)

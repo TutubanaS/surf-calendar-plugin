@@ -18,6 +18,8 @@ struct CameraCard: View {
     @Environment(\.palette) private var palette
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
+    /// A sheet lies over the page: the stream is as much out of sight as a screen further down.
+    @Environment(\.underSheet) private var underSheet
     @State private var away: Task<Void, Never>?
     /// Whether the card is drawn as today's. It follows the chosen day only while the card is in view: its two
     /// forms differ in height, and changing that above the part of the screen being read (the charts, say)
@@ -69,7 +71,7 @@ struct CameraCard: View {
         }
         .transition(.opacity)
         .onChange(of: realToday, initial: true) {
-            if !realToday { playing = false } else if case .play = kind, inView { playing = true }      // today, and a player to show: it plays without being asked
+            if !realToday { playing = false } else if case .play = kind, inView { start() }      // today, and a player to show: it plays without being asked
             if drawnToday == nil || !inView {
                 if drawnToday == nil { drawnToday = realToday }
             } else {
@@ -81,16 +83,32 @@ struct CameraCard: View {
         .onDisappear { playing = false }
         .onScrollVisibilityChange(threshold: 0.01) { visible in
             inView = visible
-            if visible, realToday, case .play = kind { playing = true }
+            if visible, realToday, case .play = kind { start() }
             if visible, drawnToday != realToday {
                 withAnimation(.smooth(duration: 0.45)) { drawnToday = realToday }
             }
-            away?.cancel()
-            guard playing, !visible else { return }
-            away = Task {                      // out of sight for 15 s: stop pulling video
-                try? await Task.sleep(for: .seconds(15))
-                if !Task.isCancelled { playing = false }
-            }
+            leave(!visible)
+        }
+        .onChange(of: underSheet) {
+            guard inView else { return }
+            if !underSheet, realToday, case .play = kind { start() }
+            leave(underSheet)
+        }
+    }
+
+    /// It plays without being asked, unless the phone saves power: a stream is the dearest thing on the page, and
+    /// the card then says "Watch the live camera" and waits for the tap.
+    private func start() {
+        if !Power.shared.sparing { playing = true }
+    }
+
+    /// Out of sight for 15 s, scrolled away or under a sheet: it stops pulling video.
+    private func leave(_ gone: Bool) {
+        away?.cancel()
+        guard playing, gone else { return }
+        away = Task {
+            try? await Task.sleep(for: .seconds(15))
+            if !Task.isCancelled { playing = false }
         }
     }
 

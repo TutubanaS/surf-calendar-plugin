@@ -92,6 +92,10 @@ struct MapGround: UIViewRepresentable {
     let high: Double
     /// Reduce Motion.
     let still: Bool
+    /// Whether something lies over the whole of it: the notes of the hour, or a sheet over the page.
+    var covered = false
+    /// Whether the phone asks for less (`Power`).
+    var sparing = false
     let stage: MapStage
     let engine: SeaEngine
     let tap: () -> Void
@@ -102,7 +106,8 @@ struct MapGround: UIViewRepresentable {
 
     func updateUIView(_ view: MapGroundView, context: Context) {
         view.tapped = tap
-        view.set(look: look, dark: dark, swell: swell, high: high, still: still)
+        view.covered = covered
+        view.set(look: look, dark: dark, swell: swell, high: high, still: still, sparing: sparing)
     }
 
     static func dismantleUIView(_ view: MapGroundView, coordinator: ()) {
@@ -191,7 +196,7 @@ final class MapGroundView: UIView, MKMapViewDelegate, UIGestureRecognizerDelegat
         halt()
         page?.panGestureRecognizer.removeTarget(self, action: #selector(pageScrolls(_:)))
         hintOff?.cancel()
-        watch?.invalidate()
+        unwatch()
         single?.cancel()
         drawing?.stop()
     }
@@ -200,7 +205,7 @@ final class MapGroundView: UIView, MKMapViewDelegate, UIGestureRecognizerDelegat
         if let drawing, drawing.quiet != quiet { drawing.quiet = quiet }
     }
 
-    func set(look: MapLook, dark: Bool, swell: SeaSwell?, high: Double, still: Bool) {
+    func set(look: MapLook, dark: Bool, swell: SeaSwell?, high: Double, still: Bool, sparing: Bool) {
         if look != self.look {
             self.look = look
             // the mountain keeps its relief in both; names stay, the shops and the traffic do not
@@ -221,34 +226,86 @@ final class MapGroundView: UIView, MKMapViewDelegate, UIGestureRecognizerDelegat
         if let drawing {
             drawing.tone = look == .satellite ? .satellite : dark ? .darkMap : .paleMap
             drawing.still = still
+            drawing.sparing = sparing
             drawing.running = inSight
             drawing.show(swell, high: high)
         }
         tell()
     }
 
+    /// How much of the map's foot at the head of the page counts for nothing.
+    private static let sliver: CGFloat = 44
+    /// Whether something lies over the whole map. It is no longer in sight then, wherever it stands.
+    var covered = false
+
     /// Whether any of the map is on the screen, with the app in front: the streaks only run then.
     private var inSight: Bool {
-        guard let window, !isHidden, UIApplication.shared.applicationState == .active else { return false }
-        // what the page shows of itself: under its bars (the strip of days is one of them) a map is not in sight
+        guard let window, !isHidden, !covered, front else { return false }
+        // what the page shows of itself: under its bars (the strip of days is one of them) a map is not in sight,
+        // nor is its last strip at the head of the page, which the small map lies on by then (`MapPin.zone`)
         var view = superview
         while let now = view {
             if let page = now as? UIScrollView {
-                return convert(bounds, to: page).intersects(page.bounds.inset(by: page.adjustedContentInset))
+                var seen = page.bounds.inset(by: page.adjustedContentInset)
+                seen.origin.y += Self.sliver
+                seen.size.height -= Self.sliver
+                return convert(bounds, to: page).intersects(seen)
             }
             view = now.superview
         }
         return convert(bounds, to: window).intersects(window.bounds.inset(by: window.safeAreaInsets))
     }
 
-    /// The map is asked a few times a second whether it is in sight. It lies in a page that scrolls and is
-    /// jumped by links, under a bar and a sheet that come and go: asked like this, none of them has to tell it.
-    private var watch: Timer?
+    /// Whether the map is in sight is asked when something could have changed it: the page scrolled or was put
+    /// somewhere by a link, what is in it grew or shrank, the app left or came back. (It was asked four times a
+    /// second before, which woke the phone as often for as long as a place stood open, whatever was being read.)
+    private var watches: [NSKeyValueObservation] = []
+    /// Whether the app is in front.
+    private var front = UIApplication.shared.applicationState == .active
+    private var asked = false
+
+    private func watch(_ page: UIScrollView?) {
+        unwatch()
+        front = UIApplication.shared.applicationState == .active
+        let center = NotificationCenter.default
+        center.addObserver(self, selector: #selector(leaves), name: UIApplication.willResignActiveNotification, object: nil)
+        center.addObserver(self, selector: #selector(comes), name: UIApplication.didBecomeActiveNotification, object: nil)
+        guard let page else { return }
+        watches = [page.observe(\.contentOffset) { [weak self] _, _ in MainActor.assumeIsolated { self?.checkSight() } },
+                   page.observe(\.contentSize) { [weak self] _, _ in MainActor.assumeIsolated { self?.checkSight() } }]
+    }
+
+    private func unwatch() {
+        watches = []
+        NotificationCenter.default.removeObserver(self)
+        NSObject.cancelPreviousPerformRequests(withTarget: self)
+    }
+
+    @objc private func leaves() { front = false; checkSight() }
+    @objc private func comes() { front = true; checkSight() }
+
+    /// Asks once the page has laid out what it is doing now, and once more when a move that ends without another
+    /// step (a card above that grew into its height) has ended.
+    private func checkSight() {
+        guard drawing != nil, !asked else { return }
+        asked = true
+        DispatchQueue.main.async { [weak self] in
+            MainActor.assumeIsolated { self?.ask() }
+        }
+        NSObject.cancelPreviousPerformRequests(withTarget: self, selector: #selector(ask), object: nil)
+        perform(#selector(ask), with: nil, afterDelay: 0.5, inModes: [.common])
+    }
+
+    @objc private func ask() {
+        asked = false
+        guard let drawing else { return }
+        let now = inSight
+        if drawing.running != now { drawing.running = now }
+    }
 
     override func didMoveToWindow() {
         super.didMoveToWindow()
-        watch?.invalidate()
-        watch = nil
+        unwatch()
         page?.panGestureRecognizer.removeTarget(self, action: #selector(pageScrolls(_:)))
         page = nil
         var view = superview
@@ -261,23 +318,16 @@ final class MapGroundView: UIView, MKMapViewDelegate, UIGestureRecognizerDelegat
             view = now.superview
         }
         guard let drawing else { return }
-        drawing.running = inSight
         if window != nil {
-            let watch = Timer(timeInterval: 0.25, repeats: true) { [weak self] _ in
-                MainActor.assumeIsolated {
-                    guard let self, let drawing = self.drawing else { return }
-                    let now = self.inSight
-                    if drawing.running != now { drawing.running = now }
-                }
-            }
-            watch.tolerance = 0.1
-            RunLoop.main.add(watch, forMode: .common)
-            self.watch = watch
+            watch(page)
+            checkSight()          // (where it lies in the page is known once that is laid out)
         }
+        drawing.running = inSight
     }
 
     override func layoutSubviews() {
         super.layoutSubviews()
+        checkSight()
         map.frame = bounds
         water.frame = bounds
         if bounds.size != applied, bounds.width > 1, bounds.height > 1 {

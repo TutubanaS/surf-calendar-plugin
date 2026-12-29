@@ -98,6 +98,24 @@ struct StageShelfTests {
         #expect(try versions(await shelf(hub, home).files()) == ["v3"])
     }
 
+    /// On a line that hardly answers, the set that is there is handed out after a moment and not after every answer.
+    @Test func aWeakLineDoesNotHoldUpTheSetThatIsThere() async throws {
+        let hub = Hub("v1"), home = home()
+        defer { try? FileManager.default.removeItem(at: home) }
+        let first = shelf(hub, home)
+        _ = await first.files()
+        hub.push("v2")
+        await first.renew()
+        hub.pass(400)
+        let slow = StageShelf(home: home, clock: { hub.now.withLock { $0.time } }) { path, tag in
+            try await Task.sleep(for: .seconds(8))
+            return try hub.ask(path, tag)
+        }
+        let start = ContinuousClock.now
+        #expect(try versions(await slow.files()) == ["v1"])
+        #expect(ContinuousClock.now - start < .seconds(5))
+    }
+
     /// Right after a push some answers are old and some new: that mixture is never handed out.
     @Test func aMixtureOfTwoVersionsIsNeverHandedOut() async throws {
         let hub = Hub("v1"), home = home()

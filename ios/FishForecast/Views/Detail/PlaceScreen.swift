@@ -66,6 +66,9 @@ private struct PlaceDetail: View {
     /// The hour whose sum is being played. The hour travels with the sheet itself: set beside a flag, the
     /// sheet opened on the hour of the time before.
     @State private var story: StoryHour?
+    /// Whether a sheet as high as the screen has come all the way up over the page: nothing in the page moves then
+    /// (`underSheet`). Not for the guide cards, over which half of the page is still seen.
+    @State private var covered = false
     /// Whether the notes of the hour are up over the map.
     @State private var showsNotes = false
     /// Whether the small map is pinned over the forecast, and its picture of the place.
@@ -293,6 +296,16 @@ private struct PlaceDetail: View {
             .modifier(BarOnBanner(pose: pose))
             .onAppear { apply(router.launch, proxy) }
             .onChange(of: router.launch) { apply(router.launch, proxy) }
+        }
+        .environment(\.underSheet, covered)
+        .task(id: showsGear || story != nil) {
+            // the page goes on until the sheet is up, and again from the moment it leaves
+            let sheet = showsGear || story != nil
+            if sheet {
+                try? await Task.sleep(for: .milliseconds(700))
+                guard !Task.isCancelled else { return }
+            }
+            if covered != sheet { covered = sheet }
         }
         .navigationTitle(place.name)        // what VoiceOver and the way back call this screen; the bar shows the two lines below
         .navigationBarTitleDisplayMode(.inline)

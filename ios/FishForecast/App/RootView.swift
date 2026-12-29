@@ -67,6 +67,9 @@ struct RootView: View {
         }
         // the morning notes are written again whenever what they say could have changed
         .task(id: "\(morning) \(spoken) \(store.dataset(.surf)?.generated ?? .distantPast) \(store.dataset(.ski)?.generated ?? .distantPast) \(store.favourites.values.map(\.count))") {
+            // at a start the two sides and their stars come one after another: the week is written once, for all of them
+            try? await Task.sleep(for: .seconds(1))
+            guard !Task.isCancelled else { return }
             await Morning.plan(store)
         }
         .onChange(of: scenePhase) {

@@ -4,7 +4,7 @@ import WebKit
 
 /// The stage beside a ranking of boards, skis or snowboards: the thing on a wave or a slope with a rider on
 /// it, on this day or on the day it was made for. The picture comes first (the page's own, `StagePicture`)
-/// with the switch between the two days laid over its top; under it every thing of the group as a chip with
+/// under the row with the switch between the two days and the way to ride it; under it every thing of the group as a chip with
 /// its drawing, its name and its bar in one row from best to worst, then a sentence and a band per number. The card is as high for every choice and
 /// either day: the chips are the same whichever is chosen, and it keeps room for the longest sentence and the
 /// most bands.
@@ -48,6 +48,7 @@ struct GearStageCard: View {
         let order = StageOrder(current, world: world, day: show.day, still: reduceMotion, play: riding && rideable)
         let playing = inSight && scenePhase == .active && !covered
         VStack(alignment: .leading, spacing: 0) {
+            controls(show)
             ZStack {
                 // the ground the picture comes over; the fish swims in on it with the web view's own card
                 Color(hex: world == .ski ? 0x26365C : 0x18343F)
@@ -59,32 +60,9 @@ struct GearStageCard: View {
                 guard let page = box.bounds(of: .scrollView), box.size.height > 1 else { return true }
                 return page.intersects(box.frame(in: .local).insetBy(dx: 0, dy: 8))
             } action: { inSight = $0 }
-            .overlay(alignment: .top) {
-                // over the top of the picture: this day or at its best, and beside it the way to ride it. The advice to
-                // take nothing has one day only. Where the two do not fit beside each other it has a shorter name.
-                if !riding, !learning {
-                    ViewThatFits(in: .horizontal) {
-                        HStack(spacing: 8) {
-                            if show.hasBest { days(show) }
-                            if rideable { ride(rideName) }
-                        }
-                        HStack(spacing: 8) {
-                            if show.hasBest { days(show) }
-                            if rideable { ride(tr("Ride it")) }
-                        }
-                        VStack(spacing: 8) {
-                            if show.hasBest { days(show) }
-                            if rideable { ride(rideName) }
-                        }
-                    }
-                    .padding(.top, 10)
-                    .padding(.horizontal, 10)
-                    .transition(.opacity)
-                }
-            }
             .overlay {
                 if riding {
-                    RideOverlay(runner: runner, waves: world == .surf) { withAnimation(change) { riding = false } }
+                    RideOverlay(runner: runner, waves: world == .surf)
                         .transition(.opacity)
                 } else if learning {
                     RideLesson(title: rideName, waves: world == .surf) {
@@ -147,6 +125,8 @@ struct GearStageCard: View {
         .onChange(of: order, initial: true) { runner.show(order) }
         .onChange(of: playing, initial: true) { runner.playing = playing }
         .onChange(of: riding && playing && rideable) { _, now in runner.riding = now }
+        .onChange(of: Power.shared.sparing, initial: true) { _, sparing in runner.calm = sparing }
+        .onChange(of: runner.alone) { _, alone in if alone { withAnimation(change) { riding = false } } }
         .onChange(of: rideable) { _, can in
             guard !can else { return }
             riding = false
@@ -162,39 +142,74 @@ struct GearStageCard: View {
         }
     }
 
-    private func days(_ show: StageShow) -> some View {
-        Picker(tr("Day shown"), selection: Binding(get: { show.day }, set: setDay)) {
-            Text(tr("This day")).tag(true)
-            Text(tr("At its best")).tag(false)
+    /// The row over the picture, on the card and not on the picture: this day or at its best, and beside it the way to
+    /// ride it, which is the way out while they do. It is as high whatever stands in it. The advice to take nothing has
+    /// one day only. Where the two do not fit beside each other the button has a shorter name.
+    private func controls(_ show: StageShow) -> some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 10) {
+                days(show)
+                if rideable { ride(riding ? tr("Stop") : rideName) }
+            }
+            HStack(spacing: 10) {
+                days(show)
+                if rideable { ride(riding ? tr("Stop") : tr("Ride it")) }
+            }
         }
-        .pickerStyle(.segmented)
-        .fixedSize()
-        .padding(3)
-        .background(.regularMaterial, in: .capsule)
+        .frame(maxWidth: .infinity, minHeight: 60, maxHeight: 60)
+        .padding(.horizontal, 14)
+        .animation(change, value: riding)
+        .animation(change, value: rideable)
+    }
+
+    @ViewBuilder
+    private func days(_ show: StageShow) -> some View {
+        if show.hasBest {
+            Picker(tr("Day shown"), selection: Binding(get: { show.day }, set: setDay)) {
+                Text(tr("This day")).tag(true)
+                Text(tr("At its best")).tag(false)
+            }
+            .pickerStyle(.segmented)
+            .frame(maxWidth: .infinity)
+            .layoutPriority(1)
+        } else {
+            Text(tr("This day"))
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(palette.muted)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
     }
 
     private var rideName: String { world == .surf ? tr("Surf yourself") : boarding ? tr("Snowboard yourself") : tr("Ski yourself") }
 
     private func ride(_ name: String) -> some View {
         Button {
+            if riding || learning {
+                withAnimation(change) {
+                    riding = false
+                    learning = false
+                }
+                return
+            }
             // a day without a wave to ride: the one the board was made for
             if !runner.rides.now { setDay(false) }
             withAnimation(change) { learning = true }
         } label: {
             HStack(spacing: 6) {
-                Image(systemName: "gamecontroller.fill").font(.footnote)
+                Image(systemName: riding ? "stop.fill" : "gamecontroller.fill").font(.footnote)
                 Text(name).font(.footnote.weight(.semibold)).lineLimit(1)
             }
             .fixedSize()
-            .foregroundStyle(.primary)
-            .padding(.horizontal, 12)
-            .frame(minHeight: 38)
-            .background(.regularMaterial, in: .capsule)
-            .contentShape(.capsule)
+            .foregroundStyle(riding ? palette.surface : palette.tint)
+            .padding(.horizontal, 13)
+            .frame(minHeight: 34)
+            .background(riding ? palette.tint : palette.tint.opacity(0.14), in: .capsule)
+            .frame(minHeight: 44)
+            .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(rideName)
-        .accessibilityIdentifier("ride-start")
+        .accessibilityLabel(riding ? tr("Stop riding") : rideName)
+        .accessibilityIdentifier(riding ? "ride-stop" : "ride-start")
         .transition(.opacity)
     }
 
@@ -313,8 +328,9 @@ private struct RideLesson: View {
                 .accessibilityLabel(tr("Close"))
                 .padding(.trailing, -12)
             }
-            Spacer(minLength: 0)
-            VStack(alignment: .leading, spacing: 13) {
+            // (with large text the steps are taller than the picture: they are moved, the title and the way on stay)
+            ScrollView {
+              VStack(alignment: .leading, spacing: 13) {
                 if waves {
                     step(tr("Tilt right to go down the wave, left to go up it."), .tilt(0.9))
                     step(tr("Swing left and right in a quick rhythm: you pump, and the bar fills."), .tilt(0.38))
@@ -323,10 +339,16 @@ private struct RideLesson: View {
                 } else {
                     step(tr("Tilt left and right to turn."), .tilt(0.9))
                     step(tr("Go round the stones and the trees."), .sign("tree.fill"))
-                    step(tr("Turn across the slope to slow down."), .sign("arrow.turn.up.left"))
+                    step(tr("Ride through the gates: they fill the bar, and a full bar makes you fast."), .sign("flag.fill"))
+                    step(tr("The ramp sends you flying. Tilt hard to spin, then hold it level to land."), .sign("arrow.up.right"))
                 }
+              }
+              .frame(maxWidth: .infinity, alignment: .leading)
+              .padding(.vertical, 4)
             }
-            Spacer(minLength: 0)
+            .scrollBounceBehavior(.basedOnSize)
+            .defaultScrollAnchor(.center, for: .alignment)
+            .padding(.bottom, 10)
             Button(action: start) {
                 Text(tr("Go"))
                     .font(.headline)
@@ -342,7 +364,7 @@ private struct RideLesson: View {
         .padding(.top, 4)
         .padding(.bottom, 14)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.regularMaterial)
+        .background(palette.surface.opacity(0.94))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("ride-lesson")
     }
@@ -380,17 +402,18 @@ private struct TiltingPhone: View {
 }
 
 /// What lies over the picture while the reader rides: how far they have come, how far they ever came, on the waves
-/// how much speed they have pumped up, and the way out. After a fall it begins again by itself.
+/// how much speed they have pumped up. After a fall it begins again by itself; the way out is over the picture.
 private struct RideOverlay: View {
     let runner: StageRunner
     let waves: Bool
-    let stop: () -> Void
+    @Environment(\.palette) private var palette
     @State private var flown: String?
 
     var body: some View {
         let ride = runner.ride
         let word = ride.down ? ride.record ? tr("Your best so far!") : tr("And again, from the top") : flown
-        VStack {
+        // (plain grounds: a blur over a picture that changes sixty times a second is worked out as often)
+        return VStack {
             ZStack {
                 if let word {
                     Text(word)
@@ -398,7 +421,7 @@ private struct RideOverlay: View {
                         .contentTransition(.opacity)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 8)
-                        .background(.regularMaterial, in: .capsule)
+                        .background(palette.surface.opacity(0.88), in: .capsule)
                         .transition(.opacity.combined(with: .offset(y: -8)))
                 }
             }
@@ -420,21 +443,11 @@ private struct RideOverlay: View {
                 .padding(.horizontal, 14)
                 .padding(.vertical, 6)
                 .frame(minWidth: 84, minHeight: 44, alignment: .leading)
-                .background(.regularMaterial, in: .rect(cornerRadius: 16, style: .continuous))
+                .background(palette.surface.opacity(0.88), in: .rect(cornerRadius: 16, style: .continuous))
                 .animation(.easeInOut(duration: 0.3), value: ride.best)
                 .animation(.linear(duration: 0.12), value: ride.metres)
                 .accessibilityElement(children: .contain)
-                if waves { power(ride.power) } else { Spacer(minLength: 0) }
-                Button(action: stop) {
-                    Image(systemName: "xmark")
-                        .font(.body.weight(.bold))
-                        .frame(width: 44, height: 44)
-                        .background(.regularMaterial, in: .circle)
-                        .contentShape(.circle)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(tr("Stop riding"))
-                .accessibilityIdentifier("ride-stop")
+                power(ride)
             }
             .padding(12)
         }
@@ -443,21 +456,24 @@ private struct RideOverlay: View {
         .sensoryFeedback(.impact(weight: .heavy), trigger: ride.falls)
         .sensoryFeedback(.impact(weight: .medium), trigger: ride.airs)
         .sensoryFeedback(.impact(weight: .light), trigger: ride.power >= 1)
+        .sensoryFeedback(.impact(weight: .light), trigger: ride.gates)
         .task(id: ride.airs) {
             guard ride.airs > 0 else { return flown = nil }
-            flown = tr("Air! \(Num.one(ride.flew)) s")
+            flown = ride.turns > 0 ? "\(ride.turns * 360)° · \(Num.one(ride.flew)) s" : tr("Air! \(Num.one(ride.flew)) s")
             try? await Task.sleep(for: .seconds(1.8))
             if !Task.isCancelled { flown = nil }
         }
     }
 
-    /// What has been pumped up: a bar that turns to the colour of the best once it is enough to fly.
-    private func power(_ full: Double) -> some View {
-        GeometryReader { box in
+    /// What has been pumped up, or collected at the gates: a bar that turns to the colour of the best once it is
+    /// enough to fly, or as long as it makes them fast.
+    private func power(_ ride: StageRunner.Ride) -> some View {
+        let full = ride.power
+        return GeometryReader { box in
             ZStack(alignment: .leading) {
-                Capsule().fill(.regularMaterial)
+                Capsule().fill(palette.surface.opacity(0.88))
                 Capsule()
-                    .fill(full >= 1 ? Color(hex: 0xFF8E37) : Color.primary.opacity(0.75))
+                    .fill(full >= 1 || ride.turbo ? Color(hex: 0xFF8E37) : Color.primary.opacity(0.75))
                     .frame(width: max(12, (box.size.width - 6) * min(1, full)))
                     .padding(3)
                     .animation(.easeOut(duration: 0.18), value: full)
@@ -466,7 +482,7 @@ private struct RideOverlay: View {
         .frame(height: 16)
         .padding(.bottom, 14)
         .accessibilityElement()
-        .accessibilityLabel(tr("Speed for an air"))
+        .accessibilityLabel(waves ? tr("Speed for an air") : tr("Speed from the gates"))
         .accessibilityValue("\(Int(min(1, full) * 100)) %")
         .accessibilityIdentifier("ride-power")
     }
@@ -558,13 +574,20 @@ final class StageRunner {
     private(set) var rides = (now: false, made: false)
     /// The reader's ride: how far down the slope or along the wave, and the furthest on this side, which stays on the phone.
     struct Ride: Equatable {
-        var metres = 0, best = 0, falls = 0, airs = 0
-        var down = false, record = false
+        var metres = 0, best = 0, falls = 0, airs = 0, gates = 0, turns = 0
+        var down = false, record = false, turbo = false
         /// What has been pumped up, 0 to 1, and how many seconds the last air was.
         var power = 0.0, flew = 0.0
     }
     private(set) var ride = Ride()
+    /// They have put the phone down in the middle of a ride: the card ends it.
+    private(set) var alone = false
     @ObservationIgnored private let motion = CMMotionManager()
+
+    /// The phone is hot or saves power: thirty pictures a second.
+    @ObservationIgnored var calm = false {
+        didSet { if calm != oldValue, loaded { web?.evaluateJavaScript("STAGE.calm(\(calm))") } }
+    }
 
     /// The reader rides. The phone says how far it is tilted to the side, and stays awake, because nobody touches it.
     @ObservationIgnored var riding = false {
@@ -573,6 +596,7 @@ final class StageRunner {
             Trace.log(riding ? "stage ridden" : "stage rides by itself")
             UIApplication.shared.isIdleTimerDisabled = riding
             if riding {
+                alone = false
                 ride = Ride(best: UserDefaults.standard.integer(forKey: bestKey))
                 guard motion.isDeviceMotionAvailable else { return }
                 motion.deviceMotionUpdateInterval = 1 / 50
@@ -582,6 +606,7 @@ final class StageRunner {
                 }
             } else {
                 motion.stopDeviceMotionUpdates()
+                keep(ride.metres)           // (whoever stops while they are still up has come as far)
             }
         }
     }
@@ -596,19 +621,29 @@ final class StageRunner {
         web.evaluateJavaScript("STAGE.steer(\(String(format: "%.2f", degrees)))")
     }
 
+    /// The furthest so far, which stays on the phone.
+    private func keep(_ metres: Int) {
+        if metres > UserDefaults.standard.integer(forKey: bestKey) { UserDefaults.standard.set(metres, forKey: bestKey) }
+    }
+
     private func rode(_ metres: Double, down: Bool, _ message: [String: Any]) {
-        guard riding else { return }
+        guard riding, metres.isFinite else { return }
         var now = ride
         if !(down && ride.down) { now.metres = Int(metres) }        // (whoever has fallen slides on; it is where they fell that counts)
         now.power = ((message["power"] as? Double ?? 0) * 50).rounded() / 50
         now.airs = message["airs"] as? Int ?? 0
         now.flew = message["flew"] as? Double ?? 0
+        now.gates = message["gates"] as? Int ?? 0
+        now.turns = message["turns"] as? Int ?? 0
+        now.turbo = message["turbo"] as? Bool ?? false
+        // nobody holds the phone any more: it rode, fell and began again for as long as the battery lasted, with the screen kept on
+        if down, message["left"] as? Double ?? 0 > 25 { alone = true }
         if down, !ride.down {
             now.falls += 1
             now.record = now.metres > now.best
             if now.record {
                 now.best = now.metres
-                UserDefaults.standard.set(now.best, forKey: bestKey)
+                keep(now.best)
             }
             Trace.log("ride fell metres=\(now.metres)")
         }
@@ -741,7 +776,7 @@ final class StageRunner {
     }
 
     private func push() {
-        guard loaded, playing, let web, let want, want != sent else { return }
+        guard loaded, playing, let web, let want, want != sent, !want.goesOn(from: sent) else { return }
         sent = want
         asked = CACurrentMediaTime()
         web.evaluateJavaScript(want.call)
@@ -758,6 +793,7 @@ final class StageRunner {
             if can {
                 loaded = true
                 let known = UserDefaults.standard.double(forKey: paceKey), age = Date.now.timeIntervalSince1970 - UserDefaults.standard.double(forKey: paceKey + ".at")
+                if calm { web?.evaluateJavaScript("STAGE.calm(true)") }
                 if known > 0, age < 86_400 { web?.evaluateJavaScript("STAGE.pace(\(known))") }        // (a day later it tries at full sharpness again)
                 push()
             } else {

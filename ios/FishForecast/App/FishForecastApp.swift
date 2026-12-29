@@ -9,6 +9,7 @@ struct FishForecastApp: App {
     init() {
         Lang.use(UserDefaults.standard.string(forKey: "language") ?? "")
         Trace.begin()
+        WaveProgram.shared.make()
     }
 
     var body: some Scene {
@@ -29,7 +30,7 @@ struct FishForecastApp: App {
         Trace.log("background refresh: woken")
         Self.askForRefresh()
         guard Morning.isOn else { return }
-        if store.dataset(.surf) == nil { await store.start() } else { await store.refresh() }
+        if store.dataset(.surf) == nil { await store.start() } else { await store.catchUp() }
         await Morning.plan(store)
         Trace.log("background refresh: done")
     }
@@ -38,9 +39,7 @@ struct FishForecastApp: App {
     static func askForRefresh() {
         guard Morning.isOn else { return }
         let request = BGAppRefreshTaskRequest(identifier: Morning.refreshTask)
-        let calendar = Calendar.current, now = Date()
-        let five = calendar.nextDate(after: now, matching: DateComponents(hour: Morning.hour - 1), matchingPolicy: .nextTime) ?? now.addingTimeInterval(6 * 3_600)
-        request.earliestBeginDate = min(five, now.addingTimeInterval(6 * 3_600))
+        request.earliestBeginDate = Morning.nextWake(after: Date())
         do {
             try BGTaskScheduler.shared.submit(request)
             Trace.log("background refresh: asked for")

@@ -91,6 +91,21 @@ private struct DayColumn: View {
     }
 }
 
+/// A text (the first view) that says it does not fit where one of its words (the others) is wider than the room: by
+/// itself it breaks such a word in two, "Scheveninge / n", and takes that for a fit.
+private struct WholeWords: Layout {
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let text = subviews.first else { return .zero }
+        let size = text.sizeThatFits(ProposedViewSize(width: proposal.width, height: nil))
+        guard let width = proposal.width, subviews.dropFirst().contains(where: { $0.sizeThatFits(.unspecified).width > width }) else { return size }
+        return CGSize(width: size.width, height: 10_000)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for view in subviews { view.place(at: bounds.origin, proposal: ProposedViewSize(width: bounds.width, height: view == subviews.first ? bounds.height : nil)) }
+    }
+}
+
 /// A place's name in the display voice, as large as fits into `room`: on one line or two, whole words.
 /// ("Terschelling (Midsland aan Zee)" is the longest of the forecast; a scale factor alone cut it short.)
 private struct PlaceName: View {
@@ -101,9 +116,13 @@ private struct PlaceName: View {
     var body: some View {
         ViewThatFits(in: .vertical) {
             ForEach(Self.sizes, id: \.self) { size in
-                Text(verbatim: name)
-                    .font(.display(size))
-                    .fixedSize(horizontal: false, vertical: true)
+                WholeWords {
+                    Text(verbatim: name)
+                    ForEach(Array(name.split(separator: " ").enumerated()), id: \.offset) { _, word in
+                        Text(verbatim: String(word)).lineLimit(1).hidden().accessibilityHidden(true)
+                    }
+                }
+                .font(.display(size))
             }
             Text(verbatim: name)
                 .font(.display(9.5))

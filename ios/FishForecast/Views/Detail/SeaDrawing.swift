@@ -117,10 +117,13 @@ final class SeaDrawing {
     var tone = SeaTone.paleMap { didSet { if tone != oldValue { draw() } } }
     /// Reduce Motion: one drawing, no travel.
     var still = false { didSet { if still != oldValue { pace(); draw() } } }
+    /// The phone asks for less (`Power`): thirty frames a second.
+    var sparing = false { didSet { if sparing != oldValue, let link { speed(link) } } }
     /// Whether the map is in sight and the app in front. Out of sight nothing is solved, followed or drawn.
     var running = false {
         didSet {
             guard running != oldValue else { return }
+            Trace.log(running ? "sea in sight" : "sea out of sight")
             last = 0
             pace()
             if running { resume(); draw() }
@@ -301,8 +304,7 @@ final class SeaDrawing {
         let runs = running && !sets.isEmpty && (!still || settling)
         if runs, link == nil {
             let link = CADisplayLink(target: LinkTarget { [weak self] link in self?.tick(link) }, selector: #selector(LinkTarget.tick(_:)))
-            // a streak moves a third of a point in a sixtieth of a second: more frames than that show nothing more
-            link.preferredFrameRateRange = CAFrameRateRange(minimum: 30, maximum: 60, preferred: 60)
+            speed(link)
             link.add(to: .main, forMode: .common)
             self.link = link
             last = 0
@@ -310,6 +312,12 @@ final class SeaDrawing {
             link.invalidate()
             self.link = nil
         }
+    }
+
+    /// A streak moves a third of a point in a sixtieth of a second: more frames than that show nothing more.
+    private func speed(_ link: CADisplayLink) {
+        link.preferredFrameRateRange = sparing ? CAFrameRateRange(minimum: 20, maximum: 30, preferred: 30)
+                                               : CAFrameRateRange(minimum: 30, maximum: 60, preferred: 60)
     }
 
     /// A frame of the display is coming: everything goes on by the time until it is shown, so the streaks
@@ -415,7 +423,6 @@ final class SeaPainter {
     private var scale: CGFloat = 1
     private var points: [Float] = []
     private var strength: [Float] = []
-    private var out: [Float] = []
     private var took = (seconds: 0.0, frames: 0)
 
     /// Floats a corner: where it is (points of the map), how much of its set shows; then how far beside the
@@ -603,38 +610,19 @@ final class SeaPainter {
         let bloom = tone.bloom, reach = Float(SeaRays.wide / 2 + (bloom == nil ? 1.2 : 5.2))
         let joints = SeaRays.joints, sections = Self.sections, stride = Self.stride
         let ox = Double(origin.x), oy = Double(origin.y)
-        var streaks = 0, inside = 0
-        out.removeAll(keepingCapacity: true)
+        // the streaks of every set, one set after the other
+        var inside = 0
+        var spans: [(set: Layer, streaks: Range<Int>)] = []
+        points.removeAll(keepingCapacity: true)
+        strength.removeAll(keepingCapacity: true)
         for (n, set) in sets.enumerated() where set.weight > 0.003 {
-            let zoom = set.zoom
-            points.removeAll(keepingCapacity: true)
-            strength.removeAll(keepingCapacity: true)
+            let zoom = set.zoom, first = strength.count
             let fronts = set.rays.wedges(turn: set.turn, zoom: zoom, box: (-ox / zoom, -oy / zoom, (Double(size.width) - ox) / zoom, (Double(size.height) - oy) / zoom),
                                          points: &points, strength: &strength)
             if n == sets.count - 1 { inside = fronts }
-            out.reserveCapacity(out.count + strength.count * sections * 2 * stride)
-            let shown = Float(set.weight), fx = Float(ox), fy = Float(oy), fz = Float(zoom)
-            for s in 0..<strength.count {
-                let base = s * joints * 2, strong = strength[s]
-                var tx: Float = 1, ty: Float = 0
-                for j in -1..<joints {
-                    // the pair ahead of the front (j of -1) stands at the front, pushed on along the streak
-                    let k = max(0, j)
-                    let x = fx + points[base + 2 * k] * fz, y = fy + points[base + 2 * k + 1] * fz
-                    // which way the streak runs here: from the point behind to the point ahead
-                    let a = min(joints - 1, k + 1), b = max(0, k - 1)
-                    let dx = points[base + 2 * b] - points[base + 2 * a], dy = points[base + 2 * b + 1] - points[base + 2 * a + 1], l = (dx * dx + dy * dy).squareRoot()
-                    if l > 1e-4 { tx = dx / l; ty = dy / l }
-                    let ahead: Float = j < 0 ? reach : 0, along = 1 - Float(k) / Float(joints - 1)
-                    let cx = x + tx * ahead, cy = y + ty * ahead
-                    out.append(cx - ty * reach); out.append(cy + tx * reach); out.append(shown)
-                    out.append(-reach); out.append(ahead); out.append(along); out.append(strong)
-                    out.append(cx + ty * reach); out.append(cy - tx * reach); out.append(shown)
-                    out.append(reach); out.append(ahead); out.append(along); out.append(strong)
-                }
-            }
-            streaks += strength.count
+            spans.append((set, first..<strength.count))
         }
+        let streaks = strength.count
         var facts = Facts(size: SIMD2(Float(size.width), Float(size.height)), origin: SIMD2(Float(ox), Float(oy)), scale: Float(scale),
                           bloomed: Float(bloom?.strength ?? 0), ink: SIMD3(Float(tone.ink.0), Float(tone.ink.1), Float(tone.ink.2)),
                           bloom: SIMD3(Float(bloom?.red ?? 0), Float(bloom?.green ?? 0), Float(bloom?.blue ?? 0)),
@@ -655,8 +643,37 @@ final class SeaPainter {
                 order = join.withUnsafeBytes { device.makeBuffer(bytes: $0.baseAddress!, length: $0.count, options: .storageModeShared) }
             }
             turn = (turn + 1) % 3
-            out.withUnsafeBytes { raw in
-                if let to = corners[turn]?.contents(), let from = raw.baseAddress { to.copyMemory(from: from, byteCount: raw.count) }
+            // written where the chip reads them: some thirty thousand numbers a frame, each of which was put into a list
+            // and copied from there before
+            if let to = corners[turn]?.contents().bindMemory(to: Float.self, capacity: room * sections * 2 * stride) {
+                points.withUnsafeBufferPointer { points in
+                    var at = 0
+                    @inline(__always) func corner(_ x: Float, _ y: Float, _ shown: Float, _ beside: Float, _ ahead: Float, _ along: Float, _ strong: Float) {
+                        to[at] = x; to[at + 1] = y; to[at + 2] = shown
+                        to[at + 3] = beside; to[at + 4] = ahead; to[at + 5] = along; to[at + 6] = strong
+                        at += stride
+                    }
+                    for span in spans {
+                        let shown = Float(span.set.weight), fx = Float(ox), fy = Float(oy), fz = Float(span.set.zoom)
+                        for s in span.streaks {
+                            let base = s * joints * 2, strong = strength[s]
+                            var tx: Float = 1, ty: Float = 0
+                            for j in -1..<joints {
+                                // the pair ahead of the front (j of -1) stands at the front, pushed on along the streak
+                                let k = max(0, j)
+                                let x = fx + points[base + 2 * k] * fz, y = fy + points[base + 2 * k + 1] * fz
+                                // which way the streak runs here: from the point behind to the point ahead
+                                let a = min(joints - 1, k + 1), b = max(0, k - 1)
+                                let dx = points[base + 2 * b] - points[base + 2 * a], dy = points[base + 2 * b + 1] - points[base + 2 * a + 1], l = (dx * dx + dy * dy).squareRoot()
+                                if l > 1e-4 { tx = dx / l; ty = dy / l }
+                                let ahead: Float = j < 0 ? reach : 0, along = 1 - Float(k) / Float(joints - 1)
+                                let cx = x + tx * ahead, cy = y + ty * ahead
+                                corner(cx - ty * reach, cy + tx * reach, shown, -reach, ahead, along, strong)
+                                corner(cx + ty * reach, cy - tx * reach, shown, reach, ahead, along, strong)
+                            }
+                        }
+                    }
+                }
             }
         }
         paint(streaks: streaks, facts: &facts)
@@ -680,13 +697,15 @@ final class SeaPainter {
             coder.drawIndexedPrimitives(type: .triangle, indexCount: streaks * SeaRays.joints * 6, indexType: .uint32, indexBuffer: order, indexBufferOffset: 0)
         }
         coder.endEncoding()
-        work.addCompletedHandler { [weak self] done in
-            let seconds = done.gpuEndTime - done.gpuStartTime
-            DispatchQueue.main.async {
-                MainActor.assumeIsolated {
-                    guard let self, seconds > 0 else { return }
-                    self.took.seconds += seconds
-                    self.took.frames += 1
+        if Trace.on {       // only the record wants to know what the chip spent: told of every frame, the main thread was woken once more for each
+            work.addCompletedHandler { [weak self] done in
+                let seconds = done.gpuEndTime - done.gpuStartTime
+                DispatchQueue.main.async {
+                    MainActor.assumeIsolated {
+                        guard let self, seconds > 0 else { return }
+                        self.took.seconds += seconds
+                        self.took.frames += 1
+                    }
                 }
             }
         }

@@ -4,7 +4,7 @@ import SwiftUI
 /// the forecast, for ski a range whose snow line follows the snow on the ground. The sky follows
 /// the weather, and the sentence says the same in words. Drawn like the page's day card.
 extension EnvironmentValues {
-    /// Whether a sheet with a moving picture of its own lies over the page.
+    /// Whether a sheet lies over the whole page, all the way up (`PlaceDetail` says so): nothing in the page moves then.
     @Entry var underSheet = false
 }
 
@@ -39,6 +39,9 @@ struct SceneCard: View {
     /// Whether any of the card is in view: the scene of its own plays then, and costs nothing otherwise.
     @State private var inSight = true
     @State private var tween = SceneTween()
+    @State private var clock = SceneClock()
+    /// Whether the graphics chip draws the waves (`WaveSheet`): decided when the place opens, not changed under a reader's eyes.
+    @State private var chip = WaveSheet.ready
     /// Whether the scene is still easing into the day just picked.
     @State private var easing = true
     @State private var settle: Task<Void, Never>?
@@ -102,21 +105,32 @@ struct SceneCard: View {
             ZStack(alignment: .topTrailing) {
                 SkyBackdrop(look: look)
                 Heavens(look: look)
-                if let scene {
-                    // The card's own drawing in two sheets with the place's scene between them: behind it the rain
-                    // over the sea or the far ranges, in front of it the waves or the near range and what falls.
-                    sheet(look, part: .back)
-                    if let drawing {
-                        SceneFrame(scene: scene, isSki: look.isSki) {
-                            PlaceScene(drawing: drawing, still: reduceMotion, playing: inSight && phase == .active && !underSheet) { sceneShown = true }
-                        }
-                        .opacity(sceneShown ? 1 : 0)
-                        .animation(reduceMotion ? nil : .easeInOut(duration: 0.5), value: sceneShown)
-                        .allowsHitTesting(false)
-                    }
-                    sheet(look, part: .front)
+                // The card's own drawing comes in sheets, each as high as what is on it, and the system or the graphics
+                // chip moves what moves on them (`FallSheet`, `MistSheet`, `WaveSheet`). A scene of the place's own lies
+                // between them: over the rain at sea or the far ranges, under the waves or the near range and what falls.
+                if look.isSki {
+                    range(.far)
+                    MistSheet(thick: look.fog, held: rests)
+                        .frame(height: SceneDrawing.mountainBand)
+                        .frame(maxHeight: .infinity, alignment: .bottom)
+                    range(.middle)
                 } else {
-                    sheet(look, part: .all)
+                    FallSheet(weather: .init(rain: look.rain), ink: 0x18343F, held: rests)       // the drops vanish behind the waves
+                }
+                if let scene, let drawing {
+                    SceneFrame(scene: scene, isSki: look.isSki) {
+                        PlaceScene(drawing: drawing, still: reduceMotion, playing: inSight && phase == .active,
+                                   held: underSheet || Power.shared.sparing) { sceneShown = true }
+                    }
+                    .opacity(sceneShown ? 1 : 0)
+                    .animation(reduceMotion ? nil : .easeInOut(duration: 0.5), value: sceneShown)
+                    .allowsHitTesting(false)
+                }
+                if look.isSki {
+                    range(.near)
+                    FallSheet(weather: .init(rain: look.rain, snow: look.snow, windy: look.windy), ink: 0x1D2943, held: rests)
+                } else {
+                    waves
                 }
             }
         }
@@ -143,22 +157,34 @@ struct SceneCard: View {
 }
 
 extension SceneCard {
-    /// The card's drawing, or one sheet of it where a scene of its own lies between two.
-    private func sheet(_ look: SceneLook, part: SceneDrawing.Part) -> some View {
-        // a mountain without snow, rain or mist does not move once it has eased into the day: no need
-        // to draw the same picture thirty times a second. Nor does the sky over a sea without rain.
-        let rests = look.isSki ? look.isStill || (part == .back && look.fog == 0) : part == .back && !look.rain
-        return TimelineView(.animation(minimumInterval: 1.0 / 60, paused: reduceMotion || underSheet || !onScreen || (rests && !easing))) { timeline in
-            let time = timeline.date.timeIntervalSinceReferenceDate
-            Canvas { context, size in
-                let now = tween.value(at: time)
-                if look.isSki {
-                    SceneDrawing.mountains(&context, size, now, time: time, part: part)
-                } else {
-                    SceneDrawing.sea(&context, size, now, time: time, part: part)
+    /// Nothing on the card moves by itself: nobody sees it, or the reader wants it so.
+    private var rests: Bool { reduceMotion || underSheet || !onScreen }
+
+    /// The waves at the foot of the card.
+    @ViewBuilder
+    private var waves: some View {
+        Group {
+            if chip {
+                WaveSheet(tween: tween, clock: clock, runs: !rests, sparing: Power.shared.sparing)
+            } else {
+                TimelineView(.animation(minimumInterval: Power.shared.frame, paused: rests)) { timeline in
+                    let date = timeline.date.timeIntervalSinceReferenceDate, time = clock.time(at: date)
+                    Canvas { context, size in SceneDrawing.sea(&context, size, tween.value(at: date), time: time) }
                 }
             }
         }
+        .frame(height: SceneDrawing.seaBand)
+        .frame(maxHeight: .infinity, alignment: .bottom)
+    }
+
+    /// One of the ranges. It is drawn anew only while its snow line eases to another day's.
+    private func range(_ part: SceneDrawing.Part) -> some View {
+        TimelineView(.animation(minimumInterval: Power.shared.frame, paused: rests || !easing || part == .near)) { timeline in
+            let date = timeline.date.timeIntervalSinceReferenceDate
+            Canvas { context, size in SceneDrawing.mountains(&context, size, tween.value(at: date), part: part) }
+        }
+        .frame(height: SceneDrawing.mountainBand)
+        .frame(maxHeight: .infinity, alignment: .bottom)
     }
 }
 
@@ -395,9 +421,6 @@ struct SceneLook: Equatable {
         }
     }
 
-    /// Nothing in the drawing moves by itself: a mountain with no snow or rain falling and no mist drifting.
-    var isStill: Bool { isSki && !snow && !rain && fog == 0 }
-
     /// The colour of the best scores, dark enough for the pale sky: orange on the surf side, pink on the ski side.
     var best: Color { Color(hex: isSki ? 0xC12E5A : 0xD4560A) }
 
@@ -485,10 +508,6 @@ struct SceneValues: Equatable {
     var cross = 11.0
     var capFar = 58.0
     var capMid = 90.0
-    var fog = 0.0
-    var rain = 0.0
-    var snow = 0.0
-    var wind = 0.0
 
     init() {}
 
@@ -499,10 +518,6 @@ struct SceneValues: Equatable {
         cross = look.cross
         capFar = look.capFar
         capMid = look.capMid
-        fog = look.fog
-        rain = look.rain ? 1 : 0
-        snow = look.snow ? 1 : 0
-        wind = look.windy ? 1 : 0
     }
 
     func mixed(with other: SceneValues, _ t: Double) -> SceneValues {
@@ -514,10 +529,6 @@ struct SceneValues: Equatable {
         out.cross = mix(cross, other.cross)
         out.capFar = mix(capFar, other.capFar)
         out.capMid = mix(capMid, other.capMid)
-        out.fog = mix(fog, other.fog)
-        out.rain = mix(rain, other.rain)
-        out.snow = mix(snow, other.snow)
-        out.wind = mix(wind, other.wind)
         return out
     }
 }
@@ -543,6 +554,32 @@ struct SceneTween {
     }
 }
 
+/// The drawing's own time. It stands still while nothing is drawn (under a sheet, out of sight, for the length of a
+/// late frame), so a sea that was at rest goes on from where it was instead of leaping to where it would have been.
+final class SceneClock {
+    private var last: Double?
+    private var missed = 0.0
+    /// A longer gap than this between two pictures was a rest.
+    static let gap = 0.1
+
+    func time(at now: Double) -> Double {
+        if let last, now - last > Self.gap { missed += now - last - 1.0 / 60 }
+        last = max(last ?? now, now)
+        if Trace.on { count(now) }
+        return now - missed
+    }
+
+    /// For the record: how many pictures of itself the card was asked for in a second. A card at rest writes nothing.
+    private var drawn = 0, since = 0.0
+    private func count(_ now: Double) {
+        drawn += 1
+        guard now - since >= 1 else { return }
+        if now - since < 1.5 { Trace.log("card frames n=\(drawn)") }
+        drawn = 0
+        since = now
+    }
+}
+
 // MARK: - drawing
 
 enum SceneDrawing {
@@ -558,10 +595,8 @@ enum SceneDrawing {
     static let mountainBand: CGFloat = 112
     static let mountainRoom: CGFloat = 128
 
-    /// The whole drawing, or one of the two sheets it comes in where a scene of its own lies between them: on
-    /// the sea the rain behind it and the two waves in front; on the mountain the far ranges with their mist
-    /// behind it, the near range, its trees and what falls in front.
-    enum Part { case all, back, front }
+    /// The ranges, from the back. Mist drifts between the first two (`MistSheet`).
+    enum Part { case far, middle, near }
 
     /// How far over the card's foot the line lies on which such a scene stands: the level of the back wave, or
     /// the top of the near range.
@@ -569,75 +604,10 @@ enum SceneDrawing {
         isSki ? 24 * max(width / 1_200, mountainBand / 170) : seaBand * (1 - 62.0 / 120)
     }
 
-    /// A fixed pseudo-random run, the same one the page uses, so the drops and trees sit where they do there.
-    private struct Lehmer {
-        var seed: Double
-        mutating func next() -> Double {
-            seed = (seed * 16_807).truncatingRemainder(dividingBy: 2_147_483_647)
-            return seed / 2_147_483_647
-        }
-    }
-
-    private struct Drop {
-        let x: Double, depth: Double, period: Double, delay: Double
-    }
-
-    private static let raindrops: [Drop] = {
-        var random = Lehmer(seed: 7)
-        return (0..<54).map { _ in
-            let depth = random.next()                    // 0 far … 1 near
-            let x = random.next() * 1.12
-            return Drop(x: x, depth: depth, period: 1.25 - depth * 0.6, delay: random.next() * 1.3)
-        }
-    }()
-
-    private static let snowflakes: [Drop] = {
-        var random = Lehmer(seed: 11)
-        return (0..<70).map { _ in
-            let near = random.next()
-            let x = random.next() * 1.15 - 0.05
-            return Drop(x: x, depth: near, period: 7 - near * 3.4, delay: random.next() * 7)
-        }
-    }()
-
-    /// Near drops are long, dark and fast; far ones short, faint and slow.
-    private static func rain(_ context: inout GraphicsContext, _ size: CGSize, strength: Double, time: Double, ink: Color) {
-        guard strength > 0.01 else { return }
-        let fall = size.height + 40
-        for drop in raindrops {
-            let progress = ((time + drop.delay) / drop.period).truncatingRemainder(dividingBy: 1)
-            let length = 9 + drop.depth * 20
-            let x = drop.x * size.width - 74 * progress
-            let y = -32 + fall * progress
-            var line = Path()
-            line.move(to: CGPoint(x: x, y: y))
-            line.addLine(to: CGPoint(x: x - length * 0.19, y: y + length))
-            context.stroke(line, with: .color(ink.opacity((0.1 + drop.depth * 0.3) * strength)),
-                           style: StrokeStyle(lineWidth: 1.5, lineCap: .round))
-        }
-    }
-
-    private static func snow(_ context: inout GraphicsContext, _ size: CGSize, strength: Double, wind: Double, time: Double) {
-        guard strength > 0.01 else { return }
-        let fall = size.height + 24, drift = 40 + 120 * wind
-        for flake in snowflakes {
-            let progress = ((time + flake.delay) / flake.period).truncatingRemainder(dividingBy: 1)
-            let diameter = 2 + flake.depth * 4
-            let x = flake.x * size.width - drift * progress
-            let y = -16 + fall * progress
-            context.fill(Path(ellipseIn: CGRect(x: x, y: y, width: diameter, height: diameter)),
-                         with: .color(.white.opacity((0.45 + flake.depth * 0.5) * strength)))
-        }
-    }
-
     // MARK: the sea
 
-    static func sea(_ context: inout GraphicsContext, _ size: CGSize, _ v: SceneValues, time: Double, part: Part = .all) {
-        if part != .front {
-            rain(&context, size, strength: v.rain, time: time, ink: Color(hex: 0x18343F))     // the drops vanish behind the waves
-        }
-        guard part != .back else { return }
-
+    /// The two waves, on a phone whose chip cannot draw them itself (`WaveSheet`, which has the same numbers).
+    static func sea(_ context: inout GraphicsContext, _ size: CGSize, _ v: SceneValues, time: Double) {
         let band = seaBand, unit = band / 120, top = size.height - band
         let count = max(2, v.waves * min(1, Double(size.width) / 760))     // counted for a wide panel; a phone card fits half
         // The drift is a steady roll of its own, the same on every day. Tied to the number of waves or to
@@ -727,12 +697,14 @@ enum SceneDrawing {
         return path
     }()
 
-    static func mountains(_ context: inout GraphicsContext, _ size: CGSize, _ v: SceneValues, time: Double, part: Part = .all) {
-        // the drawing is 1200 by 170; it fills the bottom of the card, centred, cropped at the sides
-        let band = mountainBand
-        let scale = max(size.width / 1_200, band / 170)
-        let fit = CGAffineTransform(translationX: (size.width - 1_200 * scale) / 2, y: size.height - 170 * scale)
-            .scaledBy(x: scale, y: scale)
+    /// From the drawing's own units, 1200 by 170, to a sheet: it fills the foot of it, centred, cropped at the sides.
+    static func fit(_ size: CGSize) -> CGAffineTransform {
+        let scale = max(size.width / 1_200, mountainBand / 170)
+        return CGAffineTransform(translationX: (size.width - 1_200 * scale) / 2, y: size.height - 170 * scale).scaledBy(x: scale, y: scale)
+    }
+
+    static func mountains(_ context: inout GraphicsContext, _ size: CGSize, _ v: SceneValues, part: Part) {
+        let fit = fit(size)
 
         func layer(_ shape: Path, rock: UInt32, snowLine: Double, snowColor: UInt32, shadow: Path) {
             let outline = shape.applying(fit)
@@ -745,33 +717,21 @@ enum SceneDrawing {
             dark.fill(shadow.applying(fit), with: .color(Color(hex: 0x1D2943, opacity: 0.2)))
         }
 
-        if part != .front { layer(far, rock: 0x8C9DBE, snowLine: v.capFar, snowColor: 0xF6F8FC, shadow: farShade) }
-
-        if part != .front, v.fog > 0.01 {       // two bands of mist that drift across the range, thick in the middle and gone at their edges
-            let white = Color(hex: 0xF3F5F9)
-            func band(y: Double, height: Double, sway: Double) {
-                let rect = CGRect(x: -300 + sway, y: y - height * 0.45, width: 1_800, height: height * 1.9).applying(fit)
-                let thick = Gradient(stops: [.init(color: white.opacity(0), location: 0), .init(color: white.opacity(v.fog), location: 0.5),
-                                             .init(color: white.opacity(0), location: 1)])
-                // the far ends thin out too, with the sway
-                var mist = context
-                mist.clipToLayer { layer in
-                    layer.fill(Path(rect), with: .linearGradient(
-                        Gradient(colors: [.clear, .white, .white, .clear]),
-                        startPoint: CGPoint(x: rect.minX, y: 0), endPoint: CGPoint(x: rect.maxX, y: 0)))
-                }
-                mist.fill(Path(rect), with: .linearGradient(thick, startPoint: CGPoint(x: 0, y: rect.minY), endPoint: CGPoint(x: 0, y: rect.maxY)))
-            }
-            band(y: 70, height: 46, sway: 90 * sin(time * .pi / 10))
-            band(y: 104, height: 40, sway: -90 * sin(time * .pi / 13))
+        switch part {
+        case .far: layer(far, rock: 0x8C9DBE, snowLine: v.capFar, snowColor: 0xF6F8FC, shadow: farShade)
+        case .middle: layer(mid, rock: 0x51628B, snowLine: v.capMid, snowColor: 0xE2E9F5, shadow: midShade)
+        case .near:
+            context.fill(near.applying(fit), with: .color(Color(hex: 0x263250)))
+            context.fill(trees.applying(fit), with: .color(Color(hex: 0x1A243B)))
         }
+    }
+}
 
-        if part != .front { layer(mid, rock: 0x51628B, snowLine: v.capMid, snowColor: 0xE2E9F5, shadow: midShade) }
-        guard part != .back else { return }
-        context.fill(near.applying(fit), with: .color(Color(hex: 0x263250)))
-        context.fill(trees.applying(fit), with: .color(Color(hex: 0x1A243B)))
-
-        snow(&context, size, strength: v.snow, wind: v.wind, time: time)
-        rain(&context, size, strength: v.rain, time: time, ink: Color(hex: 0x1D2943))
+/// A fixed pseudo-random run, the same one the page uses, so the drops, the flakes and the trees sit where they do there.
+struct Lehmer {
+    var seed: Double
+    mutating func next() -> Double {
+        seed = (seed * 16_807).truncatingRemainder(dividingBy: 2_147_483_647)
+        return seed / 2_147_483_647
     }
 }

@@ -29,6 +29,8 @@ struct MapCard: View {
 
     /// How the map stands, for the arrows on it and the buttons in its corner.
     @State private var stage = MapStage()
+    /// Whether the notes have come all the way up: what runs on the map stands still from then on.
+    @State private var hushed = false
     @Environment(\.palette) private var palette
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var textSize
@@ -38,7 +40,7 @@ struct MapCard: View {
         // read here: an hour that passes under a finger on a chart draws this card again, and not the screen
         let hour = marker.live ?? self.hour
         VStack(spacing: 0) {
-            WindMap(place: place, hour: hour, live: live, stage: stage) { toggle() }
+            WindMap(place: place, hour: hour, live: live, stage: stage, hushed: hushed) { toggle() }
                 .accessibilityHidden(open)
             foot(hour)
                 .contentShape(.rect)
@@ -52,6 +54,13 @@ struct MapCard: View {
                     .onTapGesture { toggle() }
                     .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
             }
+        }
+        .task(id: open) {
+            if open {
+                try? await Task.sleep(for: .milliseconds(400))
+                guard !Task.isCancelled else { return }
+            }
+            hushed = open
         }
         .clipShape(.rect(cornerRadius: 26, style: .continuous))
         .contentShape(.rect(cornerRadius: 26, style: .continuous))

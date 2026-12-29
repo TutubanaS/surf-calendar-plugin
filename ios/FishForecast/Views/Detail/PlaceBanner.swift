@@ -321,10 +321,11 @@ private struct WavesAtFoot: View {
     let pose: BannerPose
     @Environment(\.palette) private var palette
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.underSheet) private var underSheet
 
     var body: some View {
         PaperWaves(world: palette.world, ground: palette.ground, behind: palette.world == .ski ? Color(light: 0x9DB2D9, dark: 0x3F527F) : Color(light: 0x7FA9AB, dark: 0x34656F),
-                   drifting: pose.photo > 0 && !reduceMotion)
+                   drifting: pose.photo > 0 && !reduceMotion, held: underSheet || Power.shared.sparing)
             .frame(height: PaperWaves.height)
             .accessibilityHidden(true)
             .allowsHitTesting(false)
