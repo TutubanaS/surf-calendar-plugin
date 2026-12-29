@@ -9,26 +9,25 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:12e3b67ce5978b74@surf-windows
-DTSTAMP:20261229T170000Z
+DTSTAMP:20261229T210000Z
 DTSTART:20270101T120000Z
-DTEND:20270101T153800Z
-SUMMARY:🤏 IJmuiden (Zuidpier) 6/10 · 1.5m 6s WNW · 12kn SE
-DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: low. 4 wave models say
-  0.9 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nFri 13:00       5   1.6m  6.2s   W   1.1m          13kn (g20) SSE cross\
- nFri 14:00       6   1.5m  6.2s WNW   1.1m          12kn (g19)  SE offshor
- e\nFri 15:00       5   1.4m  6.1s WNW   1.0m          11kn (g19)   E offsh
- ore\nFri 16:00       5   1.3m  6.0s WNW   0.9m          12kn (g19)   E off
- shore\n\nCheck the webcam before you go: https://webcam-marinaseaport.nl/\
- nNotes: The south pier takes the edge off northerly wind.\nGenerated 2026-
- 12-29 17:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.githu
- b.io/surf-calendar-plugin/#spot=ijmuiden
+DTEND:20270101T150000Z
+SUMMARY:🤏 IJmuiden (Zuidpier) 5.5/10 · 1.5m 6s W · 13kn SE
+DESCRIPTION:Best 5.5/10 at 13:00. Forecast confidence: low. 5 wave models s
+ ay 0.9 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nFri 13:00     5.5   1.5m  6.2s   W   0.9m          13kn (g19)  SE offs
+ hore\nFri 14:00       5   1.4m  6.1s WNW   0.9m          14kn (g21) ESE of
+ fshore\nFri 15:00       5   1.3m  6.1s WNW   0.8m          15kn (g22)   E 
+ offshore\n\nCheck the webcam before you go: https://webcam-marinaseaport.n
+ l/\nNotes: The south pier takes the edge off northerly wind.\nGenerated 20
+ 26-12-29 21:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.gi
+ thub.io/surf-calendar-plugin/#spot=ijmuiden
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=ijmuiden
 LOCATION:IJmuiden (Zuidpier)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 IJmuiden (Zuidpier) 6/10 · 1.5m 6s WNW · 12kn SE
+DESCRIPTION:🤏 IJmuiden (Zuidpier) 5.5/10 · 1.5m 6s W · 13kn SE
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT

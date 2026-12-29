@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-06d45cb7f549f94b@surf-windows
-DTSTAMP:20261229T170000Z
+DTSTAMP:20261229T210000Z
 DTSTART:20270101T080000Z
 DTEND:20270101T130000Z
 SUMMARY:🔥 Devil's Rock (Tamraght) 9/10 · 1.9m 16s NNW · 4kn SE
@@ -17,10 +17,10 @@ DESCRIPTION:Best 9/10 at 09:00. Forecast confidence: low. 4 wave models say
   1.2 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wind
  \nFri 08:00       8   1.9m 16.0s NNW   1.2m           3kn (g4) ESE glassy\
  nFri 09:00       9   1.9m 15.9s NNW   1.2m           4kn (g5)  SE glassy\n
- Fri 10:00     8.5   2.0m 12.8s NNW   1.2m           4kn (g5)  SE glassy\nF
- ri 11:00       9   2.0m 16.4s NNW   1.2m           2kn (g5)   S glassy\nFr
- i 12:00     8.5   2.0m 16.3s NNW   1.3m           2kn (g4) WSW glassy\n\nG
- enerated 2026-12-29 17:00 UTC from Open-Meteo.\n\nFull forecast: https://t
+ Fri 10:00     8.5   2.0m 12.8s NNW   1.2m           4kn (g5) SSE glassy\nF
+ ri 11:00       9   2.0m 16.4s NNW   1.2m           3kn (g5)   S glassy\nFr
+ i 12:00     8.5   2.0m 16.3s NNW   1.3m           3kn (g4)  SW glassy\n\nG
+ enerated 2026-12-29 21:00 UTC from Open-Meteo.\n\nFull forecast: https://t
  utubanas.github.io/surf-calendar-plugin/#spot=devils-rock
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=devils-rock
 LOCATION:Devil's Rock (Tamraght)
@@ -33,7 +33,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-428495cfe439c6e4@surf-windows
-DTSTAMP:20261229T170000Z
+DTSTAMP:20261229T210000Z
 DTSTART:20270102T080000Z
 DTEND:20270102T100000Z
 SUMMARY:🔥 Devil's Rock (Tamraght) 8/10 · 1.8m 14s NNW · 2kn N
@@ -41,7 +41,7 @@ DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 4 wave models say
   1.2 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wind
  \nSat 08:00       8   1.8m 14.3s NNW   1.1m           2kn (g4)   N glassy\
  nSat 09:00       8   1.8m 14.1s NNW   1.1m           2kn (g4)   N glassy\n
- \nGenerated 2026-12-29 17:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ \nGenerated 2026-12-29 21:00 UTC from Open-Meteo.\n\nFull forecast: https:
  //tutubanas.github.io/surf-calendar-plugin/#spot=devils-rock
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=devils-rock
 LOCATION:Devil's Rock (Tamraght)
@@ -50,6 +50,27 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Devil's Rock (Tamraght) 8/10 · 1.8m 14s NNW · 2kn N
 TRIGGER;VALUE=DATE-TIME:20270102T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-e6b370c6a5d674c6@surf-windows
+DTSTAMP:20261229T210000Z
+DTSTART:20270103T080000Z
+DTEND:20270103T100000Z
+SUMMARY:🔥 Devil's Rock (Tamraght) 8.5/10 · 1.4m 12s NNW · 1kn NE
+DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 4 wave models s
+ ay 1.0 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSun 08:00     8.5   1.4m 12.2s NNW   0.8m           1kn (g4)  NE glass
+ y\nSun 09:00     8.5   1.4m 12.2s NNW   0.8m           2kn (g4)  NE glassy
+ \n\nGenerated 2026-12-29 21:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://tutubanas.github.io/surf-calendar-plugin/#spot=devils-rock
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=devils-rock
+LOCATION:Devil's Rock (Tamraght)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Devil's Rock (Tamraght) 8.5/10 · 1.4m 12s NNW · 1kn NE
+TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

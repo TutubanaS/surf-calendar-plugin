@@ -9,17 +9,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-4e811389fa5e1a54@surf-windows
-DTSTAMP:20261229T170000Z
+DTSTAMP:20261229T210000Z
 DTSTART:20270101T080000Z
 DTEND:20270101T100000Z
-SUMMARY:🔥 Garmisch-Partenkirchen 8/10 · 12 cm new snow · sunny · -5°
+SUMMARY:🔥 Garmisch-Partenkirchen 8/10 · 13 cm new snow · sunny · -5°
  C
 DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nFri 09:00       8     12 cm
-    sunny           -5°C   12 km/h (g64)\nFri 10:00       7     10 cm   pa
+ )  score  new snow  sky           temp   wind\nFri 09:00       8     13 cm
+    sunny           -5°C   12 km/h (g64)\nFri 10:00       7     11 cm   pa
  rtly sunny    -5°C   12 km/h (g67)\n\nWeather at 1620 m. Snow depth and n
  ew snow are the weather model's numbers\, not the resort's own snow report
- .\nNotes: Kandahar World Cup run.\nGenerated 2026-12-29 17:00 UTC from Ope
+ .\nNotes: Kandahar World Cup run.\nGenerated 2026-12-29 21:00 UTC from Ope
  n-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugi
  n/#spot=garmisch
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=garmisch
@@ -27,36 +27,9 @@ LOCATION:Garmisch-Partenkirchen
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Garmisch-Partenkirchen 8/10 · 12 cm new snow · sunny · 
+DESCRIPTION:🔥 Garmisch-Partenkirchen 8/10 · 13 cm new snow · sunny · 
  -5°C
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-a407bf64a810be68@surf-windows
-DTSTAMP:20261229T170000Z
-DTSTART:20270104T110000Z
-DTEND:20270104T150000Z
-SUMMARY:👍 Garmisch-Partenkirchen 7/10 · 10 cm new snow · partly sunny 
- · -8°C
-DESCRIPTION:Best 7/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nMon 12:00       7     10 cm   
- partly sunny    -8°C    3 km/h (g18)\nMon 13:00       6      9 cm   partl
- y sunny    -7°C    4 km/h (g18)\nMon 14:00       6      9 cm   partly sun
- ny    -7°C    5 km/h (g16)\nMon 15:00       6      8 cm   partly sunny   
-  -7°C    5 km/h (g16)\n\nWeather at 1620 m. Snow depth and new snow are t
- he weather model's numbers\, not the resort's own snow report.\nNotes: Kan
- dahar World Cup run.\nGenerated 2026-12-29 17:00 UTC from Open-Meteo.\n\nF
- ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=garmi
- sch
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=garmisch
-LOCATION:Garmisch-Partenkirchen
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Garmisch-Partenkirchen 7/10 · 10 cm new snow · partly su
- nny · -8°C
-TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

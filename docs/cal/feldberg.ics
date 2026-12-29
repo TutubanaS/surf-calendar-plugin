@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:11f20e64681b0ab8@surf-windows
-DTSTAMP:20261229T170000Z
+DTSTAMP:20261229T210000Z
 DTSTART:20270102T080000Z
 DTEND:20270102T150000Z
 SUMMARY:👍 Feldberg 7/10 · 26 cm new snow · cloudy · -4°C
@@ -23,7 +23,7 @@ DESCRIPTION:Best 7/10 at 11:00. Forecast confidence: low.\n\nHour (local)
  2 km/h (g36)\nSat 15:00       7     15 cm   partly sunny    -4°C    9 km/
  h (g36)\n\nWeather at 1280 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Highest in the Bla
- ck Forest.\nGenerated 2026-12-29 17:00 UTC from Open-Meteo.\n\nFull foreca
+ ck Forest.\nGenerated 2026-12-29 21:00 UTC from Open-Meteo.\n\nFull foreca
  st: https://tutubanas.github.io/surf-calendar-plugin/#spot=feldberg
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=feldberg
 LOCATION:Feldberg
@@ -32,53 +32,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:👍 Feldberg 7/10 · 26 cm new snow · cloudy · -4°C
 TRIGGER;VALUE=DATE-TIME:20270102T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:0dedc77428ed8f8f@surf-windows
-DTSTAMP:20261229T170000Z
-DTSTART:20270104T080000Z
-DTEND:20270104T100000Z
-SUMMARY:🤏 Feldberg 5/10 · 37 cm of snow · partly sunny · -6°C
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nMon 09:00       5      0 cm   
- partly sunny    -6°C    3 km/h (g16)\nMon 10:00       5      0 cm   partl
- y sunny    -6°C    3 km/h (g16)\n\nWeather at 1280 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Highest in the Black Forest.\nGenerated 2026-12-29 17:00 UTC from O
- pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
- gin/#spot=feldberg
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=feldberg
-LOCATION:Feldberg
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Feldberg 5/10 · 37 cm of snow · partly sunny · -6°C
-TRIGGER;VALUE=DATE-TIME:20270104T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:8bbb009018fa4439@surf-windows
-DTSTAMP:20261229T170000Z
-DTSTART:20270105T120000Z
-DTEND:20270105T150000Z
-SUMMARY:🤏 Feldberg 5/10 · 10 cm new snow · snowing · -2°C
-DESCRIPTION:Best 5/10 at 13:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 13:00       5     10 cm   
- snowing         -2°C   22 km/h (g63)\nTue 14:00       5     11 cm   snowi
- ng         -2°C   25 km/h (g64)\nTue 15:00       5     12 cm   snowing   
-       -2°C   25 km/h (g66)\n\nWeather at 1280 m. Snow depth and new snow 
- are the weather model's numbers\, not the resort's own snow report.\nNotes
- : Highest in the Black Forest.\nGenerated 2026-12-29 17:00 UTC from Open-M
- eteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#
- spot=feldberg
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=feldberg
-LOCATION:Feldberg
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Feldberg 5/10 · 10 cm new snow · snowing · -2°C
-TRIGGER;VALUE=DATE-TIME:20270105T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
