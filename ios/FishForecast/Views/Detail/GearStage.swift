@@ -22,6 +22,9 @@ struct GearStageCard: View {
     let covered: Bool
     /// The group is the snowboards: the button that hands them over says so.
     var boarding = false
+    /// How much of the sheet is seen: the picture grows to nearly all of it for whoever rides, and `grow` tells the sheet.
+    var room = CGSize.zero
+    var grow: (Bool) -> Void = { _ in }
     let choose: (String) -> Void
     let setDay: (Bool) -> Void
     /// The way to the book of the boards, for a group that has one: whether the thing on the stage has a page in
@@ -41,7 +44,14 @@ struct GearStageCard: View {
     /// Whether the row of chips goes on to the left and to the right of what is seen.
     @State private var more = [false, true]
 
-    private var change: Animation { reduceMotion ? .easeOut(duration: 0.15) : .easeInOut(duration: 0.28) }
+    /// The picture's shape: 8 to 7 in the card, and nearly the whole sheet from the lesson to the end of the ride.
+    private var grown: Bool { riding || learning }
+    private var shape: CGFloat {
+        guard grown, room.width > 100, room.height > 400 else { return 8 / 7 }
+        return min(8 / 7, (room.width - 32) / (room.height - 60 - 16))
+    }
+
+    private var change: Animation { reduceMotion ? .easeOut(duration: 0.15) : .easeInOut(duration: grown ? 0.45 : 0.28) }
 
     var body: some View {
         let show = StageShow(current, day: day)
@@ -54,7 +64,7 @@ struct GearStageCard: View {
                 Color(hex: world == .ski ? 0x26365C : 0x18343F)
                 StagePicture(runner: runner)
             }
-            .aspectRatio(8 / 7, contentMode: .fit)
+            .aspectRatio(shape, contentMode: .fit)
             .onGeometryChange(for: Bool.self) { box in
                 // whether any of the picture is in the sheet's page
                 guard let page = box.bounds(of: .scrollView), box.size.height > 1 else { return true }
@@ -123,6 +133,7 @@ struct GearStageCard: View {
         .animation(change, value: show)
         .sensoryFeedback(.selection, trigger: current.name)
         .onChange(of: order, initial: true) { runner.show(order) }
+        .onChange(of: grown) { _, now in grow(now) }
         .onChange(of: playing, initial: true) { runner.playing = playing }
         .onChange(of: riding && playing && rideable) { _, now in runner.riding = now }
         .onChange(of: Power.shared.sparing, initial: true) { _, sparing in runner.calm = sparing }
@@ -340,7 +351,7 @@ private struct RideLesson: View {
                     step(tr("Tilt left and right to turn."), .tilt(0.9))
                     step(tr("Go round the stones and the trees."), .sign("tree.fill"))
                     step(tr("Ride through the gates: they fill the bar, and a full bar makes you fast."), .sign("flag.fill"))
-                    step(tr("The ramp sends you flying. Tilt hard to spin, then hold it level to land."), .sign("arrow.up.right"))
+                    step(tr("The ramp sends you spinning. Tilt hard for two turns, a full bar makes it a backflip. Land level."), .sign("arrow.up.right"))
                 }
               }
               .frame(maxWidth: .infinity, alignment: .leading)
@@ -431,7 +442,6 @@ private struct RideOverlay: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text("\(ride.metres) m")
                         .font(.figure(.title2))
-                        .contentTransition(.numericText(value: Double(ride.metres)))
                         .accessibilityIdentifier("ride-metres")
                     if ride.best > 0 {
                         Text(tr("Best \(ride.best) m"))
@@ -445,7 +455,6 @@ private struct RideOverlay: View {
                 .frame(minWidth: 84, minHeight: 44, alignment: .leading)
                 .background(palette.surface.opacity(0.88), in: .rect(cornerRadius: 16, style: .continuous))
                 .animation(.easeInOut(duration: 0.3), value: ride.best)
-                .animation(.linear(duration: 0.12), value: ride.metres)
                 .accessibilityElement(children: .contain)
                 power(ride)
             }
@@ -459,7 +468,7 @@ private struct RideOverlay: View {
         .sensoryFeedback(.impact(weight: .light), trigger: ride.gates)
         .task(id: ride.airs) {
             guard ride.airs > 0 else { return flown = nil }
-            flown = ride.turns > 0 ? "\(ride.turns * 360)° · \(Num.one(ride.flew)) s" : tr("Air! \(Num.one(ride.flew)) s")
+            flown = ride.flip ? tr("Backflip! \(Num.one(ride.flew)) s") : ride.turns > 0 ? "\(ride.turns * 360)° · \(Num.one(ride.flew)) s" : tr("Air! \(Num.one(ride.flew)) s")
             try? await Task.sleep(for: .seconds(1.8))
             if !Task.isCancelled { flown = nil }
         }
@@ -476,7 +485,7 @@ private struct RideOverlay: View {
                     .fill(full >= 1 || ride.turbo ? Color(hex: 0xFF8E37) : Color.primary.opacity(0.75))
                     .frame(width: max(12, (box.size.width - 6) * min(1, full)))
                     .padding(3)
-                    .animation(.easeOut(duration: 0.18), value: full)
+                    .animation(.linear(duration: 0.2), value: full)
             }
         }
         .frame(height: 16)
@@ -575,7 +584,7 @@ final class StageRunner {
     /// The reader's ride: how far down the slope or along the wave, and the furthest on this side, which stays on the phone.
     struct Ride: Equatable {
         var metres = 0, best = 0, falls = 0, airs = 0, gates = 0, turns = 0
-        var down = false, record = false, turbo = false
+        var down = false, record = false, turbo = false, flip = false
         /// What has been pumped up, 0 to 1, and how many seconds the last air was.
         var power = 0.0, flew = 0.0
     }
@@ -599,7 +608,7 @@ final class StageRunner {
                 alone = false
                 ride = Ride(best: UserDefaults.standard.integer(forKey: bestKey))
                 guard motion.isDeviceMotionAvailable else { return }
-                motion.deviceMotionUpdateInterval = 1 / 50
+                motion.deviceMotionUpdateInterval = 1 / 30
                 motion.startDeviceMotionUpdates(to: .main) { [weak self] now, _ in
                     guard let gravity = now?.gravity else { return }
                     MainActor.assumeIsolated { self?.steer(gravity.x) }
@@ -611,7 +620,7 @@ final class StageRunner {
         }
     }
 
-    private var paceKey: String { "stage.pace.\(want?.sport ?? "surf")" }
+    private var paceKey: String { "stage.fine.\(want?.sport ?? "surf")" }
     private var bestKey: String { "ride.best.\(want?.sport ?? "surf")" }
 
     /// How much of the earth's pull goes to the phone's side is the sine of its tilt, however far it leans back.
@@ -635,6 +644,7 @@ final class StageRunner {
         now.flew = message["flew"] as? Double ?? 0
         now.gates = message["gates"] as? Int ?? 0
         now.turns = message["turns"] as? Int ?? 0
+        now.flip = message["flip"] as? Bool ?? false
         now.turbo = message["turbo"] as? Bool ?? false
         // nobody holds the phone any more: it rode, fell and began again for as long as the battery lasted, with the screen kept on
         if down, message["left"] as? Double ?? 0 > 25 { alone = true }

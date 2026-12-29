@@ -99,13 +99,13 @@ enum StageFiles {
           function close() { clearInterval(watch); clearInterval(ticks); if (can) try { RIDE.close(); } catch (e) {} }
           // the reader rides: how far, whether they lie in the snow or the water, and what it was
           if (window.RIDE) RIDE.say = r => tell({ride: r.m, down: !!r.down, how: r.how || '', power: r.power || 0, airs: r.airs || 0, flew: r.flew || 0,
-            gates: r.gates || 0, turns: r.turns || 0, turbo: !!r.turbo, left: r.left || 0});
+            gates: r.gates || 0, turns: r.turns || 0, flip: !!r.flip, turbo: !!r.turbo, left: r.left || 0});
           function steer(degrees) { if (can && RIDE.steer) RIDE.steer(degrees); }
           window.addEventListener('error', e => tell({error: String(e.message)}));
           window.addEventListener('unhandledrejection', e => tell({error: String(e.reason)}));
           tell({can});
           // how fine the picture is drawn for sixty a second: the app remembers it, so the next one does not begin with finding out
-          const pace = k => { if (can && RIDE.ease) { RIDE.ease.k = Math.min(1, Math.max(0.5, k)); drawn = RIDE.ease.k; } };
+          const pace = k => { if (can && RIDE.ease) { RIDE.ease.k = Math.min(1, Math.max(0.64, k)); drawn = RIDE.ease.k; } };
           const look = () => { if (RIDE.ease && RIDE.ease.k !== drawn) { drawn = RIDE.ease.k; tell({pace: drawn}); } };
           // a phone that is hot gets thirty pictures a second
           const calm = on => { if (can) RIDE.calm = !!on; };

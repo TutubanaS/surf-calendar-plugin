@@ -13,6 +13,9 @@ struct GearSection: View {
     var covered = false
     /// Brings a part of the book of the boards into view: its beginning ("book") or one of its numbered parts.
     var toBook: ((String) -> Void)?
+    /// What is seen of the sheet, and what is told when the stage grows to fill it.
+    var room = CGSize.zero
+    var grow: (Bool) -> Void = { _ in }
 
     @Environment(ForecastStore.self) private var store
     @Environment(\.palette) private var palette
@@ -72,7 +75,7 @@ struct GearSection: View {
                         GearStageCard(world: world, rows: ranking.rows.filter { row in stages.contains { $0.name == row.name } }, stages: stages,
                                       yours: Dictionary(grouping: mine.map(\.gear), by: \.kind).mapValues { $0.map(\.name) },
                                       current: current, day: onDay ?? StageShow.opensOnDay(current, pick: stages[0].name),
-                                      runner: runner, covered: covered, boarding: chosen.group == "Snowboard", choose: { show($0) }, setDay: { onDay = $0 },
+                                      runner: runner, covered: covered, boarding: chosen.group == "Snowboard", room: room, grow: grow, choose: { show($0) }, setDay: { onDay = $0 },
                                       book: door(stages, current))
                             .id("stage")
                             .transition(.opacity)
@@ -282,6 +285,9 @@ struct GearSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showsOwn = false
+    @State private var room = CGSize.zero
+    /// The reader rides: the stage fills the sheet, and neither the page nor the sheet moves under a hand.
+    @State private var grown = false
 
     var body: some View {
         NavigationStack {
@@ -289,10 +295,16 @@ struct GearSheet: View {
                 ScrollView {
                     GearSection(world: place.world, say: say, engine: engine, edit: { showsOwn = true }, covered: showsOwn, toBook: { part in
                         withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.5)) { proxy.scrollTo(part, anchor: UnitPoint(x: 0.5, y: part == "book" ? 0 : 0.3)) }
+                    }, room: room, grow: { now in
+                        grown = now
+                        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.45)) { proxy.scrollTo(now ? "stage" : "head", anchor: .top) }
                     })
                     .padding(.top, 8)
                     .padding(.bottom, 32)
+                    .id("head")
                 }
+                .scrollDisabled(grown)
+                .onGeometryChange(for: CGSize.self) { $0.size } action: { room = $0 }
             }
             .sheet(isPresented: $showsOwn) {
                 InventoryView(world: place.world).environment(\.palette, palette).textSizeTheAppIsMadeFor()
@@ -311,6 +323,7 @@ struct GearSheet: View {
         }
         .tint(palette.tint)
         .presentationDragIndicator(.visible)
+        .interactiveDismissDisabled(grown)
     }
 }
 

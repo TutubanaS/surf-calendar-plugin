@@ -28,8 +28,10 @@ final class RideTests: XCTestCase {
         start.tap()
         let go = app.buttons["ride-go"]
         XCTAssertTrue(go.waitForExistence(timeout: 5), "nothing says how it goes")
-        XCTAssertTrue(frame.contains(go.frame), "the lesson \(go.frame) is larger than the picture \(frame)")
         sleep(1)
+        let large = picture.frame, screen = app.windows.firstMatch.frame
+        XCTAssertTrue(large.height > frame.height * 1.6 && large.maxY <= screen.maxY, "the picture did not grow: \(large)")
+        XCTAssertTrue(large.contains(go.frame), "the lesson \(go.frame) is larger than the picture \(large)")
         shot(app, "ride-\(world)-2-lesson")
         go.tap()
         XCTAssertTrue(metres.waitForExistence(timeout: 10), "the metres do not count")
@@ -47,11 +49,13 @@ final class RideTests: XCTestCase {
         }
         XCTAssertGreaterThan(seen.max() ?? 0, 15, "\(seen)")
         XCTAssertTrue(fell || seen.count(where: { $0 > 60 }) > 0, "neither a fall nor a long ride: \(seen)")
-        XCTAssertEqual(picture.frame, frame, "the picture moved")
-        XCTAssertEqual(app.staticTexts["stage-sentence"].frame.minY, sentence, accuracy: 0.6, "what is under the picture moved")
+        XCTAssertEqual(picture.frame, large, "the picture moved")
         stop.tap()
         XCTAssertTrue(start.waitForExistence(timeout: 5), "there is no way out")
         XCTAssertFalse(metres.exists)
+        sleep(1)
+        XCTAssertEqual(picture.frame, frame, "the picture did not go back")
+        XCTAssertEqual(app.staticTexts["stage-sentence"].frame.minY, sentence, accuracy: 0.6, "what is under the picture moved")
         shot(app, "ride-\(world)-5-after")
     }
 
