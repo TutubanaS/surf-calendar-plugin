@@ -8,81 +8,100 @@ X-WR-TIMEZONE:Europe/Sofia
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:94acfedcfaaef269@surf-windows
-DTSTAMP:20261230T150000Z
-DTSTART:20270102T090000Z
-DTEND:20270102T120000Z
-SUMMARY:🤏 Borovets 5/10 · 41 cm of snow · sunny · 0°C
-DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nSat 11:00       5      2 cm
-    sunny            0°C   13 km/h (g59)\nSat 12:00       5      2 cm   su
- nny            1°C   15 km/h (g62)\nSat 13:00       5      2 cm   sunny  
-           1°C   14 km/h (g64)\n\nWeather at 2140 m. Snow depth and new sn
- ow are the weather model's numbers\, not the resort's own snow report.\nNo
- tes: Tree runs from the village\, open slopes above 2\,100 m\, night skiin
- g.\nGenerated 2026-12-30 15:00 UTC from Open-Meteo.\n\nFull forecast: http
- s://data.fishforecast.app/#spot=borovets
+UID:dfc1d9c4d0663372@surf-windows
+DTSTAMP:20261230T180000Z
+DTSTART:20261231T070000Z
+DTEND:20261231T090000Z
+SUMMARY:🤏 Borovets 5/10 · 49 cm of snow · sunny · 0°C
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nThu 09:00       5      0 cm  
+  sunny            0°C    9 km/h (g33)\nThu 10:00       5      0 cm   sunn
+ y            1°C   10 km/h (g36)\n\nWeather at 2140 m. Snow depth and new
+  snow are the weather model's numbers\, not the resort's own snow report.\
+ nNotes: Tree runs from the village\, open slopes above 2\,100 m\, night sk
+ iing.\nGenerated 2026-12-30 18:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ttps://data.fishforecast.app/#spot=borovets
 URL:https://data.fishforecast.app/#spot=borovets
 LOCATION:Borovets
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Borovets 5/10 · 41 cm of snow · sunny · 0°C
+DESCRIPTION:🤏 Borovets 5/10 · 49 cm of snow · sunny · 0°C
+TRIGGER;VALUE=DATE-TIME:20261231T040000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ec853c19e7917c54@surf-windows
+DTSTAMP:20261230T180000Z
+DTSTART:20270102T080000Z
+DTEND:20270102T100000Z
+SUMMARY:🤏 Borovets 5/10 · 3 cm new snow · sunny · -0°C
+DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nSat 10:00       5      3 cm
+    sunny           -0°C   17 km/h (g66)\nSat 11:00       5      3 cm   su
+ nny            0°C   16 km/h (g68)\n\nWeather at 2140 m. Snow depth and n
+ ew snow are the weather model's numbers\, not the resort's own snow report
+ .\nNotes: Tree runs from the village\, open slopes above 2\,100 m\, night 
+ skiing.\nGenerated 2026-12-30 18:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://data.fishforecast.app/#spot=borovets
+URL:https://data.fishforecast.app/#spot=borovets
+LOCATION:Borovets
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Borovets 5/10 · 3 cm new snow · sunny · -0°C
 TRIGGER;VALUE=DATE-TIME:20270102T040000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:47e691aaca7ffc62@surf-windows
-DTSTAMP:20261230T150000Z
-DTSTART:20270104T070000Z
+UID:2c885f39df1f0d87@surf-windows
+DTSTAMP:20261230T180000Z
+DTSTART:20270104T100000Z
 DTEND:20270104T140000Z
-SUMMARY:🤏 Borovets 6/10 · 19 cm new snow · snowing · -2°C
-DESCRIPTION:Best 6/10 at 15:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nMon 09:00     5.5     16 cm   
- snowing          0°C   14 km/h (g49)\nMon 10:00     5.5     16 cm   snowi
- ng          0°C   12 km/h (g49)\nMon 11:00     5.5     17 cm   snowing   
-       -0°C   11 km/h (g49)\nMon 12:00     5.5     17 cm   snowing        
-  -0°C    9 km/h (g39)\nMon 13:00     5.5     18 cm   snowing         -1°
- C    6 km/h (g39)\nMon 14:00     5.5     18 cm   snowing         -2°C    
- 5 km/h (g39)\nMon 15:00       6     19 cm   snowing         -2°C    4 km/
- h (g38)\n\nWeather at 2140 m. Snow depth and new snow are the weather mode
- l's numbers\, not the resort's own snow report.\nNotes: Tree runs from the
-  village\, open slopes above 2\,100 m\, night skiing.\nGenerated 2026-12-3
- 0 15:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.a
- pp/#spot=borovets
+SUMMARY:👍 Borovets 7/10 · 24 cm new snow · snowing · -2°C
+DESCRIPTION:Best 7/10 at 15:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nMon 12:00     6.5     20 cm   
+ snowing         -2°C   12 km/h (g53)\nMon 13:00     6.5     22 cm   snowi
+ ng         -2°C    8 km/h (g48)\nMon 14:00     6.5     23 cm   snowing   
+       -2°C    5 km/h (g44)\nMon 15:00       7     24 cm   snowing        
+  -2°C    4 km/h (g38)\n\nWeather at 2140 m. Snow depth and new snow are t
+ he weather model's numbers\, not the resort's own snow report.\nNotes: Tre
+ e runs from the village\, open slopes above 2\,100 m\, night skiing.\nGene
+ rated 2026-12-30 18:00 UTC from Open-Meteo.\n\nFull forecast: https://data
+ .fishforecast.app/#spot=borovets
 URL:https://data.fishforecast.app/#spot=borovets
 LOCATION:Borovets
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Borovets 6/10 · 19 cm new snow · snowing · -2°C
+DESCRIPTION:👍 Borovets 7/10 · 24 cm new snow · snowing · -2°C
 TRIGGER;VALUE=DATE-TIME:20270104T040000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:73d44db6b40c5e6a@surf-windows
-DTSTAMP:20261230T150000Z
+DTSTAMP:20261230T180000Z
 DTSTART:20270105T070000Z
 DTEND:20270105T130000Z
-SUMMARY:🤏 Borovets 6/10 · 11 cm new snow · snowing · -10°C
+SUMMARY:🤏 Borovets 6/10 · 16 cm new snow · snowing · -10°C
 DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 09:00       6     11 cm   
- snowing        -10°C    4 km/h (g22)\nTue 10:00       6     10 cm   snowi
- ng        -10°C    4 km/h (g22)\nTue 11:00       5      9 cm   snowing   
-      -10°C    5 km/h (g22)\nTue 12:00       5      8 cm   snowing        
-  -9°C    4 km/h (g24)\nTue 13:00       5      7 cm   snowing         -9°
+ score  new snow  sky           temp   wind\nTue 09:00       6     16 cm   
+ snowing        -10°C    4 km/h (g22)\nTue 10:00       6     14 cm   snowi
+ ng        -10°C    4 km/h (g22)\nTue 11:00       6     12 cm   snowing   
+      -10°C    5 km/h (g22)\nTue 12:00       5     10 cm   snowing        
+  -9°C    4 km/h (g24)\nTue 13:00       5      8 cm   snowing         -9°
  C    3 km/h (g24)\nTue 14:00       5      6 cm   snowing         -8°C    
  2 km/h (g24)\n\nWeather at 2140 m. Snow depth and new snow are the weather
   model's numbers\, not the resort's own snow report.\nNotes: Tree runs fro
  m the village\, open slopes above 2\,100 m\, night skiing.\nGenerated 2026
- -12-30 15:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforec
+ -12-30 18:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforec
  ast.app/#spot=borovets
 URL:https://data.fishforecast.app/#spot=borovets
 LOCATION:Borovets
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Borovets 6/10 · 11 cm new snow · snowing · -10°C
+DESCRIPTION:🤏 Borovets 6/10 · 16 cm new snow · snowing · -10°C
 TRIGGER;VALUE=DATE-TIME:20270105T040000Z
 END:VALARM
 END:VEVENT

@@ -7,26 +7,4 @@ X-WR-CALNAME:Surf: Noordwijk aan Zee (6/10 and up)
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:from6-3808c1cef38951c6@surf-windows
-DTSTAMP:20261230T150000Z
-DTSTART:20270101T110000Z
-DTEND:20270101T130000Z
-SUMMARY:👍 Noordwijk aan Zee 7/10 · 1.4m 6s W · 12kn SSE
-DESCRIPTION:Best 7/10 at 12:00. Forecast confidence: medium. 4 wave models 
- say 1.0 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nFri 12:00       7   1.4m  6.5s   W   1.3m          12kn (g22) SSE off
- shore\nFri 13:00       7   1.3m  6.3s   W   1.0m          13kn (g20)  SE o
- ffshore\n\nCheck the webcam before you go: https://www.strandweer.nu/lives
- treams/noordwijk-noord/\nGenerated 2026-12-30 15:00 UTC from Open-Meteo.\n
- \nFull forecast: https://data.fishforecast.app/#spot=noordwijk
-URL:https://data.fishforecast.app/#spot=noordwijk
-LOCATION:Noordwijk aan Zee
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Noordwijk aan Zee 7/10 · 1.4m 6s W · 12kn SSE
-TRIGGER;VALUE=DATE-TIME:20270101T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

@@ -7,4 +7,51 @@ X-WR-CALNAME:Ski: Parâng (6/10 and up)
 X-WR-TIMEZONE:Europe/Bucharest
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from6-1ca8a721de453a2f@surf-windows
+DTSTAMP:20261230T180000Z
+DTSTART:20270104T100000Z
+DTEND:20270104T120000Z
+SUMMARY:🤏 Parâng 6/10 · 22 cm new snow · snowing · -1°C
+DESCRIPTION:Best 6/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nMon 12:00       6     22 cm   
+ snowing         -1°C    3 km/h (g35)\nMon 13:00       6     25 cm   snowi
+ ng          0°C    4 km/h (g38)\n\nWeather at 1500 m. Snow depth and new 
+ snow are the weather model's numbers\, not the resort's own snow report.\n
+ Notes: Old chairlift up from Petroșani\, short drag lifts on top\; cheap\
+ , and liked for freeride and touring.\nGenerated 2026-12-30 18:00 UTC from
+  Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=parang
+URL:https://data.fishforecast.app/#spot=parang
+LOCATION:Parâng
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Parâng 6/10 · 22 cm new snow · snowing · -1°C
+TRIGGER;VALUE=DATE-TIME:20270104T040000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-f5fd23cf9016d3be@surf-windows
+DTSTAMP:20261230T180000Z
+DTSTART:20270105T070000Z
+DTEND:20270105T100000Z
+SUMMARY:👍 Parâng 6.5/10 · 24 cm new snow · snowing · -4°C
+DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nTue 09:00     6.5     24 cm 
+   snowing         -4°C    5 km/h (g44)\nTue 10:00     6.5     22 cm   sno
+ wing         -4°C    6 km/h (g44)\nTue 11:00     6.5     20 cm   snowing 
+         -4°C    6 km/h (g44)\n\nWeather at 1500 m. Snow depth and new sno
+ w are the weather model's numbers\, not the resort's own snow report.\nNot
+ es: Old chairlift up from Petroșani\, short drag lifts on top\; cheap\, a
+ nd liked for freeride and touring.\nGenerated 2026-12-30 18:00 UTC from Op
+ en-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=parang
+URL:https://data.fishforecast.app/#spot=parang
+LOCATION:Parâng
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Parâng 6.5/10 · 24 cm new snow · snowing · -4°C
+TRIGGER;VALUE=DATE-TIME:20270105T040000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

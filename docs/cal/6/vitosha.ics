@@ -7,4 +7,29 @@ X-WR-CALNAME:Ski: Vitosha (6/10 and up)
 X-WR-TIMEZONE:Europe/Sofia
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from6-119569b5ac731d88@surf-windows
+DTSTAMP:20261230T180000Z
+DTSTART:20270104T100000Z
+DTEND:20270104T140000Z
+SUMMARY:👍 Vitosha 6.5/10 · 20 cm new snow · snowing · -6°C
+DESCRIPTION:Best 6.5/10 at 12:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nMon 12:00     6.5     20 cm 
+   snowing         -6°C   10 km/h (g39)\nMon 13:00     6.5     22 cm   sno
+ wing         -7°C   11 km/h (g36)\nMon 14:00     6.5     24 cm   snowing 
+         -8°C   12 km/h (g34)\nMon 15:00     6.5     26 cm   snowing      
+    -8°C   12 km/h (g27)\n\nWeather at 2000 m. Snow depth and new snow are
+  the weather model's numbers\, not the resort's own snow report.\nNotes: R
+ ight above Sofia\, small\, and the gondola from the city is shut: go up by
+  road.\nGenerated 2026-12-30 18:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://data.fishforecast.app/#spot=vitosha
+URL:https://data.fishforecast.app/#spot=vitosha
+LOCATION:Vitosha
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Vitosha 6.5/10 · 20 cm new snow · snowing · -6°C
+TRIGGER;VALUE=DATE-TIME:20270104T040000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

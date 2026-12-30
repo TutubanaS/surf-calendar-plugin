@@ -7,4 +7,27 @@ X-WR-CALNAME:Ski: Winterberg (6/10 and up)
 X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from6-83b3af5f37db1a90@surf-windows
+DTSTAMP:20261230T180000Z
+DTSTART:20270102T080000Z
+DTEND:20270102T100000Z
+SUMMARY:🤏 Winterberg 6/10 · 25 cm new snow · snowing · -2°C
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nSat 09:00       6     25 cm
+    snowing         -2°C   15 km/h (g46)\nSat 10:00       6     25 cm   sn
+ owing         -2°C   14 km/h (g43)\n\nWeather at 780 m. Snow depth and ne
+ w snow are the weather model's numbers\, not the resort's own snow report.
+ \nNotes: Closest real ski area to the Netherlands. Low: snow cannons do th
+ e work.\nGenerated 2026-12-30 18:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://data.fishforecast.app/#spot=winterberg
+URL:https://data.fishforecast.app/#spot=winterberg
+LOCATION:Winterberg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Winterberg 6/10 · 25 cm new snow · snowing · -2°C
+TRIGGER;VALUE=DATE-TIME:20270102T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

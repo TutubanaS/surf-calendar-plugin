@@ -8,73 +8,41 @@ X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from7-d4fec0f0a6947d70@surf-windows
-DTSTAMP:20261230T150000Z
-DTSTART:20261230T080000Z
-DTEND:20261230T164800Z
-SUMMARY:🔥 Los Locos (Suances) 9/10 · 2.2m 14s NW · 6kn SW
-DESCRIPTION:Best 9/10 at 09:00. Forecast confidence: high. 5 wave models sa
- y 1.9 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nWed 09:00       9   2.2m 13.5s  NW   2.0m           6kn (g10)  SW cross
- \nWed 10:00       9   2.2m 13.5s  NW   1.9m           6kn (g10)  SW cross\
- nWed 11:00       9   2.2m 13.4s  NW   1.9m           6kn (g9) SSW cross\nW
- ed 12:00       9   2.2m 13.3s  NW   1.9m           6kn (g8) SSW cross\nWed
-  13:00     8.5   2.2m 13.3s  NW   1.9m           5kn (g8)  SW onshore\nWed
-  14:00     8.5   2.2m 13.3s  NW   1.9m           6kn (g9) WSW onshore\nWed
-  15:00       9   2.2m 13.3s  NW   1.9m           7kn (g10) SSW cross\nWed 
- 16:00     8.5   2.2m 14.3s  NW   1.9m           5kn (g10) WSW onshore\nWed
-  17:00     8.5   2.3m 14.2s  NW   2.0m           6kn (g12)   W onshore\n\n
- Notes: Swell magnet: usually bigger here than anywhere else in Cantabria.\
- nGenerated 2026-12-30 15:00 UTC from Open-Meteo.\n\nFull forecast: https:/
- /data.fishforecast.app/#spot=los-locos
+UID:from7-f1c6ea836e2c769a@surf-windows
+DTSTAMP:20261230T180000Z
+DTSTART:20270104T080000Z
+DTEND:20270104T100000Z
+SUMMARY:👍 Los Locos (Suances) 7/10 · 1.7m 8s WNW · 4kn E
+DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low. 4 wave models say
+  1.5 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 09:00       7   1.7m  8.5s WNW   1.5m           4kn (g9)   E glassy\
+ nMon 10:00       7   1.6m  8.6s WNW   1.4m           3kn (g11)   E glassy\
+ n\nNotes: Swell magnet: usually bigger here than anywhere else in Cantabri
+ a.\nGenerated 2026-12-30 18:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://data.fishforecast.app/#spot=los-locos
 URL:https://data.fishforecast.app/#spot=los-locos
 LOCATION:Los Locos (Suances)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Los Locos (Suances) 9/10 · 2.2m 14s NW · 6kn SW
-TRIGGER;VALUE=DATE-TIME:20261230T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from7-619946debf0d308e@surf-windows
-DTSTAMP:20261230T150000Z
-DTSTART:20270103T100000Z
-DTEND:20270103T150000Z
-SUMMARY:👍 Los Locos (Suances) 7.5/10 · 2.2m 11s NW · 6kn SW
-DESCRIPTION:Best 7.5/10 at 15:00. Forecast confidence: low. 4 wave models s
- ay 1.8 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nSun 11:00       7   2.3m 10.9s  NW   2.1m           6kn (g10)   W onsh
- ore\nSun 12:00       7   2.3m 10.8s  NW   2.0m           5kn (g9) WSW onsh
- ore\nSun 13:00       7   2.2m 10.8s  NW   2.0m           5kn (g11) WSW ons
- hore\nSun 14:00       7   2.2m 10.7s  NW   1.9m           5kn (g8) WSW gla
- ssy\nSun 15:00     7.5   2.2m 10.6s  NW   1.9m           6kn (g10)  SW cro
- ss\n\nNotes: Swell magnet: usually bigger here than anywhere else in Canta
- bria.\nGenerated 2026-12-30 15:00 UTC from Open-Meteo.\n\nFull forecast: h
- ttps://data.fishforecast.app/#spot=los-locos
-URL:https://data.fishforecast.app/#spot=los-locos
-LOCATION:Los Locos (Suances)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Los Locos (Suances) 7.5/10 · 2.2m 11s NW · 6kn SW
-TRIGGER;VALUE=DATE-TIME:20270103T050000Z
+DESCRIPTION:👍 Los Locos (Suances) 7/10 · 1.7m 8s WNW · 4kn E
+TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-d5f4924560a28579@surf-windows
-DTSTAMP:20261230T150000Z
+DTSTAMP:20261230T180000Z
 DTSTART:20270106T090000Z
 DTEND:20270106T120000Z
 SUMMARY:👍 Los Locos (Suances) 7/10 · 3.4m 14s NW · 6kn SW
 DESCRIPTION:Best 7/10 at 10:00. Forecast confidence: low. 3 wave models say
   2.9 to 3.5 m.\n\nHour (local)  score  at sea           at the beach  wind
  \nWed 10:00       7   3.4m 14.0s  NW   3.0m           6kn (g7)  SW cross\n
- Wed 11:00       7   3.3m 13.8s  NW   2.9m           5kn (g6)  SW cross\nWe
- d 12:00       7   3.2m 13.6s  NW   2.8m           4kn (g6)  SW glassy\n\nN
- otes: Swell magnet: usually bigger here than anywhere else in Cantabria.\n
- Generated 2026-12-30 15:00 UTC from Open-Meteo.\n\nFull forecast: https://
- data.fishforecast.app/#spot=los-locos
+ Wed 11:00       7   3.3m 13.8s  NW   2.9m           6kn (g6)  SW cross\nWe
+ d 12:00       7   3.2m 13.6s  NW   2.8m           6kn (g6)  SW cross\n\nNo
+ tes: Swell magnet: usually bigger here than anywhere else in Cantabria.\nG
+ enerated 2026-12-30 18:00 UTC from Open-Meteo.\n\nFull forecast: https://d
+ ata.fishforecast.app/#spot=los-locos
 URL:https://data.fishforecast.app/#spot=los-locos
 LOCATION:Los Locos (Suances)
 TRANSP:TRANSPARENT
