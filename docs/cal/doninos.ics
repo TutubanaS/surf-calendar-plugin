@@ -9,15 +9,15 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:af837ce6f458e172@surf-windows
-DTSTAMP:20261230T030000Z
+DTSTAMP:20261230T060000Z
 DTSTART:20261230T080000Z
 DTEND:20261230T100000Z
 SUMMARY:🤏 Doniños 5/10 · 2.5m 14s NW · 11kn SSW
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high. 5 wave models sa
  y 2.0 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nWed 09:00       5   2.5m 14.2s  NW   2.1m          11kn (g14) SSW cross
- \nWed 10:00       5   2.5m 13.9s  NW   2.2m          13kn (g17) SSW cross\
- n\nGenerated 2026-12-30 03:00 UTC from Open-Meteo.\n\nFull forecast: https
+ d\nWed 09:00       5   2.5m 14.2s  NW   2.1m          11kn (g15) SSW cross
+ \nWed 10:00       5   2.5m 13.4s  NW   2.2m          13kn (g17) SSW cross\
+ n\nGenerated 2026-12-30 06:00 UTC from Open-Meteo.\n\nFull forecast: https
  ://tutubanas.github.io/surf-calendar-plugin/#spot=doninos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=doninos
 LOCATION:Doniños
@@ -29,26 +29,24 @@ TRIGGER;VALUE=DATE-TIME:20261230T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ce6940ff99913dc2@surf-windows
-DTSTAMP:20261230T030000Z
-DTSTART:20270105T080000Z
-DTEND:20270105T120000Z
-SUMMARY:🤏 Doniños 5.5/10 · 2.7m 10s WNW · 11kn WSW
-DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low. 4 wave models s
- ay 1.9 to 4.9 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 09:00     5.5   2.7m 10.4s WNW   2.1m          11kn (g14) WSW onsh
- ore\nTue 10:00     5.5   2.7m 10.5s WNW   2.1m          11kn (g14) WSW ons
- hore\nTue 11:00     5.5   2.7m 10.4s WNW   2.0m          11kn (g16) WSW on
- shore\nTue 12:00     5.5   2.6m 10.3s WNW   2.0m          11kn (g15) WSW o
- nshore\n\nGenerated 2026-12-30 03:00 UTC from Open-Meteo.\n\nFull forecast
- : https://tutubanas.github.io/surf-calendar-plugin/#spot=doninos
+UID:4c3599bfc226a365@surf-windows
+DTSTAMP:20261230T060000Z
+DTSTART:20270103T160000Z
+DTEND:20270103T170900Z
+SUMMARY:🤏 Doniños 5/10 · 2.2m 10s WNW · 10kn W
+DESCRIPTION:Best 5/10 at 17:00. Forecast confidence: low. 4 wave models say
+  1.9 to 3.1 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSun 17:00       5   2.2m  9.7s WNW   1.6m          10kn (g13)   W onshor
+ e\nSun 18:00       5   2.2m  9.6s WNW   1.6m           9kn (g10) WSW onsho
+ re\n\nGenerated 2026-12-30 06:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ tps://tutubanas.github.io/surf-calendar-plugin/#spot=doninos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=doninos
 LOCATION:Doniños
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Doniños 5.5/10 · 2.7m 10s WNW · 11kn WSW
-TRIGGER;VALUE=DATE-TIME:20270105T050000Z
+DESCRIPTION:🤏 Doniños 5/10 · 2.2m 10s WNW · 10kn W
+TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

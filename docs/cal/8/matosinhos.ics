@@ -7,4 +7,28 @@ X-WR-CALNAME:Surf: Matosinhos (8/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-5883a5035a741bdc@surf-windows
+DTSTAMP:20261230T060000Z
+DTSTART:20261230T080000Z
+DTEND:20261230T100000Z
+SUMMARY:🔥 Matosinhos 8.5/10 · 1.7m 13s WNW · 3kn E
+DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: high. 5 wave models 
+ say 1.5 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nWed 08:00     8.5   1.7m 13.4s WNW   0.9m           3kn (g5)   E glas
+ sy\nWed 09:00     8.5   1.7m 13.5s WNW   0.9m           2kn (g5)   E glass
+ y\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/prai
+ a-de-matosinhos/\nNotes: Sheltered by the Leixões harbour wall\, so it ne
+ eds a solid swell.\nGenerated 2026-12-30 06:00 UTC from Open-Meteo.\n\nFul
+ l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=matosin
+ hos
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=matosinhos
+LOCATION:Matosinhos
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Matosinhos 8.5/10 · 1.7m 13s WNW · 3kn E
+TRIGGER;VALUE=DATE-TIME:20261230T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

@@ -8,25 +8,48 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:f1b4e934a58a1a5b@surf-windows
-DTSTAMP:20261230T030000Z
-DTSTART:20270101T130000Z
-DTEND:20270101T153600Z
-SUMMARY:🤏 Bergen aan Zee 6/10 · 1.2m 7s W · 12kn SE
-DESCRIPTION:Best 6/10 at 15:00. Forecast confidence: low. 5 wave models say
-  1.1 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nFri 14:00       5   1.3m  6.7s   W   1.1m          13kn (g18) SSE cross\
- nFri 15:00       6   1.2m  6.5s   W   1.0m          12kn (g16)  SE offshor
- e\nFri 16:00     5.3   1.2m  6.5s WNW   0.9m          10kn (g15) ESE offsh
+UID:12ddd9c5bac40719@surf-windows
+DTSTAMP:20261230T060000Z
+DTSTART:20261230T110000Z
+DTEND:20261230T130000Z
+SUMMARY:🤏 Bergen aan Zee 5/10 · 1.5m 6s W · 11kn WSW
+DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: high. 5 wave models sa
+ y 1.4 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nWed 12:00       5   1.5m  6.5s   W   1.4m          11kn (g16) WSW onsho
+ re\nWed 13:00       5   1.5m  6.4s   W   1.3m          11kn (g16) WSW onsh
  ore\n\nCheck the webcam before you go: https://www.strandweer.nu/livestrea
- ms/bergen-aan-zee/\nGenerated 2026-12-30 03:00 UTC from Open-Meteo.\n\nFul
+ ms/bergen-aan-zee/\nGenerated 2026-12-30 06:00 UTC from Open-Meteo.\n\nFul
  l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=bergen
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bergen
 LOCATION:Bergen aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Bergen aan Zee 6/10 · 1.2m 7s W · 12kn SE
+DESCRIPTION:🤏 Bergen aan Zee 5/10 · 1.5m 6s W · 11kn WSW
+TRIGGER;VALUE=DATE-TIME:20261230T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:94f88e2bda214b71@surf-windows
+DTSTAMP:20261230T060000Z
+DTSTART:20270101T120000Z
+DTEND:20270101T153600Z
+SUMMARY:🤏 Bergen aan Zee 6/10 · 1.2m 7s W · 11kn ESE
+DESCRIPTION:Best 6/10 at 15:00. Forecast confidence: low. 5 wave models say
+  1.1 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nFri 13:00       5   1.4m  6.8s   W   1.2m          14kn (g20)   S cross\
+ nFri 14:00       5   1.3m  6.7s   W   1.1m          12kn (g17) SSE cross\n
+ Fri 15:00       6   1.2m  6.5s   W   1.0m          11kn (g16) ESE offshore
+ \nFri 16:00     5.3   1.2m  6.5s WNW   0.9m          12kn (g18)   E offsho
+ re\n\nCheck the webcam before you go: https://www.strandweer.nu/livestream
+ s/bergen-aan-zee/\nGenerated 2026-12-30 06:00 UTC from Open-Meteo.\n\nFull
+  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=bergen
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=bergen
+LOCATION:Bergen aan Zee
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Bergen aan Zee 6/10 · 1.2m 7s W · 11kn ESE
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
