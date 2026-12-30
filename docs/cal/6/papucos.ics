@@ -7,4 +7,29 @@ X-WR-CALNAME:Surf: Papuços (6/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from6-363690c2dca5c275@surf-windows
+DTSTAMP:20261230T150000Z
+DTSTART:20270106T130000Z
+DTEND:20270106T173000Z
+SUMMARY:👍 Papuços 6.5/10 · 2.1m 13s NW · 11kn N
+DESCRIPTION:Best 6.5/10 at 13:00. Forecast confidence: low. 3 wave models s
+ ay 2.0 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 13:00     6.5   2.1m 12.6s  NW   1.7m          11kn (g15)   N cros
+ s\nWed 14:00     6.5   2.1m 12.4s  NW   1.6m          11kn (g15)   N cross
+ \nWed 15:00     6.5   2.0m 12.3s  NW   1.6m          11kn (g15)   N cross\
+ nWed 16:00       6   2.0m 12.2s  NW   1.6m          11kn (g16)   N cross\n
+ Wed 17:00       6   2.0m 12.2s  NW   1.5m          11kn (g16)   N cross\n\
+ nNotes: Left over rock south of Praia do Sul.\nGenerated 2026-12-30 15:00 
+ UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-ca
+ lendar-plugin/#spot=papucos
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=papucos
+LOCATION:Papuços
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Papuços 6.5/10 · 2.1m 13s NW · 11kn N
+TRIGGER;VALUE=DATE-TIME:20270106T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

@@ -9,17 +9,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-dea1374dc60e0b9b@surf-windows
-DTSTAMP:20261230T120000Z
+DTSTAMP:20261230T150000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T110000Z
-SUMMARY:👍 Viana do Castelo (Cabedelo) 7/10 · 2.2m 13s WNW · 5kn NNE
+SUMMARY:👍 Viana do Castelo (Cabedelo) 7/10 · 2.5m 13s NW · 5kn NNE
 DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: low. 3 wave models say
-  1.6 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 08:00       7   2.2m 12.9s WNW   0.9m           5kn (g8) NNE offshor
- e\nWed 09:00       7   2.3m 12.8s WNW   0.9m           5kn (g8) NNE glassy
- \nWed 10:00       7   2.3m 12.6s WNW   0.8m           5kn (g10) NNE glassy
+  1.8 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 08:00       7   2.5m 12.9s  NW   0.9m           5kn (g8) NNE offshor
+ e\nWed 09:00       7   2.4m 12.8s  NW   0.9m           5kn (g8) NNE glassy
+ \nWed 10:00       7   2.4m 12.6s  NW   0.8m           5kn (g10) NNE glassy
  \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/viana
- -do-castelo-cabedelo/\nGenerated 2026-12-30 12:00 UTC from Open-Meteo.\n\n
+ -do-castelo-cabedelo/\nGenerated 2026-12-30 15:00 UTC from Open-Meteo.\n\n
  Full forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=vian
  a-cabedelo
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=viana-cabedelo
@@ -27,8 +27,7 @@ LOCATION:Viana do Castelo (Cabedelo)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Viana do Castelo (Cabedelo) 7/10 · 2.2m 13s WNW · 5kn NN
- E
+DESCRIPTION:👍 Viana do Castelo (Cabedelo) 7/10 · 2.5m 13s NW · 5kn NNE
 TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT
