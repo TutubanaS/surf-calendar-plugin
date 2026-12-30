@@ -9,46 +9,25 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:b6d77eeb66ad5570@surf-windows
-DTSTAMP:20261230T090000Z
+DTSTAMP:20261230T120000Z
 DTSTART:20270101T120000Z
 DTEND:20270101T153600Z
-SUMMARY:👍 Camperduin 7.5/10 · 1.2m 6s W · 10kn ESE
+SUMMARY:👍 Camperduin 7.5/10 · 1.2m 6s W · 11kn ESE
 DESCRIPTION:Best 7.5/10 at 15:00. Forecast confidence: medium. 5 wave model
  s say 1.1 to 1.6 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nFri 13:00       5   1.4m  6.7s   W   1.2m          12kn (g20)   S c
- ross\nFri 14:00       5   1.3m  6.5s   W   1.1m          11kn (g18) SSE cr
- oss\nFri 15:00     7.5   1.2m  6.5s   W   1.1m          10kn (g16) ESE off
- shore\nFri 16:00       6   1.2m  6.4s   W   1.0m          10kn (g15)   E o
- ffshore\n\nGenerated 2026-12-30 09:00 UTC from Open-Meteo.\n\nFull forecas
- t: https://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
+  wind\nFri 13:00       5   1.4m  6.7s   W   1.2m          14kn (g21) SSE c
+ ross\nFri 14:00     6.8   1.3m  6.5s   W   1.1m          12kn (g20)  SE of
+ fshore\nFri 15:00     7.5   1.2m  6.5s   W   1.1m          11kn (g16) ESE 
+ offshore\nFri 16:00       6   1.2m  6.4s   W   1.0m          10kn (g16)   
+ E offshore\n\nGenerated 2026-12-30 12:00 UTC from Open-Meteo.\n\nFull fore
+ cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
 LOCATION:Camperduin
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Camperduin 7.5/10 · 1.2m 6s W · 10kn ESE
+DESCRIPTION:👍 Camperduin 7.5/10 · 1.2m 6s W · 11kn ESE
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:7fbccb5992144490@surf-windows
-DTSTAMP:20261230T090000Z
-DTSTART:20270103T080000Z
-DTEND:20270103T100000Z
-SUMMARY:🤏 Camperduin 5/10 · 1.9m 7s NNW · 19kn N
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 4 wave models say
-  1.0 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 09:00       5   1.9m  7.0s NNW   1.5m          19kn (g28)   N cross\
- nSun 10:00       5   1.9m  7.0s NNW   1.5m          19kn (g27)   N cross\n
- \nGenerated 2026-12-30 09:00 UTC from Open-Meteo.\n\nFull forecast: https:
- //tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
-LOCATION:Camperduin
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Camperduin 5/10 · 1.9m 7s NNW · 19kn N
-TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

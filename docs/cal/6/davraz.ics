@@ -7,4 +7,28 @@ X-WR-CALNAME:Ski: Davraz (6/10 and up)
 X-WR-TIMEZONE:Europe/Istanbul
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from6-62c568ff88b073f7@surf-windows
+DTSTAMP:20261230T120000Z
+DTSTART:20270106T100000Z
+DTEND:20270106T130000Z
+SUMMARY:👍 Davraz 6.5/10 · 15 cm new snow · snowing · -4°C
+DESCRIPTION:Best 6.5/10 at 13:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nWed 13:00     6.5     15 cm 
+   snowing         -4°C    6 km/h (g36)\nWed 14:00     6.5     15 cm   sno
+ wing         -3°C    6 km/h (g47)\nWed 15:00     6.5     14 cm   snowing 
+         -3°C    6 km/h (g56)\n\nWeather at 2050 m. Snow depth and new sno
+ w are the weather model's numbers\, not the resort's own snow report.\nNot
+ es: Small\, with views of Lake Eğirdir.\nGenerated 2026-12-30 12:00 UTC f
+ rom Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calenda
+ r-plugin/#spot=davraz
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=davraz
+LOCATION:Davraz
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Davraz 6.5/10 · 15 cm new snow · snowing · -4°C
+TRIGGER;VALUE=DATE-TIME:20270106T030000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

@@ -9,24 +9,23 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:69995c71a63ab648@surf-windows
-DTSTAMP:20261230T090000Z
+DTSTAMP:20261230T120000Z
 DTSTART:20270103T080000Z
-DTEND:20270103T110000Z
-SUMMARY:🤏 Domburg 5/10 · 1.4m 7s NNW · 12kn NW
+DTEND:20270103T100000Z
+SUMMARY:🤏 Domburg 5/10 · 1.4m 7s NNW · 11kn NW
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 4 wave models say
   0.8 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 09:00       5   1.4m  7.1s NNW   1.2m          12kn (g21)  NW onshor
- e\nSun 10:00       5   1.5m  7.1s NNW   1.3m          11kn (g21)  NW onsho
- re\nSun 11:00       5   1.4m  7.0s NNW   1.2m          11kn (g22)  NW onsh
- ore\n\nCheck the webcam before you go: https://www.strandweer.nu/livestrea
- ms/domburg/\nGenerated 2026-12-30 09:00 UTC from Open-Meteo.\n\nFull forec
- ast: https://tutubanas.github.io/surf-calendar-plugin/#spot=domburg
+ \nSun 09:00       5   1.4m  7.1s NNW   1.2m          11kn (g18)  NW onshor
+ e\nSun 10:00       5   1.5m  7.1s NNW   1.3m          11kn (g16) WNW onsho
+ re\n\nCheck the webcam before you go: https://www.strandweer.nu/livestream
+ s/domburg/\nGenerated 2026-12-30 12:00 UTC from Open-Meteo.\n\nFull foreca
+ st: https://tutubanas.github.io/surf-calendar-plugin/#spot=domburg
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=domburg
 LOCATION:Domburg
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Domburg 5/10 · 1.4m 7s NNW · 12kn NW
+DESCRIPTION:🤏 Domburg 5/10 · 1.4m 7s NNW · 11kn NW
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT

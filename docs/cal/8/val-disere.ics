@@ -8,28 +8,26 @@ X-WR-TIMEZONE:Europe/Paris
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from8-576a93953b323edb@surf-windows
-DTSTAMP:20261230T090000Z
-DTSTART:20270102T080000Z
-DTEND:20270102T120000Z
-SUMMARY:🔥 Val d'Isère 8.5/10 · 80 cm new snow · snowing · -6°C
-DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nSat 09:00     8.5     80 
- cm   snowing         -6°C    9 km/h (g34)\nSat 10:00     8.5     84 cm   
- snowing         -6°C   11 km/h (g34)\nSat 11:00     8.5     86 cm   snowi
- ng         -6°C   12 km/h (g42)\nSat 12:00     8.5     88 cm   snowing   
-       -6°C   14 km/h (g42)\n\nWeather at 2920 m. Snow depth and new snow 
- are the weather model's numbers\, not the resort's own snow report.\nNotes
- : High\, big and snow-sure.\nGenerated 2026-12-30 09:00 UTC from Open-Mete
- o.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spo
- t=val-disere
+UID:from8-3d3c48d801c1df18@surf-windows
+DTSTAMP:20261230T120000Z
+DTSTART:20270101T130000Z
+DTEND:20270101T150000Z
+SUMMARY:🔥 Val d'Isère 8/10 · 27 cm new snow · snowing · -12°C
+DESCRIPTION:Best 8/10 at 14:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nFri 14:00       8     27 cm
+    snowing        -12°C   11 km/h (g35)\nFri 15:00       8     30 cm   sn
+ owing        -12°C   11 km/h (g36)\n\nWeather at 2920 m. Snow depth and n
+ ew snow are the weather model's numbers\, not the resort's own snow report
+ .\nNotes: High\, big and snow-sure.\nGenerated 2026-12-30 12:00 UTC from O
+ pen-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plu
+ gin/#spot=val-disere
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=val-disere
 LOCATION:Val d'Isère
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Val d'Isère 8.5/10 · 80 cm new snow · snowing · -6°C
-TRIGGER;VALUE=DATE-TIME:20270102T050000Z
+DESCRIPTION:🔥 Val d'Isère 8/10 · 27 cm new snow · snowing · -12°C
+TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
