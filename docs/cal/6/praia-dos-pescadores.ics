@@ -8,28 +8,27 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-99db90717a966e49@surf-windows
-DTSTAMP:20261230T180000Z
-DTSTART:20270101T140000Z
-DTEND:20270101T170000Z
-SUMMARY:🤏 Praia dos Pescadores 6/10 · 3.2m 14s NW · 12kn WNW
-DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: medium. 5 wave models 
- say 2.8 to 3.7 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nFri 14:00       6   3.2m 14.5s  NW   1.8m          12kn (g14) WNW ons
- hore\nFri 15:00       6   3.2m 14.4s  NW   1.8m          12kn (g15) WNW on
- shore\nFri 16:00       6   3.1m 13.6s  NW   1.7m          12kn (g15) WNW o
- nshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams
- /praia-dos-pescadores/\nNotes: Beside the harbour wall in the middle of th
- e town: sheltered\, for when the rest is too big.\nGenerated 2026-12-30 18
- :00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#
- spot=praia-dos-pescadores
+UID:from6-502783259b27aa54@surf-windows
+DTSTAMP:20261230T210000Z
+DTSTART:20270106T080000Z
+DTEND:20270106T100000Z
+SUMMARY:👍 Praia dos Pescadores 6.5/10 · 2.2m 14s NW · 10kn NNE
+DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: low. 4 wave models s
+ ay 2.0 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 08:00     6.5   2.2m 13.6s  NW   1.2m          10kn (g15) NNE cros
+ s\nWed 09:00     6.5   2.2m 13.4s  NW   1.2m          10kn (g15) NNE cross
+ \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia
+ -dos-pescadores/\nNotes: Beside the harbour wall in the middle of the town
+ : sheltered\, for when the rest is too big.\nGenerated 2026-12-30 21:00 UT
+ C from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=p
+ raia-dos-pescadores
 URL:https://data.fishforecast.app/#spot=praia-dos-pescadores
 LOCATION:Praia dos Pescadores
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Praia dos Pescadores 6/10 · 3.2m 14s NW · 12kn WNW
-TRIGGER;VALUE=DATE-TIME:20270101T060000Z
+DESCRIPTION:👍 Praia dos Pescadores 6.5/10 · 2.2m 14s NW · 10kn NNE
+TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

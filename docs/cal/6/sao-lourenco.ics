@@ -9,23 +9,46 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-70cf35bf79ff6a93@surf-windows
-DTSTAMP:20261230T180000Z
+DTSTAMP:20261230T210000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T100000Z
-SUMMARY:👍 São Lourenço 6.5/10 · 2.5m 11s NW · 10kn WNW
+SUMMARY:👍 São Lourenço 6.5/10 · 2.5m 11s NW · 12kn WNW
 DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: low. 4 wave models s
  ay 2.3 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nSun 08:00     6.5   2.5m 11.1s  NW   2.3m          10kn (g17) WNW onsh
- ore\nSun 09:00     6.5   2.4m 11.1s  NW   2.2m          10kn (g16)  NW ons
- hore\n\nGenerated 2026-12-30 18:00 UTC from Open-Meteo.\n\nFull forecast: 
+ nd\nSun 08:00     6.5   2.5m 11.1s  NW   2.3m          12kn (g18) WNW onsh
+ ore\nSun 09:00     6.5   2.4m 11.1s  NW   2.2m          11kn (g18) WNW ons
+ hore\n\nGenerated 2026-12-30 21:00 UTC from Open-Meteo.\n\nFull forecast: 
  https://data.fishforecast.app/#spot=sao-lourenco
 URL:https://data.fishforecast.app/#spot=sao-lourenco
 LOCATION:São Lourenço
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 São Lourenço 6.5/10 · 2.5m 11s NW · 10kn WNW
+DESCRIPTION:👍 São Lourenço 6.5/10 · 2.5m 11s NW · 12kn WNW
 TRIGGER;VALUE=DATE-TIME:20270103T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-08a09ac7673228e9@surf-windows
+DTSTAMP:20261230T210000Z
+DTSTART:20270106T100000Z
+DTEND:20270106T140000Z
+SUMMARY:🔥 São Lourenço 8/10 · 2.1m 13s NW · 9kn NNE
+DESCRIPTION:Best 8/10 at 11:00. Forecast confidence: low. 4 wave models say
+  1.9 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 10:00     7.3   2.2m 13.2s  NW   2.2m           9kn (g15) NNE cross\
+ nWed 11:00       8   2.1m 13.1s  NW   2.2m           9kn (g15) NNE cross\n
+ Wed 12:00     6.8   2.1m 12.9s  NW   2.1m           9kn (g15) NNE cross\nW
+ ed 13:00       6   2.1m 12.8s  NW   2.0m          10kn (g15) NNE cross\n\n
+ Generated 2026-12-30 21:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ data.fishforecast.app/#spot=sao-lourenco
+URL:https://data.fishforecast.app/#spot=sao-lourenco
+LOCATION:São Lourenço
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 São Lourenço 8/10 · 2.1m 13s NW · 9kn NNE
+TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

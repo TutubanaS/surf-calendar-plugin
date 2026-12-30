@@ -9,48 +9,75 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:1a2132d133b4baa8@surf-windows
-DTSTAMP:20261230T180000Z
+DTSTAMP:20261230T210000Z
 DTSTART:20270103T090000Z
 DTEND:20270103T110000Z
-SUMMARY:🤏 Papuços 5.5/10 · 2.4m 11s NW · 10kn NW
+SUMMARY:🤏 Papuços 5.5/10 · 2.4m 11s NW · 12kn NW
 DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low. 4 wave models s
  ay 2.3 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nSun 09:00     5.5   2.4m 11.1s  NW   2.0m          10kn (g16)  NW onsh
- ore\nSun 10:00     5.5   2.4m 11.0s  NW   1.9m          10kn (g15)  NW ons
+ nd\nSun 09:00     5.5   2.4m 11.1s  NW   2.0m          12kn (g18)  NW onsh
+ ore\nSun 10:00     5.5   2.4m 11.0s  NW   1.9m          11kn (g18) WNW ons
  hore\n\nNotes: Left over rock south of Praia do Sul.\nGenerated 2026-12-30
-  18:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.ap
+  21:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.ap
  p/#spot=papucos
 URL:https://data.fishforecast.app/#spot=papucos
 LOCATION:Papuços
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Papuços 5.5/10 · 2.4m 11s NW · 10kn NW
+DESCRIPTION:🤏 Papuços 5.5/10 · 2.4m 11s NW · 12kn NW
 TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:363690c2dca5c275@surf-windows
-DTSTAMP:20261230T180000Z
-DTSTART:20270106T130000Z
-DTEND:20270106T173000Z
-SUMMARY:👍 Papuços 6.5/10 · 2.0m 13s NW · 14kn N
-DESCRIPTION:Best 6.5/10 at 13:00. Forecast confidence: low. 4 wave models s
- ay 1.8 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 13:00     6.5   2.0m 12.8s  NW   1.7m          14kn (g15)   N cros
- s\nWed 14:00     6.5   2.0m 12.6s  NW   1.6m          13kn (g15)   N cross
- \nWed 15:00     6.5   2.0m 12.5s  NW   1.6m          13kn (g15)   N cross\
- nWed 16:00       6   1.9m 12.4s  NW   1.6m          13kn (g16)   N cross\n
- Wed 17:00       6   1.9m 12.3s  NW   1.5m          12kn (g16)   N cross\n\
- nNotes: Left over rock south of Praia do Sul.\nGenerated 2026-12-30 18:00 
- UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot
- =papucos
+UID:e27089cc0bc7a304@surf-windows
+DTSTAMP:20261230T210000Z
+DTSTART:20270105T150000Z
+DTEND:20270105T170000Z
+SUMMARY:🤏 Papuços 5/10 · 1.5m 12s NW · 13kn N
+DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: low. 4 wave models say
+  1.5 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 15:00       5   1.5m 11.6s  NW   1.2m          13kn (g18)   N cross\
+ nTue 16:00       5   1.6m 12.2s  NW   1.2m          14kn (g18)   N cross\n
+ \nNotes: Left over rock south of Praia do Sul.\nGenerated 2026-12-30 21:00
+  UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spo
+ t=papucos
 URL:https://data.fishforecast.app/#spot=papucos
 LOCATION:Papuços
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Papuços 6.5/10 · 2.0m 13s NW · 14kn N
+DESCRIPTION:🤏 Papuços 5/10 · 1.5m 12s NW · 13kn N
+TRIGGER;VALUE=DATE-TIME:20270105T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ab31431ecb1876df@surf-windows
+DTSTAMP:20261230T210000Z
+DTSTART:20270106T080000Z
+DTEND:20270106T173000Z
+SUMMARY:👍 Papuços 7/10 · 2.1m 13s NW · 10kn NNE
+DESCRIPTION:Best 7/10 at 11:00. Forecast confidence: low. 4 wave models say
+  1.9 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 08:00       5   2.2m 13.6s  NW   1.9m          10kn (g15) NNE cross\
+ nWed 09:00     5.1   2.2m 13.4s  NW   1.9m          10kn (g15) NNE cross\n
+ Wed 10:00     5.9   2.1m 13.2s  NW   1.8m          10kn (g15) NNE cross\nW
+ ed 11:00       7   2.1m 13.1s  NW   1.8m          10kn (g15) NNE cross\nWe
+ d 12:00     6.5   2.1m 12.9s  NW   1.7m          11kn (g15) NNE cross\nWed
+  13:00     6.5   2.0m 12.8s  NW   1.7m          12kn (g15)   N cross\nWed 
+ 14:00     6.5   2.0m 12.6s  NW   1.6m          12kn (g15)   N cross\nWed 1
+ 5:00     6.5   2.0m 12.5s  NW   1.6m          12kn (g16)   N cross\nWed 16
+ :00       6   1.9m 12.4s  NW   1.6m          12kn (g16)   N cross\nWed 17:
+ 00       6   1.9m 12.3s  NW   1.5m          12kn (g18)   N cross\n\nNotes:
+  Left over rock south of Praia do Sul.\nGenerated 2026-12-30 21:00 UTC fro
+ m Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=papuco
+ s
+URL:https://data.fishforecast.app/#spot=papucos
+LOCATION:Papuços
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Papuços 7/10 · 2.1m 13s NW · 10kn NNE
 TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT

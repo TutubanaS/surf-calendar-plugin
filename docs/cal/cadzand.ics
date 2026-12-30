@@ -7,4 +7,28 @@ X-WR-CALNAME:Surf: Cadzand-Bad
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:d9b8995f2d17e17e@surf-windows
+DTSTAMP:20261230T210000Z
+DTSTART:20270103T120000Z
+DTEND:20270103T155000Z
+SUMMARY:🤏 Cadzand-Bad 5.1/10 · 1.3m 7s NNW · 13kn WSW
+DESCRIPTION:Best 5.1/10 at 15:00. Forecast confidence: low. 4 wave models s
+ ay 1.0 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSun 13:00       5   1.4m  6.8s NNW   1.1m          12kn (g19)   W cros
+ s\nSun 14:00       5   1.3m  6.9s NNW   1.1m          12kn (g20)   W cross
+ \nSun 15:00     5.1   1.3m  7.1s NNW   1.1m          13kn (g19) WSW cross\
+ nSun 16:00       5   1.2m  7.4s NNW   1.0m          12kn (g20) WSW cross\n
+ \nCheck the webcam before you go: https://www.strandweer.nu/livestreams/ca
+ dzand-bad/\nGenerated 2026-12-30 21:00 UTC from Open-Meteo.\n\nFull foreca
+ st: https://data.fishforecast.app/#spot=cadzand
+URL:https://data.fishforecast.app/#spot=cadzand
+LOCATION:Cadzand-Bad
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Cadzand-Bad 5.1/10 · 1.3m 7s NNW · 13kn WSW
+TRIGGER;VALUE=DATE-TIME:20270103T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

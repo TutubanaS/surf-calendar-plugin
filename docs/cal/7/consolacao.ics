@@ -7,4 +7,27 @@ X-WR-CALNAME:Surf: Consolação (7/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from7-58c73b3c8e3a6a32@surf-windows
+DTSTAMP:20261230T210000Z
+DTSTART:20270106T080000Z
+DTEND:20270106T110000Z
+SUMMARY:🔥 Consolação 8/10 · 2.4m 13s NW · 7kn NNE
+DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 4 wave models say
+  2.1 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 08:00       8   2.4m 13.3s  NW   1.9m           7kn (g13) NNE cross\
+ nWed 09:00       8   2.3m 13.2s  NW   1.8m           7kn (g13) NNE cross\n
+ Wed 10:00       8   2.3m 13.0s  NW   1.8m           7kn (g14) NNE cross\n\
+ nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-da
+ -consolacao/\nGenerated 2026-12-30 21:00 UTC from Open-Meteo.\n\nFull fore
+ cast: https://data.fishforecast.app/#spot=consolacao
+URL:https://data.fishforecast.app/#spot=consolacao
+LOCATION:Consolação
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Consolação 8/10 · 2.4m 13s NW · 7kn NNE
+TRIGGER;VALUE=DATE-TIME:20270106T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

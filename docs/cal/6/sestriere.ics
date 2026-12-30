@@ -9,17 +9,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-b3b5e1097747db3a@surf-windows
-DTSTAMP:20261230T180000Z
+DTSTAMP:20261230T210000Z
 DTSTART:20270102T080000Z
 DTEND:20270102T110000Z
-SUMMARY:👍 Sestriere 7/10 · 20 cm new snow · snowing · -3°C
-DESCRIPTION:Best 7/10 at 11:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nSat 09:00       6     20 cm
-    snowing         -3°C   14 km/h (g56)\nSat 10:00       6     20 cm   sn
- owing         -3°C   14 km/h (g54)\nSat 11:00       7     20 cm   snowing
+SUMMARY:👍 Sestriere 7/10 · 21 cm new snow · snowing · -3°C
+DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nSat 09:00       7     21 cm
+    snowing         -3°C   14 km/h (g56)\nSat 10:00       7     21 cm   sn
+ owing         -3°C   14 km/h (g54)\nSat 11:00       7     21 cm   snowing
           -3°C   14 km/h (g51)\n\nWeather at 2330 m. Snow depth and new sn
  ow are the weather model's numbers\, not the resort's own snow report.\nNo
- tes: Via Lattea: big\, sunny and dry.\nGenerated 2026-12-30 18:00 UTC from
+ tes: Via Lattea: big\, sunny and dry.\nGenerated 2026-12-30 21:00 UTC from
   Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=sestrie
  re
 URL:https://data.fishforecast.app/#spot=sestriere
@@ -27,7 +27,7 @@ LOCATION:Sestriere
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Sestriere 7/10 · 20 cm new snow · snowing · -3°C
+DESCRIPTION:👍 Sestriere 7/10 · 21 cm new snow · snowing · -3°C
 TRIGGER;VALUE=DATE-TIME:20270102T050000Z
 END:VALARM
 END:VEVENT

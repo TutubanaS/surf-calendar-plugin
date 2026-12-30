@@ -9,41 +9,16 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:fe76758118cff1a0@surf-windows
-DTSTAMP:20261230T180000Z
+DTSTAMP:20261230T210000Z
 DTSTART:20261231T080000Z
-DTEND:20261231T110000Z
-SUMMARY:👍 Les Deux Alpes 6.8/10 · 22 cm new snow · snowing · -9°C
+DTEND:20261231T100000Z
+SUMMARY:👍 Les Deux Alpes 6.8/10 · 25 cm new snow · snowing · -9°C
 DESCRIPTION:Best 6.8/10 at 09:00. Forecast confidence: high.\n\nHour (local
- )  score  new snow  sky           temp   wind\nThu 09:00     6.8     22 cm
-    snowing         -9°C   20 km/h (g56)\nThu 10:00     6.8     22 cm   sn
- owing         -9°C   22 km/h (g65)\nThu 11:00     6.8     24 cm   snowing
-         -10°C   25 km/h (g69)\n\nWeather at 2830 m. Snow depth and new sn
- ow are the weather model's numbers\, not the resort's own snow report.\nNo
- tes: Glacier up top\, snow from November.\nGenerated 2026-12-30 18:00 UTC 
- from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=les
- -2-alpes
-URL:https://data.fishforecast.app/#spot=les-2-alpes
-LOCATION:Les Deux Alpes
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Les Deux Alpes 6.8/10 · 22 cm new snow · snowing · -9°
- C
-TRIGGER;VALUE=DATE-TIME:20261231T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e5988d4082d8bd2c@surf-windows
-DTSTAMP:20261230T180000Z
-DTSTART:20261231T130000Z
-DTEND:20261231T150000Z
-SUMMARY:🤏 Les Deux Alpes 5.2/10 · 24 cm new snow · foggy · -12°C
-DESCRIPTION:Best 5.2/10 at 14:00. Forecast confidence: high.\n\nHour (local
- )  score  new snow  sky           temp   wind\nThu 14:00     5.2     24 cm
-    foggy          -12°C   25 km/h (g70)\nThu 15:00     5.2     24 cm   fo
- ggy          -12°C   21 km/h (g64)\n\nWeather at 2830 m. Snow depth and n
+ )  score  new snow  sky           temp   wind\nThu 09:00     6.8     25 cm
+    snowing         -9°C   20 km/h (g57)\nThu 10:00     6.8     26 cm   sn
+ owing         -9°C   21 km/h (g62)\n\nWeather at 2830 m. Snow depth and n
  ew snow are the weather model's numbers\, not the resort's own snow report
- .\nNotes: Glacier up top\, snow from November.\nGenerated 2026-12-30 18:00
+ .\nNotes: Glacier up top\, snow from November.\nGenerated 2026-12-30 21:00
   UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spo
  t=les-2-alpes
 URL:https://data.fishforecast.app/#spot=les-2-alpes
@@ -51,38 +26,64 @@ LOCATION:Les Deux Alpes
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Les Deux Alpes 5.2/10 · 24 cm new snow · foggy · -12°C
+DESCRIPTION:👍 Les Deux Alpes 6.8/10 · 25 cm new snow · snowing · -9°
+ C
 TRIGGER;VALUE=DATE-TIME:20261231T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:f07ae5b59c130e42@surf-windows
-DTSTAMP:20261230T180000Z
-DTSTART:20270101T080000Z
-DTEND:20270101T110000Z
-SUMMARY:🤏 Les Deux Alpes 5.8/10 · 13 cm new snow · snowing · -12°C
-DESCRIPTION:Best 5.8/10 at 10:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nFri 09:00     5.5     13 
- cm   snowing        -12°C   11 km/h (g49)\nFri 10:00     5.8     13 cm   
- snowing        -12°C   20 km/h (g63)\nFri 11:00     5.8     12 cm   snowi
- ng        -11°C   23 km/h (g69)\n\nWeather at 2830 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Glacier up top\, snow from November.\nGenerated 2026-12-30 18:00 UT
- C from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=l
- es-2-alpes
+UID:f30e38b1dd1de12f@surf-windows
+DTSTAMP:20261230T210000Z
+DTSTART:20261231T110000Z
+DTEND:20261231T150000Z
+SUMMARY:👍 Les Deux Alpes 6.8/10 · 32 cm new snow · snowing · -10°C
+DESCRIPTION:Best 6.8/10 at 12:00. Forecast confidence: high.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nThu 12:00     6.8     32 cm
+    snowing        -10°C   24 km/h (g70)\nThu 13:00     6.8     32 cm   sn
+ owing        -11°C   22 km/h (g69)\nThu 14:00     6.8     34 cm   snowing
+         -12°C   23 km/h (g60)\nThu 15:00     5.2     34 cm   foggy       
+    -12°C   22 km/h (g58)\n\nWeather at 2830 m. Snow depth and new snow ar
+ e the weather model's numbers\, not the resort's own snow report.\nNotes: 
+ Glacier up top\, snow from November.\nGenerated 2026-12-30 21:00 UTC from 
+ Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=les-2-al
+ pes
 URL:https://data.fishforecast.app/#spot=les-2-alpes
 LOCATION:Les Deux Alpes
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Les Deux Alpes 5.8/10 · 13 cm new snow · snowing · -12
+DESCRIPTION:👍 Les Deux Alpes 6.8/10 · 32 cm new snow · snowing · -10
+ °C
+TRIGGER;VALUE=DATE-TIME:20261231T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f07ae5b59c130e42@surf-windows
+DTSTAMP:20261230T210000Z
+DTSTART:20270101T080000Z
+DTEND:20270101T100000Z
+SUMMARY:👍 Les Deux Alpes 7.2/10 · 22 cm new snow · snowing · -12°C
+DESCRIPTION:Best 7.2/10 at 10:00. Forecast confidence: high.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nFri 09:00       7     23 cm
+    snowing        -13°C   10 km/h (g46)\nFri 10:00     7.2     22 cm   sn
+ owing        -12°C   16 km/h (g54)\n\nWeather at 2830 m. Snow depth and n
+ ew snow are the weather model's numbers\, not the resort's own snow report
+ .\nNotes: Glacier up top\, snow from November.\nGenerated 2026-12-30 21:00
+  UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spo
+ t=les-2-alpes
+URL:https://data.fishforecast.app/#spot=les-2-alpes
+LOCATION:Les Deux Alpes
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Les Deux Alpes 7.2/10 · 22 cm new snow · snowing · -12
  °C
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:95d743ade706e68a@surf-windows
-DTSTAMP:20261230T180000Z
+DTSTAMP:20261230T210000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T150000Z
 SUMMARY:🔥 Les Deux Alpes 8/10 · 16 cm new snow · sunny · -16°C
@@ -96,7 +97,7 @@ DESCRIPTION:Best 8/10 at 12:00. Forecast confidence: low.\n\nHour (local)
  3 km/h (g69)\nSun 15:00       6     10 cm   partly sunny   -16°C   14 km/
  h (g69)\n\nWeather at 2830 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Glacier up top\, s
- now from November.\nGenerated 2026-12-30 18:00 UTC from Open-Meteo.\n\nFul
+ now from November.\nGenerated 2026-12-30 21:00 UTC from Open-Meteo.\n\nFul
  l forecast: https://data.fishforecast.app/#spot=les-2-alpes
 URL:https://data.fishforecast.app/#spot=les-2-alpes
 LOCATION:Les Deux Alpes
@@ -105,31 +106,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Les Deux Alpes 8/10 · 16 cm new snow · sunny · -16°C
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:f8f460e17466da25@surf-windows
-DTSTAMP:20261230T180000Z
-DTSTART:20270106T100000Z
-DTEND:20270106T130000Z
-SUMMARY:🤏 Les Deux Alpes 6/10 · 2 cm new snow · partly sunny · -7°C
-DESCRIPTION:Best 6/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nWed 11:00       6      2 cm   
- partly sunny    -7°C   14 km/h (g70)\nWed 12:00       6      2 cm   partl
- y sunny    -7°C   10 km/h (g61)\nWed 13:00     5.5      2 cm   partly sun
- ny    -8°C    7 km/h (g53)\n\nWeather at 2830 m. Snow depth and new snow 
- are the weather model's numbers\, not the resort's own snow report.\nNotes
- : Glacier up top\, snow from November.\nGenerated 2026-12-30 18:00 UTC fro
- m Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=les-2-
- alpes
-URL:https://data.fishforecast.app/#spot=les-2-alpes
-LOCATION:Les Deux Alpes
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Les Deux Alpes 6/10 · 2 cm new snow · partly sunny · -7
- °C
-TRIGGER;VALUE=DATE-TIME:20270106T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

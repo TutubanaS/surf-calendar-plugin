@@ -8,51 +8,49 @@ X-WR-TIMEZONE:Europe/Paris
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from7-740bae2f4be27682@surf-windows
-DTSTAMP:20261230T180000Z
-DTSTART:20270101T100000Z
-DTEND:20270101T150000Z
-SUMMARY:👍 Tignes 7.2/10 · 27 cm new snow · snowing · -12°C
-DESCRIPTION:Best 7.2/10 at 11:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nFri 11:00     7.2     27 
- cm   snowing        -12°C   18 km/h (g51)\nFri 12:00     7.2     23 cm   
- snowing        -11°C   22 km/h (g50)\nFri 13:00     7.2     23 cm   snowi
- ng        -10°C   24 km/h (g51)\nFri 14:00     7.2     25 cm   snowing   
-      -10°C   26 km/h (g55)\nFri 15:00     7.2     28 cm   snowing        
- -10°C   25 km/h (g58)\n\nWeather at 2820 m. Snow depth and new snow are t
- he weather model's numbers\, not the resort's own snow report.\nNotes: Gla
- cier on top\, linked with Val d'Isère.\nGenerated 2026-12-30 18:00 UTC fr
- om Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=tigne
- s
+UID:from7-f2fa0abdf5b4f339@surf-windows
+DTSTAMP:20261230T210000Z
+DTSTART:20270101T110000Z
+DTEND:20270101T140000Z
+SUMMARY:👍 Tignes 7.2/10 · 25 cm new snow · snowing · -12°C
+DESCRIPTION:Best 7.2/10 at 12:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nFri 12:00     7.2     25 
+ cm   snowing        -12°C   21 km/h (g49)\nFri 13:00     7.2     24 cm   
+ snowing        -11°C   24 km/h (g52)\nFri 14:00     7.2     23 cm   snowi
+ ng        -10°C   26 km/h (g53)\n\nWeather at 2820 m. Snow depth and new 
+ snow are the weather model's numbers\, not the resort's own snow report.\n
+ Notes: Glacier on top\, linked with Val d'Isère.\nGenerated 2026-12-30 21
+ :00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#
+ spot=tignes
 URL:https://data.fishforecast.app/#spot=tignes
 LOCATION:Tignes
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Tignes 7.2/10 · 27 cm new snow · snowing · -12°C
+DESCRIPTION:👍 Tignes 7.2/10 · 25 cm new snow · snowing · -12°C
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-dbe0c1419f00d183@surf-windows
-DTSTAMP:20261230T180000Z
+DTSTAMP:20261230T210000Z
 DTSTART:20270102T100000Z
 DTEND:20270102T120000Z
-SUMMARY:👍 Tignes 7.8/10 · 91 cm new snow · snowing · -7°C
+SUMMARY:👍 Tignes 7.8/10 · 90 cm new snow · snowing · -7°C
 DESCRIPTION:Best 7.8/10 at 11:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nSat 11:00     7.8     91 
+ al)  score  new snow  sky           temp   wind\nSat 11:00     7.8     90 
  cm   snowing         -7°C   18 km/h (g64)\nSat 12:00     7.8     92 cm   
  snowing         -8°C   20 km/h (g55)\n\nWeather at 2820 m. Snow depth and
   new snow are the weather model's numbers\, not the resort's own snow repo
  rt.\nNotes: Glacier on top\, linked with Val d'Isère.\nGenerated 2026-12-
- 30 18:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.
+ 30 21:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.
  app/#spot=tignes
 URL:https://data.fishforecast.app/#spot=tignes
 LOCATION:Tignes
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Tignes 7.8/10 · 91 cm new snow · snowing · -7°C
+DESCRIPTION:👍 Tignes 7.8/10 · 90 cm new snow · snowing · -7°C
 TRIGGER;VALUE=DATE-TIME:20270102T050000Z
 END:VALARM
 END:VEVENT
