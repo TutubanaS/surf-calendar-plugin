@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:3b97ceeba660598b@surf-windows
-DTSTAMP:20261230T060000Z
+DTSTAMP:20261230T090000Z
 DTSTART:20261230T070000Z
 DTEND:20261230T130000Z
 SUMMARY:🤏 Kartala 5.5/10 · 46 cm of snow · sunny · -2°C
@@ -23,7 +23,7 @@ DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: high.\n\nHour (local
    10 km/h (g45)\n\nWeather at 1980 m. Snow depth and new snow are the weat
  her model's numbers\, not the resort's own snow report.\nNotes: One gondol
  a above Blagoevgrad and a 4.8 km run with 800 m of drop.\nGenerated 2026-1
- 2-30 06:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github
+ 2-30 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github
  .io/surf-calendar-plugin/#spot=kartala
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartala
 LOCATION:Kartala
@@ -36,23 +36,23 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:9a97cb69cc7fac0e@surf-windows
-DTSTAMP:20261230T060000Z
+DTSTAMP:20261230T090000Z
 DTSTART:20270102T070000Z
 DTEND:20270102T140000Z
 SUMMARY:🤏 Kartala 6/10 · 4 cm new snow · sunny · -2°C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nSat 09:00       6      4 cm   
- sunny           -2°C   10 km/h (g55)\nSat 10:00     5.5      4 cm   sunny
-            -2°C   10 km/h (g55)\nSat 11:00     5.5      4 cm   sunny     
-       -1°C   10 km/h (g55)\nSat 12:00     5.5      4 cm   sunny          
-  -1°C   10 km/h (g62)\nSat 13:00     5.5      4 cm   sunny           -0°
- C   10 km/h (g62)\nSat 14:00     5.5      4 cm   sunny            0°C   1
- 0 km/h (g62)\nSat 15:00     5.5      4 cm   sunny            0°C   10 km/
- h (g50)\n\nWeather at 1980 m. Snow depth and new snow are the weather mode
- l's numbers\, not the resort's own snow report.\nNotes: One gondola above 
- Blagoevgrad and a 4.8 km run with 800 m of drop.\nGenerated 2026-12-30 06:
- 00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf
- -calendar-plugin/#spot=kartala
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nSat 09:00       6      4 cm
+    sunny           -2°C   10 km/h (g55)\nSat 10:00     5.5      4 cm   su
+ nny           -2°C   10 km/h (g55)\nSat 11:00     5.5      4 cm   sunny  
+          -1°C   10 km/h (g55)\nSat 12:00     5.5      4 cm   sunny       
+     -1°C   10 km/h (g62)\nSat 13:00     5.5      4 cm   sunny           -
+ 0°C   10 km/h (g62)\nSat 14:00     5.5      4 cm   sunny            0°C 
+   10 km/h (g62)\nSat 15:00     5.5      4 cm   sunny            0°C   10 
+ km/h (g50)\n\nWeather at 1980 m. Snow depth and new snow are the weather m
+ odel's numbers\, not the resort's own snow report.\nNotes: One gondola abo
+ ve Blagoevgrad and a 4.8 km run with 800 m of drop.\nGenerated 2026-12-30 
+ 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/s
+ urf-calendar-plugin/#spot=kartala
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartala
 LOCATION:Kartala
 TRANSP:TRANSPARENT
@@ -64,7 +64,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:9ef8c402bed748da@surf-windows
-DTSTAMP:20261230T060000Z
+DTSTAMP:20261230T090000Z
 DTSTART:20270103T070000Z
 DTEND:20270103T140000Z
 SUMMARY:🤏 Kartala 5/10 · 5 cm new snow · snowing · 0°C
@@ -78,7 +78,7 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
  5 km/h (g46)\nSun 15:00       5      9 cm   snowing         -0°C    6 km/
  h (g44)\n\nWeather at 1980 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: One gondola above 
- Blagoevgrad and a 4.8 km run with 800 m of drop.\nGenerated 2026-12-30 06:
+ Blagoevgrad and a 4.8 km run with 800 m of drop.\nGenerated 2026-12-30 09:
  00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf
  -calendar-plugin/#spot=kartala
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartala
@@ -92,57 +92,54 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:a6c9c6070d0265e9@surf-windows
-DTSTAMP:20261230T060000Z
+DTSTAMP:20261230T090000Z
 DTSTART:20270104T070000Z
 DTEND:20270104T140000Z
-SUMMARY:👍 Kartala 7.5/10 · 23 cm new snow · snowing · -6°C
-DESCRIPTION:Best 7.5/10 at 11:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nMon 09:00       6     17 cm 
-   snowing         -4°C    7 km/h (g50)\nMon 10:00       7     20 cm   sno
- wing         -5°C   10 km/h (g50)\nMon 11:00     7.5     23 cm   snowing 
-         -6°C   13 km/h (g50)\nMon 12:00     7.5     23 cm   snowing      
-    -7°C   13 km/h (g46)\nMon 13:00     7.5     24 cm   snowing         -7
- °C   12 km/h (g46)\nMon 14:00     7.5     25 cm   snowing         -8°C  
-  11 km/h (g46)\nMon 15:00       6     24 cm   foggy           -8°C   10 k
- m/h (g39)\n\nWeather at 1980 m. Snow depth and new snow are the weather mo
- del's numbers\, not the resort's own snow report.\nNotes: One gondola abov
- e Blagoevgrad and a 4.8 km run with 800 m of drop.\nGenerated 2026-12-30 0
- 6:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/su
- rf-calendar-plugin/#spot=kartala
+SUMMARY:🤏 Kartala 6/10 · 14 cm new snow · snowing · -2°C
+DESCRIPTION:Best 6/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nMon 09:00     5.5     12 cm   
+ snowing         -1°C    9 km/h (g34)\nMon 10:00     5.5     13 cm   snowi
+ ng         -1°C    6 km/h (g34)\nMon 11:00       6     14 cm   snowing   
+       -2°C    3 km/h (g34)\nMon 12:00       6     15 cm   snowing        
+  -3°C    1 km/h (g31)\nMon 13:00       6     16 cm   snowing         -4°
+ C    5 km/h (g31)\nMon 14:00       6     17 cm   snowing         -5°C    
+ 8 km/h (g31)\nMon 15:00       6     18 cm   snowing         -5°C    9 km/
+ h (g38)\n\nWeather at 1980 m. Snow depth and new snow are the weather mode
+ l's numbers\, not the resort's own snow report.\nNotes: One gondola above 
+ Blagoevgrad and a 4.8 km run with 800 m of drop.\nGenerated 2026-12-30 09:
+ 00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf
+ -calendar-plugin/#spot=kartala
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartala
 LOCATION:Kartala
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Kartala 7.5/10 · 23 cm new snow · snowing · -6°C
+DESCRIPTION:🤏 Kartala 6/10 · 14 cm new snow · snowing · -2°C
 TRIGGER;VALUE=DATE-TIME:20270104T040000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:9796dbb608f8364a@surf-windows
-DTSTAMP:20261230T060000Z
+DTSTAMP:20261230T090000Z
 DTSTART:20270105T070000Z
-DTEND:20270105T140000Z
-SUMMARY:👍 Kartala 6.5/10 · 20 cm new snow · snowing · -8°C
-DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nTue 09:00     6.5     20 cm 
-   snowing         -8°C   11 km/h (g29)\nTue 10:00     6.5     17 cm   sno
- wing         -8°C   10 km/h (g29)\nTue 11:00     6.5     14 cm   snowing 
-         -8°C   10 km/h (g29)\nTue 12:00     6.5     13 cm   snowing      
-    -8°C   10 km/h (g21)\nTue 13:00     6.5     12 cm   snowing         -8
- °C   10 km/h (g21)\nTue 14:00     6.5     10 cm   snowing         -8°C  
-  10 km/h (g21)\nTue 15:00     6.5     10 cm   cloudy          -8°C    9 k
- m/h (g22)\n\nWeather at 1980 m. Snow depth and new snow are the weather mo
- del's numbers\, not the resort's own snow report.\nNotes: One gondola abov
- e Blagoevgrad and a 4.8 km run with 800 m of drop.\nGenerated 2026-12-30 0
- 6:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/su
- rf-calendar-plugin/#spot=kartala
+DTEND:20270105T110000Z
+SUMMARY:🤏 Kartala 6/10 · 11 cm new snow · cloudy · -9°C
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nTue 09:00       6     11 cm   
+ cloudy          -9°C    9 km/h (g29)\nTue 10:00       5     10 cm   cloud
+ y          -9°C    9 km/h (g29)\nTue 11:00       5      8 cm   cloudy    
+       -9°C   10 km/h (g29)\nTue 12:00       5      7 cm   cloudy         
+  -8°C    9 km/h (g24)\n\nWeather at 1980 m. Snow depth and new snow are t
+ he weather model's numbers\, not the resort's own snow report.\nNotes: One
+  gondola above Blagoevgrad and a 4.8 km run with 800 m of drop.\nGenerated
+  2026-12-30 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tutubanas
+ .github.io/surf-calendar-plugin/#spot=kartala
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=kartala
 LOCATION:Kartala
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Kartala 6.5/10 · 20 cm new snow · snowing · -8°C
+DESCRIPTION:🤏 Kartala 6/10 · 11 cm new snow · cloudy · -9°C
 TRIGGER;VALUE=DATE-TIME:20270105T040000Z
 END:VALARM
 END:VEVENT

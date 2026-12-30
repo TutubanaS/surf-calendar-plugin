@@ -9,17 +9,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:33a08db714c36ec6@surf-windows
-DTSTAMP:20261230T060000Z
+DTSTAMP:20261230T090000Z
 DTSTART:20261230T080000Z
 DTEND:20261230T120000Z
 SUMMARY:🔥 Papuços 8/10 · 2.0m 13s NW · 2kn NE
 DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: high. 5 wave models sa
  y 1.6 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  win
  d\nWed 08:00       8   2.0m 13.2s  NW   1.5m           2kn (g5)  NE glassy
- \nWed 09:00       8   2.0m 13.2s  NW   1.5m           3kn (g6)  NE glassy\
- nWed 10:00       8   2.0m 13.2s  NW   1.5m           3kn (g7) NNE glassy\n
- Wed 11:00     7.2   2.0m 13.3s  NW   1.5m           6kn (g8)   N cross\n\n
- Notes: Left over rock south of Praia do Sul.\nGenerated 2026-12-30 06:00 U
+ \nWed 09:00       8   2.0m 13.3s  NW   1.5m           3kn (g6)  NE glassy\
+ nWed 10:00       8   2.0m 13.4s  NW   1.5m           3kn (g7) NNE glassy\n
+ Wed 11:00     7.2   2.0m 13.4s  NW   1.5m           6kn (g8)   N cross\n\n
+ Notes: Left over rock south of Praia do Sul.\nGenerated 2026-12-30 09:00 U
  TC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-cal
  endar-plugin/#spot=papucos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=papucos
@@ -32,16 +32,39 @@ TRIGGER;VALUE=DATE-TIME:20261230T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:a9a902753296e2e0@surf-windows
-DTSTAMP:20261230T060000Z
-DTSTART:20270105T100000Z
-DTEND:20270105T120000Z
-SUMMARY:🤏 Papuços 5/10 · 1.9m 10s NW · 13kn N
-DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low. 4 wave models say
-  1.3 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 10:00       5   1.9m  9.8s  NW   1.4m          13kn (g22)   N cross\
- nTue 11:00       5   1.9m 10.4s  NW   1.4m          14kn (g21)   N cross\n
- \nNotes: Left over rock south of Praia do Sul.\nGenerated 2026-12-30 06:00
+UID:799a4d0a7b8f180a@surf-windows
+DTSTAMP:20261230T090000Z
+DTSTART:20270104T090000Z
+DTEND:20270104T120000Z
+SUMMARY:🤏 Papuços 6/10 · 1.7m 10s NW · 10kn N
+DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: low. 4 wave models say
+  1.5 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 09:00     5.3   1.7m  9.7s  NW   1.3m          10kn (g17)   N cross\
+ nMon 10:00       6   1.7m  9.7s  NW   1.2m          10kn (g17)   N cross\n
+ Mon 11:00       5   1.6m  9.6s  NW   1.2m          10kn (g16)   N cross\n\
+ nNotes: Left over rock south of Praia do Sul.\nGenerated 2026-12-30 09:00 
+ UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-ca
+ lendar-plugin/#spot=papucos
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=papucos
+LOCATION:Papuços
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Papuços 6/10 · 1.7m 10s NW · 10kn N
+TRIGGER;VALUE=DATE-TIME:20270104T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:5b013400b6327a04@surf-windows
+DTSTAMP:20261230T090000Z
+DTSTART:20270105T130000Z
+DTEND:20270105T150000Z
+SUMMARY:🤏 Papuços 6/10 · 1.6m 11s NW · 13kn N
+DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: low. 4 wave models say
+  1.4 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 13:00       5   1.6m 10.7s  NW   1.2m          12kn (g20)   N cross\
+ nTue 14:00       6   1.6m 11.4s  NW   1.2m          13kn (g20)   N cross\n
+ \nNotes: Left over rock south of Praia do Sul.\nGenerated 2026-12-30 09:00
   UTC from Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-c
  alendar-plugin/#spot=papucos
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=papucos
@@ -49,7 +72,7 @@ LOCATION:Papuços
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Papuços 5/10 · 1.9m 10s NW · 13kn N
+DESCRIPTION:🤏 Papuços 6/10 · 1.6m 11s NW · 13kn N
 TRIGGER;VALUE=DATE-TIME:20270105T060000Z
 END:VALARM
 END:VEVENT

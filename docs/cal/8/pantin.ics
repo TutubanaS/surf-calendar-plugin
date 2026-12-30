@@ -7,4 +7,27 @@ X-WR-CALNAME:Surf: Pantín (8/10 and up)
 X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-df81bbb4eb269e07@surf-windows
+DTSTAMP:20261230T090000Z
+DTSTART:20270106T080000Z
+DTEND:20270106T110000Z
+SUMMARY:🔥 Pantín 9/10 · 2.6m 11s NW · 7kn WSW
+DESCRIPTION:Best 9/10 at 09:00. Forecast confidence: low. 3 wave models say
+  2.5 to 3.1 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 09:00       9   2.6m 11.2s  NW   1.8m           7kn (g11) WSW cross\
+ nWed 10:00       9   2.6m 11.1s  NW   1.7m           7kn (g11) WSW cross\n
+ Wed 11:00       8   2.5m 10.9s  NW   1.6m           8kn (g14) WSW cross\n\
+ nCheck the webcam before you go: https://www.concellodevaldovino.com/\nGen
+ erated 2026-12-30 09:00 UTC from Open-Meteo.\n\nFull forecast: https://tut
+ ubanas.github.io/surf-calendar-plugin/#spot=pantin
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=pantin
+LOCATION:Pantín
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Pantín 9/10 · 2.6m 11s NW · 7kn WSW
+TRIGGER;VALUE=DATE-TIME:20270106T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

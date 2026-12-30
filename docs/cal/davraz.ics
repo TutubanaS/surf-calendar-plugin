@@ -8,32 +8,34 @@ X-WR-TIMEZONE:Europe/Istanbul
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:b9422663739c562a@surf-windows
-DTSTAMP:20261230T060000Z
-DTSTART:20261230T090000Z
+UID:38d48a468ed61b58@surf-windows
+DTSTAMP:20261230T090000Z
+DTSTART:20261230T070000Z
 DTEND:20261230T120000Z
-SUMMARY:🤏 Davraz 5/10 · 33 cm of snow · sunny · -3°C
-DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: high.\n\nHour (local) 
-  score  new snow  sky           temp   wind\nWed 12:00       5      0 cm  
-  sunny           -3°C   17 km/h (g56)\nWed 13:00       5      0 cm   sunn
- y           -3°C   17 km/h (g55)\nWed 14:00       5      0 cm   sunny    
-        -2°C   17 km/h (g54)\n\nWeather at 2050 m. Snow depth and new snow
-  are the weather model's numbers\, not the resort's own snow report.\nNote
- s: Small\, with views of Lake Eğirdir.\nGenerated 2026-12-30 06:00 UTC fr
- om Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar
- -plugin/#spot=davraz
+SUMMARY:🤏 Davraz 5/10 · 33 cm of snow · sunny · -4°C
+DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: high.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nWed 10:00       5      0 cm  
+  sunny           -4°C   19 km/h (g61)\nWed 11:00       5      0 cm   sunn
+ y           -4°C   18 km/h (g58)\nWed 12:00       5      0 cm   sunny    
+        -3°C   17 km/h (g56)\nWed 13:00       5      0 cm   sunny         
+   -3°C   17 km/h (g55)\nWed 14:00       5      0 cm   sunny           -2
+ °C   17 km/h (g54)\n\nWeather at 2050 m. Snow depth and new snow are the 
+ weather model's numbers\, not the resort's own snow report.\nNotes: Small\
+ , with views of Lake Eğirdir.\nGenerated 2026-12-30 09:00 UTC from Open-M
+ eteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#
+ spot=davraz
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=davraz
 LOCATION:Davraz
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Davraz 5/10 · 33 cm of snow · sunny · -3°C
+DESCRIPTION:🤏 Davraz 5/10 · 33 cm of snow · sunny · -4°C
 TRIGGER;VALUE=DATE-TIME:20261230T030000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:5486fc0d2fea9a3d@surf-windows
-DTSTAMP:20261230T060000Z
+DTSTAMP:20261230T090000Z
 DTSTART:20261231T060000Z
 DTEND:20261231T130000Z
 SUMMARY:🤏 Davraz 5/10 · 33 cm of snow · sunny · -0°C
@@ -47,7 +49,7 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high.\n\nHour (local)
    9 km/h (g33)\nThu 15:00       5      0 cm   sunny            2°C    9 k
  m/h (g35)\n\nWeather at 2050 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Small\, with vie
- ws of Lake Eğirdir.\nGenerated 2026-12-30 06:00 UTC from Open-Meteo.\n\nF
+ ws of Lake Eğirdir.\nGenerated 2026-12-30 09:00 UTC from Open-Meteo.\n\nF
  ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=davra
  z
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=davraz
@@ -61,7 +63,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:51d9b1594015f54c@surf-windows
-DTSTAMP:20261230T060000Z
+DTSTAMP:20261230T090000Z
 DTSTART:20270101T060000Z
 DTEND:20270101T100000Z
 SUMMARY:🤏 Davraz 5/10 · 33 cm of snow · sunny · -0°C
@@ -72,7 +74,7 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium.\n\nHour (local
            1°C    7 km/h (g35)\nFri 12:00       5      0 cm   sunny       
       1°C    9 km/h (g38)\n\nWeather at 2050 m. Snow depth and new snow ar
  e the weather model's numbers\, not the resort's own snow report.\nNotes: 
- Small\, with views of Lake Eğirdir.\nGenerated 2026-12-30 06:00 UTC from 
+ Small\, with views of Lake Eğirdir.\nGenerated 2026-12-30 09:00 UTC from 
  Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-pl
  ugin/#spot=davraz
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=davraz
@@ -82,30 +84,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🤏 Davraz 5/10 · 33 cm of snow · sunny · -0°C
 TRIGGER;VALUE=DATE-TIME:20270101T030000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:efb2c40454aad5ee@surf-windows
-DTSTAMP:20261230T060000Z
-DTSTART:20270105T100000Z
-DTEND:20270105T130000Z
-SUMMARY:👍 Davraz 7.5/10 · 56 cm new snow · snowing · -3°C
-DESCRIPTION:Best 7.5/10 at 13:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nTue 13:00     7.5     56 cm 
-   snowing         -3°C   14 km/h (g59)\nTue 14:00     7.5     56 cm   sno
- wing         -3°C   13 km/h (g59)\nTue 15:00     7.5     56 cm   snowing 
-         -3°C   12 km/h (g59)\n\nWeather at 2050 m. Snow depth and new sno
- w are the weather model's numbers\, not the resort's own snow report.\nNot
- es: Small\, with views of Lake Eğirdir.\nGenerated 2026-12-30 06:00 UTC f
- rom Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calenda
- r-plugin/#spot=davraz
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=davraz
-LOCATION:Davraz
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Davraz 7.5/10 · 56 cm new snow · snowing · -3°C
-TRIGGER;VALUE=DATE-TIME:20270105T030000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

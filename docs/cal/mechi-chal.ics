@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:f61773b245b60b68@surf-windows
-DTSTAMP:20261230T060000Z
+DTSTAMP:20261230T090000Z
 DTSTART:20261230T070000Z
 DTEND:20261230T100000Z
 SUMMARY:🤏 Mechi Chal 5.5/10 · 38 cm of snow · sunny · -3°C
@@ -20,7 +20,7 @@ DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: high.\n\nHour (local
           -1°C    2 km/h (g13)\n\nWeather at 1630 m. Snow depth and new sn
  ow are the weather model's numbers\, not the resort's own snow report.\nNo
  tes: One long chairlift above Chepelare\, on the Pamporovo lift pass\; the
-  bottom half is low.\nGenerated 2026-12-30 06:00 UTC from Open-Meteo.\n\nF
+  bottom half is low.\nGenerated 2026-12-30 09:00 UTC from Open-Meteo.\n\nF
  ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mechi
  -chal
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mechi-chal
@@ -34,7 +34,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:8ad0c2abc6519f89@surf-windows
-DTSTAMP:20261230T060000Z
+DTSTAMP:20261230T090000Z
 DTSTART:20261231T070000Z
 DTEND:20261231T090000Z
 SUMMARY:🤏 Mechi Chal 5/10 · 36 cm of snow · sunny · -2°C
@@ -44,7 +44,7 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high.\n\nHour (local)
  y           -1°C    4 km/h (g14)\n\nWeather at 1630 m. Snow depth and new
   snow are the weather model's numbers\, not the resort's own snow report.\
  nNotes: One long chairlift above Chepelare\, on the Pamporovo lift pass\; 
- the bottom half is low.\nGenerated 2026-12-30 06:00 UTC from Open-Meteo.\n
+ the bottom half is low.\nGenerated 2026-12-30 09:00 UTC from Open-Meteo.\n
  \nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=me
  chi-chal
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mechi-chal
@@ -58,7 +58,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:86c52c3a51cc7465@surf-windows
-DTSTAMP:20261230T060000Z
+DTSTAMP:20261230T090000Z
 DTSTART:20261231T110000Z
 DTEND:20261231T140000Z
 SUMMARY:🤏 Mechi Chal 5/10 · 36 cm of snow · sunny · 6°C
@@ -69,7 +69,7 @@ DESCRIPTION:Best 5/10 at 13:00. Forecast confidence: high.\n\nHour (local)
          6°C    5 km/h (g18)\n\nWeather at 1630 m. Snow depth and new snow
   are the weather model's numbers\, not the resort's own snow report.\nNote
  s: One long chairlift above Chepelare\, on the Pamporovo lift pass\; the b
- ottom half is low.\nGenerated 2026-12-30 06:00 UTC from Open-Meteo.\n\nFul
+ ottom half is low.\nGenerated 2026-12-30 09:00 UTC from Open-Meteo.\n\nFul
  l forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mechi-c
  hal
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mechi-chal
@@ -82,54 +82,55 @@ TRIGGER;VALUE=DATE-TIME:20261231T040000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:8d1931db2762f722@surf-windows
-DTSTAMP:20261230T060000Z
-DTSTART:20270102T120000Z
+UID:df4c8eeec34e9a04@surf-windows
+DTSTAMP:20261230T090000Z
+DTSTART:20270102T110000Z
 DTEND:20270102T140000Z
-SUMMARY:🤏 Mechi Chal 5/10 · 30 cm of snow · sunny · 6°C
-DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nSat 14:00       5      0 cm   
- sunny            6°C   13 km/h (g34)\nSat 15:00       5      0 cm   sunny
-             5°C   12 km/h (g32)\n\nWeather at 1630 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: One long chairlift above Chepelare\, on the Pamporovo lift pass\; t
- he bottom half is low.\nGenerated 2026-12-30 06:00 UTC from Open-Meteo.\n\
- nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mec
- hi-chal
+SUMMARY:🤏 Mechi Chal 5/10 · 30 cm of snow · sunny · 5°C
+DESCRIPTION:Best 5/10 at 13:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nSat 13:00       5      0 cm   
+ sunny            5°C   13 km/h (g34)\nSat 14:00       5      0 cm   sunny
+             6°C   13 km/h (g34)\nSat 15:00       5      0 cm   sunny     
+        5°C   12 km/h (g32)\n\nWeather at 1630 m. Snow depth and new snow 
+ are the weather model's numbers\, not the resort's own snow report.\nNotes
+ : One long chairlift above Chepelare\, on the Pamporovo lift pass\; the bo
+ ttom half is low.\nGenerated 2026-12-30 09:00 UTC from Open-Meteo.\n\nFull
+  forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=mechi-ch
+ al
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mechi-chal
 LOCATION:Mechi Chal
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Mechi Chal 5/10 · 30 cm of snow · sunny · 6°C
+DESCRIPTION:🤏 Mechi Chal 5/10 · 30 cm of snow · sunny · 5°C
 TRIGGER;VALUE=DATE-TIME:20270102T040000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e9e71bd6605dd295@surf-windows
-DTSTAMP:20261230T060000Z
+DTSTAMP:20261230T090000Z
 DTSTART:20270105T070000Z
 DTEND:20270105T140000Z
-SUMMARY:🤏 Mechi Chal 6/10 · 14 cm new snow · snowing · -4°C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 09:00       6     14 cm   
- snowing         -4°C    7 km/h (g19)\nTue 10:00       6     15 cm   snowi
- ng         -4°C    6 km/h (g19)\nTue 11:00       6     16 cm   snowing   
-       -4°C    6 km/h (g19)\nTue 12:00       5     16 cm   foggy          
-  -4°C    7 km/h (g23)\nTue 13:00       5     16 cm   foggy           -4°
- C    7 km/h (g23)\nTue 14:00       5     16 cm   foggy           -4°C    
- 8 km/h (g23)\nTue 15:00       5     16 cm   foggy           -4°C    8 km/
- h (g28)\n\nWeather at 1630 m. Snow depth and new snow are the weather mode
+SUMMARY:🤏 Mechi Chal 5/10 · 10 cm new snow · snowing · -5°C
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nTue 09:00       5     10 cm   
+ snowing         -5°C    5 km/h (g20)\nTue 10:00       5     10 cm   snowi
+ ng         -5°C    5 km/h (g20)\nTue 11:00       5     10 cm   snowing   
+       -5°C    6 km/h (g20)\nTue 12:00       5     10 cm   cloudy         
+  -4°C    6 km/h (g18)\nTue 13:00       5     10 cm   cloudy          -4°
+ C    6 km/h (g18)\nTue 14:00       5     10 cm   cloudy          -4°C    
+ 6 km/h (g18)\nTue 15:00       5     10 cm   cloudy          -4°C    6 km/
+ h (g13)\n\nWeather at 1630 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: One long chairlift
   above Chepelare\, on the Pamporovo lift pass\; the bottom half is low.\nG
- enerated 2026-12-30 06:00 UTC from Open-Meteo.\n\nFull forecast: https://t
+ enerated 2026-12-30 09:00 UTC from Open-Meteo.\n\nFull forecast: https://t
  utubanas.github.io/surf-calendar-plugin/#spot=mechi-chal
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=mechi-chal
 LOCATION:Mechi Chal
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Mechi Chal 6/10 · 14 cm new snow · snowing · -4°C
+DESCRIPTION:🤏 Mechi Chal 5/10 · 10 cm new snow · snowing · -5°C
 TRIGGER;VALUE=DATE-TIME:20270105T040000Z
 END:VALARM
 END:VEVENT
