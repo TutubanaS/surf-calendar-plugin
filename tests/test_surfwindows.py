@@ -1195,8 +1195,9 @@ def test_the_wind_is_the_one_over_the_water(tmp_path, sea, monkeypatch):
             raise TimeoutError("no answer")
         return fine(url, params)
     monkeypatch.setattr(sw, "get_json", no_wind)
-    sw.run(cfg, today, out_dir=tmp_path)
-    assert {v for s in read_data(tmp_path)["spots"] for v in s["ws"]} == {7.0}
+    (tmp_path / "land").mkdir()                     # a folder of its own: hours that are over would keep their wind
+    sw.run(cfg, today, out_dir=tmp_path / "land")
+    assert {v for s in read_data(tmp_path / "land")["spots"] for v in s["ws"]} == {7.0}
 
 
 def test_the_calendar_looks_less_far_ahead_on_a_short_sea(tmp_path):
@@ -1727,3 +1728,34 @@ def test_today_days_are_the_places_own_days():
     assert "win" in sw.today_days(RESORTS["st-anton"], hours, [late], now)[1] and "win" not in west[1]
     # past the end of the forecast a day is there with nothing in it
     assert len(east) == 8 and east[4] == {"d": "2026-12-14", "best": None, "at": None}
+
+
+def test_hours_that_are_over_keep_the_score_they_were_given(tmp_path):
+    """30 December 2026: Scheveningen was called a 4 the day before, and a run after noon made its noon a 5."""
+    start = datetime(2026, 12, 29, tzinfo=UTC)
+    cfg = dict(CFG, spots=[SCHEV], resorts=[RESORTS["st-anton"]], forecast_days=3, past_days=1)
+    read = lambda name, prefix: sw._read_previous(tmp_path / "docs" / name, prefix)      # noqa: E731
+
+    def sea(wind):
+        return lambda spot, days: [sw.Hour(start + timedelta(hours=i), 1.4, 8.0, 310, wind, 300 if wind > 20 else 120, wind + 3, 8 <= i % 24 <= 15)
+                                   for i in range(72)]
+
+    def snow(fresh):
+        return lambda resort, days: [sw.SkiHour(start + timedelta(hours=i), -4.0, -8.0, 0.0, 0.0, fresh, 90.0, 10.0, 20.0, 200,
+                                                8 <= i % 24 <= 15, weather=0, cloud=0, vis_m=20000.0) for i in range(72)]
+
+    before, now = start + timedelta(hours=30), start + timedelta(hours=36)
+    sw.run(cfg, before, fetch=sea(25), out_dir=tmp_path)
+    sw.run_ski(cfg, before, fetch=snow(0), out_dir=tmp_path)
+    old, old_ski = read("data.js", "window.SURF=")["scheveningen"], read("ski.js", "window.SKI=")["st-anton"]
+    for _ in range(2):          # and the run after that keeps them too
+        sw.run(cfg, now, fetch=sea(6), out_dir=tmp_path)
+        sw.run_ski(cfg, now, fetch=snow(25), out_dir=tmp_path)
+        new, new_ski = read("data.js", "window.SURF=")["scheveningen"], read("ski.js", "window.SKI=")["st-anton"]
+        for column in ("score", "ws", "wg", "kind", "sf"):
+            assert new[column][:36] == old[column][:36], column
+        for column in ("score", "fr", "kind", "vis"):
+            assert new_ski[column][:36] == old_ski[column][:36], column
+        assert new["score"][36] > old["score"][36] and new["ws"][36] == 6       # the hour that has just begun is still forecast
+        assert new_ski["score"][36] > old_ski["score"][36]
+        assert all(w["s"] >= now.timestamp() for w in new["windows"])          # no window is found afterwards

@@ -484,6 +484,7 @@ class Hour:
     tide_rising: bool | None = None
     tide_range: float | None = None    # metres between that low and that high water
     dark: datetime | None = None       # the sunset, in the hour it falls in: a window ends there
+    kept: float | None = None          # the score an hour that is over was given beforehand (keep_past)
 
 
 def cells_around(lat: float, lon: float, step: float) -> list[tuple[float, float, float]]:
@@ -1053,7 +1054,7 @@ class Window:
 
 def find_windows(hours: list[Hour], spot: dict, cfg: dict, now: datetime) -> list[Window]:
     for hr in hours:
-        hr.score = score_hour(hr, spot)
+        hr.score = score_hour(hr, spot) if hr.kept is None else hr.kept
 
     runs, cur = [], []
     for hr in hours:
@@ -1414,6 +1415,7 @@ class SkiHour:
     freezing_m: float | None = None
     score: float = 0.0
     kind: str = ""
+    kept: float | None = None    # as in Hour
 
 
 def fetch_resort(resort: dict, days: int) -> list[SkiHour]:
@@ -1539,7 +1541,7 @@ def ski_conditions(h: SkiHour) -> str:
 
 def find_ski_windows(hours: list[SkiHour], resort: dict, cfg: dict, now: datetime) -> list[Window]:
     for h in hours:
-        h.score = score_ski(h, resort)
+        h.score = score_ski(h, resort) if h.kept is None else h.kept
     runs, cur = [], []
     for h in hours:
         ok = h.lifts and h.score >= cfg["min_score"]
@@ -1652,6 +1654,43 @@ def _read_previous(path: Path, prefix: str) -> dict[str, dict]:
         return {}
 
 
+# What an hour that is over keeps, as (field of the hour, list in the data file)
+KEPT_SURF = [("kept", "score"), ("surf_h", "sf"), ("wave_h", "wh"), ("wave_t", "wt"), ("wave_dir", "wd"), ("wind_kn", "ws"),
+             ("gust_kn", "wg"), ("wind_dir", "wdir"), ("wave_lo", "lo"), ("wave_hi", "hi"), ("weather", "wc"), ("temp_c", "tc"),
+             ("tide", "tide"), ("sst", "sst")]
+KEPT_SKI = [("kept", "score"), ("snow_cm", "sf"), ("rain_mm", "rn"), ("fresh_cm", "fr"), ("depth_cm", "sd"), ("temp_c", "tc"),
+            ("feels_c", "ta"), ("wind_kmh", "ws"), ("gust_kmh", "wg"), ("wind_dir", "wdir"), ("weather", "wc"), ("cloud", "cc"),
+            ("freezing_m", "fl")]
+
+
+def keep_past(hours: list, entry: dict | None, now: datetime, fields: list[tuple[str, str]]) -> None:
+    """Give the hours that are over the score and the numbers they had in the last data file (`entry`, the place there).
+
+    The weather models go on correcting hours that have passed, and a day that was called a 4 beforehand then read
+    as a 5 (Scheveningen, 30 December 2026). An hour is forecast until it begins and stands as it was from then on.
+    An hour the file has not, or only as part of a 3-hour block, is taken as the models have it now."""
+    if not entry:
+        return
+    at = entry.get("t") or list(range(len(entry["score"])))
+    where = {entry["t0"] + 3600 * o: i for i, o in enumerate(at) if i + 1 < len(at) and at[i + 1] == o + 1}
+    for h in hours:
+        i = where.get(int(h.time.timestamp())) if h.time < now else None
+        if i is None:
+            continue
+        for name, column in fields:
+            if column in entry:
+                value = entry[column][i]
+                setattr(h, name, None if column == "wc" and value == -1 else value)
+        if isinstance(h, SkiHour):
+            h.kind = next((k for k, c in KIND_CHARS.items() if c == entry["kind"][i]), h.kind)
+            if entry.get("vis"):
+                h.vis_m = None if entry["vis"][i] is None else entry["vis"][i] * 1000
+        else:
+            h.wind_kind = {"o": "offshore", "n": "onshore", "c": "cross", "g": "glassy"}[entry["kind"][i]]
+            h.tide_level = entry["tl"][i] if "tl" in entry else None
+            h.tide_rising = None if h.tide_level is None else entry["tf"][i] == "r"
+
+
 TODAY_DAYS = 8      # the local days in docs/today.json, today first
 
 
@@ -1748,6 +1787,7 @@ def run_ski(cfg: dict, now: datetime, fetch=fetch_resort, out_dir: Path = ROOT) 
             if err is not None:
                 print(f"[warn] {r['id']}: fetch failed: {err}", file=sys.stderr)
             continue
+        keep_past(hours, previous.get(r["id"]), now, KEPT_SKI)
         by_resort[r["id"]] = find_ski_windows(hours, r, cfg, now)
         resort_hours[r["id"]] = (r, hours)
     print(f"fetched {len(resort_hours)} of {len(resorts)} ski resorts in {time.monotonic() - started:.0f} s"
@@ -1879,6 +1919,7 @@ def run(cfg: dict, now: datetime, fetch=fetch_spot, out_dir: Path = ROOT, marine
             if err is not None:
                 print(f"[warn] {spot['id']}: fetch failed: {err}", file=sys.stderr)
             continue
+        keep_past(hours, previous.get(spot["id"]), now, KEPT_SURF)
         by_spot[spot["id"]] = find_windows(hours, spot, cfg, now)
         spot_hours[spot["id"]] = (spot, hours)
     if quota:

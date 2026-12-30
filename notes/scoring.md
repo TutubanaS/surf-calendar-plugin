@@ -48,7 +48,7 @@ Each resort in `resorts.json` has a point in the ski area, its bottom and top li
 
 ## Looking back
 
-The page also shows the last 3 days (`past_days`), scored with the current rules. Use it to check the score against a day you were in the water, and tune the thresholds from that.
+The page also shows the last 3 days (`past_days`). An hour that is over keeps the score and the numbers it was last given before it began, so you can check what was forecast against a day you were in the water.
 
 ## Wave source
 
