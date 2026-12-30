@@ -8,47 +8,48 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:b6d77eeb66ad5570@surf-windows
-DTSTAMP:20261230T150000Z
-DTSTART:20270101T120000Z
+UID:a69a4ccb0c9d0d32@surf-windows
+DTSTAMP:20261230T170000Z
+DTSTART:20270101T110000Z
 DTEND:20270101T153600Z
-SUMMARY:👍 Camperduin 7.5/10 · 1.3m 6s W · 12kn ESE
+SUMMARY:👍 Camperduin 7.5/10 · 1.3m 6s W · 12kn E
 DESCRIPTION:Best 7.5/10 at 15:00. Forecast confidence: medium. 5 wave model
  s say 1.1 to 1.5 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nFri 13:00       5   1.5m  6.5s   W   1.3m          13kn (g21) SSE c
- ross\nFri 14:00     6.8   1.4m  6.3s   W   1.2m          12kn (g20)  SE of
- fshore\nFri 15:00     7.5   1.3m  6.2s   W   1.1m          12kn (g18) ESE 
- offshore\nFri 16:00     7.5   1.3m  6.3s   W   1.0m          12kn (g17)   
- E offshore\n\nGenerated 2026-12-30 15:00 UTC from Open-Meteo.\n\nFull fore
- cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
+  wind\nFri 12:00       5   1.6m  6.5s   W   1.4m          14kn (g22)   S c
+ ross\nFri 13:00       5   1.5m  6.5s   W   1.3m          13kn (g20) SSE cr
+ oss\nFri 14:00     6.8   1.4m  6.3s   W   1.2m          12kn (g19) ESE off
+ shore\nFri 15:00     7.5   1.3m  6.2s   W   1.1m          12kn (g18)   E o
+ ffshore\nFri 16:00     7.5   1.3m  6.3s   W   1.0m          12kn (g17)   E
+  offshore\n\nGenerated 2026-12-30 17:00 UTC from Open-Meteo.\n\nFull forec
+ ast: https://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
 LOCATION:Camperduin
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Camperduin 7.5/10 · 1.3m 6s W · 12kn ESE
+DESCRIPTION:👍 Camperduin 7.5/10 · 1.3m 6s W · 12kn E
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:7fbccb5992144490@surf-windows
-DTSTAMP:20261230T150000Z
+DTSTAMP:20261230T170000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T110000Z
-SUMMARY:🤏 Camperduin 5/10 · 2.1m 8s NNW · 18kn WNW
+SUMMARY:🤏 Camperduin 5/10 · 2.1m 8s NNW · 17kn WNW
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 4 wave models say
   1.8 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 09:00       5   2.1m  7.7s NNW   1.7m          18kn (g24) WNW onshor
- e\nSun 10:00       5   2.1m  7.7s NNW   2.1m          17kn (g24) WNW onsho
- re\nSun 11:00       5   2.1m  7.7s NNW   1.7m          15kn (g21) WNW onsh
- ore\n\nGenerated 2026-12-30 15:00 UTC from Open-Meteo.\n\nFull forecast: h
+ \nSun 09:00       5   2.1m  7.7s NNW   1.7m          17kn (g23) WNW onshor
+ e\nSun 10:00       5   2.1m  7.7s NNW   2.1m          16kn (g24) WNW onsho
+ re\nSun 11:00       5   2.1m  7.7s NNW   1.7m          13kn (g21) WNW onsh
+ ore\n\nGenerated 2026-12-30 17:00 UTC from Open-Meteo.\n\nFull forecast: h
  ttps://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=camperduin
 LOCATION:Camperduin
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Camperduin 5/10 · 2.1m 8s NNW · 18kn WNW
+DESCRIPTION:🤏 Camperduin 5/10 · 2.1m 8s NNW · 17kn WNW
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT

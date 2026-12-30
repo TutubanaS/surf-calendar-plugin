@@ -7,48 +7,4 @@ X-WR-CALNAME:Surf: Cadzand-Bad
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:e573eafa2c5b28fb@surf-windows
-DTSTAMP:20261230T150000Z
-DTSTART:20270103T080000Z
-DTEND:20270103T100000Z
-SUMMARY:🤏 Cadzand-Bad 5/10 · 1.4m 7s NNW · 10kn NW
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 4 wave models say
-  1.1 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 09:00       5   1.4m  6.8s NNW   1.1m          10kn (g18)  NW onshor
- e\nSun 10:00       5   1.4m  6.7s NNW   1.2m          10kn (g15) WNW onsho
- re\n\nCheck the webcam before you go: https://www.strandweer.nu/livestream
- s/cadzand-bad/\nGenerated 2026-12-30 15:00 UTC from Open-Meteo.\n\nFull fo
- recast: https://tutubanas.github.io/surf-calendar-plugin/#spot=cadzand
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cadzand
-LOCATION:Cadzand-Bad
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Cadzand-Bad 5/10 · 1.4m 7s NNW · 10kn NW
-TRIGGER;VALUE=DATE-TIME:20270103T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:64faa15e01449f7f@surf-windows
-DTSTAMP:20261230T150000Z
-DTSTART:20270103T140000Z
-DTEND:20270103T155000Z
-SUMMARY:🤏 Cadzand-Bad 5/10 · 1.3m 7s NNW · 10kn W
-DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: low. 4 wave models say
-  0.9 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 15:00       5   1.3m  7.1s NNW   1.1m          10kn (g17)   W onshor
- e\nSun 16:00       5   1.2m  7.4s NNW   1.0m          10kn (g17)   W cross
- \n\nCheck the webcam before you go: https://www.strandweer.nu/livestreams/
- cadzand-bad/\nGenerated 2026-12-30 15:00 UTC from Open-Meteo.\n\nFull fore
- cast: https://tutubanas.github.io/surf-calendar-plugin/#spot=cadzand
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=cadzand
-LOCATION:Cadzand-Bad
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Cadzand-Bad 5/10 · 1.3m 7s NNW · 10kn W
-TRIGGER;VALUE=DATE-TIME:20270103T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

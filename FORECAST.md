@@ -1,15 +1,15 @@
 # Fish Forecast
 
-_Updated 2026-12-30 15:00 UTC. Calendar spots only; the forecast page has all 160._
+_Updated 2026-12-30 17:00 UTC. Calendar spots only; the forecast page has all 160._
 
 ## Upcoming windows
 
 | When (local) | Spot | Best | Conditions |
 |---|---|---|---|
-| Fri 01 Jan 12:00–16:41 | Scheveningen | 7/10 | 1.4m 6s WNW · 14kn SSE |
+| Fri 01 Jan 12:00–16:00 | Scheveningen | 7/10 | 1.4m 6s WNW · 14kn SSE |
 | Fri 01 Jan 13:00–16:37 | Wijk aan Zee | 7/10 | 1.4m 6s W · 13kn SE |
-| Sun 03 Jan 09:00–15:00 | Scheveningen | 6/10 | 1.8m 7s NNW · 11kn WNW |
-| Sun 03 Jan 10:00–12:00 | Wijk aan Zee | 5/10 | 1.8m 8s NNW · 16kn WNW |
+| Sun 03 Jan 09:00–15:00 | Scheveningen | 6/10 | 1.9m 7s NNW · 10kn WNW |
+| Sun 03 Jan 10:00–12:00 | Wijk aan Zee | 5/10 | 1.8m 8s NNW · 14kn WNW |
 
 ## Daily best score (daylight hours)
 
@@ -21,10 +21,10 @@ _Updated 2026-12-30 15:00 UTC. Calendar spots only; the forecast page has all 16
 | Mon 28 Dec | 4.5 | 15:00 | 2.2m 7s WNW | 17kn WNW (onshore) |
 | Tue 29 Dec | 4 | 09:00 | 1.8m 6s WNW | 17kn WSW (onshore) |
 | Wed 30 Dec | 4.1 | 14:00 | 1.3m 6s W | 10kn SW (onshore) |
-| Thu 31 Dec | 2.4 | 12:00 | 1.8m 6s W | 21kn WSW (onshore) |
+| Thu 31 Dec | 2.4 | 12:00 | 1.8m 6s W | 20kn WSW (onshore) |
 | Fri 01 Jan | 7 | 12:00 | 1.4m 6s WNW | 14kn SSE (offshore) |
 | Sat 02 Jan | 3.5 | 09:00 | 1.6m 6s NW | 17kn WNW (onshore) |
-| Sun 03 Jan | 6 | 12:00 | 1.8m 7s NNW | 11kn WNW (onshore) |
+| Sun 03 Jan | 6 | 09:00 | 1.9m 7s NNW | 10kn WNW (onshore) |
 | Mon 04 Jan | 4.4 | 10:00 | 1.1m 6s WNW | 8kn W (onshore) |
 | Tue 05 Jan | 5 | 12:00 | 2.0m 7s NNE | 21kn S (cross) |
 | Wed 06 Jan | 5 | 12:00 | 2.2m 7s W | 18kn SW (cross) |
@@ -46,7 +46,7 @@ _Updated 2026-12-30 15:00 UTC. Calendar spots only; the forecast page has all 16
 | Thu 31 Dec | 2.5 | 12:00 | 1.9m 6s W | 23kn WSW (onshore) |
 | Fri 01 Jan | 7 | 13:00 | 1.4m 6s W | 13kn SE (offshore) |
 | Sat 02 Jan | 2.5 | 10:00 | 1.4m 6s NW | 16kn WNW (onshore) |
-| Sun 03 Jan | 5 | 10:00 | 1.8m 8s NNW | 16kn WNW (onshore) |
+| Sun 03 Jan | 5 | 10:00 | 1.8m 8s NNW | 14kn WNW (onshore) |
 | Mon 04 Jan | 6 | 12:00 | 1.3m 7s WNW | 6kn WSW (onshore) |
 | Tue 05 Jan | 5 | 09:00 | 1.1m 10s NNW | 18kn S (cross) |
 | Wed 06 Jan | 3 | 13:00 | 2.0m 6s W | 22kn SW (onshore) |

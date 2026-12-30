@@ -8,32 +8,50 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-3fe57cbd0a86933e@surf-windows
-DTSTAMP:20261230T150000Z
-DTSTART:20270101T080000Z
-DTEND:20270101T130000Z
-SUMMARY:👍 Sagres (Tonel) 7.2/10 · 3.0m 15s NW · 8kn N
-DESCRIPTION:Best 7.2/10 at 11:00. Forecast confidence: medium. 5 wave model
- s say 3.0 to 3.4 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nFri 08:00     6.7   3.2m 14.8s  NW   1.8m           8kn (g13)   N c
- ross\nFri 09:00     6.5   3.1m 14.8s  NW   1.7m           7kn (g11)   N cr
- oss\nFri 10:00     6.5   3.1m 14.8s  NW   1.7m           7kn (g10)   N cro
- ss\nFri 11:00     7.2   3.0m 14.8s  NW   1.7m           8kn (g12)   N cros
- s\nFri 12:00       7   3.0m 14.8s  NW   1.6m          10kn (g14) NNW cross
- \n\nGenerated 2026-12-30 15:00 UTC from Open-Meteo.\n\nFull forecast: http
- s://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
+UID:from6-0a4cdd6d56abec17@surf-windows
+DTSTAMP:20261230T170000Z
+DTSTART:20270101T090000Z
+DTEND:20270101T110000Z
+SUMMARY:👍 Sagres (Tonel) 6.5/10 · 3.1m 15s NW · 7kn NNE
+DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: medium. 5 wave model
+ s say 3.1 to 3.5 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nFri 09:00     6.5   3.1m 14.8s  NW   1.7m           7kn (g12) NNE c
+ ross\nFri 10:00     6.5   3.1m 14.8s  NW   1.7m           7kn (g11)   N cr
+ oss\n\nGenerated 2026-12-30 17:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ttps://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
 LOCATION:Sagres (Tonel)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Sagres (Tonel) 7.2/10 · 3.0m 15s NW · 8kn N
+DESCRIPTION:👍 Sagres (Tonel) 6.5/10 · 3.1m 15s NW · 7kn NNE
+TRIGGER;VALUE=DATE-TIME:20270101T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-556c481ca355fb64@surf-windows
+DTSTAMP:20261230T170000Z
+DTSTART:20270101T120000Z
+DTEND:20270101T140000Z
+SUMMARY:👍 Sagres (Tonel) 7/10 · 3.0m 15s NW · 9kn N
+DESCRIPTION:Best 7/10 at 12:00. Forecast confidence: medium. 5 wave models 
+ say 3.0 to 3.4 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nFri 12:00       7   3.0m 14.8s  NW   1.6m           9kn (g14)   N cro
+ ss\nFri 13:00     6.5   3.0m 14.8s  NW   1.6m           9kn (g14) NNW cros
+ s\n\nGenerated 2026-12-30 17:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
+LOCATION:Sagres (Tonel)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Sagres (Tonel) 7/10 · 3.0m 15s NW · 9kn N
 TRIGGER;VALUE=DATE-TIME:20270101T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-fb51c4e1a060c9c6@surf-windows
-DTSTAMP:20261230T150000Z
+DTSTAMP:20261230T170000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T120000Z
 SUMMARY:👍 Sagres (Tonel) 7/10 · 1.9m 14s NW · 7kn N
@@ -43,7 +61,7 @@ DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: low. 3 wave models say
  nWed 09:00       7   1.9m 13.9s  NW   0.9m           6kn (g10) NNE cross\n
  Wed 10:00       7   1.9m 13.7s  NW   0.9m           6kn (g8) NNE cross\nWe
  d 11:00       7   1.9m 13.4s  NW   0.9m           5kn (g8) NNE cross\n\nGe
- nerated 2026-12-30 15:00 UTC from Open-Meteo.\n\nFull forecast: https://tu
+ nerated 2026-12-30 17:00 UTC from Open-Meteo.\n\nFull forecast: https://tu
  tubanas.github.io/surf-calendar-plugin/#spot=tonel
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=tonel
 LOCATION:Sagres (Tonel)

@@ -9,20 +9,20 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:9b2ae0447f2a7437@surf-windows
-DTSTAMP:20261230T150000Z
+DTSTAMP:20261230T170000Z
 DTSTART:20270101T120000Z
 DTEND:20270101T153400Z
 SUMMARY:👍 Texel (Paal 9) 7/10 · 1.3m 6s W · 11kn E
 DESCRIPTION:Best 7/10 at 16:00. Forecast confidence: medium. 5 wave models 
  say 1.1 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nFri 13:00       5   1.6m  6.5s   W   1.4m          14kn (g21) SSE cro
- ss\nFri 14:00       5   1.5m  6.4s   W   1.3m          12kn (g18) SSE cros
- s\nFri 15:00     6.8   1.4m  6.3s   W   1.2m          10kn (g16) ESE offsh
- ore\nFri 16:00       7   1.3m  6.3s   W   1.1m          11kn (g16)   E off
- shore\n\nCheck the webcam before you go: https://texelinformatie.nl/webcam
- s-texel/webcam-surfstrand-paal-9/\nGenerated 2026-12-30 15:00 UTC from Ope
- n-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugi
- n/#spot=texel-paal-9
+ ind\nFri 13:00       5   1.6m  6.5s   W   1.4m          12kn (g18) SSE cro
+ ss\nFri 14:00     6.5   1.5m  6.4s   W   1.3m          11kn (g18)  SE offs
+ hore\nFri 15:00     6.8   1.4m  6.3s   W   1.2m          10kn (g16) ESE of
+ fshore\nFri 16:00       7   1.3m  6.3s   W   1.1m          11kn (g16)   E 
+ offshore\n\nCheck the webcam before you go: https://texelinformatie.nl/web
+ cams-texel/webcam-surfstrand-paal-9/\nGenerated 2026-12-30 17:00 UTC from 
+ Open-Meteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-pl
+ ugin/#spot=texel-paal-9
 URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=texel-paal-9
 LOCATION:Texel (Paal 9)
 TRANSP:TRANSPARENT
@@ -30,6 +30,29 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:👍 Texel (Paal 9) 7/10 · 1.3m 6s W · 11kn E
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:4584fc3fa79472a5@surf-windows
+DTSTAMP:20261230T170000Z
+DTSTART:20270103T090000Z
+DTEND:20270103T110000Z
+SUMMARY:🤏 Texel (Paal 9) 5/10 · 2.1m 8s NNW · 18kn WNW
+DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low. 4 wave models say
+  1.6 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSun 10:00       5   2.1m  7.9s NNW   2.0m          18kn (g20) WNW onshor
+ e\nSun 11:00       5   2.0m  7.8s NNW   1.8m          17kn (g20) WNW onsho
+ re\n\nCheck the webcam before you go: https://texelinformatie.nl/webcams-t
+ exel/webcam-surfstrand-paal-9/\nGenerated 2026-12-30 17:00 UTC from Open-M
+ eteo.\n\nFull forecast: https://tutubanas.github.io/surf-calendar-plugin/#
+ spot=texel-paal-9
+URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=texel-paal-9
+LOCATION:Texel (Paal 9)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Texel (Paal 9) 5/10 · 2.1m 8s NNW · 18kn WNW
+TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
