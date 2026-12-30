@@ -8,34 +8,60 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from7-1b38a6008f76f075@surf-windows
-DTSTAMP:20261230T170000Z
-DTSTART:20270101T080000Z
-DTEND:20270101T120000Z
-SUMMARY:👍 Zambujeira do Mar 7/10 · 3.3m 15s NW · 6kn ENE
-DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: medium. 5 wave models 
- say 2.9 to 3.5 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nFri 08:00       7   3.3m 14.8s  NW   2.7m           6kn (g10) ENE off
- shore\nFri 09:00       7   3.2m 14.8s  NW   2.7m           6kn (g10) ENE o
- ffshore\nFri 10:00       7   3.2m 14.8s  NW   2.7m           5kn (g9) ENE 
- offshore\nFri 11:00       7   3.1m 14.8s  NW   2.6m           4kn (g8) ENE
-  glassy\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecam
- s/zambujeira-do-mar/\nGenerated 2026-12-30 17:00 UTC from Open-Meteo.\n\nF
- ull forecast: https://tutubanas.github.io/surf-calendar-plugin/#spot=zambu
- jeira-do-mar
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zambujeira-do-ma
- r
+UID:from7-3c842b65ea25bf5c@surf-windows
+DTSTAMP:20261230T150000Z
+DTSTART:20261230T080000Z
+DTEND:20261230T160000Z
+SUMMARY:🔥 Zambujeira do Mar 9.5/10 · 1.7m 13s NW · 3kn E
+DESCRIPTION:Best 9.5/10 at 11:00. Forecast confidence: high. 5 wave models 
+ say 1.5 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nWed 08:00       9   1.7m 12.7s  NW   1.4m           4kn (g5)  SE glas
+ sy\nWed 09:00       9   1.7m 12.8s  NW   1.4m           3kn (g4)  SE glass
+ y\nWed 10:00       9   1.7m 12.9s  NW   1.4m           3kn (g5)  SE glassy
+ \nWed 11:00     9.5   1.7m 13.2s  NW   1.4m           3kn (g5)   E glassy\
+ nWed 12:00       8   1.7m 13.3s  NW   1.4m           2kn (g3)   W glassy\n
+ Wed 13:00       8   1.7m 13.4s  NW   1.4m           4kn (g6) WNW glassy\nW
+ ed 14:00       8   1.7m 13.5s  NW   1.4m           5kn (g6) WNW onshore\nW
+ ed 15:00       8   1.7m 13.6s  NW   1.4m           6kn (g8)  NW onshore\n\
+ nCheck the webcam before you go: https://beachcam.meo.pt/livecams/zambujei
+ ra-do-mar/\nGenerated 2026-12-30 15:00 UTC from Open-Meteo.\n\nFull foreca
+ st: https://data.fishforecast.app/#spot=zambujeira-do-mar
+URL:https://data.fishforecast.app/#spot=zambujeira-do-mar
 LOCATION:Zambujeira do Mar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Zambujeira do Mar 7/10 · 3.3m 15s NW · 6kn ENE
+DESCRIPTION:🔥 Zambujeira do Mar 9.5/10 · 1.7m 13s NW · 3kn E
+TRIGGER;VALUE=DATE-TIME:20261230T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-1b38a6008f76f075@surf-windows
+DTSTAMP:20261230T150000Z
+DTSTART:20270101T080000Z
+DTEND:20270101T120000Z
+SUMMARY:👍 Zambujeira do Mar 7/10 · 3.3m 15s NW · 7kn ENE
+DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: medium. 5 wave models 
+ say 2.9 to 3.5 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nFri 08:00       7   3.3m 14.8s  NW   2.7m           7kn (g11) ENE off
+ shore\nFri 09:00       7   3.2m 14.8s  NW   2.7m           6kn (g10) ENE o
+ ffshore\nFri 10:00       7   3.2m 14.8s  NW   2.7m           5kn (g8) ENE 
+ glassy\nFri 11:00       7   3.1m 14.8s  NW   2.6m           3kn (g7) ENE g
+ lassy\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/
+ zambujeira-do-mar/\nGenerated 2026-12-30 15:00 UTC from Open-Meteo.\n\nFul
+ l forecast: https://data.fishforecast.app/#spot=zambujeira-do-mar
+URL:https://data.fishforecast.app/#spot=zambujeira-do-mar
+LOCATION:Zambujeira do Mar
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Zambujeira do Mar 7/10 · 3.3m 15s NW · 7kn ENE
 TRIGGER;VALUE=DATE-TIME:20270101T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-64792044fc9c9504@surf-windows
-DTSTAMP:20261230T170000Z
+DTSTAMP:20261230T150000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T120000Z
 SUMMARY:👍 Zambujeira do Mar 7/10 · 1.9m 14s WNW · 9kn NE
@@ -46,11 +72,9 @@ DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: low. 3 wave models say
  Wed 10:00       7   1.9m 13.3s  NW   1.5m          10kn (g14)  NE cross\nW
  ed 11:00       7   1.9m 13.2s  NW   1.5m          10kn (g14)  NE cross\n\n
  Check the webcam before you go: https://beachcam.meo.pt/livecams/zambujeir
- a-do-mar/\nGenerated 2026-12-30 17:00 UTC from Open-Meteo.\n\nFull forecas
- t: https://tutubanas.github.io/surf-calendar-plugin/#spot=zambujeira-do-ma
- r
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=zambujeira-do-ma
- r
+ a-do-mar/\nGenerated 2026-12-30 15:00 UTC from Open-Meteo.\n\nFull forecas
+ t: https://data.fishforecast.app/#spot=zambujeira-do-mar
+URL:https://data.fishforecast.app/#spot=zambujeira-do-mar
 LOCATION:Zambujeira do Mar
 TRANSP:TRANSPARENT
 BEGIN:VALARM

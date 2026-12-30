@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-885dd8aa1fc14f5d@surf-windows
-DTSTAMP:20261230T170000Z
+DTSTAMP:20261230T150000Z
 DTSTART:20261231T090000Z
 DTEND:20261231T120000Z
 SUMMARY:👍 Patos (Nigrán) 6.5/10 · 4.4m 14s NW · 12kn NNW
@@ -20,9 +20,9 @@ DESCRIPTION:Best 6.5/10 at 10:00. Forecast confidence: high. 5 wave models
  shore\nThu 12:00     6.5   4.5m 14.4s  NW   1.8m          11kn (g17) NNW o
  nshore\n\nCheck the webcam before you go: https://waira.com/webcam/\nNotes
  : Lies behind the Cíes islands\, so it needs a solid west to north-west s
- well.\nGenerated 2026-12-30 17:00 UTC from Open-Meteo.\n\nFull forecast: h
- ttps://tutubanas.github.io/surf-calendar-plugin/#spot=patos
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=patos
+ well.\nGenerated 2026-12-30 15:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ttps://data.fishforecast.app/#spot=patos
+URL:https://data.fishforecast.app/#spot=patos
 LOCATION:Patos (Nigrán)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -32,61 +32,82 @@ TRIGGER;VALUE=DATE-TIME:20261231T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-b08843faaae80f31@surf-windows
-DTSTAMP:20261230T170000Z
-DTSTART:20270102T110000Z
-DTEND:20270102T171400Z
-SUMMARY:👍 Patos (Nigrán) 7.5/10 · 3.8m 12s WNW · 6kn NW
-DESCRIPTION:Best 7.5/10 at 16:00. Forecast confidence: medium. 4 wave model
- s say 2.9 to 4.0 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nSat 12:00       6   4.3m 11.9s WNW   1.8m          10kn (g21) WNW o
- nshore\nSat 13:00       6   4.2m 11.9s WNW   1.8m           8kn (g17) WNW 
- onshore\nSat 14:00       6   4.1m 12.0s WNW   1.7m           8kn (g16) WNW
-  onshore\nSat 15:00       6   3.9m 12.0s WNW   1.7m           7kn (g14) WN
- W onshore\nSat 16:00     7.5   3.8m 12.0s WNW   1.6m           6kn (g13)  
- NW onshore\nSat 17:00     6.2   3.7m 11.9s WNW   1.6m           5kn (g10) 
-  NW glassy\nSat 18:00       6   3.5m 11.8s WNW   1.5m           4kn (g9)  
- NW glassy\n\nCheck the webcam before you go: https://waira.com/webcam/\nNo
- tes: Lies behind the Cíes islands\, so it needs a solid west to north-wes
- t swell.\nGenerated 2026-12-30 17:00 UTC from Open-Meteo.\n\nFull forecast
- : https://tutubanas.github.io/surf-calendar-plugin/#spot=patos
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=patos
+UID:from6-fc88f148b95808db@surf-windows
+DTSTAMP:20261230T150000Z
+DTSTART:20270102T120000Z
+DTEND:20270102T150000Z
+SUMMARY:🤏 Patos (Nigrán) 6/10 · 4.2m 12s WNW · 10kn WNW
+DESCRIPTION:Best 6/10 at 13:00. Forecast confidence: medium. 4 wave models 
+ say 3.2 to 4.3 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nSat 13:00       6   4.2m 12.0s WNW   1.8m          10kn (g20) WNW ons
+ hore\nSat 14:00       6   4.0m 12.0s WNW   1.7m          10kn (g17) WNW on
+ shore\nSat 15:00       6   3.9m 12.0s WNW   1.7m           8kn (g17) WNW o
+ nshore\n\nCheck the webcam before you go: https://waira.com/webcam/\nNotes
+ : Lies behind the Cíes islands\, so it needs a solid west to north-west s
+ well.\nGenerated 2026-12-30 15:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ttps://data.fishforecast.app/#spot=patos
+URL:https://data.fishforecast.app/#spot=patos
 LOCATION:Patos (Nigrán)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Patos (Nigrán) 7.5/10 · 3.8m 12s WNW · 6kn NW
+DESCRIPTION:🤏 Patos (Nigrán) 6/10 · 4.2m 12s WNW · 10kn WNW
 TRIGGER;VALUE=DATE-TIME:20270102T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-06bc69da6a36202f@surf-windows
-DTSTAMP:20261230T170000Z
+DTSTAMP:20261230T150000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T120000Z
-SUMMARY:👍 Patos (Nigrán) 7.5/10 · 2.2m 11s WNW · 4kn S
+SUMMARY:👍 Patos (Nigrán) 7.5/10 · 2.2m 11s WNW · 5kn S
 DESCRIPTION:Best 7.5/10 at 10:00. Forecast confidence: low. 4 wave models s
  ay 1.7 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wi
  nd\nSun 09:00     6.4   2.3m 10.6s WNW   0.9m           4kn (g7)   S glass
- y\nSun 10:00     7.5   2.2m 10.6s WNW   0.9m           4kn (g7)   S glassy
- \nSun 11:00     7.5   2.1m 10.5s WNW   0.9m           4kn (g10) SSW glassy
- \nSun 12:00     7.5   2.1m 10.4s WNW   0.9m           6kn (g10) SSW offsho
- re\n\nCheck the webcam before you go: https://waira.com/webcam/\nNotes: Li
- es behind the Cíes islands\, so it needs a solid west to north-west swell
- .\nGenerated 2026-12-30 17:00 UTC from Open-Meteo.\n\nFull forecast: https
- ://tutubanas.github.io/surf-calendar-plugin/#spot=patos
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=patos
+ y\nSun 10:00     7.5   2.2m 10.5s WNW   0.9m           5kn (g8)   S glassy
+ \nSun 11:00     7.5   2.1m 10.4s WNW   0.9m           6kn (g12) SSW offsho
+ re\nSun 12:00     7.5   2.1m 10.4s WNW   0.9m           8kn (g13) SSW offs
+ hore\n\nCheck the webcam before you go: https://waira.com/webcam/\nNotes: 
+ Lies behind the Cíes islands\, so it needs a solid west to north-west swe
+ ll.\nGenerated 2026-12-30 15:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://data.fishforecast.app/#spot=patos
+URL:https://data.fishforecast.app/#spot=patos
 LOCATION:Patos (Nigrán)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Patos (Nigrán) 7.5/10 · 2.2m 11s WNW · 4kn S
+DESCRIPTION:👍 Patos (Nigrán) 7.5/10 · 2.2m 11s WNW · 5kn S
+TRIGGER;VALUE=DATE-TIME:20270103T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-cff65bb63fe433d3@surf-windows
+DTSTAMP:20261230T150000Z
+DTSTART:20270103T130000Z
+DTEND:20270103T170000Z
+SUMMARY:👍 Patos (Nigrán) 7/10 · 2.0m 10s WNW · 10kn SSW
+DESCRIPTION:Best 7/10 at 14:00. Forecast confidence: low. 4 wave models say
+  1.7 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSun 14:00       7   2.0m 10.2s WNW   0.8m          10kn (g19) SSW offsho
+ re\nSun 15:00       7   1.9m  9.5s WNW   0.8m          11kn (g19)   S offs
+ hore\nSun 16:00       7   2.0m 10.1s WNW   0.9m          12kn (g19)   S of
+ fshore\nSun 17:00     6.5   2.0m  9.4s WNW   0.8m          12kn (g17) SSW 
+ offshore\n\nCheck the webcam before you go: https://waira.com/webcam/\nNot
+ es: Lies behind the Cíes islands\, so it needs a solid west to north-west
+  swell.\nGenerated 2026-12-30 15:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://data.fishforecast.app/#spot=patos
+URL:https://data.fishforecast.app/#spot=patos
+LOCATION:Patos (Nigrán)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Patos (Nigrán) 7/10 · 2.0m 10s WNW · 10kn SSW
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-97cf6f8ae0d95a92@surf-windows
-DTSTAMP:20261230T170000Z
+DTSTAMP:20261230T150000Z
 DTSTART:20270105T100000Z
 DTEND:20270105T171700Z
 SUMMARY:🔥 Patos (Nigrán) 8.5/10 · 2.1m 11s NW · 2kn SSE
@@ -102,9 +123,9 @@ DESCRIPTION:Best 8.5/10 at 12:00. Forecast confidence: low. 4 wave models s
   18:00     6.5   2.5m 11.9s  NW   1.0m           2kn (g5)   N glassy\n\nCh
  eck the webcam before you go: https://waira.com/webcam/\nNotes: Lies behin
  d the Cíes islands\, so it needs a solid west to north-west swell.\nGener
- ated 2026-12-30 17:00 UTC from Open-Meteo.\n\nFull forecast: https://tutub
- anas.github.io/surf-calendar-plugin/#spot=patos
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=patos
+ ated 2026-12-30 15:00 UTC from Open-Meteo.\n\nFull forecast: https://data.
+ fishforecast.app/#spot=patos
+URL:https://data.fishforecast.app/#spot=patos
 LOCATION:Patos (Nigrán)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -115,7 +136,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-768744be0bfa7bbf@surf-windows
-DTSTAMP:20261230T170000Z
+DTSTAMP:20261230T150000Z
 DTSTART:20270106T100000Z
 DTEND:20270106T171800Z
 SUMMARY:👍 Patos (Nigrán) 7.5/10 · 2.1m 12s NW · 3kn NE
@@ -131,9 +152,9 @@ DESCRIPTION:Best 7.5/10 at 12:00. Forecast confidence: low. 3 wave models s
   18:00     6.5   2.0m 11.4s  NW   0.8m           4kn (g9) WNW glassy\n\nCh
  eck the webcam before you go: https://waira.com/webcam/\nNotes: Lies behin
  d the Cíes islands\, so it needs a solid west to north-west swell.\nGener
- ated 2026-12-30 17:00 UTC from Open-Meteo.\n\nFull forecast: https://tutub
- anas.github.io/surf-calendar-plugin/#spot=patos
-URL:https://tutubanas.github.io/surf-calendar-plugin/#spot=patos
+ ated 2026-12-30 15:00 UTC from Open-Meteo.\n\nFull forecast: https://data.
+ fishforecast.app/#spot=patos
+URL:https://data.fishforecast.app/#spot=patos
 LOCATION:Patos (Nigrán)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
