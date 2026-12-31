@@ -7,4 +7,30 @@ X-WR-CALNAME:Surf: Texel (Paal 17) (7/10 and up)
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from7-93a677ef36311651@surf-windows
+DTSTAMP:20261231T120000Z
+DTSTART:20270104T100000Z
+DTEND:20270104T153700Z
+SUMMARY:🔥 Texel (Paal 17) 8/10 · 1.1m 9s NW · 4kn WNW
+DESCRIPTION:Best 8/10 at 13:00. Forecast confidence: low. 4 wave models say
+  0.9 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 11:00     7.6   1.0m  8.1s  NW   1.0m           4kn (g12) NNE glassy
+ \nMon 12:00     7.5   1.0m  8.6s  NW   1.1m           4kn (g12)  NW glassy
+ \nMon 13:00       8   1.1m  9.1s  NW   1.1m           4kn (g12) WNW glassy
+ \nMon 14:00     7.5   1.1m  9.4s  NW   1.1m           4kn (g18) WNW glassy
+ \nMon 15:00     7.3   1.1m  9.5s WNW   1.1m           4kn (g18) WNW glassy
+ \nMon 16:00     7.1   1.1m  9.6s WNW   1.1m           4kn (g16)   W glassy
+ \n\nCheck the webcam before you go: https://texelinformatie.nl/webcams-tex
+ el/webcam-paal-17/\nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nFul
+ l forecast: https://data.fishforecast.app/#spot=texel-paal-17
+URL:https://data.fishforecast.app/#spot=texel-paal-17
+LOCATION:Texel (Paal 17)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Texel (Paal 17) 8/10 · 1.1m 9s NW · 4kn WNW
+TRIGGER;VALUE=DATE-TIME:20270104T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

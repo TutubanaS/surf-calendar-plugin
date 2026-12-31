@@ -8,8 +8,29 @@ X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:from6-2390312be0b5d70c@surf-windows
+DTSTAMP:20261231T120000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T165300Z
+SUMMARY:👍 San Vicente de la Barquera 7.2/10 · 2.0m 10s NW · 7kn W
+DESCRIPTION:Best 7.2/10 at 16:00. Forecast confidence: low. 4 wave models s
+ ay 1.7 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSun 16:00     7.2   2.0m 10.4s  NW   1.6m           7kn (g11)   W cros
+ s\nSun 17:00       7   1.9m 10.4s  NW   1.6m           6kn (g8)  SW cross\
+ n\nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nFull forecast: https
+ ://data.fishforecast.app/#spot=san-vicente-de-la-barquera
+URL:https://data.fishforecast.app/#spot=san-vicente-de-la-barquera
+LOCATION:San Vicente de la Barquera
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 San Vicente de la Barquera 7.2/10 · 2.0m 10s NW · 7kn W
+TRIGGER;VALUE=DATE-TIME:20270103T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from6-2d0ff31ceb72e5a2@surf-windows
-DTSTAMP:20261231T090000Z
+DTSTAMP:20261231T120000Z
 DTSTART:20270105T080000Z
 DTEND:20270105T120000Z
 SUMMARY:🔥 San Vicente de la Barquera 8/10 · 2.4m 10s NW · 6kn WSW
@@ -19,7 +40,7 @@ DESCRIPTION:Best 8/10 at 10:00. Forecast confidence: low. 4 wave models say
  nTue 10:00       8   2.4m  9.5s  NW   1.6m           6kn (g10) WSW cross\n
  Tue 11:00       8   2.5m  9.6s  NW   1.7m           7kn (g12) WSW cross\nT
  ue 12:00       8   2.6m  9.8s  NW   1.9m           7kn (g12) WSW cross\n\n
- Generated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ Generated 2026-12-31 12:00 UTC from Open-Meteo.\n\nFull forecast: https://
  data.fishforecast.app/#spot=san-vicente-de-la-barquera
 URL:https://data.fishforecast.app/#spot=san-vicente-de-la-barquera
 LOCATION:San Vicente de la Barquera
@@ -31,68 +52,51 @@ TRIGGER;VALUE=DATE-TIME:20270105T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-5815a49486b31d2c@surf-windows
-DTSTAMP:20261231T090000Z
-DTSTART:20270105T150000Z
-DTEND:20270105T165500Z
-SUMMARY:👍 San Vicente de la Barquera 7/10 · 2.9m 13s NW · 6kn WNW
-DESCRIPTION:Best 7/10 at 17:00. Forecast confidence: low. 4 wave models say
-  1.2 to 3.8 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 16:00     6.5   3.0m 11.1s  NW   2.2m           5kn (g22) WNW onshor
- e\nTue 17:00       7   2.9m 12.8s  NW   2.2m           6kn (g26) WNW onsho
- re\n\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull forecast: ht
- tps://data.fishforecast.app/#spot=san-vicente-de-la-barquera
-URL:https://data.fishforecast.app/#spot=san-vicente-de-la-barquera
-LOCATION:San Vicente de la Barquera
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 San Vicente de la Barquera 7/10 · 2.9m 13s NW · 6kn WNW
-TRIGGER;VALUE=DATE-TIME:20270105T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:from6-bcac0df79e8651a4@surf-windows
-DTSTAMP:20261231T090000Z
+DTSTAMP:20261231T120000Z
 DTSTART:20270106T090000Z
-DTEND:20270106T130000Z
-SUMMARY:🔥 San Vicente de la Barquera 8.5/10 · 2.5m 13s NW · 6kn W
-DESCRIPTION:Best 8.5/10 at 11:00. Forecast confidence: low. 4 wave models s
- ay 1.8 to 3.6 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 10:00     6.5   2.5m 12.8s  NW   2.3m           6kn (g17)   W onsh
- ore\nWed 11:00     8.5   2.5m 12.7s  NW   2.2m           6kn (g16)   W ons
- hore\nWed 12:00     8.5   2.4m 12.6s  NW   2.1m           5kn (g16)   W on
- shore\nWed 13:00     8.5   2.4m 12.5s  NW   2.0m           5kn (g16) WNW o
- nshore\n\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull forecast
- : https://data.fishforecast.app/#spot=san-vicente-de-la-barquera
+DTEND:20270106T165600Z
+SUMMARY:🔥 San Vicente de la Barquera 9/10 · 2.5m 13s NW · 7kn WSW
+DESCRIPTION:Best 9/10 at 10:00. Forecast confidence: low. 4 wave models say
+  1.8 to 3.7 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 10:00       9   2.5m 12.8s  NW   2.3m           7kn (g17) WSW cross\
+ nWed 11:00       9   2.5m 12.7s  NW   2.2m           6kn (g16) WSW cross\n
+ Wed 12:00     8.5   2.4m 12.6s  NW   2.1m           5kn (g16)   W onshore\
+ nWed 13:00     8.5   2.4m 12.5s  NW   2.0m           5kn (g16)   W onshore
+ \nWed 14:00     7.2   2.3m 12.3s  NW   2.0m           5kn (g16)   W onshor
+ e\nWed 15:00     6.5   2.2m 12.0s  NW   1.9m           5kn (g17)   W onsho
+ re\nWed 16:00     6.5   2.2m 11.8s  NW   1.9m           5kn (g17) WNW onsh
+ ore\nWed 17:00     6.5   2.2m 11.7s  NW   1.8m           5kn (g16)   W gla
+ ssy\n\nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ttps://data.fishforecast.app/#spot=san-vicente-de-la-barquera
 URL:https://data.fishforecast.app/#spot=san-vicente-de-la-barquera
 LOCATION:San Vicente de la Barquera
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 San Vicente de la Barquera 8.5/10 · 2.5m 13s NW · 6kn W
+DESCRIPTION:🔥 San Vicente de la Barquera 9/10 · 2.5m 13s NW · 7kn WSW
 TRIGGER;VALUE=DATE-TIME:20270106T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-5c617fd635f4a711@surf-windows
-DTSTAMP:20261231T090000Z
+DTSTAMP:20261231T120000Z
 DTSTART:20270107T080000Z
 DTEND:20270107T165700Z
 SUMMARY:🔥 San Vicente de la Barquera 9.5/10 · 1.8m 11s NW · 5kn S
 DESCRIPTION:Best 9.5/10 at 12:00. Forecast confidence: low. 3 wave models s
  ay 1.7 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wi
  nd\nThu 09:00       8   1.8m 11.3s  NW   1.5m           6kn (g9) SSW cross
- \nThu 10:00     8.5   1.8m 11.2s  NW   1.5m           6kn (g9) SSW cross\n
+ \nThu 10:00     8.5   1.8m 11.2s  NW   1.5m           5kn (g9) SSW cross\n
  Thu 11:00     8.5   1.8m 11.1s  NW   1.5m           5kn (g8) SSW cross\nTh
- u 12:00     9.5   1.8m 11.1s  NW   1.5m           5kn (g8)   S glassy\nThu
-  13:00       8   1.8m 11.0s  NW   1.5m           5kn (g8) NNW onshore\nThu
-  14:00     7.2   1.7m 11.0s  NW   1.4m           5kn (g8) NNW onshore\nThu
-  15:00     6.3   1.7m 11.0s  NW   1.4m           5kn (g8) NNW glassy\nThu 
- 16:00       6   1.7m 11.0s  NW   1.4m           4kn (g8) NNW glassy\nThu 1
- 7:00       6   1.6m 11.0s  NW   1.4m           4kn (g7)   N glassy\n\nGene
- rated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull forecast: https://data
- .fishforecast.app/#spot=san-vicente-de-la-barquera
+ u 12:00     9.5   1.8m 11.1s  NW   1.5m           5kn (g8)   S offshore\nT
+ hu 13:00       8   1.8m 11.0s  NW   1.5m           5kn (g8)   N onshore\nT
+ hu 14:00     7.2   1.7m 11.0s  NW   1.4m           6kn (g8)   N onshore\nT
+ hu 15:00     6.3   1.7m 11.0s  NW   1.4m           6kn (g8)   N onshore\nT
+ hu 16:00       6   1.7m 11.0s  NW   1.4m           5kn (g8)   N onshore\nT
+ hu 17:00       6   1.6m 11.0s  NW   1.4m           5kn (g7)   N onshore\n\
+ nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ /data.fishforecast.app/#spot=san-vicente-de-la-barquera
 URL:https://data.fishforecast.app/#spot=san-vicente-de-la-barquera
 LOCATION:San Vicente de la Barquera
 TRANSP:TRANSPARENT

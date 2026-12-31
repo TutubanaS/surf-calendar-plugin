@@ -9,70 +9,78 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:d2c062ef76b22b85@surf-windows
-DTSTAMP:20261231T090000Z
+DTSTAMP:20261231T120000Z
 DTSTART:20270101T120000Z
 DTEND:20270101T153500Z
-SUMMARY:👍 Julianadorp aan Zee 7/10 · 1.4m 6s W · 13kn SE
+SUMMARY:👍 Julianadorp aan Zee 7/10 · 1.4m 6s W · 12kn SE
 DESCRIPTION:Best 7/10 at 13:00. Forecast confidence: medium. 5 wave models 
  say 1.4 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nFri 13:00       7   1.4m  6.3s   W   1.1m          13kn (g20)  SE off
- shore\nFri 14:00       7   1.4m  6.3s   W   1.0m          12kn (g18)  SE o
- ffshore\nFri 15:00     5.5   1.3m  6.3s   W   0.9m          14kn (g18) ESE
+ ind\nFri 13:00       7   1.4m  6.3s   W   1.1m          12kn (g19)  SE off
+ shore\nFri 14:00       7   1.3m  6.3s   W   1.0m          12kn (g18)  SE o
+ ffshore\nFri 15:00     5.5   1.3m  6.2s   W   0.9m          13kn (g17) ESE
   offshore\nFri 16:00     5.5   1.2m  6.2s   W   0.9m          15kn (g20)  
-  E offshore\n\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull for
+  E offshore\n\nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nFull for
  ecast: https://data.fishforecast.app/#spot=julianadorp
 URL:https://data.fishforecast.app/#spot=julianadorp
 LOCATION:Julianadorp aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Julianadorp aan Zee 7/10 · 1.4m 6s W · 13kn SE
+DESCRIPTION:👍 Julianadorp aan Zee 7/10 · 1.4m 6s W · 12kn SE
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:31d96c0297a72615@surf-windows
-DTSTAMP:20261231T090000Z
-DTSTART:20270103T080000Z
-DTEND:20270103T120000Z
-SUMMARY:🤏 Julianadorp aan Zee 5/10 · 2.1m 8s NW · 17kn WNW
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 4 wave models say
+UID:be925aa7b8a559d8@surf-windows
+DTSTAMP:20261231T120000Z
+DTSTART:20270103T090000Z
+DTEND:20270103T153700Z
+SUMMARY:🤏 Julianadorp aan Zee 5/10 · 2.2m 8s NW · 17kn WNW
+DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low. 4 wave models say
   1.9 to 3.5 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 09:00       5   2.1m  8.4s  NW   1.7m          17kn (g21) WNW onshor
- e\nSun 10:00       5   2.1m  8.4s  NW   1.7m          16kn (g21) WNW onsho
- re\nSun 11:00       5   2.0m  8.4s  NW   1.6m          17kn (g22) WNW onsh
- ore\nSun 12:00       5   2.0m  8.3s  NW   1.7m          18kn (g23)   W ons
- hore\n\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull forecast: 
- https://data.fishforecast.app/#spot=julianadorp
+ \nSun 10:00       5   2.2m  8.4s  NW   1.8m          17kn (g21) WNW onshor
+ e\nSun 11:00       5   2.1m  8.4s  NW   1.7m          16kn (g22) WNW onsho
+ re\nSun 12:00       5   2.0m  8.4s  NW   1.6m          16kn (g23) WNW onsh
+ ore\nSun 13:00       5   1.9m  8.4s  NW   1.5m          15kn (g23)   W ons
+ hore\nSun 14:00       5   1.8m  8.3s  NW   1.5m          15kn (g23)   W on
+ shore\nSun 15:00       5   1.8m  8.3s  NW   1.5m          15kn (g23)   W o
+ nshore\nSun 16:00       5   1.7m  8.3s  NW   1.4m          14kn (g23)   W 
+ onshore\n\nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nFull forecas
+ t: https://data.fishforecast.app/#spot=julianadorp
 URL:https://data.fishforecast.app/#spot=julianadorp
 LOCATION:Julianadorp aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Julianadorp aan Zee 5/10 · 2.1m 8s NW · 17kn WNW
+DESCRIPTION:🤏 Julianadorp aan Zee 5/10 · 2.2m 8s NW · 17kn WNW
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:088a0860e8afafbb@surf-windows
-DTSTAMP:20261231T090000Z
-DTSTART:20270103T130000Z
-DTEND:20270103T153700Z
-SUMMARY:🤏 Julianadorp aan Zee 5/10 · 1.9m 8s NW · 17kn W
-DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: low. 4 wave models say
-  1.9 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 14:00       5   1.9m  8.1s  NW   1.6m          17kn (g23)   W onshor
- e\nSun 15:00       5   1.9m  7.8s  NW   1.6m          16kn (g23)   W onsho
- re\nSun 16:00       5   1.9m  7.6s  NW   1.5m          15kn (g24)   W onsh
- ore\n\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull forecast: h
- ttps://data.fishforecast.app/#spot=julianadorp
+UID:4615b9747bb0637a@surf-windows
+DTSTAMP:20261231T120000Z
+DTSTART:20270104T080000Z
+DTEND:20270104T153800Z
+SUMMARY:🤏 Julianadorp aan Zee 6/10 · 1.1m 9s NW · 4kn W
+DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: low. 4 wave models say
+  0.9 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 09:00       5   1.0m  7.5s  NW   0.8m           6kn (g11)   N cross\
+ nMon 10:00       5   1.0m  7.7s  NW   0.8m           5kn (g12)   N glassy\
+ nMon 11:00     5.5   1.0m  8.1s  NW   0.8m           4kn (g9) NNE glassy\n
+ Mon 12:00       5   1.0m  8.6s  NW   0.8m           3kn (g10)  NW glassy\n
+ Mon 13:00       5   1.0m  9.1s  NW   0.8m           3kn (g11)   W glassy\n
+ Mon 14:00       6   1.1m  9.4s  NW   0.8m           4kn (g18)   W glassy\n
+ Mon 15:00       6   1.1m  9.5s  NW   0.8m           3kn (g18)   W glassy\n
+ Mon 16:00       6   1.1m  9.6s WNW   0.8m           4kn (g16)   W glassy\n
+ \nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //data.fishforecast.app/#spot=julianadorp
 URL:https://data.fishforecast.app/#spot=julianadorp
 LOCATION:Julianadorp aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Julianadorp aan Zee 5/10 · 1.9m 8s NW · 17kn W
-TRIGGER;VALUE=DATE-TIME:20270103T050000Z
+DESCRIPTION:🤏 Julianadorp aan Zee 6/10 · 1.1m 9s NW · 4kn W
+TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

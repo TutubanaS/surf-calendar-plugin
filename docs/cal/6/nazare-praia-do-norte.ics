@@ -8,22 +8,46 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:from6-e0f8d9521eab4a9b@surf-windows
+DTSTAMP:20261231T120000Z
+DTSTART:20270105T100000Z
+DTEND:20270105T120000Z
+SUMMARY:👍 Nazaré (Praia do Norte) 6.5/10 · 1.8m 10s NW · 11kn NNE
+DESCRIPTION:Best 6.5/10 at 10:00. Forecast confidence: low. 4 wave models s
+ ay 1.6 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 10:00     6.5   1.8m  9.7s  NW   2.1m          11kn (g16) NNE cros
+ s\nTue 11:00     6.5   1.8m  9.8s  NW   2.1m          12kn (g16) NNE cross
+ \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia
+ -do-norte-canhao-nazare/\nNotes: The canyon makes the waves much bigger th
+ an the forecast height. Experts only when it is big.\nGenerated 2026-12-31
+  12:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.ap
+ p/#spot=nazare-praia-do-norte
+URL:https://data.fishforecast.app/#spot=nazare-praia-do-norte
+LOCATION:Nazaré (Praia do Norte)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Nazaré (Praia do Norte) 6.5/10 · 1.8m 10s NW · 11kn NNE
+TRIGGER;VALUE=DATE-TIME:20270105T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from6-250f2835fca332c7@surf-windows
-DTSTAMP:20261231T090000Z
+DTSTAMP:20261231T120000Z
 DTSTART:20270107T080000Z
 DTEND:20270107T140000Z
-SUMMARY:👍 Nazaré (Praia do Norte) 7.7/10 · 1.8m 11s NW · 3kn ESE
-DESCRIPTION:Best 7.7/10 at 10:00. Forecast confidence: low. 3 wave models s
- ay 1.7 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nThu 08:00     6.3   1.9m 11.1s  NW   2.4m           4kn (g10) ESE glas
- sy\nThu 09:00     6.2   1.9m 11.0s  NW   2.3m           3kn (g9) ESE glass
- y\nThu 10:00     7.7   1.8m 10.9s  NW   2.3m           3kn (g8) ESE glassy
- \nThu 11:00     7.5   1.8m 10.9s  NW   2.2m           2kn (g7)   W glassy\
- nThu 12:00     7.5   1.7m 10.8s  NW   2.1m           2kn (g6) WNW glassy\n
- Thu 13:00     6.5   1.7m 10.8s  NW   2.1m           3kn (g6)  NW glassy\n\
+SUMMARY:🔥 Nazaré (Praia do Norte) 8.5/10 · 1.8m 11s NW · 2kn WNW
+DESCRIPTION:Best 8.5/10 at 11:00. Forecast confidence: low. 3 wave models s
+ ay 1.7 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 08:00     6.3   1.9m 11.3s  NW   2.5m           4kn (g10)   E glas
+ sy\nThu 09:00     6.2   1.9m 11.2s  NW   2.4m           3kn (g9)   E glass
+ y\nThu 10:00     6.7   1.8m 11.2s  NW   2.3m           2kn (g8)   E glassy
+ \nThu 11:00     8.5   1.8m 11.2s  NW   2.2m           2kn (g7) WNW glassy\
+ nThu 12:00     8.5   1.7m 11.1s  NW   2.2m           3kn (g6)  NW glassy\n
+ Thu 13:00     7.5   1.7m 11.1s  NW   2.1m           4kn (g6)  NW glassy\n\
  nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-do
  -norte-canhao-nazare/\nNotes: The canyon makes the waves much bigger than 
- the forecast height. Experts only when it is big.\nGenerated 2026-12-31 09
+ the forecast height. Experts only when it is big.\nGenerated 2026-12-31 12
  :00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#
  spot=nazare-praia-do-norte
 URL:https://data.fishforecast.app/#spot=nazare-praia-do-norte
@@ -31,7 +55,7 @@ LOCATION:Nazaré (Praia do Norte)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Nazaré (Praia do Norte) 7.7/10 · 1.8m 11s NW · 3kn ESE
+DESCRIPTION:🔥 Nazaré (Praia do Norte) 8.5/10 · 1.8m 11s NW · 2kn WNW
 TRIGGER;VALUE=DATE-TIME:20270107T060000Z
 END:VALARM
 END:VEVENT

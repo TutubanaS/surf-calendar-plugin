@@ -9,49 +9,49 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:9a97cb69cc7fac0e@surf-windows
-DTSTAMP:20261231T090000Z
+DTSTAMP:20261231T120000Z
 DTSTART:20270102T070000Z
 DTEND:20270102T140000Z
-SUMMARY:🤏 Kartala 5.5/10 · 3 cm new snow · sunny · -2°C
-DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nSat 09:00     5.5      3 
- cm   sunny           -2°C   10 km/h (g46)\nSat 10:00     5.5      3 cm   
- sunny           -1°C   11 km/h (g56)\nSat 11:00     5.5      3 cm   sunny
-            -0°C   11 km/h (g56)\nSat 12:00     5.5      3 cm   sunny     
-        0°C   12 km/h (g59)\nSat 13:00     5.5      3 cm   sunny          
-   1°C   12 km/h (g61)\nSat 14:00       5      3 cm   partly sunny     1°
- C   12 km/h (g61)\nSat 15:00       5      3 cm   partly sunny     1°C   1
- 0 km/h (g63)\n\nWeather at 1980 m. Snow depth and new snow are the weather
+SUMMARY:🤏 Kartala 5.5/10 · 5 cm new snow · sunny · -1°C
+DESCRIPTION:Best 5.5/10 at 10:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nSat 09:00       5      5 
+ cm   partly sunny    -1°C   11 km/h (g52)\nSat 10:00     5.5      5 cm   
+ sunny           -1°C   12 km/h (g57)\nSat 11:00     5.5      5 cm   sunny
+            -0°C   12 km/h (g59)\nSat 12:00     5.5      5 cm   sunny     
+        0°C   11 km/h (g59)\nSat 13:00     5.5      5 cm   sunny          
+   0°C   11 km/h (g57)\nSat 14:00     5.5      4 cm   sunny            1°
+ C   10 km/h (g58)\nSat 15:00     5.5      4 cm   sunny            1°C   1
+ 0 km/h (g59)\n\nWeather at 1980 m. Snow depth and new snow are the weather
   model's numbers\, not the resort's own snow report.\nNotes: One gondola a
  bove Blagoevgrad and a 4.8 km run with 800 m of drop.\nGenerated 2026-12-3
- 1 09:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.a
+ 1 12:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.a
  pp/#spot=kartala
 URL:https://data.fishforecast.app/#spot=kartala
 LOCATION:Kartala
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Kartala 5.5/10 · 3 cm new snow · sunny · -2°C
+DESCRIPTION:🤏 Kartala 5.5/10 · 5 cm new snow · sunny · -1°C
 TRIGGER;VALUE=DATE-TIME:20270102T040000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:9796dbb608f8364a@surf-windows
-DTSTAMP:20261231T090000Z
-DTSTART:20270105T070000Z
-DTEND:20270105T140000Z
-SUMMARY:🤏 Kartala 6/10 · 19 cm new snow · cloudy · -7°C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 09:00       6     19 cm   
- cloudy          -7°C    7 km/h (g27)\nTue 10:00       6     18 cm   cloud
- y          -6°C    6 km/h (g27)\nTue 11:00       6     17 cm   cloudy    
-       -5°C    6 km/h (g27)\nTue 12:00       6     16 cm   cloudy         
-  -5°C    6 km/h (g29)\nTue 13:00       6     15 cm   cloudy          -4°
- C    6 km/h (g29)\nTue 14:00       6     14 cm   cloudy          -4°C    
- 6 km/h (g29)\nTue 15:00       6     14 cm   snowing         -4°C    6 km/
- h (g26)\n\nWeather at 1980 m. Snow depth and new snow are the weather mode
+UID:a6c9c6070d0265e9@surf-windows
+DTSTAMP:20261231T120000Z
+DTSTART:20270104T070000Z
+DTEND:20270104T140000Z
+SUMMARY:👍 Kartala 7/10 · 20 cm new snow · snowing · -3°C
+DESCRIPTION:Best 7/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nMon 09:00     5.5     18 cm   
+ snowing         -1°C    8 km/h (g36)\nMon 10:00       6     19 cm   snowi
+ ng         -2°C    9 km/h (g36)\nMon 11:00       7     20 cm   snowing   
+       -3°C   12 km/h (g36)\nMon 12:00       7     20 cm   cloudy         
+  -3°C   12 km/h (g40)\nMon 13:00       7     20 cm   cloudy          -3°
+ C   10 km/h (g40)\nMon 14:00       7     21 cm   cloudy          -3°C    
+ 9 km/h (g40)\nMon 15:00     5.5     21 cm   foggy           -3°C    8 km/
+ h (g28)\n\nWeather at 1980 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: One gondola above 
- Blagoevgrad and a 4.8 km run with 800 m of drop.\nGenerated 2026-12-31 09:
+ Blagoevgrad and a 4.8 km run with 800 m of drop.\nGenerated 2026-12-31 12:
  00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#s
  pot=kartala
 URL:https://data.fishforecast.app/#spot=kartala
@@ -59,8 +59,8 @@ LOCATION:Kartala
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Kartala 6/10 · 19 cm new snow · cloudy · -7°C
-TRIGGER;VALUE=DATE-TIME:20270105T040000Z
+DESCRIPTION:👍 Kartala 7/10 · 20 cm new snow · snowing · -3°C
+TRIGGER;VALUE=DATE-TIME:20270104T040000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

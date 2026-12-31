@@ -8,49 +8,75 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:a69a4ccb0c9d0d32@surf-windows
-DTSTAMP:20261231T090000Z
-DTSTART:20270101T110000Z
+UID:b6d77eeb66ad5570@surf-windows
+DTSTAMP:20261231T120000Z
+DTSTART:20270101T120000Z
 DTEND:20270101T153600Z
-SUMMARY:👍 Camperduin 6.8/10 · 1.3m 6s W · 14kn ESE
+SUMMARY:👍 Camperduin 6.8/10 · 1.3m 6s W · 13kn ESE
 DESCRIPTION:Best 6.8/10 at 14:00. Forecast confidence: medium. 5 wave model
  s say 1.2 to 1.5 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nFri 12:00       5   1.5m  6.5s   W   1.2m          13kn (g22) SSE c
- ross\nFri 13:00     6.6   1.4m  6.3s   W   1.1m          13kn (g21)  SE of
- fshore\nFri 14:00     6.8   1.3m  6.3s   W   1.0m          14kn (g20) ESE 
- offshore\nFri 15:00       6   1.2m  6.2s   W   0.9m          15kn (g20)   
- E offshore\nFri 16:00       6   1.1m  6.2s   W   0.9m          15kn (g21) 
-   E offshore\n\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull fo
- recast: https://data.fishforecast.app/#spot=camperduin
+  wind\nFri 13:00       5   1.4m  6.3s   W   1.1m          14kn (g20)  SE c
+ ross\nFri 14:00     6.8   1.3m  6.2s   W   1.0m          13kn (g19) ESE of
+ fshore\nFri 15:00       6   1.2m  6.2s   W   0.9m          14kn (g19)   E 
+ offshore\nFri 16:00       6   1.1m  6.2s   W   0.9m          16kn (g21)   
+ E offshore\n\nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nFull fore
+ cast: https://data.fishforecast.app/#spot=camperduin
 URL:https://data.fishforecast.app/#spot=camperduin
 LOCATION:Camperduin
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Camperduin 6.8/10 · 1.3m 6s W · 14kn ESE
+DESCRIPTION:👍 Camperduin 6.8/10 · 1.3m 6s W · 13kn ESE
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:7fbccb5992144490@surf-windows
-DTSTAMP:20261231T090000Z
+DTSTAMP:20261231T120000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T110000Z
-SUMMARY:🤏 Camperduin 5.5/10 · 2.3m 8s NW · 17kn WNW
-DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low. 4 wave models s
- ay 2.0 to 3.3 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nSun 09:00     5.5   2.3m  8.3s  NW   2.1m          17kn (g22) WNW onsh
- ore\nSun 10:00     5.5   2.3m  8.3s  NW   2.0m          16kn (g22) WNW ons
- hore\nSun 11:00     5.5   2.2m  8.2s  NW   2.0m          17kn (g23) WNW on
- shore\n\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull forecast:
+SUMMARY:🤏 Camperduin 5.5/10 · 2.4m 8s NW · 18kn WNW
+DESCRIPTION:Best 5.5/10 at 10:00. Forecast confidence: low. 4 wave models s
+ ay 2.0 to 3.4 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSun 09:00       5   2.5m  8.2s  NW   2.3m          18kn (g22) WNW onsh
+ ore\nSun 10:00     5.5   2.4m  8.1s  NW   2.2m          18kn (g22) WNW ons
+ hore\nSun 11:00     5.5   2.3m  8.1s  NW   2.1m          17kn (g23) WNW on
+ shore\n\nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nFull forecast:
   https://data.fishforecast.app/#spot=camperduin
 URL:https://data.fishforecast.app/#spot=camperduin
 LOCATION:Camperduin
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Camperduin 5.5/10 · 2.3m 8s NW · 17kn WNW
+DESCRIPTION:🤏 Camperduin 5.5/10 · 2.4m 8s NW · 18kn WNW
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:eeaed26f484734f9@surf-windows
+DTSTAMP:20261231T120000Z
+DTSTART:20270104T080000Z
+DTEND:20270104T153900Z
+SUMMARY:🤏 Camperduin 6/10 · 1.0m 7s NW · 6kn NNE
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low. 4 wave models say
+  0.9 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 09:00       6   1.0m  7.2s  NW   0.8m           6kn (g12) NNE cross\
+ nMon 10:00       6   1.0m  7.2s  NW   0.8m           5kn (g13) NNE cross\n
+ Mon 11:00       6   1.0m  7.5s  NW   0.9m           4kn (g13)   N glassy\n
+ Mon 12:00       6   1.0m  7.8s  NW   0.9m           3kn (g12)   N glassy\n
+ Mon 13:00     5.7   1.0m  8.2s  NW   0.9m           3kn (g11) NNW glassy\n
+ Mon 14:00     5.5   1.0m  8.7s  NW   0.9m           5kn (g18) WNW glassy\n
+ Mon 15:00     5.5   1.1m  9.1s  NW   0.9m           6kn (g18) WNW onshore\
+ nMon 16:00     5.5   1.1m  9.3s WNW   1.0m           6kn (g16) WNW onshore
+ \n\nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://data.fishforecast.app/#spot=camperduin
+URL:https://data.fishforecast.app/#spot=camperduin
+LOCATION:Camperduin
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Camperduin 6/10 · 1.0m 7s NW · 6kn NNE
+TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -9,19 +9,19 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:43ff98bd3fbb70bb@surf-windows
-DTSTAMP:20261231T090000Z
+DTSTAMP:20261231T120000Z
 DTSTART:20270101T110000Z
 DTEND:20270101T153900Z
 SUMMARY:👍 Langevelderslag 7.5/10 · 1.4m 6s W · 16kn SSE
-DESCRIPTION:Best 7.5/10 at 12:00. Forecast confidence: medium. 4 wave model
- s say 1.0 to 1.6 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nFri 12:00     7.5   1.4m  6.3s   W   1.2m          16kn (g22) SSE o
- ffshore\nFri 13:00       6   1.2m  6.3s   W   1.0m          16kn (g22)  SE
-  offshore\nFri 14:00     5.4   1.1m  6.2s   W   0.9m          17kn (g24) E
- SE offshore\nFri 15:00     5.1   1.0m  6.3s   W   0.7m          18kn (g26)
-    E offshore\nFri 16:00       5   1.0m  6.2s WNW   0.6m          16kn (g2
- 4) ENE offshore\n\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull
-  forecast: https://data.fishforecast.app/#spot=langevelderslag
+DESCRIPTION:Best 7.5/10 at 12:00. Forecast confidence: high. 4 wave models 
+ say 1.0 to 1.5 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nFri 12:00     7.5   1.4m  6.3s   W   1.1m          16kn (g23) SSE off
+ shore\nFri 13:00       6   1.2m  6.2s   W   1.0m          15kn (g20)  SE o
+ ffshore\nFri 14:00     5.3   1.1m  6.3s   W   0.8m          16kn (g22) ESE
+  offshore\nFri 15:00       5   1.0m  6.2s   W   0.7m          17kn (g23)  
+  E offshore\nFri 16:00       5   1.0m  6.0s WNW   0.6m          16kn (g22)
+  ENE offshore\n\nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nFull f
+ orecast: https://data.fishforecast.app/#spot=langevelderslag
 URL:https://data.fishforecast.app/#spot=langevelderslag
 LOCATION:Langevelderslag
 TRANSP:TRANSPARENT
@@ -33,27 +33,48 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fec0677c19efb03a@surf-windows
-DTSTAMP:20261231T090000Z
+DTSTAMP:20261231T120000Z
 DTSTART:20270103T090000Z
 DTEND:20270103T150000Z
-SUMMARY:🤏 Langevelderslag 5/10 · 2.3m 8s NW · 16kn WNW
+SUMMARY:🤏 Langevelderslag 5/10 · 2.5m 8s NW · 15kn WNW
 DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low. 3 wave models say
-  2.0 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 10:00       5   2.3m  7.8s  NW   2.2m          16kn (g20) WNW onshor
- e\nSun 11:00       5   2.2m  7.8s  NW   2.1m          16kn (g20) WNW onsho
- re\nSun 12:00       5   2.1m  7.5s  NW   2.0m          16kn (g21)   W onsh
- ore\nSun 13:00       5   2.0m  7.4s  NW   1.9m          16kn (g22)   W ons
- hore\nSun 14:00       5   1.9m  7.2s  NW   1.9m          16kn (g22)   W on
- shore\nSun 15:00       5   2.0m  7.0s WNW   1.9m          15kn (g22)   W o
- nshore\n\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull forecast
+  2.1 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSun 10:00       5   2.5m  7.6s  NW   2.5m          15kn (g20) WNW onshor
+ e\nSun 11:00       5   2.3m  7.5s  NW   2.3m          16kn (g21) WNW onsho
+ re\nSun 12:00       5   2.1m  7.6s  NW   2.0m          17kn (g21) WNW onsh
+ ore\nSun 13:00       5   2.0m  7.5s  NW   1.9m          17kn (g22)   W ons
+ hore\nSun 14:00       5   1.9m  7.4s  NW   1.8m          17kn (g22)   W on
+ shore\nSun 15:00       5   1.8m  7.3s  NW   1.7m          15kn (g22)   W o
+ nshore\n\nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nFull forecast
  : https://data.fishforecast.app/#spot=langevelderslag
 URL:https://data.fishforecast.app/#spot=langevelderslag
 LOCATION:Langevelderslag
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Langevelderslag 5/10 · 2.3m 8s NW · 16kn WNW
+DESCRIPTION:🤏 Langevelderslag 5/10 · 2.5m 8s NW · 15kn WNW
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a97985dca52a74b7@surf-windows
+DTSTAMP:20261231T120000Z
+DTSTART:20270104T100000Z
+DTEND:20270104T120000Z
+SUMMARY:🤏 Langevelderslag 6/10 · 0.9m 7s NW · 8kn N
+DESCRIPTION:Best 6/10 at 12:00. Forecast confidence: low. 3 wave models say
+  0.7 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 11:00       5   0.9m  7.1s  NW   0.8m           8kn (g15) NNE cross\
+ nMon 12:00       6   0.9m  7.2s  NW   0.8m           8kn (g14)   N cross\n
+ \nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //data.fishforecast.app/#spot=langevelderslag
+URL:https://data.fishforecast.app/#spot=langevelderslag
+LOCATION:Langevelderslag
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Langevelderslag 6/10 · 0.9m 7s NW · 8kn N
+TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
