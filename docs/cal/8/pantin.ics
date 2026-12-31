@@ -9,20 +9,20 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-df81bbb4eb269e07@surf-windows
-DTSTAMP:20261231T150000Z
+DTSTAMP:20261231T180000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T130000Z
 SUMMARY:🔥 Pantín 10/10 · 3.1m 13s NW · 5kn S
 DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: low. 4 wave models sa
  y 1.9 to 3.8 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nWed 09:00      10   3.1m 12.6s  NW   2.2m           5kn (g7)   S glassy
- \nWed 10:00       9   3.1m 12.4s WNW   2.1m           5kn (g7)   S glassy\
- nWed 11:00       9   3.0m 12.3s WNW   2.0m           4kn (g7)   S glassy\n
- Wed 12:00       8   2.9m 12.1s WNW   2.0m           4kn (g6) SSW glassy\nW
- ed 13:00       8   2.9m 12.0s WNW   1.9m           4kn (g6)  SW glassy\n\n
- Check the webcam before you go: https://www.concellodevaldovino.com/\nGene
- rated 2026-12-31 15:00 UTC from Open-Meteo.\n\nFull forecast: https://data
- .fishforecast.app/#spot=pantin
+ d\nWed 09:00      10   3.1m 12.6s  NW   2.2m           5kn (g7)   S offsho
+ re\nWed 10:00       9   3.1m 12.4s WNW   2.1m           5kn (g7)   S offsh
+ ore\nWed 11:00       9   3.0m 12.3s WNW   2.0m           5kn (g7) SSW offs
+ hore\nWed 12:00       8   2.9m 12.1s WNW   2.0m           6kn (g6) SSW cro
+ ss\nWed 13:00       8   2.9m 12.0s WNW   1.9m           6kn (g6)  SW cross
+ \n\nCheck the webcam before you go: https://www.concellodevaldovino.com/\n
+ Generated 2026-12-31 18:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ data.fishforecast.app/#spot=pantin
 URL:https://data.fishforecast.app/#spot=pantin
 LOCATION:Pantín
 TRANSP:TRANSPARENT
@@ -30,30 +30,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Pantín 10/10 · 3.1m 13s NW · 5kn S
 TRIGGER;VALUE=DATE-TIME:20270106T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from8-8ff2569794a92534@surf-windows
-DTSTAMP:20261231T150000Z
-DTSTART:20270107T080000Z
-DTEND:20270107T120000Z
-SUMMARY:🔥 Pantín 8.5/10 · 2.0m 11s NW · 4kn S
-DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: low. 3 wave models s
- ay 2.0 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nThu 09:00     8.5   2.0m 10.8s  NW   1.3m           4kn (g7)   S glass
- y\nThu 10:00     8.5   2.0m 10.8s  NW   1.3m           4kn (g7)   S glassy
- \nThu 11:00     8.5   2.0m 10.8s  NW   1.2m           4kn (g7)   S glassy\
- nThu 12:00     8.5   2.0m 10.8s  NW   1.2m           3kn (g7)   S glassy\n
- \nCheck the webcam before you go: https://www.concellodevaldovino.com/\nGe
- nerated 2026-12-31 15:00 UTC from Open-Meteo.\n\nFull forecast: https://da
- ta.fishforecast.app/#spot=pantin
-URL:https://data.fishforecast.app/#spot=pantin
-LOCATION:Pantín
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Pantín 8.5/10 · 2.0m 11s NW · 4kn S
-TRIGGER;VALUE=DATE-TIME:20270107T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

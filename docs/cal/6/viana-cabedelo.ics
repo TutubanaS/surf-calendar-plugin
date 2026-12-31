@@ -8,26 +8,49 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:from6-aaa67157b035038f@surf-windows
+DTSTAMP:20261231T180000Z
+DTSTART:20270102T140000Z
+DTEND:20270102T160000Z
+SUMMARY:👍 Viana do Castelo (Cabedelo) 6.5/10 · 3.9m 12s WNW · 14kn NW
+DESCRIPTION:Best 6.5/10 at 14:00. Forecast confidence: medium. 5 wave model
+ s say 3.3 to 4.4 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nSat 14:00     6.5   3.9m 12.3s WNW   1.9m          14kn (g24)  NW c
+ ross\nSat 15:00     6.5   3.8m 12.3s WNW   1.8m          12kn (g22) NNW cr
+ oss\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/vi
+ ana-do-castelo-cabedelo/\nGenerated 2026-12-31 18:00 UTC from Open-Meteo.\
+ n\nFull forecast: https://data.fishforecast.app/#spot=viana-cabedelo
+URL:https://data.fishforecast.app/#spot=viana-cabedelo
+LOCATION:Viana do Castelo (Cabedelo)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Viana do Castelo (Cabedelo) 6.5/10 · 3.9m 12s WNW · 14kn
+  NW
+TRIGGER;VALUE=DATE-TIME:20270102T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from6-dea1374dc60e0b9b@surf-windows
-DTSTAMP:20261231T150000Z
+DTSTAMP:20261231T180000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T120000Z
-SUMMARY:👍 Viana do Castelo (Cabedelo) 7/10 · 2.1m 13s NW · 5kn NE
+SUMMARY:👍 Viana do Castelo (Cabedelo) 7/10 · 2.0m 12s NW · 5kn ENE
 DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: low. 4 wave models say
-  1.7 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 08:00       7   2.1m 12.6s  NW   1.0m           5kn (g6)  NE glassy\
- nWed 09:00       7   2.1m 12.5s  NW   0.9m           4kn (g6)  NE glassy\n
- Wed 10:00       7   2.0m 12.4s  NW   0.9m           3kn (g4)  NE glassy\nW
- ed 11:00       7   2.0m 12.3s  NW   0.9m           2kn (g4)  NE glassy\n\n
+  1.9 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 08:00       7   2.0m 12.5s  NW   0.9m           5kn (g6) ENE glassy\
+ nWed 09:00       7   2.0m 12.3s  NW   0.9m           4kn (g6)  NE glassy\n
+ Wed 10:00       7   1.9m 12.2s  NW   0.9m           3kn (g4)  NE glassy\nW
+ ed 11:00       7   1.9m 12.1s  NW   0.9m           2kn (g4)  NE glassy\n\n
  Check the webcam before you go: https://beachcam.meo.pt/livecams/viana-do-
- castelo-cabedelo/\nGenerated 2026-12-31 15:00 UTC from Open-Meteo.\n\nFull
+ castelo-cabedelo/\nGenerated 2026-12-31 18:00 UTC from Open-Meteo.\n\nFull
   forecast: https://data.fishforecast.app/#spot=viana-cabedelo
 URL:https://data.fishforecast.app/#spot=viana-cabedelo
 LOCATION:Viana do Castelo (Cabedelo)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Viana do Castelo (Cabedelo) 7/10 · 2.1m 13s NW · 5kn NE
+DESCRIPTION:👍 Viana do Castelo (Cabedelo) 7/10 · 2.0m 12s NW · 5kn ENE
 TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT

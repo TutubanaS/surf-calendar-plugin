@@ -8,32 +8,31 @@ X-WR-TIMEZONE:Europe/Zurich
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from7-970d70ec9e2db538@surf-windows
-DTSTAMP:20261231T150000Z
-DTSTART:20270105T080000Z
-DTEND:20270105T120000Z
-SUMMARY:👍 Davos Klosters 7/10 · 7 cm new snow · sunny · -15°C
-DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 09:00       7      7 cm   
- sunny          -15°C    8 km/h (g41)\nTue 10:00       7      6 cm   sunny
-           -14°C    8 km/h (g41)\nTue 11:00       7      6 cm   sunny     
-      -13°C    8 km/h (g36)\nTue 12:00       7      6 cm   partly sunny   
- -12°C    6 km/h (g36)\n\nWeather at 2420 m. Snow depth and new snow are t
- he weather model's numbers\, not the resort's own snow report.\nNotes: Par
- senn: long runs down to the valley.\nGenerated 2026-12-31 15:00 UTC from O
- pen-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=davos
+UID:from7-9a6f40ca34f1b13a@surf-windows
+DTSTAMP:20261231T180000Z
+DTSTART:20270101T080000Z
+DTEND:20270101T100000Z
+SUMMARY:👍 Davos Klosters 7.5/10 · 8 cm new snow · sunny · -12°C
+DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: high.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nFri 09:00     7.5      8 cm
+    sunny          -12°C   11 km/h (g31)\nFri 10:00     7.5      8 cm   su
+ nny          -11°C   11 km/h (g34)\n\nWeather at 2420 m. Snow depth and n
+ ew snow are the weather model's numbers\, not the resort's own snow report
+ .\nNotes: Parsenn: long runs down to the valley.\nGenerated 2026-12-31 18:
+ 00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#s
+ pot=davos
 URL:https://data.fishforecast.app/#spot=davos
 LOCATION:Davos Klosters
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Davos Klosters 7/10 · 7 cm new snow · sunny · -15°C
-TRIGGER;VALUE=DATE-TIME:20270105T050000Z
+DESCRIPTION:👍 Davos Klosters 7.5/10 · 8 cm new snow · sunny · -12°C
+TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-ee3e2a8580d63187@surf-windows
-DTSTAMP:20261231T150000Z
+DTSTAMP:20261231T180000Z
 DTSTART:20270107T080000Z
 DTEND:20270107T150000Z
 SUMMARY:🔥 Davos Klosters 8/10 · 20 cm new snow · snowing · -4°C
@@ -47,7 +46,7 @@ DESCRIPTION:Best 8/10 at 15:00. Forecast confidence: low.\n\nHour (local)
  6 km/h (g29)\nThu 15:00       8     20 cm   snowing         -4°C    6 km/
  h (g30)\n\nWeather at 2420 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Parsenn: long runs
-  down to the valley.\nGenerated 2026-12-31 15:00 UTC from Open-Meteo.\n\nF
+  down to the valley.\nGenerated 2026-12-31 18:00 UTC from Open-Meteo.\n\nF
  ull forecast: https://data.fishforecast.app/#spot=davos
 URL:https://data.fishforecast.app/#spot=davos
 LOCATION:Davos Klosters

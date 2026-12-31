@@ -8,110 +8,133 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:2aaa4c04ee68074d@surf-windows
-DTSTAMP:20261231T150000Z
-DTSTART:20270105T080000Z
-DTEND:20270105T130000Z
-SUMMARY:👍 Praia Grande (Sintra) 7.5/10 · 1.8m 10s NW · 8kn NNE
-DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low. 4 wave models s
- ay 1.6 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 08:00       6   1.8m  9.7s  NW   1.5m           8kn (g17) NNE cros
- s\nTue 09:00     7.5   1.8m  9.7s  NW   1.5m           8kn (g16) NNE cross
- \nTue 10:00     7.5   1.8m  9.7s  NW   1.5m           7kn (g18) NNE cross\
- nTue 11:00     6.7   1.8m  9.7s  NW   1.5m           7kn (g19) NNE cross\n
- Tue 12:00     5.8   1.8m  9.7s  NW   1.5m           8kn (g19)   N cross\n\
- nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-gr
- ande/\nGenerated 2026-12-31 15:00 UTC from Open-Meteo.\n\nFull forecast: h
- ttps://data.fishforecast.app/#spot=praia-grande
+UID:1b5068a5f67a6bce@surf-windows
+DTSTAMP:20261231T180000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T170000Z
+SUMMARY:🤏 Praia Grande (Sintra) 5.5/10 · 2.1m 11s NW · 10kn W
+DESCRIPTION:Best 5.5/10 at 15:00. Forecast confidence: medium. 5 wave model
+ s say 1.9 to 2.5 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nSun 15:00     5.5   2.1m 10.9s  NW   2.0m          10kn (g16)   W o
+ nshore\nSun 16:00     5.5   2.1m 10.8s  NW   1.9m          10kn (g21) WNW 
+ onshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecam
+ s/praia-grande/\nGenerated 2026-12-31 18:00 UTC from Open-Meteo.\n\nFull f
+ orecast: https://data.fishforecast.app/#spot=praia-grande
 URL:https://data.fishforecast.app/#spot=praia-grande
 LOCATION:Praia Grande (Sintra)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Praia Grande (Sintra) 7.5/10 · 1.8m 10s NW · 8kn NNE
+DESCRIPTION:🤏 Praia Grande (Sintra) 5.5/10 · 2.1m 11s NW · 10kn W
+TRIGGER;VALUE=DATE-TIME:20270103T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2aaa4c04ee68074d@surf-windows
+DTSTAMP:20261231T180000Z
+DTSTART:20270105T080000Z
+DTEND:20270105T150000Z
+SUMMARY:👍 Praia Grande (Sintra) 7.5/10 · 1.6m 10s NW · 7kn NNE
+DESCRIPTION:Best 7.5/10 at 10:00. Forecast confidence: low. 4 wave models s
+ ay 1.6 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 08:00       6   1.7m  9.7s  NW   1.5m          10kn (g17) NNE cros
+ s\nTue 09:00       6   1.7m  9.7s  NW   1.4m           8kn (g16) NNE cross
+ \nTue 10:00     7.5   1.6m  9.7s  NW   1.4m           7kn (g18) NNE cross\
+ nTue 11:00     6.7   1.6m  9.7s  NW   1.4m           7kn (g20) NNE cross\n
+ Tue 12:00     5.8   1.6m  9.7s  NW   1.4m           5kn (g20) NNE cross\nT
+ ue 13:00     5.5   1.6m  9.7s  NW   1.4m           5kn (g19)   N cross\nTu
+ e 14:00     5.5   1.6m  9.7s  NW   1.5m           7kn (g19)   N cross\n\nC
+ heck the webcam before you go: https://beachcam.meo.pt/livecams/praia-gran
+ de/\nGenerated 2026-12-31 18:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://data.fishforecast.app/#spot=praia-grande
+URL:https://data.fishforecast.app/#spot=praia-grande
+LOCATION:Praia Grande (Sintra)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Praia Grande (Sintra) 7.5/10 · 1.6m 10s NW · 7kn NNE
 TRIGGER;VALUE=DATE-TIME:20270105T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2af9cb8bc40dfc53@surf-windows
-DTSTAMP:20261231T150000Z
-DTSTART:20270105T150000Z
+UID:bc57045542190df3@surf-windows
+DTSTAMP:20261231T180000Z
+DTSTART:20270105T160000Z
 DTEND:20270105T172900Z
-SUMMARY:👍 Praia Grande (Sintra) 7.5/10 · 1.9m 12s NW · 10kn N
-DESCRIPTION:Best 7.5/10 at 17:00. Forecast confidence: low. 4 wave models s
- ay 1.8 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 15:00     5.1   1.8m  9.8s  NW   1.7m          11kn (g19)   N cros
- s\nTue 16:00     6.5   1.8m 10.0s  NW   1.7m          10kn (g16)   N cross
- \nTue 17:00     7.5   1.9m 12.1s  NW   1.8m          10kn (g16)   N cross\
- n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-
- grande/\nGenerated 2026-12-31 15:00 UTC from Open-Meteo.\n\nFull forecast:
-  https://data.fishforecast.app/#spot=praia-grande
+SUMMARY:👍 Praia Grande (Sintra) 6.5/10 · 1.7m 10s NW · 10kn N
+DESCRIPTION:Best 6.5/10 at 17:00. Forecast confidence: low. 4 wave models s
+ ay 1.5 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 16:00       6   1.6m  9.7s  NW   1.5m           9kn (g16)   N cros
+ s\nTue 17:00     6.5   1.7m  9.7s  NW   1.6m          10kn (g16)   N cross
+ \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia
+ -grande/\nGenerated 2026-12-31 18:00 UTC from Open-Meteo.\n\nFull forecast
+ : https://data.fishforecast.app/#spot=praia-grande
 URL:https://data.fishforecast.app/#spot=praia-grande
 LOCATION:Praia Grande (Sintra)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Praia Grande (Sintra) 7.5/10 · 1.9m 12s NW · 10kn N
+DESCRIPTION:👍 Praia Grande (Sintra) 6.5/10 · 1.7m 10s NW · 10kn N
 TRIGGER;VALUE=DATE-TIME:20270105T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:7d57021fcd1a1f47@surf-windows
-DTSTAMP:20261231T150000Z
+DTSTAMP:20261231T180000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T173000Z
-SUMMARY:🔥 Praia Grande (Sintra) 9/10 · 2.1m 13s NW · 7kn N
-DESCRIPTION:Best 9/10 at 17:00. Forecast confidence: low. 4 wave models say
-  1.4 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 08:00     7.5   2.4m 13.8s  NW   2.4m           6kn (g10) NNE cross\
- nWed 09:00     7.5   2.3m 13.7s  NW   2.4m           6kn (g10) NNE cross\n
- Wed 10:00     7.5   2.3m 13.6s  NW   2.4m           5kn (g10) NNE cross\nW
- ed 11:00     7.5   2.3m 13.4s  NW   2.3m           5kn (g10) NNE cross\nWe
- d 12:00     8.3   2.3m 13.3s  NW   2.3m           5kn (g10) NNE cross\nWed
-  13:00     7.5   2.3m 13.1s  NW   2.2m           5kn (g10) NNE cross\nWed 
- 14:00     7.5   2.2m 13.0s  NW   2.2m           6kn (g10) NNE cross\nWed 1
- 5:00     7.1   2.2m 12.9s  NW   2.1m           6kn (g10)   N cross\nWed 16
- :00     7.9   2.1m 12.8s  NW   2.1m           6kn (g11)   N cross\nWed 17:
- 00       9   2.1m 12.7s  NW   2.0m           7kn (g11)   N cross\n\nCheck 
- the webcam before you go: https://beachcam.meo.pt/livecams/praia-grande/\n
- Generated 2026-12-31 15:00 UTC from Open-Meteo.\n\nFull forecast: https://
- data.fishforecast.app/#spot=praia-grande
+SUMMARY:🔥 Praia Grande (Sintra) 9.5/10 · 2.2m 13s NW · 7kn NE
+DESCRIPTION:Best 9.5/10 at 10:00. Forecast confidence: low. 4 wave models s
+ ay 1.6 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 08:00       8   2.1m 13.6s  NW   2.2m           8kn (g10)  NE cros
+ s\nWed 09:00       6   2.3m 13.5s  NW   2.3m           8kn (g10)  NE cross
+ \nWed 10:00     9.5   2.2m 13.4s  NW   2.3m           7kn (g10)  NE cross\
+ nWed 11:00     9.5   2.2m 13.2s  NW   2.2m           6kn (g10)  NE cross\n
+ Wed 12:00     8.3   2.2m 13.1s  NW   2.2m           5kn (g10)  NE cross\nW
+ ed 13:00       7   2.2m 13.0s  NW   2.1m           5kn (g10)  NE cross\nWe
+ d 14:00       7   2.1m 12.8s  NW   2.1m           6kn (g10) NNE cross\nWed
+  15:00     7.1   2.1m 12.7s  NW   2.0m           6kn (g10) NNE cross\nWed 
+ 16:00     7.9   2.1m 12.6s  NW   2.0m           6kn (g11) NNE cross\nWed 1
+ 7:00       9   2.0m 12.5s  NW   2.0m           6kn (g11) NNE cross\n\nChec
+ k the webcam before you go: https://beachcam.meo.pt/livecams/praia-grande/
+ \nGenerated 2026-12-31 18:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //data.fishforecast.app/#spot=praia-grande
 URL:https://data.fishforecast.app/#spot=praia-grande
 LOCATION:Praia Grande (Sintra)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Praia Grande (Sintra) 9/10 · 2.1m 13s NW · 7kn N
+DESCRIPTION:🔥 Praia Grande (Sintra) 9.5/10 · 2.2m 13s NW · 7kn NE
 TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:3ac02d417d04500b@surf-windows
-DTSTAMP:20261231T150000Z
+DTSTAMP:20261231T180000Z
 DTSTART:20270107T080000Z
 DTEND:20270107T173100Z
-SUMMARY:🔥 Praia Grande (Sintra) 10/10 · 1.9m 11s NW · 4kn NE
-DESCRIPTION:Best 10/10 at 10:00. Forecast confidence: low. 3 wave models sa
- y 1.7 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nThu 08:00       9   2.0m 11.4s  NW   1.8m           6kn (g14)  NE cross
- \nThu 09:00       9   1.9m 11.4s  NW   1.7m           5kn (g13)  NE cross\
- nThu 10:00      10   1.9m 11.3s  NW   1.7m           4kn (g12)  NE glassy\
- nThu 11:00     9.5   1.8m 11.2s  NW   1.6m           4kn (g12) ENE glassy\
- nThu 12:00     8.9   1.7m 11.2s NNW   1.6m           3kn (g11) ENE glassy\
- nThu 13:00     7.9   1.7m 11.2s  NW   1.5m           3kn (g10) ENE glassy\
- nThu 14:00     6.5   1.6m 11.1s  NW   1.5m           3kn (g9) NNE glassy\n
- Thu 15:00     6.5   1.6m 11.0s  NW   1.4m           4kn (g8)   N glassy\nT
- hu 16:00     5.8   1.6m 10.9s  NW   1.4m           5kn (g8) NNE glassy\nTh
- u 17:00     6.9   1.5m 10.8s  NW   1.4m           6kn (g8) NNE cross\n\nCh
- eck the webcam before you go: https://beachcam.meo.pt/livecams/praia-grand
- e/\nGenerated 2026-12-31 15:00 UTC from Open-Meteo.\n\nFull forecast: http
- s://data.fishforecast.app/#spot=praia-grande
+SUMMARY:🔥 Praia Grande (Sintra) 10/10 · 1.9m 11s NW · 7kn ENE
+DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
+ y 1.2 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nThu 08:00      10   1.9m 11.3s  NW   1.7m           7kn (g14) ENE offsh
+ ore\nThu 09:00      10   1.8m 11.3s  NW   1.7m           7kn (g13) ENE off
+ shore\nThu 10:00      10   1.8m 11.2s  NW   1.7m           6kn (g12) ENE o
+ ffshore\nThu 11:00      10   1.7m 11.2s  NW   1.6m           5kn (g12) ENE
+  glassy\nThu 12:00     8.9   1.7m 11.2s  NW   1.5m           4kn (g11)   E
+  glassy\nThu 13:00     7.9   1.7m 11.2s  NW   1.5m           4kn (g10)   E
+  glassy\nThu 14:00     7.5   1.6m 11.1s  NW   1.5m           3kn (g9)   E 
+ glassy\nThu 15:00     7.5   1.6m 11.1s  NW   1.4m           3kn (g8)   E g
+ lassy\nThu 16:00     7.8   1.6m 11.1s  NW   1.4m           3kn (g8) ENE gl
+ assy\nThu 17:00     7.9   1.5m 11.0s  NW   1.4m           4kn (g8)  NE gla
+ ssy\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/pr
+ aia-grande/\nGenerated 2026-12-31 18:00 UTC from Open-Meteo.\n\nFull forec
+ ast: https://data.fishforecast.app/#spot=praia-grande
 URL:https://data.fishforecast.app/#spot=praia-grande
 LOCATION:Praia Grande (Sintra)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Praia Grande (Sintra) 10/10 · 1.9m 11s NW · 4kn NE
+DESCRIPTION:🔥 Praia Grande (Sintra) 10/10 · 1.9m 11s NW · 7kn ENE
 TRIGGER;VALUE=DATE-TIME:20270107T060000Z
 END:VALARM
 END:VEVENT
