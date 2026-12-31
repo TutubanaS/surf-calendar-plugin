@@ -7,4 +7,25 @@ X-WR-CALNAME:Surf: São Lourenço (7/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from7-58c03754809a837e@surf-windows
+DTSTAMP:20261231T060000Z
+DTSTART:20270105T160000Z
+DTEND:20270105T172900Z
+SUMMARY:👍 São Lourenço 7/10 · 2.0m 12s NW · 12kn N
+DESCRIPTION:Best 7/10 at 16:00. Forecast confidence: low. 4 wave models say
+  1.6 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 16:00       7   2.0m 12.2s  NW   1.9m          12kn (g19)   N cross\
+ nTue 17:00       7   2.0m 12.6s  NW   1.9m          12kn (g21) NNE cross\n
+ \nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //data.fishforecast.app/#spot=sao-lourenco
+URL:https://data.fishforecast.app/#spot=sao-lourenco
+LOCATION:São Lourenço
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 São Lourenço 7/10 · 2.0m 12s NW · 12kn N
+TRIGGER;VALUE=DATE-TIME:20270105T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

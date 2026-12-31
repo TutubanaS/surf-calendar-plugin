@@ -9,16 +9,16 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-141ddbc5168a1263@surf-windows
-DTSTAMP:20261231T030000Z
+DTSTAMP:20261231T060000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T100000Z
-SUMMARY:👍 São Sebastião 6.5/10 · 2.5m 11s NW · 10kn NW
+SUMMARY:👍 São Sebastião 6.5/10 · 2.6m 11s NW · 12kn NW
 DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: low. 4 wave models s
- ay 2.3 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nSun 08:00     6.5   2.5m 11.1s  NW   2.0m          10kn (g14)  NW onsh
- ore\nSun 09:00     6.5   2.5m 11.1s  NW   2.0m          10kn (g16) WNW ons
+ ay 2.6 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSun 08:00     6.5   2.6m 11.1s  NW   2.1m          12kn (g16)  NW onsh
+ ore\nSun 09:00     6.5   2.5m 11.1s  NW   2.1m          11kn (g14)  NW ons
  hore\n\nNotes: Several peaks over sand and rock\, under the little church.
-  Fewer people than its neighbours.\nGenerated 2026-12-31 03:00 UTC from Op
+  Fewer people than its neighbours.\nGenerated 2026-12-31 06:00 UTC from Op
  en-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=sao-sebast
  iao
 URL:https://data.fishforecast.app/#spot=sao-sebastiao
@@ -26,29 +26,122 @@ LOCATION:São Sebastião
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 São Sebastião 6.5/10 · 2.5m 11s NW · 10kn NW
+DESCRIPTION:👍 São Sebastião 6.5/10 · 2.6m 11s NW · 12kn NW
 TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-c403ac3cca5b808d@surf-windows
-DTSTAMP:20261231T030000Z
-DTSTART:20270106T100000Z
-DTEND:20270106T120000Z
-SUMMARY:🔥 São Sebastião 8/10 · 2.5m 13s NW · 12kn NNE
-DESCRIPTION:Best 8/10 at 11:00. Forecast confidence: low. 4 wave models say
-  2.0 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 10:00     7.3   2.5m 13.5s  NW   2.2m          10kn (g22) NNE cross\
- nWed 11:00       8   2.5m 13.4s  NW   2.2m          12kn (g22) NNE cross\n
+UID:from6-64cb2694fa1be9ac@surf-windows
+DTSTAMP:20261231T060000Z
+DTSTART:20270104T150000Z
+DTEND:20270104T170000Z
+SUMMARY:👍 São Sebastião 6.5/10 · 2.2m 10s NW · 13kn NNW
+DESCRIPTION:Best 6.5/10 at 15:00. Forecast confidence: low. 4 wave models s
+ ay 1.7 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nMon 15:00     6.5   2.2m  9.6s  NW   1.7m          13kn (g14) NNW cros
+ s\nMon 16:00     6.5   2.2m  9.6s  NW   1.7m          13kn (g14) NNW cross
+ \n\nNotes: Several peaks over sand and rock\, under the little church. Few
+ er people than its neighbours.\nGenerated 2026-12-31 06:00 UTC from Open-M
+ eteo.\n\nFull forecast: https://data.fishforecast.app/#spot=sao-sebastiao
+URL:https://data.fishforecast.app/#spot=sao-sebastiao
+LOCATION:São Sebastião
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 São Sebastião 6.5/10 · 2.2m 10s NW · 13kn NNW
+TRIGGER;VALUE=DATE-TIME:20270104T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-592d84cdcb52fc8a@surf-windows
+DTSTAMP:20261231T060000Z
+DTSTART:20270105T100000Z
+DTEND:20270105T120000Z
+SUMMARY:🤏 São Sebastião 6/10 · 1.8m 10s NW · 13kn NNE
+DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: low. 4 wave models say
+  1.4 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 10:00       6   1.8m  9.7s  NW   1.4m          13kn (g18) NNE cross\
+ nTue 11:00       6   1.8m  9.8s  NW   1.4m          14kn (g18) NNE cross\n
  \nNotes: Several peaks over sand and rock\, under the little church. Fewer
-  people than its neighbours.\nGenerated 2026-12-31 03:00 UTC from Open-Met
+  people than its neighbours.\nGenerated 2026-12-31 06:00 UTC from Open-Met
  eo.\n\nFull forecast: https://data.fishforecast.app/#spot=sao-sebastiao
 URL:https://data.fishforecast.app/#spot=sao-sebastiao
 LOCATION:São Sebastião
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 São Sebastião 8/10 · 2.5m 13s NW · 12kn NNE
+DESCRIPTION:🤏 São Sebastião 6/10 · 1.8m 10s NW · 13kn NNE
+TRIGGER;VALUE=DATE-TIME:20270105T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-419103566e0d75ac@surf-windows
+DTSTAMP:20261231T060000Z
+DTSTART:20270105T160000Z
+DTEND:20270105T172900Z
+SUMMARY:👍 São Sebastião 7.5/10 · 2.0m 13s NW · 13kn NNE
+DESCRIPTION:Best 7.5/10 at 17:00. Forecast confidence: low. 4 wave models s
+ ay 1.6 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 16:00     6.5   2.0m 10.5s  NW   1.7m          14kn (g19)   N cros
+ s\nTue 17:00     7.5   2.0m 12.6s  NW   1.7m          13kn (g21) NNE cross
+ \n\nNotes: Several peaks over sand and rock\, under the little church. Few
+ er people than its neighbours.\nGenerated 2026-12-31 06:00 UTC from Open-M
+ eteo.\n\nFull forecast: https://data.fishforecast.app/#spot=sao-sebastiao
+URL:https://data.fishforecast.app/#spot=sao-sebastiao
+LOCATION:São Sebastião
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 São Sebastião 7.5/10 · 2.0m 13s NW · 13kn NNE
+TRIGGER;VALUE=DATE-TIME:20270105T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-7a0b0909140ee707@surf-windows
+DTSTAMP:20261231T060000Z
+DTSTART:20270106T080000Z
+DTEND:20270106T140000Z
+SUMMARY:👍 São Sebastião 7.5/10 · 2.3m 13s NW · 10kn NNE
+DESCRIPTION:Best 7.5/10 at 11:00. Forecast confidence: low. 4 wave models s
+ ay 1.7 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 08:00     6.2   2.4m 13.0s  NW   2.2m          10kn (g22) NNE cros
+ s\nWed 09:00     6.1   2.4m 12.8s  NW   2.1m          10kn (g22) NNE cross
+ \nWed 10:00     6.8   2.4m 12.7s  NW   2.1m          10kn (g22) NNE cross\
+ nWed 11:00     7.5   2.3m 12.6s  NW   2.0m          10kn (g22) NNE cross\n
+ Wed 12:00     6.8   2.3m 12.4s  NW   2.0m          10kn (g22) NNE cross\nW
+ ed 13:00       6   2.2m 12.4s  NW   1.9m          10kn (g22) NNE cross\n\n
+ Notes: Several peaks over sand and rock\, under the little church. Fewer p
+ eople than its neighbours.\nGenerated 2026-12-31 06:00 UTC from Open-Meteo
+ .\n\nFull forecast: https://data.fishforecast.app/#spot=sao-sebastiao
+URL:https://data.fishforecast.app/#spot=sao-sebastiao
+LOCATION:São Sebastião
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 São Sebastião 7.5/10 · 2.3m 13s NW · 10kn NNE
+TRIGGER;VALUE=DATE-TIME:20270106T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-00b383070a1c3008@surf-windows
+DTSTAMP:20261231T060000Z
+DTSTART:20270106T150000Z
+DTEND:20270106T173000Z
+SUMMARY:👍 São Sebastião 7.5/10 · 2.1m 12s NW · 12kn N
+DESCRIPTION:Best 7.5/10 at 17:00. Forecast confidence: low. 4 wave models s
+ ay 1.6 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 15:00       6   2.1m 12.2s  NW   1.9m          12kn (g23)   N cros
+ s\nWed 16:00     6.9   2.1m 12.1s  NW   1.8m          12kn (g22)   N cross
+ \nWed 17:00     7.5   2.1m 12.0s  NW   1.8m          12kn (g22)   N cross\
+ n\nNotes: Several peaks over sand and rock\, under the little church. Fewe
+ r people than its neighbours.\nGenerated 2026-12-31 06:00 UTC from Open-Me
+ teo.\n\nFull forecast: https://data.fishforecast.app/#spot=sao-sebastiao
+URL:https://data.fishforecast.app/#spot=sao-sebastiao
+LOCATION:São Sebastião
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 São Sebastião 7.5/10 · 2.1m 12s NW · 12kn N
 TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT

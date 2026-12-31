@@ -8,28 +8,48 @@ X-WR-TIMEZONE:Africa/Casablanca
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from8-477f85558aad3487@surf-windows
-DTSTAMP:20261231T030000Z
-DTSTART:20270101T110000Z
-DTEND:20270101T174800Z
-SUMMARY:🔥 Killer Point 9/10 · 2.4m 16s NNW · 3kn SW
-DESCRIPTION:Best 9/10 at 12:00. Forecast confidence: high. 4 wave models sa
- y 1.8 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nFri 11:00     8.2   2.4m 16.2s NNW   1.8m           3kn (g5) SSW glassy
- \nFri 12:00       9   2.4m 16.2s NNW   1.8m           3kn (g5)  SW glassy\
- nFri 13:00       9   2.5m 16.0s NNW   1.8m           4kn (g6) WSW glassy\n
- Fri 14:00       9   2.5m 15.9s NNW   1.9m           5kn (g6)   W onshore\n
- Fri 15:00       9   2.5m 15.8s NNW   1.9m           5kn (g6) WNW onshore\n
- Fri 16:00       9   2.5m 15.7s NNW   1.9m           5kn (g7) WNW onshore\n
- Fri 17:00       9   2.5m 15.6s NNW   1.9m           5kn (g7)  NW onshore\n
- \nGenerated 2026-12-31 03:00 UTC from Open-Meteo.\n\nFull forecast: https:
- //data.fishforecast.app/#spot=killer-point
+UID:from8-849612b203dab3a9@surf-windows
+DTSTAMP:20261231T060000Z
+DTSTART:20270101T080000Z
+DTEND:20270101T100000Z
+SUMMARY:🔥 Killer Point 8.5/10 · 2.3m 16s NNW · 2kn E
+DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: high. 4 wave models 
+ say 1.7 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nFri 08:00       8   2.3m 15.5s NNW   1.5m           3kn (g5)   E glas
+ sy\nFri 09:00     8.5   2.3m 16.1s NNW   1.6m           2kn (g5)   E glass
+ y\n\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://data.fishforecast.app/#spot=killer-point
 URL:https://data.fishforecast.app/#spot=killer-point
 LOCATION:Killer Point
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Killer Point 9/10 · 2.4m 16s NNW · 3kn SW
+DESCRIPTION:🔥 Killer Point 8.5/10 · 2.3m 16s NNW · 2kn E
+TRIGGER;VALUE=DATE-TIME:20270101T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-477f85558aad3487@surf-windows
+DTSTAMP:20261231T060000Z
+DTSTART:20270101T110000Z
+DTEND:20270101T170000Z
+SUMMARY:🔥 Killer Point 9/10 · 2.4m 16s NNW · 4kn SW
+DESCRIPTION:Best 9/10 at 12:00. Forecast confidence: high. 4 wave models sa
+ y 1.8 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nFri 11:00     8.2   2.4m 16.2s NNW   1.8m           4kn (g5) SSW glassy
+ \nFri 12:00       9   2.4m 16.2s NNW   1.8m           4kn (g6)  SW glassy\
+ nFri 13:00       9   2.5m 16.0s NNW   1.8m           4kn (g6) WSW glassy\n
+ Fri 14:00       9   2.5m 15.9s NNW   1.9m           4kn (g6)   W glassy\nF
+ ri 15:00       9   2.5m 15.8s NNW   1.9m           5kn (g6) WNW glassy\nFr
+ i 16:00       9   2.5m 15.7s NNW   1.9m           6kn (g7) WNW onshore\n\n
+ Generated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ data.fishforecast.app/#spot=killer-point
+URL:https://data.fishforecast.app/#spot=killer-point
+LOCATION:Killer Point
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Killer Point 9/10 · 2.4m 16s NNW · 4kn SW
 TRIGGER;VALUE=DATE-TIME:20270101T060000Z
 END:VALARM
 END:VEVENT

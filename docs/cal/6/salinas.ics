@@ -8,78 +8,102 @@ X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-76abadb8aebe453e@surf-windows
-DTSTAMP:20261231T030000Z
-DTSTART:20270103T090000Z
-DTEND:20270103T130000Z
-SUMMARY:🤏 Salinas 6/10 · 2.4m 11s NW · 10kn WSW
-DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: low. 4 wave models say
-  2.1 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 10:00       6   2.4m 10.8s  NW   1.9m          10kn (g19) WSW cross\
- nSun 11:00       6   2.3m 10.8s  NW   1.8m           8kn (g15) WSW cross\n
- Sun 12:00       6   2.3m 10.7s  NW   1.8m           8kn (g15) WSW cross\nS
- un 13:00       6   2.2m 10.6s  NW   1.8m           9kn (g14)   W cross\n\n
- Check the webcam before you go: https://www.rcnauticosalinas.es/\nGenerate
- d 2026-12-31 03:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fis
- hforecast.app/#spot=salinas
+UID:from6-3d5467e422bc01f5@surf-windows
+DTSTAMP:20261231T060000Z
+DTSTART:20270103T130000Z
+DTEND:20270103T160000Z
+SUMMARY:🤏 Salinas 6/10 · 2.2m 10s NW · 10kn WSW
+DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: low. 4 wave models say
+  1.9 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSun 14:00       6   2.2m 10.4s  NW   1.7m          10kn (g14) WSW cross\
+ nSun 15:00       6   2.2m 10.3s  NW   1.6m          10kn (g14) WSW cross\n
+ Sun 16:00       6   2.1m 10.2s  NW   1.6m           9kn (g13) WSW cross\n\
+ nCheck the webcam before you go: https://www.rcnauticosalinas.es/\nGenerat
+ ed 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fi
+ shforecast.app/#spot=salinas
 URL:https://data.fishforecast.app/#spot=salinas
 LOCATION:Salinas
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Salinas 6/10 · 2.4m 11s NW · 10kn WSW
+DESCRIPTION:🤏 Salinas 6/10 · 2.2m 10s NW · 10kn WSW
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-485a0c5ff3e7213b@surf-windows
-DTSTAMP:20261231T030000Z
+DTSTAMP:20261231T060000Z
 DTSTART:20270104T080000Z
 DTEND:20270104T180000Z
-SUMMARY:🔥 Salinas 8/10 · 2.0m 10s WNW · 4kn S
+SUMMARY:🔥 Salinas 8/10 · 2.0m 10s WNW · 4kn SSE
 DESCRIPTION:Best 8/10 at 15:00. Forecast confidence: low. 4 wave models say
   1.8 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 09:00       6   2.2m  9.0s   W   1.5m           6kn (g9) ESE cross\n
- Mon 10:00       7   2.1m  9.2s   W   1.5m           5kn (g8) ESE offshore\
- nMon 11:00       7   2.1m  9.4s   W   1.4m           5kn (g8) ESE glassy\n
- Mon 12:00       7   2.0m  9.7s   W   1.4m           4kn (g8)  SE glassy\nM
- on 13:00       6   2.0m  8.7s   W   1.3m           4kn (g8) SSE glassy\nMo
- n 14:00       6   2.0m  8.6s   W   1.4m           4kn (g9) SSE glassy\nMon
-  15:00       8   2.0m  9.5s WNW   1.4m           4kn (g9)   S glassy\nMon 
- 16:00       8   2.0m  9.6s WNW   1.3m           4kn (g9)   S glassy\nMon 1
- 7:00       7   1.9m  9.8s WNW   1.3m           6kn (g13) SSW cross\nMon 18
- :00       7   1.9m  9.9s WNW   1.3m           8kn (g14)  SW cross\n\nCheck
-  the webcam before you go: https://www.rcnauticosalinas.es/\nGenerated 202
- 6-12-31 03:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishfore
- cast.app/#spot=salinas
+ \nMon 09:00       6   2.2m  9.0s   W   1.5m           4kn (g9) ESE glassy\
+ nMon 10:00       7   2.1m  9.2s   W   1.5m           4kn (g8) ESE glassy\n
+ Mon 11:00       7   2.1m  9.4s   W   1.4m           4kn (g8)  SE glassy\nM
+ on 12:00       7   2.0m  9.7s   W   1.4m           4kn (g8)  SE glassy\nMo
+ n 13:00       6   2.0m  8.7s   W   1.3m           4kn (g8)  SE glassy\nMon
+  14:00       6   2.0m  8.6s   W   1.4m           4kn (g9)   S glassy\nMon 
+ 15:00       8   2.0m  9.5s WNW   1.4m           4kn (g9) SSE glassy\nMon 1
+ 6:00       8   2.0m  9.6s WNW   1.3m           4kn (g9) SSE glassy\nMon 17
+ :00       7   1.9m  9.8s WNW   1.3m           6kn (g13)  SW cross\nMon 18:
+ 00       7   1.9m  9.9s WNW   1.3m           8kn (g14)  SW cross\n\nCheck 
+ the webcam before you go: https://www.rcnauticosalinas.es/\nGenerated 2026
+ -12-31 06:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforec
+ ast.app/#spot=salinas
 URL:https://data.fishforecast.app/#spot=salinas
 LOCATION:Salinas
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Salinas 8/10 · 2.0m 10s WNW · 4kn S
+DESCRIPTION:🔥 Salinas 8/10 · 2.0m 10s WNW · 4kn SSE
 TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:from6-75bbcf1d18460036@surf-windows
+DTSTAMP:20261231T060000Z
+DTSTART:20270105T080000Z
+DTEND:20270105T130000Z
+SUMMARY:👍 Salinas 7/10 · 2.2m 10s WNW · 8kn WSW
+DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low. 4 wave models say
+  1.5 to 3.1 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 09:00       7   2.2m  9.9s WNW   1.5m           8kn (g24) WSW cross\
+ nTue 10:00       7   2.2m 10.1s WNW   1.4m           8kn (g24) WSW cross\n
+ Tue 11:00       7   2.2m 10.3s WNW   1.5m           7kn (g24)   W cross\nT
+ ue 12:00     6.5   2.2m 10.2s WNW   1.5m           6kn (g24)   W onshore\n
+ Tue 13:00     6.5   2.2m 10.2s WNW   1.5m           5kn (g24)   W glassy\n
+ \nCheck the webcam before you go: https://www.rcnauticosalinas.es/\nGenera
+ ted 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull forecast: https://data.f
+ ishforecast.app/#spot=salinas
+URL:https://data.fishforecast.app/#spot=salinas
+LOCATION:Salinas
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Salinas 7/10 · 2.2m 10s WNW · 8kn WSW
+TRIGGER;VALUE=DATE-TIME:20270105T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from6-2b6348a2f2f1bc36@surf-windows
-DTSTAMP:20261231T030000Z
+DTSTAMP:20261231T060000Z
 DTSTART:20270106T160000Z
 DTEND:20270106T170200Z
-SUMMARY:🤏 Salinas 6/10 · 2.7m 13s NW · 9kn W
+SUMMARY:🤏 Salinas 6/10 · 2.7m 13s NW · 10kn WNW
 DESCRIPTION:Best 6/10 at 17:00. Forecast confidence: low. 4 wave models say
   2.4 to 3.4 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 17:00       6   2.7m 12.8s  NW   2.2m           9kn (g18)   W onshor
+ \nWed 17:00       6   2.7m 12.8s  NW   2.2m          10kn (g18) WNW onshor
  e\nWed 18:00       6   2.6m 12.5s  NW   2.1m           8kn (g19)   W onsho
  re\n\nCheck the webcam before you go: https://www.rcnauticosalinas.es/\nGe
- nerated 2026-12-31 03:00 UTC from Open-Meteo.\n\nFull forecast: https://da
+ nerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull forecast: https://da
  ta.fishforecast.app/#spot=salinas
 URL:https://data.fishforecast.app/#spot=salinas
 LOCATION:Salinas
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Salinas 6/10 · 2.7m 13s NW · 9kn W
+DESCRIPTION:🤏 Salinas 6/10 · 2.7m 13s NW · 10kn WNW
 TRIGGER;VALUE=DATE-TIME:20270106T050000Z
 END:VALARM
 END:VEVENT

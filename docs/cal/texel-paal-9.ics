@@ -9,27 +9,49 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:9b2ae0447f2a7437@surf-windows
-DTSTAMP:20261231T030000Z
+DTSTAMP:20261231T060000Z
 DTSTART:20270101T120000Z
 DTEND:20270101T153400Z
-SUMMARY:👍 Texel (Paal 9) 6.8/10 · 1.3m 6s W · 12kn ESE
-DESCRIPTION:Best 6.8/10 at 15:00. Forecast confidence: medium. 5 wave model
- s say 1.2 to 1.4 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nFri 13:00       5   1.5m  6.5s   W   1.3m          14kn (g20) SSE c
- ross\nFri 14:00     6.5   1.4m  6.4s   W   1.2m          13kn (g19)  SE of
- fshore\nFri 15:00     6.8   1.3m  6.3s   W   1.1m          12kn (g18) ESE 
- offshore\nFri 16:00     5.5   1.3m  6.2s   W   1.0m          13kn (g18)   
- E offshore\n\nCheck the webcam before you go: https://texelinformatie.nl/w
- ebcams-texel/webcam-surfstrand-paal-9/\nGenerated 2026-12-31 03:00 UTC fro
- m Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=texel-
- paal-9
+SUMMARY:👍 Texel (Paal 9) 7/10 · 1.3m 6s W · 15kn E
+DESCRIPTION:Best 7/10 at 16:00. Forecast confidence: medium. 5 wave models 
+ say 1.1 to 1.3 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nFri 13:00       5   1.5m  6.5s   W   1.3m          14kn (g21) SSE cro
+ ss\nFri 14:00     6.5   1.4m  6.3s   W   1.1m          13kn (g19)  SE offs
+ hore\nFri 15:00     6.8   1.3m  6.3s   W   1.1m          13kn (g19) ESE of
+ fshore\nFri 16:00       7   1.3m  6.2s   W   1.0m          15kn (g20)   E 
+ offshore\n\nCheck the webcam before you go: https://texelinformatie.nl/web
+ cams-texel/webcam-surfstrand-paal-9/\nGenerated 2026-12-31 06:00 UTC from 
+ Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=texel-pa
+ al-9
 URL:https://data.fishforecast.app/#spot=texel-paal-9
 LOCATION:Texel (Paal 9)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Texel (Paal 9) 6.8/10 · 1.3m 6s W · 12kn ESE
+DESCRIPTION:👍 Texel (Paal 9) 7/10 · 1.3m 6s W · 15kn E
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:4584fc3fa79472a5@surf-windows
+DTSTAMP:20261231T060000Z
+DTSTART:20270103T090000Z
+DTEND:20270103T110000Z
+SUMMARY:🤏 Texel (Paal 9) 5/10 · 2.1m 8s NW · 18kn WNW
+DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low. 4 wave models say
+  1.8 to 3.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSun 10:00       5   2.1m  8.4s  NW   1.9m          18kn (g24) WNW onshor
+ e\nSun 11:00       5   2.0m  8.4s  NW   1.8m          19kn (g24) WNW onsho
+ re\n\nCheck the webcam before you go: https://texelinformatie.nl/webcams-t
+ exel/webcam-surfstrand-paal-9/\nGenerated 2026-12-31 06:00 UTC from Open-M
+ eteo.\n\nFull forecast: https://data.fishforecast.app/#spot=texel-paal-9
+URL:https://data.fishforecast.app/#spot=texel-paal-9
+LOCATION:Texel (Paal 9)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Texel (Paal 9) 5/10 · 2.1m 8s NW · 18kn WNW
+TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

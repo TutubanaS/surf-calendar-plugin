@@ -7,4 +7,31 @@ X-WR-CALNAME:Surf: Cave (Ericeira) (7/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from7-3a19e97a0b9e709b@surf-windows
+DTSTAMP:20261231T060000Z
+DTSTART:20270106T110000Z
+DTEND:20270106T173000Z
+SUMMARY:👍 Cave (Ericeira) 7.5/10 · 2.3m 13s NW · 10kn NNE
+DESCRIPTION:Best 7.5/10 at 11:00. Forecast confidence: low. 4 wave models s
+ ay 1.7 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 11:00     7.5   2.3m 12.6s  NW   2.2m          10kn (g22) NNE cros
+ s\nWed 12:00     7.5   2.3m 12.4s  NW   2.2m          10kn (g22) NNE cross
+ \nWed 13:00     7.5   2.2m 12.4s  NW   2.1m          10kn (g22) NNE cross\
+ nWed 14:00     7.5   2.2m 12.3s  NW   2.1m          11kn (g22)   N cross\n
+ Wed 15:00     7.5   2.1m 12.2s  NW   2.1m          12kn (g23)   N cross\nW
+ ed 16:00     7.5   2.1m 12.1s  NW   2.0m          12kn (g22)   N cross\nWe
+ d 17:00     7.5   2.1m 12.0s  NW   2.0m          12kn (g22)   N cross\n\nN
+ otes: Slab over very shallow rock\, also called Sete Bafos. Experts only.\
+ nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ /data.fishforecast.app/#spot=ericeira-cave
+URL:https://data.fishforecast.app/#spot=ericeira-cave
+LOCATION:Cave (Ericeira)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Cave (Ericeira) 7.5/10 · 2.3m 13s NW · 10kn NNE
+TRIGGER;VALUE=DATE-TIME:20270106T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

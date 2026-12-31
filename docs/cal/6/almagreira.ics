@@ -9,24 +9,76 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-fcbd87b5796b17b3@surf-windows
-DTSTAMP:20261231T030000Z
+DTSTAMP:20261231T060000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T110000Z
-SUMMARY:👍 Almagreira 7/10 · 2.5m 11s NW · 6kn WNW
-DESCRIPTION:Best 7/10 at 10:00. Forecast confidence: low. 4 wave models say
-  2.3 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 08:00       6   2.6m 11.1s  NW   2.1m          10kn (g16)  NW onshor
- e\nSun 09:00       6   2.6m 11.0s  NW   2.1m           8kn (g14)  NW onsho
- re\nSun 10:00       7   2.5m 11.0s  NW   2.0m           6kn (g11) WNW onsh
- ore\n\nGenerated 2026-12-31 03:00 UTC from Open-Meteo.\n\nFull forecast: h
+SUMMARY:🤏 Almagreira 6/10 · 2.6m 11s NW · 12kn NW
+DESCRIPTION:Best 6/10 at 08:00. Forecast confidence: low. 4 wave models say
+  2.6 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSun 08:00       6   2.6m 11.1s  NW   2.2m          12kn (g16)  NW onshor
+ e\nSun 09:00       6   2.6m 11.1s  NW   2.1m          10kn (g15)  NW onsho
+ re\nSun 10:00       6   2.5m 11.0s  NW   2.1m           9kn (g14)  NW onsh
+ ore\n\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull forecast: h
  ttps://data.fishforecast.app/#spot=almagreira
 URL:https://data.fishforecast.app/#spot=almagreira
 LOCATION:Almagreira
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Almagreira 7/10 · 2.5m 11s NW · 6kn WNW
+DESCRIPTION:🤏 Almagreira 6/10 · 2.6m 11s NW · 12kn NW
 TRIGGER;VALUE=DATE-TIME:20270103T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-12f9197aca922a78@surf-windows
+DTSTAMP:20261231T060000Z
+DTSTART:20270105T140000Z
+DTEND:20270105T172700Z
+SUMMARY:🤏 Almagreira 6/10 · 2.0m 11s NW · 11kn N
+DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: low. 4 wave models say
+  1.5 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 14:00       6   2.0m 11.5s  NW   1.7m          11kn (g17)   N onshor
+ e\nTue 15:00       6   2.0m 11.6s  NW   1.8m          11kn (g17)   N onsho
+ re\nTue 16:00       6   2.1m 11.4s  NW   1.8m          10kn (g18)   N onsh
+ ore\nTue 17:00       6   2.1m 11.1s  NW   1.8m          10kn (g18) NNE ons
+ hore\n\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://data.fishforecast.app/#spot=almagreira
+URL:https://data.fishforecast.app/#spot=almagreira
+LOCATION:Almagreira
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Almagreira 6/10 · 2.0m 11s NW · 11kn N
+TRIGGER;VALUE=DATE-TIME:20270105T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-e56e6b822321d0ad@surf-windows
+DTSTAMP:20261231T060000Z
+DTSTART:20270106T080000Z
+DTEND:20270106T172800Z
+SUMMARY:🔥 Almagreira 8.5/10 · 2.5m 13s NW · 8kn NNE
+DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: low. 4 wave models s
+ ay 1.8 to 3.2 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 08:00     6.5   2.6m 12.9s  NW   2.3m           8kn (g22) NNE cros
+ s\nWed 09:00     8.5   2.5m 12.7s  NW   2.3m           8kn (g21) NNE cross
+ \nWed 10:00     8.5   2.5m 12.6s  NW   2.2m           8kn (g21) NNE cross\
+ nWed 11:00     8.5   2.4m 12.5s  NW   2.1m           8kn (g21) NNE cross\n
+ Wed 12:00       7   2.4m 12.4s  NW   2.1m           8kn (g22) NNE cross\nW
+ ed 13:00       6   2.4m 12.3s  NW   2.0m           9kn (g22) NNE onshore\n
+ Wed 14:00       6   2.3m 12.2s  NW   2.0m           9kn (g21) NNE onshore\
+ nWed 15:00       6   2.3m 12.2s  NW   2.0m           9kn (g20)   N onshore
+ \nWed 16:00       6   2.2m 12.1s  NW   1.9m          10kn (g19)   N onshor
+ e\nWed 17:00       6   2.2m 12.0s  NW   1.9m          10kn (g19) NNE onsho
+ re\n\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ tps://data.fishforecast.app/#spot=almagreira
+URL:https://data.fishforecast.app/#spot=almagreira
+LOCATION:Almagreira
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Almagreira 8.5/10 · 2.5m 13s NW · 8kn NNE
+TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -9,25 +9,44 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-56d608cc23ba2609@surf-windows
-DTSTAMP:20261231T030000Z
+DTSTAMP:20261231T060000Z
 DTSTART:20270101T080000Z
+DTEND:20270101T100000Z
+SUMMARY:👍 Banana Point (Aourir) 7/10 · 2.0m 13s NNW · 3kn E
+DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: medium. 4 wave models 
+ say 1.2 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nFri 08:00       7   2.0m 13.3s NNW   1.1m           3kn (g5)   E glas
+ sy\nFri 09:00       6   2.0m 16.0s NNW   1.1m           3kn (g5) ESE glass
+ y\n\nCheck the webcam before you go: https://en.in2thebeach.es/webcam/121/
+ banana-beach/\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull for
+ ecast: https://data.fishforecast.app/#spot=banana-point
+URL:https://data.fishforecast.app/#spot=banana-point
+LOCATION:Banana Point (Aourir)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Banana Point (Aourir) 7/10 · 2.0m 13s NNW · 3kn E
+TRIGGER;VALUE=DATE-TIME:20270101T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-0d253f9f1e85a6c5@surf-windows
+DTSTAMP:20261231T060000Z
+DTSTART:20270101T110000Z
 DTEND:20270101T174800Z
 SUMMARY:🔥 Banana Point (Aourir) 8.5/10 · 2.1m 16s NNW · 4kn WSW
 DESCRIPTION:Best 8.5/10 at 13:00. Forecast confidence: medium. 4 wave model
  s say 1.3 to 2.7 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nFri 08:00       6   2.0m 13.3s NNW   1.1m           3kn (g4) ESE gl
- assy\nFri 09:00       6   2.0m 16.0s NNW   1.1m           3kn (g5)  SE gla
- ssy\nFri 10:00     6.3   2.0m 16.2s NNW   1.1m           2kn (g4)   S glas
- sy\nFri 11:00     6.7   2.0m 16.2s NNW   1.2m           3kn (g4)   S glass
- y\nFri 12:00     7.5   2.1m 16.2s NNW   1.2m           3kn (g4)  SW glassy
- \nFri 13:00     8.5   2.1m 16.0s NNW   1.2m           4kn (g6) WSW glassy\
- nFri 14:00     8.5   2.1m 15.9s NNW   1.2m           6kn (g7)   W onshore\
- nFri 15:00     6.5   2.2m 15.8s NNW   1.3m           6kn (g8) WNW onshore\
- nFri 16:00     6.5   2.2m 15.7s NNW   1.3m           6kn (g8) WNW onshore\
- nFri 17:00     8.5   2.2m 15.6s NNW   1.3m           6kn (g7) WNW onshore\
- n\nCheck the webcam before you go: https://en.in2thebeach.es/webcam/121/ba
- nana-beach/\nGenerated 2026-12-31 03:00 UTC from Open-Meteo.\n\nFull forec
- ast: https://data.fishforecast.app/#spot=banana-point
+  wind\nFri 11:00     6.7   2.0m 16.2s NNW   1.2m           4kn (g5)   S gl
+ assy\nFri 12:00     7.5   2.1m 16.2s NNW   1.2m           4kn (g5)  SW gla
+ ssy\nFri 13:00     8.5   2.1m 16.0s NNW   1.2m           4kn (g7) WSW glas
+ sy\nFri 14:00     8.5   2.1m 15.9s NNW   1.2m           5kn (g7)   W onsho
+ re\nFri 15:00     6.5   2.2m 15.8s NNW   1.3m           6kn (g8) WNW onsho
+ re\nFri 16:00     6.5   2.2m 15.7s NNW   1.3m           6kn (g8) WNW onsho
+ re\nFri 17:00     6.5   2.2m 15.6s NNW   1.3m           6kn (g7)  NW onsho
+ re\n\nCheck the webcam before you go: https://en.in2thebeach.es/webcam/121
+ /banana-beach/\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull fo
+ recast: https://data.fishforecast.app/#spot=banana-point
 URL:https://data.fishforecast.app/#spot=banana-point
 LOCATION:Banana Point (Aourir)
 TRANSP:TRANSPARENT
@@ -39,23 +58,45 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-d77572e47d84809f@surf-windows
-DTSTAMP:20261231T030000Z
+DTSTAMP:20261231T060000Z
 DTSTART:20270102T080000Z
 DTEND:20270102T100000Z
-SUMMARY:👍 Banana Point (Aourir) 7.8/10 · 1.9m 14s NNW · 3kn NE
+SUMMARY:👍 Banana Point (Aourir) 7.8/10 · 1.9m 14s NNW · 2kn NE
 DESCRIPTION:Best 7.8/10 at 08:00. Forecast confidence: low. 4 wave models s
  ay 1.2 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nSat 08:00     7.8   1.9m 14.3s NNW   1.0m           3kn (g4)  NE glass
+ nd\nSat 08:00     7.8   1.9m 14.3s NNW   1.0m           2kn (g4)  NE glass
  y\nSat 09:00       7   1.8m 14.1s NNW   1.0m           3kn (g6) NNE glassy
  \n\nCheck the webcam before you go: https://en.in2thebeach.es/webcam/121/b
- anana-beach/\nGenerated 2026-12-31 03:00 UTC from Open-Meteo.\n\nFull fore
+ anana-beach/\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull fore
  cast: https://data.fishforecast.app/#spot=banana-point
 URL:https://data.fishforecast.app/#spot=banana-point
 LOCATION:Banana Point (Aourir)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Banana Point (Aourir) 7.8/10 · 1.9m 14s NNW · 3kn NE
+DESCRIPTION:👍 Banana Point (Aourir) 7.8/10 · 1.9m 14s NNW · 2kn NE
+TRIGGER;VALUE=DATE-TIME:20270102T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-9097f0fb3acac5f0@surf-windows
+DTSTAMP:20261231T060000Z
+DTSTART:20270102T120000Z
+DTEND:20270102T140000Z
+SUMMARY:👍 Banana Point (Aourir) 7.5/10 · 1.7m 14s NNW · 6kn WNW
+DESCRIPTION:Best 7.5/10 at 13:00. Forecast confidence: low. 4 wave models s
+ ay 1.1 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSat 12:00     6.5   1.7m 13.8s NNW   0.9m           4kn (g4)   W glass
+ y\nSat 13:00     7.5   1.7m 13.7s NNW   0.9m           6kn (g6) WNW onshor
+ e\n\nCheck the webcam before you go: https://en.in2thebeach.es/webcam/121/
+ banana-beach/\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull for
+ ecast: https://data.fishforecast.app/#spot=banana-point
+URL:https://data.fishforecast.app/#spot=banana-point
+LOCATION:Banana Point (Aourir)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Banana Point (Aourir) 7.5/10 · 1.7m 14s NNW · 6kn WNW
 TRIGGER;VALUE=DATE-TIME:20270102T060000Z
 END:VALARM
 END:VEVENT
