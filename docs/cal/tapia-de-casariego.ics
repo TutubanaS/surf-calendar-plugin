@@ -9,18 +9,18 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:2bac93cef8739f81@surf-windows
-DTSTAMP:20261231T000000Z
+DTSTAMP:20261231T030000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T110000Z
 SUMMARY:🤏 Tapia de Casariego 5.5/10 · 2.3m 11s NW · 10kn WSW
 DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low. 4 wave models s
- ay 1.8 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nSun 09:00     5.5   2.3m 10.8s  NW   1.6m          10kn (g16) WSW cros
- s\nSun 10:00     5.5   2.3m 10.8s  NW   1.5m          11kn (g16) WSW cross
- \nSun 11:00     5.3   2.2m 10.7s  NW   1.5m          11kn (g13) WSW cross\
+ ay 1.9 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSun 09:00     5.5   2.3m 10.7s  NW   1.6m          10kn (g17) WSW cros
+ s\nSun 10:00     5.5   2.2m 10.4s  NW   1.6m          11kn (g17) WSW cross
+ \nSun 11:00     5.3   2.2m 10.6s  NW   1.5m          11kn (g17) WSW cross\
  n\nCheck the webcam before you go: https://www.webcamsdeasturias.com/astur
  ias/occidente/tapia-de-casariego/tapia-de-casariego/playa-de-tapia-anguile
- iro-o-la-grande-hd/114/\nGenerated 2026-12-31 00:00 UTC from Open-Meteo.\n
+ iro-o-la-grande-hd/114/\nGenerated 2026-12-31 03:00 UTC from Open-Meteo.\n
  \nFull forecast: https://data.fishforecast.app/#spot=tapia-de-casariego
 URL:https://data.fishforecast.app/#spot=tapia-de-casariego
 LOCATION:Tapia de Casariego
@@ -32,59 +32,154 @@ TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:ecdb6c159087dc86@surf-windows
+DTSTAMP:20261231T030000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T170300Z
+SUMMARY:🤏 Tapia de Casariego 6/10 · 2.2m 9s NW · 13kn WSW
+DESCRIPTION:Best 6/10 at 18:00. Forecast confidence: low. 4 wave models say
+  1.8 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSun 16:00     5.2   2.0m 10.1s  NW   1.4m          10kn (g10) WSW cross\
+ nSun 17:00       5   2.2m 10.1s  NW   1.3m          10kn (g11)   W onshore
+ \nSun 18:00       6   2.2m  9.4s  NW   1.3m          13kn (g15) WSW cross\
+ n\nCheck the webcam before you go: https://www.webcamsdeasturias.com/astur
+ ias/occidente/tapia-de-casariego/tapia-de-casariego/playa-de-tapia-anguile
+ iro-o-la-grande-hd/114/\nGenerated 2026-12-31 03:00 UTC from Open-Meteo.\n
+ \nFull forecast: https://data.fishforecast.app/#spot=tapia-de-casariego
+URL:https://data.fishforecast.app/#spot=tapia-de-casariego
+LOCATION:Tapia de Casariego
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Tapia de Casariego 6/10 · 2.2m 9s NW · 13kn WSW
+TRIGGER;VALUE=DATE-TIME:20270103T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e84d45b1a6cb8b9a@surf-windows
+DTSTAMP:20261231T030000Z
+DTSTART:20270104T080000Z
+DTEND:20270104T120000Z
+SUMMARY:👍 Tapia de Casariego 7/10 · 2.0m 10s WNW · 6kn SSW
+DESCRIPTION:Best 7/10 at 11:00. Forecast confidence: low. 4 wave models say
+  1.7 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 09:00     5.5   2.1m  9.5s WNW   1.3m           9kn (g10) SSW cross\
+ nMon 10:00     5.5   2.1m  9.5s WNW   1.4m           8kn (g7) SSW cross\nM
+ on 11:00       7   2.0m  9.5s WNW   1.4m           6kn (g19) SSW cross\nMo
+ n 12:00     6.7   2.0m  9.5s WNW   1.4m           7kn (g19) SSW cross\n\nC
+ heck the webcam before you go: https://www.webcamsdeasturias.com/asturias/
+ occidente/tapia-de-casariego/tapia-de-casariego/playa-de-tapia-anguileiro-
+ o-la-grande-hd/114/\nGenerated 2026-12-31 03:00 UTC from Open-Meteo.\n\nFu
+ ll forecast: https://data.fishforecast.app/#spot=tapia-de-casariego
+URL:https://data.fishforecast.app/#spot=tapia-de-casariego
+LOCATION:Tapia de Casariego
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Tapia de Casariego 7/10 · 2.0m 10s WNW · 6kn SSW
+TRIGGER;VALUE=DATE-TIME:20270104T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:74b07bc3a5f58576@surf-windows
+DTSTAMP:20261231T030000Z
+DTSTART:20270104T130000Z
+DTEND:20270104T160000Z
+SUMMARY:🤏 Tapia de Casariego 5.8/10 · 1.8m 10s WNW · 4kn S
+DESCRIPTION:Best 5.8/10 at 16:00. Forecast confidence: low. 4 wave models s
+ ay 1.6 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nMon 14:00     5.5   1.9m  9.5s WNW   1.3m           6kn (g24)   S offs
+ hore\nMon 15:00     5.5   1.8m  9.5s WNW   1.3m           5kn (g24) SSE of
+ fshore\nMon 16:00     5.8   1.8m  9.6s WNW   1.2m           4kn (g24)   S 
+ glassy\n\nCheck the webcam before you go: https://www.webcamsdeasturias.co
+ m/asturias/occidente/tapia-de-casariego/tapia-de-casariego/playa-de-tapia-
+ anguileiro-o-la-grande-hd/114/\nGenerated 2026-12-31 03:00 UTC from Open-M
+ eteo.\n\nFull forecast: https://data.fishforecast.app/#spot=tapia-de-casar
+ iego
+URL:https://data.fishforecast.app/#spot=tapia-de-casariego
+LOCATION:Tapia de Casariego
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Tapia de Casariego 5.8/10 · 1.8m 10s WNW · 4kn S
+TRIGGER;VALUE=DATE-TIME:20270104T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:31949642191cc09b@surf-windows
-DTSTAMP:20261231T000000Z
+DTSTAMP:20261231T030000Z
 DTSTART:20270105T080000Z
-DTEND:20270105T130000Z
-SUMMARY:👍 Tapia de Casariego 6.5/10 · 2.6m 12s WNW · 9kn WSW
-DESCRIPTION:Best 6.5/10 at 13:00. Forecast confidence: low. 4 wave models s
- ay 1.4 to 5.1 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 09:00       6   2.0m  9.9s WNW   1.4m           7kn (g20) WSW cros
- s\nTue 10:00       6   2.1m 10.9s WNW   1.5m           7kn (g19) WSW cross
- \nTue 11:00       6   2.3m 10.7s WNW   1.5m           8kn (g19) WSW cross\
- nTue 12:00       6   2.4m 11.4s WNW   1.7m           9kn (g18) WSW cross\n
- Tue 13:00     6.5   2.6m 12.0s WNW   2.0m           9kn (g18) WSW cross\n\
+DTEND:20270105T110000Z
+SUMMARY:🤏 Tapia de Casariego 6/10 · 2.0m 10s WNW · 7kn WSW
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low. 4 wave models say
+  1.4 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 09:00       6   2.0m 10.2s WNW   1.2m           7kn (g18) WSW cross\
+ nTue 10:00       6   2.0m 10.2s WNW   1.2m           7kn (g17) WSW cross\n
+ Tue 11:00       6   2.0m 10.1s WNW   1.3m           8kn (g16) WSW cross\n\
  nCheck the webcam before you go: https://www.webcamsdeasturias.com/asturia
  s/occidente/tapia-de-casariego/tapia-de-casariego/playa-de-tapia-anguileir
- o-o-la-grande-hd/114/\nGenerated 2026-12-31 00:00 UTC from Open-Meteo.\n\n
+ o-o-la-grande-hd/114/\nGenerated 2026-12-31 03:00 UTC from Open-Meteo.\n\n
  Full forecast: https://data.fishforecast.app/#spot=tapia-de-casariego
 URL:https://data.fishforecast.app/#spot=tapia-de-casariego
 LOCATION:Tapia de Casariego
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Tapia de Casariego 6.5/10 · 2.6m 12s WNW · 9kn WSW
+DESCRIPTION:🤏 Tapia de Casariego 6/10 · 2.0m 10s WNW · 7kn WSW
+TRIGGER;VALUE=DATE-TIME:20270105T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:21c3a54a95f7a226@surf-windows
+DTSTAMP:20261231T030000Z
+DTSTART:20270105T140000Z
+DTEND:20270105T160000Z
+SUMMARY:🤏 Tapia de Casariego 5/10 · 2.4m 13s WNW · 8kn WNW
+DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: low. 4 wave models say
+  1.7 to 5.0 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 15:00       5   2.4m 13.1s WNW   1.9m           8kn (g19) WNW onshor
+ e\nTue 16:00       5   2.6m 14.6s  NW   2.3m          10kn (g20) WNW onsho
+ re\n\nCheck the webcam before you go: https://www.webcamsdeasturias.com/as
+ turias/occidente/tapia-de-casariego/tapia-de-casariego/playa-de-tapia-angu
+ ileiro-o-la-grande-hd/114/\nGenerated 2026-12-31 03:00 UTC from Open-Meteo
+ .\n\nFull forecast: https://data.fishforecast.app/#spot=tapia-de-casariego
+URL:https://data.fishforecast.app/#spot=tapia-de-casariego
+LOCATION:Tapia de Casariego
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Tapia de Casariego 5/10 · 2.4m 13s WNW · 8kn WNW
 TRIGGER;VALUE=DATE-TIME:20270105T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:1372706ed2433c31@surf-windows
-DTSTAMP:20261231T000000Z
+DTSTAMP:20261231T030000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T170600Z
-SUMMARY:🔥 Tapia de Casariego 9/10 · 2.6m 13s NW · 8kn SW
+SUMMARY:🔥 Tapia de Casariego 9/10 · 2.8m 13s NW · 8kn SW
 DESCRIPTION:Best 9/10 at 13:00. Forecast confidence: low. 4 wave models say
-  2.4 to 3.3 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 09:00       6   3.0m 13.7s  NW   2.5m           9kn (g20)  SW cross\
- nWed 10:00     5.5   2.9m 13.4s  NW   2.3m           9kn (g20)  SW cross\n
- Wed 11:00     7.5   2.8m 13.3s  NW   2.3m           9kn (g21)  SW cross\nW
- ed 12:00     7.5   2.7m 13.2s  NW   2.3m           8kn (g20)  SW cross\nWe
- d 13:00       9   2.6m 13.1s  NW   2.2m           8kn (g19)  SW cross\nWed
-  14:00     7.7   2.6m 12.9s  NW   2.1m           7kn (g18) WSW cross\nWed 
- 15:00       7   2.5m 12.6s  NW   2.0m           6kn (g18) WSW cross\nWed 1
- 6:00       7   2.5m 12.4s  NW   1.9m           6kn (g17)   W cross\nWed 17
- :00     7.1   2.4m 12.3s  NW   1.9m           6kn (g17)   W cross\nWed 18:
- 00     7.4   2.4m 12.2s  NW   1.9m           6kn (g17)   W onshore\n\nChec
+  2.2 to 3.3 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 09:00       6   3.1m 13.7s  NW   2.5m           9kn (g12)  SW cross\
+ nWed 10:00     5.5   3.0m 13.4s  NW   2.4m           9kn (g12)  SW cross\n
+ Wed 11:00     5.5   3.0m 13.3s  NW   2.3m           9kn (g12)  SW cross\nW
+ ed 12:00     7.5   2.9m 13.3s  NW   2.2m           8kn (g12)  SW cross\nWe
+ d 13:00       9   2.8m 13.2s  NW   2.1m           8kn (g12)  SW cross\nWed
+  14:00     7.7   2.7m 12.9s  NW   2.0m           7kn (g12) WSW cross\nWed 
+ 15:00       7   2.6m 12.6s  NW   1.9m           6kn (g12) WSW cross\nWed 1
+ 6:00       7   2.5m 12.4s  NW   1.9m           6kn (g13)   W cross\nWed 17
+ :00     7.1   2.5m 12.3s  NW   1.8m           6kn (g13)   W cross\nWed 18:
+ 00     7.4   2.4m 12.2s  NW   1.8m           6kn (g13)   W onshore\n\nChec
  k the webcam before you go: https://www.webcamsdeasturias.com/asturias/occ
  idente/tapia-de-casariego/tapia-de-casariego/playa-de-tapia-anguileiro-o-l
- a-grande-hd/114/\nGenerated 2026-12-31 00:00 UTC from Open-Meteo.\n\nFull 
+ a-grande-hd/114/\nGenerated 2026-12-31 03:00 UTC from Open-Meteo.\n\nFull 
  forecast: https://data.fishforecast.app/#spot=tapia-de-casariego
 URL:https://data.fishforecast.app/#spot=tapia-de-casariego
 LOCATION:Tapia de Casariego
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Tapia de Casariego 9/10 · 2.6m 13s NW · 8kn SW
+DESCRIPTION:🔥 Tapia de Casariego 9/10 · 2.8m 13s NW · 8kn SW
 TRIGGER;VALUE=DATE-TIME:20270106T050000Z
 END:VALARM
 END:VEVENT

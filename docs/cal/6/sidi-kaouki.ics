@@ -9,18 +9,18 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-443033bcbdb9aae9@surf-windows
-DTSTAMP:20261231T000000Z
+DTSTAMP:20261231T030000Z
 DTSTART:20261231T080000Z
 DTEND:20261231T120000Z
 SUMMARY:👍 Sidi Kaouki 7/10 · 1.5m 14s NW · 7kn NE
 DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: high. 5 wave models sa
  y 1.1 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  win
  d\nThu 08:00       7   1.5m 13.7s  NW   0.9m           7kn (g9)  NE cross\
- nThu 09:00       7   1.5m 13.7s  NW   0.8m           6kn (g10)  NE cross\n
- Thu 10:00       7   1.5m 13.7s  NW   0.8m           6kn (g9)  NE cross\nTh
- u 11:00       7   1.5m 13.6s  NW   0.8m           8kn (g10) NNE cross\n\nG
- enerated 2026-12-31 00:00 UTC from Open-Meteo.\n\nFull forecast: https://d
- ata.fishforecast.app/#spot=sidi-kaouki
+ nThu 09:00       7   1.5m 13.7s  NW   0.9m           6kn (g10)  NE cross\n
+ Thu 10:00       7   1.5m 13.7s  NW   0.9m           6kn (g10)  NE cross\nT
+ hu 11:00       7   1.5m 13.6s  NW   0.8m           8kn (g10) NNE cross\n\n
+ Generated 2026-12-31 03:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ data.fishforecast.app/#spot=sidi-kaouki
 URL:https://data.fishforecast.app/#spot=sidi-kaouki
 LOCATION:Sidi Kaouki
 TRANSP:TRANSPARENT
@@ -32,27 +32,52 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-ca78b8a32ffe480d@surf-windows
-DTSTAMP:20261231T000000Z
+DTSTAMP:20261231T030000Z
 DTSTART:20270102T080000Z
 DTEND:20270102T140000Z
-SUMMARY:🔥 Sidi Kaouki 8/10 · 2.7m 14s NNW · 7kn NE
+SUMMARY:🔥 Sidi Kaouki 8/10 · 2.7m 14s NNW · 6kn NE
 DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: medium. 5 wave models 
- say 2.5 to 3.1 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSat 08:00       8   2.7m 14.2s NNW   1.6m           7kn (g10)  NE cro
- ss\nSat 09:00       8   2.6m 14.2s NNW   1.6m           6kn (g10)  NE cros
- s\nSat 10:00       8   2.6m 13.6s NNW   1.5m           7kn (g10)  NE cross
- \nSat 11:00       8   2.5m 13.5s NNW   1.5m           7kn (g12)  NE cross\
+ say 2.4 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nSat 08:00       8   2.7m 14.2s NNW   1.6m           6kn (g10)  NE cro
+ ss\nSat 09:00       8   2.6m 14.1s NNW   1.5m           5kn (g10)  NE cros
+ s\nSat 10:00       8   2.6m 13.6s NNW   1.5m           7kn (g11)  NE cross
+ \nSat 11:00       8   2.5m 13.6s NNW   1.5m           7kn (g11)  NE cross\
  nSat 12:00     6.5   2.5m 13.5s NNW   1.4m          11kn (g14)   N cross\n
  Sat 13:00     6.5   2.4m 13.4s NNW   1.4m          12kn (g16)   N cross\n\
- nGenerated 2026-12-31 00:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ nGenerated 2026-12-31 03:00 UTC from Open-Meteo.\n\nFull forecast: https:/
  /data.fishforecast.app/#spot=sidi-kaouki
 URL:https://data.fishforecast.app/#spot=sidi-kaouki
 LOCATION:Sidi Kaouki
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Sidi Kaouki 8/10 · 2.7m 14s NNW · 7kn NE
+DESCRIPTION:🔥 Sidi Kaouki 8/10 · 2.7m 14s NNW · 6kn NE
 TRIGGER;VALUE=DATE-TIME:20270102T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-affef65d972f2651@surf-windows
+DTSTAMP:20261231T030000Z
+DTSTART:20270106T120000Z
+DTEND:20270106T175000Z
+SUMMARY:👍 Sidi Kaouki 7/10 · 1.6m 13s NNW · 5kn N
+DESCRIPTION:Best 7/10 at 12:00. Forecast confidence: low. 4 wave models say
+  1.1 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 12:00       7   1.6m 13.0s NNW   0.8m           5kn (g6)   N glassy\
+ nWed 13:00     6.5   1.6m 12.8s NNW   0.8m           5kn (g9)   N cross\nW
+ ed 14:00     6.5   1.6m 12.6s NNW   0.9m           6kn (g9)   N cross\nWed
+  15:00     6.5   1.6m 12.9s NNW   0.9m           6kn (g9)   N cross\nWed 1
+ 6:00       7   1.6m 14.1s NNW   0.9m           6kn (g9)   N cross\nWed 17:
+ 00       6   1.6m 15.3s NNW   0.9m           6kn (g10) NNE cross\n\nGenera
+ ted 2026-12-31 03:00 UTC from Open-Meteo.\n\nFull forecast: https://data.f
+ ishforecast.app/#spot=sidi-kaouki
+URL:https://data.fishforecast.app/#spot=sidi-kaouki
+LOCATION:Sidi Kaouki
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Sidi Kaouki 7/10 · 1.6m 13s NNW · 5kn N
+TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

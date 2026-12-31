@@ -9,44 +9,24 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-fcbd87b5796b17b3@surf-windows
-DTSTAMP:20261231T000000Z
+DTSTAMP:20261231T030000Z
 DTSTART:20270103T080000Z
-DTEND:20270103T100000Z
-SUMMARY:🤏 Almagreira 6/10 · 2.6m 11s NW · 11kn NW
-DESCRIPTION:Best 6/10 at 08:00. Forecast confidence: low. 4 wave models say
-  2.4 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 08:00       6   2.6m 11.1s  NW   2.1m          11kn (g18)  NW onshor
- e\nSun 09:00       6   2.6m 11.0s  NW   2.1m           9kn (g17)  NW onsho
- re\n\nGenerated 2026-12-31 00:00 UTC from Open-Meteo.\n\nFull forecast: ht
- tps://data.fishforecast.app/#spot=almagreira
+DTEND:20270103T110000Z
+SUMMARY:👍 Almagreira 7/10 · 2.5m 11s NW · 6kn WNW
+DESCRIPTION:Best 7/10 at 10:00. Forecast confidence: low. 4 wave models say
+  2.3 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSun 08:00       6   2.6m 11.1s  NW   2.1m          10kn (g16)  NW onshor
+ e\nSun 09:00       6   2.6m 11.0s  NW   2.1m           8kn (g14)  NW onsho
+ re\nSun 10:00       7   2.5m 11.0s  NW   2.0m           6kn (g11) WNW onsh
+ ore\n\nGenerated 2026-12-31 03:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ttps://data.fishforecast.app/#spot=almagreira
 URL:https://data.fishforecast.app/#spot=almagreira
 LOCATION:Almagreira
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Almagreira 6/10 · 2.6m 11s NW · 11kn NW
+DESCRIPTION:👍 Almagreira 7/10 · 2.5m 11s NW · 6kn WNW
 TRIGGER;VALUE=DATE-TIME:20270103T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-12f9197aca922a78@surf-windows
-DTSTAMP:20261231T000000Z
-DTSTART:20270105T140000Z
-DTEND:20270105T160000Z
-SUMMARY:🤏 Almagreira 6/10 · 2.0m 12s NW · 11kn N
-DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: low. 4 wave models say
-  1.8 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 14:00       6   2.0m 11.7s  NW   1.9m          11kn (g16)   N onshor
- e\nTue 15:00       6   2.1m 12.3s  NW   2.0m          12kn (g17)   N onsho
- re\n\nGenerated 2026-12-31 00:00 UTC from Open-Meteo.\n\nFull forecast: ht
- tps://data.fishforecast.app/#spot=almagreira
-URL:https://data.fishforecast.app/#spot=almagreira
-LOCATION:Almagreira
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Almagreira 6/10 · 2.0m 12s NW · 11kn N
-TRIGGER;VALUE=DATE-TIME:20270105T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
