@@ -9,19 +9,19 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:6dbb6aec90cf816a@surf-windows
-DTSTAMP:20261231T060000Z
+DTSTAMP:20261231T090000Z
 DTSTART:20270101T110000Z
 DTEND:20270101T153600Z
 SUMMARY:👍 Petten 7/10 · 1.4m 6s W · 13kn SE
 DESCRIPTION:Best 7/10 at 13:00. Forecast confidence: medium. 5 wave models 
  say 1.4 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nFri 12:00       5   1.5m  6.5s   W   1.3m          14kn (g21) SSE cro
- ss\nFri 13:00       7   1.4m  6.3s   W   1.1m          13kn (g21)  SE offs
- hore\nFri 14:00       7   1.3m  6.3s   W   1.0m          13kn (g21) ESE of
+ ind\nFri 12:00       5   1.5m  6.5s   W   1.3m          13kn (g21) SSE cro
+ ss\nFri 13:00       7   1.4m  6.3s   W   1.1m          13kn (g20)  SE offs
+ hore\nFri 14:00       7   1.3m  6.3s   W   1.0m          14kn (g20) ESE of
  fshore\nFri 15:00     5.5   1.2m  6.2s   W   0.9m          14kn (g20)   E 
- offshore\nFri 16:00     5.5   1.1m  6.2s   W   0.9m          14kn (g20)   
+ offshore\nFri 16:00     5.5   1.1m  6.2s   W   0.9m          15kn (g21)   
  E offshore\n\nCheck the webcam before you go: https://www.strandweer.nu/li
- vestreams/petten/\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull
+ vestreams/petten/\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull
   forecast: https://data.fishforecast.app/#spot=petten
 URL:https://data.fishforecast.app/#spot=petten
 LOCATION:Petten
@@ -33,24 +33,25 @@ TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:7862deb0c14d304f@surf-windows
-DTSTAMP:20261231T060000Z
-DTSTART:20270103T140000Z
+UID:d4d3458973d1ba13@surf-windows
+DTSTAMP:20261231T090000Z
+DTSTART:20270103T130000Z
 DTEND:20270103T153800Z
-SUMMARY:🤏 Petten 5/10 · 2.1m 7s NW · 18kn W
-DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: low. 4 wave models say
-  1.7 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 15:00       5   2.1m  7.4s  NW   2.0m          18kn (g26)   W onshor
- e\nSun 16:00       5   2.1m  7.7s  NW   2.0m          17kn (g26)   W onsho
- re\n\nCheck the webcam before you go: https://www.strandweer.nu/livestream
- s/petten/\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull forecas
- t: https://data.fishforecast.app/#spot=petten
+SUMMARY:🤏 Petten 5/10 · 2.2m 8s NW · 18kn W
+DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: low. 4 wave models say
+  1.8 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSun 14:00       5   2.2m  7.5s  NW   2.1m          18kn (g23)   W onshor
+ e\nSun 15:00       5   2.1m  7.4s  NW   2.0m          17kn (g23)   W onsho
+ re\nSun 16:00       5   2.1m  7.7s  NW   2.0m          16kn (g22)   W onsh
+ ore\n\nCheck the webcam before you go: https://www.strandweer.nu/livestrea
+ ms/petten/\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull foreca
+ st: https://data.fishforecast.app/#spot=petten
 URL:https://data.fishforecast.app/#spot=petten
 LOCATION:Petten
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Petten 5/10 · 2.1m 7s NW · 18kn W
+DESCRIPTION:🤏 Petten 5/10 · 2.2m 8s NW · 18kn W
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT

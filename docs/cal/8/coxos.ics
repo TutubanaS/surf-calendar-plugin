@@ -7,4 +7,28 @@ X-WR-CALNAME:Surf: Coxos (8/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-becf12ad8d461a0c@surf-windows
+DTSTAMP:20261231T090000Z
+DTSTART:20270107T080000Z
+DTEND:20270107T120000Z
+SUMMARY:🔥 Coxos 8.5/10 · 1.8m 11s NW · 7kn ENE
+DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 3 wave models s
+ ay 1.6 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 08:00     8.5   1.8m 11.2s  NW   1.5m           7kn (g13) ENE cros
+ s\nThu 09:00     8.5   1.8m 11.1s  NW   1.4m           7kn (g13) ENE cross
+ \nThu 10:00     8.5   1.8m 11.1s  NW   1.4m           7kn (g12) ENE cross\
+ nThu 11:00     8.5   1.7m 11.0s  NW   1.4m           7kn (g12) ENE cross\n
+ \nNotes: Powerful right point for experienced surfers.\nGenerated 2026-12-
+ 31 09:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.
+ app/#spot=coxos
+URL:https://data.fishforecast.app/#spot=coxos
+LOCATION:Coxos
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Coxos 8.5/10 · 1.8m 11s NW · 7kn ENE
+TRIGGER;VALUE=DATE-TIME:20270107T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

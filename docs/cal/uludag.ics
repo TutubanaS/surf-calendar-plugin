@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:aa762f3160d250cc@surf-windows
-DTSTAMP:20261231T060000Z
+DTSTAMP:20261231T090000Z
 DTSTART:20261231T060000Z
 DTEND:20261231T130000Z
 SUMMARY:🤏 Uludağ 5.5/10 · 51 cm of snow · sunny · -4°C
@@ -18,12 +18,12 @@ DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: high.\n\nHour (local
     sunny           -4°C    4 km/h (g19)\nThu 10:00     5.5      0 cm   su
  nny           -3°C    5 km/h (g19)\nThu 11:00     5.5      0 cm   sunny  
           -3°C    5 km/h (g20)\nThu 12:00     5.5      0 cm   sunny       
-     -2°C    5 km/h (g21)\nThu 13:00       5      0 cm   sunny           -
- 2°C    6 km/h (g24)\nThu 14:00       5      0 cm   sunny           -1°C 
+     -2°C    5 km/h (g23)\nThu 13:00       5      0 cm   sunny           -
+ 2°C    6 km/h (g25)\nThu 14:00       5      0 cm   sunny           -1°C 
     6 km/h (g26)\nThu 15:00       5      0 cm   sunny           -1°C    6 
  km/h (g27)\n\nWeather at 2280 m. Snow depth and new snow are the weather m
  odel's numbers\, not the resort's own snow report.\nNotes: Closest big res
- ort to Istanbul. Busy at weekends.\nGenerated 2026-12-31 06:00 UTC from Op
+ ort to Istanbul. Busy at weekends.\nGenerated 2026-12-31 09:00 UTC from Op
  en-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=uludag
 URL:https://data.fishforecast.app/#spot=uludag
 LOCATION:Uludağ
@@ -35,32 +35,8 @@ TRIGGER;VALUE=DATE-TIME:20261231T030000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:72f79f492c85cf47@surf-windows
-DTSTAMP:20261231T060000Z
-DTSTART:20270105T100000Z
-DTEND:20270105T130000Z
-SUMMARY:🤏 Uludağ 5/10 · 6 cm new snow · snowing · -2°C
-DESCRIPTION:Best 5/10 at 13:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 13:00       5      6 cm   
- snowing         -2°C   12 km/h (g59)\nTue 14:00       5      6 cm   snowi
- ng         -2°C   11 km/h (g59)\nTue 15:00       5      6 cm   snowing   
-       -3°C    9 km/h (g59)\n\nWeather at 2280 m. Snow depth and new snow 
- are the weather model's numbers\, not the resort's own snow report.\nNotes
- : Closest big resort to Istanbul. Busy at weekends.\nGenerated 2026-12-31 
- 06:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app
- /#spot=uludag
-URL:https://data.fishforecast.app/#spot=uludag
-LOCATION:Uludağ
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Uludağ 5/10 · 6 cm new snow · snowing · -2°C
-TRIGGER;VALUE=DATE-TIME:20270105T030000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:59c4699f70e84338@surf-windows
-DTSTAMP:20261231T060000Z
+DTSTAMP:20261231T090000Z
 DTSTART:20270106T060000Z
 DTEND:20270106T130000Z
 SUMMARY:🤏 Uludağ 6/10 · 10 cm new snow · snowing · -5°C
@@ -74,7 +50,7 @@ DESCRIPTION:Best 6/10 at 11:00. Forecast confidence: low.\n\nHour (local)
  1 km/h (g40)\nWed 15:00       6     12 cm   snowing         -5°C   12 km/
  h (g40)\n\nWeather at 2280 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Closest big resort
-  to Istanbul. Busy at weekends.\nGenerated 2026-12-31 06:00 UTC from Open-
+  to Istanbul. Busy at weekends.\nGenerated 2026-12-31 09:00 UTC from Open-
  Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=uludag
 URL:https://data.fishforecast.app/#spot=uludag
 LOCATION:Uludağ
@@ -83,6 +59,33 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🤏 Uludağ 6/10 · 10 cm new snow · snowing · -5°C
 TRIGGER;VALUE=DATE-TIME:20270106T030000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:600e0fc3d3595979@surf-windows
+DTSTAMP:20261231T090000Z
+DTSTART:20270107T060000Z
+DTEND:20270107T130000Z
+SUMMARY:👍 Uludağ 7/10 · 23 cm new snow · snowing · -8°C
+DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nThu 09:00       7     23 cm   
+ snowing         -8°C    2 km/h (g10)\nThu 10:00       7     22 cm   snowi
+ ng         -8°C    2 km/h (g10)\nThu 11:00       7     22 cm   snowing   
+       -8°C    3 km/h (g11)\nThu 12:00       7     21 cm   snowing        
+  -8°C    3 km/h (g12)\nThu 13:00       6     20 cm   snowing         -8°
+ C    4 km/h (g14)\nThu 14:00       6     19 cm   snowing         -8°C    
+ 4 km/h (g15)\nThu 15:00       6     18 cm   snowing         -8°C    5 km/
+ h (g16)\n\nWeather at 2280 m. Snow depth and new snow are the weather mode
+ l's numbers\, not the resort's own snow report.\nNotes: Closest big resort
+  to Istanbul. Busy at weekends.\nGenerated 2026-12-31 09:00 UTC from Open-
+ Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=uludag
+URL:https://data.fishforecast.app/#spot=uludag
+LOCATION:Uludağ
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Uludağ 7/10 · 23 cm new snow · snowing · -8°C
+TRIGGER;VALUE=DATE-TIME:20270107T030000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -9,16 +9,16 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-443033bcbdb9aae9@surf-windows
-DTSTAMP:20261231T060000Z
+DTSTAMP:20261231T090000Z
 DTSTART:20261231T080000Z
 DTEND:20261231T110000Z
 SUMMARY:👍 Sidi Kaouki 7/10 · 1.5m 14s NW · 6kn NE
 DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: high. 5 wave models sa
  y 1.1 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  win
  d\nThu 08:00       7   1.5m 13.7s  NW   0.9m           6kn (g9)  NE cross\
- nThu 09:00       7   1.5m 13.7s  NW   0.9m           6kn (g9)  NE cross\nT
- hu 10:00       7   1.5m 13.7s  NW   0.9m           7kn (g10)  NE cross\n\n
- Generated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ nThu 09:00       7   1.4m 13.3s  NW   0.8m           6kn (g9)  NE cross\nT
+ hu 10:00       7   1.4m 13.3s  NW   0.8m           7kn (g10) NNE cross\n\n
+ Generated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull forecast: https://
  data.fishforecast.app/#spot=sidi-kaouki
 URL:https://data.fishforecast.app/#spot=sidi-kaouki
 LOCATION:Sidi Kaouki
@@ -30,24 +30,23 @@ TRIGGER;VALUE=DATE-TIME:20261231T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from7-ca78b8a32ffe480d@surf-windows
-DTSTAMP:20261231T060000Z
-DTSTART:20270102T080000Z
-DTEND:20270102T110000Z
-SUMMARY:🔥 Sidi Kaouki 9/10 · 2.7m 14s NNW · 6kn ENE
-DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: medium. 5 wave models 
- say 2.4 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSat 08:00       9   2.7m 14.2s NNW   1.6m           6kn (g10) ENE off
- shore\nSat 09:00       9   2.6m 14.1s NNW   1.5m           5kn (g10)  NE o
- ffshore\nSat 10:00       8   2.6m 13.6s NNW   1.5m           6kn (g11)  NE
-  cross\n\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull forecast
- : https://data.fishforecast.app/#spot=sidi-kaouki
+UID:from7-a33b2f687c26b27d@surf-windows
+DTSTAMP:20261231T090000Z
+DTSTART:20270102T100000Z
+DTEND:20270102T120000Z
+SUMMARY:🔥 Sidi Kaouki 8/10 · 2.6m 14s NNW · 8kn NE
+DESCRIPTION:Best 8/10 at 10:00. Forecast confidence: medium. 5 wave models 
+ say 2.3 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nSat 10:00       8   2.6m 13.6s NNW   1.5m           8kn (g12)  NE cro
+ ss\nSat 11:00       8   2.6m 13.5s NNW   1.5m           7kn (g10)  NE cros
+ s\n\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://data.fishforecast.app/#spot=sidi-kaouki
 URL:https://data.fishforecast.app/#spot=sidi-kaouki
 LOCATION:Sidi Kaouki
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Sidi Kaouki 9/10 · 2.7m 14s NNW · 6kn ENE
+DESCRIPTION:🔥 Sidi Kaouki 8/10 · 2.6m 14s NNW · 8kn NE
 TRIGGER;VALUE=DATE-TIME:20270102T060000Z
 END:VALARM
 END:VEVENT

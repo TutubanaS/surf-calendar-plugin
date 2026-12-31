@@ -7,4 +7,50 @@ X-WR-CALNAME:Ski: Laax (8/10 and up)
 X-WR-TIMEZONE:Europe/Zurich
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-cdef853a0ee65e78@surf-windows
+DTSTAMP:20261231T090000Z
+DTSTART:20270101T090000Z
+DTEND:20270101T120000Z
+SUMMARY:🔥 Laax 8.5/10 · 12 cm new snow · sunny · -12°C
+DESCRIPTION:Best 8.5/10 at 10:00. Forecast confidence: high.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nFri 10:00     8.5     12 cm
+    sunny          -12°C    6 km/h (g28)\nFri 11:00     8.5     12 cm   su
+ nny          -12°C   10 km/h (g40)\nFri 12:00     8.5     11 cm   sunny  
+         -11°C   10 km/h (g47)\n\nWeather at 2380 m. Snow depth and new sn
+ ow are the weather model's numbers\, not the resort's own snow report.\nNo
+ tes: Big parks\, a snowboard favourite.\nGenerated 2026-12-31 09:00 UTC fr
+ om Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=laax
+URL:https://data.fishforecast.app/#spot=laax
+LOCATION:Laax
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Laax 8.5/10 · 12 cm new snow · sunny · -12°C
+TRIGGER;VALUE=DATE-TIME:20270101T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-c9ebbed2679c0046@surf-windows
+DTSTAMP:20261231T090000Z
+DTSTART:20270104T100000Z
+DTEND:20270104T130000Z
+SUMMARY:🔥 Laax 8/10 · 11 cm new snow · sunny · -15°C
+DESCRIPTION:Best 8/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nMon 11:00       8     11 cm   
+ sunny          -15°C    4 km/h (g18)\nMon 12:00       8     10 cm   sunny
+           -15°C    2 km/h (g18)\nMon 13:00       8     10 cm   sunny     
+      -15°C    2 km/h (g18)\n\nWeather at 2380 m. Snow depth and new snow 
+ are the weather model's numbers\, not the resort's own snow report.\nNotes
+ : Big parks\, a snowboard favourite.\nGenerated 2026-12-31 09:00 UTC from 
+ Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=laax
+URL:https://data.fishforecast.app/#spot=laax
+LOCATION:Laax
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Laax 8/10 · 11 cm new snow · sunny · -15°C
+TRIGGER;VALUE=DATE-TIME:20270104T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

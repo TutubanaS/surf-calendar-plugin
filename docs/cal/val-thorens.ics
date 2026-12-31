@@ -8,17 +8,17 @@ X-WR-TIMEZONE:Europe/Paris
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:52f4864aff6ff4ec@surf-windows
-DTSTAMP:20261231T060000Z
-DTSTART:20261231T100000Z
-DTEND:20261231T120000Z
-SUMMARY:🤏 Val Thorens 5.8/10 · 13 cm new snow · snowing · -9°C
-DESCRIPTION:Best 5.8/10 at 11:00. Forecast confidence: high.\n\nHour (local
- )  score  new snow  sky           temp   wind\nThu 11:00     5.8     13 cm
-    snowing         -9°C   28 km/h (g63)\nThu 12:00     5.8     14 cm   sn
- owing        -10°C   25 km/h (g66)\n\nWeather at 2750 m. Snow depth and n
+UID:b12059e03c7673e7@surf-windows
+DTSTAMP:20261231T090000Z
+DTSTART:20261231T120000Z
+DTEND:20261231T140000Z
+SUMMARY:🤏 Val Thorens 5.8/10 · 15 cm new snow · snowing · -10°C
+DESCRIPTION:Best 5.8/10 at 13:00. Forecast confidence: high.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nThu 13:00     5.8     15 cm
+    snowing        -10°C   29 km/h (g67)\nThu 14:00     5.8     15 cm   sn
+ owing        -11°C   29 km/h (g62)\n\nWeather at 2750 m. Snow depth and n
  ew snow are the weather model's numbers\, not the resort's own snow report
- .\nNotes: Highest resort village in Europe.\nGenerated 2026-12-31 06:00 UT
+ .\nNotes: Highest resort village in Europe.\nGenerated 2026-12-31 09:00 UT
  C from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=v
  al-thorens
 URL:https://data.fishforecast.app/#spot=val-thorens
@@ -26,22 +26,22 @@ LOCATION:Val Thorens
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Val Thorens 5.8/10 · 13 cm new snow · snowing · -9°C
+DESCRIPTION:🤏 Val Thorens 5.8/10 · 15 cm new snow · snowing · -10°C
 TRIGGER;VALUE=DATE-TIME:20261231T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:da7ce1403ac201f9@surf-windows
-DTSTAMP:20261231T060000Z
-DTSTART:20270101T090000Z
-DTEND:20270101T110000Z
-SUMMARY:🤏 Val Thorens 6.2/10 · 15 cm new snow · snowing · -12°C
+UID:8e4c92d1a0a034d0@surf-windows
+DTSTAMP:20261231T090000Z
+DTSTART:20270101T100000Z
+DTEND:20270101T120000Z
+SUMMARY:🤏 Val Thorens 6.2/10 · 12 cm new snow · cloudy · -12°C
 DESCRIPTION:Best 6.2/10 at 11:00. Forecast confidence: high.\n\nHour (local
- )  score  new snow  sky           temp   wind\nFri 10:00     5.2     15 cm
-    snowing        -12°C   16 km/h (g62)\nFri 11:00     6.2     15 cm   sn
- owing        -12°C   22 km/h (g68)\n\nWeather at 2750 m. Snow depth and n
+ )  score  new snow  sky           temp   wind\nFri 11:00     6.2     12 cm
+    cloudy         -12°C   17 km/h (g60)\nFri 12:00     6.2     11 cm   sn
+ owing        -11°C   22 km/h (g66)\n\nWeather at 2750 m. Snow depth and n
  ew snow are the weather model's numbers\, not the resort's own snow report
- .\nNotes: Highest resort village in Europe.\nGenerated 2026-12-31 06:00 UT
+ .\nNotes: Highest resort village in Europe.\nGenerated 2026-12-31 09:00 UT
  C from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=v
  al-thorens
 URL:https://data.fishforecast.app/#spot=val-thorens
@@ -49,58 +49,109 @@ LOCATION:Val Thorens
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Val Thorens 6.2/10 · 15 cm new snow · snowing · -12°C
+DESCRIPTION:🤏 Val Thorens 6.2/10 · 12 cm new snow · cloudy · -12°C
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:5d5d0781e37a12d1@surf-windows
-DTSTAMP:20261231T060000Z
-DTSTART:20270103T080000Z
-DTEND:20270103T150000Z
-SUMMARY:🤏 Val Thorens 6.2/10 · 27 cm new snow · snowing · -16°C
-DESCRIPTION:Best 6.2/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nSun 09:00     6.2     27 cm 
-   snowing        -16°C   19 km/h (g53)\nSun 10:00     6.2     26 cm   sno
- wing        -16°C   18 km/h (g53)\nSun 11:00     6.2     26 cm   snowing 
-        -16°C   17 km/h (g49)\nSun 12:00     6.2     26 cm   snowing      
-   -16°C   17 km/h (g49)\nSun 13:00     6.2     24 cm   snowing        -16
- °C   18 km/h (g49)\nSun 14:00     6.2     24 cm   snowing        -16°C  
-  20 km/h (g60)\nSun 15:00     6.2     23 cm   snowing        -16°C   24 k
- m/h (g60)\n\nWeather at 2750 m. Snow depth and new snow are the weather mo
- del's numbers\, not the resort's own snow report.\nNotes: Highest resort v
- illage in Europe.\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull
-  forecast: https://data.fishforecast.app/#spot=val-thorens
+UID:4924cddb507a9f7d@surf-windows
+DTSTAMP:20261231T090000Z
+DTSTART:20270102T080000Z
+DTEND:20270102T130000Z
+SUMMARY:🔥 Val Thorens 8.5/10 · 65 cm new snow · snowing · -5°C
+DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nSat 09:00     8.5     65 
+ cm   snowing         -5°C   12 km/h (g50)\nSat 10:00     8.5     67 cm   
+ snowing         -5°C   11 km/h (g46)\nSat 11:00     8.5     70 cm   snowi
+ ng         -5°C   12 km/h (g43)\nSat 12:00     8.5     72 cm   snowing   
+       -5°C   14 km/h (g45)\nSat 13:00     7.8     74 cm   snowing        
+  -6°C   16 km/h (g70)\n\nWeather at 2750 m. Snow depth and new snow are t
+ he weather model's numbers\, not the resort's own snow report.\nNotes: Hig
+ hest resort village in Europe.\nGenerated 2026-12-31 09:00 UTC from Open-M
+ eteo.\n\nFull forecast: https://data.fishforecast.app/#spot=val-thorens
 URL:https://data.fishforecast.app/#spot=val-thorens
 LOCATION:Val Thorens
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Val Thorens 6.2/10 · 27 cm new snow · snowing · -16°C
+DESCRIPTION:🔥 Val Thorens 8.5/10 · 65 cm new snow · snowing · -5°C
+TRIGGER;VALUE=DATE-TIME:20270102T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:5d5d0781e37a12d1@surf-windows
+DTSTAMP:20261231T090000Z
+DTSTART:20270103T080000Z
+DTEND:20270103T130000Z
+SUMMARY:🤏 Val Thorens 6.2/10 · 32 cm new snow · snowing · -16°C
+DESCRIPTION:Best 6.2/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nSun 09:00     6.2     32 
+ cm   snowing        -16°C   25 km/h (g69)\nSun 10:00     6.2     30 cm   
+ snowing        -16°C   25 km/h (g69)\nSun 11:00     6.2     28 cm   snowi
+ ng        -16°C   25 km/h (g70)\nSun 12:00     6.2     26 cm   snowing   
+      -16°C   26 km/h (g70)\nSun 13:00     6.2     24 cm   snowing        
+ -16°C   27 km/h (g70)\n\nWeather at 2750 m. Snow depth and new snow are t
+ he weather model's numbers\, not the resort's own snow report.\nNotes: Hig
+ hest resort village in Europe.\nGenerated 2026-12-31 09:00 UTC from Open-M
+ eteo.\n\nFull forecast: https://data.fishforecast.app/#spot=val-thorens
+URL:https://data.fishforecast.app/#spot=val-thorens
+LOCATION:Val Thorens
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Val Thorens 6.2/10 · 32 cm new snow · snowing · -16°C
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:3ba9400ce4479136@surf-windows
-DTSTAMP:20261231T060000Z
-DTSTART:20270104T110000Z
-DTEND:20270104T130000Z
-SUMMARY:🤏 Val Thorens 5.2/10 · 4 cm new snow · sunny · -17°C
-DESCRIPTION:Best 5.2/10 at 12:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nMon 12:00     5.2      4 cm 
-   sunny          -17°C   22 km/h (g68)\nMon 13:00     5.2      4 cm   sun
- ny          -17°C   21 km/h (g68)\n\nWeather at 2750 m. Snow depth and ne
- w snow are the weather model's numbers\, not the resort's own snow report.
- \nNotes: Highest resort village in Europe.\nGenerated 2026-12-31 06:00 UTC
-  from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=va
- l-thorens
+UID:79c93e988f594939@surf-windows
+DTSTAMP:20261231T090000Z
+DTSTART:20270104T080000Z
+DTEND:20270104T120000Z
+SUMMARY:👍 Val Thorens 7/10 · 6 cm new snow · sunny · -16°C
+DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nMon 09:00       7      6 cm   
+ sunny          -16°C   12 km/h (g53)\nMon 10:00       7      5 cm   sunny
+           -16°C   10 km/h (g53)\nMon 11:00       5      4 cm   partly sun
+ ny   -15°C    9 km/h (g49)\nMon 12:00       5      4 cm   partly sunny   
+ -14°C    9 km/h (g49)\n\nWeather at 2750 m. Snow depth and new snow are t
+ he weather model's numbers\, not the resort's own snow report.\nNotes: Hig
+ hest resort village in Europe.\nGenerated 2026-12-31 09:00 UTC from Open-M
+ eteo.\n\nFull forecast: https://data.fishforecast.app/#spot=val-thorens
 URL:https://data.fishforecast.app/#spot=val-thorens
 LOCATION:Val Thorens
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Val Thorens 5.2/10 · 4 cm new snow · sunny · -17°C
+DESCRIPTION:👍 Val Thorens 7/10 · 6 cm new snow · sunny · -16°C
 TRIGGER;VALUE=DATE-TIME:20270104T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f4896a54be5f37fb@surf-windows
+DTSTAMP:20261231T090000Z
+DTSTART:20270107T080000Z
+DTEND:20270107T150000Z
+SUMMARY:👍 Val Thorens 7/10 · 10 cm new snow · snowing · -6°C
+DESCRIPTION:Best 7/10 at 10:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nThu 09:00       6      8 cm   
+ snowing         -6°C    2 km/h (g30)\nThu 10:00       7     10 cm   snowi
+ ng         -6°C    2 km/h (g30)\nThu 11:00       7     12 cm   snowing   
+       -6°C    2 km/h (g30)\nThu 12:00       7     14 cm   snowing        
+  -5°C    3 km/h (g31)\nThu 13:00       7     16 cm   snowing         -5°
+ C    3 km/h (g31)\nThu 14:00       7     17 cm   snowing         -5°C    
+ 3 km/h (g32)\nThu 15:00       7     19 cm   snowing         -5°C    3 km/
+ h (g34)\n\nWeather at 2750 m. Snow depth and new snow are the weather mode
+ l's numbers\, not the resort's own snow report.\nNotes: Highest resort vil
+ lage in Europe.\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull f
+ orecast: https://data.fishforecast.app/#spot=val-thorens
+URL:https://data.fishforecast.app/#spot=val-thorens
+LOCATION:Val Thorens
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Val Thorens 7/10 · 10 cm new snow · snowing · -6°C
+TRIGGER;VALUE=DATE-TIME:20270107T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

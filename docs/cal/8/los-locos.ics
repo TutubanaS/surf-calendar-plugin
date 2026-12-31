@@ -7,4 +7,30 @@ X-WR-CALNAME:Surf: Los Locos (Suances) (8/10 and up)
 X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-82c88dc8c0b58390@surf-windows
+DTSTAMP:20261231T090000Z
+DTSTART:20270107T080000Z
+DTEND:20270107T140000Z
+SUMMARY:🔥 Los Locos (Suances) 8.5/10 · 1.9m 11s NW · 6kn SSW
+DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: low. 3 wave models s
+ ay 1.8 to 3.1 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 09:00     8.5   1.9m 11.4s  NW   1.7m           6kn (g10) SSW cros
+ s\nThu 10:00     8.5   1.9m 11.3s  NW   1.7m           6kn (g9) SSW cross\
+ nThu 11:00     8.5   1.9m 11.2s  NW   1.6m           6kn (g9) SSW cross\nT
+ hu 12:00     8.5   1.9m 11.2s  NW   1.6m           5kn (g8)   S cross\nThu
+  13:00       8   1.9m 11.2s  NW   1.6m           6kn (g8) NNW onshore\nThu
+  14:00       8   1.8m 11.2s  NW   1.6m           6kn (g8) NNW onshore\n\nN
+ otes: Swell magnet: usually bigger here than anywhere else in Cantabria.\n
+ Generated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ data.fishforecast.app/#spot=los-locos
+URL:https://data.fishforecast.app/#spot=los-locos
+LOCATION:Los Locos (Suances)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Los Locos (Suances) 8.5/10 · 1.9m 11s NW · 6kn SSW
+TRIGGER;VALUE=DATE-TIME:20270107T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

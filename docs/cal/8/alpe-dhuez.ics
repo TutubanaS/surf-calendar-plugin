@@ -7,4 +7,27 @@ X-WR-CALNAME:Ski: Alpe d'Huez (8/10 and up)
 X-WR-TIMEZONE:Europe/Paris
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-8d56fda0ca1a976a@surf-windows
+DTSTAMP:20261231T090000Z
+DTSTART:20270102T110000Z
+DTEND:20270102T130000Z
+SUMMARY:🔥 Alpe d'Huez 8.5/10 · 92 cm new snow · snowing · -5°C
+DESCRIPTION:Best 8.5/10 at 12:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nSat 12:00     8.5     92 
+ cm   snowing         -5°C   14 km/h (g48)\nSat 13:00     8.5     93 cm   
+ snowing         -5°C   14 km/h (g65)\n\nWeather at 2600 m. Snow depth and
+  new snow are the weather model's numbers\, not the resort's own snow repo
+ rt.\nNotes: Sunny\, with the 16 km Sarenne run.\nGenerated 2026-12-31 09:0
+ 0 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#sp
+ ot=alpe-dhuez
+URL:https://data.fishforecast.app/#spot=alpe-dhuez
+LOCATION:Alpe d'Huez
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Alpe d'Huez 8.5/10 · 92 cm new snow · snowing · -5°C
+TRIGGER;VALUE=DATE-TIME:20270102T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

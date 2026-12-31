@@ -9,20 +9,22 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-0ed862affba115d1@surf-windows
-DTSTAMP:20261231T060000Z
+DTSTAMP:20261231T090000Z
 DTSTART:20261231T080000Z
-DTEND:20261231T120000Z
+DTEND:20261231T140000Z
 SUMMARY:👍 Matosinhos 7.5/10 · 3.3m 15s NW · 14kn N
 DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: high. 5 wave models 
  say 3.0 to 3.8 m.\n\nHour (local)  score  at sea           at the beach  w
  ind\nThu 08:00     7.5   3.3m 14.8s  NW   1.8m          14kn (g21)   N cro
- ss\nThu 09:00     7.5   3.3m 14.8s  NW   1.9m          10kn (g20)   N cros
- s\nThu 10:00     7.5   3.3m 14.8s  NW   1.9m          11kn (g16)   N cross
- \nThu 11:00     7.5   3.5m 14.8s  NW   2.0m          10kn (g16)   N cross\
- n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-
- de-matosinhos/\nNotes: Sheltered by the Leixões harbour wall\, so it need
- s a solid swell.\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull 
- forecast: https://data.fishforecast.app/#spot=matosinhos
+ ss\nThu 09:00     7.5   3.3m 14.8s  NW   1.9m          11kn (g19)   N cros
+ s\nThu 10:00     7.5   3.3m 14.8s  NW   1.9m          12kn (g17)   N cross
+ \nThu 11:00     7.5   3.5m 14.8s  NW   2.0m          12kn (g18)   N cross\
+ nThu 12:00     7.5   3.5m 14.8s  NW   2.1m          12kn (g18)   N cross\n
+ Thu 13:00     7.5   3.6m 14.8s  NW   2.1m          12kn (g20) NNW cross\n\
+ nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-de
+ -matosinhos/\nNotes: Sheltered by the Leixões harbour wall\, so it needs 
+ a solid swell.\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull fo
+ recast: https://data.fishforecast.app/#spot=matosinhos
 URL:https://data.fishforecast.app/#spot=matosinhos
 LOCATION:Matosinhos
 TRANSP:TRANSPARENT
@@ -33,80 +35,76 @@ TRIGGER;VALUE=DATE-TIME:20261231T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from7-8d65b2f1bac41741@surf-windows
-DTSTAMP:20261231T060000Z
-DTSTART:20270103T080000Z
-DTEND:20270103T100000Z
-SUMMARY:👍 Matosinhos 7/10 · 2.1m 11s WNW · 4kn NNE
-DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: low. 4 wave models say
-  2.0 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 08:00       7   2.1m 10.9s WNW   1.0m           4kn (g9) NNE glassy\
- nSun 09:00       7   2.0m 10.8s WNW   1.0m           3kn (g6)  NE glassy\n
- \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-d
- e-matosinhos/\nNotes: Sheltered by the Leixões harbour wall\, so it needs
-  a solid swell.\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull f
- orecast: https://data.fishforecast.app/#spot=matosinhos
+UID:from7-55e56adb31e6dae6@surf-windows
+DTSTAMP:20261231T090000Z
+DTSTART:20270102T160000Z
+DTEND:20270102T171700Z
+SUMMARY:👍 Matosinhos 7/10 · 3.4m 12s WNW · 14kn NW
+DESCRIPTION:Best 7/10 at 16:00. Forecast confidence: medium. 5 wave models 
+ say 3.1 to 3.5 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nSat 16:00       7   3.4m 12.3s WNW   1.8m          14kn (g19)  NW cro
+ ss\nSat 17:00       7   3.3m 12.3s WNW   1.7m          12kn (g17)  NW cros
+ s\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/prai
+ a-de-matosinhos/\nNotes: Sheltered by the Leixões harbour wall\, so it ne
+ eds a solid swell.\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFul
+ l forecast: https://data.fishforecast.app/#spot=matosinhos
 URL:https://data.fishforecast.app/#spot=matosinhos
 LOCATION:Matosinhos
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Matosinhos 7/10 · 2.1m 11s WNW · 4kn NNE
+DESCRIPTION:👍 Matosinhos 7/10 · 3.4m 12s WNW · 14kn NW
+TRIGGER;VALUE=DATE-TIME:20270102T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-8d65b2f1bac41741@surf-windows
+DTSTAMP:20261231T090000Z
+DTSTART:20270103T080000Z
+DTEND:20270103T100000Z
+SUMMARY:👍 Matosinhos 7/10 · 2.1m 11s WNW · 2kn ENE
+DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: medium. 4 wave models 
+ say 2.0 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nSun 08:00       7   2.1m 10.9s WNW   1.0m           2kn (g6) ENE glas
+ sy\nSun 09:00       7   2.0m 10.8s WNW   1.0m           3kn (g6)   E glass
+ y\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/prai
+ a-de-matosinhos/\nNotes: Sheltered by the Leixões harbour wall\, so it ne
+ eds a solid swell.\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFul
+ l forecast: https://data.fishforecast.app/#spot=matosinhos
+URL:https://data.fishforecast.app/#spot=matosinhos
+LOCATION:Matosinhos
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Matosinhos 7/10 · 2.1m 11s WNW · 2kn ENE
 TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from7-0b40d9586261bf5c@surf-windows
-DTSTAMP:20261231T060000Z
-DTSTART:20270104T080000Z
-DTEND:20270104T110000Z
-SUMMARY:👍 Matosinhos 7/10 · 2.2m 9s WNW · 14kn NNE
-DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: low. 4 wave models say
-  1.4 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 08:00       7   2.2m  9.4s WNW   0.9m          14kn (g16) NNE offsho
- re\nMon 09:00       7   2.1m  9.4s WNW   0.9m          11kn (g15) NNE offs
- hore\nMon 10:00       7   2.1m  9.5s WNW   0.9m           9kn (g15) NNE of
- fshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams
- /praia-de-matosinhos/\nNotes: Sheltered by the Leixões harbour wall\, so 
- it needs a solid swell.\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n
- \nFull forecast: https://data.fishforecast.app/#spot=matosinhos
-URL:https://data.fishforecast.app/#spot=matosinhos
-LOCATION:Matosinhos
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Matosinhos 7/10 · 2.2m 9s WNW · 14kn NNE
-TRIGGER;VALUE=DATE-TIME:20270104T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:from7-8eec91b50109163f@surf-windows
-DTSTAMP:20261231T060000Z
+DTSTAMP:20261231T090000Z
 DTSTART:20270106T080000Z
-DTEND:20270106T172000Z
-SUMMARY:🔥 Matosinhos 8/10 · 2.1m 13s WNW · 4kn NE
+DTEND:20270106T150000Z
+SUMMARY:🔥 Matosinhos 8/10 · 2.1m 13s WNW · 6kn NE
 DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 4 wave models say
   1.4 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 08:00       8   2.1m 12.7s WNW   1.1m           4kn (g7)  NE glassy\
- nWed 09:00       8   2.1m 12.6s WNW   1.1m           4kn (g7)  NE glassy\n
- Wed 10:00       8   2.1m 12.5s WNW   1.1m           3kn (g7) NNE glassy\nW
- ed 11:00       7   2.0m 12.4s WNW   1.0m           3kn (g7) NNE glassy\nWe
- d 12:00       7   2.0m 12.3s WNW   1.0m           3kn (g8)   N glassy\nWed
-  13:00       7   2.0m 12.2s WNW   1.0m           4kn (g9) NNW glassy\nWed 
- 14:00       7   1.9m 12.0s WNW   1.0m           5kn (g9) NNW glassy\nWed 1
- 5:00       7   1.9m 11.9s WNW   0.9m           6kn (g8) NNW cross\nWed 16:
- 00       7   1.9m 11.8s WNW   0.9m           6kn (g9) NNW cross\nWed 17:00
-        7   1.8m 11.7s WNW   0.9m           7kn (g9) NNW cross\n\nCheck the
-  webcam before you go: https://beachcam.meo.pt/livecams/praia-de-matosinho
- s/\nNotes: Sheltered by the Leixões harbour wall\, so it needs a solid sw
- ell.\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull forecast: ht
- tps://data.fishforecast.app/#spot=matosinhos
+ \nWed 08:00       8   2.1m 12.7s WNW   1.1m           6kn (g6)  NE offshor
+ e\nWed 09:00       8   2.1m 12.6s WNW   1.1m           5kn (g6)  NE offsho
+ re\nWed 10:00       8   2.1m 12.5s WNW   1.1m           5kn (g6) NNE glass
+ y\nWed 11:00       8   2.0m 12.4s WNW   1.0m           4kn (g6) NNE glassy
+ \nWed 12:00       7   2.0m 12.3s WNW   1.0m           5kn (g6)   N glassy\
+ nWed 13:00       7   2.0m 12.2s WNW   1.0m           6kn (g8)   N cross\nW
+ ed 14:00       7   1.9m 12.0s WNW   1.0m           8kn (g8) NNW cross\n\nC
+ heck the webcam before you go: https://beachcam.meo.pt/livecams/praia-de-m
+ atosinhos/\nNotes: Sheltered by the Leixões harbour wall\, so it needs a 
+ solid swell.\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull fore
+ cast: https://data.fishforecast.app/#spot=matosinhos
 URL:https://data.fishforecast.app/#spot=matosinhos
 LOCATION:Matosinhos
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Matosinhos 8/10 · 2.1m 13s WNW · 4kn NE
+DESCRIPTION:🔥 Matosinhos 8/10 · 2.1m 13s WNW · 6kn NE
 TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT

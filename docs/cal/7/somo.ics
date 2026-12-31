@@ -7,4 +7,29 @@ X-WR-CALNAME:Surf: Somo (7/10 and up)
 X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from7-4178c6577b6a03a3@surf-windows
+DTSTAMP:20261231T090000Z
+DTSTART:20270107T080000Z
+DTEND:20270107T120000Z
+SUMMARY:👍 Somo 7/10 · 1.9m 12s NW · 6kn SSW
+DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low. 3 wave models say
+  1.5 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nThu 09:00       7   1.9m 11.6s  NW   1.2m           6kn (g9) SSW cross\n
+ Thu 10:00       7   1.9m 11.4s  NW   1.2m           6kn (g8) SSW cross\nTh
+ u 11:00       7   1.8m 11.3s  NW   1.2m           5kn (g8) SSW offshore\nT
+ hu 12:00       7   1.8m 11.3s  NW   1.2m           5kn (g8) SSE offshore\n
+ \nCheck the webcam before you go: https://www.surfcam.io/\nNotes: Sheltere
+ d by the Santander headlands: the place to go when other spots are too big
+ .\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull forecast: https
+ ://data.fishforecast.app/#spot=somo
+URL:https://data.fishforecast.app/#spot=somo
+LOCATION:Somo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Somo 7/10 · 1.9m 12s NW · 6kn SSW
+TRIGGER;VALUE=DATE-TIME:20270107T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

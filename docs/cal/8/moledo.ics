@@ -8,19 +8,43 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from8-b39781a3ed5ae18b@surf-windows
-DTSTAMP:20261231T060000Z
-DTSTART:20270105T140000Z
+UID:from8-ed35a6e3ded8b684@surf-windows
+DTSTAMP:20261231T090000Z
+DTSTART:20270103T100000Z
+DTEND:20270103T120000Z
+SUMMARY:🔥 Moledo 9/10 · 2.2m 11s WNW · 3kn SE
+DESCRIPTION:Best 9/10 at 10:00. Forecast confidence: low. 4 wave models say
+  2.0 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSun 10:00       9   2.2m 10.6s WNW   1.8m           3kn (g8)  SE glassy\
+ nSun 11:00       9   2.2m 10.6s WNW   1.8m           8kn (g12)  SE offshor
+ e\n\nCheck the webcam before you go: https://www.surftotal.com/camaras-rep
+ ort/minho/moledo\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull 
+ forecast: https://data.fishforecast.app/#spot=moledo
+URL:https://data.fishforecast.app/#spot=moledo
+LOCATION:Moledo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Moledo 9/10 · 2.2m 11s WNW · 3kn SE
+TRIGGER;VALUE=DATE-TIME:20270103T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-2596b017ae7071a9@surf-windows
+DTSTAMP:20261231T090000Z
+DTSTART:20270105T120000Z
 DTEND:20270105T170000Z
 SUMMARY:🔥 Moledo 9/10 · 2.3m 12s NW · 8kn N
 DESCRIPTION:Best 9/10 at 14:00. Forecast confidence: low. 4 wave models say
   1.6 to 3.1 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 14:00       9   2.3m 12.4s  NW   1.8m           8kn (g16)   N cross\
- nTue 15:00       9   2.3m 12.8s  NW   1.8m           7kn (g16)   N cross\n
- Tue 16:00       9   2.3m 12.6s  NW   1.9m           8kn (g14)   N cross\n\
- nCheck the webcam before you go: https://www.surftotal.com/camaras-report/
- minho/moledo\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull fore
- cast: https://data.fishforecast.app/#spot=moledo
+ \nTue 12:00       8   2.2m  9.8s  NW   1.8m           7kn (g12)   N cross\
+ nTue 13:00       8   2.2m 10.5s  NW   1.8m           8kn (g12)   N cross\n
+ Tue 14:00       9   2.3m 12.4s  NW   1.8m           8kn (g12)   N cross\nT
+ ue 15:00       9   2.3m 12.8s  NW   1.8m           7kn (g12)   N cross\nTu
+ e 16:00       9   2.3m 12.6s  NW   1.9m           8kn (g13)   N cross\n\nC
+ heck the webcam before you go: https://www.surftotal.com/camaras-report/mi
+ nho/moledo\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull foreca
+ st: https://data.fishforecast.app/#spot=moledo
 URL:https://data.fishforecast.app/#spot=moledo
 LOCATION:Moledo
 TRANSP:TRANSPARENT
@@ -28,29 +52,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Moledo 9/10 · 2.3m 12s NW · 8kn N
 TRIGGER;VALUE=DATE-TIME:20270105T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from8-886a1fa72c1054c2@surf-windows
-DTSTAMP:20261231T060000Z
-DTSTART:20270106T120000Z
-DTEND:20270106T150000Z
-SUMMARY:🔥 Moledo 8.5/10 · 2.2m 12s NW · 5kn NNW
-DESCRIPTION:Best 8.5/10 at 12:00. Forecast confidence: low. 4 wave models s
- ay 1.6 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 12:00     8.5   2.2m 12.1s  NW   1.8m           5kn (g10) NNW glas
- sy\nWed 13:00     8.5   2.1m 12.0s  NW   1.8m           5kn (g11) NNW onsh
- ore\nWed 14:00     8.5   2.1m 11.8s  NW   1.7m           6kn (g11) NNW ons
- hore\n\nCheck the webcam before you go: https://www.surftotal.com/camaras-
- report/minho/moledo\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFu
- ll forecast: https://data.fishforecast.app/#spot=moledo
-URL:https://data.fishforecast.app/#spot=moledo
-LOCATION:Moledo
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Moledo 8.5/10 · 2.2m 12s NW · 5kn NNW
-TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

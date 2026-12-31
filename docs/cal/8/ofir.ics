@@ -9,49 +9,47 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-9579bd09c093a51f@surf-windows
-DTSTAMP:20261231T060000Z
+DTSTAMP:20261231T090000Z
 DTSTART:20270103T090000Z
-DTEND:20270103T110000Z
-SUMMARY:🔥 Ofir 9/10 · 2.3m 11s WNW · 5kn SE
-DESCRIPTION:Best 9/10 at 10:00. Forecast confidence: low. 4 wave models say
-  1.8 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 09:00       8   2.4m 10.7s WNW   1.8m           4kn (g9)  NE glassy\
- nSun 10:00       9   2.3m 10.6s WNW   1.8m           5kn (g10)  SE offshor
- e\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/ofir
- /\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull forecast: https
- ://data.fishforecast.app/#spot=ofir
+DTEND:20270103T120000Z
+SUMMARY:🔥 Ofir 9/10 · 2.4m 11s WNW · 3kn ENE
+DESCRIPTION:Best 9/10 at 09:00. Forecast confidence: low. 4 wave models say
+  1.8 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSun 09:00       9   2.4m 10.7s WNW   1.8m           3kn (g5) ENE glassy\
+ nSun 10:00       9   2.3m 10.6s WNW   1.8m           4kn (g9) ESE glassy\n
+ Sun 11:00       8   2.2m 10.6s WNW   1.7m           5kn (g9) SSE cross\n\n
+ Check the webcam before you go: https://beachcam.meo.pt/livecams/ofir/\nGe
+ nerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull forecast: https://da
+ ta.fishforecast.app/#spot=ofir
 URL:https://data.fishforecast.app/#spot=ofir
 LOCATION:Ofir
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Ofir 9/10 · 2.3m 11s WNW · 5kn SE
+DESCRIPTION:🔥 Ofir 9/10 · 2.4m 11s WNW · 3kn ENE
 TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from8-bdab5727dbcae5cc@surf-windows
-DTSTAMP:20261231T060000Z
-DTSTART:20270106T080000Z
+UID:from8-e62c5ccfdd5ca979@surf-windows
+DTSTAMP:20261231T090000Z
+DTSTART:20270106T110000Z
 DTEND:20270106T140000Z
-SUMMARY:🔥 Ofir 10/10 · 2.0m 12s NW · 3kn ENE
-DESCRIPTION:Best 10/10 at 11:00. Forecast confidence: low. 4 wave models sa
- y 1.6 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nWed 08:00       8   2.0m 12.4s  NW   1.8m           5kn (g19)  NE offsh
- ore\nWed 09:00       8   2.0m 12.3s  NW   1.7m           4kn (g17)  NE gla
- ssy\nWed 10:00     8.6   2.0m 12.2s  NW   1.7m           3kn (g15) ENE gla
- ssy\nWed 11:00      10   2.0m 12.1s  NW   1.7m           3kn (g13) ENE gla
- ssy\nWed 12:00       9   1.9m 12.0s  NW   1.6m           3kn (g12)  NE gla
- ssy\nWed 13:00     8.5   1.9m 11.9s  NW   1.6m           3kn (g10) NNW gla
- ssy\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/of
- ir/\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull forecast: htt
- ps://data.fishforecast.app/#spot=ofir
+SUMMARY:🔥 Ofir 9/10 · 2.0m 12s NW · 4kn NNE
+DESCRIPTION:Best 9/10 at 11:00. Forecast confidence: low. 4 wave models say
+  1.6 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 11:00       9   2.0m 12.1s  NW   1.7m           4kn (g12) NNE glassy
+ \nWed 12:00       9   1.9m 12.0s  NW   1.6m           3kn (g11)   N glassy
+ \nWed 13:00     8.5   1.9m 11.9s  NW   1.6m           4kn (g12) NNW glassy
+ \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/ofir/
+ \nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //data.fishforecast.app/#spot=ofir
 URL:https://data.fishforecast.app/#spot=ofir
 LOCATION:Ofir
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Ofir 10/10 · 2.0m 12s NW · 3kn ENE
+DESCRIPTION:🔥 Ofir 9/10 · 2.0m 12s NW · 4kn NNE
 TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT

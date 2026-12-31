@@ -8,18 +8,41 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:from7-309ba3e3ec9f7454@surf-windows
+DTSTAMP:20261231T090000Z
+DTSTART:20270103T080000Z
+DTEND:20270103T110000Z
+SUMMARY:🔥 Praia de Mira 8.2/10 · 2.4m 11s NW · 3kn ENE
+DESCRIPTION:Best 8.2/10 at 10:00. Forecast confidence: medium. 4 wave model
+ s say 1.9 to 2.6 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nSun 08:00     7.5   2.5m 10.9s  NW   2.3m           7kn (g13) NNE c
+ ross\nSun 09:00       8   2.4m 10.9s  NW   2.2m           5kn (g12) NNE cr
+ oss\nSun 10:00     8.2   2.4m 10.8s  NW   2.1m           3kn (g8) ENE glas
+ sy\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/pra
+ ia-de-mira/\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull forec
+ ast: https://data.fishforecast.app/#spot=praia-de-mira
+URL:https://data.fishforecast.app/#spot=praia-de-mira
+LOCATION:Praia de Mira
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Praia de Mira 8.2/10 · 2.4m 11s NW · 3kn ENE
+TRIGGER;VALUE=DATE-TIME:20270103T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from7-27a0977c93f4837a@surf-windows
-DTSTAMP:20261231T060000Z
+DTSTAMP:20261231T090000Z
 DTSTART:20270105T150000Z
 DTEND:20270105T172200Z
 SUMMARY:🔥 Praia de Mira 8/10 · 2.1m 14s NW · 9kn N
 DESCRIPTION:Best 8/10 at 16:00. Forecast confidence: low. 4 wave models say
   1.7 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 15:00     7.7   2.0m 11.0s  NW   1.8m           8kn (g12)   N cross\
+ \nTue 15:00     7.7   2.0m 11.0s  NW   1.8m           8kn (g11)   N cross\
  nTue 16:00       8   2.1m 14.0s  NW   1.9m           9kn (g14)   N cross\n
- Tue 17:00       8   2.1m 13.7s  NW   2.1m          11kn (g17)   N cross\n\
+ Tue 17:00       8   2.1m 13.7s  NW   2.1m          11kn (g16)   N cross\n\
  nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-de
- -mira/\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull forecast: 
+ -mira/\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull forecast: 
  https://data.fishforecast.app/#spot=praia-de-mira
 URL:https://data.fishforecast.app/#spot=praia-de-mira
 LOCATION:Praia de Mira
@@ -32,22 +55,22 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-9759a8900d5591a4@surf-windows
-DTSTAMP:20261231T060000Z
+DTSTAMP:20261231T090000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T150000Z
 SUMMARY:🔥 Praia de Mira 9/10 · 2.1m 12s NW · 4kn NNE
 DESCRIPTION:Best 9/10 at 11:00. Forecast confidence: low. 4 wave models say
   1.6 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 08:00     7.2   2.2m 12.8s  NW   2.1m           5kn (g22) NNE cross\
- nWed 09:00     7.4   2.2m 12.7s  NW   2.1m           5kn (g22) NNE cross\n
- Wed 10:00     8.2   2.1m 12.6s  NW   2.1m           5kn (g22) NNE glassy\n
- Wed 11:00       9   2.1m 12.5s  NW   2.0m           4kn (g22) NNE glassy\n
- Wed 12:00     8.5   2.0m 12.4s  NW   2.0m           4kn (g22)   N glassy\n
- Wed 13:00     7.6   2.0m 12.2s  NW   1.9m           5kn (g21)   N cross\nW
- ed 14:00     7.2   2.0m 12.2s  NW   1.9m           7kn (g20)   N cross\n\n
- Check the webcam before you go: https://beachcam.meo.pt/livecams/praia-de-
- mira/\nGenerated 2026-12-31 06:00 UTC from Open-Meteo.\n\nFull forecast: h
- ttps://data.fishforecast.app/#spot=praia-de-mira
+ \nWed 08:00     7.2   2.2m 12.8s  NW   2.1m           5kn (g12) NNE cross\
+ nWed 09:00     7.4   2.2m 12.7s  NW   2.1m           5kn (g13) NNE cross\n
+ Wed 10:00     8.2   2.1m 12.6s  NW   2.1m           5kn (g12) NNE glassy\n
+ Wed 11:00       9   2.1m 12.5s  NW   2.0m           4kn (g10) NNE glassy\n
+ Wed 12:00     8.5   2.0m 12.4s  NW   2.0m           4kn (g9) NNE glassy\nW
+ ed 13:00     7.6   2.0m 12.2s  NW   1.9m           5kn (g10)   N cross\nWe
+ d 14:00     7.2   2.0m 12.2s  NW   1.9m           7kn (g12)   N cross\n\nC
+ heck the webcam before you go: https://beachcam.meo.pt/livecams/praia-de-m
+ ira/\nGenerated 2026-12-31 09:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ tps://data.fishforecast.app/#spot=praia-de-mira
 URL:https://data.fishforecast.app/#spot=praia-de-mira
 LOCATION:Praia de Mira
 TRANSP:TRANSPARENT
