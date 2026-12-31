@@ -8,64 +8,88 @@ X-WR-TIMEZONE:Europe/Bucharest
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:291f2ad11ea41432@surf-windows
-DTSTAMP:20261230T210000Z
-DTSTART:20270104T070000Z
-DTEND:20270104T140000Z
-SUMMARY:🤏 Parâng 6/10 · 22 cm new snow · snowing · -2°C
-DESCRIPTION:Best 6/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nMon 09:00     5.5     14 cm   
- snowing         -3°C    2 km/h (g27)\nMon 10:00     5.5     16 cm   snowi
- ng         -3°C    3 km/h (g27)\nMon 11:00     5.5     18 cm   snowing   
-       -3°C    3 km/h (g27)\nMon 12:00       6     22 cm   snowing        
-  -2°C    3 km/h (g37)\nMon 13:00       6     25 cm   snowing         -1°
- C    3 km/h (g43)\nMon 14:00       6     28 cm   snowing         -1°C    
- 3 km/h (g49)\nMon 15:00       6     31 cm   snowing         -1°C    4 km/
- h (g56)\n\nWeather at 1500 m. Snow depth and new snow are the weather mode
- l's numbers\, not the resort's own snow report.\nNotes: Old chairlift up f
- rom Petroșani\, short drag lifts on top\; cheap\, and liked for freeride 
- and touring.\nGenerated 2026-12-30 21:00 UTC from Open-Meteo.\n\nFull fore
- cast: https://data.fishforecast.app/#spot=parang
+UID:948b42f216dcabee@surf-windows
+DTSTAMP:20261231T000000Z
+DTSTART:20270102T090000Z
+DTEND:20270102T120000Z
+SUMMARY:🤏 Parâng 5/10 · 3 cm new snow · sunny · 1°C
+DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nSat 11:00       5      3 cm
+    sunny            1°C   13 km/h (g64)\nSat 12:00       5      3 cm   su
+ nny            2°C   14 km/h (g59)\nSat 13:00       5      2 cm   sunny  
+           2°C   14 km/h (g60)\n\nWeather at 1500 m. Snow depth and new sn
+ ow are the weather model's numbers\, not the resort's own snow report.\nNo
+ tes: Old chairlift up from Petroșani\, short drag lifts on top\; cheap\, 
+ and liked for freeride and touring.\nGenerated 2026-12-31 00:00 UTC from O
+ pen-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=parang
 URL:https://data.fishforecast.app/#spot=parang
 LOCATION:Parâng
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Parâng 6/10 · 22 cm new snow · snowing · -2°C
+DESCRIPTION:🤏 Parâng 5/10 · 3 cm new snow · sunny · 1°C
+TRIGGER;VALUE=DATE-TIME:20270102T040000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:291f2ad11ea41432@surf-windows
+DTSTAMP:20261231T000000Z
+DTSTART:20270104T070000Z
+DTEND:20270104T140000Z
+SUMMARY:👍 Parâng 6.5/10 · 25 cm new snow · snowing · -2°C
+DESCRIPTION:Best 6.5/10 at 14:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nMon 09:00       5     11 cm 
+   snowing          0°C    3 km/h (g33)\nMon 10:00       5     13 cm   sno
+ wing         -0°C    3 km/h (g33)\nMon 11:00       5     16 cm   snowing 
+         -1°C    6 km/h (g33)\nMon 12:00       5     19 cm   snowing      
+    -1°C    5 km/h (g24)\nMon 13:00       6     22 cm   snowing         -2
+ °C    3 km/h (g24)\nMon 14:00     6.5     25 cm   snowing         -2°C  
+   2 km/h (g24)\nMon 15:00     6.5     25 cm   snowing         -3°C    2 k
+ m/h (g16)\n\nWeather at 1500 m. Snow depth and new snow are the weather mo
+ del's numbers\, not the resort's own snow report.\nNotes: Old chairlift up
+  from Petroșani\, short drag lifts on top\; cheap\, and liked for freerid
+ e and touring.\nGenerated 2026-12-31 00:00 UTC from Open-Meteo.\n\nFull fo
+ recast: https://data.fishforecast.app/#spot=parang
+URL:https://data.fishforecast.app/#spot=parang
+LOCATION:Parâng
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Parâng 6.5/10 · 25 cm new snow · snowing · -2°C
 TRIGGER;VALUE=DATE-TIME:20270104T040000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:f5fd23cf9016d3be@surf-windows
-DTSTAMP:20261230T210000Z
+DTSTAMP:20261231T000000Z
 DTSTART:20270105T070000Z
 DTEND:20270105T140000Z
-SUMMARY:👍 Parâng 7/10 · 44 cm new snow · snowing · -1°C
+SUMMARY:👍 Parâng 7/10 · 35 cm new snow · snowing · -1°C
 DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 09:00       7     44 cm   
- snowing         -1°C    2 km/h (g19)\nTue 10:00       7     42 cm   snowi
- ng         -1°C    2 km/h (g19)\nTue 11:00       7     41 cm   snowing   
-       -1°C    3 km/h (g19)\nTue 12:00       7     37 cm   cloudy         
-  -1°C    3 km/h (g19)\nTue 13:00     6.5     34 cm   cloudy          -1°
- C    4 km/h (g19)\nTue 14:00       5     31 cm   foggy           -0°C    
- 5 km/h (g19)\nTue 15:00     6.5     28 cm   snowing         -1°C    6 km/
+ score  new snow  sky           temp   wind\nTue 09:00       7     35 cm   
+ snowing         -1°C    2 km/h (g19)\nTue 10:00     6.5     32 cm   snowi
+ ng         -1°C    2 km/h (g19)\nTue 11:00     6.5     30 cm   snowing   
+       -1°C    3 km/h (g19)\nTue 12:00     6.5     27 cm   cloudy         
+  -1°C    3 km/h (g19)\nTue 13:00     6.5     25 cm   cloudy          -1°
+ C    4 km/h (g19)\nTue 14:00       5     22 cm   foggy           -0°C    
+ 5 km/h (g19)\nTue 15:00     6.5     22 cm   snowing         -1°C    6 km/
  h (g16)\n\nWeather at 1500 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Old chairlift up f
  rom Petroșani\, short drag lifts on top\; cheap\, and liked for freeride 
- and touring.\nGenerated 2026-12-30 21:00 UTC from Open-Meteo.\n\nFull fore
+ and touring.\nGenerated 2026-12-31 00:00 UTC from Open-Meteo.\n\nFull fore
  cast: https://data.fishforecast.app/#spot=parang
 URL:https://data.fishforecast.app/#spot=parang
 LOCATION:Parâng
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Parâng 7/10 · 44 cm new snow · snowing · -1°C
+DESCRIPTION:👍 Parâng 7/10 · 35 cm new snow · snowing · -1°C
 TRIGGER;VALUE=DATE-TIME:20270105T040000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c5a6d0d4f4ea3492@surf-windows
-DTSTAMP:20261230T210000Z
+DTSTAMP:20261231T000000Z
 DTSTART:20270106T070000Z
 DTEND:20270106T100000Z
 SUMMARY:🤏 Parâng 5/10 · 8 cm new snow · snowing · -4°C
@@ -76,7 +100,7 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
        -4°C   11 km/h (g58)\n\nWeather at 1500 m. Snow depth and new snow 
  are the weather model's numbers\, not the resort's own snow report.\nNotes
  : Old chairlift up from Petroșani\, short drag lifts on top\; cheap\, and
-  liked for freeride and touring.\nGenerated 2026-12-30 21:00 UTC from Open
+  liked for freeride and touring.\nGenerated 2026-12-31 00:00 UTC from Open
  -Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=parang
 URL:https://data.fishforecast.app/#spot=parang
 LOCATION:Parâng

@@ -9,18 +9,44 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-39fddbde2aa4ae32@surf-windows
-DTSTAMP:20261230T210000Z
+DTSTAMP:20261231T000000Z
 DTSTART:20270103T080000Z
-DTEND:20270103T120000Z
-SUMMARY:🔥 Póvoa de Varzim 8/10 · 2.1m 11s WNW · 5kn S
-DESCRIPTION:Best 8/10 at 10:00. Forecast confidence: low. 4 wave models say
-  2.0 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 08:00       6   2.2m 10.8s WNW   1.8m           3kn (g6)   N glassy\
- nSun 09:00     6.9   2.2m 10.7s WNW   1.7m           4kn (g6)   S glassy\n
- Sun 10:00       8   2.1m 10.7s WNW   1.7m           5kn (g9)   S cross\nSu
- n 11:00       8   2.1m 10.6s WNW   1.6m           7kn (g9) SSW cross\n\nCh
+DTEND:20270103T110000Z
+SUMMARY:👍 Póvoa de Varzim 7.9/10 · 2.1m 11s WNW · 8kn E
+DESCRIPTION:Best 7.9/10 at 09:00. Forecast confidence: low. 4 wave models s
+ ay 2.0 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSun 08:00       7   2.2m 10.8s WNW   1.8m           6kn (g13) ENE offs
+ hore\nSun 09:00     7.9   2.1m 10.8s WNW   1.8m           8kn (g15)   E of
+ fshore\nSun 10:00     6.5   2.1m 10.7s WNW   1.7m           8kn (g14)   S 
+ cross\n\nCheck the webcam before you go: https://www.surftotal.com/camaras
+ -report/grande-porto-douro-litoral/povoa-de-varzim\nGenerated 2026-12-31 0
+ 0:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/
+ #spot=povoa-de-varzim
+URL:https://data.fishforecast.app/#spot=povoa-de-varzim
+LOCATION:Póvoa de Varzim
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Póvoa de Varzim 7.9/10 · 2.1m 11s WNW · 8kn E
+TRIGGER;VALUE=DATE-TIME:20270103T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-650d096b6121bf30@surf-windows
+DTSTAMP:20261231T000000Z
+DTSTART:20270105T110000Z
+DTEND:20270105T170000Z
+SUMMARY:👍 Póvoa de Varzim 7/10 · 2.2m 14s WNW · 11kn NNW
+DESCRIPTION:Best 7/10 at 15:00. Forecast confidence: low. 4 wave models say
+  1.6 to 3.2 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 11:00     6.8   1.8m 10.2s WNW   1.5m           7kn (g6)   N cross\n
+ Tue 12:00       6   1.9m 10.2s WNW   1.5m           8kn (g6)   N cross\nTu
+ e 13:00     6.5   2.0m 10.1s WNW   1.7m          10kn (g6) NNW cross\nTue 
+ 14:00     6.5   2.1m 10.0s WNW   1.8m          10kn (g9) NNW cross\nTue 15
+ :00       7   2.2m 13.7s WNW   2.0m          11kn (g10) NNW onshore\nTue 1
+ 6:00       6   2.3m 14.3s  NW   2.1m          11kn (g10) NNW onshore\n\nCh
  eck the webcam before you go: https://www.surftotal.com/camaras-report/gra
- nde-porto-douro-litoral/povoa-de-varzim\nGenerated 2026-12-30 21:00 UTC fr
+ nde-porto-douro-litoral/povoa-de-varzim\nGenerated 2026-12-31 00:00 UTC fr
  om Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=povoa
  -de-varzim
 URL:https://data.fishforecast.app/#spot=povoa-de-varzim
@@ -28,61 +54,38 @@ LOCATION:Póvoa de Varzim
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Póvoa de Varzim 8/10 · 2.1m 11s WNW · 5kn S
-TRIGGER;VALUE=DATE-TIME:20270103T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-74562b3a4e69e73b@surf-windows
-DTSTAMP:20261230T210000Z
-DTSTART:20270105T120000Z
-DTEND:20270105T140000Z
-SUMMARY:👍 Póvoa de Varzim 7.5/10 · 1.5m 10s WNW · 3kn NNE
-DESCRIPTION:Best 7.5/10 at 12:00. Forecast confidence: low. 4 wave models s
- ay 1.4 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 12:00     7.5   1.5m  9.9s WNW   1.2m           3kn (g6) NNE glass
- y\nTue 13:00     7.5   1.6m  9.9s WNW   1.3m           4kn (g6) NNW glassy
- \n\nCheck the webcam before you go: https://www.surftotal.com/camaras-repo
- rt/grande-porto-douro-litoral/povoa-de-varzim\nGenerated 2026-12-30 21:00 
- UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot
- =povoa-de-varzim
-URL:https://data.fishforecast.app/#spot=povoa-de-varzim
-LOCATION:Póvoa de Varzim
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Póvoa de Varzim 7.5/10 · 1.5m 10s WNW · 3kn NNE
+DESCRIPTION:👍 Póvoa de Varzim 7/10 · 2.2m 14s WNW · 11kn NNW
 TRIGGER;VALUE=DATE-TIME:20270105T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-6134431a9c3efce6@surf-windows
-DTSTAMP:20261230T210000Z
+DTSTAMP:20261231T000000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T172000Z
-SUMMARY:🔥 Póvoa de Varzim 9/10 · 2.1m 13s NW · 3kn NNE
-DESCRIPTION:Best 9/10 at 12:00. Forecast confidence: low. 4 wave models say
-  1.7 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 08:00     8.5   2.3m 13.2s  NW   1.9m           4kn (g5) ENE glassy\
- nWed 09:00     8.5   2.2m 13.1s  NW   1.9m           3kn (g5)  NE glassy\n
- Wed 10:00     8.5   2.2m 13.0s  NW   1.8m           2kn (g4)  NE glassy\nW
- ed 11:00     7.6   2.1m 12.9s  NW   1.7m           2kn (g4) NNE glassy\nWe
- d 12:00       9   2.1m 12.7s  NW   1.7m           3kn (g4) NNE glassy\nWed
-  13:00       9   2.0m 12.3s  NW   1.6m           3kn (g9)   N glassy\nWed 
- 14:00     8.5   2.0m 12.2s  NW   1.6m           4kn (g9) NNW glassy\nWed 1
- 5:00       8   2.0m 11.8s  NW   1.6m           6kn (g8) NNW onshore\nWed 1
- 6:00       8   1.9m 12.0s  NW   1.5m           6kn (g8) NNW onshore\nWed 1
- 7:00     7.2   1.9m 12.0s  NW   1.5m           6kn (g8) NNW onshore\n\nChe
- ck the webcam before you go: https://www.surftotal.com/camaras-report/gran
- de-porto-douro-litoral/povoa-de-varzim\nGenerated 2026-12-30 21:00 UTC fro
- m Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=povoa-
- de-varzim
+SUMMARY:🔥 Póvoa de Varzim 9.5/10 · 2.1m 13s NW · 3kn N
+DESCRIPTION:Best 9.5/10 at 12:00. Forecast confidence: low. 4 wave models s
+ ay 2.0 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 08:00     8.5   2.3m 13.6s  NW   2.0m           4kn (g5)  NE glass
+ y\nWed 09:00     7.5   2.2m 13.5s  NW   2.0m           3kn (g5)  NE glassy
+ \nWed 10:00     7.5   2.2m 13.4s  NW   1.9m           2kn (g4) NNE glassy\
+ nWed 11:00     8.1   2.2m 13.3s  NW   1.9m           2kn (g4) NNE glassy\n
+ Wed 12:00     9.5   2.1m 13.2s  NW   1.8m           3kn (g4)   N glassy\nW
+ ed 13:00     9.5   2.1m 13.0s  NW   1.8m           3kn (g9) NNW glassy\nWe
+ d 14:00     8.5   2.1m 12.9s  NW   1.8m           5kn (g9) NNW glassy\nWed
+  15:00     8.5   2.1m 12.7s  NW   1.7m           6kn (g8) NNW onshore\nWed
+  16:00     8.5   2.0m 12.5s  NW   1.7m           6kn (g8) NNW onshore\nWed
+  17:00     7.7   2.0m 12.3s  NW   1.7m           6kn (g8) NNW onshore\n\nC
+ heck the webcam before you go: https://www.surftotal.com/camaras-report/gr
+ ande-porto-douro-litoral/povoa-de-varzim\nGenerated 2026-12-31 00:00 UTC f
+ rom Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=povo
+ a-de-varzim
 URL:https://data.fishforecast.app/#spot=povoa-de-varzim
 LOCATION:Póvoa de Varzim
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Póvoa de Varzim 9/10 · 2.1m 13s NW · 3kn NNE
+DESCRIPTION:🔥 Póvoa de Varzim 9.5/10 · 2.1m 13s NW · 3kn N
 TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT

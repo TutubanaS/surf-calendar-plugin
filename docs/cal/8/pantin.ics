@@ -8,24 +8,49 @@ X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from8-df81bbb4eb269e07@surf-windows
-DTSTAMP:20261230T210000Z
-DTSTART:20270106T080000Z
-DTEND:20270106T100000Z
-SUMMARY:🔥 Pantín 8/10 · 3.2m 13s NW · 12kn SSW
-DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: low. 4 wave models say
-  2.8 to 3.9 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 09:00       8   3.2m 13.5s  NW   2.2m          12kn (g18) SSW cross\
- nWed 10:00       8   3.2m 13.2s  NW   2.1m          13kn (g19) SSW cross\n
+UID:from8-d53d55c3b78441f2@surf-windows
+DTSTAMP:20261231T000000Z
+DTSTART:20270105T100000Z
+DTEND:20270105T120000Z
+SUMMARY:🔥 Pantín 8/10 · 2.7m 11s WNW · 7kn WSW
+DESCRIPTION:Best 8/10 at 11:00. Forecast confidence: low. 4 wave models say
+  1.8 to 4.7 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 11:00       8   2.7m 11.3s WNW   1.8m           7kn (g18) WSW cross\
+ nTue 12:00       8   2.8m 11.5s WNW   1.9m           7kn (g19) WSW cross\n
  \nCheck the webcam before you go: https://www.concellodevaldovino.com/\nGe
- nerated 2026-12-30 21:00 UTC from Open-Meteo.\n\nFull forecast: https://da
+ nerated 2026-12-31 00:00 UTC from Open-Meteo.\n\nFull forecast: https://da
  ta.fishforecast.app/#spot=pantin
 URL:https://data.fishforecast.app/#spot=pantin
 LOCATION:Pantín
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Pantín 8/10 · 3.2m 13s NW · 12kn SSW
+DESCRIPTION:🔥 Pantín 8/10 · 2.7m 11s WNW · 7kn WSW
+TRIGGER;VALUE=DATE-TIME:20270105T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-df81bbb4eb269e07@surf-windows
+DTSTAMP:20261231T000000Z
+DTSTART:20270106T080000Z
+DTEND:20270106T130000Z
+SUMMARY:🔥 Pantín 10/10 · 3.2m 13s NW · 6kn S
+DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: low. 4 wave models sa
+ y 2.8 to 3.9 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nWed 09:00      10   3.2m 13.5s  NW   2.2m           6kn (g18)   S offsh
+ ore\nWed 10:00      10   3.2m 13.2s  NW   2.1m           6kn (g19) SSW off
+ shore\nWed 11:00      10   3.1m 12.9s  NW   2.1m           7kn (g21) SSW o
+ ffshore\nWed 12:00       9   3.1m 12.7s  NW   2.0m           7kn (g22) SSW
+  cross\nWed 13:00       9   3.0m 12.5s  NW   1.9m           8kn (g23)  SW 
+ cross\n\nCheck the webcam before you go: https://www.concellodevaldovino.c
+ om/\nGenerated 2026-12-31 00:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://data.fishforecast.app/#spot=pantin
+URL:https://data.fishforecast.app/#spot=pantin
+LOCATION:Pantín
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Pantín 10/10 · 3.2m 13s NW · 6kn S
 TRIGGER;VALUE=DATE-TIME:20270106T050000Z
 END:VALARM
 END:VEVENT

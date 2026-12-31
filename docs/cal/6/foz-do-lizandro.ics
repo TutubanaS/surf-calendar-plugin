@@ -8,26 +8,48 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:from6-08a220d3f9452571@surf-windows
+DTSTAMP:20261231T000000Z
+DTSTART:20270103T080000Z
+DTEND:20270103T100000Z
+SUMMARY:👍 Foz do Lizandro 6.5/10 · 2.5m 11s NW · 12kn NW
+DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: low. 4 wave models s
+ ay 2.3 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSun 08:00     6.5   2.5m 11.1s  NW   2.1m          12kn (g18)  NW onsh
+ ore\nSun 09:00     6.5   2.4m 11.1s  NW   2.0m          11kn (g19) WNW ons
+ hore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/f
+ oz-do-lizandro/\nGenerated 2026-12-31 00:00 UTC from Open-Meteo.\n\nFull f
+ orecast: https://data.fishforecast.app/#spot=foz-do-lizandro
+URL:https://data.fishforecast.app/#spot=foz-do-lizandro
+LOCATION:Foz do Lizandro
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Foz do Lizandro 6.5/10 · 2.5m 11s NW · 12kn NW
+TRIGGER;VALUE=DATE-TIME:20270103T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from6-cc39527e883573c8@surf-windows
-DTSTAMP:20261230T210000Z
+DTSTAMP:20261231T000000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T120000Z
-SUMMARY:👍 Foz do Lizandro 7/10 · 2.2m 14s NW · 10kn NNE
+SUMMARY:👍 Foz do Lizandro 7/10 · 2.6m 14s NW · 10kn NNE
 DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: low. 4 wave models say
-  2.0 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 08:00       7   2.2m 13.6s  NW   1.9m          10kn (g15) NNE cross\
- nWed 09:00       7   2.1m 13.4s  NW   1.9m          10kn (g15) NNE cross\n
- Wed 10:00       7   2.1m 13.2s  NW   1.9m          10kn (g15) NNE cross\nW
- ed 11:00       7   2.1m 13.2s  NW   1.8m          10kn (g15) NNE cross\n\n
+  2.1 to 3.3 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 08:00       7   2.6m 13.8s  NW   2.2m          10kn (g15) NNE cross\
+ nWed 09:00       7   2.5m 13.6s  NW   2.2m          10kn (g15) NNE cross\n
+ Wed 10:00       7   2.5m 13.5s  NW   2.1m          10kn (g15) NNE cross\nW
+ ed 11:00       7   2.4m 13.4s  NW   2.1m          12kn (g15) NNE cross\n\n
  Check the webcam before you go: https://beachcam.meo.pt/livecams/foz-do-li
- zandro/\nGenerated 2026-12-30 21:00 UTC from Open-Meteo.\n\nFull forecast:
+ zandro/\nGenerated 2026-12-31 00:00 UTC from Open-Meteo.\n\nFull forecast:
   https://data.fishforecast.app/#spot=foz-do-lizandro
 URL:https://data.fishforecast.app/#spot=foz-do-lizandro
 LOCATION:Foz do Lizandro
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Foz do Lizandro 7/10 · 2.2m 14s NW · 10kn NNE
+DESCRIPTION:👍 Foz do Lizandro 7/10 · 2.6m 14s NW · 10kn NNE
 TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT

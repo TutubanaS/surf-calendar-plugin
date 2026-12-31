@@ -9,24 +9,25 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-4e811389fa5e1a54@surf-windows
-DTSTAMP:20261230T210000Z
+DTSTAMP:20261231T000000Z
 DTSTART:20270101T080000Z
-DTEND:20270101T100000Z
-SUMMARY:🔥 Garmisch-Partenkirchen 8/10 · 11 cm new snow · sunny · -5°
+DTEND:20270101T110000Z
+SUMMARY:🔥 Garmisch-Partenkirchen 8/10 · 13 cm new snow · sunny · -5°
  C
 DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: high.\n\nHour (local) 
-  score  new snow  sky           temp   wind\nFri 09:00       8     11 cm  
-  sunny           -5°C   12 km/h (g68)\nFri 10:00       8     10 cm   sunn
- y           -5°C   10 km/h (g52)\n\nWeather at 1620 m. Snow depth and new
-  snow are the weather model's numbers\, not the resort's own snow report.\
- nNotes: Kandahar World Cup run.\nGenerated 2026-12-30 21:00 UTC from Open-
- Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=garmisch
+  score  new snow  sky           temp   wind\nFri 09:00       8     13 cm  
+  sunny           -5°C   12 km/h (g55)\nFri 10:00       8     13 cm   sunn
+ y           -5°C   10 km/h (g54)\nFri 11:00       8     13 cm   sunny    
+        -4°C    9 km/h (g49)\n\nWeather at 1620 m. Snow depth and new snow
+  are the weather model's numbers\, not the resort's own snow report.\nNote
+ s: Kandahar World Cup run.\nGenerated 2026-12-31 00:00 UTC from Open-Meteo
+ .\n\nFull forecast: https://data.fishforecast.app/#spot=garmisch
 URL:https://data.fishforecast.app/#spot=garmisch
 LOCATION:Garmisch-Partenkirchen
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Garmisch-Partenkirchen 8/10 · 11 cm new snow · sunny · 
+DESCRIPTION:🔥 Garmisch-Partenkirchen 8/10 · 13 cm new snow · sunny · 
  -5°C
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM

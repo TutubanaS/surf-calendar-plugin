@@ -8,44 +8,65 @@ X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:6fc88b549b4044cd@surf-windows
-DTSTAMP:20261230T210000Z
-DTSTART:20270103T140000Z
-DTEND:20270103T165100Z
-SUMMARY:🔥 Liencres (Valdearenas) 8/10 · 2.2m 11s NW · 8kn WSW
-DESCRIPTION:Best 8/10 at 16:00. Forecast confidence: low. 4 wave models say
-  1.7 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 15:00     5.1   2.2m 10.6s  NW   1.9m           9kn (g11) WSW cross\
- nSun 16:00       8   2.2m 10.5s  NW   1.8m           8kn (g12) WSW cross\n
- Sun 17:00     6.5   2.2m 10.4s  NW   1.8m           8kn (g11)  SW cross\n\
- nCheck the webcam before you go: https://www.surfcam.io/liencres/\nGenerat
- ed 2026-12-30 21:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fi
- shforecast.app/#spot=liencres
+UID:8500b92ad8205511@surf-windows
+DTSTAMP:20261231T000000Z
+DTSTART:20270103T090000Z
+DTEND:20270103T110000Z
+SUMMARY:🤏 Liencres (Valdearenas) 5.5/10 · 2.5m 11s NW · 12kn W
+DESCRIPTION:Best 5.5/10 at 10:00. Forecast confidence: low. 4 wave models s
+ ay 2.1 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSun 10:00     5.5   2.5m 11.0s  NW   2.1m          12kn (g14)   W onsh
+ ore\nSun 11:00     5.5   2.5m 10.9s  NW   2.0m          10kn (g14)   W ons
+ hore\n\nCheck the webcam before you go: https://www.surfcam.io/liencres/\n
+ Generated 2026-12-31 00:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ data.fishforecast.app/#spot=liencres
 URL:https://data.fishforecast.app/#spot=liencres
 LOCATION:Liencres (Valdearenas)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Liencres (Valdearenas) 8/10 · 2.2m 11s NW · 8kn WSW
+DESCRIPTION:🤏 Liencres (Valdearenas) 5.5/10 · 2.5m 11s NW · 12kn W
+TRIGGER;VALUE=DATE-TIME:20270103T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:3547d699f1600050@surf-windows
+DTSTAMP:20261231T000000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T165100Z
+SUMMARY:🤏 Liencres (Valdearenas) 5.5/10 · 2.2m 11s NW · 9kn W
+DESCRIPTION:Best 5.5/10 at 16:00. Forecast confidence: low. 4 wave models s
+ ay 1.7 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSun 16:00     5.5   2.2m 10.5s  NW   1.8m           9kn (g15)   W onsh
+ ore\nSun 17:00     5.5   2.2m 10.4s  NW   1.8m           9kn (g13)   W ons
+ hore\n\nCheck the webcam before you go: https://www.surfcam.io/liencres/\n
+ Generated 2026-12-31 00:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ data.fishforecast.app/#spot=liencres
+URL:https://data.fishforecast.app/#spot=liencres
+LOCATION:Liencres (Valdearenas)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Liencres (Valdearenas) 5.5/10 · 2.2m 11s NW · 9kn W
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:21d5850db3a5a684@surf-windows
-DTSTAMP:20261230T210000Z
+DTSTAMP:20261231T000000Z
 DTSTART:20270104T080000Z
 DTEND:20270104T130000Z
 SUMMARY:👍 Liencres (Valdearenas) 7.5/10 · 1.4m 9s WNW · 4kn SE
 DESCRIPTION:Best 7.5/10 at 11:00. Forecast confidence: low. 4 wave models s
  ay 1.2 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nMon 09:00     5.9   1.5m  9.4s WNW   1.2m           4kn (g6) SSE glass
- y\nMon 10:00     6.6   1.4m  9.2s WNW   1.1m           3kn (g6)  SE glassy
- \nMon 11:00     7.5   1.4m  9.2s WNW   1.1m           4kn (g23)  SE glassy
- \nMon 12:00     7.5   1.4m  9.1s WNW   1.1m           6kn (g21) SSE offsho
- re\nMon 13:00     6.4   1.4m  9.2s WNW   1.0m           4kn (g18)   S glas
- sy\n\nCheck the webcam before you go: https://www.surfcam.io/liencres/\nGe
- nerated 2026-12-30 21:00 UTC from Open-Meteo.\n\nFull forecast: https://da
- ta.fishforecast.app/#spot=liencres
+ nd\nMon 09:00     5.9   1.5m  9.4s WNW   1.2m           4kn (g7) SSE glass
+ y\nMon 10:00     6.6   1.4m  9.2s WNW   1.1m           4kn (g7)  SE glassy
+ \nMon 11:00     7.5   1.4m  9.2s WNW   1.1m           4kn (g8)  SE glassy\
+ nMon 12:00     7.5   1.4m  9.1s WNW   1.1m           4kn (g8)  SE glassy\n
+ Mon 13:00     6.4   1.4m  9.2s WNW   1.0m           4kn (g8)   S glassy\n\
+ nCheck the webcam before you go: https://www.surfcam.io/liencres/\nGenerat
+ ed 2026-12-31 00:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fi
+ shforecast.app/#spot=liencres
 URL:https://data.fishforecast.app/#spot=liencres
 LOCATION:Liencres (Valdearenas)
 TRANSP:TRANSPARENT
@@ -56,46 +77,24 @@ TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:dea59c947fd46df6@surf-windows
-DTSTAMP:20261230T210000Z
-DTSTART:20270105T110000Z
-DTEND:20270105T130000Z
-SUMMARY:🤏 Liencres (Valdearenas) 5.5/10 · 2.2m 9s NW · 10kn W
-DESCRIPTION:Best 5.5/10 at 12:00. Forecast confidence: low. 4 wave models s
- ay 1.6 to 3.8 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 12:00     5.5   2.2m  9.2s  NW   1.8m          10kn (g15)   W onsh
- ore\nTue 13:00       5   2.2m 10.5s  NW   1.9m          10kn (g18)   W ons
- hore\n\nCheck the webcam before you go: https://www.surfcam.io/liencres/\n
- Generated 2026-12-30 21:00 UTC from Open-Meteo.\n\nFull forecast: https://
- data.fishforecast.app/#spot=liencres
-URL:https://data.fishforecast.app/#spot=liencres
-LOCATION:Liencres (Valdearenas)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Liencres (Valdearenas) 5.5/10 · 2.2m 9s NW · 10kn W
-TRIGGER;VALUE=DATE-TIME:20270105T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:5c3feaf1052cc656@surf-windows
-DTSTAMP:20261230T210000Z
+DTSTAMP:20261231T000000Z
 DTSTART:20270106T110000Z
 DTEND:20270106T130000Z
-SUMMARY:🤏 Liencres (Valdearenas) 5/10 · 3.1m 14s NW · 8kn WSW
+SUMMARY:🤏 Liencres (Valdearenas) 5/10 · 3.1m 14s NW · 12kn W
 DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low. 4 wave models say
   2.9 to 3.8 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 12:00       5   3.1m 14.4s  NW   3.0m           8kn (g9) WSW onshore
- \nWed 13:00       5   3.0m 14.2s  NW   2.9m           7kn (g9) WSW onshore
+ \nWed 12:00       5   3.1m 14.4s  NW   3.0m          12kn (g9)   W onshore
+ \nWed 13:00       5   3.0m 14.2s  NW   2.9m          11kn (g9)   W onshore
  \n\nCheck the webcam before you go: https://www.surfcam.io/liencres/\nGene
- rated 2026-12-30 21:00 UTC from Open-Meteo.\n\nFull forecast: https://data
+ rated 2026-12-31 00:00 UTC from Open-Meteo.\n\nFull forecast: https://data
  .fishforecast.app/#spot=liencres
 URL:https://data.fishforecast.app/#spot=liencres
 LOCATION:Liencres (Valdearenas)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Liencres (Valdearenas) 5/10 · 3.1m 14s NW · 8kn WSW
+DESCRIPTION:🤏 Liencres (Valdearenas) 5/10 · 3.1m 14s NW · 12kn W
 TRIGGER;VALUE=DATE-TIME:20270106T050000Z
 END:VALARM
 END:VEVENT
