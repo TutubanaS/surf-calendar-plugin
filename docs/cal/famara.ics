@@ -9,27 +9,26 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:ff6aece2d131b218@surf-windows
-DTSTAMP:20261231T180000Z
+DTSTAMP:20261231T210000Z
 DTSTART:20270102T080000Z
-DTEND:20270102T180800Z
+DTEND:20270102T180000Z
 SUMMARY:👍 Famara (Lanzarote) 7.5/10 · 2.9m 14s N · 14kn ENE
-DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: medium. 4 wave model
- s say 2.8 to 3.4 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nSat 08:00     7.5   2.9m 14.2s   N   2.3m          14kn (g18) ENE c
- ross\nSat 09:00     7.5   2.9m 14.0s   N   2.2m          13kn (g17) ENE cr
- oss\nSat 10:00     7.5   2.8m 13.9s   N   2.2m          13kn (g17) ENE cro
- ss\nSat 11:00     7.5   2.7m 13.8s   N   2.1m          13kn (g16) ENE cros
- s\nSat 12:00     7.5   2.7m 13.7s   N   2.1m          12kn (g16) ENE cross
- \nSat 13:00     7.5   2.6m 13.6s   N   2.0m          12kn (g17)  NE cross\
- nSat 14:00       5   2.5m 13.4s   N   2.0m          12kn (g17)  NE onshore
- \nSat 15:00       5   2.5m 13.4s   N   2.0m          13kn (g17)  NE onshor
- e\nSat 16:00       5   2.5m 13.2s   N   1.9m          13kn (g18)  NE onsho
- re\nSat 17:00       5   2.5m 13.2s   N   1.9m          14kn (g19)  NE onsh
- ore\nSat 18:00       5   2.4m 13.3s   N   1.8m          14kn (g19)  NE ons
- hore\n\nCheck the webcam before you go: https://lacabrasurfschool.com/en/w
- ebcam-famara/\nNotes: The middle of the bay takes the most swell\; the vil
- lage end is smaller and easier.\nGenerated 2026-12-31 18:00 UTC from Open-
- Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=famara
+DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: high. 4 wave models 
+ say 2.8 to 3.5 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nSat 08:00     7.5   2.9m 14.1s   N   2.2m          14kn (g18) ENE cro
+ ss\nSat 09:00     7.5   2.9m 14.0s   N   2.3m          13kn (g18) ENE cros
+ s\nSat 10:00     7.5   2.8m 13.9s   N   2.2m          13kn (g17) ENE cross
+ \nSat 11:00     7.5   2.7m 13.8s   N   2.1m          12kn (g16) ENE cross\
+ nSat 12:00     7.5   2.7m 13.7s   N   2.1m          12kn (g16) ENE cross\n
+ Sat 13:00     7.5   2.6m 13.6s   N   2.0m          12kn (g17)  NE cross\nS
+ at 14:00       5   2.6m 13.4s   N   2.0m          12kn (g17)  NE onshore\n
+ Sat 15:00       5   2.5m 13.3s   N   2.0m          13kn (g17)  NE onshore\
+ nSat 16:00       5   2.5m 13.2s   N   1.9m          14kn (g18)  NE onshore
+ \nSat 17:00       5   2.5m 13.1s   N   1.9m          14kn (g19)  NE onshor
+ e\n\nCheck the webcam before you go: https://lacabrasurfschool.com/en/webc
+ am-famara/\nNotes: The middle of the bay takes the most swell\; the villag
+ e end is smaller and easier.\nGenerated 2026-12-31 21:00 UTC from Open-Met
+ eo.\n\nFull forecast: https://data.fishforecast.app/#spot=famara
 URL:https://data.fishforecast.app/#spot=famara
 LOCATION:Famara (Lanzarote)
 TRANSP:TRANSPARENT
@@ -37,6 +36,33 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:👍 Famara (Lanzarote) 7.5/10 · 2.9m 14s N · 14kn ENE
 TRIGGER;VALUE=DATE-TIME:20270102T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:38fa9276055ffbc7@surf-windows
+DTSTAMP:20261231T210000Z
+DTSTART:20270107T120000Z
+DTEND:20270107T180000Z
+SUMMARY:🤏 Famara (Lanzarote) 5/10 · 1.0m 11s NNE · 13kn SE
+DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low. 4 wave models say
+  0.9 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nThu 12:00       5   1.0m 11.2s NNE   0.5m          13kn (g19)  SE offsho
+ re\nThu 13:00       5   1.0m 11.5s NNE   0.5m          13kn (g17)  SE offs
+ hore\nThu 14:00       5   1.0m 11.3s NNE   0.5m          12kn (g17)  SE of
+ fshore\nThu 15:00       5   1.0m 11.2s NNE   0.5m          10kn (g17)  SE 
+ offshore\nThu 16:00       5   1.0m 11.2s NNE   0.5m           9kn (g15) ES
+ E offshore\nThu 17:00       5   1.0m 11.2s NNE   0.5m           7kn (g15) 
+ ESE cross\n\nCheck the webcam before you go: https://lacabrasurfschool.com
+ /en/webcam-famara/\nNotes: The middle of the bay takes the most swell\; th
+ e village end is smaller and easier.\nGenerated 2026-12-31 21:00 UTC from 
+ Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=famara
+URL:https://data.fishforecast.app/#spot=famara
+LOCATION:Famara (Lanzarote)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Famara (Lanzarote) 5/10 · 1.0m 11s NNE · 13kn SE
+TRIGGER;VALUE=DATE-TIME:20270107T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

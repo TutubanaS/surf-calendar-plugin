@@ -7,29 +7,4 @@ X-WR-CALNAME:Ski: Uludağ (7/10 and up)
 X-WR-TIMEZONE:Europe/Istanbul
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:from7-600e0fc3d3595979@surf-windows
-DTSTAMP:20261231T180000Z
-DTSTART:20270107T060000Z
-DTEND:20270107T100000Z
-SUMMARY:👍 Uludağ 7/10 · 23 cm new snow · snowing · -8°C
-DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nThu 09:00       7     23 cm   
- snowing         -8°C    2 km/h (g10)\nThu 10:00       7     22 cm   snowi
- ng         -8°C    2 km/h (g10)\nThu 11:00       7     22 cm   snowing   
-       -8°C    3 km/h (g11)\nThu 12:00       7     21 cm   snowing        
-  -8°C    3 km/h (g12)\n\nWeather at 2280 m. Snow depth and new snow are t
- he weather model's numbers\, not the resort's own snow report.\nNotes: Clo
- sest big resort to Istanbul. Busy at weekends.\nGenerated 2026-12-31 18:00
-  UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spo
- t=uludag
-URL:https://data.fishforecast.app/#spot=uludag
-LOCATION:Uludağ
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Uludağ 7/10 · 23 cm new snow · snowing · -8°C
-TRIGGER;VALUE=DATE-TIME:20270107T030000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

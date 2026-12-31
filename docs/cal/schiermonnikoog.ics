@@ -9,20 +9,20 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:7e190d3dbdafd5c7@surf-windows
-DTSTAMP:20261231T180000Z
+DTSTAMP:20261231T210000Z
 DTSTART:20270101T080000Z
 DTEND:20270101T150000Z
 SUMMARY:🤏 Schiermonnikoog 5.3/10 · 1.1m 7s WNW · 17kn SSW
 DESCRIPTION:Best 5.3/10 at 12:00. Forecast confidence: high. 5 wave models 
  say 1.1 to 1.3 m.\n\nHour (local)  score  at sea           at the beach  w
  ind\nFri 09:00     5.1   1.2m  6.8s WNW   0.9m          17kn (g23) SSW off
- shore\nFri 10:00       5   1.1m  6.8s WNW   0.8m          17kn (g24) SSW o
- ffshore\nFri 11:00       5   1.1m  6.8s WNW   0.8m          19kn (g24) SSW
+ shore\nFri 10:00       5   1.1m  6.8s WNW   0.8m          17kn (g23) SSW o
+ ffshore\nFri 11:00       5   1.1m  6.8s WNW   0.8m          18kn (g25) SSW
   offshore\nFri 12:00     5.3   1.1m  7.0s WNW   0.7m          17kn (g24) S
  SW offshore\nFri 13:00       5   1.0m  7.0s WNW   0.7m          15kn (g22)
     S offshore\nFri 14:00       5   1.0m  7.0s WNW   0.7m          12kn (g1
  9) SSE offshore\nFri 15:00       5   0.9m  7.0s WNW   0.6m          10kn (
- g17)  SE offshore\n\nGenerated 2026-12-31 18:00 UTC from Open-Meteo.\n\nFu
+ g17)  SE offshore\n\nGenerated 2026-12-31 21:00 UTC from Open-Meteo.\n\nFu
  ll forecast: https://data.fishforecast.app/#spot=schiermonnikoog
 URL:https://data.fishforecast.app/#spot=schiermonnikoog
 LOCATION:Schiermonnikoog
@@ -35,77 +35,93 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c3ba0a836c669642@surf-windows
-DTSTAMP:20261231T180000Z
+DTSTAMP:20261231T210000Z
 DTSTART:20270102T080000Z
-DTEND:20270102T110000Z
-SUMMARY:🤏 Schiermonnikoog 6.4/10 · 0.7m 10s NW · 6kn WSW
-DESCRIPTION:Best 6.4/10 at 09:00. Forecast confidence: medium. 5 wave model
- s say 0.7 to 1.0 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nSat 09:00     6.4   0.7m  9.9s  NW   0.7m           6kn (g8) WSW cr
- oss\nSat 10:00       5   0.7m  9.8s  NW   0.7m          11kn (g13)   W cro
- ss\nSat 11:00       5   0.8m  9.8s NNW   0.7m          11kn (g14) WNW cros
- s\n\nGenerated 2026-12-31 18:00 UTC from Open-Meteo.\n\nFull forecast: htt
+DTEND:20270102T100000Z
+SUMMARY:🤏 Schiermonnikoog 5/10 · 0.7m 10s NW · 10kn W
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium. 5 wave models 
+ say 0.7 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nSat 09:00       5   0.7m  9.9s  NW   0.7m          10kn (g14)   W cro
+ ss\nSat 10:00       5   0.7m  9.8s  NW   0.7m           9kn (g13)   W cros
+ s\n\nGenerated 2026-12-31 21:00 UTC from Open-Meteo.\n\nFull forecast: htt
  ps://data.fishforecast.app/#spot=schiermonnikoog
 URL:https://data.fishforecast.app/#spot=schiermonnikoog
 LOCATION:Schiermonnikoog
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Schiermonnikoog 6.4/10 · 0.7m 10s NW · 6kn WSW
+DESCRIPTION:🤏 Schiermonnikoog 5/10 · 0.7m 10s NW · 10kn W
+TRIGGER;VALUE=DATE-TIME:20270102T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6920bbb4ce6354a8@surf-windows
+DTSTAMP:20261231T210000Z
+DTSTART:20270102T120000Z
+DTEND:20270102T140000Z
+SUMMARY:🤏 Schiermonnikoog 5/10 · 0.9m 9s NNW · 9kn W
+DESCRIPTION:Best 5/10 at 13:00. Forecast confidence: medium. 5 wave models 
+ say 0.7 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nSat 13:00       5   0.9m  9.2s NNW   0.7m           9kn (g16)   W cro
+ ss\nSat 14:00       5   0.9m  8.0s  NW   0.7m          11kn (g16) WNW onsh
+ ore\n\nGenerated 2026-12-31 21:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ttps://data.fishforecast.app/#spot=schiermonnikoog
+URL:https://data.fishforecast.app/#spot=schiermonnikoog
+LOCATION:Schiermonnikoog
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Schiermonnikoog 5/10 · 0.9m 9s NNW · 9kn W
 TRIGGER;VALUE=DATE-TIME:20270102T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:66d66d884ebd7ef5@surf-windows
-DTSTAMP:20261231T180000Z
+DTSTAMP:20261231T210000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T152800Z
-SUMMARY:🤏 Schiermonnikoog 6/10 · 1.6m 9s NW · 16kn W
+SUMMARY:🤏 Schiermonnikoog 6/10 · 1.6m 9s NW · 16kn WSW
 DESCRIPTION:Best 6/10 at 15:00. Forecast confidence: low. 5 wave models say
   1.3 to 3.2 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 09:00       5   1.8m  8.7s  NW   1.8m          19kn (g26)  NW onshor
- e\nSun 10:00       5   1.8m  8.5s  NW   1.8m          17kn (g25) WNW onsho
- re\nSun 11:00       5   1.7m  8.5s  NW   1.7m          17kn (g23) WNW onsh
- ore\nSun 12:00       5   1.7m  8.4s  NW   1.6m          15kn (g23) WNW ons
- hore\nSun 13:00       5   1.7m  8.8s  NW   1.6m          17kn (g21)   W cr
- oss\nSun 14:00     5.3   1.6m  8.7s  NW   1.6m          17kn (g22)   W cro
- ss\nSun 15:00       6   1.6m  8.7s  NW   1.6m          16kn (g21)   W cros
- s\nSun 16:00       6   1.6m  8.7s  NW   1.5m          18kn (g21) WSW cross
- \n\nGenerated 2026-12-31 18:00 UTC from Open-Meteo.\n\nFull forecast: http
- s://data.fishforecast.app/#spot=schiermonnikoog
+ \nSun 09:00     5.5   1.8m  8.7s  NW   1.8m          18kn (g24) WNW onshor
+ e\nSun 10:00       5   1.8m  8.5s  NW   1.8m          16kn (g23) WNW onsho
+ re\nSun 11:00       5   1.7m  8.5s  NW   1.7m          16kn (g22) WNW onsh
+ ore\nSun 12:00       5   1.7m  8.4s  NW   1.6m          16kn (g22) WNW cro
+ ss\nSun 13:00       5   1.7m  8.8s  NW   1.6m          17kn (g21)   W cros
+ s\nSun 14:00     5.3   1.6m  8.7s  NW   1.6m          17kn (g22)   W cross
+ \nSun 15:00       6   1.6m  8.7s  NW   1.6m          16kn (g21) WSW cross\
+ nSun 16:00       6   1.6m  8.7s  NW   1.5m          18kn (g22) WSW cross\n
+ \nGenerated 2026-12-31 21:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //data.fishforecast.app/#spot=schiermonnikoog
 URL:https://data.fishforecast.app/#spot=schiermonnikoog
 LOCATION:Schiermonnikoog
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Schiermonnikoog 6/10 · 1.6m 9s NW · 16kn W
+DESCRIPTION:🤏 Schiermonnikoog 6/10 · 1.6m 9s NW · 16kn WSW
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c05c2014157b0594@surf-windows
-DTSTAMP:20261231T180000Z
+DTSTAMP:20261231T210000Z
 DTSTART:20270104T080000Z
-DTEND:20270104T152900Z
-SUMMARY:🤏 Schiermonnikoog 6.4/10 · 0.7m 8s NW · 7kn W
-DESCRIPTION:Best 6.4/10 at 11:00. Forecast confidence: low. 4 wave models s
- ay 0.7 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nMon 09:00       5   0.7m  8.2s  NW   0.7m           9kn (g15)   W cros
- s\nMon 10:00       5   0.7m  8.2s  NW   0.7m           8kn (g15)   W cross
- \nMon 11:00     6.4   0.7m  8.1s  NW   0.7m           7kn (g15)   W cross\
- nMon 12:00     6.1   0.7m  8.0s WNW   0.7m           7kn (g16)   W cross\n
- Mon 13:00       5   0.8m  7.9s WNW   0.7m           8kn (g16)   W cross\nM
- on 14:00       5   0.8m  7.8s NNW   0.8m           7kn (g16)   W cross\nMo
- n 15:00     5.3   0.8m  7.6s NNW   0.8m           6kn (g15)   W cross\nMon
-  16:00       6   0.9m  7.9s NNW   0.8m           6kn (g13) WNW cross\n\nGe
- nerated 2026-12-31 18:00 UTC from Open-Meteo.\n\nFull forecast: https://da
- ta.fishforecast.app/#spot=schiermonnikoog
+DTEND:20270104T120000Z
+SUMMARY:🤏 Schiermonnikoog 5/10 · 0.7m 8s NW · 11kn W
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 4 wave models say
+  0.7 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 09:00       5   0.7m  8.2s  NW   0.7m          11kn (g14)   W cross\
+ nMon 10:00       5   0.7m  8.2s  NW   0.7m          10kn (g11)   W cross\n
+ Mon 11:00       5   0.7m  8.1s  NW   0.7m           9kn (g11)   W cross\nM
+ on 12:00       5   0.7m  8.0s WNW   0.7m           9kn (g11)   W cross\n\n
+ Generated 2026-12-31 21:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ data.fishforecast.app/#spot=schiermonnikoog
 URL:https://data.fishforecast.app/#spot=schiermonnikoog
 LOCATION:Schiermonnikoog
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Schiermonnikoog 6.4/10 · 0.7m 8s NW · 7kn W
+DESCRIPTION:🤏 Schiermonnikoog 5/10 · 0.7m 8s NW · 11kn W
 TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT

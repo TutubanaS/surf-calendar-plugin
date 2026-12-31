@@ -8,19 +8,20 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:573d78e4654440a4@surf-windows
-DTSTAMP:20261231T180000Z
-DTSTART:20270101T130000Z
-DTEND:20270101T160000Z
-SUMMARY:🤏 Praia dos Pescadores 6/10 · 3.4m 14s NW · 11kn WNW
-DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: high. 5 wave models sa
- y 2.8 to 3.6 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nFri 13:00     5.4   3.4m 14.4s  NW   1.9m          12kn (g14) WNW onsho
- re\nFri 14:00       6   3.4m 14.3s  NW   1.8m          11kn (g15) WNW onsh
- ore\nFri 15:00       6   3.3m 14.2s  NW   1.8m          11kn (g15) WNW ons
+UID:9ebefff0601d4e84@surf-windows
+DTSTAMP:20261231T210000Z
+DTSTART:20270103T080000Z
+DTEND:20270103T120000Z
+SUMMARY:🤏 Praia dos Pescadores 5.5/10 · 2.5m 11s NW · 4kn NW
+DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: medium. 5 wave model
+ s say 2.4 to 2.8 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nSun 08:00       5   2.5m 11.2s  NW   1.4m           6kn (g10) NNW o
+ nshore\nSun 09:00     5.5   2.5m 11.2s  NW   1.4m           4kn (g9)  NW g
+ lassy\nSun 10:00       5   2.4m 11.2s  NW   1.4m           4kn (g8)  NW gl
+ assy\nSun 11:00       5   2.3m 11.2s  NW   1.3m           6kn (g9)   W ons
  hore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/p
  raia-dos-pescadores/\nNotes: Beside the harbour wall in the middle of the 
- town: sheltered\, for when the rest is too big.\nGenerated 2026-12-31 18:0
+ town: sheltered\, for when the rest is too big.\nGenerated 2026-12-31 21:0
  0 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#sp
  ot=praia-dos-pescadores
 URL:https://data.fishforecast.app/#spot=praia-dos-pescadores
@@ -28,83 +29,59 @@ LOCATION:Praia dos Pescadores
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Praia dos Pescadores 6/10 · 3.4m 14s NW · 11kn WNW
-TRIGGER;VALUE=DATE-TIME:20270101T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:116b2696caf549bf@surf-windows
-DTSTAMP:20261231T180000Z
-DTSTART:20270105T080000Z
-DTEND:20270105T100000Z
-SUMMARY:🤏 Praia dos Pescadores 5.5/10 · 1.7m 10s NW · 7kn NNE
-DESCRIPTION:Best 5.5/10 at 08:00. Forecast confidence: low. 4 wave models s
- ay 1.6 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 08:00     5.5   1.7m  9.7s  NW   0.9m           7kn (g14) NNE cros
- s\nTue 09:00     5.5   1.7m  9.7s  NW   0.8m           6kn (g13)  NE cross
- \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia
- -dos-pescadores/\nNotes: Beside the harbour wall in the middle of the town
- : sheltered\, for when the rest is too big.\nGenerated 2026-12-31 18:00 UT
- C from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=p
- raia-dos-pescadores
-URL:https://data.fishforecast.app/#spot=praia-dos-pescadores
-LOCATION:Praia dos Pescadores
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Praia dos Pescadores 5.5/10 · 1.7m 10s NW · 7kn NNE
-TRIGGER;VALUE=DATE-TIME:20270105T060000Z
+DESCRIPTION:🤏 Praia dos Pescadores 5.5/10 · 2.5m 11s NW · 4kn NW
+TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:502783259b27aa54@surf-windows
-DTSTAMP:20261231T180000Z
+DTSTAMP:20261231T210000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T120000Z
-SUMMARY:👍 Praia dos Pescadores 6.5/10 · 2.1m 14s NW · 10kn NE
-DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: low. 4 wave models s
- ay 1.8 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 08:00     6.5   2.1m 13.5s  NW   1.2m          10kn (g14)  NE cros
- s\nWed 09:00     6.5   2.2m 13.4s  NW   1.3m          10kn (g14)  NE cross
- \nWed 10:00     6.5   2.2m 13.3s  NW   1.3m          10kn (g13)  NE cross\
- nWed 11:00     5.3   2.2m 13.2s  NW   1.2m          10kn (g13)  NE cross\n
- \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-d
- os-pescadores/\nNotes: Beside the harbour wall in the middle of the town: 
- sheltered\, for when the rest is too big.\nGenerated 2026-12-31 18:00 UTC 
- from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=pra
- ia-dos-pescadores
+SUMMARY:🔥 Praia dos Pescadores 9/10 · 2.2m 13s NW · 10kn NE
+DESCRIPTION:Best 9/10 at 09:00. Forecast confidence: low. 4 wave models say
+  1.7 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 08:00     6.5   2.1m 13.5s  NW   1.2m          10kn (g14)  NE cross\
+ nWed 09:00       9   2.2m 13.4s  NW   1.3m          10kn (g14)  NE offshor
+ e\nWed 10:00     6.5   2.2m 13.3s  NW   1.3m          10kn (g13)  NE cross
+ \nWed 11:00     5.3   2.2m 13.2s  NW   1.2m          10kn (g13)  NE cross\
+ n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-
+ dos-pescadores/\nNotes: Beside the harbour wall in the middle of the town:
+  sheltered\, for when the rest is too big.\nGenerated 2026-12-31 21:00 UTC
+  from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=pr
+ aia-dos-pescadores
 URL:https://data.fishforecast.app/#spot=praia-dos-pescadores
 LOCATION:Praia dos Pescadores
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Praia dos Pescadores 6.5/10 · 2.1m 14s NW · 10kn NE
+DESCRIPTION:🔥 Praia dos Pescadores 9/10 · 2.2m 13s NW · 10kn NE
 TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:8a6040a883aa6d67@surf-windows
-DTSTAMP:20261231T180000Z
+DTSTAMP:20261231T210000Z
 DTSTART:20270107T080000Z
 DTEND:20270107T120000Z
-SUMMARY:👍 Praia dos Pescadores 7.5/10 · 1.8m 11s NW · 8kn ENE
-DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: low. 4 wave models s
+SUMMARY:👍 Praia dos Pescadores 6.5/10 · 1.8m 11s NW · 7kn NE
+DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: low. 4 wave models s
  ay 1.4 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nThu 08:00     7.5   1.8m 11.3s  NW   0.9m           8kn (g12) ENE offs
- hore\nThu 09:00     7.5   1.7m 11.3s  NW   0.9m           8kn (g12) ENE of
- fshore\nThu 10:00     7.5   1.7m 11.2s  NW   0.9m           7kn (g11) ENE 
- offshore\nThu 11:00     6.9   1.7m 11.2s  NW   0.8m           7kn (g10) EN
- E offshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/live
- cams/praia-dos-pescadores/\nNotes: Beside the harbour wall in the middle o
- f the town: sheltered\, for when the rest is too big.\nGenerated 2026-12-3
- 1 18:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.a
- pp/#spot=praia-dos-pescadores
+ nd\nThu 08:00     6.5   1.8m 11.3s  NW   0.9m           7kn (g10)  NE cros
+ s\nThu 09:00     6.5   1.7m 11.3s  NW   0.9m           7kn (g10)  NE cross
+ \nThu 10:00     6.5   1.7m 11.2s  NW   0.9m           6kn (g7)  NE cross\n
+ Thu 11:00     5.9   1.7m 11.2s  NW   0.8m           6kn (g7)  NE cross\n\n
+ Check the webcam before you go: https://beachcam.meo.pt/livecams/praia-dos
+ -pescadores/\nNotes: Beside the harbour wall in the middle of the town: sh
+ eltered\, for when the rest is too big.\nGenerated 2026-12-31 21:00 UTC fr
+ om Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=praia
+ -dos-pescadores
 URL:https://data.fishforecast.app/#spot=praia-dos-pescadores
 LOCATION:Praia dos Pescadores
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Praia dos Pescadores 7.5/10 · 1.8m 11s NW · 8kn ENE
+DESCRIPTION:👍 Praia dos Pescadores 6.5/10 · 1.8m 11s NW · 7kn NE
 TRIGGER;VALUE=DATE-TIME:20270107T060000Z
 END:VALARM
 END:VEVENT

@@ -8,21 +8,20 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:a0167b09ece87a8b@surf-windows
-DTSTAMP:20261231T180000Z
-DTSTART:20270101T110000Z
+UID:45213429e3609880@surf-windows
+DTSTAMP:20261231T210000Z
+DTSTART:20270101T120000Z
 DTEND:20270101T153700Z
 SUMMARY:👍 Egmond aan Zee 7/10 · 1.4m 6s W · 13kn SE
 DESCRIPTION:Best 7/10 at 13:00. Forecast confidence: high. 5 wave models sa
  y 1.1 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nFri 12:00       5   1.6m  6.5s   W   1.3m          14kn (g22) SSE cross
- \nFri 13:00       7   1.4m  6.3s   W   1.1m          13kn (g20)  SE offsho
- re\nFri 14:00       7   1.2m  6.2s   W   1.0m          13kn (g19) ESE offs
- hore\nFri 15:00     5.3   1.1m  6.2s   W   0.9m          14kn (g20)   E of
- fshore\nFri 16:00       5   1.0m  6.2s   W   0.8m          15kn (g20) ENE 
- offshore\n\nCheck the webcam before you go: https://www.strandweer.nu/live
- streams/egmond-aan-zee/\nGenerated 2026-12-31 18:00 UTC from Open-Meteo.\n
- \nFull forecast: https://data.fishforecast.app/#spot=egmond
+ d\nFri 13:00       7   1.4m  6.3s   W   1.1m          13kn (g21)  SE offsh
+ ore\nFri 14:00       7   1.2m  6.2s   W   1.0m          14kn (g20) ESE off
+ shore\nFri 15:00     5.3   1.1m  6.2s   W   0.9m          16kn (g21)   E o
+ ffshore\nFri 16:00       5   1.0m  6.2s   W   0.8m          17kn (g23) ENE
+  offshore\n\nCheck the webcam before you go: https://www.strandweer.nu/liv
+ estreams/egmond-aan-zee/\nGenerated 2026-12-31 21:00 UTC from Open-Meteo.\
+ n\nFull forecast: https://data.fishforecast.app/#spot=egmond
 URL:https://data.fishforecast.app/#spot=egmond
 LOCATION:Egmond aan Zee
 TRANSP:TRANSPARENT
@@ -34,25 +33,24 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:0020817c5dfd9297@surf-windows
-DTSTAMP:20261231T180000Z
+DTSTAMP:20261231T210000Z
 DTSTART:20270103T100000Z
-DTEND:20270103T140000Z
-SUMMARY:🤏 Egmond aan Zee 5/10 · 2.1m 8s WNW · 16kn WNW
+DTEND:20270103T130000Z
+SUMMARY:🤏 Egmond aan Zee 5/10 · 2.1m 8s WNW · 16kn W
 DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: low. 5 wave models say
   1.9 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 11:00       5   2.1m  7.8s WNW   1.9m          16kn (g21) WNW onshor
- e\nSun 12:00       5   2.0m  7.8s WNW   1.8m          16kn (g21)   W onsho
- re\nSun 13:00       5   1.9m  7.5s WNW   1.8m          16kn (g21)   W onsh
- ore\nSun 14:00       5   1.9m  7.2s WNW   1.7m          17kn (g22)   W ons
- hore\n\nCheck the webcam before you go: https://www.strandweer.nu/livestre
- ams/egmond-aan-zee/\nGenerated 2026-12-31 18:00 UTC from Open-Meteo.\n\nFu
- ll forecast: https://data.fishforecast.app/#spot=egmond
+ \nSun 11:00       5   2.1m  7.8s WNW   1.9m          16kn (g22)   W onshor
+ e\nSun 12:00       5   2.0m  7.8s WNW   1.8m          17kn (g23)   W onsho
+ re\nSun 13:00       5   1.9m  7.5s WNW   1.8m          17kn (g23)   W onsh
+ ore\n\nCheck the webcam before you go: https://www.strandweer.nu/livestrea
+ ms/egmond-aan-zee/\nGenerated 2026-12-31 21:00 UTC from Open-Meteo.\n\nFul
+ l forecast: https://data.fishforecast.app/#spot=egmond
 URL:https://data.fishforecast.app/#spot=egmond
 LOCATION:Egmond aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Egmond aan Zee 5/10 · 2.1m 8s WNW · 16kn WNW
+DESCRIPTION:🤏 Egmond aan Zee 5/10 · 2.1m 8s WNW · 16kn W
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
