@@ -8,31 +8,33 @@ X-WR-TIMEZONE:Europe/Vienna
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:a49d855743f70178@surf-windows
-DTSTAMP:20261231T120000Z
-DTSTART:20270101T110000Z
+UID:2b16678d403302ef@surf-windows
+DTSTAMP:20261231T150000Z
+DTSTART:20270101T080000Z
 DTEND:20270101T130000Z
-SUMMARY:👍 Sölden 6.5/10 · 3 cm new snow · sunny · -11°C
-DESCRIPTION:Best 6.5/10 at 12:00. Forecast confidence: high.\n\nHour (local
- )  score  new snow  sky           temp   wind\nFri 12:00     6.5      3 cm
-    sunny          -11°C   11 km/h (g34)\nFri 13:00     5.5      3 cm   pa
- rtly sunny   -10°C    9 km/h (g32)\n\nWeather at 2690 m. Snow depth and n
- ew snow are the weather model's numbers\, not the resort's own snow report
- .\nNotes: Two glaciers: snow from autumn on.\nGenerated 2026-12-31 12:00 U
- TC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=
- soelden
+SUMMARY:👍 Sölden 7.5/10 · 6 cm new snow · sunny · -12°C
+DESCRIPTION:Best 7.5/10 at 11:00. Forecast confidence: high.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nFri 09:00     5.8      6 cm
+    sunny          -13°C   16 km/h (g35)\nFri 10:00     5.8      6 cm   su
+ nny          -13°C   16 km/h (g34)\nFri 11:00     7.5      6 cm   sunny  
+         -12°C   14 km/h (g35)\nFri 12:00     7.5      6 cm   sunny       
+    -11°C   10 km/h (g32)\nFri 13:00     6.5      6 cm   partly sunny   -1
+ 0°C   11 km/h (g37)\n\nWeather at 2690 m. Snow depth and new snow are the
+  weather model's numbers\, not the resort's own snow report.\nNotes: Two g
+ laciers: snow from autumn on.\nGenerated 2026-12-31 15:00 UTC from Open-Me
+ teo.\n\nFull forecast: https://data.fishforecast.app/#spot=soelden
 URL:https://data.fishforecast.app/#spot=soelden
 LOCATION:Sölden
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Sölden 6.5/10 · 3 cm new snow · sunny · -11°C
+DESCRIPTION:👍 Sölden 7.5/10 · 6 cm new snow · sunny · -12°C
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:33ff773b0548e69b@surf-windows
-DTSTAMP:20261231T120000Z
+DTSTAMP:20261231T150000Z
 DTSTART:20270105T100000Z
 DTEND:20270105T130000Z
 SUMMARY:🤏 Sölden 5.5/10 · 2 cm new snow · partly sunny · -12°C
@@ -42,7 +44,7 @@ DESCRIPTION:Best 5.5/10 at 11:00. Forecast confidence: low.\n\nHour (local)
  tly sunny   -10°C   12 km/h (g57)\nTue 13:00       5      2 cm   partly s
  unny    -9°C   13 km/h (g57)\n\nWeather at 2690 m. Snow depth and new sno
  w are the weather model's numbers\, not the resort's own snow report.\nNot
- es: Two glaciers: snow from autumn on.\nGenerated 2026-12-31 12:00 UTC fro
+ es: Two glaciers: snow from autumn on.\nGenerated 2026-12-31 15:00 UTC fro
  m Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=soelde
  n
 URL:https://data.fishforecast.app/#spot=soelden
@@ -56,7 +58,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:59845371e609c05e@surf-windows
-DTSTAMP:20261231T120000Z
+DTSTAMP:20261231T150000Z
 DTSTART:20270107T080000Z
 DTEND:20270107T150000Z
 SUMMARY:👍 Sölden 7/10 · 20 cm new snow · snowing · -4°C
@@ -70,7 +72,7 @@ DESCRIPTION:Best 7/10 at 15:00. Forecast confidence: low.\n\nHour (local)
  8 km/h (g44)\nThu 15:00       7     20 cm   snowing         -4°C    9 km/
  h (g48)\n\nWeather at 2690 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Two glaciers: snow
-  from autumn on.\nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nFull 
+  from autumn on.\nGenerated 2026-12-31 15:00 UTC from Open-Meteo.\n\nFull 
  forecast: https://data.fishforecast.app/#spot=soelden
 URL:https://data.fishforecast.app/#spot=soelden
 LOCATION:Sölden

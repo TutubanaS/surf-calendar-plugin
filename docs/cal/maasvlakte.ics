@@ -9,25 +9,25 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:ac22caa5973bb58f@surf-windows
-DTSTAMP:20261231T120000Z
+DTSTAMP:20261231T150000Z
 DTSTART:20270101T130000Z
 DTEND:20270101T150000Z
-SUMMARY:🤏 Maasvlakte 5.1/10 · 1.1m 6s WNW · 20kn ESE
-DESCRIPTION:Best 5.1/10 at 14:00. Forecast confidence: medium. 5 wave model
- s say 1.0 to 1.2 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nFri 14:00     5.1   1.1m  6.2s WNW   0.7m          20kn (g27) ESE o
- ffshore\nFri 15:00       5   1.0m  6.2s WNW   0.5m          18kn (g25)   E
-  offshore\n\nCheck the webcam before you go: https://www.strandweer.nu/liv
- estreams/maasvlakte/\nNotes: Faces more south-west than the rest of the co
- ast\, so it picks up SW swell the others miss.\nGenerated 2026-12-31 12:00
-  UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spo
- t=maasvlakte
+SUMMARY:🤏 Maasvlakte 5.1/10 · 1.1m 6s WNW · 19kn ESE
+DESCRIPTION:Best 5.1/10 at 14:00. Forecast confidence: high. 5 wave models 
+ say 1.0 to 1.2 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nFri 14:00     5.1   1.1m  6.2s WNW   0.7m          19kn (g27) ESE off
+ shore\nFri 15:00       5   1.0m  6.2s WNW   0.5m          19kn (g25)   E o
+ ffshore\n\nCheck the webcam before you go: https://www.strandweer.nu/lives
+ treams/maasvlakte/\nNotes: Faces more south-west than the rest of the coas
+ t\, so it picks up SW swell the others miss.\nGenerated 2026-12-31 15:00 U
+ TC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=
+ maasvlakte
 URL:https://data.fishforecast.app/#spot=maasvlakte
 LOCATION:Maasvlakte
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Maasvlakte 5.1/10 · 1.1m 6s WNW · 20kn ESE
+DESCRIPTION:🤏 Maasvlakte 5.1/10 · 1.1m 6s WNW · 19kn ESE
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT

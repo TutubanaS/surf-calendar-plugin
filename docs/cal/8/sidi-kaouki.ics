@@ -7,25 +7,4 @@ X-WR-CALNAME:Surf: Sidi Kaouki (8/10 and up)
 X-WR-TIMEZONE:Africa/Casablanca
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:from8-a33b2f687c26b27d@surf-windows
-DTSTAMP:20261231T120000Z
-DTSTART:20270102T100000Z
-DTEND:20270102T120000Z
-SUMMARY:🔥 Sidi Kaouki 8/10 · 2.6m 14s NNW · 8kn NE
-DESCRIPTION:Best 8/10 at 10:00. Forecast confidence: medium. 5 wave models 
- say 2.3 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSat 10:00       8   2.6m 13.6s NNW   1.5m           8kn (g11)  NE cro
- ss\nSat 11:00       8   2.6m 13.5s NNW   1.5m           8kn (g11) NNE cros
- s\n\nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nFull forecast: htt
- ps://data.fishforecast.app/#spot=sidi-kaouki
-URL:https://data.fishforecast.app/#spot=sidi-kaouki
-LOCATION:Sidi Kaouki
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Sidi Kaouki 8/10 · 2.6m 14s NNW · 8kn NE
-TRIGGER;VALUE=DATE-TIME:20270102T060000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

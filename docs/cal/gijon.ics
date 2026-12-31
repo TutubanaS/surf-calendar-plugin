@@ -9,18 +9,18 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:14b29e33e03ba273@surf-windows
-DTSTAMP:20261231T120000Z
+DTSTAMP:20261231T150000Z
 DTSTART:20270101T140000Z
 DTEND:20270101T165600Z
 SUMMARY:🤏 Gijón (San Lorenzo) 5/10 · 4.6m 13s NW · 25kn WSW
 DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: high. 5 wave models sa
  y 3.5 to 5.8 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nFri 15:00       5   4.6m 13.2s  NW   2.1m          25kn (g37) WSW cross
+ d\nFri 15:00       5   4.6m 13.3s  NW   2.1m          25kn (g37) WSW cross
  \nFri 16:00       5   4.6m 13.4s  NW   2.1m          25kn (g37) WSW cross\
- nFri 17:00       5   4.6m 13.3s  NW   2.2m          24kn (g36) WSW cross\n
+ nFri 17:00       5   4.6m 13.5s  NW   2.2m          24kn (g36) WSW cross\n
  \nCheck the webcam before you go: https://www.gijon.es/es/turismo/webcams\
  nNotes: City bay that picks up limited swell\; at high tide the sea reache
- s the wall.\nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nFull forec
+ s the wall.\nGenerated 2026-12-31 15:00 UTC from Open-Meteo.\n\nFull forec
  ast: https://data.fishforecast.app/#spot=gijon
 URL:https://data.fishforecast.app/#spot=gijon
 LOCATION:Gijón (San Lorenzo)
@@ -33,41 +33,41 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:b4bc6befb9f892b3@surf-windows
-DTSTAMP:20261231T120000Z
+DTSTAMP:20261231T150000Z
 DTSTART:20270103T090000Z
 DTEND:20270103T110000Z
-SUMMARY:👍 Gijón (San Lorenzo) 6.5/10 · 2.4m 10s NW · 8kn SW
+SUMMARY:👍 Gijón (San Lorenzo) 6.5/10 · 2.5m 10s NW · 8kn SW
 DESCRIPTION:Best 6.5/10 at 10:00. Forecast confidence: medium. 4 wave model
- s say 1.9 to 2.8 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nSun 10:00     6.5   2.4m  9.9s  NW   1.0m           8kn (g13)  SW o
- ffshore\nSun 11:00     5.8   2.4m  9.9s  NW   1.0m           8kn (g13)  SW
+ s say 2.0 to 2.7 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nSun 10:00     6.5   2.5m 10.1s  NW   0.9m           8kn (g11)  SW o
+ ffshore\nSun 11:00     5.8   2.5m 10.3s  NW   0.9m           8kn (g11)  SW
   offshore\n\nCheck the webcam before you go: https://www.gijon.es/es/turis
  mo/webcams\nNotes: City bay that picks up limited swell\; at high tide the
-  sea reaches the wall.\nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\
+  sea reaches the wall.\nGenerated 2026-12-31 15:00 UTC from Open-Meteo.\n\
  nFull forecast: https://data.fishforecast.app/#spot=gijon
 URL:https://data.fishforecast.app/#spot=gijon
 LOCATION:Gijón (San Lorenzo)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Gijón (San Lorenzo) 6.5/10 · 2.4m 10s NW · 8kn SW
+DESCRIPTION:👍 Gijón (San Lorenzo) 6.5/10 · 2.5m 10s NW · 8kn SW
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:02c415a3312358e6@surf-windows
-DTSTAMP:20261231T120000Z
+DTSTAMP:20261231T150000Z
 DTSTART:20270103T150000Z
 DTEND:20270103T165800Z
 SUMMARY:👍 Gijón (San Lorenzo) 6.5/10 · 2.2m 10s NW · 5kn SSE
 DESCRIPTION:Best 6.5/10 at 17:00. Forecast confidence: low. 4 wave models s
- ay 1.6 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nSun 16:00     5.7   2.2m  9.8s  NW   0.9m           4kn (g11) SSW glas
- sy\nSun 17:00     6.5   2.2m  9.8s  NW   0.9m           5kn (g9) SSE glass
- y\n\nCheck the webcam before you go: https://www.gijon.es/es/turismo/webca
- ms\nNotes: City bay that picks up limited swell\; at high tide the sea rea
- ches the wall.\nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nFull fo
- recast: https://data.fishforecast.app/#spot=gijon
+ ay 1.8 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSun 16:00     5.7   2.3m  9.9s  NW   0.9m           4kn (g9) SSW glass
+ y\nSun 17:00     6.5   2.2m  9.9s  NW   0.9m           5kn (g9) SSE glassy
+ \n\nCheck the webcam before you go: https://www.gijon.es/es/turismo/webcam
+ s\nNotes: City bay that picks up limited swell\; at high tide the sea reac
+ hes the wall.\nGenerated 2026-12-31 15:00 UTC from Open-Meteo.\n\nFull for
+ ecast: https://data.fishforecast.app/#spot=gijon
 URL:https://data.fishforecast.app/#spot=gijon
 LOCATION:Gijón (San Lorenzo)
 TRANSP:TRANSPARENT
@@ -78,81 +78,56 @@ TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:e9dd4703849bef7c@surf-windows
-DTSTAMP:20261231T120000Z
-DTSTART:20270105T090000Z
-DTEND:20270105T120000Z
-SUMMARY:👍 Gijón (San Lorenzo) 6.5/10 · 3.1m 12s NW · 7kn W
-DESCRIPTION:Best 6.5/10 at 12:00. Forecast confidence: low. 4 wave models s
- ay 1.1 to 3.7 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 10:00     5.5   2.9m 10.2s  NW   0.9m           5kn (g12)   W cros
- s\nTue 11:00     5.5   3.1m  9.9s  NW   1.0m           6kn (g14)   W cross
- \nTue 12:00     6.5   3.1m 12.0s  NW   1.0m           7kn (g17)   W cross\
- n\nCheck the webcam before you go: https://www.gijon.es/es/turismo/webcams
- \nNotes: City bay that picks up limited swell\; at high tide the sea reach
- es the wall.\nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nFull fore
- cast: https://data.fishforecast.app/#spot=gijon
-URL:https://data.fishforecast.app/#spot=gijon
-LOCATION:Gijón (San Lorenzo)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Gijón (San Lorenzo) 6.5/10 · 3.1m 12s NW · 7kn W
-TRIGGER;VALUE=DATE-TIME:20270105T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:e961c756bec77fe5@surf-windows
-DTSTAMP:20261231T120000Z
+DTSTAMP:20261231T150000Z
 DTSTART:20270106T080000Z
-DTEND:20270106T150000Z
-SUMMARY:👍 Gijón (San Lorenzo) 7.5/10 · 2.6m 12s WNW · 6kn WSW
+DTEND:20270106T140000Z
+SUMMARY:👍 Gijón (San Lorenzo) 7.5/10 · 2.6m 13s WNW · 6kn WSW
 DESCRIPTION:Best 7.5/10 at 12:00. Forecast confidence: low. 4 wave models s
  ay 1.9 to 4.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 09:00       6   2.9m 13.0s  NW   1.6m          10kn (g15) WSW cros
- s\nWed 10:00       6   2.8m 12.8s WNW   1.5m          10kn (g14) WSW cross
- \nWed 11:00       6   2.7m 12.7s WNW   1.4m           8kn (g14) WSW cross\
- nWed 12:00     7.5   2.6m 12.5s WNW   1.4m           6kn (g13) WSW cross\n
- Wed 13:00     7.5   2.5m 12.3s WNW   1.3m           5kn (g13)   W cross\nW
- ed 14:00     6.2   2.5m 12.2s WNW   1.2m           5kn (g14)   W glassy\nW
- ed 15:00     5.5   2.4m 12.1s WNW   1.2m           4kn (g15) WNW glassy\n\
- nCheck the webcam before you go: https://www.gijon.es/es/turismo/webcams\n
- Notes: City bay that picks up limited swell\; at high tide the sea reaches
-  the wall.\nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nFull foreca
- st: https://data.fishforecast.app/#spot=gijon
+ nd\nWed 09:00     6.5   2.9m 13.2s  NW   1.6m          10kn (g10) WSW cros
+ s\nWed 10:00       6   2.8m 13.0s WNW   1.5m          10kn (g9) WSW cross\
+ nWed 11:00       6   2.7m 12.8s WNW   1.4m           8kn (g9) WSW cross\nW
+ ed 12:00     7.5   2.6m 12.6s WNW   1.3m           6kn (g8) WSW cross\nWed
+  13:00     7.5   2.5m 12.4s WNW   1.3m           5kn (g7)   W cross\nWed 1
+ 4:00     6.2   2.5m 12.3s WNW   1.2m           5kn (g8)   W glassy\n\nChec
+ k the webcam before you go: https://www.gijon.es/es/turismo/webcams\nNotes
+ : City bay that picks up limited swell\; at high tide the sea reaches the 
+ wall.\nGenerated 2026-12-31 15:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ttps://data.fishforecast.app/#spot=gijon
 URL:https://data.fishforecast.app/#spot=gijon
 LOCATION:Gijón (San Lorenzo)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Gijón (San Lorenzo) 7.5/10 · 2.6m 12s WNW · 6kn WSW
+DESCRIPTION:👍 Gijón (San Lorenzo) 7.5/10 · 2.6m 13s WNW · 6kn WSW
 TRIGGER;VALUE=DATE-TIME:20270106T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:7abcd6c89e5b922b@surf-windows
-DTSTAMP:20261231T120000Z
+DTSTAMP:20261231T150000Z
 DTSTART:20270107T080000Z
 DTEND:20270107T140000Z
-SUMMARY:👍 Gijón (San Lorenzo) 7.5/10 · 2.1m 11s NW · 8kn SW
+SUMMARY:👍 Gijón (San Lorenzo) 7.5/10 · 1.9m 11s NW · 8kn SW
 DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low. 3 wave models s
- ay 1.8 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nThu 09:00     7.5   2.1m 11.2s  NW   0.8m           8kn (g10)  SW offs
- hore\nThu 10:00     7.5   2.1m 11.1s  NW   0.8m           7kn (g10)  SW of
- fshore\nThu 11:00     7.5   2.0m 11.1s  NW   0.8m           7kn (g9) SSW o
- ffshore\nThu 12:00     7.5   2.0m 11.1s  NW   0.8m           6kn (g8)   S 
- offshore\nThu 13:00     7.5   1.9m 11.0s  NW   0.8m           7kn (g8)   S
-  offshore\nThu 14:00     6.7   1.9m 11.0s  NW   0.8m           7kn (g8)   
- S offshore\n\nCheck the webcam before you go: https://www.gijon.es/es/turi
- smo/webcams\nNotes: City bay that picks up limited swell\; at high tide th
- e sea reaches the wall.\nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n
- \nFull forecast: https://data.fishforecast.app/#spot=gijon
+ ay 1.7 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 09:00     7.5   1.9m 11.2s  NW   0.8m           8kn (g9)  SW offsh
+ ore\nThu 10:00       5   1.9m 11.1s  NW   0.8m           7kn (g9)  SW offs
+ hore\nThu 11:00       5   1.8m 11.1s  NW   0.8m           7kn (g10) SSW of
+ fshore\nThu 12:00       5   1.8m 11.1s  NW   0.7m           6kn (g10)   S 
+ offshore\nThu 13:00       5   1.7m 11.0s  NW   0.7m           7kn (g11)   
+ S offshore\nThu 14:00       5   1.7m 11.0s  NW   0.7m           7kn (g11) 
+   S offshore\n\nCheck the webcam before you go: https://www.gijon.es/es/tu
+ rismo/webcams\nNotes: City bay that picks up limited swell\; at high tide 
+ the sea reaches the wall.\nGenerated 2026-12-31 15:00 UTC from Open-Meteo.
+ \n\nFull forecast: https://data.fishforecast.app/#spot=gijon
 URL:https://data.fishforecast.app/#spot=gijon
 LOCATION:Gijón (San Lorenzo)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Gijón (San Lorenzo) 7.5/10 · 2.1m 11s NW · 8kn SW
+DESCRIPTION:👍 Gijón (San Lorenzo) 7.5/10 · 1.9m 11s NW · 8kn SW
 TRIGGER;VALUE=DATE-TIME:20270107T050000Z
 END:VALARM
 END:VEVENT

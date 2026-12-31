@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:eb9458af6636648b@surf-windows
-DTSTAMP:20261231T120000Z
+DTSTAMP:20261231T150000Z
 DTSTART:20261231T150000Z
 DTEND:20261231T171900Z
 SUMMARY:🤏 Figueira da Foz (Cabedelo) 5/10 · 4.2m 15s NW · 17kn N
@@ -19,7 +19,7 @@ DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: medium. 5 wave models
  ss\nThu 16:00       5   4.3m 14.8s  NW   1.8m          16kn (g22)   N cros
  s\nThu 17:00       5   4.3m 14.8s  NW   1.8m          17kn (g23)   N cross
  \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/figue
- ira-da-foz-cabedelo/\nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nF
+ ira-da-foz-cabedelo/\nGenerated 2026-12-31 15:00 UTC from Open-Meteo.\n\nF
  ull forecast: https://data.fishforecast.app/#spot=figueira-cabedelo
 URL:https://data.fishforecast.app/#spot=figueira-cabedelo
 LOCATION:Figueira da Foz (Cabedelo)
@@ -31,20 +31,65 @@ TRIGGER;VALUE=DATE-TIME:20261231T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:2491a26cecea1e05@surf-windows
+DTSTAMP:20261231T150000Z
+DTSTART:20270105T080000Z
+DTEND:20270105T110000Z
+SUMMARY:🤏 Figueira da Foz (Cabedelo) 5.5/10 · 1.7m 10s NW · 7kn NE
+DESCRIPTION:Best 5.5/10 at 08:00. Forecast confidence: low. 4 wave models s
+ ay 1.6 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 08:00     5.5   1.7m  9.7s  NW   0.8m           7kn (g15)  NE cros
+ s\nTue 09:00     5.5   1.7m  9.7s  NW   0.8m           7kn (g16)  NE cross
+ \nTue 10:00     5.5   1.7m  9.7s  NW   0.8m           6kn (g13)  NE cross\
+ n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/figuei
+ ra-da-foz-cabedelo/\nGenerated 2026-12-31 15:00 UTC from Open-Meteo.\n\nFu
+ ll forecast: https://data.fishforecast.app/#spot=figueira-cabedelo
+URL:https://data.fishforecast.app/#spot=figueira-cabedelo
+LOCATION:Figueira da Foz (Cabedelo)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Figueira da Foz (Cabedelo) 5.5/10 · 1.7m 10s NW · 7kn NE
+TRIGGER;VALUE=DATE-TIME:20270105T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:147c223255ba7a17@surf-windows
+DTSTAMP:20261231T150000Z
+DTSTART:20270105T160000Z
+DTEND:20270105T172300Z
+SUMMARY:👍 Figueira da Foz (Cabedelo) 6.5/10 · 1.9m 13s NW · 8kn N
+DESCRIPTION:Best 6.5/10 at 17:00. Forecast confidence: low. 4 wave models s
+ ay 1.8 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 16:00     5.8   1.8m 12.1s  NW   1.0m           8kn (g15)   N cros
+ s\nTue 17:00     6.5   1.9m 13.3s  NW   1.1m           8kn (g18)   N cross
+ \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/figue
+ ira-da-foz-cabedelo/\nGenerated 2026-12-31 15:00 UTC from Open-Meteo.\n\nF
+ ull forecast: https://data.fishforecast.app/#spot=figueira-cabedelo
+URL:https://data.fishforecast.app/#spot=figueira-cabedelo
+LOCATION:Figueira da Foz (Cabedelo)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Figueira da Foz (Cabedelo) 6.5/10 · 1.9m 13s NW · 8kn N
+TRIGGER;VALUE=DATE-TIME:20270105T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:7e4f9d51c6a8235a@surf-windows
-DTSTAMP:20261231T120000Z
+DTSTAMP:20261231T150000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T130000Z
 SUMMARY:🔥 Figueira da Foz (Cabedelo) 8/10 · 2.4m 13s NW · 5kn NE
 DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 4 wave models say
   1.8 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 08:00       8   2.4m 13.2s  NW   1.3m           5kn (g9)  NE glassy\
- nWed 09:00       8   2.4m 13.0s  NW   1.3m           4kn (g9)  NE glassy\n
- Wed 10:00     6.5   2.3m 13.0s  NW   1.2m           4kn (g8)  NE glassy\nW
+ \nWed 08:00       8   2.4m 13.2s  NW   1.3m           5kn (g7)  NE glassy\
+ nWed 09:00       8   2.4m 13.0s  NW   1.3m           4kn (g6)  NE glassy\n
+ Wed 10:00     6.5   2.3m 13.0s  NW   1.2m           4kn (g7)  NE glassy\nW
  ed 11:00     6.5   2.3m 13.0s  NW   1.1m           5kn (g7) NNE glassy\nWe
  d 12:00     5.5   2.2m 12.9s  NW   1.2m           5kn (g7) NNE cross\n\nCh
  eck the webcam before you go: https://beachcam.meo.pt/livecams/figueira-da
- -foz-cabedelo/\nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nFull fo
+ -foz-cabedelo/\nGenerated 2026-12-31 15:00 UTC from Open-Meteo.\n\nFull fo
  recast: https://data.fishforecast.app/#spot=figueira-cabedelo
 URL:https://data.fishforecast.app/#spot=figueira-cabedelo
 LOCATION:Figueira da Foz (Cabedelo)
@@ -57,20 +102,20 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:5c53fded2f39c2a6@surf-windows
-DTSTAMP:20261231T120000Z
+DTSTAMP:20261231T150000Z
 DTSTART:20270107T080000Z
 DTEND:20270107T130000Z
 SUMMARY:🤏 Figueira da Foz (Cabedelo) 5/10 · 1.8m 11s NW · 5kn E
 DESCRIPTION:Best 5/10 at 08:00. Forecast confidence: low. 3 wave models say
   1.7 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 08:00       5   1.8m 11.3s  NW   0.8m           5kn (g13)   E offsho
- re\nThu 09:00       5   1.8m 11.3s  NW   0.8m           5kn (g12)   E glas
- sy\nThu 10:00       5   1.7m 11.2s  NW   0.8m           4kn (g10)   E glas
- sy\nThu 11:00       5   1.6m 11.2s  NW   0.7m           3kn (g9)   E glass
- y\nThu 12:00       5   1.6m 11.1s  NW   0.7m           2kn (g8) ESE glassy
- \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/figue
- ira-da-foz-cabedelo/\nGenerated 2026-12-31 12:00 UTC from Open-Meteo.\n\nF
- ull forecast: https://data.fishforecast.app/#spot=figueira-cabedelo
+ \nThu 08:00       5   1.8m 11.3s  NW   0.8m           5kn (g12)   E offsho
+ re\nThu 09:00       5   1.8m 11.3s  NW   0.8m           5kn (g11)   E glas
+ sy\nThu 10:00       5   1.7m 11.2s  NW   0.8m           4kn (g9)   E glass
+ y\nThu 11:00       5   1.6m 11.2s  NW   0.7m           3kn (g7)   E glassy
+ \nThu 12:00       5   1.6m 11.1s  NW   0.7m           2kn (g6) ESE glassy\
+ n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/figuei
+ ra-da-foz-cabedelo/\nGenerated 2026-12-31 15:00 UTC from Open-Meteo.\n\nFu
+ ll forecast: https://data.fishforecast.app/#spot=figueira-cabedelo
 URL:https://data.fishforecast.app/#spot=figueira-cabedelo
 LOCATION:Figueira da Foz (Cabedelo)
 TRANSP:TRANSPARENT
