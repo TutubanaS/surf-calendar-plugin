@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:878c0815aca05b3e@surf-windows
-DTSTAMP:20270101T150000Z
+DTSTAMP:20270101T180000Z
 DTSTART:20270101T130000Z
 DTEND:20270101T153700Z
 SUMMARY:👍 Wijk aan Zee 7/10 · 1.2m 6s W · 14kn ESE
@@ -32,26 +32,29 @@ TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cb8ed3a8f8d304fa@surf-windows
-DTSTAMP:20270101T150000Z
-DTSTART:20270102T080000Z
-DTEND:20270102T100000Z
-SUMMARY:🤏 Wijk aan Zee 5/10 · 1.4m 6s WNW · 9kn NW
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high. 4 wave models sa
- y 1.1 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nSat 09:00       5   1.4m  6.0s WNW   1.2m           9kn (g18)  NW onsho
- re\nSat 10:00       5   1.3m  6.1s WNW   1.2m          11kn (g14)  NW onsh
- ore\n\nCheck the webcam before you go: https://surfweer.nl/webcams/alohaca
- m-wijk-aan-zee/\nNotes: Picks up more swell than Scheveningen\; north pier
-  shelters from N.\nGenerated 2027-01-01 15:00 UTC from Open-Meteo.\n\nFull
-  forecast: https://data.fishforecast.app/#spot=wijk-aan-zee
+UID:156b282ee2d89996@surf-windows
+DTSTAMP:20270101T180000Z
+DTSTART:20270103T080000Z
+DTEND:20270103T130000Z
+SUMMARY:🤏 Wijk aan Zee 5.5/10 · 1.7m 8s NW · 16kn W
+DESCRIPTION:Best 5.5/10 at 11:00. Forecast confidence: medium. 4 wave model
+ s say 1.4 to 1.9 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nSun 09:00       5   1.9m  8.4s  NW   1.9m          18kn (g22) WNW o
+ nshore\nSun 10:00       5   1.8m  8.4s  NW   1.8m          16kn (g21)   W 
+ onshore\nSun 11:00     5.5   1.7m  8.4s  NW   1.8m          16kn (g18)   W
+  onshore\nSun 12:00       5   1.6m  8.0s  NW   1.7m          16kn (g19) WS
+ W onshore\nSun 13:00       5   1.6m  8.0s  NW   1.6m          18kn (g21) W
+ SW onshore\n\nCheck the webcam before you go: https://surfweer.nl/webcams/
+ alohacam-wijk-aan-zee/\nNotes: Picks up more swell than Scheveningen\; nor
+ th pier shelters from N.\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\
+ n\nFull forecast: https://data.fishforecast.app/#spot=wijk-aan-zee
 URL:https://data.fishforecast.app/#spot=wijk-aan-zee
 LOCATION:Wijk aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Wijk aan Zee 5/10 · 1.4m 6s WNW · 9kn NW
-TRIGGER;VALUE=DATE-TIME:20270102T050000Z
+DESCRIPTION:🤏 Wijk aan Zee 5.5/10 · 1.7m 8s NW · 16kn W
+TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

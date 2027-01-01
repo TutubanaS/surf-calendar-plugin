@@ -8,57 +8,32 @@ X-WR-TIMEZONE:Europe/Vienna
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:6db2b1f8d609e934@surf-windows
-DTSTAMP:20270101T150000Z
-DTSTART:20270102T100000Z
-DTEND:20270102T150000Z
-SUMMARY:🤏 Ischgl 5.5/10 · 5 cm new snow · cloudy · -10°C
-DESCRIPTION:Best 5.5/10 at 11:00. Forecast confidence: high.\n\nHour (local
- )  score  new snow  sky           temp   wind\nSat 11:00     5.5      5 cm
-    cloudy         -10°C    5 km/h (g27)\nSat 12:00     5.5      5 cm   cl
- oudy          -9°C    5 km/h (g25)\nSat 13:00     5.5      5 cm   cloudy 
-          -9°C    5 km/h (g26)\nSat 14:00     5.5      5 cm   cloudy      
-     -9°C    6 km/h (g26)\nSat 15:00     5.5      5 cm   snowing         -
- 9°C    6 km/h (g25)\n\nWeather at 2370 m. Snow depth and new snow are the
-  weather model's numbers\, not the resort's own snow report.\nNotes: High\
- , snow-sure\, links to Samnaun.\nGenerated 2027-01-01 15:00 UTC from Open-
- Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=ischgl
-URL:https://data.fishforecast.app/#spot=ischgl
-LOCATION:Ischgl
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Ischgl 5.5/10 · 5 cm new snow · cloudy · -10°C
-TRIGGER;VALUE=DATE-TIME:20270102T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:a7d0e2dcb67b6367@surf-windows
-DTSTAMP:20270101T150000Z
+DTSTAMP:20270101T180000Z
 DTSTART:20270104T090000Z
-DTEND:20270104T120000Z
-SUMMARY:🤏 Ischgl 5/10 · 5 cm new snow · snowing · -15°C
+DTEND:20270104T130000Z
+SUMMARY:🤏 Ischgl 5/10 · 6 cm new snow · snowing · -15°C
 DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nMon 10:00       5      5 cm
-    snowing        -15°C    8 km/h (g28)\nMon 11:00       5      5 cm   sn
+ )  score  new snow  sky           temp   wind\nMon 10:00       5      6 cm
+    snowing        -15°C    8 km/h (g28)\nMon 11:00       5      6 cm   sn
  owing        -15°C    8 km/h (g30)\nMon 12:00       5      5 cm   snowing
-         -15°C    9 km/h (g28)\n\nWeather at 2370 m. Snow depth and new sn
- ow are the weather model's numbers\, not the resort's own snow report.\nNo
- tes: High\, snow-sure\, links to Samnaun.\nGenerated 2027-01-01 15:00 UTC 
- from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=isc
- hgl
+         -15°C    9 km/h (g28)\nMon 13:00       5      5 cm   snowing     
+    -15°C   10 km/h (g30)\n\nWeather at 2370 m. Snow depth and new snow ar
+ e the weather model's numbers\, not the resort's own snow report.\nNotes: 
+ High\, snow-sure\, links to Samnaun.\nGenerated 2027-01-01 18:00 UTC from 
+ Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=ischgl
 URL:https://data.fishforecast.app/#spot=ischgl
 LOCATION:Ischgl
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Ischgl 5/10 · 5 cm new snow · snowing · -15°C
+DESCRIPTION:🤏 Ischgl 5/10 · 6 cm new snow · snowing · -15°C
 TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:3ec66a10978e0ca8@surf-windows
-DTSTAMP:20270101T150000Z
+DTSTAMP:20270101T180000Z
 DTSTART:20270105T100000Z
 DTEND:20270105T150000Z
 SUMMARY:🤏 Ischgl 5.5/10 · 122 cm of snow · sunny · -17°C
@@ -70,7 +45,7 @@ DESCRIPTION:Best 5.5/10 at 11:00. Forecast confidence: low.\n\nHour (local)
    -16°C    2 km/h (g26)\nTue 15:00     5.5      0 cm   sunny          -15
  °C    2 km/h (g26)\n\nWeather at 2370 m. Snow depth and new snow are the 
  weather model's numbers\, not the resort's own snow report.\nNotes: High\,
-  snow-sure\, links to Samnaun.\nGenerated 2027-01-01 15:00 UTC from Open-M
+  snow-sure\, links to Samnaun.\nGenerated 2027-01-01 18:00 UTC from Open-M
  eteo.\n\nFull forecast: https://data.fishforecast.app/#spot=ischgl
 URL:https://data.fishforecast.app/#spot=ischgl
 LOCATION:Ischgl
@@ -83,7 +58,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:264fb8df48943e30@surf-windows
-DTSTAMP:20270101T150000Z
+DTSTAMP:20270101T180000Z
 DTSTART:20270106T130000Z
 DTEND:20270106T150000Z
 SUMMARY:🤏 Ischgl 5/10 · 3 cm new snow · snowing · -6°C
@@ -92,7 +67,7 @@ DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: low.\n\nHour (local)
  snowing         -6°C    8 km/h (g48)\nWed 15:00       5      4 cm   snowi
  ng         -5°C    8 km/h (g48)\n\nWeather at 2370 m. Snow depth and new 
  snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: High\, snow-sure\, links to Samnaun.\nGenerated 2027-01-01 15:00 UT
+ Notes: High\, snow-sure\, links to Samnaun.\nGenerated 2027-01-01 18:00 UT
  C from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=i
  schgl
 URL:https://data.fishforecast.app/#spot=ischgl
@@ -106,7 +81,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:210d59f92fdb9198@surf-windows
-DTSTAMP:20270101T150000Z
+DTSTAMP:20270101T180000Z
 DTSTART:20270107T080000Z
 DTEND:20270107T150000Z
 SUMMARY:👍 Ischgl 6.5/10 · 11 cm new snow · snowing · 1°C
@@ -120,7 +95,7 @@ DESCRIPTION:Best 6.5/10 at 14:00. Forecast confidence: low.\n\nHour (local)
   13 km/h (g56)\nThu 15:00     6.5     11 cm   snowing          0°C   13 k
  m/h (g56)\n\nWeather at 2370 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: High\, snow-sure
- \, links to Samnaun.\nGenerated 2027-01-01 15:00 UTC from Open-Meteo.\n\nF
+ \, links to Samnaun.\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nF
  ull forecast: https://data.fishforecast.app/#spot=ischgl
 URL:https://data.fishforecast.app/#spot=ischgl
 LOCATION:Ischgl
@@ -133,7 +108,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c02fd40944610ba6@surf-windows
-DTSTAMP:20270101T150000Z
+DTSTAMP:20270101T180000Z
 DTSTART:20270108T080000Z
 DTEND:20270108T150000Z
 SUMMARY:👍 Ischgl 7/10 · 17 cm new snow · snowing · -12°C
@@ -147,7 +122,7 @@ DESCRIPTION:Best 7/10 at 11:00. Forecast confidence: low.\n\nHour (local)
  2 km/h (g34)\nFri 15:00       7     19 cm   snowing        -10°C    2 km/
  h (g33)\n\nWeather at 2370 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: High\, snow-sure\,
-  links to Samnaun.\nGenerated 2027-01-01 15:00 UTC from Open-Meteo.\n\nFul
+  links to Samnaun.\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFul
  l forecast: https://data.fishforecast.app/#spot=ischgl
 URL:https://data.fishforecast.app/#spot=ischgl
 LOCATION:Ischgl

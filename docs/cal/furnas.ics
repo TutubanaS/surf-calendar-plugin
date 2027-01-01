@@ -9,38 +9,60 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:6402e703bd08b73c@surf-windows
-DTSTAMP:20270101T150000Z
+DTSTAMP:20270101T180000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T100000Z
-SUMMARY:🤏 Furnas 5.5/10 · 2.6m 11s NW · 9kn WNW
+SUMMARY:🤏 Furnas 5.5/10 · 2.6m 11s NW · 8kn WNW
 DESCRIPTION:Best 5.5/10 at 08:00. Forecast confidence: medium. 5 wave model
  s say 2.5 to 2.9 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nSun 08:00     5.5   2.6m 11.1s  NW   1.8m           9kn (g15) WNW o
- nshore\nSun 09:00     5.5   2.5m 11.2s  NW   1.8m           8kn (g11)   W 
+  wind\nSun 08:00     5.5   2.6m 11.2s  NW   1.8m           8kn (g12) WNW o
+ nshore\nSun 09:00     5.5   2.5m 11.2s  NW   1.8m           8kn (g10)   W 
  onshore\n\nNotes: Long right just south of the harbour. Sleeps until the s
- well is big.\nGenerated 2027-01-01 15:00 UTC from Open-Meteo.\n\nFull fore
+ well is big.\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull fore
  cast: https://data.fishforecast.app/#spot=furnas
 URL:https://data.fishforecast.app/#spot=furnas
 LOCATION:Furnas
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Furnas 5.5/10 · 2.6m 11s NW · 9kn WNW
+DESCRIPTION:🤏 Furnas 5.5/10 · 2.6m 11s NW · 8kn WNW
 TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:1f3cb9ace6db9db0@surf-windows
-DTSTAMP:20270101T150000Z
+DTSTAMP:20270101T180000Z
 DTSTART:20270104T090000Z
 DTEND:20270104T110000Z
-SUMMARY:🤏 Furnas 5/10 · 2.3m 10s NW · 12kn NNW
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium. 4 wave models 
- say 2.3 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 09:00       5   2.3m  9.6s  NW   1.5m          12kn (g19) NNW cro
- ss\nMon 10:00       5   2.3m  9.6s  NW   1.5m          11kn (g18) NNW cros
+SUMMARY:🤏 Furnas 5/10 · 2.5m 10s NW · 12kn NNW
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium. 5 wave models 
+ say 2.2 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 09:00       5   2.5m  9.5s  NW   1.5m          12kn (g19) NNW cro
+ ss\nMon 10:00       5   2.5m  9.6s  NW   1.5m          11kn (g18) NNW cros
  s\n\nNotes: Long right just south of the harbour. Sleeps until the swell i
- s big.\nGenerated 2027-01-01 15:00 UTC from Open-Meteo.\n\nFull forecast: 
+ s big.\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://data.fishforecast.app/#spot=furnas
+URL:https://data.fishforecast.app/#spot=furnas
+LOCATION:Furnas
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Furnas 5/10 · 2.5m 10s NW · 12kn NNW
+TRIGGER;VALUE=DATE-TIME:20270104T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:666fc47a382d47f6@surf-windows
+DTSTAMP:20270101T180000Z
+DTSTART:20270104T150000Z
+DTEND:20270104T170000Z
+SUMMARY:🤏 Furnas 5/10 · 2.3m 10s NW · 12kn NNW
+DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: medium. 5 wave models 
+ say 2.1 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 15:00       5   2.3m  9.9s  NW   1.4m          12kn (g17) NNW cro
+ ss\nMon 16:00       5   2.2m 10.2s  NW   1.4m          12kn (g17)   N cros
+ s\n\nNotes: Long right just south of the harbour. Sleeps until the swell i
+ s big.\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull forecast: 
  https://data.fishforecast.app/#spot=furnas
 URL:https://data.fishforecast.app/#spot=furnas
 LOCATION:Furnas
@@ -52,128 +74,111 @@ TRIGGER;VALUE=DATE-TIME:20270104T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:666fc47a382d47f6@surf-windows
-DTSTAMP:20270101T150000Z
-DTSTART:20270104T150000Z
-DTEND:20270104T170000Z
-SUMMARY:🤏 Furnas 5/10 · 2.2m 10s NW · 12kn NNW
-DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: low. 4 wave models say
-  2.1 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 15:00       5   2.2m  9.9s  NW   1.4m          12kn (g17) NNW cross\
- nMon 16:00       5   2.1m 10.0s  NW   1.4m          12kn (g17) NNW cross\n
- \nNotes: Long right just south of the harbour. Sleeps until the swell is b
- ig.\nGenerated 2027-01-01 15:00 UTC from Open-Meteo.\n\nFull forecast: htt
- ps://data.fishforecast.app/#spot=furnas
-URL:https://data.fishforecast.app/#spot=furnas
-LOCATION:Furnas
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Furnas 5/10 · 2.2m 10s NW · 12kn NNW
-TRIGGER;VALUE=DATE-TIME:20270104T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:f2b9fb64629b7f55@surf-windows
-DTSTAMP:20270101T150000Z
+DTSTAMP:20270101T180000Z
 DTSTART:20270105T090000Z
 DTEND:20270105T110000Z
-SUMMARY:👍 Furnas 6.5/10 · 1.7m 10s NW · 11kn NNE
+SUMMARY:👍 Furnas 6.5/10 · 1.7m 10s NW · 11kn NE
 DESCRIPTION:Best 6.5/10 at 10:00. Forecast confidence: low. 4 wave models s
- ay 1.7 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 09:00     5.5   1.7m  9.8s  NW   1.1m          10kn (g13)  NE offs
- hore\nTue 10:00     6.5   1.7m  9.8s  NW   1.0m          11kn (g13) NNE of
+ ay 1.6 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 09:00     5.5   1.7m  9.9s  NW   1.1m          11kn (g13)  NE offs
+ hore\nTue 10:00     6.5   1.7m 10.0s  NW   1.1m          11kn (g13)  NE of
  fshore\n\nNotes: Long right just south of the harbour. Sleeps until the sw
- ell is big.\nGenerated 2027-01-01 15:00 UTC from Open-Meteo.\n\nFull forec
+ ell is big.\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull forec
  ast: https://data.fishforecast.app/#spot=furnas
 URL:https://data.fishforecast.app/#spot=furnas
 LOCATION:Furnas
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Furnas 6.5/10 · 1.7m 10s NW · 11kn NNE
+DESCRIPTION:👍 Furnas 6.5/10 · 1.7m 10s NW · 11kn NE
 TRIGGER;VALUE=DATE-TIME:20270105T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2b7a3de96ec59929@surf-windows
-DTSTAMP:20270101T150000Z
+DTSTAMP:20270101T180000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T150000Z
-SUMMARY:🔥 Furnas 8.5/10 · 1.7m 12s NW · 8kn NE
+SUMMARY:🔥 Furnas 8.5/10 · 1.7m 12s NW · 7kn NE
 DESCRIPTION:Best 8.5/10 at 11:00. Forecast confidence: low. 4 wave models s
- ay 1.5 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 08:00     6.7   1.8m 12.0s  NW   1.3m           8kn (g12)  NE offs
- hore\nWed 09:00       7   1.8m 11.9s  NW   1.3m           8kn (g12)  NE of
- fshore\nWed 10:00     7.8   1.8m 11.7s  NW   1.3m           8kn (g10)  NE 
- offshore\nWed 11:00     8.5   1.7m 11.7s  NW   1.3m           8kn (g9)  NE
-  offshore\nWed 12:00     7.8   1.7m 11.6s  NW   1.3m           8kn (g9)  N
- E offshore\nWed 13:00       7   1.7m 11.5s  NW   1.2m           7kn (g12) 
-  NE offshore\nWed 14:00     5.7   1.6m 11.5s  NW   1.2m           8kn (g12
- ) NNE offshore\n\nNotes: Long right just south of the harbour. Sleeps unti
- l the swell is big.\nGenerated 2027-01-01 15:00 UTC from Open-Meteo.\n\nFu
- ll forecast: https://data.fishforecast.app/#spot=furnas
+ ay 1.6 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 08:00     6.7   1.7m 12.6s  NW   1.3m           8kn (g12)  NE offs
+ hore\nWed 09:00       7   1.7m 12.5s  NW   1.3m           8kn (g12)  NE of
+ fshore\nWed 10:00     7.8   1.7m 12.4s  NW   1.3m           9kn (g10)  NE 
+ offshore\nWed 11:00     8.5   1.7m 12.2s  NW   1.3m           7kn (g9)  NE
+  offshore\nWed 12:00     7.8   1.7m 12.0s  NW   1.3m           7kn (g9)  N
+ E offshore\nWed 13:00       7   1.7m 11.9s  NW   1.2m           7kn (g12) 
+  NE offshore\nWed 14:00     5.7   1.6m 11.8s  NW   1.2m           8kn (g12
+ ) NNE cross\n\nNotes: Long right just south of the harbour. Sleeps until t
+ he swell is big.\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull 
+ forecast: https://data.fishforecast.app/#spot=furnas
 URL:https://data.fishforecast.app/#spot=furnas
 LOCATION:Furnas
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Furnas 8.5/10 · 1.7m 12s NW · 8kn NE
+DESCRIPTION:🔥 Furnas 8.5/10 · 1.7m 12s NW · 7kn NE
 TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:9fcb4bcd5f4f10d6@surf-windows
-DTSTAMP:20270101T150000Z
+DTSTAMP:20270101T180000Z
 DTSTART:20270107T080000Z
 DTEND:20270107T173100Z
-SUMMARY:🔥 Furnas 8.5/10 · 1.6m 11s NW · 10kn NE
-DESCRIPTION:Best 8.5/10 at 11:00. Forecast confidence: low. 4 wave models s
- ay 1.3 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nThu 08:00     6.7   1.6m 11.2s  NW   1.1m          11kn (g13)  NE offs
- hore\nThu 09:00     6.7   1.6m 11.2s  NW   1.1m          10kn (g13)  NE of
- fshore\nThu 10:00     7.3   1.6m 11.2s  NW   1.1m          10kn (g13)  NE 
- offshore\nThu 11:00     8.5   1.6m 11.2s  NW   1.1m          10kn (g14)  N
- E offshore\nThu 12:00     8.5   1.6m 11.2s  NW   1.1m          10kn (g14) 
-  NE offshore\nThu 13:00     7.4   1.5m 11.2s WNW   1.1m          11kn (g18
- )  NE offshore\nThu 14:00     6.8   1.5m 11.3s WNW   1.1m          12kn (g
- 18)  NE offshore\nThu 15:00     6.7   1.5m 11.4s WNW   1.1m          12kn 
- (g18)  NE offshore\nThu 16:00     7.3   1.5m 11.3s WNW   1.1m          12k
- n (g19)  NE offshore\nThu 17:00     8.5   1.5m 11.2s WNW   1.1m          1
+SUMMARY:🔥 Furnas 8.5/10 · 1.8m 12s NW · 12kn NE
+DESCRIPTION:Best 8.5/10 at 17:00. Forecast confidence: low. 4 wave models s
+ ay 1.4 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 08:00     5.7   1.7m 11.6s  NW   1.2m          11kn (g13)  NE offs
+ hore\nThu 09:00     5.7   1.7m 11.6s  NW   1.2m          10kn (g13)  NE of
+ fshore\nThu 10:00     6.3   1.7m 11.5s  NW   1.1m          10kn (g13)  NE 
+ offshore\nThu 11:00     7.5   1.7m 11.5s  NW   1.2m          10kn (g14)  N
+ E offshore\nThu 12:00     7.5   1.7m 11.4s  NW   1.1m          10kn (g14) 
+  NE offshore\nThu 13:00     6.4   1.7m 11.5s  NW   1.2m          11kn (g18
+ )  NE offshore\nThu 14:00     5.8   1.7m 11.5s  NW   1.2m          12kn (g
+ 18)  NE offshore\nThu 15:00     6.7   1.7m 11.6s  NW   1.2m          12kn 
+ (g18)  NE offshore\nThu 16:00     7.3   1.8m 11.6s  NW   1.2m          12k
+ n (g19)  NE offshore\nThu 17:00     8.5   1.8m 11.6s  NW   1.2m          1
  2kn (g20)  NE offshore\n\nNotes: Long right just south of the harbour. Sle
- eps until the swell is big.\nGenerated 2027-01-01 15:00 UTC from Open-Mete
+ eps until the swell is big.\nGenerated 2027-01-01 18:00 UTC from Open-Mete
  o.\n\nFull forecast: https://data.fishforecast.app/#spot=furnas
 URL:https://data.fishforecast.app/#spot=furnas
 LOCATION:Furnas
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Furnas 8.5/10 · 1.6m 11s NW · 10kn NE
+DESCRIPTION:🔥 Furnas 8.5/10 · 1.8m 12s NW · 12kn NE
 TRIGGER;VALUE=DATE-TIME:20270107T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2a1c0a3cf8471bb4@surf-windows
-DTSTAMP:20270101T150000Z
-DTSTART:20270108T100000Z
-DTEND:20270108T150000Z
-SUMMARY:👍 Furnas 6.5/10 · 1.6m 10s NW · 10kn NE
-DESCRIPTION:Best 6.5/10 at 12:00. Forecast confidence: low. 3 wave models s
- ay 1.0 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nFri 10:00       5   1.7m 10.3s  NW   1.1m           9kn (g13)  NE offs
- hore\nFri 11:00     5.7   1.7m 10.3s  NW   1.1m           9kn (g13)  NE of
- fshore\nFri 12:00     6.5   1.6m 10.2s  NW   1.1m          10kn (g14)  NE 
- offshore\nFri 13:00     5.9   1.6m 10.1s  NW   1.1m           7kn (g9)  NE
-  offshore\nFri 14:00     5.1   1.6m 10.1s  NW   1.1m           8kn (g9)  N
- E offshore\n\nNotes: Long right just south of the harbour. Sleeps until th
- e swell is big.\nGenerated 2027-01-01 15:00 UTC from Open-Meteo.\n\nFull f
- orecast: https://data.fishforecast.app/#spot=furnas
+UID:d9dea8fe05b51502@surf-windows
+DTSTAMP:20270101T180000Z
+DTSTART:20270108T080000Z
+DTEND:20270108T173200Z
+SUMMARY:👍 Furnas 7.5/10 · 1.6m 12s NW · 10kn NE
+DESCRIPTION:Best 7.5/10 at 12:00. Forecast confidence: low. 4 wave models s
+ ay 1.1 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nFri 08:00       6   1.6m 12.3s  NW   1.1m          10kn (g13)  NE offs
+ hore\nFri 09:00     5.7   1.6m 12.2s  NW   1.1m          10kn (g13)  NE of
+ fshore\nFri 10:00       6   1.6m 12.2s  NW   1.1m           9kn (g13)  NE 
+ offshore\nFri 11:00     6.7   1.6m 12.2s  NW   1.1m           9kn (g13)  N
+ E offshore\nFri 12:00     7.5   1.6m 12.1s  NW   1.1m          10kn (g14) 
+  NE offshore\nFri 13:00     6.9   1.6m 11.9s  NW   1.1m           8kn (g9)
+   NE offshore\nFri 14:00     6.1   1.6m 11.6s  NW   1.1m           8kn (g9
+ )  NE offshore\nFri 15:00     5.7   1.6m 11.4s  NW   1.0m           8kn (g
+ 10)  NE offshore\nFri 16:00     5.9   1.6m 11.4s  NW   1.0m           9kn 
+ (g10)  NE offshore\nFri 17:00     6.7   1.6m 11.3s  NW   1.0m           9k
+ n (g11)  NE offshore\n\nNotes: Long right just south of the harbour. Sleep
+ s until the swell is big.\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.
+ \n\nFull forecast: https://data.fishforecast.app/#spot=furnas
 URL:https://data.fishforecast.app/#spot=furnas
 LOCATION:Furnas
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Furnas 6.5/10 · 1.6m 10s NW · 10kn NE
+DESCRIPTION:👍 Furnas 7.5/10 · 1.6m 12s NW · 10kn NE
 TRIGGER;VALUE=DATE-TIME:20270108T060000Z
 END:VALARM
 END:VEVENT
