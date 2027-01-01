@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:6df5bb1fb44b5b89@surf-windows
-DTSTAMP:20270101T090000Z
+DTSTAMP:20270101T120000Z
 DTSTART:20270101T080000Z
 DTEND:20270101T130000Z
 SUMMARY:👍 St. Anton am Arlberg 7.5/10 · 9 cm new snow · sunny · -10°
@@ -20,9 +20,9 @@ DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: high.\n\nHour (local
  nny           -9°C   16 km/h (g51)\nFri 11:00     7.5      8 cm   sunny  
           -8°C   15 km/h (g50)\nFri 12:00     5.8      7 cm   partly sunny
      -7°C   19 km/h (g54)\nFri 13:00     5.8      6 cm   partly sunny    -
- 6°C   22 km/h (g62)\n\nWeather at 2310 m. Snow depth and new snow are the
+ 6°C   21 km/h (g61)\n\nWeather at 2310 m. Snow depth and new snow are the
   weather model's numbers\, not the resort's own snow report.\nNotes: Big\,
-  steep and famous for off-piste.\nGenerated 2027-01-01 09:00 UTC from Open
+  steep and famous for off-piste.\nGenerated 2027-01-01 12:00 UTC from Open
  -Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=st-anton
 URL:https://data.fishforecast.app/#spot=st-anton
 LOCATION:St. Anton am Arlberg
@@ -35,95 +35,63 @@ TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:b12cf9f2229bbf79@surf-windows
-DTSTAMP:20270101T090000Z
-DTSTART:20270103T080000Z
+UID:2cb0bcc4d33027c2@surf-windows
+DTSTAMP:20270101T120000Z
+DTSTART:20270103T090000Z
 DTEND:20270103T150000Z
-SUMMARY:🤏 St. Anton am Arlberg 6/10 · 7 cm new snow · snowing · -12°
+SUMMARY:🤏 St. Anton am Arlberg 6/10 · 6 cm new snow · snowing · -12°
  C
-DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nSun 09:00       5      6 cm
-    snowing        -13°C    8 km/h (g36)\nSun 10:00       5      6 cm   sn
- owing        -13°C    8 km/h (g36)\nSun 11:00       5      6 cm   snowing
-         -13°C    8 km/h (g36)\nSun 12:00       5      6 cm   snowing     
-    -12°C    9 km/h (g42)\nSun 13:00       5      7 cm   snowing        -1
- 2°C    9 km/h (g41)\nSun 14:00       6      7 cm   snowing        -12°C 
-   10 km/h (g37)\nSun 15:00       6      8 cm   snowing        -12°C   10 
- km/h (g47)\n\nWeather at 2310 m. Snow depth and new snow are the weather m
- odel's numbers\, not the resort's own snow report.\nNotes: Big\, steep and
-  famous for off-piste.\nGenerated 2027-01-01 09:00 UTC from Open-Meteo.\n\
- nFull forecast: https://data.fishforecast.app/#spot=st-anton
+DESCRIPTION:Best 6/10 at 15:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nSun 10:00       5      5 cm
+    snowing        -13°C    6 km/h (g33)\nSun 11:00       5      5 cm   sn
+ owing        -13°C    8 km/h (g35)\nSun 12:00       5      5 cm   snowing
+         -13°C    7 km/h (g34)\nSun 13:00       5      6 cm   snowing     
+    -12°C    9 km/h (g38)\nSun 14:00       5      6 cm   snowing        -1
+ 2°C    9 km/h (g38)\nSun 15:00       6      6 cm   snowing        -12°C 
+    9 km/h (g38)\n\nWeather at 2310 m. Snow depth and new snow are the weat
+ her model's numbers\, not the resort's own snow report.\nNotes: Big\, stee
+ p and famous for off-piste.\nGenerated 2027-01-01 12:00 UTC from Open-Mete
+ o.\n\nFull forecast: https://data.fishforecast.app/#spot=st-anton
 URL:https://data.fishforecast.app/#spot=st-anton
 LOCATION:St. Anton am Arlberg
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 St. Anton am Arlberg 6/10 · 7 cm new snow · snowing · -
+DESCRIPTION:🤏 St. Anton am Arlberg 6/10 · 6 cm new snow · snowing · -
  12°C
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:fe8383caeee1c59a@surf-windows
-DTSTAMP:20270101T090000Z
-DTSTART:20270104T080000Z
-DTEND:20270104T150000Z
-SUMMARY:🤏 St. Anton am Arlberg 5/10 · 10 cm new snow · cloudy · -15°
- C
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nMon 09:00       5     10 cm
-    cloudy         -15°C    6 km/h (g32)\nMon 10:00       5     10 cm   cl
- oudy         -15°C    6 km/h (g32)\nMon 11:00       5      9 cm   cloudy 
-         -14°C    7 km/h (g41)\nMon 12:00       5      9 cm   cloudy      
-    -14°C    7 km/h (g41)\nMon 13:00       5      8 cm   cloudy         -1
- 4°C    8 km/h (g41)\nMon 14:00       5      8 cm   cloudy         -14°C 
-    9 km/h (g45)\nMon 15:00       5      8 cm   cloudy         -13°C    9 
- km/h (g45)\n\nWeather at 2310 m. Snow depth and new snow are the weather m
- odel's numbers\, not the resort's own snow report.\nNotes: Big\, steep and
-  famous for off-piste.\nGenerated 2027-01-01 09:00 UTC from Open-Meteo.\n\
- nFull forecast: https://data.fishforecast.app/#spot=st-anton
-URL:https://data.fishforecast.app/#spot=st-anton
-LOCATION:St. Anton am Arlberg
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 St. Anton am Arlberg 5/10 · 10 cm new snow · cloudy · -
- 15°C
-TRIGGER;VALUE=DATE-TIME:20270104T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ece8fc9961924d51@surf-windows
-DTSTAMP:20270101T090000Z
-DTSTART:20270105T080000Z
+UID:c4c9b2d536aa0c58@surf-windows
+DTSTAMP:20270101T120000Z
+DTSTART:20270105T100000Z
 DTEND:20270105T150000Z
-SUMMARY:👍 St. Anton am Arlberg 6.5/10 · 137 cm of snow · sunny · -12
+SUMMARY:🤏 St. Anton am Arlberg 5.5/10 · 129 cm of snow · sunny · -15
  °C
-DESCRIPTION:Best 6.5/10 at 15:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nTue 09:00     5.5      0 cm 
-   sunny          -17°C    3 km/h (g43)\nTue 10:00     5.5      0 cm   sun
- ny          -17°C    3 km/h (g43)\nTue 11:00     5.5      0 cm   sunny   
-        -16°C    3 km/h (g39)\nTue 12:00     5.5      0 cm   sunny        
-   -15°C    4 km/h (g39)\nTue 13:00     5.5      0 cm   sunny          -14
- °C    4 km/h (g39)\nTue 14:00     5.5      0 cm   sunny          -13°C  
-   4 km/h (g37)\nTue 15:00     6.5      0 cm   sunny          -12°C    4 k
- m/h (g37)\n\nWeather at 2310 m. Snow depth and new snow are the weather mo
- del's numbers\, not the resort's own snow report.\nNotes: Big\, steep and 
- famous for off-piste.\nGenerated 2027-01-01 09:00 UTC from Open-Meteo.\n\n
- Full forecast: https://data.fishforecast.app/#spot=st-anton
+DESCRIPTION:Best 5.5/10 at 11:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nTue 11:00     5.5      1 cm 
+   sunny          -15°C    6 km/h (g46)\nTue 12:00     5.5      1 cm   sun
+ ny          -14°C    7 km/h (g46)\nTue 13:00     5.5      1 cm   sunny   
+        -13°C    8 km/h (g46)\nTue 14:00     5.5      1 cm   sunny        
+   -13°C    8 km/h (g42)\nTue 15:00     5.5      0 cm   sunny          -12
+ °C    7 km/h (g42)\n\nWeather at 2310 m. Snow depth and new snow are the 
+ weather model's numbers\, not the resort's own snow report.\nNotes: Big\, 
+ steep and famous for off-piste.\nGenerated 2027-01-01 12:00 UTC from Open-
+ Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=st-anton
 URL:https://data.fishforecast.app/#spot=st-anton
 LOCATION:St. Anton am Arlberg
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 St. Anton am Arlberg 6.5/10 · 137 cm of snow · sunny · 
- -12°C
+DESCRIPTION:🤏 St. Anton am Arlberg 5.5/10 · 129 cm of snow · sunny · 
+ -15°C
 TRIGGER;VALUE=DATE-TIME:20270105T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d9298736142b9c65@surf-windows
-DTSTAMP:20270101T090000Z
+DTSTAMP:20270101T120000Z
 DTSTART:20270106T110000Z
 DTEND:20270106T150000Z
 SUMMARY:🤏 St. Anton am Arlberg 6/10 · 6 cm new snow · snowing · -6°C
@@ -134,7 +102,7 @@ DESCRIPTION:Best 6/10 at 15:00. Forecast confidence: low.\n\nHour (local)
        -7°C    6 km/h (g44)\nWed 15:00       6      6 cm   snowing        
   -6°C    6 km/h (g44)\n\nWeather at 2310 m. Snow depth and new snow are t
  he weather model's numbers\, not the resort's own snow report.\nNotes: Big
- \, steep and famous for off-piste.\nGenerated 2027-01-01 09:00 UTC from Op
+ \, steep and famous for off-piste.\nGenerated 2027-01-01 12:00 UTC from Op
  en-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=st-anton
 URL:https://data.fishforecast.app/#spot=st-anton
 LOCATION:St. Anton am Arlberg
@@ -148,7 +116,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:9c9168c82af7b235@surf-windows
-DTSTAMP:20270101T090000Z
+DTSTAMP:20270101T120000Z
 DTSTART:20270107T080000Z
 DTEND:20270107T130000Z
 SUMMARY:👍 St. Anton am Arlberg 6.5/10 · 18 cm new snow · cloudy · -1
@@ -161,7 +129,7 @@ DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
      1°C   11 km/h (g38)\nThu 13:00       5     16 cm   foggy            1
  °C   11 km/h (g38)\n\nWeather at 2310 m. Snow depth and new snow are the 
  weather model's numbers\, not the resort's own snow report.\nNotes: Big\, 
- steep and famous for off-piste.\nGenerated 2027-01-01 09:00 UTC from Open-
+ steep and famous for off-piste.\nGenerated 2027-01-01 12:00 UTC from Open-
  Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=st-anton
 URL:https://data.fishforecast.app/#spot=st-anton
 LOCATION:St. Anton am Arlberg
@@ -175,7 +143,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:9fe69ac64fcf1437@surf-windows
-DTSTAMP:20270101T090000Z
+DTSTAMP:20270101T120000Z
 DTSTART:20270108T080000Z
 DTEND:20270108T150000Z
 SUMMARY:🔥 St. Anton am Arlberg 8/10 · 23 cm new snow · snowing · -11
@@ -190,7 +158,7 @@ DESCRIPTION:Best 8/10 at 11:00. Forecast confidence: low.\n\nHour (local)
  3 km/h (g32)\nFri 15:00       8     25 cm   snowing         -9°C    3 km/
  h (g31)\n\nWeather at 2310 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Big\, steep and fa
- mous for off-piste.\nGenerated 2027-01-01 09:00 UTC from Open-Meteo.\n\nFu
+ mous for off-piste.\nGenerated 2027-01-01 12:00 UTC from Open-Meteo.\n\nFu
  ll forecast: https://data.fishforecast.app/#spot=st-anton
 URL:https://data.fishforecast.app/#spot=st-anton
 LOCATION:St. Anton am Arlberg

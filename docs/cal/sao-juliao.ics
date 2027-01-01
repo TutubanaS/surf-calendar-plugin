@@ -9,18 +9,18 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:3313d9d9320d071e@surf-windows
-DTSTAMP:20270101T090000Z
+DTSTAMP:20270101T120000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T110000Z
 SUMMARY:👍 São Julião 6.5/10 · 2.6m 11s NW · 9kn WNW
 DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: medium. 5 wave model
  s say 2.4 to 2.9 m.\n\nHour (local)  score  at sea           at the beach 
   wind\nSun 08:00     6.5   2.6m 11.1s  NW   2.2m           9kn (g13) WNW o
- nshore\nSun 09:00     6.5   2.5m 11.2s  NW   2.2m           8kn (g11) WNW 
- onshore\nSun 10:00     5.1   2.5m 11.2s  NW   2.1m           8kn (g11)   W
+ nshore\nSun 09:00     6.5   2.5m 11.2s  NW   2.1m           8kn (g11)   W 
+ onshore\nSun 10:00     5.1   2.5m 11.2s  NW   2.1m          10kn (g11)   W
   onshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/liveca
  ms/sao-juliao/\nNotes: Long sandy beach south of the river\, peaks for eve
- ry level.\nGenerated 2027-01-01 09:00 UTC from Open-Meteo.\n\nFull forecas
+ ry level.\nGenerated 2027-01-01 12:00 UTC from Open-Meteo.\n\nFull forecas
  t: https://data.fishforecast.app/#spot=sao-juliao
 URL:https://data.fishforecast.app/#spot=sao-juliao
 LOCATION:São Julião
@@ -32,128 +32,151 @@ TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:4df05cf9cbb6789f@surf-windows
-DTSTAMP:20270101T090000Z
-DTSTART:20270104T160000Z
-DTEND:20270104T172800Z
-SUMMARY:🤏 São Julião 5/10 · 2.2m 10s NW · 11kn NNW
-DESCRIPTION:Best 5/10 at 16:00. Forecast confidence: low. 4 wave models say
-  2.0 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 16:00       5   2.2m 10.1s  NW   1.7m          11kn (g16) NNW onshor
- e\nMon 17:00       5   2.1m 10.1s  NW   1.7m          12kn (g17) NNW onsho
- re\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/sao
- -juliao/\nNotes: Long sandy beach south of the river\, peaks for every lev
- el.\nGenerated 2027-01-01 09:00 UTC from Open-Meteo.\n\nFull forecast: htt
- ps://data.fishforecast.app/#spot=sao-juliao
+UID:3f7dd09eb431a417@surf-windows
+DTSTAMP:20270101T120000Z
+DTSTART:20270104T090000Z
+DTEND:20270104T110000Z
+SUMMARY:🤏 São Julião 5.5/10 · 2.3m 10s NW · 12kn NNW
+DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: medium. 4 wave model
+ s say 2.2 to 2.6 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nMon 09:00     5.5   2.3m  9.6s  NW   1.9m          12kn (g21) NNW o
+ nshore\nMon 10:00       5   2.3m  9.6s  NW   1.8m          11kn (g20) NNW 
+ onshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecam
+ s/sao-juliao/\nNotes: Long sandy beach south of the river\, peaks for ever
+ y level.\nGenerated 2027-01-01 12:00 UTC from Open-Meteo.\n\nFull forecast
+ : https://data.fishforecast.app/#spot=sao-juliao
 URL:https://data.fishforecast.app/#spot=sao-juliao
 LOCATION:São Julião
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 São Julião 5/10 · 2.2m 10s NW · 11kn NNW
+DESCRIPTION:🤏 São Julião 5.5/10 · 2.3m 10s NW · 12kn NNW
 TRIGGER;VALUE=DATE-TIME:20270104T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:dd6971120fcdb7b6@surf-windows
-DTSTAMP:20270101T090000Z
-DTSTART:20270105T080000Z
-DTEND:20270105T120000Z
-SUMMARY:🤏 São Julião 6/10 · 1.7m 10s NW · 12kn NNE
-DESCRIPTION:Best 6/10 at 08:00. Forecast confidence: low. 4 wave models say
-  1.6 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 08:00       6   1.7m  9.8s  NW   1.3m          12kn (g16) NNE cross\
- nTue 09:00       6   1.7m  9.8s  NW   1.3m          10kn (g16) NNE cross\n
- Tue 10:00       6   1.7m  9.8s  NW   1.3m          10kn (g18) NNE cross\nT
- ue 11:00     5.2   1.6m  9.8s  NW   1.2m          10kn (g16) NNE cross\n\n
- Check the webcam before you go: https://beachcam.meo.pt/livecams/sao-julia
- o/\nNotes: Long sandy beach south of the river\, peaks for every level.\nG
- enerated 2027-01-01 09:00 UTC from Open-Meteo.\n\nFull forecast: https://d
- ata.fishforecast.app/#spot=sao-juliao
-URL:https://data.fishforecast.app/#spot=sao-juliao
-LOCATION:São Julião
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 São Julião 6/10 · 1.7m 10s NW · 12kn NNE
-TRIGGER;VALUE=DATE-TIME:20270105T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:17e35123306d761f@surf-windows
-DTSTAMP:20270101T090000Z
-DTSTART:20270105T160000Z
-DTEND:20270105T172900Z
-SUMMARY:🤏 São Julião 5.5/10 · 1.6m 10s NW · 12kn N
-DESCRIPTION:Best 5.5/10 at 16:00. Forecast confidence: low. 4 wave models s
- ay 1.6 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 16:00     5.5   1.6m 10.0s  NW   1.2m          12kn (g19)   N cros
- s\nTue 17:00     5.5   1.6m 10.1s  NW   1.2m          11kn (g21) NNE cross
+UID:4df05cf9cbb6789f@surf-windows
+DTSTAMP:20270101T120000Z
+DTSTART:20270104T160000Z
+DTEND:20270104T172800Z
+SUMMARY:🤏 São Julião 6/10 · 2.1m 10s NW · 12kn N
+DESCRIPTION:Best 6/10 at 17:00. Forecast confidence: low. 4 wave models say
+  2.0 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 16:00       5   2.1m 10.0s  NW   1.7m          12kn (g18) NNW onshor
+ e\nMon 17:00       6   2.1m 10.1s  NW   1.7m          12kn (g18)   N cross
  \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/sao-j
  uliao/\nNotes: Long sandy beach south of the river\, peaks for every level
- .\nGenerated 2027-01-01 09:00 UTC from Open-Meteo.\n\nFull forecast: https
+ .\nGenerated 2027-01-01 12:00 UTC from Open-Meteo.\n\nFull forecast: https
  ://data.fishforecast.app/#spot=sao-juliao
 URL:https://data.fishforecast.app/#spot=sao-juliao
 LOCATION:São Julião
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 São Julião 5.5/10 · 1.6m 10s NW · 12kn N
-TRIGGER;VALUE=DATE-TIME:20270105T060000Z
+DESCRIPTION:🤏 São Julião 6/10 · 2.1m 10s NW · 12kn N
+TRIGGER;VALUE=DATE-TIME:20270104T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:8668e42647c2fa41@surf-windows
-DTSTAMP:20270101T090000Z
-DTSTART:20270106T080000Z
-DTEND:20270106T173000Z
-SUMMARY:🔥 São Julião 9/10 · 1.8m 12s NW · 8kn NE
-DESCRIPTION:Best 9/10 at 09:00. Forecast confidence: low. 4 wave models say
-  1.5 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 08:00       7   1.9m 11.9s  NW   1.6m           8kn (g12)  NE cross\
- nWed 09:00       9   1.8m 11.9s  NW   1.6m           8kn (g12)  NE cross\n
- Wed 10:00     8.5   1.8m 12.2s  NW   1.5m           8kn (g10)  NE cross\nW
- ed 11:00     8.5   1.7m 12.5s  NW   1.5m           7kn (g9)  NE cross\nWed
-  12:00     7.3   1.7m 12.7s  NW   1.4m           7kn (g9)  NE cross\nWed 1
- 3:00     6.5   1.7m 12.5s  NW   1.4m           7kn (g12)  NE cross\nWed 14
- :00     6.5   1.7m 12.3s  NW   1.4m           8kn (g12)  NE cross\nWed 15:
- 00     5.1   1.6m 12.0s  NW   1.4m           9kn (g12) NNE cross\nWed 16:0
- 0     5.9   1.6m 11.7s  NW   1.4m           9kn (g13) NNE cross\nWed 17:00
-      6.5   1.6m 11.4s  NW   1.4m          10kn (g13)  NE cross\n\nCheck th
- e webcam before you go: https://beachcam.meo.pt/livecams/sao-juliao/\nNote
- s: Long sandy beach south of the river\, peaks for every level.\nGenerated
-  2027-01-01 09:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fish
- forecast.app/#spot=sao-juliao
+UID:dd6971120fcdb7b6@surf-windows
+DTSTAMP:20270101T120000Z
+DTSTART:20270105T080000Z
+DTEND:20270105T120000Z
+SUMMARY:🤏 São Julião 6/10 · 1.7m 10s NW · 11kn NNE
+DESCRIPTION:Best 6/10 at 08:00. Forecast confidence: low. 4 wave models say
+  1.7 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 08:00       6   1.7m  9.8s  NW   1.3m          11kn (g15) NNE cross\
+ nTue 09:00       6   1.7m  9.8s  NW   1.3m          10kn (g14) NNE cross\n
+ Tue 10:00       6   1.7m  9.8s  NW   1.3m          11kn (g14) NNE cross\nT
+ ue 11:00     5.2   1.7m  9.9s  NW   1.3m          10kn (g14) NNE cross\n\n
+ Check the webcam before you go: https://beachcam.meo.pt/livecams/sao-julia
+ o/\nNotes: Long sandy beach south of the river\, peaks for every level.\nG
+ enerated 2027-01-01 12:00 UTC from Open-Meteo.\n\nFull forecast: https://d
+ ata.fishforecast.app/#spot=sao-juliao
 URL:https://data.fishforecast.app/#spot=sao-juliao
 LOCATION:São Julião
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 São Julião 9/10 · 1.8m 12s NW · 8kn NE
+DESCRIPTION:🤏 São Julião 6/10 · 1.7m 10s NW · 11kn NNE
+TRIGGER;VALUE=DATE-TIME:20270105T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:17e35123306d761f@surf-windows
+DTSTAMP:20270101T120000Z
+DTSTART:20270105T160000Z
+DTEND:20270105T172900Z
+SUMMARY:🤏 São Julião 5.5/10 · 1.7m 10s NW · 14kn N
+DESCRIPTION:Best 5.5/10 at 16:00. Forecast confidence: low. 4 wave models s
+ ay 1.6 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 16:00     5.5   1.7m 10.1s  NW   1.3m          14kn (g19)   N cros
+ s\nTue 17:00     5.5   1.7m 10.1s  NW   1.3m          13kn (g21)   N cross
+ \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/sao-j
+ uliao/\nNotes: Long sandy beach south of the river\, peaks for every level
+ .\nGenerated 2027-01-01 12:00 UTC from Open-Meteo.\n\nFull forecast: https
+ ://data.fishforecast.app/#spot=sao-juliao
+URL:https://data.fishforecast.app/#spot=sao-juliao
+LOCATION:São Julião
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 São Julião 5.5/10 · 1.7m 10s NW · 14kn N
+TRIGGER;VALUE=DATE-TIME:20270105T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:8668e42647c2fa41@surf-windows
+DTSTAMP:20270101T120000Z
+DTSTART:20270106T080000Z
+DTEND:20270106T173000Z
+SUMMARY:🔥 São Julião 8.5/10 · 1.8m 12s NW · 8kn NE
+DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: low. 4 wave models s
+ ay 1.5 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 08:00       7   1.8m 12.0s  NW   1.6m           8kn (g12)  NE cros
+ s\nWed 09:00     8.5   1.8m 11.9s  NW   1.6m           8kn (g12)  NE cross
+ \nWed 10:00     8.5   1.8m 11.7s  NW   1.5m           8kn (g10)  NE cross\
+ nWed 11:00       7   1.7m 11.7s  NW   1.5m           8kn (g9)  NE cross\nW
+ ed 12:00     5.8   1.7m 11.6s  NW   1.5m           8kn (g9)  NE cross\nWed
+  13:00     6.5   1.7m 11.5s  NW   1.4m           7kn (g12)  NE cross\nWed 
+ 14:00     6.5   1.6m 11.5s  NW   1.4m           8kn (g12) NNE cross\nWed 1
+ 5:00     5.1   1.6m 11.4s  NW   1.4m           9kn (g12) NNE cross\nWed 16
+ :00     5.9   1.6m 11.4s  NW   1.4m           9kn (g13) NNE cross\nWed 17:
+ 00     6.5   1.6m 11.4s  NW   1.4m          10kn (g13) NNE cross\n\nCheck 
+ the webcam before you go: https://beachcam.meo.pt/livecams/sao-juliao/\nNo
+ tes: Long sandy beach south of the river\, peaks for every level.\nGenerat
+ ed 2027-01-01 12:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fi
+ shforecast.app/#spot=sao-juliao
+URL:https://data.fishforecast.app/#spot=sao-juliao
+LOCATION:São Julião
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 São Julião 8.5/10 · 1.8m 12s NW · 8kn NE
 TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:f9572da4a522e68e@surf-windows
-DTSTAMP:20270101T090000Z
+DTSTAMP:20270101T120000Z
 DTSTART:20270107T080000Z
 DTEND:20270107T173100Z
 SUMMARY:👍 São Julião 7/10 · 1.6m 11s NW · 11kn NE
 DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: low. 4 wave models say
-  1.2 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 08:00       7   1.6m 11.4s  NW   1.4m          11kn (g14)  NE cross\
- nThu 09:00       7   1.6m 11.4s  NW   1.4m          10kn (g13)  NE cross\n
- Thu 10:00       7   1.6m 11.4s  NW   1.4m          10kn (g13)  NE cross\nT
- hu 11:00       7   1.6m 11.4s  NW   1.4m          10kn (g14)  NE cross\nTh
- u 12:00     6.4   1.6m 11.4s  NW   1.4m          10kn (g14)  NE cross\nThu
-  13:00     5.4   1.6m 11.4s WNW   1.4m          11kn (g18)  NE cross\nThu 
- 14:00       5   1.6m 11.4s WNW   1.4m          12kn (g18)  NE cross\nThu 1
- 5:00       5   1.6m 11.4s WNW   1.4m          12kn (g18)  NE cross\nThu 16
- :00     5.3   1.6m 11.4s WNW   1.4m          12kn (g19)  NE cross\nThu 17:
- 00     6.4   1.6m 11.4s WNW   1.4m          12kn (g20)  NE cross\n\nCheck 
+  1.2 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nThu 08:00       7   1.6m 11.2s  NW   1.4m          11kn (g14)  NE cross\
+ nThu 09:00       7   1.6m 11.2s  NW   1.4m          10kn (g13)  NE cross\n
+ Thu 10:00       7   1.6m 11.2s  NW   1.4m          10kn (g13)  NE cross\nT
+ hu 11:00       7   1.6m 11.2s  NW   1.3m          10kn (g14)  NE cross\nTh
+ u 12:00     6.4   1.6m 11.2s  NW   1.3m          10kn (g14)  NE cross\nThu
+  13:00     5.4   1.6m 11.2s WNW   1.3m          11kn (g18)  NE cross\nThu 
+ 14:00       5   1.5m 11.3s WNW   1.3m          12kn (g18)  NE cross\nThu 1
+ 5:00       5   1.5m 11.4s WNW   1.3m          12kn (g18)  NE cross\nThu 16
+ :00     5.3   1.5m 11.3s WNW   1.3m          12kn (g19)  NE cross\nThu 17:
+ 00     6.4   1.5m 11.2s WNW   1.3m          12kn (g20)  NE cross\n\nCheck 
  the webcam before you go: https://beachcam.meo.pt/livecams/sao-juliao/\nNo
  tes: Long sandy beach south of the river\, peaks for every level.\nGenerat
- ed 2027-01-01 09:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fi
+ ed 2027-01-01 12:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fi
  shforecast.app/#spot=sao-juliao
 URL:https://data.fishforecast.app/#spot=sao-juliao
 LOCATION:São Julião
@@ -166,27 +189,29 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:65333853d6834c22@surf-windows
-DTSTAMP:20270101T090000Z
+DTSTAMP:20270101T120000Z
 DTSTART:20270108T080000Z
-DTEND:20270108T130000Z
-SUMMARY:🤏 São Julião 6/10 · 1.8m 10s NW · 10kn NE
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low. 3 wave models say
-  1.0 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nFri 08:00     5.5   1.8m 10.5s  NW   1.5m          10kn (g13)  NE cross\
- nFri 09:00       6   1.8m 10.4s  NW   1.5m          10kn (g13)  NE cross\n
- Fri 10:00       6   1.8m 10.3s  NW   1.5m           9kn (g13)  NE cross\nF
- ri 11:00       6   1.8m 10.3s  NW   1.5m           9kn (g13)  NE cross\nFr
- i 12:00       6   1.8m 10.2s  NW   1.5m          10kn (g14) NNE cross\n\nC
+DTEND:20270108T150000Z
+SUMMARY:🤏 São Julião 6.4/10 · 1.6m 10s NW · 7kn NE
+DESCRIPTION:Best 6.4/10 at 13:00. Forecast confidence: low. 3 wave models s
+ ay 1.0 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nFri 08:00     5.5   1.7m 10.7s  NW   1.4m          10kn (g13)  NE cros
+ s\nFri 09:00       6   1.7m 10.6s  NW   1.4m          10kn (g13)  NE cross
+ \nFri 10:00       6   1.7m 10.4s  NW   1.4m           9kn (g13)  NE cross\
+ nFri 11:00       6   1.7m 10.3s  NW   1.4m           9kn (g13)  NE cross\n
+ Fri 12:00       6   1.6m 10.3s  NW   1.4m          10kn (g14)  NE cross\nF
+ ri 13:00     6.4   1.6m 10.2s  NW   1.3m           7kn (g11)  NE cross\nFr
+ i 14:00     5.6   1.6m 10.2s  NW   1.3m           8kn (g12)  NE cross\n\nC
  heck the webcam before you go: https://beachcam.meo.pt/livecams/sao-juliao
  /\nNotes: Long sandy beach south of the river\, peaks for every level.\nGe
- nerated 2027-01-01 09:00 UTC from Open-Meteo.\n\nFull forecast: https://da
+ nerated 2027-01-01 12:00 UTC from Open-Meteo.\n\nFull forecast: https://da
  ta.fishforecast.app/#spot=sao-juliao
 URL:https://data.fishforecast.app/#spot=sao-juliao
 LOCATION:São Julião
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 São Julião 6/10 · 1.8m 10s NW · 10kn NE
+DESCRIPTION:🤏 São Julião 6.4/10 · 1.6m 10s NW · 7kn NE
 TRIGGER;VALUE=DATE-TIME:20270108T060000Z
 END:VALARM
 END:VEVENT

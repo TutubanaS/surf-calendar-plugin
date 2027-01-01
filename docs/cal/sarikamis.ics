@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:80f603caf10edfbe@surf-windows
-DTSTAMP:20270101T090000Z
+DTSTAMP:20270101T120000Z
 DTSTART:20270101T070000Z
 DTEND:20270101T130000Z
 SUMMARY:🤏 Sarıkamış 5.5/10 · 31 cm of snow · sunny · -11°C
@@ -22,7 +22,7 @@ DESCRIPTION:Best 5.5/10 at 11:00. Forecast confidence: high.\n\nHour (local
  8°C   12 km/h (g24)\nFri 15:00     5.5      0 cm   sunny           -8°C 
    10 km/h (g25)\n\nWeather at 2490 m. Snow depth and new snow are the weat
  her model's numbers\, not the resort's own snow report.\nNotes: Pine fores
- t and famously dry\, crystal snow.\nGenerated 2027-01-01 09:00 UTC from Op
+ t and famously dry\, crystal snow.\nGenerated 2027-01-01 12:00 UTC from Op
  en-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=sarikamis
 URL:https://data.fishforecast.app/#spot=sarikamis
 LOCATION:Sarıkamış
@@ -35,22 +35,18 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:8c0431f16de4517a@surf-windows
-DTSTAMP:20270101T090000Z
+DTSTAMP:20270101T120000Z
 DTSTART:20270102T060000Z
-DTEND:20270102T130000Z
+DTEND:20270102T080000Z
 SUMMARY:🤏 Sarıkamış 5.5/10 · 31 cm of snow · sunny · -9°C
 DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: high.\n\nHour (local
  )  score  new snow  sky           temp   wind\nSat 09:00     5.5      0 cm
-    sunny           -9°C   10 km/h (g22)\nSat 10:00       5      0 cm   pa
- rtly sunny    -8°C   10 km/h (g21)\nSat 11:00     5.5      0 cm   sunny  
-          -6°C   10 km/h (g24)\nSat 12:00     5.5      0 cm   sunny       
-     -4°C   10 km/h (g27)\nSat 13:00       5      0 cm   partly sunny    -
- 4°C   11 km/h (g30)\nSat 14:00     5.5      0 cm   sunny           -3°C 
-   11 km/h (g30)\nSat 15:00     5.5      0 cm   sunny           -4°C   11 
- km/h (g28)\n\nWeather at 2490 m. Snow depth and new snow are the weather m
- odel's numbers\, not the resort's own snow report.\nNotes: Pine forest and
-  famously dry\, crystal snow.\nGenerated 2027-01-01 09:00 UTC from Open-Me
- teo.\n\nFull forecast: https://data.fishforecast.app/#spot=sarikamis
+    sunny           -9°C   10 km/h (g21)\nSat 10:00     5.5      0 cm   su
+ nny           -8°C   10 km/h (g24)\n\nWeather at 2490 m. Snow depth and n
+ ew snow are the weather model's numbers\, not the resort's own snow report
+ .\nNotes: Pine forest and famously dry\, crystal snow.\nGenerated 2027-01-
+ 01 12:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.
+ app/#spot=sarikamis
 URL:https://data.fishforecast.app/#spot=sarikamis
 LOCATION:Sarıkamış
 TRANSP:TRANSPARENT
@@ -61,33 +57,110 @@ TRIGGER;VALUE=DATE-TIME:20270102T030000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:086c14942b910801@surf-windows
-DTSTAMP:20270101T090000Z
-DTSTART:20270106T070000Z
-DTEND:20270106T110000Z
-SUMMARY:🤏 Sarıkamış 5/10 · 20 cm of snow · sunny · -6°C
-DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nWed 10:00       5      0 cm   
- sunny           -6°C    9 km/h (g36)\nWed 11:00       5      0 cm   sunny
-            -4°C   11 km/h (g36)\nWed 12:00       5      0 cm   sunny     
-       -2°C   12 km/h (g36)\nWed 13:00       5      0 cm   sunny          
-  -2°C   12 km/h (g33)\n\nWeather at 2490 m. Snow depth and new snow are t
- he weather model's numbers\, not the resort's own snow report.\nNotes: Pin
- e forest and famously dry\, crystal snow.\nGenerated 2027-01-01 09:00 UTC 
- from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=sar
- ikamis
+UID:bf67b118ba488659@surf-windows
+DTSTAMP:20270101T120000Z
+DTSTART:20270102T090000Z
+DTEND:20270102T130000Z
+SUMMARY:🤏 Sarıkamış 5.5/10 · 30 cm of snow · sunny · -4°C
+DESCRIPTION:Best 5.5/10 at 13:00. Forecast confidence: high.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nSat 12:00       5      0 cm
+    partly sunny    -4°C   11 km/h (g31)\nSat 13:00     5.5      0 cm   su
+ nny           -4°C   12 km/h (g32)\nSat 14:00       5      0 cm   partly 
+ sunny    -3°C   12 km/h (g32)\nSat 15:00       5      0 cm   partly sunny
+     -4°C   12 km/h (g32)\n\nWeather at 2490 m. Snow depth and new snow ar
+ e the weather model's numbers\, not the resort's own snow report.\nNotes: 
+ Pine forest and famously dry\, crystal snow.\nGenerated 2027-01-01 12:00 U
+ TC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=
+ sarikamis
 URL:https://data.fishforecast.app/#spot=sarikamis
 LOCATION:Sarıkamış
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Sarıkamış 5/10 · 20 cm of snow · sunny · -6°C
+DESCRIPTION:🤏 Sarıkamış 5.5/10 · 30 cm of snow · sunny · -4°C
+TRIGGER;VALUE=DATE-TIME:20270102T030000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:9b89174eb28df0cf@surf-windows
+DTSTAMP:20270101T120000Z
+DTSTART:20270103T060000Z
+DTEND:20270103T090000Z
+SUMMARY:🤏 Sarıkamış 5/10 · 29 cm of snow · sunny · -8°C
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nSun 09:00       5      0 cm
+    sunny           -8°C    9 km/h (g37)\nSun 10:00       5      0 cm   su
+ nny           -7°C   10 km/h (g38)\nSun 11:00       5      0 cm   sunny  
+          -5°C   12 km/h (g40)\n\nWeather at 2490 m. Snow depth and new sn
+ ow are the weather model's numbers\, not the resort's own snow report.\nNo
+ tes: Pine forest and famously dry\, crystal snow.\nGenerated 2027-01-01 12
+ :00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#
+ spot=sarikamis
+URL:https://data.fishforecast.app/#spot=sarikamis
+LOCATION:Sarıkamış
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Sarıkamış 5/10 · 29 cm of snow · sunny · -8°C
+TRIGGER;VALUE=DATE-TIME:20270103T030000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c6f1c1b0a31c8235@surf-windows
+DTSTAMP:20270101T120000Z
+DTSTART:20270105T060000Z
+DTEND:20270105T130000Z
+SUMMARY:🤏 Sarıkamış 5/10 · 27 cm of snow · sunny · -7°C
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nTue 09:00       5      0 cm   
+ sunny           -7°C   12 km/h (g38)\nTue 10:00       5      0 cm   sunny
+            -6°C   13 km/h (g32)\nTue 11:00       5      0 cm   sunny     
+       -4°C   14 km/h (g32)\nTue 12:00       5      0 cm   sunny          
+  -3°C   14 km/h (g32)\nTue 13:00       5      0 cm   sunny           -3°
+ C   14 km/h (g31)\nTue 14:00       5      0 cm   sunny           -3°C   1
+ 4 km/h (g31)\nTue 15:00       5      0 cm   sunny           -3°C   13 km/
+ h (g31)\n\nWeather at 2490 m. Snow depth and new snow are the weather mode
+ l's numbers\, not the resort's own snow report.\nNotes: Pine forest and fa
+ mously dry\, crystal snow.\nGenerated 2027-01-01 12:00 UTC from Open-Meteo
+ .\n\nFull forecast: https://data.fishforecast.app/#spot=sarikamis
+URL:https://data.fishforecast.app/#spot=sarikamis
+LOCATION:Sarıkamış
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Sarıkamış 5/10 · 27 cm of snow · sunny · -7°C
+TRIGGER;VALUE=DATE-TIME:20270105T030000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:3112ede753d93f7c@surf-windows
+DTSTAMP:20270101T120000Z
+DTSTART:20270106T060000Z
+DTEND:20270106T110000Z
+SUMMARY:🤏 Sarıkamış 5/10 · 21 cm of snow · sunny · -6°C
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nWed 09:00       5      0 cm   
+ sunny           -6°C    7 km/h (g30)\nWed 10:00       5      0 cm   sunny
+            -6°C    9 km/h (g36)\nWed 11:00       5      0 cm   sunny     
+       -4°C   11 km/h (g36)\nWed 12:00       5      0 cm   sunny          
+  -2°C   12 km/h (g36)\nWed 13:00       5      0 cm   sunny           -2°
+ C   12 km/h (g33)\n\nWeather at 2490 m. Snow depth and new snow are the we
+ ather model's numbers\, not the resort's own snow report.\nNotes: Pine for
+ est and famously dry\, crystal snow.\nGenerated 2027-01-01 12:00 UTC from 
+ Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=sarikami
+ s
+URL:https://data.fishforecast.app/#spot=sarikamis
+LOCATION:Sarıkamış
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Sarıkamış 5/10 · 21 cm of snow · sunny · -6°C
 TRIGGER;VALUE=DATE-TIME:20270106T030000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:34e6fb40499ae731@surf-windows
-DTSTAMP:20270101T090000Z
+DTSTAMP:20270101T120000Z
 DTSTART:20270108T060000Z
 DTEND:20270108T130000Z
 SUMMARY:🤏 Sarıkamış 5.2/10 · 10 cm new snow · snowing · -6°C
@@ -101,7 +174,7 @@ DESCRIPTION:Best 5.2/10 at 09:00. Forecast confidence: low.\n\nHour (local)
   14 km/h (g34)\nFri 15:00       5      9 cm   snowing         -6°C   12 k
  m/h (g30)\n\nWeather at 2490 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Pine forest and 
- famously dry\, crystal snow.\nGenerated 2027-01-01 09:00 UTC from Open-Met
+ famously dry\, crystal snow.\nGenerated 2027-01-01 12:00 UTC from Open-Met
  eo.\n\nFull forecast: https://data.fishforecast.app/#spot=sarikamis
 URL:https://data.fishforecast.app/#spot=sarikamis
 LOCATION:Sarıkamış
