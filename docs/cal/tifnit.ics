@@ -9,45 +9,66 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:82975419de2a134f@surf-windows
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270101T030000Z
 DTSTART:20270101T080000Z
 DTEND:20270101T150000Z
-SUMMARY:🔥 Tifnit 8.5/10 · 1.8m 13s NNW · 5kn ESE
+SUMMARY:🔥 Tifnit 8.5/10 · 1.8m 12s NNW · 5kn ESE
 DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: medium. 4 wave model
- s say 1.5 to 2.5 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nFri 08:00     8.5   1.8m 12.6s NNW   1.3m           5kn (g7) ESE of
- fshore\nFri 09:00     8.5   1.8m 13.9s NNW   1.4m           6kn (g7) ESE o
- ffshore\nFri 10:00     8.5   1.8m 16.1s NNW   1.4m           5kn (g8) ESE 
- glassy\nFri 11:00     8.5   1.9m 16.2s NNW   1.5m           3kn (g6)   E g
- lassy\nFri 12:00       7   1.9m 16.2s NNW   1.5m           3kn (g4)   W gl
- assy\nFri 13:00     6.1   1.9m 16.0s NNW   1.5m           4kn (g6)  NW gla
- ssy\nFri 14:00     5.5   2.0m 15.9s NNW   1.6m           6kn (g6)  NW onsh
- ore\n\nGenerated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFull forecast: h
- ttps://data.fishforecast.app/#spot=tifnit
+ s say 1.6 to 2.5 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nFri 08:00     8.5   1.8m 11.6s NNW   1.3m           5kn (g7) ESE gl
+ assy\nFri 09:00     8.5   1.8m 15.8s NNW   1.4m           5kn (g7) ESE off
+ shore\nFri 10:00     8.5   1.8m 16.1s NNW   1.4m           5kn (g7) ESE gl
+ assy\nFri 11:00     8.5   1.9m 16.2s NNW   1.5m           3kn (g6) ESE gla
+ ssy\nFri 12:00       7   1.9m 16.2s NNW   1.5m           3kn (g4)   W glas
+ sy\nFri 13:00     6.1   1.9m 15.5s NNW   1.5m           4kn (g6)  NW glass
+ y\nFri 14:00     5.5   2.0m 15.9s NNW   1.6m           5kn (g6)  NW onshor
+ e\n\nGenerated 2027-01-01 03:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://data.fishforecast.app/#spot=tifnit
 URL:https://data.fishforecast.app/#spot=tifnit
 LOCATION:Tifnit
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Tifnit 8.5/10 · 1.8m 13s NNW · 5kn ESE
+DESCRIPTION:🔥 Tifnit 8.5/10 · 1.8m 12s NNW · 5kn ESE
+TRIGGER;VALUE=DATE-TIME:20270101T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a216a7b424731f67@surf-windows
+DTSTAMP:20270101T030000Z
+DTSTART:20270101T160000Z
+DTEND:20270101T174900Z
+SUMMARY:👍 Tifnit 6.7/10 · 2.1m 16s NNW · 4kn WNW
+DESCRIPTION:Best 6.7/10 at 17:00. Forecast confidence: medium. 4 wave model
+ s say 1.8 to 2.9 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nFri 16:00       6   2.1m 15.7s NNW   1.6m           6kn (g7) WNW on
+ shore\nFri 17:00     6.7   2.1m 15.5s NNW   1.6m           4kn (g7) WNW gl
+ assy\n\nGenerated 2027-01-01 03:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://data.fishforecast.app/#spot=tifnit
+URL:https://data.fishforecast.app/#spot=tifnit
+LOCATION:Tifnit
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Tifnit 6.7/10 · 2.1m 16s NNW · 4kn WNW
 TRIGGER;VALUE=DATE-TIME:20270101T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e9ee1e32f39dafd4@surf-windows
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270101T030000Z
 DTSTART:20270102T080000Z
 DTEND:20270102T140000Z
 SUMMARY:🔥 Tifnit 9/10 · 1.9m 14s NNW · 8kn E
 DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: medium. 4 wave models 
- say 1.6 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  w
+ say 1.5 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  w
  ind\nSat 08:00       9   1.9m 14.2s NNW   1.4m           8kn (g10)   E off
- shore\nSat 09:00       9   1.8m 14.1s NNW   1.4m           7kn (g10)   E o
- ffshore\nSat 10:00     8.5   1.8m 13.9s NNW   1.3m           6kn (g9)   E 
- offshore\nSat 11:00     8.5   1.8m 13.9s NNW   1.3m           3kn (g8) ENE
+ shore\nSat 09:00       9   1.8m 14.1s NNW   1.3m           7kn (g10)   E o
+ ffshore\nSat 10:00     8.5   1.8m 14.1s NNW   1.3m           6kn (g9) ENE 
+ offshore\nSat 11:00     8.5   1.8m 13.9s NNW   1.3m           3kn (g7) ENE
   glassy\nSat 12:00     7.5   1.7m 13.8s NNW   1.2m           3kn (g6)   N 
- glassy\nSat 13:00       7   1.7m 13.7s NNW   1.2m           4kn (g8) NNW g
- lassy\n\nGenerated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFull forecast:
+ glassy\nSat 13:00       7   1.7m 13.7s NNW   1.2m           4kn (g7) NNW g
+ lassy\n\nGenerated 2027-01-01 03:00 UTC from Open-Meteo.\n\nFull forecast:
   https://data.fishforecast.app/#spot=tifnit
 URL:https://data.fishforecast.app/#spot=tifnit
 LOCATION:Tifnit
@@ -60,95 +81,73 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:b87a9c2bf0ae014f@surf-windows
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270101T030000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T150000Z
-SUMMARY:👍 Tifnit 7.5/10 · 1.5m 13s NNW · 4kn SE
+SUMMARY:👍 Tifnit 7.5/10 · 1.5m 12s NNW · 4kn SE
 DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: medium. 4 wave model
- s say 1.4 to 2.0 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nSun 08:00     7.5   1.5m 12.6s NNW   1.1m           4kn (g7)  SE gl
- assy\nSun 09:00     7.5   1.5m 12.7s NNW   1.1m           5kn (g7)  SE gla
- ssy\nSun 10:00     7.5   1.5m 12.5s NNW   1.1m           5kn (g6)  SE glas
- sy\nSun 11:00       7   1.5m 12.7s NNW   1.1m           3kn (g6)  SE glass
- y\nSun 12:00       6   1.5m 12.6s NNW   1.1m           3kn (g5) SSW glassy
- \nSun 13:00     5.5   1.5m 12.6s NNW   1.1m           3kn (g5) WSW glassy\
- nSun 14:00     5.5   1.5m 12.3s NNW   1.1m           5kn (g6)   W glassy\n
- \nGenerated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFull forecast: https:
- //data.fishforecast.app/#spot=tifnit
+ s say 1.3 to 2.0 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nSun 08:00     7.5   1.5m 12.4s NNW   1.1m           4kn (g7)  SE gl
+ assy\nSun 09:00     7.5   1.5m 12.4s NNW   1.1m           5kn (g7)  SE gla
+ ssy\nSun 10:00     7.5   1.5m 12.3s NNW   1.1m           5kn (g6)  SE glas
+ sy\nSun 11:00       7   1.5m 12.3s NNW   1.1m           4kn (g6)  SE glass
+ y\nSun 12:00       6   1.5m 12.2s NNW   1.1m           3kn (g5) SSW glassy
+ \nSun 13:00     5.5   1.5m 12.2s NNW   1.1m           3kn (g6) WSW glassy\
+ nSun 14:00     5.5   1.5m 12.2s NNW   1.1m           5kn (g6)   W onshore\
+ n\nGenerated 2027-01-01 03:00 UTC from Open-Meteo.\n\nFull forecast: https
+ ://data.fishforecast.app/#spot=tifnit
 URL:https://data.fishforecast.app/#spot=tifnit
 LOCATION:Tifnit
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Tifnit 7.5/10 · 1.5m 13s NNW · 4kn SE
+DESCRIPTION:👍 Tifnit 7.5/10 · 1.5m 12s NNW · 4kn SE
 TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c250e5c62fd307b5@surf-windows
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270101T030000Z
 DTSTART:20270104T080000Z
-DTEND:20270104T120000Z
-SUMMARY:👍 Tifnit 6.5/10 · 1.4m 10s NW · 5kn E
+DTEND:20270104T130000Z
+SUMMARY:👍 Tifnit 6.5/10 · 1.4m 10s NNW · 5kn ESE
 DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low. 4 wave models s
  ay 1.3 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nMon 08:00     5.5   1.4m  9.4s NNW   1.0m           5kn (g6) ESE offsh
- ore\nMon 09:00     6.5   1.4m  9.8s  NW   1.0m           5kn (g7)   E offs
- hore\nMon 10:00     6.5   1.4m  9.3s NNW   0.9m           3kn (g6) ESE gla
- ssy\nMon 11:00     5.5   1.4m  9.2s  NW   0.9m           3kn (g6) SSE glas
- sy\n\nGenerated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFull forecast: ht
- tps://data.fishforecast.app/#spot=tifnit
+ nd\nMon 08:00     5.5   1.4m  9.5s  NW   1.0m           5kn (g6) ESE offsh
+ ore\nMon 09:00     6.5   1.4m  9.9s NNW   1.0m           5kn (g7) ESE offs
+ hore\nMon 10:00     6.5   1.4m  9.8s NNW   0.9m           4kn (g6) ESE gla
+ ssy\nMon 11:00     5.5   1.4m  9.7s NNW   0.9m           3kn (g6) SSE glas
+ sy\nMon 12:00       5   1.3m  9.6s NNW   0.9m           2kn (g5)  SW glass
+ y\n\nGenerated 2027-01-01 03:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://data.fishforecast.app/#spot=tifnit
 URL:https://data.fishforecast.app/#spot=tifnit
 LOCATION:Tifnit
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Tifnit 6.5/10 · 1.4m 10s NW · 5kn E
+DESCRIPTION:👍 Tifnit 6.5/10 · 1.4m 10s NNW · 5kn ESE
 TRIGGER;VALUE=DATE-TIME:20270104T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:7eb1b3e8297210f1@surf-windows
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270101T030000Z
 DTSTART:20270106T100000Z
 DTEND:20270106T120000Z
-SUMMARY:🤏 Tifnit 5/10 · 0.9m 10s NNW · 4kn E
+SUMMARY:🤏 Tifnit 5/10 · 0.8m 10s NNW · 4kn E
 DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low. 4 wave models say
-  0.8 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 10:00       5   0.9m  9.7s NNW   0.6m           4kn (g8)   E glassy\
- nWed 11:00       5   0.9m 10.0s NNW   0.6m           2kn (g5)   E glassy\n
- \nGenerated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFull forecast: https:
+  0.7 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 10:00       5   0.8m  9.8s NNW   0.5m           4kn (g5)   E glassy\
+ nWed 11:00       5   0.8m  9.7s NNW   0.5m           2kn (g3)   E glassy\n
+ \nGenerated 2027-01-01 03:00 UTC from Open-Meteo.\n\nFull forecast: https:
  //data.fishforecast.app/#spot=tifnit
 URL:https://data.fishforecast.app/#spot=tifnit
 LOCATION:Tifnit
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Tifnit 5/10 · 0.9m 10s NNW · 4kn E
+DESCRIPTION:🤏 Tifnit 5/10 · 0.8m 10s NNW · 4kn E
 TRIGGER;VALUE=DATE-TIME:20270106T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:579b788c4c437709@surf-windows
-DTSTAMP:20270101T000000Z
-DTSTART:20270107T100000Z
-DTEND:20270107T140000Z
-SUMMARY:🤏 Tifnit 5/10 · 0.8m 12s NNW · 3kn ESE
-DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low. 4 wave models say
-  0.7 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 10:00       5   0.8m 12.4s NNW   0.6m           3kn (g7) ESE glassy\
- nThu 11:00       5   0.8m 12.4s NNW   0.5m           2kn (g7)  SE glassy\n
- Thu 12:00       5   0.8m 12.4s NNW   0.5m           3kn (g7)  SW glassy\nT
- hu 13:00       5   0.8m 12.4s NNW   0.5m           4kn (g8)   W glassy\n\n
- Generated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFull forecast: https://
- data.fishforecast.app/#spot=tifnit
-URL:https://data.fishforecast.app/#spot=tifnit
-LOCATION:Tifnit
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Tifnit 5/10 · 0.8m 12s NNW · 3kn ESE
-TRIGGER;VALUE=DATE-TIME:20270107T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

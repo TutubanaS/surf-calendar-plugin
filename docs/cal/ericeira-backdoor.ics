@@ -9,17 +9,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:57ca6a3433274366@surf-windows
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270101T030000Z
 DTSTART:20270103T090000Z
 DTEND:20270103T110000Z
-SUMMARY:👍 Backdoor (Ericeira) 6.5/10 · 2.5m 11s NW · 8kn NW
+SUMMARY:👍 Backdoor (Ericeira) 6.5/10 · 2.5m 11s NW · 9kn WNW
 DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: medium. 5 wave model
  s say 2.4 to 2.8 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nSun 09:00     6.5   2.5m 11.2s  NW   2.2m           8kn (g10)  NW o
- nshore\nSun 10:00     5.1   2.4m 11.2s  NW   2.2m          10kn (g10)  NW 
+  wind\nSun 09:00     6.5   2.5m 11.2s  NW   2.2m           9kn (g12) WNW o
+ nshore\nSun 10:00     5.1   2.4m 11.2s  NW   2.2m          10kn (g12) WNW 
  onshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecam
  s/ericeira/\nNotes: Fast right between Reef and Pedra Branca\, shallow at 
- low water. Not for beginners.\nGenerated 2027-01-01 00:00 UTC from Open-Me
+ low water. Not for beginners.\nGenerated 2027-01-01 03:00 UTC from Open-Me
  teo.\n\nFull forecast: https://data.fishforecast.app/#spot=ericeira-backdo
  or
 URL:https://data.fishforecast.app/#spot=ericeira-backdoor
@@ -27,61 +27,84 @@ LOCATION:Backdoor (Ericeira)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Backdoor (Ericeira) 6.5/10 · 2.5m 11s NW · 8kn NW
+DESCRIPTION:👍 Backdoor (Ericeira) 6.5/10 · 2.5m 11s NW · 9kn WNW
 TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:46918233200973d4@surf-windows
+DTSTAMP:20270101T030000Z
+DTSTART:20270104T160000Z
+DTEND:20270104T172800Z
+SUMMARY:🤏 Backdoor (Ericeira) 5.5/10 · 2.2m 10s NW · 11kn NNW
+DESCRIPTION:Best 5.5/10 at 16:00. Forecast confidence: low. 4 wave models s
+ ay 2.1 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nMon 16:00     5.5   2.2m  9.8s  NW   1.8m          11kn (g17) NNW onsh
+ ore\nMon 17:00     5.5   2.1m  9.8s  NW   1.7m          11kn (g17) NNW ons
+ hore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/e
+ riceira/\nNotes: Fast right between Reef and Pedra Branca\, shallow at low
+  water. Not for beginners.\nGenerated 2027-01-01 03:00 UTC from Open-Meteo
+ .\n\nFull forecast: https://data.fishforecast.app/#spot=ericeira-backdoor
+URL:https://data.fishforecast.app/#spot=ericeira-backdoor
+LOCATION:Backdoor (Ericeira)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Backdoor (Ericeira) 5.5/10 · 2.2m 10s NW · 11kn NNW
+TRIGGER;VALUE=DATE-TIME:20270104T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:5c7212737fdcacd0@surf-windows
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270101T030000Z
 DTSTART:20270105T080000Z
 DTEND:20270105T120000Z
-SUMMARY:🤏 Backdoor (Ericeira) 6/10 · 1.8m 10s NW · 12kn NNE
+SUMMARY:🤏 Backdoor (Ericeira) 6/10 · 1.8m 10s NW · 10kn NNE
 DESCRIPTION:Best 6/10 at 08:00. Forecast confidence: low. 4 wave models say
   1.7 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 08:00       6   1.8m  9.7s  NW   1.4m          12kn (g16) NNE cross\
- nTue 09:00       6   1.7m  9.7s  NW   1.3m          11kn (g14) NNE cross\n
- Tue 10:00       6   1.7m  9.7s  NW   1.3m          11kn (g14) NNE cross\nT
- ue 11:00     5.2   1.7m  9.7s  NW   1.4m          10kn (g16) NNE cross\n\n
+ \nTue 08:00       6   1.8m  9.7s  NW   1.4m          10kn (g16) NNE cross\
+ nTue 09:00       6   1.7m  9.7s  NW   1.3m          10kn (g16) NNE cross\n
+ Tue 10:00       6   1.7m  9.7s  NW   1.3m          10kn (g18) NNE cross\nT
+ ue 11:00     5.2   1.7m  9.7s  NW   1.4m          10kn (g18) NNE cross\n\n
  Check the webcam before you go: https://beachcam.meo.pt/livecams/ericeira/
  \nNotes: Fast right between Reef and Pedra Branca\, shallow at low water. 
- Not for beginners.\nGenerated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFul
+ Not for beginners.\nGenerated 2027-01-01 03:00 UTC from Open-Meteo.\n\nFul
  l forecast: https://data.fishforecast.app/#spot=ericeira-backdoor
 URL:https://data.fishforecast.app/#spot=ericeira-backdoor
 LOCATION:Backdoor (Ericeira)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Backdoor (Ericeira) 6/10 · 1.8m 10s NW · 12kn NNE
+DESCRIPTION:🤏 Backdoor (Ericeira) 6/10 · 1.8m 10s NW · 10kn NNE
 TRIGGER;VALUE=DATE-TIME:20270105T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:1217b74fb514cdcd@surf-windows
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270101T030000Z
 DTSTART:20270105T160000Z
 DTEND:20270105T172900Z
-SUMMARY:🤏 Backdoor (Ericeira) 6/10 · 1.7m 10s NW · 13kn N
+SUMMARY:🤏 Backdoor (Ericeira) 6/10 · 1.7m 10s NW · 12kn N
 DESCRIPTION:Best 6/10 at 16:00. Forecast confidence: low. 4 wave models say
   1.5 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 16:00       6   1.7m  9.8s  NW   1.4m          13kn (g16)   N cross\
- nTue 17:00       6   1.7m  9.9s  NW   1.4m          12kn (g17)   N cross\n
+ \nTue 16:00       6   1.7m  9.8s  NW   1.4m          12kn (g19)   N cross\
+ nTue 17:00       6   1.7m  9.9s  NW   1.4m          11kn (g21) NNE cross\n
  \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/ericeir
  a/\nNotes: Fast right between Reef and Pedra Branca\, shallow at low water
- . Not for beginners.\nGenerated 2027-01-01 00:00 UTC from Open-Meteo.\n\nF
+ . Not for beginners.\nGenerated 2027-01-01 03:00 UTC from Open-Meteo.\n\nF
  ull forecast: https://data.fishforecast.app/#spot=ericeira-backdoor
 URL:https://data.fishforecast.app/#spot=ericeira-backdoor
 LOCATION:Backdoor (Ericeira)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Backdoor (Ericeira) 6/10 · 1.7m 10s NW · 13kn N
+DESCRIPTION:🤏 Backdoor (Ericeira) 6/10 · 1.7m 10s NW · 12kn N
 TRIGGER;VALUE=DATE-TIME:20270105T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:264350d923c02656@surf-windows
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270101T030000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T173000Z
 SUMMARY:👍 Backdoor (Ericeira) 7.5/10 · 1.8m 13s NW · 10kn NE
@@ -91,15 +114,15 @@ DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: low. 4 wave models s
  s\nWed 09:00     7.5   1.8m 12.5s  NW   1.6m          10kn (g14)  NE cross
  \nWed 10:00     7.5   1.8m 12.3s  NW   1.6m          10kn (g13)  NE cross\
  nWed 11:00       7   1.7m 12.5s  NW   1.6m          10kn (g13)  NE cross\n
- Wed 12:00     5.8   1.7m 12.5s  NW   1.5m           9kn (g13)  NE cross\nW
- ed 13:00       5   1.7m 12.2s  NW   1.5m           9kn (g15)  NE cross\nWe
+ Wed 12:00     5.8   1.7m 12.5s  NW   1.5m          10kn (g13)  NE cross\nW
+ ed 13:00       5   1.7m 12.2s  NW   1.5m          10kn (g15)  NE cross\nWe
  d 14:00       5   1.7m 11.8s  NW   1.5m          10kn (g15)  NE cross\nWed
   15:00     5.1   1.7m 11.7s  NW   1.5m          10kn (g15)  NE cross\nWed 
  16:00     5.9   1.7m 11.7s  NW   1.5m          10kn (g12)  NE cross\nWed 1
  7:00       7   1.6m 11.7s  NW   1.5m           9kn (g12)  NE cross\n\nChec
  k the webcam before you go: https://beachcam.meo.pt/livecams/ericeira/\nNo
  tes: Fast right between Reef and Pedra Branca\, shallow at low water. Not 
- for beginners.\nGenerated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFull fo
+ for beginners.\nGenerated 2027-01-01 03:00 UTC from Open-Meteo.\n\nFull fo
  recast: https://data.fishforecast.app/#spot=ericeira-backdoor
 URL:https://data.fishforecast.app/#spot=ericeira-backdoor
 LOCATION:Backdoor (Ericeira)
@@ -112,26 +135,26 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:55c8f89d097b9a1c@surf-windows
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270101T030000Z
 DTSTART:20270107T080000Z
 DTEND:20270107T173100Z
 SUMMARY:🔥 Backdoor (Ericeira) 8.5/10 · 1.6m 11s NW · 7kn NE
 DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 4 wave models s
  ay 1.4 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nThu 08:00     8.5   1.6m 11.3s  NW   1.4m           7kn (g10)  NE cros
- s\nThu 09:00     8.5   1.6m 11.3s  NW   1.4m           8kn (g10)  NE cross
- \nThu 10:00     8.5   1.6m 11.2s  NW   1.4m           8kn (g7)  NE cross\n
- Thu 11:00       7   1.6m 11.2s  NW   1.4m           8kn (g7)  NE cross\nTh
- u 12:00     7.9   1.6m 11.2s  NW   1.4m           8kn (g7)  NE cross\nThu 
- 13:00     5.4   1.5m 11.2s  NW   1.4m           8kn (g8)  NE cross\nThu 14
- :00       5   1.6m 11.2s  NW   1.4m           9kn (g8)  NE cross\nThu 15:0
- 0       5   1.5m 11.2s  NW   1.4m           9kn (g8)  NE cross\nThu 16:00 
-     6.8   1.5m 11.2s  NW   1.4m           7kn (g5)  NE cross\nThu 17:00   
-   7.8   1.5m 11.2s  NW   1.4m           5kn (g5)  NE cross\n\nCheck the we
- bcam before you go: https://beachcam.meo.pt/livecams/ericeira/\nNotes: Fas
- t right between Reef and Pedra Branca\, shallow at low water. Not for begi
- nners.\nGenerated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFull forecast: 
- https://data.fishforecast.app/#spot=ericeira-backdoor
+ nd\nThu 08:00     8.5   1.6m 11.3s  NW   1.4m           7kn (g11)  NE cros
+ s\nThu 09:00     8.5   1.6m 11.3s  NW   1.4m           8kn (g12)  NE cross
+ \nThu 10:00     8.5   1.6m 11.2s  NW   1.4m           8kn (g11)  NE cross\
+ nThu 11:00       7   1.6m 11.2s  NW   1.4m           8kn (g9)  NE cross\nT
+ hu 12:00     7.9   1.6m 11.2s  NW   1.4m           8kn (g8)  NE cross\nThu
+  13:00     5.4   1.5m 11.2s  NW   1.4m           8kn (g8)  NE cross\nThu 1
+ 4:00       5   1.6m 11.2s  NW   1.4m           9kn (g8)  NE cross\nThu 15:
+ 00       5   1.5m 11.2s  NW   1.4m           9kn (g8)  NE cross\nThu 16:00
+      6.8   1.5m 11.2s  NW   1.4m           7kn (g7)  NE cross\nThu 17:00  
+    7.8   1.5m 11.2s  NW   1.4m           5kn (g6)  NE cross\n\nCheck the w
+ ebcam before you go: https://beachcam.meo.pt/livecams/ericeira/\nNotes: Fa
+ st right between Reef and Pedra Branca\, shallow at low water. Not for beg
+ inners.\nGenerated 2027-01-01 03:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://data.fishforecast.app/#spot=ericeira-backdoor
 URL:https://data.fishforecast.app/#spot=ericeira-backdoor
 LOCATION:Backdoor (Ericeira)
 TRANSP:TRANSPARENT

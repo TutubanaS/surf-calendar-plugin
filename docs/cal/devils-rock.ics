@@ -9,21 +9,24 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:06d45cb7f549f94b@surf-windows
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270101T030000Z
 DTSTART:20270101T080000Z
-DTEND:20270101T150000Z
+DTEND:20270101T174800Z
 SUMMARY:🔥 Devil's Rock (Tamraght) 9/10 · 2.0m 16s NNW · 4kn SSE
 DESCRIPTION:Best 9/10 at 10:00. Forecast confidence: medium. 4 wave models 
  say 1.2 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nFri 08:00     7.5   1.9m 10.6s NNW   1.2m           3kn (g5) ESE glas
+ ind\nFri 08:00     7.5   2.0m 10.5s NNW   1.2m           3kn (g5) ESE glas
  sy\nFri 09:00     8.5   2.0m 11.2s NNW   1.2m           3kn (g5)  SE glass
  y\nFri 10:00       9   2.0m 15.7s NNW   1.3m           4kn (g4) SSE glassy
- \nFri 11:00     8.5   2.0m 16.0s NNW   1.3m           3kn (g4) SSW glassy\
+ \nFri 11:00     8.5   2.0m 16.0s NNW   1.3m           4kn (g4) SSW glassy\
  nFri 12:00     8.5   2.0m 16.1s NNW   1.3m           4kn (g6)  SW glassy\n
  Fri 13:00     7.1   2.1m 16.0s NNW   1.3m           4kn (g7) WSW glassy\nF
- ri 14:00     6.5   2.1m 15.9s NNW   1.4m           6kn (g7) WNW onshore\n\
- nGenerated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFull forecast: https:/
- /data.fishforecast.app/#spot=devils-rock
+ ri 14:00     6.5   2.1m 15.8s NNW   1.4m           5kn (g6)   W onshore\nF
+ ri 15:00     6.5   2.2m 15.7s NNW   1.4m           6kn (g7) WNW onshore\nF
+ ri 16:00     6.5   2.2m 15.6s NNW   1.4m           5kn (g8)  NW onshore\nF
+ ri 17:00     7.2   2.2m 15.5s NNW   1.4m           4kn (g7)  NW glassy\n\n
+ Generated 2027-01-01 03:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ data.fishforecast.app/#spot=devils-rock
 URL:https://data.fishforecast.app/#spot=devils-rock
 LOCATION:Devil's Rock (Tamraght)
 TRANSP:TRANSPARENT
@@ -34,70 +37,49 @@ TRIGGER;VALUE=DATE-TIME:20270101T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:08caaa890cf4390a@surf-windows
-DTSTAMP:20270101T000000Z
-DTSTART:20270101T160000Z
-DTEND:20270101T174800Z
-SUMMARY:👍 Devil's Rock (Tamraght) 7.2/10 · 2.1m 16s NNW · 5kn NW
-DESCRIPTION:Best 7.2/10 at 17:00. Forecast confidence: medium. 4 wave model
- s say 1.4 to 3.0 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nFri 16:00     6.5   2.1m 15.6s NNW   1.4m           6kn (g8)  NW on
- shore\nFri 17:00     7.2   2.1m 15.5s NNW   1.4m           5kn (g7)  NW gl
- assy\n\nGenerated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFull forecast: 
- https://data.fishforecast.app/#spot=devils-rock
-URL:https://data.fishforecast.app/#spot=devils-rock
-LOCATION:Devil's Rock (Tamraght)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Devil's Rock (Tamraght) 7.2/10 · 2.1m 16s NNW · 5kn NW
-TRIGGER;VALUE=DATE-TIME:20270101T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:428495cfe439c6e4@surf-windows
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270101T030000Z
 DTSTART:20270102T080000Z
 DTEND:20270102T140000Z
-SUMMARY:🔥 Devil's Rock (Tamraght) 9/10 · 1.9m 14s NNW · 2kn NE
+SUMMARY:🔥 Devil's Rock (Tamraght) 9/10 · 1.9m 14s NNW · 3kn NE
 DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: medium. 4 wave models 
  say 1.2 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSat 08:00       9   1.9m 14.2s NNW   1.1m           2kn (g5)  NE glas
- sy\nSat 09:00       8   1.8m 14.1s NNW   1.1m           2kn (g6) NNE glass
+ ind\nSat 08:00       9   1.9m 14.2s NNW   1.1m           3kn (g5)  NE glas
+ sy\nSat 09:00       8   1.8m 14.1s NNW   1.1m           3kn (g6) NNE glass
  y\nSat 10:00     7.5   1.8m 13.9s NNW   1.1m           3kn (g6)   W glassy
- \nSat 11:00     7.5   1.7m 13.8s NNW   1.1m           3kn (g4) WSW glassy\
- nSat 12:00     7.5   1.7m 13.7s NNW   1.0m           4kn (g4)   W glassy\n
- Sat 13:00     7.5   1.7m 13.7s NNW   1.0m           5kn (g6)   W onshore\n
- \nGenerated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFull forecast: https:
- //data.fishforecast.app/#spot=devils-rock
+ \nSat 11:00     7.5   1.8m 13.8s NNW   1.1m           3kn (g4) WSW glassy\
+ nSat 12:00     7.5   1.7m 13.7s NNW   1.1m           3kn (g4)   W glassy\n
+ Sat 13:00     7.5   1.7m 13.6s NNW   1.1m           5kn (g5)   W glassy\n\
+ nGenerated 2027-01-01 03:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ /data.fishforecast.app/#spot=devils-rock
 URL:https://data.fishforecast.app/#spot=devils-rock
 LOCATION:Devil's Rock (Tamraght)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Devil's Rock (Tamraght) 9/10 · 1.9m 14s NNW · 2kn NE
+DESCRIPTION:🔥 Devil's Rock (Tamraght) 9/10 · 1.9m 14s NNW · 3kn NE
 TRIGGER;VALUE=DATE-TIME:20270102T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e6b370c6a5d674c6@surf-windows
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270101T030000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T175000Z
 SUMMARY:👍 Devil's Rock (Tamraght) 7.5/10 · 1.6m 13s NNW · 3kn SE
 DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: low. 4 wave models s
- ay 1.0 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wi
+ ay 1.0 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wi
  nd\nSun 08:00     7.5   1.6m 12.6s NNW   1.0m           3kn (g4)  SE glass
- y\nSun 09:00     7.5   1.6m 12.5s NNW   0.9m           4kn (g5)  SE glassy
+ y\nSun 09:00     7.5   1.6m 12.5s NNW   1.0m           4kn (g5)  SE glassy
  \nSun 10:00     7.5   1.6m 12.5s NNW   0.9m           3kn (g5)  SE glassy\
  nSun 11:00     7.5   1.6m 12.5s NNW   0.9m           4kn (g6) SSE glassy\n
- Sun 12:00       7   1.6m 12.4s NNW   0.9m           3kn (g5)   S glassy\nS
+ Sun 12:00       7   1.6m 12.5s NNW   0.9m           3kn (g5)   S glassy\nS
  un 13:00       7   1.6m 12.4s NNW   0.9m           2kn (g5)  SW glassy\nSu
- n 14:00       7   1.6m 12.4s NNW   0.9m           4kn (g5) WSW glassy\nSun
-  15:00     5.8   1.6m 12.2s NNW   0.9m           4kn (g5)   W glassy\nSun 
- 16:00       5   1.7m 11.9s NNW   1.0m           3kn (g6)   W glassy\nSun 1
- 7:00       5   1.7m 11.8s NNW   1.0m           2kn (g5)  SW glassy\n\nGene
- rated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFull forecast: https://data
+ n 14:00       7   1.6m 12.4s NNW   0.9m           4kn (g5)   W glassy\nSun
+  15:00     5.8   1.6m 12.2s NNW   0.9m           4kn (g5) WNW glassy\nSun 
+ 16:00       5   1.7m 12.0s NNW   1.0m           3kn (g5)   W glassy\nSun 1
+ 7:00       5   1.7m 11.9s NNW   1.0m           2kn (g5)  SW glassy\n\nGene
+ rated 2027-01-01 03:00 UTC from Open-Meteo.\n\nFull forecast: https://data
  .fishforecast.app/#spot=devils-rock
 URL:https://data.fishforecast.app/#spot=devils-rock
 LOCATION:Devil's Rock (Tamraght)
@@ -110,71 +92,46 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:331e25e6a4982a1a@surf-windows
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270101T030000Z
 DTSTART:20270104T080000Z
-DTEND:20270104T140000Z
-SUMMARY:🤏 Devil's Rock (Tamraght) 5.5/10 · 1.5m 10s NNW · 4kn SE
-DESCRIPTION:Best 5.5/10 at 08:00. Forecast confidence: low. 4 wave models s
- ay 1.0 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nMon 08:00     5.5   1.5m 10.4s NNW   0.9m           4kn (g6)  SE glass
- y\nMon 09:00     5.5   1.4m  8.4s NNW   0.8m           3kn (g6)  SE glassy
- \nMon 10:00     5.5   1.4m  8.4s NNW   0.8m           2kn (g5) SSE glassy\
+DTEND:20270104T120000Z
+SUMMARY:👍 Devil's Rock (Tamraght) 6.5/10 · 1.4m 10s NNW · 3kn SE
+DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low. 4 wave models s
+ ay 0.9 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nMon 08:00     5.5   1.4m 10.5s NNW   0.9m           3kn (g6)  SE glass
+ y\nMon 09:00     6.5   1.4m 10.4s NNW   0.8m           3kn (g6)  SE glassy
+ \nMon 10:00     6.5   1.4m 10.4s NNW   0.8m           2kn (g5) SSE glassy\
  nMon 11:00       5   1.4m  8.6s NNW   0.8m           3kn (g5) SSW glassy\n
- Mon 12:00       5   1.4m  8.8s  NW   0.8m           3kn (g5)  SW glassy\nM
- on 13:00       5   1.4m  8.7s NNW   0.8m           4kn (g6) WSW glassy\n\n
- Generated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFull forecast: https://
- data.fishforecast.app/#spot=devils-rock
-URL:https://data.fishforecast.app/#spot=devils-rock
-LOCATION:Devil's Rock (Tamraght)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Devil's Rock (Tamraght) 5.5/10 · 1.5m 10s NNW · 4kn SE
-TRIGGER;VALUE=DATE-TIME:20270104T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:509f6d775abeb8dc@surf-windows
-DTSTAMP:20270101T000000Z
-DTSTART:20270106T100000Z
-DTEND:20270106T140000Z
-SUMMARY:🤏 Devil's Rock (Tamraght) 5/10 · 0.9m 10s NNW · 2kn SW
-DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low. 4 wave models say
-  0.5 to 1.2 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 10:00       5   0.9m  9.7s NNW   0.5m           2kn (g7)  SW glassy\
- nWed 11:00       5   0.9m  9.6s NNW   0.6m           2kn (g5)  SW glassy\n
- Wed 12:00       5   0.9m  9.6s NNW   0.5m           3kn (g3) WSW glassy\nW
- ed 13:00       5   0.9m  9.5s NNW   0.5m           4kn (g6) WNW glassy\n\n
- Generated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFull forecast: https://
- data.fishforecast.app/#spot=devils-rock
-URL:https://data.fishforecast.app/#spot=devils-rock
-LOCATION:Devil's Rock (Tamraght)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Devil's Rock (Tamraght) 5/10 · 0.9m 10s NNW · 2kn SW
-TRIGGER;VALUE=DATE-TIME:20270106T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:20293c476f050a50@surf-windows
-DTSTAMP:20270101T000000Z
-DTSTART:20270107T080000Z
-DTEND:20270107T100000Z
-SUMMARY:🤏 Devil's Rock (Tamraght) 5/10 · 0.8m 12s NNW · 4kn ENE
-DESCRIPTION:Best 5/10 at 08:00. Forecast confidence: low. 4 wave models say
-  0.5 to 0.9 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 08:00       5   0.8m 11.8s NNW   0.5m           4kn (g7) ENE glassy\
- nThu 09:00       5   0.8m 12.0s NNW   0.5m           3kn (g6)   E glassy\n
- \nGenerated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ \nGenerated 2027-01-01 03:00 UTC from Open-Meteo.\n\nFull forecast: https:
  //data.fishforecast.app/#spot=devils-rock
 URL:https://data.fishforecast.app/#spot=devils-rock
 LOCATION:Devil's Rock (Tamraght)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Devil's Rock (Tamraght) 5/10 · 0.8m 12s NNW · 4kn ENE
-TRIGGER;VALUE=DATE-TIME:20270107T060000Z
+DESCRIPTION:👍 Devil's Rock (Tamraght) 6.5/10 · 1.4m 10s NNW · 3kn SE
+TRIGGER;VALUE=DATE-TIME:20270104T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:592ea6e45369c871@surf-windows
+DTSTAMP:20270101T030000Z
+DTSTART:20270104T140000Z
+DTEND:20270104T160000Z
+SUMMARY:🤏 Devil's Rock (Tamraght) 5/10 · 1.3m 10s NNW · 3kn W
+DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: low. 4 wave models say
+  0.9 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 14:00       5   1.3m 10.2s NNW   0.8m           3kn (g6)   W glassy\
+ nMon 15:00       5   1.3m 10.1s NNW   0.8m           3kn (g6)   W glassy\n
+ \nGenerated 2027-01-01 03:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //data.fishforecast.app/#spot=devils-rock
+URL:https://data.fishforecast.app/#spot=devils-rock
+LOCATION:Devil's Rock (Tamraght)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Devil's Rock (Tamraght) 5/10 · 1.3m 10s NNW · 3kn W
+TRIGGER;VALUE=DATE-TIME:20270104T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

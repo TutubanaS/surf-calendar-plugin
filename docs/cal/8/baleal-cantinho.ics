@@ -7,4 +7,27 @@ X-WR-CALNAME:Surf: Baleal (Cantinho da Baía) (8/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-960e94f8ecaf50d5@surf-windows
+DTSTAMP:20270101T030000Z
+DTSTART:20270103T100000Z
+DTEND:20270103T120000Z
+SUMMARY:🔥 Baleal (Cantinho da Baía) 9/10 · 2.6m 11s NW · 7kn WNW
+DESCRIPTION:Best 9/10 at 10:00. Forecast confidence: medium. 5 wave models 
+ say 2.4 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nSun 10:00       9   2.6m 11.2s  NW   2.0m           7kn (g11) WNW cro
+ ss\nSun 11:00       9   2.5m 11.1s  NW   1.9m           7kn (g11)   W cros
+ s\n\nCheck the webcam before you go: https://www.balealsurfcamp.com/penich
+ e-baleal-beach-webcam/\nNotes: Mellow corner of the bay\; a good place to 
+ learn.\nGenerated 2027-01-01 03:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://data.fishforecast.app/#spot=baleal-cantinho
+URL:https://data.fishforecast.app/#spot=baleal-cantinho
+LOCATION:Baleal (Cantinho da Baía)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Baleal (Cantinho da Baía) 9/10 · 2.6m 11s NW · 7kn WNW
+TRIGGER;VALUE=DATE-TIME:20270103T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

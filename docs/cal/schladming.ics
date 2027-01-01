@@ -9,21 +9,21 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:bf6a989d8d130a5b@surf-windows
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270101T030000Z
 DTSTART:20270101T080000Z
 DTEND:20270101T150000Z
 SUMMARY:👍 Schladming 7/10 · 5 cm new snow · sunny · -7°C
 DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: high.\n\nHour (local) 
   score  new snow  sky           temp   wind\nFri 09:00       7      5 cm  
-  sunny           -7°C   12 km/h (g25)\nFri 10:00       7      5 cm   sunn
- y           -6°C   10 km/h (g25)\nFri 11:00       7      5 cm   sunny    
-        -5°C    8 km/h (g21)\nFri 12:00       7      5 cm   sunny         
+  sunny           -7°C   11 km/h (g26)\nFri 10:00       7      5 cm   sunn
+ y           -6°C   11 km/h (g26)\nFri 11:00       7      5 cm   sunny    
+        -5°C    8 km/h (g22)\nFri 12:00       7      5 cm   sunny         
    -4°C    5 km/h (g20)\nFri 13:00       7      5 cm   sunny           -3
- °C    3 km/h (g19)\nFri 14:00       7      5 cm   sunny           -2°C  
-   3 km/h (g20)\nFri 15:00       7      5 cm   sunny           -3°C    9 k
- m/h (g34)\n\nWeather at 1590 m. Snow depth and new snow are the weather mo
+ °C    4 km/h (g19)\nFri 14:00       7      5 cm   sunny           -2°C  
+   3 km/h (g20)\nFri 15:00       6      5 cm   partly sunny    -3°C    8 k
+ m/h (g30)\n\nWeather at 1590 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Fast groomed run
- s\, night skiing.\nGenerated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFull
+ s\, night skiing.\nGenerated 2027-01-01 03:00 UTC from Open-Meteo.\n\nFull
   forecast: https://data.fishforecast.app/#spot=schladming
 URL:https://data.fishforecast.app/#spot=schladming
 LOCATION:Schladming
@@ -35,35 +35,8 @@ TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:54265d67bbd0aeab@surf-windows
-DTSTAMP:20270101T000000Z
-DTSTART:20270103T080000Z
-DTEND:20270103T150000Z
-SUMMARY:🤏 Schladming 5/10 · 8 cm new snow · snowing · -8°C
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nSun 09:00       5      8 cm
-    snowing         -8°C    4 km/h (g15)\nSun 10:00       5      8 cm   sn
- owing         -8°C    5 km/h (g15)\nSun 11:00       5      8 cm   snowing
-          -8°C    5 km/h (g16)\nSun 12:00       5      8 cm   snowing     
-     -7°C    6 km/h (g16)\nSun 13:00       5      9 cm   snowing         -
- 7°C    6 km/h (g16)\nSun 14:00       5      9 cm   snowing         -7°C 
-    6 km/h (g18)\nSun 15:00       5     10 cm   snowing         -7°C    5 
- km/h (g30)\n\nWeather at 1590 m. Snow depth and new snow are the weather m
- odel's numbers\, not the resort's own snow report.\nNotes: Fast groomed ru
- ns\, night skiing.\nGenerated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFul
- l forecast: https://data.fishforecast.app/#spot=schladming
-URL:https://data.fishforecast.app/#spot=schladming
-LOCATION:Schladming
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Schladming 5/10 · 8 cm new snow · snowing · -8°C
-TRIGGER;VALUE=DATE-TIME:20270103T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:f468513fdb608312@surf-windows
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270101T030000Z
 DTSTART:20270104T080000Z
 DTEND:20270104T150000Z
 SUMMARY:🤏 Schladming 5.5/10 · 9 cm new snow · snowing · -8°C
@@ -77,7 +50,7 @@ DESCRIPTION:Best 5.5/10 at 12:00. Forecast confidence: low.\n\nHour (local)
   11 km/h (g27)\nMon 15:00     5.5      9 cm   snowing         -8°C   10 k
  m/h (g27)\n\nWeather at 1590 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Fast groomed run
- s\, night skiing.\nGenerated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFull
+ s\, night skiing.\nGenerated 2027-01-01 03:00 UTC from Open-Meteo.\n\nFull
   forecast: https://data.fishforecast.app/#spot=schladming
 URL:https://data.fishforecast.app/#spot=schladming
 LOCATION:Schladming
@@ -90,7 +63,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25a996d1150dc8f4@surf-windows
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270101T030000Z
 DTSTART:20270105T100000Z
 DTEND:20270105T140000Z
 SUMMARY:🤏 Schladming 5.5/10 · 4 cm new snow · partly sunny · -9°C
@@ -101,7 +74,7 @@ DESCRIPTION:Best 5.5/10 at 11:00. Forecast confidence: low.\n\nHour (local)
  unny    -8°C    7 km/h (g18)\nTue 14:00     5.5      2 cm   partly sunny 
     -8°C    6 km/h (g18)\n\nWeather at 1590 m. Snow depth and new snow are
   the weather model's numbers\, not the resort's own snow report.\nNotes: F
- ast groomed runs\, night skiing.\nGenerated 2027-01-01 00:00 UTC from Open
+ ast groomed runs\, night skiing.\nGenerated 2027-01-01 03:00 UTC from Open
  -Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=schladming
 URL:https://data.fishforecast.app/#spot=schladming
 LOCATION:Schladming
@@ -115,7 +88,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:a7815b020799edf1@surf-windows
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270101T030000Z
 DTSTART:20270107T100000Z
 DTEND:20270107T150000Z
 SUMMARY:🤏 Schladming 5.5/10 · 10 cm new snow · snowing · -1°C
@@ -127,7 +100,7 @@ DESCRIPTION:Best 5.5/10 at 11:00. Forecast confidence: low.\n\nHour (local)
     -1°C    4 km/h (g17)\nThu 15:00     5.5     15 cm   snowing         -1
  °C    4 km/h (g17)\n\nWeather at 1590 m. Snow depth and new snow are the 
  weather model's numbers\, not the resort's own snow report.\nNotes: Fast g
- roomed runs\, night skiing.\nGenerated 2027-01-01 00:00 UTC from Open-Mete
+ roomed runs\, night skiing.\nGenerated 2027-01-01 03:00 UTC from Open-Mete
  o.\n\nFull forecast: https://data.fishforecast.app/#spot=schladming
 URL:https://data.fishforecast.app/#spot=schladming
 LOCATION:Schladming
