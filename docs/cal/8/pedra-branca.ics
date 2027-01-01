@@ -9,9 +9,9 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-87ef656f1bc2afb2@surf-windows
-DTSTAMP:20270101T120000Z
+DTSTAMP:20270101T150000Z
 DTSTART:20270106T080000Z
-DTEND:20270106T150000Z
+DTEND:20270106T120000Z
 SUMMARY:🔥 Pedra Branca 9.5/10 · 1.7m 12s NW · 8kn NE
 DESCRIPTION:Best 9.5/10 at 11:00. Forecast confidence: low. 4 wave models s
  ay 1.5 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
@@ -19,13 +19,10 @@ DESCRIPTION:Best 9.5/10 at 11:00. Forecast confidence: low. 4 wave models s
  hore\nWed 09:00     8.1   1.8m 11.9s  NW   1.6m           8kn (g12)  NE of
  fshore\nWed 10:00     8.9   1.8m 11.7s  NW   1.6m           8kn (g10)  NE 
  offshore\nWed 11:00     9.5   1.7m 11.7s  NW   1.6m           8kn (g9)  NE
-  offshore\nWed 12:00     9.5   1.7m 11.6s  NW   1.6m           8kn (g9)  N
- E offshore\nWed 13:00     8.5   1.7m 11.5s  NW   1.5m           7kn (g12) 
-  NE cross\nWed 14:00       8   1.6m 11.5s  NW   1.5m           8kn (g12) N
- NE cross\n\nCheck the webcam before you go: https://beachcam.meo.pt/liveca
- ms/ericeira/\nNotes: Powerful\, hollow left at Praia da Empa. Needs a quic
- k take-off.\nGenerated 2027-01-01 12:00 UTC from Open-Meteo.\n\nFull forec
- ast: https://data.fishforecast.app/#spot=pedra-branca
+  offshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livec
+ ams/ericeira/\nNotes: Powerful\, hollow left at Praia da Empa. Needs a qui
+ ck take-off.\nGenerated 2027-01-01 15:00 UTC from Open-Meteo.\n\nFull fore
+ cast: https://data.fishforecast.app/#spot=pedra-branca
 URL:https://data.fishforecast.app/#spot=pedra-branca
 LOCATION:Pedra Branca
 TRANSP:TRANSPARENT
@@ -36,8 +33,31 @@ TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:from8-13bc0706ad55701b@surf-windows
+DTSTAMP:20270101T150000Z
+DTSTART:20270106T130000Z
+DTEND:20270106T150000Z
+SUMMARY:🔥 Pedra Branca 8.5/10 · 1.7m 12s NW · 7kn NE
+DESCRIPTION:Best 8.5/10 at 13:00. Forecast confidence: low. 4 wave models s
+ ay 1.5 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 13:00     8.5   1.7m 11.5s  NW   1.5m           7kn (g12)  NE cros
+ s\nWed 14:00       8   1.6m 11.5s  NW   1.5m           8kn (g12) NNE cross
+ \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/erice
+ ira/\nNotes: Powerful\, hollow left at Praia da Empa. Needs a quick take-o
+ ff.\nGenerated 2027-01-01 15:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://data.fishforecast.app/#spot=pedra-branca
+URL:https://data.fishforecast.app/#spot=pedra-branca
+LOCATION:Pedra Branca
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Pedra Branca 8.5/10 · 1.7m 12s NW · 7kn NE
+TRIGGER;VALUE=DATE-TIME:20270106T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from8-257c553dde708eb3@surf-windows
-DTSTAMP:20270101T120000Z
+DTSTAMP:20270101T150000Z
 DTSTART:20270107T110000Z
 DTEND:20270107T160000Z
 SUMMARY:🔥 Pedra Branca 9.5/10 · 1.6m 11s NW · 10kn NE
@@ -50,7 +70,7 @@ DESCRIPTION:Best 9.5/10 at 12:00. Forecast confidence: low. 4 wave models s
  E offshore\nThu 15:00       9   1.5m 11.4s WNW   1.4m          12kn (g18) 
   NE offshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/li
  vecams/ericeira/\nNotes: Powerful\, hollow left at Praia da Empa. Needs a 
- quick take-off.\nGenerated 2027-01-01 12:00 UTC from Open-Meteo.\n\nFull f
+ quick take-off.\nGenerated 2027-01-01 15:00 UTC from Open-Meteo.\n\nFull f
  orecast: https://data.fishforecast.app/#spot=pedra-branca
 URL:https://data.fishforecast.app/#spot=pedra-branca
 LOCATION:Pedra Branca
@@ -59,6 +79,32 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Pedra Branca 9.5/10 · 1.6m 11s NW · 10kn NE
 TRIGGER;VALUE=DATE-TIME:20270107T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-c90bcddd0bdfba20@surf-windows
+DTSTAMP:20270101T150000Z
+DTSTART:20270108T130000Z
+DTEND:20270108T173200Z
+SUMMARY:🔥 Pedra Branca 8.5/10 · 1.6m 10s NW · 7kn NE
+DESCRIPTION:Best 8.5/10 at 13:00. Forecast confidence: low. 3 wave models s
+ ay 1.0 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nFri 13:00     8.5   1.6m 10.1s  NW   1.4m           7kn (g9)  NE offsh
+ ore\nFri 14:00     8.5   1.6m 10.1s  NW   1.4m           8kn (g9)  NE offs
+ hore\nFri 15:00       8   1.6m 10.1s  NW   1.4m           8kn (g10)  NE of
+ fshore\nFri 16:00       8   1.6m 10.0s  NW   1.4m           9kn (g10)  NE 
+ offshore\nFri 17:00       8   1.6m 10.0s  NW   1.4m           9kn (g11)  N
+ E offshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/live
+ cams/ericeira/\nNotes: Powerful\, hollow left at Praia da Empa. Needs a qu
+ ick take-off.\nGenerated 2027-01-01 15:00 UTC from Open-Meteo.\n\nFull for
+ ecast: https://data.fishforecast.app/#spot=pedra-branca
+URL:https://data.fishforecast.app/#spot=pedra-branca
+LOCATION:Pedra Branca
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Pedra Branca 8.5/10 · 1.6m 10s NW · 7kn NE
+TRIGGER;VALUE=DATE-TIME:20270108T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

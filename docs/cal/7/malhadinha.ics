@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-7e589b9645be8f6d@surf-windows
-DTSTAMP:20270101T120000Z
+DTSTAMP:20270101T150000Z
 DTSTART:20270106T100000Z
 DTEND:20270106T173000Z
 SUMMARY:🔥 Malhadinha 8.5/10 · 1.7m 12s NW · 7kn NE
@@ -24,7 +24,7 @@ DESCRIPTION:Best 8.5/10 at 13:00. Forecast confidence: low. 4 wave models s
  16:00       7   1.6m 11.4s  NW   1.4m           9kn (g13) NNE cross\nWed 1
  7:00       7   1.6m 11.4s  NW   1.4m          10kn (g13) NNE cross\n\nNote
  s: Left on the rocks at the north end of Foz do Lizandro.\nGenerated 2027-
- 01-01 12:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforeca
+ 01-01 15:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforeca
  st.app/#spot=malhadinha
 URL:https://data.fishforecast.app/#spot=malhadinha
 LOCATION:Malhadinha
@@ -37,7 +37,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-d4fb66994df38de8@surf-windows
-DTSTAMP:20270101T120000Z
+DTSTAMP:20270101T150000Z
 DTSTART:20270107T120000Z
 DTEND:20270107T173100Z
 SUMMARY:👍 Malhadinha 7/10 · 1.6m 11s NW · 10kn NE
@@ -50,7 +50,7 @@ DESCRIPTION:Best 7/10 at 12:00. Forecast confidence: low. 4 wave models say
  u 16:00       7   1.5m 11.3s WNW   1.3m          12kn (g19)  NE cross\nThu
   17:00       7   1.5m 11.2s WNW   1.3m          12kn (g20)  NE cross\n\nNo
  tes: Left on the rocks at the north end of Foz do Lizandro.\nGenerated 202
- 7-01-01 12:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishfore
+ 7-01-01 15:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishfore
  cast.app/#spot=malhadinha
 URL:https://data.fishforecast.app/#spot=malhadinha
 LOCATION:Malhadinha
@@ -59,6 +59,28 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:👍 Malhadinha 7/10 · 1.6m 11s NW · 10kn NE
 TRIGGER;VALUE=DATE-TIME:20270107T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-df9200822a7c4c84@surf-windows
+DTSTAMP:20270101T150000Z
+DTSTART:20270108T130000Z
+DTEND:20270108T150000Z
+SUMMARY:👍 Malhadinha 7.5/10 · 1.6m 10s NW · 7kn NE
+DESCRIPTION:Best 7.5/10 at 13:00. Forecast confidence: low. 3 wave models s
+ ay 1.0 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nFri 13:00     7.5   1.6m 10.2s  NW   1.3m           7kn (g9)  NE cross
+ \nFri 14:00     7.5   1.6m 10.2s  NW   1.3m           8kn (g9)  NE cross\n
+ \nNotes: Left on the rocks at the north end of Foz do Lizandro.\nGenerated
+  2027-01-01 15:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fish
+ forecast.app/#spot=malhadinha
+URL:https://data.fishforecast.app/#spot=malhadinha
+LOCATION:Malhadinha
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Malhadinha 7.5/10 · 1.6m 10s NW · 7kn NE
+TRIGGER;VALUE=DATE-TIME:20270108T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -9,14 +9,14 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-9eec45b8a58b5b5e@surf-windows
-DTSTAMP:20270101T120000Z
+DTSTAMP:20270101T150000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T172900Z
 SUMMARY:🔥 Praia da Calada 8.5/10 · 1.8m 12s NW · 8kn NE
 DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 4 wave models s
  ay 1.6 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wi
  nd\nWed 08:00     8.5   1.8m 12.0s  NW   1.9m           8kn (g12)  NE cros
- s\nWed 09:00     8.5   1.8m 11.9s  NW   1.8m           7kn (g12)  NE cross
+ s\nWed 09:00     8.5   1.8m 11.9s  NW   1.8m           7kn (g11)  NE cross
  \nWed 10:00     8.5   1.8m 11.7s  NW   1.8m           7kn (g10)  NE cross\
  nWed 11:00     8.5   1.7m 11.7s  NW   1.8m           7kn (g8)  NE cross\nW
  ed 12:00     8.5   1.7m 11.6s  NW   1.7m           6kn (g8)  NE cross\nWed
@@ -27,7 +27,7 @@ DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: low. 4 wave models s
  00     6.5   1.6m 11.4s  NW   1.6m           9kn (g12)  NE cross\n\nCheck 
  the webcam before you go: https://beachcam.meo.pt/livecams/ericeira-praia-
  da-calada/\nNotes: Quiet beach under the cliffs\, north of the reserve.\nG
- enerated 2027-01-01 12:00 UTC from Open-Meteo.\n\nFull forecast: https://d
+ enerated 2027-01-01 15:00 UTC from Open-Meteo.\n\nFull forecast: https://d
  ata.fishforecast.app/#spot=praia-da-calada
 URL:https://data.fishforecast.app/#spot=praia-da-calada
 LOCATION:Praia da Calada
@@ -40,7 +40,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-62f440bc25979c54@surf-windows
-DTSTAMP:20270101T120000Z
+DTSTAMP:20270101T150000Z
 DTSTART:20270107T080000Z
 DTEND:20270107T173000Z
 SUMMARY:👍 Praia da Calada 6.5/10 · 1.6m 11s NW · 9kn NE
@@ -58,7 +58,7 @@ DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: low. 4 wave models s
  7:00     6.5   1.6m 11.2s WNW   1.5m          12kn (g19)  NE cross\n\nChec
  k the webcam before you go: https://beachcam.meo.pt/livecams/ericeira-prai
  a-da-calada/\nNotes: Quiet beach under the cliffs\, north of the reserve.\
- nGenerated 2027-01-01 12:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ nGenerated 2027-01-01 15:00 UTC from Open-Meteo.\n\nFull forecast: https:/
  /data.fishforecast.app/#spot=praia-da-calada
 URL:https://data.fishforecast.app/#spot=praia-da-calada
 LOCATION:Praia da Calada
@@ -71,7 +71,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-c80a8d60337a32e1@surf-windows
-DTSTAMP:20270101T120000Z
+DTSTAMP:20270101T150000Z
 DTSTART:20270108T080000Z
 DTEND:20270108T120000Z
 SUMMARY:🤏 Praia da Calada 6/10 · 1.7m 11s NW · 10kn NE
@@ -83,7 +83,7 @@ DESCRIPTION:Best 6/10 at 08:00. Forecast confidence: low. 3 wave models say
  ri 11:00       6   1.6m 10.3s  NW   1.6m           9kn (g13)  NE cross\n\n
  Check the webcam before you go: https://beachcam.meo.pt/livecams/ericeira-
  praia-da-calada/\nNotes: Quiet beach under the cliffs\, north of the reser
- ve.\nGenerated 2027-01-01 12:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ve.\nGenerated 2027-01-01 15:00 UTC from Open-Meteo.\n\nFull forecast: htt
  ps://data.fishforecast.app/#spot=praia-da-calada
 URL:https://data.fishforecast.app/#spot=praia-da-calada
 LOCATION:Praia da Calada
@@ -91,6 +91,29 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🤏 Praia da Calada 6/10 · 1.7m 11s NW · 10kn NE
+TRIGGER;VALUE=DATE-TIME:20270108T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-ebf30fc1fabd1969@surf-windows
+DTSTAMP:20270101T150000Z
+DTSTART:20270108T130000Z
+DTEND:20270108T150000Z
+SUMMARY:👍 Praia da Calada 7/10 · 1.6m 10s NW · 7kn NE
+DESCRIPTION:Best 7/10 at 13:00. Forecast confidence: low. 3 wave models say
+  1.0 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nFri 13:00       7   1.6m 10.1s  NW   1.6m           7kn (g9)  NE cross\n
+ Fri 14:00       7   1.6m 10.1s  NW   1.5m           8kn (g9) ENE cross\n\n
+ Check the webcam before you go: https://beachcam.meo.pt/livecams/ericeira-
+ praia-da-calada/\nNotes: Quiet beach under the cliffs\, north of the reser
+ ve.\nGenerated 2027-01-01 15:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://data.fishforecast.app/#spot=praia-da-calada
+URL:https://data.fishforecast.app/#spot=praia-da-calada
+LOCATION:Praia da Calada
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Praia da Calada 7/10 · 1.6m 10s NW · 7kn NE
 TRIGGER;VALUE=DATE-TIME:20270108T060000Z
 END:VALARM
 END:VEVENT

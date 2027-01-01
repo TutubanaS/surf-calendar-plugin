@@ -9,18 +9,19 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-1a2132d133b4baa8@surf-windows
-DTSTAMP:20270101T120000Z
+DTSTAMP:20270101T150000Z
 DTSTART:20270103T090000Z
-DTEND:20270103T120000Z
+DTEND:20270103T130000Z
 SUMMARY:👍 Papuços 6.5/10 · 2.5m 11s NW · 8kn W
 DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: medium. 5 wave model
  s say 2.4 to 2.8 m.\n\nHour (local)  score  at sea           at the beach 
   wind\nSun 09:00     6.5   2.5m 11.2s  NW   2.1m           8kn (g11)   W o
- nshore\nSun 10:00     6.5   2.5m 11.2s  NW   2.0m          10kn (g11)   W 
- onshore\nSun 11:00     6.5   2.4m 11.2s  NW   2.0m          11kn (g13)   W
-  onshore\n\nNotes: Left over rock south of Praia do Sul.\nGenerated 2027-0
- 1-01 12:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecas
- t.app/#spot=papucos
+ nshore\nSun 10:00     6.5   2.5m 11.2s  NW   2.0m           9kn (g13)   W 
+ onshore\nSun 11:00     6.5   2.4m 11.2s  NW   2.0m          10kn (g16)   W
+  onshore\nSun 12:00     6.5   2.4m 11.1s  NW   2.0m          12kn (g19)   
+ W onshore\n\nNotes: Left over rock south of Praia do Sul.\nGenerated 2027-
+ 01-01 15:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforeca
+ st.app/#spot=papucos
 URL:https://data.fishforecast.app/#spot=papucos
 LOCATION:Papuços
 TRANSP:TRANSPARENT
@@ -32,7 +33,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-a60bd50ffa5c279a@surf-windows
-DTSTAMP:20270101T120000Z
+DTSTAMP:20270101T150000Z
 DTSTART:20270106T100000Z
 DTEND:20270106T173000Z
 SUMMARY:👍 Papuços 7.5/10 · 1.7m 12s NW · 7kn NE
@@ -46,7 +47,7 @@ DESCRIPTION:Best 7.5/10 at 13:00. Forecast confidence: low. 4 wave models s
   15:00       6   1.6m 11.4s  NW   1.4m           9kn (g12) NNE cross\nWed 
  16:00       6   1.6m 11.4s  NW   1.4m           9kn (g13) NNE cross\nWed 1
  7:00       6   1.6m 11.4s  NW   1.3m          10kn (g13) NNE cross\n\nNote
- s: Left over rock south of Praia do Sul.\nGenerated 2027-01-01 12:00 UTC f
+ s: Left over rock south of Praia do Sul.\nGenerated 2027-01-01 15:00 UTC f
  rom Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=papu
  cos
 URL:https://data.fishforecast.app/#spot=papucos
@@ -60,7 +61,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-6754dd35d1a3a158@surf-windows
-DTSTAMP:20270101T120000Z
+DTSTAMP:20270101T150000Z
 DTSTART:20270107T110000Z
 DTEND:20270107T173100Z
 SUMMARY:👍 Papuços 7/10 · 1.6m 11s NW · 10kn NE
@@ -73,7 +74,7 @@ DESCRIPTION:Best 7/10 at 12:00. Forecast confidence: low. 4 wave models say
  u 15:00       7   1.5m 11.4s WNW   1.3m          12kn (g18)  NE cross\nThu
   16:00       7   1.5m 11.3s WNW   1.3m          12kn (g19)  NE cross\nThu 
  17:00       7   1.5m 11.2s WNW   1.3m          12kn (g20)  NE cross\n\nNot
- es: Left over rock south of Praia do Sul.\nGenerated 2027-01-01 12:00 UTC 
+ es: Left over rock south of Praia do Sul.\nGenerated 2027-01-01 15:00 UTC 
  from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=pap
  ucos
 URL:https://data.fishforecast.app/#spot=papucos
@@ -83,6 +84,28 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:👍 Papuços 7/10 · 1.6m 11s NW · 10kn NE
 TRIGGER;VALUE=DATE-TIME:20270107T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-fd41aad02406f79a@surf-windows
+DTSTAMP:20270101T150000Z
+DTSTART:20270108T130000Z
+DTEND:20270108T150000Z
+SUMMARY:👍 Papuços 6.5/10 · 1.6m 10s NW · 7kn NE
+DESCRIPTION:Best 6.5/10 at 13:00. Forecast confidence: low. 3 wave models s
+ ay 1.0 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nFri 13:00     6.5   1.6m 10.1s  NW   1.3m           7kn (g9)  NE cross
+ \nFri 14:00     6.5   1.6m 10.1s  NW   1.3m           8kn (g9)  NE cross\n
+ \nNotes: Left over rock south of Praia do Sul.\nGenerated 2027-01-01 15:00
+  UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spo
+ t=papucos
+URL:https://data.fishforecast.app/#spot=papucos
+LOCATION:Papuços
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Papuços 6.5/10 · 1.6m 10s NW · 7kn NE
+TRIGGER;VALUE=DATE-TIME:20270108T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

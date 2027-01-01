@@ -9,24 +9,26 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:25ca50710ee8761d@surf-windows
-DTSTAMP:20270101T120000Z
+DTSTAMP:20270101T150000Z
 DTSTART:20270105T050000Z
-DTEND:20270105T090000Z
-SUMMARY:🤏 Alanya (Kleopatra) 5.5/10 · 1.9m 7s SSW · 11kn E
+DTEND:20270105T110000Z
+SUMMARY:🤏 Alanya (Kleopatra) 5.5/10 · 1.9m 7s SSW · 11kn ESE
 DESCRIPTION:Best 5.5/10 at 08:00. Forecast confidence: low. 4 wave models s
- ay 1.7 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 08:00     5.5   1.9m  7.0s SSW   1.2m          11kn (g16)   E cros
- s\nTue 09:00     5.5   1.9m  7.2s SSW   1.2m          12kn (g15) ESE cross
- \nTue 10:00     5.5   1.9m  7.2s SSW   1.3m          12kn (g15) ESE cross\
- nTue 11:00     5.5   1.9m  7.3s SSW   1.3m          13kn (g16) ESE cross\n
- \nGenerated 2027-01-01 12:00 UTC from Open-Meteo.\n\nFull forecast: https:
- //data.fishforecast.app/#spot=alanya
+ ay 1.7 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 08:00     5.5   1.9m  7.0s SSW   1.3m          11kn (g17) ESE cros
+ s\nTue 09:00     5.5   2.0m  7.2s SSW   1.4m          12kn (g17) ESE cross
+ \nTue 10:00     5.5   2.1m  7.3s SSW   1.4m          12kn (g16) ESE cross\
+ nTue 11:00     5.5   2.2m  7.4s SSW   1.4m          13kn (g16) ESE cross\n
+ Tue 12:00       5   2.4m  7.4s   S   1.4m          14kn (g17) ESE cross\nT
+ ue 13:00     5.5   2.4m  7.3s   S   1.5m          14kn (g21)  SE cross\n\n
+ Generated 2027-01-01 15:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ data.fishforecast.app/#spot=alanya
 URL:https://data.fishforecast.app/#spot=alanya
 LOCATION:Alanya (Kleopatra)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Alanya (Kleopatra) 5.5/10 · 1.9m 7s SSW · 11kn E
+DESCRIPTION:🤏 Alanya (Kleopatra) 5.5/10 · 1.9m 7s SSW · 11kn ESE
 TRIGGER;VALUE=DATE-TIME:20270105T030000Z
 END:VALARM
 END:VEVENT

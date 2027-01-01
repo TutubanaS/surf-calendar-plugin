@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:d823b1f1e9ce31f4@surf-windows
-DTSTAMP:20270101T120000Z
+DTSTAMP:20270101T150000Z
 DTSTART:20270101T120000Z
 DTEND:20270101T153800Z
 SUMMARY:👍 Bloemendaal aan Zee 7/10 · 1.2m 6s WNW · 13kn SE
@@ -18,9 +18,9 @@ DESCRIPTION:Best 7/10 at 13:00. Forecast confidence: high. 4 wave models sa
  d\nFri 13:00       7   1.2m  6.1s WNW   1.0m          13kn (g22)  SE offsh
  ore\nFri 14:00     5.4   1.1m  6.0s WNW   0.9m          14kn (g22) ESE off
  shore\nFri 15:00     5.1   1.0m  6.1s WNW   0.8m          15kn (g23)   E o
- ffshore\nFri 16:00       5   0.9m  6.0s WNW   0.7m          16kn (g24) ENE
+ ffshore\nFri 16:00       5   0.9m  6.0s WNW   0.7m          16kn (g23) ENE
   offshore\n\nCheck the webcam before you go: https://mifune.nl/webcam/\nGe
- nerated 2027-01-01 12:00 UTC from Open-Meteo.\n\nFull forecast: https://da
+ nerated 2027-01-01 15:00 UTC from Open-Meteo.\n\nFull forecast: https://da
  ta.fishforecast.app/#spot=bloemendaal
 URL:https://data.fishforecast.app/#spot=bloemendaal
 LOCATION:Bloemendaal aan Zee
@@ -32,8 +32,30 @@ TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:bac1057bc1dbabb0@surf-windows
+DTSTAMP:20270101T150000Z
+DTSTART:20270102T080000Z
+DTEND:20270102T100000Z
+SUMMARY:🤏 Bloemendaal aan Zee 5/10 · 1.5m 6s WNW · 10kn NW
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high. 4 wave models sa
+ y 1.3 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nSat 09:00       5   1.5m  6.2s WNW   1.3m          10kn (g18)  NW onsho
+ re\nSat 10:00       5   1.5m  6.2s WNW   1.2m          10kn (g14)  NW onsh
+ ore\n\nCheck the webcam before you go: https://mifune.nl/webcam/\nGenerate
+ d 2027-01-01 15:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fis
+ hforecast.app/#spot=bloemendaal
+URL:https://data.fishforecast.app/#spot=bloemendaal
+LOCATION:Bloemendaal aan Zee
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Bloemendaal aan Zee 5/10 · 1.5m 6s WNW · 10kn NW
+TRIGGER;VALUE=DATE-TIME:20270102T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:2d4162a09bc83213@surf-windows
-DTSTAMP:20270101T120000Z
+DTSTAMP:20270101T150000Z
 DTSTART:20270103T100000Z
 DTEND:20270103T120000Z
 SUMMARY:🤏 Bloemendaal aan Zee 5/10 · 1.7m 7s NW · 16kn W
@@ -42,7 +64,7 @@ DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: medium. 4 wave models
  ind\nSun 11:00       5   1.7m  7.4s  NW   1.6m          16kn (g20)   W ons
  hore\nSun 12:00       5   1.6m  7.2s  NW   1.5m          16kn (g21) WSW on
  shore\n\nCheck the webcam before you go: https://mifune.nl/webcam/\nGenera
- ted 2027-01-01 12:00 UTC from Open-Meteo.\n\nFull forecast: https://data.f
+ ted 2027-01-01 15:00 UTC from Open-Meteo.\n\nFull forecast: https://data.f
  ishforecast.app/#spot=bloemendaal
 URL:https://data.fishforecast.app/#spot=bloemendaal
 LOCATION:Bloemendaal aan Zee
