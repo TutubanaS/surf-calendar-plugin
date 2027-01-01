@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:5abd4962c69f4dd9@surf-windows
-DTSTAMP:20270101T060000Z
+DTSTAMP:20270101T090000Z
 DTSTART:20270101T060000Z
 DTEND:20270101T130000Z
 SUMMARY:🤏 Erciyes 5.5/10 · 59 cm of snow · sunny · -6°C
@@ -23,7 +23,7 @@ DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: high.\n\nHour (local
    11 km/h (g42)\nFri 15:00     5.5      0 cm   sunny           -2°C   12 
  km/h (g45)\n\nWeather at 3000 m. Snow depth and new snow are the weather m
  odel's numbers\, not the resort's own snow report.\nNotes: Big volcano\, w
- ide open slopes\, windy on top.\nGenerated 2027-01-01 06:00 UTC from Open-
+ ide open slopes\, windy on top.\nGenerated 2027-01-01 09:00 UTC from Open-
  Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=erciyes
 URL:https://data.fishforecast.app/#spot=erciyes
 LOCATION:Erciyes
@@ -36,7 +36,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:267ec3d04bda0d3b@surf-windows
-DTSTAMP:20270101T060000Z
+DTSTAMP:20270101T090000Z
 DTSTART:20270103T060000Z
 DTEND:20270103T100000Z
 SUMMARY:🤏 Erciyes 5.5/10 · 53 cm of snow · sunny · -3°C
@@ -47,7 +47,7 @@ DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: medium.\n\nHour (loc
             -3°C   11 km/h (g34)\nSun 12:00     5.5      0 cm   sunny     
        -2°C   14 km/h (g34)\n\nWeather at 3000 m. Snow depth and new snow 
  are the weather model's numbers\, not the resort's own snow report.\nNotes
- : Big volcano\, wide open slopes\, windy on top.\nGenerated 2027-01-01 06:
+ : Big volcano\, wide open slopes\, windy on top.\nGenerated 2027-01-01 09:
  00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#s
  pot=erciyes
 URL:https://data.fishforecast.app/#spot=erciyes
@@ -61,21 +61,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:b77b239d3865f89a@surf-windows
-DTSTAMP:20270101T060000Z
+DTSTAMP:20270101T090000Z
 DTSTART:20270104T060000Z
 DTEND:20270104T120000Z
 SUMMARY:🤏 Erciyes 5/10 · 50 cm of snow · sunny · -6°C
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nMon 09:00       5      0 cm   
- sunny           -6°C   18 km/h (g35)\nMon 10:00       5      0 cm   sunny
-            -6°C   18 km/h (g39)\nMon 11:00       5      0 cm   sunny     
-       -5°C   18 km/h (g39)\nMon 12:00       5      0 cm   sunny          
-  -5°C   19 km/h (g39)\nMon 13:00       5      0 cm   sunny           -5°
- C   20 km/h (g53)\nMon 14:00       5      0 cm   sunny           -5°C   2
- 1 km/h (g53)\n\nWeather at 3000 m. Snow depth and new snow are the weather
-  model's numbers\, not the resort's own snow report.\nNotes: Big volcano\,
-  wide open slopes\, windy on top.\nGenerated 2027-01-01 06:00 UTC from Ope
- n-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=erciyes
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nMon 09:00       5      0 cm
+    sunny           -6°C   18 km/h (g35)\nMon 10:00       5      0 cm   su
+ nny           -6°C   18 km/h (g39)\nMon 11:00       5      0 cm   sunny  
+          -5°C   18 km/h (g39)\nMon 12:00       5      0 cm   sunny       
+     -5°C   19 km/h (g39)\nMon 13:00       5      0 cm   sunny           -
+ 5°C   20 km/h (g53)\nMon 14:00       5      0 cm   sunny           -5°C 
+   21 km/h (g53)\n\nWeather at 3000 m. Snow depth and new snow are the weat
+ her model's numbers\, not the resort's own snow report.\nNotes: Big volcan
+ o\, wide open slopes\, windy on top.\nGenerated 2027-01-01 09:00 UTC from 
+ Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=erciyes
 URL:https://data.fishforecast.app/#spot=erciyes
 LOCATION:Erciyes
 TRANSP:TRANSPARENT
@@ -86,29 +86,53 @@ TRIGGER;VALUE=DATE-TIME:20270104T030000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:9a48b26e0bb58b62@surf-windows
-DTSTAMP:20270101T060000Z
-DTSTART:20270107T070000Z
+UID:e68ea982408a5bfb@surf-windows
+DTSTAMP:20270101T090000Z
+DTSTART:20270107T110000Z
 DTEND:20270107T130000Z
-SUMMARY:🤏 Erciyes 5/10 · 7 cm new snow · snowing · -8°C
-DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nThu 10:00       5      7 cm   
- snowing         -8°C    8 km/h (g27)\nThu 11:00       5      7 cm   snowi
- ng         -8°C    9 km/h (g27)\nThu 12:00       5      7 cm   snowing   
-       -8°C    9 km/h (g27)\nThu 13:00       5      7 cm   snowing        
-  -8°C   10 km/h (g20)\nThu 14:00       5      8 cm   snowing         -8°
- C   10 km/h (g20)\nThu 15:00       5      8 cm   snowing         -8°C   1
- 1 km/h (g20)\n\nWeather at 3000 m. Snow depth and new snow are the weather
-  model's numbers\, not the resort's own snow report.\nNotes: Big volcano\,
-  wide open slopes\, windy on top.\nGenerated 2027-01-01 06:00 UTC from Ope
- n-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=erciyes
+SUMMARY:🤏 Erciyes 5/10 · 5 cm new snow · snowing · -8°C
+DESCRIPTION:Best 5/10 at 14:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nThu 14:00       5      5 cm   
+ snowing         -8°C    7 km/h (g21)\nThu 15:00       5      6 cm   snowi
+ ng         -8°C    9 km/h (g21)\n\nWeather at 3000 m. Snow depth and new 
+ snow are the weather model's numbers\, not the resort's own snow report.\n
+ Notes: Big volcano\, wide open slopes\, windy on top.\nGenerated 2027-01-0
+ 1 09:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.a
+ pp/#spot=erciyes
 URL:https://data.fishforecast.app/#spot=erciyes
 LOCATION:Erciyes
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Erciyes 5/10 · 7 cm new snow · snowing · -8°C
+DESCRIPTION:🤏 Erciyes 5/10 · 5 cm new snow · snowing · -8°C
 TRIGGER;VALUE=DATE-TIME:20270107T030000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a5c48c832d46e39b@surf-windows
+DTSTAMP:20270101T090000Z
+DTSTART:20270108T060000Z
+DTEND:20270108T130000Z
+SUMMARY:👍 Erciyes 7/10 · 22 cm new snow · snowing · -9°C
+DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nFri 09:00       7     22 cm   
+ snowing         -9°C    5 km/h (g19)\nFri 10:00       7     22 cm   snowi
+ ng         -9°C    6 km/h (g13)\nFri 11:00       7     21 cm   snowing   
+       -9°C    7 km/h (g13)\nFri 12:00       7     21 cm   snowing        
+  -8°C    7 km/h (g13)\nFri 13:00       7     20 cm   cloudy          -8°
+ C    7 km/h (g23)\nFri 14:00       6     19 cm   cloudy          -7°C    
+ 7 km/h (g27)\nFri 15:00       6     18 cm   cloudy          -7°C    6 km/
+ h (g32)\n\nWeather at 3000 m. Snow depth and new snow are the weather mode
+ l's numbers\, not the resort's own snow report.\nNotes: Big volcano\, wide
+  open slopes\, windy on top.\nGenerated 2027-01-01 09:00 UTC from Open-Met
+ eo.\n\nFull forecast: https://data.fishforecast.app/#spot=erciyes
+URL:https://data.fishforecast.app/#spot=erciyes
+LOCATION:Erciyes
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Erciyes 7/10 · 22 cm new snow · snowing · -9°C
+TRIGGER;VALUE=DATE-TIME:20270108T030000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

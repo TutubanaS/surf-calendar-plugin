@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:592b21aa4714e8b5@surf-windows
-DTSTAMP:20270101T060000Z
+DTSTAMP:20270101T090000Z
 DTSTART:20270102T070000Z
 DTEND:20270102T140000Z
 SUMMARY:🤏 Dobrinishte 5/10 · 2 cm new snow · sunny · -1°C
@@ -24,7 +24,7 @@ DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: high.\n\nHour (local)
  m/h (g45)\n\nWeather at 1990 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: A slow two-stage
   chairlift to Bezbog hut and one 5 km run back down.\nGenerated 2027-01-01
-  06:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.ap
+  09:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.ap
  p/#spot=dobrinishte
 URL:https://data.fishforecast.app/#spot=dobrinishte
 LOCATION:Dobrinishte
@@ -37,23 +37,23 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ff5b499d42596158@surf-windows
-DTSTAMP:20270101T060000Z
+DTSTAMP:20270101T090000Z
 DTSTART:20270104T070000Z
 DTEND:20270104T140000Z
 SUMMARY:👍 Dobrinishte 7/10 · 46 cm new snow · snowing · -1°C
-DESCRIPTION:Best 7/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nMon 09:00     6.5     41 cm   
- snowing         -0°C    6 km/h (g41)\nMon 10:00     6.5     42 cm   snowi
- ng         -1°C    5 km/h (g41)\nMon 11:00     6.5     44 cm   snowing   
-       -1°C    4 km/h (g41)\nMon 12:00       7     46 cm   snowing        
-  -1°C    1 km/h (g24)\nMon 13:00       7     48 cm   snowing         -1°
- C    4 km/h (g24)\nMon 14:00       7     51 cm   snowing         -2°C    
- 8 km/h (g24)\nMon 15:00       7     50 cm   snowing         -2°C    7 km/
- h (g19)\n\nWeather at 1990 m. Snow depth and new snow are the weather mode
- l's numbers\, not the resort's own snow report.\nNotes: A slow two-stage c
- hairlift to Bezbog hut and one 5 km run back down.\nGenerated 2027-01-01 0
- 6:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/
- #spot=dobrinishte
+DESCRIPTION:Best 7/10 at 12:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nMon 09:00     6.5     41 cm
+    snowing         -0°C    6 km/h (g41)\nMon 10:00     6.5     42 cm   sn
+ owing         -1°C    5 km/h (g41)\nMon 11:00     6.5     44 cm   snowing
+          -1°C    4 km/h (g41)\nMon 12:00       7     46 cm   snowing     
+     -1°C    1 km/h (g24)\nMon 13:00       7     48 cm   snowing         -
+ 1°C    4 km/h (g24)\nMon 14:00       7     51 cm   snowing         -2°C 
+    8 km/h (g24)\nMon 15:00       7     50 cm   snowing         -2°C    7 
+ km/h (g19)\n\nWeather at 1990 m. Snow depth and new snow are the weather m
+ odel's numbers\, not the resort's own snow report.\nNotes: A slow two-stag
+ e chairlift to Bezbog hut and one 5 km run back down.\nGenerated 2027-01-0
+ 1 09:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.a
+ pp/#spot=dobrinishte
 URL:https://data.fishforecast.app/#spot=dobrinishte
 LOCATION:Dobrinishte
 TRANSP:TRANSPARENT
@@ -65,7 +65,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:119b9b4bb0fc6ab7@surf-windows
-DTSTAMP:20270101T060000Z
+DTSTAMP:20270101T090000Z
 DTSTART:20270105T070000Z
 DTEND:20270105T120000Z
 SUMMARY:🤏 Dobrinishte 6/10 · 16 cm new snow · snowing · -7°C
@@ -78,7 +78,7 @@ DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)
  C    6 km/h (g29)\n\nWeather at 1990 m. Snow depth and new snow are the we
  ather model's numbers\, not the resort's own snow report.\nNotes: A slow t
  wo-stage chairlift to Bezbog hut and one 5 km run back down.\nGenerated 20
- 27-01-01 06:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishfor
+ 27-01-01 09:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishfor
  ecast.app/#spot=dobrinishte
 URL:https://data.fishforecast.app/#spot=dobrinishte
 LOCATION:Dobrinishte
@@ -90,54 +90,27 @@ TRIGGER;VALUE=DATE-TIME:20270105T040000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:5850d628af81c695@surf-windows
-DTSTAMP:20270101T060000Z
-DTSTART:20270106T070000Z
-DTEND:20270106T140000Z
-SUMMARY:🤏 Dobrinishte 5.2/10 · 6 cm new snow · partly sunny · -2°C
-DESCRIPTION:Best 5.2/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nWed 09:00     5.2      6 cm 
-   partly sunny    -2°C   16 km/h (g61)\nWed 10:00       5      5 cm   sun
- ny           -2°C   16 km/h (g61)\nWed 11:00       5      4 cm   sunny   
-         -1°C   15 km/h (g61)\nWed 12:00       5      4 cm   partly sunny 
-    -1°C   15 km/h (g54)\nWed 13:00       5      4 cm   partly sunny    -1
- °C   14 km/h (g54)\nWed 14:00       5      4 cm   partly sunny    -1°C  
-  14 km/h (g54)\nWed 15:00       5      4 cm   partly sunny    -1°C   13 k
- m/h (g39)\n\nWeather at 1990 m. Snow depth and new snow are the weather mo
- del's numbers\, not the resort's own snow report.\nNotes: A slow two-stage
-  chairlift to Bezbog hut and one 5 km run back down.\nGenerated 2027-01-01
-  06:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.ap
- p/#spot=dobrinishte
-URL:https://data.fishforecast.app/#spot=dobrinishte
-LOCATION:Dobrinishte
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Dobrinishte 5.2/10 · 6 cm new snow · partly sunny · -2
- °C
-TRIGGER;VALUE=DATE-TIME:20270106T040000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:ea72654874f42665@surf-windows
-DTSTAMP:20270101T060000Z
+DTSTAMP:20270101T090000Z
 DTSTART:20270107T070000Z
-DTEND:20270107T090000Z
-SUMMARY:🤏 Dobrinishte 5/10 · 39 cm of snow · partly sunny · -5°C
+DTEND:20270107T110000Z
+SUMMARY:🤏 Dobrinishte 5/10 · 3 cm new snow · partly sunny · -5°C
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nThu 09:00       5      0 cm   
- partly sunny    -5°C   10 km/h (g48)\nThu 10:00       5      0 cm   partl
- y sunny    -4°C    9 km/h (g48)\n\nWeather at 1990 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: A slow two-stage chairlift to Bezbog hut and one 5 km run back down
- .\nGenerated 2027-01-01 06:00 UTC from Open-Meteo.\n\nFull forecast: https
- ://data.fishforecast.app/#spot=dobrinishte
+ score  new snow  sky           temp   wind\nThu 09:00       5      3 cm   
+ partly sunny    -5°C   11 km/h (g43)\nThu 10:00       5      3 cm   partl
+ y sunny    -4°C   10 km/h (g43)\nThu 11:00       5      2 cm   partly sun
+ ny    -3°C    8 km/h (g43)\nThu 12:00       5      2 cm   partly sunny   
+  -3°C    7 km/h (g27)\n\nWeather at 1990 m. Snow depth and new snow are t
+ he weather model's numbers\, not the resort's own snow report.\nNotes: A s
+ low two-stage chairlift to Bezbog hut and one 5 km run back down.\nGenerat
+ ed 2027-01-01 09:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fi
+ shforecast.app/#spot=dobrinishte
 URL:https://data.fishforecast.app/#spot=dobrinishte
 LOCATION:Dobrinishte
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Dobrinishte 5/10 · 39 cm of snow · partly sunny · -5°C
+DESCRIPTION:🤏 Dobrinishte 5/10 · 3 cm new snow · partly sunny · -5°C
 TRIGGER;VALUE=DATE-TIME:20270107T040000Z
 END:VALARM
 END:VEVENT
