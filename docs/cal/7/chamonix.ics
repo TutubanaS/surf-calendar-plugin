@@ -9,52 +9,53 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-03c3e4ca79a751ba@surf-windows
-DTSTAMP:20270101T030000Z
+DTSTAMP:20270101T060000Z
 DTSTART:20270101T090000Z
-DTEND:20270101T120000Z
-SUMMARY:👍 Chamonix 7.2/10 · 28 cm new snow · cloudy · -10°C
+DTEND:20270101T140000Z
+SUMMARY:👍 Chamonix 7.2/10 · 29 cm new snow · snowing · -10°C
 DESCRIPTION:Best 7.2/10 at 10:00. Forecast confidence: high.\n\nHour (local
- )  score  new snow  sky           temp   wind\nFri 10:00     7.2     28 cm
-    cloudy         -10°C   27 km/h (g63)\nFri 11:00     7.2     26 cm   cl
- oudy          -9°C   25 km/h (g61)\nFri 12:00     7.2     21 cm   snowing
-          -8°C   29 km/h (g65)\n\nWeather at 2530 m. Snow depth and new sn
- ow are the weather model's numbers\, not the resort's own snow report.\nNo
- tes: Steep\, high and serious: Grands Montets.\nGenerated 2027-01-01 03:00
-  UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spo
- t=chamonix
+ )  score  new snow  sky           temp   wind\nFri 10:00     7.2     29 cm
+    snowing        -10°C   26 km/h (g60)\nFri 11:00     7.2     27 cm   cl
+ oudy          -9°C   26 km/h (g62)\nFri 12:00     7.2     21 cm   cloudy 
+          -9°C   27 km/h (g62)\nFri 13:00     7.2     20 cm   snowing     
+     -8°C   30 km/h (g68)\nFri 14:00     7.2     22 cm   snowing         -
+ 8°C   29 km/h (g70)\n\nWeather at 2530 m. Snow depth and new snow are the
+  weather model's numbers\, not the resort's own snow report.\nNotes: Steep
+ \, high and serious: Grands Montets.\nGenerated 2027-01-01 06:00 UTC from 
+ Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=chamonix
 URL:https://data.fishforecast.app/#spot=chamonix
 LOCATION:Chamonix
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Chamonix 7.2/10 · 28 cm new snow · cloudy · -10°C
+DESCRIPTION:👍 Chamonix 7.2/10 · 29 cm new snow · snowing · -10°C
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-547b3592743ac70e@surf-windows
-DTSTAMP:20270101T030000Z
+DTSTAMP:20270101T060000Z
 DTSTART:20270102T080000Z
 DTEND:20270102T150000Z
-SUMMARY:🔥 Chamonix 8.5/10 · 41 cm new snow · snowing · -8°C
-DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: high.\n\nHour (local
- )  score  new snow  sky           temp   wind\nSat 09:00     8.5     41 cm
-    snowing         -8°C   12 km/h (g39)\nSat 10:00     8.5     43 cm   sn
- owing         -8°C   11 km/h (g36)\nSat 11:00     8.5     44 cm   snowing
-          -9°C   11 km/h (g33)\nSat 12:00     8.5     45 cm   snowing     
-     -9°C   10 km/h (g31)\nSat 13:00     8.5     46 cm   snowing         -
- 9°C   15 km/h (g31)\nSat 14:00     7.8     45 cm   snowing         -9°C 
-   17 km/h (g36)\nSat 15:00     7.8     42 cm   snowing        -10°C   16 
- km/h (g35)\n\nWeather at 2530 m. Snow depth and new snow are the weather m
+SUMMARY:👍 Chamonix 7.8/10 · 55 cm new snow · snowing · -7°C
+DESCRIPTION:Best 7.8/10 at 09:00. Forecast confidence: high.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nSat 09:00     7.8     55 cm
+    snowing         -7°C   19 km/h (g52)\nSat 10:00     7.8     58 cm   sn
+ owing         -7°C   19 km/h (g51)\nSat 11:00     7.8     60 cm   snowing
+          -7°C   18 km/h (g47)\nSat 12:00     7.8     63 cm   snowing     
+     -7°C   18 km/h (g41)\nSat 13:00     7.8     64 cm   snowing         -
+ 8°C   22 km/h (g46)\nSat 14:00     7.8     63 cm   snowing         -8°C 
+   26 km/h (g52)\nSat 15:00     7.8     61 cm   snowing         -9°C   26 
+ km/h (g59)\n\nWeather at 2530 m. Snow depth and new snow are the weather m
  odel's numbers\, not the resort's own snow report.\nNotes: Steep\, high an
- d serious: Grands Montets.\nGenerated 2027-01-01 03:00 UTC from Open-Meteo
+ d serious: Grands Montets.\nGenerated 2027-01-01 06:00 UTC from Open-Meteo
  .\n\nFull forecast: https://data.fishforecast.app/#spot=chamonix
 URL:https://data.fishforecast.app/#spot=chamonix
 LOCATION:Chamonix
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Chamonix 8.5/10 · 41 cm new snow · snowing · -8°C
+DESCRIPTION:👍 Chamonix 7.8/10 · 55 cm new snow · snowing · -7°C
 TRIGGER;VALUE=DATE-TIME:20270102T050000Z
 END:VALARM
 END:VEVENT

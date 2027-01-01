@@ -7,4 +7,28 @@ X-WR-CALNAME:Ski: Șureanu
 X-WR-TIMEZONE:Europe/Bucharest
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:0f2c99485f3c15d1@surf-windows
+DTSTAMP:20270101T060000Z
+DTSTART:20270105T100000Z
+DTEND:20270105T130000Z
+SUMMARY:🤏 Șureanu 5.5/10 · 12 cm new snow · cloudy · -3°C
+DESCRIPTION:Best 5.5/10 at 12:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nTue 12:00     5.5     12 cm 
+   cloudy          -3°C    4 km/h (g26)\nTue 13:00     5.5     12 cm   clo
+ udy          -3°C    5 km/h (g26)\nTue 14:00     5.5     11 cm   cloudy  
+         -2°C    5 km/h (g26)\n\nWeather at 1890 m. Snow depth and new sno
+ w are the weather model's numbers\, not the resort's own snow report.\nNot
+ es: High and remote: long season\, mostly red runs\, only three lifts.\nGe
+ nerated 2027-01-01 06:00 UTC from Open-Meteo.\n\nFull forecast: https://da
+ ta.fishforecast.app/#spot=sureanu
+URL:https://data.fishforecast.app/#spot=sureanu
+LOCATION:Șureanu
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Șureanu 5.5/10 · 12 cm new snow · cloudy · -3°C
+TRIGGER;VALUE=DATE-TIME:20270105T040000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

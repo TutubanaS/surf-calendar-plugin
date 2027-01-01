@@ -8,26 +8,25 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:3f11dca004d58229@surf-windows
-DTSTAMP:20270101T030000Z
-DTSTART:20270103T090000Z
-DTEND:20270103T130000Z
-SUMMARY:🤏 Cadzand-Bad 5.5/10 · 1.2m 7s NNW · 12kn W
-DESCRIPTION:Best 5.5/10 at 12:00. Forecast confidence: medium. 5 wave model
- s say 0.9 to 1.4 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nSun 10:00       5   1.3m  7.5s NNW   1.1m          11kn (g17) WNW o
- nshore\nSun 11:00       5   1.2m  7.3s NNW   1.1m          12kn (g16)   W 
- onshore\nSun 12:00     5.5   1.2m  7.1s NNW   1.1m          12kn (g17)   W
-  cross\nSun 13:00       5   1.2m  6.8s NNW   1.0m          13kn (g17) WSW 
- cross\n\nCheck the webcam before you go: https://www.strandweer.nu/livestr
- eams/cadzand-bad/\nGenerated 2027-01-01 03:00 UTC from Open-Meteo.\n\nFull
-  forecast: https://data.fishforecast.app/#spot=cadzand
+UID:5780d1c74499ee93@surf-windows
+DTSTAMP:20270101T060000Z
+DTSTART:20270103T110000Z
+DTEND:20270103T140000Z
+SUMMARY:🤏 Cadzand-Bad 5/10 · 1.1m 7s NNW · 12kn WSW
+DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: medium. 5 wave models 
+ say 0.9 to 1.2 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nSun 12:00       5   1.1m  7.0s NNW   0.9m          12kn (g16) WSW cro
+ ss\nSun 13:00       5   1.1m  7.1s NNW   0.8m          13kn (g18) WSW cros
+ s\nSun 14:00       5   1.1m  7.1s NNW   0.8m          14kn (g19) WSW cross
+ \n\nCheck the webcam before you go: https://www.strandweer.nu/livestreams/
+ cadzand-bad/\nGenerated 2027-01-01 06:00 UTC from Open-Meteo.\n\nFull fore
+ cast: https://data.fishforecast.app/#spot=cadzand
 URL:https://data.fishforecast.app/#spot=cadzand
 LOCATION:Cadzand-Bad
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Cadzand-Bad 5.5/10 · 1.2m 7s NNW · 12kn W
+DESCRIPTION:🤏 Cadzand-Bad 5/10 · 1.1m 7s NNW · 12kn WSW
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT

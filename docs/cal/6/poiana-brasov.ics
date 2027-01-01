@@ -7,28 +7,4 @@ X-WR-CALNAME:Ski: Poiana Brașov (6/10 and up)
 X-WR-TIMEZONE:Europe/Bucharest
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:from6-4d4767a697d32aca@surf-windows
-DTSTAMP:20270101T030000Z
-DTSTART:20270105T120000Z
-DTEND:20270105T140000Z
-SUMMARY:🤏 Poiana Brașov 6/10 · 14 cm new snow · partly sunny · 2°C
-DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 14:00       6     14 cm   
- partly sunny     2°C    3 km/h (g27)\nTue 15:00       6     14 cm   partl
- y sunny     1°C    2 km/h (g14)\n\nWeather at 1500 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: The classic Romanian resort above Brașov: tree-lined runs\, snowma
- king\, weekend crowds.\nGenerated 2027-01-01 03:00 UTC from Open-Meteo.\n\
- nFull forecast: https://data.fishforecast.app/#spot=poiana-brasov
-URL:https://data.fishforecast.app/#spot=poiana-brasov
-LOCATION:Poiana Brașov
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Poiana Brașov 6/10 · 14 cm new snow · partly sunny · 2
- °C
-TRIGGER;VALUE=DATE-TIME:20270105T040000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

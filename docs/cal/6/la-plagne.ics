@@ -9,17 +9,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-b6e4d1cb9bd925da@surf-windows
-DTSTAMP:20270101T030000Z
+DTSTAMP:20270101T060000Z
 DTSTART:20270101T100000Z
 DTEND:20270101T130000Z
 SUMMARY:🤏 La Plagne 6.2/10 · 14 cm new snow · snowing · -10°C
 DESCRIPTION:Best 6.2/10 at 11:00. Forecast confidence: high.\n\nHour (local
  )  score  new snow  sky           temp   wind\nFri 11:00     6.2     14 cm
-    snowing        -10°C   19 km/h (g52)\nFri 12:00     6.2     12 cm   sn
- owing        -10°C   22 km/h (g59)\nFri 13:00     6.2     13 cm   snowing
-          -9°C   28 km/h (g69)\n\nWeather at 2580 m. Snow depth and new sn
+    snowing        -10°C   19 km/h (g48)\nFri 12:00     6.2     12 cm   sn
+ owing        -10°C   21 km/h (g55)\nFri 13:00     6.2     12 cm   snowing
+          -9°C   25 km/h (g63)\n\nWeather at 2580 m. Snow depth and new sn
  ow are the weather model's numbers\, not the resort's own snow report.\nNo
- tes: Huge and family-friendly.\nGenerated 2027-01-01 03:00 UTC from Open-M
+ tes: Huge and family-friendly.\nGenerated 2027-01-01 06:00 UTC from Open-M
  eteo.\n\nFull forecast: https://data.fishforecast.app/#spot=la-plagne
 URL:https://data.fishforecast.app/#spot=la-plagne
 LOCATION:La Plagne
@@ -32,52 +32,75 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-37cb0ac4fb74b381@surf-windows
-DTSTAMP:20270101T030000Z
+DTSTAMP:20270101T060000Z
 DTSTART:20270102T080000Z
 DTEND:20270102T150000Z
-SUMMARY:🔥 La Plagne 8.5/10 · 51 cm new snow · snowing · -7°C
+SUMMARY:🔥 La Plagne 8.5/10 · 60 cm new snow · snowing · -6°C
 DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: high.\n\nHour (local
- )  score  new snow  sky           temp   wind\nSat 09:00     8.5     51 cm
-    snowing         -7°C    9 km/h (g31)\nSat 10:00     8.5     52 cm   sn
- owing         -7°C    7 km/h (g32)\nSat 11:00     8.5     54 cm   snowing
-          -7°C    4 km/h (g26)\nSat 12:00     8.5     55 cm   snowing     
-     -8°C    6 km/h (g24)\nSat 13:00     8.5     54 cm   snowing         -
- 8°C   10 km/h (g30)\nSat 14:00     8.5     52 cm   snowing         -8°C 
-   10 km/h (g28)\nSat 15:00     8.5     50 cm   snowing         -9°C   13 
- km/h (g32)\n\nWeather at 2580 m. Snow depth and new snow are the weather m
+ )  score  new snow  sky           temp   wind\nSat 09:00     8.5     60 cm
+    snowing         -6°C    9 km/h (g40)\nSat 10:00     8.5     62 cm   sn
+ owing         -6°C    6 km/h (g31)\nSat 11:00     8.5     64 cm   snowing
+          -6°C    5 km/h (g26)\nSat 12:00     8.5     66 cm   snowing     
+     -7°C    9 km/h (g27)\nSat 13:00     8.5     66 cm   snowing         -
+ 7°C   15 km/h (g35)\nSat 14:00     7.8     66 cm   snowing         -8°C 
+   22 km/h (g49)\nSat 15:00     7.8     64 cm   snowing         -9°C   19 
+ km/h (g49)\n\nWeather at 2580 m. Snow depth and new snow are the weather m
  odel's numbers\, not the resort's own snow report.\nNotes: Huge and family
- -friendly.\nGenerated 2027-01-01 03:00 UTC from Open-Meteo.\n\nFull foreca
+ -friendly.\nGenerated 2027-01-01 06:00 UTC from Open-Meteo.\n\nFull foreca
  st: https://data.fishforecast.app/#spot=la-plagne
 URL:https://data.fishforecast.app/#spot=la-plagne
 LOCATION:La Plagne
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 La Plagne 8.5/10 · 51 cm new snow · snowing · -7°C
+DESCRIPTION:🔥 La Plagne 8.5/10 · 60 cm new snow · snowing · -6°C
 TRIGGER;VALUE=DATE-TIME:20270102T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-e5540364834bac74@surf-windows
-DTSTAMP:20270101T030000Z
+DTSTAMP:20270101T060000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T110000Z
-SUMMARY:🤏 La Plagne 6/10 · 13 cm new snow · snowing · -14°C
+SUMMARY:🤏 La Plagne 6/10 · 18 cm new snow · snowing · -14°C
 DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nSun 09:00       6     13 cm
-    snowing        -14°C    6 km/h (g41)\nSun 10:00       6     12 cm   sn
- owing        -14°C    6 km/h (g41)\nSun 11:00       6     11 cm   snowing
-         -14°C    6 km/h (g40)\n\nWeather at 2580 m. Snow depth and new sn
+ )  score  new snow  sky           temp   wind\nSun 09:00       6     18 cm
+    snowing        -14°C    6 km/h (g43)\nSun 10:00       6     16 cm   sn
+ owing        -14°C    6 km/h (g40)\nSun 11:00       6     14 cm   cloudy 
+         -14°C    6 km/h (g37)\n\nWeather at 2580 m. Snow depth and new sn
  ow are the weather model's numbers\, not the resort's own snow report.\nNo
- tes: Huge and family-friendly.\nGenerated 2027-01-01 03:00 UTC from Open-M
+ tes: Huge and family-friendly.\nGenerated 2027-01-01 06:00 UTC from Open-M
  eteo.\n\nFull forecast: https://data.fishforecast.app/#spot=la-plagne
 URL:https://data.fishforecast.app/#spot=la-plagne
 LOCATION:La Plagne
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 La Plagne 6/10 · 13 cm new snow · snowing · -14°C
+DESCRIPTION:🤏 La Plagne 6/10 · 18 cm new snow · snowing · -14°C
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-48d7c8bb4d0de0a7@surf-windows
+DTSTAMP:20270101T060000Z
+DTSTART:20270105T120000Z
+DTEND:20270105T150000Z
+SUMMARY:👍 La Plagne 6.5/10 · 212 cm of snow · sunny · -12°C
+DESCRIPTION:Best 6.5/10 at 13:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nTue 13:00     6.5      0 cm 
+   sunny          -12°C    7 km/h (g36)\nTue 14:00     6.5      0 cm   sun
+ ny          -11°C    6 km/h (g37)\nTue 15:00     6.5      0 cm   sunny   
+        -11°C    6 km/h (g37)\n\nWeather at 2580 m. Snow depth and new sno
+ w are the weather model's numbers\, not the resort's own snow report.\nNot
+ es: Huge and family-friendly.\nGenerated 2027-01-01 06:00 UTC from Open-Me
+ teo.\n\nFull forecast: https://data.fishforecast.app/#spot=la-plagne
+URL:https://data.fishforecast.app/#spot=la-plagne
+LOCATION:La Plagne
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 La Plagne 6.5/10 · 212 cm of snow · sunny · -12°C
+TRIGGER;VALUE=DATE-TIME:20270105T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

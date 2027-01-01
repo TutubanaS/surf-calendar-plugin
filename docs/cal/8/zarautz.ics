@@ -8,27 +8,49 @@ X-WR-TIMEZONE:Europe/Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from8-5a4aa1bb0017f4d3@surf-windows
-DTSTAMP:20270101T030000Z
-DTSTART:20270107T120000Z
-DTEND:20270107T164900Z
-SUMMARY:🔥 Zarautz 8.5/10 · 2.3m 11s WNW · 4kn S
-DESCRIPTION:Best 8.5/10 at 13:00. Forecast confidence: low. 4 wave models s
- ay 1.6 to 3.3 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nThu 13:00     8.5   2.3m 11.4s WNW   1.5m           4kn (g5)   S glass
- y\nThu 14:00     8.5   2.3m 11.4s WNW   1.5m           4kn (g4)   S glassy
- \nThu 15:00     8.5   2.4m 11.4s WNW   1.5m           4kn (g4)  SE glassy\
- nThu 16:00     8.5   2.4m 11.3s WNW   1.5m           4kn (g5)  SE glassy\n
- Thu 17:00     8.5   2.4m 11.3s WNW   1.5m           6kn (g6) SSE offshore\
- n\nCheck the webcam before you go: https://www.gipuzkoa.eus/es/web/hondart
- zak/webcams/zarautz\nGenerated 2027-01-01 03:00 UTC from Open-Meteo.\n\nFu
- ll forecast: https://data.fishforecast.app/#spot=zarautz
+UID:from8-628ef4f61076ff3f@surf-windows
+DTSTAMP:20270101T060000Z
+DTSTART:20270106T120000Z
+DTEND:20270106T140000Z
+SUMMARY:🔥 Zarautz 8/10 · 2.5m 13s NW · 3kn WSW
+DESCRIPTION:Best 8/10 at 13:00. Forecast confidence: low. 4 wave models say
+  1.9 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 13:00       8   2.5m 13.0s  NW   1.6m           3kn (g6) WSW glassy\
+ nWed 14:00       8   2.5m 12.9s  NW   1.6m           3kn (g7)   W glassy\n
+ \nCheck the webcam before you go: https://www.gipuzkoa.eus/es/web/hondartz
+ ak/webcams/zarautz\nGenerated 2027-01-01 06:00 UTC from Open-Meteo.\n\nFul
+ l forecast: https://data.fishforecast.app/#spot=zarautz
 URL:https://data.fishforecast.app/#spot=zarautz
 LOCATION:Zarautz
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Zarautz 8.5/10 · 2.3m 11s WNW · 4kn S
+DESCRIPTION:🔥 Zarautz 8/10 · 2.5m 13s NW · 3kn WSW
+TRIGGER;VALUE=DATE-TIME:20270106T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-5a4aa1bb0017f4d3@surf-windows
+DTSTAMP:20270101T060000Z
+DTSTART:20270107T120000Z
+DTEND:20270107T164900Z
+SUMMARY:🔥 Zarautz 8.5/10 · 2.3m 11s WNW · 3kn S
+DESCRIPTION:Best 8.5/10 at 13:00. Forecast confidence: low. 4 wave models s
+ ay 1.6 to 3.3 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 13:00     8.5   2.3m 11.4s WNW   1.5m           3kn (g5)   S glass
+ y\nThu 14:00     8.5   2.3m 11.4s WNW   1.5m           3kn (g4)   S glassy
+ \nThu 15:00     8.5   2.4m 11.4s WNW   1.5m           2kn (g4)  SE glassy\
+ nThu 16:00     8.5   2.4m 11.3s WNW   1.5m           2kn (g5) SSE glassy\n
+ Thu 17:00     8.5   2.4m 11.3s WNW   1.5m           3kn (g6) SSW glassy\n\
+ nCheck the webcam before you go: https://www.gipuzkoa.eus/es/web/hondartza
+ k/webcams/zarautz\nGenerated 2027-01-01 06:00 UTC from Open-Meteo.\n\nFull
+  forecast: https://data.fishforecast.app/#spot=zarautz
+URL:https://data.fishforecast.app/#spot=zarautz
+LOCATION:Zarautz
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Zarautz 8.5/10 · 2.3m 11s WNW · 3kn S
 TRIGGER;VALUE=DATE-TIME:20270107T050000Z
 END:VALARM
 END:VEVENT
