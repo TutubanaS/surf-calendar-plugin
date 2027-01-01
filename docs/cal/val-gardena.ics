@@ -9,19 +9,20 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:4d702ddea44721d0@surf-windows
-DTSTAMP:20261231T210000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270101T080000Z
-DTEND:20270101T120000Z
+DTEND:20270101T130000Z
 SUMMARY:👍 Val Gardena 6.5/10 · 4 cm new snow · sunny · -9°C
 DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: high.\n\nHour (local
  )  score  new snow  sky           temp   wind\nFri 09:00     6.5      4 cm
-    sunny           -9°C    8 km/h (g16)\nFri 10:00     6.5      4 cm   su
+    sunny           -9°C    8 km/h (g18)\nFri 10:00     6.5      4 cm   su
  nny           -9°C    7 km/h (g15)\nFri 11:00     6.5      3 cm   sunny  
-          -8°C    7 km/h (g14)\nFri 12:00     6.5      3 cm   sunny       
-     -7°C   11 km/h (g20)\n\nWeather at 2090 m. Snow depth and new snow ar
- e the weather model's numbers\, not the resort's own snow report.\nNotes: 
- Dolomiti Superski\, Sella Ronda.\nGenerated 2026-12-31 21:00 UTC from Open
- -Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=val-gardena
+          -8°C    9 km/h (g17)\nFri 12:00     6.5      3 cm   sunny       
+     -7°C    9 km/h (g19)\nFri 13:00     6.5      2 cm   sunny           -
+ 6°C   11 km/h (g20)\n\nWeather at 2090 m. Snow depth and new snow are the
+  weather model's numbers\, not the resort's own snow report.\nNotes: Dolom
+ iti Superski\, Sella Ronda.\nGenerated 2027-01-01 00:00 UTC from Open-Mete
+ o.\n\nFull forecast: https://data.fishforecast.app/#spot=val-gardena
 URL:https://data.fishforecast.app/#spot=val-gardena
 LOCATION:Val Gardena
 TRANSP:TRANSPARENT
@@ -32,97 +33,70 @@ TRIGGER;VALUE=DATE-TIME:20270101T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:b5ef961a2368ea0b@surf-windows
-DTSTAMP:20261231T210000Z
-DTSTART:20270103T080000Z
-DTEND:20270103T150000Z
-SUMMARY:👍 Val Gardena 6.5/10 · 10 cm new snow · snowing · -11°C
-DESCRIPTION:Best 6.5/10 at 10:00. Forecast confidence: medium.\n\nHour (loc
- al)  score  new snow  sky           temp   wind\nSun 09:00     5.5     10 
- cm   snowing        -11°C    9 km/h (g41)\nSun 10:00     6.5     10 cm   
- snowing        -11°C    9 km/h (g44)\nSun 11:00     6.5     10 cm   snowi
- ng        -11°C    9 km/h (g42)\nSun 12:00     5.5     10 cm   snowing   
-      -11°C    9 km/h (g39)\nSun 13:00     5.5      9 cm   snowing        
- -11°C    8 km/h (g39)\nSun 14:00     5.5      9 cm   snowing        -10°
- C    8 km/h (g37)\nSun 15:00     5.5      8 cm   snowing        -10°C    
- 9 km/h (g40)\n\nWeather at 2090 m. Snow depth and new snow are the weather
-  model's numbers\, not the resort's own snow report.\nNotes: Dolomiti Supe
- rski\, Sella Ronda.\nGenerated 2026-12-31 21:00 UTC from Open-Meteo.\n\nFu
- ll forecast: https://data.fishforecast.app/#spot=val-gardena
-URL:https://data.fishforecast.app/#spot=val-gardena
-LOCATION:Val Gardena
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Val Gardena 6.5/10 · 10 cm new snow · snowing · -11°C
-TRIGGER;VALUE=DATE-TIME:20270103T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:6f5704aab246d9ed@surf-windows
-DTSTAMP:20261231T210000Z
-DTSTART:20270104T110000Z
+UID:c5cff7b118fbf040@surf-windows
+DTSTAMP:20270101T000000Z
+DTSTART:20270104T100000Z
 DTEND:20270104T150000Z
-SUMMARY:🤏 Val Gardena 5/10 · 118 cm of snow · partly sunny · -11°C
-DESCRIPTION:Best 5/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nMon 12:00       5      0 cm   
- partly sunny   -11°C   10 km/h (g41)\nMon 13:00       5      0 cm   partl
- y sunny   -11°C   11 km/h (g41)\nMon 14:00       5      0 cm   partly sun
- ny   -11°C   12 km/h (g53)\nMon 15:00       5      0 cm   partly sunny   
- -11°C   14 km/h (g53)\n\nWeather at 2090 m. Snow depth and new snow are t
- he weather model's numbers\, not the resort's own snow report.\nNotes: Dol
- omiti Superski\, Sella Ronda.\nGenerated 2026-12-31 21:00 UTC from Open-Me
- teo.\n\nFull forecast: https://data.fishforecast.app/#spot=val-gardena
+SUMMARY:🤏 Val Gardena 6/10 · 109 cm of snow · sunny · -11°C
+DESCRIPTION:Best 6/10 at 13:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nMon 11:00       5      0 cm   
+ partly sunny   -12°C    9 km/h (g43)\nMon 12:00       5      0 cm   partl
+ y sunny   -12°C   10 km/h (g43)\nMon 13:00       6      0 cm   sunny     
+      -11°C   10 km/h (g43)\nMon 14:00       6      0 cm   sunny          
+ -11°C   11 km/h (g48)\nMon 15:00       6      0 cm   sunny          -11°
+ C   13 km/h (g48)\n\nWeather at 2090 m. Snow depth and new snow are the we
+ ather model's numbers\, not the resort's own snow report.\nNotes: Dolomiti
+  Superski\, Sella Ronda.\nGenerated 2027-01-01 00:00 UTC from Open-Meteo.\
+ n\nFull forecast: https://data.fishforecast.app/#spot=val-gardena
 URL:https://data.fishforecast.app/#spot=val-gardena
 LOCATION:Val Gardena
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Val Gardena 5/10 · 118 cm of snow · partly sunny · -11
- °C
+DESCRIPTION:🤏 Val Gardena 6/10 · 109 cm of snow · sunny · -11°C
 TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:853d06953199608b@surf-windows
-DTSTAMP:20261231T210000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270105T080000Z
 DTEND:20270105T150000Z
-SUMMARY:🤏 Val Gardena 6/10 · 118 cm of snow · sunny · -10°C
+SUMMARY:🤏 Val Gardena 6/10 · 109 cm of snow · sunny · -12°C
 DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
  score  new snow  sky           temp   wind\nTue 09:00       6      0 cm   
- sunny          -10°C    7 km/h (g33)\nTue 10:00       6      0 cm   sunny
-           -10°C    7 km/h (g33)\nTue 11:00       6      0 cm   sunny     
-       -9°C    6 km/h (g29)\nTue 12:00       6      0 cm   sunny          
-  -8°C    6 km/h (g30)\nTue 13:00       6      0 cm   sunny           -7°
- C    7 km/h (g30)\nTue 14:00       6      0 cm   sunny           -6°C    
- 7 km/h (g37)\nTue 15:00       6      0 cm   sunny           -6°C    7 km/
+ sunny          -12°C    8 km/h (g53)\nTue 10:00       6      0 cm   sunny
+           -11°C    8 km/h (g53)\nTue 11:00       6      0 cm   sunny     
+      -10°C    7 km/h (g42)\nTue 12:00       6      0 cm   sunny          
+  -9°C    6 km/h (g42)\nTue 13:00       6      0 cm   sunny           -8°
+ C    5 km/h (g42)\nTue 14:00       5      0 cm   partly sunny    -8°C    
+ 5 km/h (g37)\nTue 15:00       5      0 cm   partly sunny    -7°C    5 km/
  h (g37)\n\nWeather at 2090 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Dolomiti Superski\
- , Sella Ronda.\nGenerated 2026-12-31 21:00 UTC from Open-Meteo.\n\nFull fo
+ , Sella Ronda.\nGenerated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFull fo
  recast: https://data.fishforecast.app/#spot=val-gardena
 URL:https://data.fishforecast.app/#spot=val-gardena
 LOCATION:Val Gardena
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Val Gardena 6/10 · 118 cm of snow · sunny · -10°C
+DESCRIPTION:🤏 Val Gardena 6/10 · 109 cm of snow · sunny · -12°C
 TRIGGER;VALUE=DATE-TIME:20270105T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c38d92b3a5021c6e@surf-windows
-DTSTAMP:20261231T210000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270106T100000Z
 DTEND:20270106T130000Z
-SUMMARY:🤏 Val Gardena 5/10 · 114 cm of snow · partly sunny · -4°C
+SUMMARY:🤏 Val Gardena 5/10 · 106 cm of snow · partly sunny · -4°C
 DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
  score  new snow  sky           temp   wind\nWed 11:00       5      0 cm   
  partly sunny    -4°C    4 km/h (g35)\nWed 12:00       5      0 cm   partl
  y sunny    -3°C    4 km/h (g35)\nWed 13:00       5      0 cm   partly sun
  ny    -2°C    4 km/h (g35)\n\nWeather at 2090 m. Snow depth and new snow 
  are the weather model's numbers\, not the resort's own snow report.\nNotes
- : Dolomiti Superski\, Sella Ronda.\nGenerated 2026-12-31 21:00 UTC from Op
+ : Dolomiti Superski\, Sella Ronda.\nGenerated 2027-01-01 00:00 UTC from Op
  en-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=val-garden
  a
 URL:https://data.fishforecast.app/#spot=val-gardena
@@ -130,7 +104,7 @@ LOCATION:Val Gardena
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Val Gardena 5/10 · 114 cm of snow · partly sunny · -4°
+DESCRIPTION:🤏 Val Gardena 5/10 · 106 cm of snow · partly sunny · -4°
  C
 TRIGGER;VALUE=DATE-TIME:20270106T050000Z
 END:VALARM

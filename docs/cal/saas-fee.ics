@@ -9,77 +9,53 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:dda6b917fd676992@surf-windows
-DTSTAMP:20261231T210000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270102T080000Z
 DTEND:20270102T150000Z
-SUMMARY:👍 Saas-Fee 7.5/10 · 28 cm new snow · snowing · -8°C
+SUMMARY:👍 Saas-Fee 7.5/10 · 24 cm new snow · snowing · -10°C
 DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: high.\n\nHour (local
- )  score  new snow  sky           temp   wind\nSat 09:00     7.5     28 cm
-    snowing         -8°C   13 km/h (g25)\nSat 10:00     7.5     29 cm   sn
- owing         -8°C   10 km/h (g23)\nSat 11:00     7.5     30 cm   snowing
-          -8°C    7 km/h (g19)\nSat 12:00     7.5     31 cm   snowing     
-     -8°C    6 km/h (g16)\nSat 13:00     7.5     31 cm   snowing         -
- 8°C   10 km/h (g21)\nSat 14:00     7.5     31 cm   snowing        -10°C 
-   13 km/h (g26)\nSat 15:00     7.5     31 cm   snowing        -11°C   15 
- km/h (g28)\n\nWeather at 3000 m. Snow depth and new snow are the weather m
+ )  score  new snow  sky           temp   wind\nSat 09:00     7.5     24 cm
+    snowing        -10°C   11 km/h (g24)\nSat 10:00     7.5     24 cm   sn
+ owing         -9°C    9 km/h (g21)\nSat 11:00     7.5     25 cm   snowing
+          -9°C    7 km/h (g18)\nSat 12:00     7.5     25 cm   snowing     
+     -9°C    6 km/h (g16)\nSat 13:00     7.5     25 cm   snowing        -1
+ 0°C    4 km/h (g15)\nSat 14:00     7.5     25 cm   snowing        -10°C 
+    9 km/h (g19)\nSat 15:00     7.5     24 cm   snowing        -11°C   13 
+ km/h (g26)\n\nWeather at 3000 m. Snow depth and new snow are the weather m
  odel's numbers\, not the resort's own snow report.\nNotes: Glacier resort\
- , snow-sure.\nGenerated 2026-12-31 21:00 UTC from Open-Meteo.\n\nFull fore
+ , snow-sure.\nGenerated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFull fore
  cast: https://data.fishforecast.app/#spot=saas-fee
 URL:https://data.fishforecast.app/#spot=saas-fee
 LOCATION:Saas-Fee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Saas-Fee 7.5/10 · 28 cm new snow · snowing · -8°C
+DESCRIPTION:👍 Saas-Fee 7.5/10 · 24 cm new snow · snowing · -10°C
 TRIGGER;VALUE=DATE-TIME:20270102T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:63cbe56d50008355@surf-windows
-DTSTAMP:20261231T210000Z
-DTSTART:20270104T120000Z
-DTEND:20270104T150000Z
-SUMMARY:🤏 Saas-Fee 5/10 · 114 cm of snow · sunny · -19°C
-DESCRIPTION:Best 5/10 at 13:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nMon 13:00       5      0 cm   
- sunny          -19°C   12 km/h (g59)\nMon 14:00       5      0 cm   sunny
-           -19°C   13 km/h (g67)\nMon 15:00       5      0 cm   sunny     
-      -19°C   14 km/h (g67)\n\nWeather at 3000 m. Snow depth and new snow 
- are the weather model's numbers\, not the resort's own snow report.\nNotes
- : Glacier resort\, snow-sure.\nGenerated 2026-12-31 21:00 UTC from Open-Me
- teo.\n\nFull forecast: https://data.fishforecast.app/#spot=saas-fee
+UID:39149fea154f4c22@surf-windows
+DTSTAMP:20270101T000000Z
+DTSTART:20270104T090000Z
+DTEND:20270104T130000Z
+SUMMARY:🤏 Saas-Fee 5/10 · 114 cm of snow · sunny · -20°C
+DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nMon 10:00       5      0 cm   
+ sunny          -20°C    8 km/h (g54)\nMon 11:00       5      0 cm   sunny
+           -20°C    8 km/h (g62)\nMon 12:00       5      0 cm   sunny     
+      -19°C    8 km/h (g62)\nMon 13:00       5      0 cm   sunny          
+ -19°C    9 km/h (g62)\n\nWeather at 3000 m. Snow depth and new snow are t
+ he weather model's numbers\, not the resort's own snow report.\nNotes: Gla
+ cier resort\, snow-sure.\nGenerated 2027-01-01 00:00 UTC from Open-Meteo.\
+ n\nFull forecast: https://data.fishforecast.app/#spot=saas-fee
 URL:https://data.fishforecast.app/#spot=saas-fee
 LOCATION:Saas-Fee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Saas-Fee 5/10 · 114 cm of snow · sunny · -19°C
+DESCRIPTION:🤏 Saas-Fee 5/10 · 114 cm of snow · sunny · -20°C
 TRIGGER;VALUE=DATE-TIME:20270104T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:336b6c743c9e15f1@surf-windows
-DTSTAMP:20261231T210000Z
-DTSTART:20270105T080000Z
-DTEND:20270105T130000Z
-SUMMARY:🤏 Saas-Fee 5/10 · 114 cm of snow · partly sunny · -10°C
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 09:00       5      0 cm   
- partly sunny   -10°C    8 km/h (g67)\nTue 10:00       5      0 cm   partl
- y sunny    -9°C    8 km/h (g67)\nTue 11:00       5      0 cm   partly sun
- ny    -9°C   10 km/h (g63)\nTue 12:00       5      0 cm   partly sunny   
-  -8°C   12 km/h (g61)\nTue 13:00       5      0 cm   partly sunny    -8°
- C   15 km/h (g60)\n\nWeather at 3000 m. Snow depth and new snow are the we
- ather model's numbers\, not the resort's own snow report.\nNotes: Glacier 
- resort\, snow-sure.\nGenerated 2026-12-31 21:00 UTC from Open-Meteo.\n\nFu
- ll forecast: https://data.fishforecast.app/#spot=saas-fee
-URL:https://data.fishforecast.app/#spot=saas-fee
-LOCATION:Saas-Fee
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Saas-Fee 5/10 · 114 cm of snow · partly sunny · -10°C
-TRIGGER;VALUE=DATE-TIME:20270105T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

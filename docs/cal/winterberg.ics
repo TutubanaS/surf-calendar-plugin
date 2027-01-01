@@ -9,30 +9,54 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:83b3af5f37db1a90@surf-windows
-DTSTAMP:20261231T210000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270102T080000Z
 DTEND:20270102T150000Z
-SUMMARY:🤏 Winterberg 5.8/10 · 21 cm new snow · snowing · -2°C
+SUMMARY:🤏 Winterberg 5.8/10 · 23 cm new snow · snowing · -2°C
 DESCRIPTION:Best 5.8/10 at 09:00. Forecast confidence: high.\n\nHour (local
- )  score  new snow  sky           temp   wind\nSat 09:00     5.8     21 cm
-    snowing         -2°C   20 km/h (g43)\nSat 10:00     5.8     21 cm   sn
- owing         -2°C   24 km/h (g50)\nSat 11:00     5.8     21 cm   snowing
-          -2°C   22 km/h (g50)\nSat 12:00     5.8     22 cm   snowing     
-     -2°C   22 km/h (g49)\nSat 13:00     5.8     22 cm   snowing         -
- 2°C   22 km/h (g48)\nSat 14:00     5.2     22 cm   snowing         -2°C 
-   23 km/h (g47)\nSat 15:00     5.2     20 cm   snowing         -2°C   22 
- km/h (g48)\n\nWeather at 780 m. Snow depth and new snow are the weather mo
+ )  score  new snow  sky           temp   wind\nSat 09:00     5.8     23 cm
+    snowing         -2°C   22 km/h (g46)\nSat 10:00     5.8     24 cm   sn
+ owing         -3°C   23 km/h (g51)\nSat 11:00     5.8     24 cm   snowing
+          -3°C   24 km/h (g53)\nSat 12:00     5.8     24 cm   snowing     
+     -2°C   23 km/h (g52)\nSat 13:00     5.8     24 cm   cloudy          -
+ 2°C   27 km/h (g54)\nSat 14:00     5.8     24 cm   cloudy          -2°C 
+   23 km/h (g54)\nSat 15:00     5.8     22 cm   snowing         -2°C   23 
+ km/h (g55)\n\nWeather at 780 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Closest real ski
-  area to the Netherlands. Low: snow cannons do the work.\nGenerated 2026-1
- 2-31 21:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecas
+  area to the Netherlands. Low: snow cannons do the work.\nGenerated 2027-0
+ 1-01 00:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecas
  t.app/#spot=winterberg
 URL:https://data.fishforecast.app/#spot=winterberg
 LOCATION:Winterberg
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Winterberg 5.8/10 · 21 cm new snow · snowing · -2°C
+DESCRIPTION:🤏 Winterberg 5.8/10 · 23 cm new snow · snowing · -2°C
 TRIGGER;VALUE=DATE-TIME:20270102T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e97da2a3b9fa114d@surf-windows
+DTSTAMP:20270101T000000Z
+DTSTART:20270106T080000Z
+DTEND:20270106T110000Z
+SUMMARY:🤏 Winterberg 5/10 · 11 cm new snow · cloudy · 2°C
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nWed 09:00       5     11 cm   
+ cloudy           2°C   10 km/h (g45)\nWed 10:00       5     11 cm   cloud
+ y           3°C   12 km/h (g45)\nWed 11:00       5     11 cm   cloudy    
+        3°C   13 km/h (g46)\n\nWeather at 780 m. Snow depth and new snow a
+ re the weather model's numbers\, not the resort's own snow report.\nNotes:
+  Closest real ski area to the Netherlands. Low: snow cannons do the work.\
+ nGenerated 2027-01-01 00:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ /data.fishforecast.app/#spot=winterberg
+URL:https://data.fishforecast.app/#spot=winterberg
+LOCATION:Winterberg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Winterberg 5/10 · 11 cm new snow · cloudy · 2°C
+TRIGGER;VALUE=DATE-TIME:20270106T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

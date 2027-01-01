@@ -9,28 +9,53 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-3111d18ac67ce8ef@surf-windows
-DTSTAMP:20261231T210000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270101T080000Z
-DTEND:20270101T120000Z
-SUMMARY:🔥 Oberstdorf Fellhorn 8/10 · 17 cm new snow · sunny · -5°C
+DTEND:20270101T110000Z
+SUMMARY:🔥 Oberstdorf Fellhorn 8/10 · 18 cm new snow · sunny · -5°C
 DESCRIPTION:Best 8/10 at 10:00. Forecast confidence: high.\n\nHour (local) 
-  score  new snow  sky           temp   wind\nFri 09:00     7.2     18 cm  
-  sunny           -5°C   17 km/h (g50)\nFri 10:00       8     17 cm   sunn
- y           -5°C   14 km/h (g41)\nFri 11:00       8     15 cm   sunny    
-        -4°C   12 km/h (g34)\nFri 12:00       7     13 cm   partly sunny  
-   -3°C   14 km/h (g44)\n\nWeather at 1660 m. Snow depth and new snow are 
- the weather model's numbers\, not the resort's own snow report.\nNotes: Fe
- llhorn and Kanzelwalz\, the Allgäu's biggest.\nGenerated 2026-12-31 21:00
-  UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spo
- t=oberstdorf
+  score  new snow  sky           temp   wind\nFri 09:00     7.2     19 cm  
+  sunny           -6°C   17 km/h (g49)\nFri 10:00       8     18 cm   sunn
+ y           -5°C   12 km/h (g41)\nFri 11:00       7     16 cm   partly su
+ nny    -4°C   12 km/h (g37)\n\nWeather at 1660 m. Snow depth and new snow
+  are the weather model's numbers\, not the resort's own snow report.\nNote
+ s: Fellhorn and Kanzelwalz\, the Allgäu's biggest.\nGenerated 2027-01-01 
+ 00:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app
+ /#spot=oberstdorf
 URL:https://data.fishforecast.app/#spot=oberstdorf
 LOCATION:Oberstdorf Fellhorn
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Oberstdorf Fellhorn 8/10 · 17 cm new snow · sunny · -5
+DESCRIPTION:🔥 Oberstdorf Fellhorn 8/10 · 18 cm new snow · sunny · -5
  °C
 TRIGGER;VALUE=DATE-TIME:20270101T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-fe8de5cab11c84c4@surf-windows
+DTSTAMP:20270101T000000Z
+DTSTART:20270104T080000Z
+DTEND:20270104T110000Z
+SUMMARY:👍 Oberstdorf Fellhorn 7.5/10 · 22 cm new snow · snowing · -10
+ °C
+DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nMon 09:00     7.5     22 cm 
+   snowing        -10°C    4 km/h (g10)\nMon 10:00     7.5     22 cm   sno
+ wing        -10°C    4 km/h (g10)\nMon 11:00     7.5     21 cm   snowing 
+         -9°C    5 km/h (g16)\n\nWeather at 1660 m. Snow depth and new sno
+ w are the weather model's numbers\, not the resort's own snow report.\nNot
+ es: Fellhorn and Kanzelwalz\, the Allgäu's biggest.\nGenerated 2027-01-01
+  00:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.ap
+ p/#spot=oberstdorf
+URL:https://data.fishforecast.app/#spot=oberstdorf
+LOCATION:Oberstdorf Fellhorn
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Oberstdorf Fellhorn 7.5/10 · 22 cm new snow · snowing ·
+  -10°C
+TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

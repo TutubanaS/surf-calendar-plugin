@@ -8,26 +8,24 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-f973e6351e233ac9@surf-windows
-DTSTAMP:20261231T210000Z
-DTSTART:20270105T090000Z
-DTEND:20270105T130000Z
-SUMMARY:🤏 Livigno 6/10 · 97 cm of snow · sunny · -12°C
-DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 10:00       6      0 cm   
- sunny          -12°C   10 km/h (g29)\nTue 11:00       6      0 cm   sunny
-           -12°C    9 km/h (g32)\nTue 12:00       6      0 cm   sunny     
-      -12°C    8 km/h (g33)\nTue 13:00       6      0 cm   sunny          
- -12°C    7 km/h (g34)\n\nWeather at 2470 m. Snow depth and new snow are t
- he weather model's numbers\, not the resort's own snow report.\nNotes: Hig
- h and cold\, good parks.\nGenerated 2026-12-31 21:00 UTC from Open-Meteo.\
- n\nFull forecast: https://data.fishforecast.app/#spot=livigno
+UID:from6-395e614b949f1e33@surf-windows
+DTSTAMP:20270101T000000Z
+DTSTART:20270105T130000Z
+DTEND:20270105T150000Z
+SUMMARY:🤏 Livigno 6/10 · 97 cm of snow · sunny · -9°C
+DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nTue 14:00       6      0 cm   
+ sunny           -9°C   10 km/h (g33)\nTue 15:00       6      0 cm   sunny
+            -8°C   10 km/h (g33)\n\nWeather at 2470 m. Snow depth and new 
+ snow are the weather model's numbers\, not the resort's own snow report.\n
+ Notes: High and cold\, good parks.\nGenerated 2027-01-01 00:00 UTC from Op
+ en-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=livigno
 URL:https://data.fishforecast.app/#spot=livigno
 LOCATION:Livigno
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Livigno 6/10 · 97 cm of snow · sunny · -12°C
+DESCRIPTION:🤏 Livigno 6/10 · 97 cm of snow · sunny · -9°C
 TRIGGER;VALUE=DATE-TIME:20270105T050000Z
 END:VALARM
 END:VEVENT
