@@ -9,17 +9,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:e4a8252972e2ea74@surf-windows
-DTSTAMP:20270102T000000Z
+DTSTAMP:20270102T030000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T110000Z
 SUMMARY:👍 Coxos 6.5/10 · 2.6m 11s NW · 8kn WNW
 DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: high. 5 wave models 
  say 2.5 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSun 08:00     6.5   2.6m 11.4s  NW   2.2m           8kn (g13) WNW ons
- hore\nSun 09:00     6.5   2.5m 11.2s  NW   2.2m           9kn (g12)   W on
- shore\nSun 10:00     5.1   2.5m 11.2s  NW   2.1m           9kn (g10)   W o
+ ind\nSun 08:00     6.5   2.6m 11.4s  NW   2.2m           8kn (g12) WNW ons
+ hore\nSun 09:00     6.5   2.5m 11.2s  NW   2.2m           7kn (g11) WNW on
+ shore\nSun 10:00     5.1   2.5m 11.2s  NW   2.1m           9kn (g13)   W o
  nshore\n\nNotes: Powerful right point for experienced surfers.\nGenerated 
- 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishf
+ 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishf
  orecast.app/#spot=coxos
 URL:https://data.fishforecast.app/#spot=coxos
 LOCATION:Coxos
@@ -31,45 +31,67 @@ TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:acaa548a5af15d09@surf-windows
-DTSTAMP:20270102T000000Z
-DTSTART:20270105T080000Z
-DTEND:20270105T120000Z
-SUMMARY:🤏 Coxos 6/10 · 1.8m 10s NW · 10kn NNE
-DESCRIPTION:Best 6/10 at 08:00. Forecast confidence: low. 4 wave models say
-  1.7 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 08:00       6   1.8m 10.1s  NW   1.4m          10kn (g14) NNE cross\
- nTue 09:00       6   1.8m 10.1s  NW   1.3m           9kn (g13) NNE cross\n
- Tue 10:00       6   1.7m 10.1s  NW   1.3m           9kn (g13) NNE cross\nT
- ue 11:00     5.2   1.7m 10.1s  NW   1.3m           8kn (g14) NNE cross\n\n
- Notes: Powerful right point for experienced surfers.\nGenerated 2027-01-02
-  00:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.ap
- p/#spot=coxos
+UID:827b6643d845800c@surf-windows
+DTSTAMP:20270102T030000Z
+DTSTART:20270104T160000Z
+DTEND:20270104T172800Z
+SUMMARY:🤏 Coxos 5/10 · 2.3m 10s NW · 12kn N
+DESCRIPTION:Best 5/10 at 16:00. Forecast confidence: medium. 5 wave models 
+ say 2.2 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 16:00       5   2.3m 10.2s  NW   1.8m          12kn (g18)   N ons
+ hore\nMon 17:00       5   2.3m 10.2s  NW   1.8m          12kn (g18)   N on
+ shore\n\nNotes: Powerful right point for experienced surfers.\nGenerated 2
+ 027-01-02 03:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishfo
+ recast.app/#spot=coxos
 URL:https://data.fishforecast.app/#spot=coxos
 LOCATION:Coxos
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Coxos 6/10 · 1.8m 10s NW · 10kn NNE
+DESCRIPTION:🤏 Coxos 5/10 · 2.3m 10s NW · 12kn N
+TRIGGER;VALUE=DATE-TIME:20270104T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:acaa548a5af15d09@surf-windows
+DTSTAMP:20270102T030000Z
+DTSTART:20270105T080000Z
+DTEND:20270105T120000Z
+SUMMARY:👍 Coxos 7.5/10 · 1.7m 10s NW · 8kn NNE
+DESCRIPTION:Best 7.5/10 at 10:00. Forecast confidence: low. 4 wave models s
+ ay 1.6 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 08:00       6   1.8m 10.1s  NW   1.4m           8kn (g13)  NE cros
+ s\nTue 09:00       6   1.8m 10.1s  NW   1.3m           8kn (g12)  NE cross
+ \nTue 10:00     7.5   1.7m 10.1s  NW   1.3m           8kn (g14) NNE cross\
+ nTue 11:00     5.2   1.7m 10.1s  NW   1.3m           8kn (g14) NNE cross\n
+ \nNotes: Powerful right point for experienced surfers.\nGenerated 2027-01-
+ 02 03:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.
+ app/#spot=coxos
+URL:https://data.fishforecast.app/#spot=coxos
+LOCATION:Coxos
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Coxos 7.5/10 · 1.7m 10s NW · 8kn NNE
 TRIGGER;VALUE=DATE-TIME:20270105T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:a050ea7b030ed952@surf-windows
-DTSTAMP:20270102T000000Z
+DTSTAMP:20270102T030000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T140000Z
 SUMMARY:🔥 Coxos 9.5/10 · 1.8m 13s NW · 6kn ENE
 DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: low. 4 wave models s
  ay 1.8 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 08:00     9.5   1.8m 13.1s  NW   1.7m           6kn (g11) ENE cros
- s\nWed 09:00     9.5   1.8m 13.1s  NW   1.7m           5kn (g13) ENE cross
- \nWed 10:00     9.5   1.8m 13.0s  NW   1.6m           4kn (g13)  NE glassy
- \nWed 11:00       9   1.8m 12.8s  NW   1.6m           5kn (g8)  NE glassy\
- nWed 12:00     7.9   1.7m 12.7s  NW   1.6m           5kn (g8)  NE cross\nW
- ed 13:00     6.6   1.7m 12.6s  NW   1.6m           6kn (g11) NNE cross\n\n
+ nd\nWed 08:00     9.5   1.8m 13.1s  NW   1.7m           6kn (g10) ENE cros
+ s\nWed 09:00     9.5   1.8m 13.1s  NW   1.7m           6kn (g10) ENE cross
+ \nWed 10:00     9.5   1.8m 13.0s  NW   1.6m           6kn (g15)  NE cross\
+ nWed 11:00       9   1.8m 12.8s  NW   1.6m           8kn (g15)  NE cross\n
+ Wed 12:00     6.4   1.7m 12.7s  NW   1.6m           9kn (g15) NNE cross\nW
+ ed 13:00     5.1   1.7m 12.6s  NW   1.6m           9kn (g16)   N cross\n\n
  Notes: Powerful right point for experienced surfers.\nGenerated 2027-01-02
-  00:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.ap
+  03:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.ap
  p/#spot=coxos
 URL:https://data.fishforecast.app/#spot=coxos
 LOCATION:Coxos
@@ -82,33 +104,33 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:becf12ad8d461a0c@surf-windows
-DTSTAMP:20270102T000000Z
+DTSTAMP:20270102T030000Z
 DTSTART:20270107T080000Z
 DTEND:20270107T140000Z
-SUMMARY:👍 Coxos 7/10 · 1.9m 12s NW · 9kn NE
-DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: low. 4 wave models say
-  1.5 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 08:00       7   1.9m 11.8s  NW   1.5m           9kn (g13)  NE cross\
- nThu 09:00       7   1.9m 11.8s  NW   1.5m          10kn (g13)  NE cross\n
- Thu 10:00       7   1.9m 11.8s  NW   1.6m          10kn (g13)  NE cross\nT
- hu 11:00       7   1.9m 11.9s  NW   1.6m          10kn (g13)  NE cross\nTh
- u 12:00     6.4   1.9m 12.1s  NW   1.6m          10kn (g13)  NE cross\nThu
-  13:00     5.9   1.9m 12.1s  NW   1.6m          11kn (g17) NNE cross\n\nNo
- tes: Powerful right point for experienced surfers.\nGenerated 2027-01-02 0
- 0:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/
- #spot=coxos
+SUMMARY:🔥 Coxos 8.5/10 · 1.9m 12s NW · 8kn NE
+DESCRIPTION:Best 8.5/10 at 11:00. Forecast confidence: low. 4 wave models s
+ ay 1.5 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 08:00       7   1.9m 11.8s  NW   1.5m           8kn (g13)  NE cros
+ s\nThu 09:00       7   1.9m 11.8s  NW   1.5m           8kn (g12)  NE cross
+ \nThu 10:00       7   1.9m 11.8s  NW   1.6m           8kn (g13)  NE cross\
+ nThu 11:00     8.5   1.9m 11.9s  NW   1.6m           8kn (g13)  NE cross\n
+ Thu 12:00     7.9   1.9m 12.1s  NW   1.6m           8kn (g13)  NE cross\nT
+ hu 13:00     5.9   1.9m 12.1s  NW   1.6m           9kn (g17)   N cross\n\n
+ Notes: Powerful right point for experienced surfers.\nGenerated 2027-01-02
+  03:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.ap
+ p/#spot=coxos
 URL:https://data.fishforecast.app/#spot=coxos
 LOCATION:Coxos
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Coxos 7/10 · 1.9m 12s NW · 9kn NE
+DESCRIPTION:🔥 Coxos 8.5/10 · 1.9m 12s NW · 8kn NE
 TRIGGER;VALUE=DATE-TIME:20270107T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:51f691722d7643c6@surf-windows
-DTSTAMP:20270102T000000Z
+DTSTAMP:20270102T030000Z
 DTSTART:20270108T090000Z
 DTEND:20270108T150000Z
 SUMMARY:🤏 Coxos 5.9/10 · 1.6m 12s NW · 12kn NNE
@@ -118,10 +140,10 @@ DESCRIPTION:Best 5.9/10 at 13:00. Forecast confidence: low. 4 wave models s
  s\nFri 10:00       5   1.7m 12.0s  NW   1.4m          16kn (g22) NNE cross
  \nFri 11:00       5   1.7m 11.9s  NW   1.4m          16kn (g22) NNE cross\
  nFri 12:00       5   1.6m 11.8s  NW   1.4m          16kn (g22) NNE cross\n
- Fri 13:00     5.9   1.6m 11.6s  NW   1.3m          12kn (g14) NNE cross\nF
- ri 14:00     5.1   1.6m 11.3s  NW   1.3m          13kn (g13)   N cross\n\n
+ Fri 13:00     5.9   1.6m 11.6s  NW   1.3m          12kn (g18) NNE cross\nF
+ ri 14:00     5.1   1.6m 11.3s  NW   1.3m          13kn (g18)   N cross\n\n
  Notes: Powerful right point for experienced surfers.\nGenerated 2027-01-02
-  00:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.ap
+  03:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.ap
  p/#spot=coxos
 URL:https://data.fishforecast.app/#spot=coxos
 LOCATION:Coxos

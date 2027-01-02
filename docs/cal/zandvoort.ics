@@ -9,25 +9,48 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:5363b5f79291a849@surf-windows
-DTSTAMP:20270102T000000Z
+DTSTAMP:20270102T030000Z
 DTSTART:20270103T080000Z
-DTEND:20270103T110000Z
-SUMMARY:🤏 Zandvoort 5/10 · 1.8m 8s NW · 15kn W
+DTEND:20270103T120000Z
+SUMMARY:🤏 Zandvoort 5/10 · 1.8m 8s NW · 14kn W
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium. 4 wave models 
  say 1.7 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSun 09:00       5   1.8m  8.2s  NW   1.8m          15kn (g22)   W ons
- hore\nSun 10:00       5   1.7m  8.1s  NW   1.8m          16kn (g21)   W on
- shore\nSun 11:00       5   1.7m  7.8s  NW   1.7m          16kn (g22) WSW o
- nshore\n\nCheck the webcam before you go: https://www.strandweer.nu/livest
- reams/zandvoort/\nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull 
- forecast: https://data.fishforecast.app/#spot=zandvoort
+ ind\nSun 09:00       5   1.8m  8.2s  NW   1.8m          14kn (g21)   W ons
+ hore\nSun 10:00       5   1.7m  8.1s  NW   1.8m          15kn (g21)   W on
+ shore\nSun 11:00       5   1.7m  7.8s  NW   1.7m          16kn (g21) WSW o
+ nshore\nSun 12:00       5   1.7m  7.0s NNW   1.6m          17kn (g23) WSW 
+ onshore\n\nCheck the webcam before you go: https://www.strandweer.nu/lives
+ treams/zandvoort/\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull
+  forecast: https://data.fishforecast.app/#spot=zandvoort
 URL:https://data.fishforecast.app/#spot=zandvoort
 LOCATION:Zandvoort
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Zandvoort 5/10 · 1.8m 8s NW · 15kn W
+DESCRIPTION:🤏 Zandvoort 5/10 · 1.8m 8s NW · 14kn W
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:90766fb5109a2a85@surf-windows
+DTSTAMP:20270102T030000Z
+DTSTART:20270104T100000Z
+DTEND:20270104T120000Z
+SUMMARY:🤏 Zandvoort 5/10 · 0.9m 6s W · 8kn ENE
+DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: low. 4 wave models say
+  0.6 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 11:00       5   0.9m  6.2s   W   0.6m           8kn (g12) ENE offsho
+ re\nMon 12:00       5   0.8m  6.2s   W   0.6m           8kn (g12)  NE cros
+ s\n\nCheck the webcam before you go: https://www.strandweer.nu/livestreams
+ /zandvoort/\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull forec
+ ast: https://data.fishforecast.app/#spot=zandvoort
+URL:https://data.fishforecast.app/#spot=zandvoort
+LOCATION:Zandvoort
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Zandvoort 5/10 · 0.9m 6s W · 8kn ENE
+TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

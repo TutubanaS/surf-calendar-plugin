@@ -8,25 +8,48 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:32679fcc6a4d6e49@surf-windows
-DTSTAMP:20270102T000000Z
-DTSTART:20270103T080000Z
-DTEND:20270103T110000Z
-SUMMARY:🤏 Katwijk aan Zee 5.5/10 · 1.7m 8s NW · 16kn W
-DESCRIPTION:Best 5.5/10 at 10:00. Forecast confidence: medium. 4 wave model
- s say 1.4 to 1.9 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nSun 09:00       5   1.8m  8.3s  NW   1.9m          15kn (g22)   W o
- nshore\nSun 10:00     5.5   1.7m  8.2s  NW   1.7m          16kn (g21)   W 
- onshore\nSun 11:00       5   1.6m  7.5s NNW   1.6m          17kn (g22) WSW
-  onshore\n\nCheck the webcam before you go: https://www.strandweer.nu/live
- streams/katwijk/\nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull 
- forecast: https://data.fishforecast.app/#spot=katwijk
+UID:a7383f982d9bc1f2@surf-windows
+DTSTAMP:20270102T030000Z
+DTSTART:20270102T090000Z
+DTEND:20270102T110000Z
+SUMMARY:🤏 Katwijk aan Zee 5/10 · 1.4m 6s WNW · 11kn NW
+DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: high. 4 wave models sa
+ y 1.2 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nSat 10:00       5   1.4m  6.0s WNW   1.2m          11kn (g20)  NW onsho
+ re\nSat 11:00       5   1.3m  6.0s WNW   1.2m          10kn (g19) WNW onsh
+ ore\n\nCheck the webcam before you go: https://www.strandweer.nu/livestrea
+ ms/katwijk/\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull forec
+ ast: https://data.fishforecast.app/#spot=katwijk
 URL:https://data.fishforecast.app/#spot=katwijk
 LOCATION:Katwijk aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Katwijk aan Zee 5.5/10 · 1.7m 8s NW · 16kn W
+DESCRIPTION:🤏 Katwijk aan Zee 5/10 · 1.4m 6s WNW · 11kn NW
+TRIGGER;VALUE=DATE-TIME:20270102T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:32679fcc6a4d6e49@surf-windows
+DTSTAMP:20270102T030000Z
+DTSTART:20270103T080000Z
+DTEND:20270103T120000Z
+SUMMARY:🤏 Katwijk aan Zee 5.5/10 · 1.7m 8s NW · 15kn W
+DESCRIPTION:Best 5.5/10 at 10:00. Forecast confidence: medium. 4 wave model
+ s say 1.4 to 1.9 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nSun 09:00       5   1.8m  8.3s  NW   1.9m          14kn (g21)   W o
+ nshore\nSun 10:00     5.5   1.7m  8.2s  NW   1.7m          15kn (g19)   W 
+ onshore\nSun 11:00       5   1.6m  7.5s NNW   1.6m          15kn (g20) WSW
+  onshore\nSun 12:00       5   1.6m  7.0s NNW   1.6m          17kn (g22) WS
+ W onshore\n\nCheck the webcam before you go: https://www.strandweer.nu/liv
+ estreams/katwijk/\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull
+  forecast: https://data.fishforecast.app/#spot=katwijk
+URL:https://data.fishforecast.app/#spot=katwijk
+LOCATION:Katwijk aan Zee
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Katwijk aan Zee 5.5/10 · 1.7m 8s NW · 15kn W
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT

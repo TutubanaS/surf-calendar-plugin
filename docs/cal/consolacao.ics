@@ -9,57 +9,75 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:19e4c96923e841a6@surf-windows
-DTSTAMP:20270102T000000Z
+DTSTAMP:20270102T030000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T100000Z
-SUMMARY:🤏 Consolação 5/10 · 2.6m 11s NW · 6kn W
+SUMMARY:🤏 Consolação 5/10 · 2.6m 11s NW · 7kn W
 DESCRIPTION:Best 5/10 at 08:00. Forecast confidence: high. 5 wave models sa
  y 2.5 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nSun 08:00       5   2.6m 11.2s  NW   2.0m           6kn (g10)   W onsho
- re\nSun 09:00       5   2.5m 11.2s  NW   1.9m           7kn (g10)   W onsh
+ d\nSun 08:00       5   2.6m 11.2s  NW   2.0m           7kn (g10)   W onsho
+ re\nSun 09:00       5   2.5m 11.2s  NW   1.9m           7kn (g11)   W onsh
  ore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/pr
- aia-da-consolacao/\nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFul
+ aia-da-consolacao/\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFul
  l forecast: https://data.fishforecast.app/#spot=consolacao
 URL:https://data.fishforecast.app/#spot=consolacao
 LOCATION:Consolação
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Consolação 5/10 · 2.6m 11s NW · 6kn W
+DESCRIPTION:🤏 Consolação 5/10 · 2.6m 11s NW · 7kn W
 TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:58c73b3c8e3a6a32@surf-windows
-DTSTAMP:20270102T000000Z
-DTSTART:20270106T080000Z
-DTEND:20270106T160000Z
-SUMMARY:🔥 Consolação 8/10 · 1.9m 13s NW · 6kn ENE
-DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 4 wave models say
-  1.9 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 08:00       8   1.9m 13.0s  NW   1.6m           6kn (g13) ENE cross\
- nWed 09:00     7.5   1.9m 12.9s  NW   1.6m           5kn (g12) ENE glassy\
- nWed 10:00     7.5   1.8m 12.8s  NW   1.6m           4kn (g10)  NE glassy\
- nWed 11:00       7   1.8m 12.7s  NW   1.6m           5kn (g8)  NE glassy\n
- Wed 12:00     6.4   1.8m 12.5s  NW   1.5m           5kn (g8)  NE cross\nWe
- d 13:00     5.6   1.8m 12.3s  NW   1.5m           5kn (g11) NNE cross\nWed
-  14:00     5.5   1.7m 12.2s  NW   1.5m           6kn (g11) NNE cross\nWed 
- 15:00     5.5   1.7m 12.2s  NW   1.4m           7kn (g11) NNE cross\n\nChe
- ck the webcam before you go: https://beachcam.meo.pt/livecams/praia-da-con
- solacao/\nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull forecast
- : https://data.fishforecast.app/#spot=consolacao
+UID:359b8bb9d8e9f05a@surf-windows
+DTSTAMP:20270102T030000Z
+DTSTART:20270105T090000Z
+DTEND:20270105T110000Z
+SUMMARY:🤏 Consolação 5/10 · 1.7m 10s NW · 8kn NE
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 4 wave models say
+  1.7 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 09:00       5   1.7m 10.0s  NW   1.1m           8kn (g11)  NE cross\
+ nTue 10:00       5   1.7m 10.0s  NW   1.1m           8kn (g12)  NE cross\n
+ \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-d
+ a-consolacao/\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull for
+ ecast: https://data.fishforecast.app/#spot=consolacao
 URL:https://data.fishforecast.app/#spot=consolacao
 LOCATION:Consolação
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Consolação 8/10 · 1.9m 13s NW · 6kn ENE
+DESCRIPTION:🤏 Consolação 5/10 · 1.7m 10s NW · 8kn NE
+TRIGGER;VALUE=DATE-TIME:20270105T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:58c73b3c8e3a6a32@surf-windows
+DTSTAMP:20270102T030000Z
+DTSTART:20270106T080000Z
+DTEND:20270106T120000Z
+SUMMARY:🔥 Consolação 8/10 · 1.9m 13s NW · 8kn NE
+DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 4 wave models say
+  1.9 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 08:00       8   1.9m 13.0s  NW   1.6m           8kn (g12)  NE cross\
+ nWed 09:00       6   1.9m 12.9s  NW   1.6m           8kn (g12)  NE cross\n
+ Wed 10:00       6   1.8m 12.8s  NW   1.6m           9kn (g15)  NE cross\nW
+ ed 11:00     5.5   1.8m 12.7s  NW   1.6m          10kn (g15)  NE cross\n\n
+ Check the webcam before you go: https://beachcam.meo.pt/livecams/praia-da-
+ consolacao/\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull forec
+ ast: https://data.fishforecast.app/#spot=consolacao
+URL:https://data.fishforecast.app/#spot=consolacao
+LOCATION:Consolação
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Consolação 8/10 · 1.9m 13s NW · 8kn NE
 TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:06b3fd4dfa0cea36@surf-windows
-DTSTAMP:20270102T000000Z
+DTSTAMP:20270102T030000Z
 DTSTART:20270107T080000Z
 DTEND:20270107T130000Z
 SUMMARY:🤏 Consolação 6/10 · 1.9m 12s NW · 8kn NE
@@ -67,11 +85,11 @@ DESCRIPTION:Best 6/10 at 08:00. Forecast confidence: low. 4 wave models say
   1.6 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
  \nThu 08:00       6   1.9m 11.8s  NW   1.4m           8kn (g13)  NE cross\
  nThu 09:00     5.5   1.9m 11.8s  NW   1.4m           8kn (g13)  NE cross\n
- Thu 10:00     5.5   1.9m 11.8s  NW   1.5m           9kn (g14) NNE cross\nT
+ Thu 10:00     5.5   1.9m 11.8s  NW   1.5m           9kn (g14)  NE cross\nT
  hu 11:00     5.5   1.9m 11.8s  NW   1.5m           9kn (g14) NNE cross\nTh
  u 12:00     5.5   1.9m 11.9s  NW   1.5m           9kn (g14) NNE cross\n\nC
  heck the webcam before you go: https://beachcam.meo.pt/livecams/praia-da-c
- onsolacao/\nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull foreca
+ onsolacao/\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull foreca
  st: https://data.fishforecast.app/#spot=consolacao
 URL:https://data.fishforecast.app/#spot=consolacao
 LOCATION:Consolação

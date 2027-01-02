@@ -9,18 +9,18 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:aadec3e3ea28d059@surf-windows
-DTSTAMP:20270102T000000Z
+DTSTAMP:20270102T030000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T110000Z
 SUMMARY:👍 Reef (Ericeira) 6.5/10 · 2.6m 11s NW · 8kn WNW
 DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: high. 5 wave models 
  say 2.5 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSun 08:00     6.5   2.6m 11.4s  NW   2.3m           8kn (g13) WNW ons
- hore\nSun 09:00     6.5   2.5m 11.2s  NW   2.2m           9kn (g12)   W on
- shore\nSun 10:00     5.1   2.5m 11.2s  NW   2.2m           9kn (g10)   W o
+ ind\nSun 08:00     6.5   2.6m 11.4s  NW   2.3m           8kn (g12) WNW ons
+ hore\nSun 09:00     6.5   2.5m 11.2s  NW   2.2m           7kn (g11) WNW on
+ shore\nSun 10:00     5.1   2.5m 11.2s  NW   2.2m           9kn (g13)   W o
  nshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams
  /ericeira/\nNotes: Short\, hollow right over rock\, off Praia da Empa. Exp
- erienced surfers.\nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull
+ erienced surfers.\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull
   forecast: https://data.fishforecast.app/#spot=ericeira-reef
 URL:https://data.fishforecast.app/#spot=ericeira-reef
 LOCATION:Reef (Ericeira)
@@ -32,118 +32,141 @@ TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:8aa3f355253fbbf1@surf-windows
-DTSTAMP:20270102T000000Z
-DTSTART:20270105T080000Z
-DTEND:20270105T120000Z
-SUMMARY:🤏 Reef (Ericeira) 6/10 · 1.8m 10s NW · 10kn NNE
-DESCRIPTION:Best 6/10 at 08:00. Forecast confidence: low. 4 wave models say
-  1.7 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 08:00       6   1.8m 10.1s  NW   1.4m          10kn (g14) NNE cross\
- nTue 09:00       6   1.8m 10.1s  NW   1.4m           9kn (g13) NNE cross\n
- Tue 10:00       6   1.7m 10.1s  NW   1.4m           9kn (g13) NNE cross\nT
- ue 11:00     5.2   1.7m 10.1s  NW   1.4m           8kn (g14) NNE cross\n\n
- Check the webcam before you go: https://beachcam.meo.pt/livecams/ericeira/
- \nNotes: Short\, hollow right over rock\, off Praia da Empa. Experienced s
- urfers.\nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull forecast:
-  https://data.fishforecast.app/#spot=ericeira-reef
+UID:1512896cec376391@surf-windows
+DTSTAMP:20270102T030000Z
+DTSTART:20270104T160000Z
+DTEND:20270104T172800Z
+SUMMARY:🤏 Reef (Ericeira) 5/10 · 2.3m 10s NW · 12kn N
+DESCRIPTION:Best 5/10 at 16:00. Forecast confidence: medium. 5 wave models 
+ say 2.2 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nMon 16:00       5   2.3m 10.2s  NW   1.9m          12kn (g18)   N ons
+ hore\nMon 17:00       5   2.3m 10.2s  NW   1.9m          12kn (g18)   N on
+ shore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/
+ ericeira/\nNotes: Short\, hollow right over rock\, off Praia da Empa. Expe
+ rienced surfers.\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull 
+ forecast: https://data.fishforecast.app/#spot=ericeira-reef
 URL:https://data.fishforecast.app/#spot=ericeira-reef
 LOCATION:Reef (Ericeira)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Reef (Ericeira) 6/10 · 1.8m 10s NW · 10kn NNE
+DESCRIPTION:🤏 Reef (Ericeira) 5/10 · 2.3m 10s NW · 12kn N
+TRIGGER;VALUE=DATE-TIME:20270104T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:8aa3f355253fbbf1@surf-windows
+DTSTAMP:20270102T030000Z
+DTSTART:20270105T080000Z
+DTEND:20270105T120000Z
+SUMMARY:👍 Reef (Ericeira) 7.5/10 · 1.7m 10s NW · 8kn NNE
+DESCRIPTION:Best 7.5/10 at 10:00. Forecast confidence: low. 4 wave models s
+ ay 1.6 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 08:00       6   1.8m 10.1s  NW   1.4m           8kn (g13)  NE cros
+ s\nTue 09:00       6   1.8m 10.1s  NW   1.4m           8kn (g12)  NE cross
+ \nTue 10:00     7.5   1.7m 10.1s  NW   1.4m           8kn (g14) NNE cross\
+ nTue 11:00     5.2   1.7m 10.1s  NW   1.4m           8kn (g14) NNE cross\n
+ \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/ericeir
+ a/\nNotes: Short\, hollow right over rock\, off Praia da Empa. Experienced
+  surfers.\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull forecas
+ t: https://data.fishforecast.app/#spot=ericeira-reef
+URL:https://data.fishforecast.app/#spot=ericeira-reef
+LOCATION:Reef (Ericeira)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Reef (Ericeira) 7.5/10 · 1.7m 10s NW · 8kn NNE
 TRIGGER;VALUE=DATE-TIME:20270105T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:705975ae8957d0fd@surf-windows
-DTSTAMP:20270102T000000Z
+DTSTAMP:20270102T030000Z
 DTSTART:20270105T160000Z
 DTEND:20270105T172900Z
-SUMMARY:🤏 Reef (Ericeira) 5.5/10 · 1.7m 10s NW · 12kn N
+SUMMARY:🤏 Reef (Ericeira) 5.5/10 · 1.7m 10s NW · 11kn N
 DESCRIPTION:Best 5.5/10 at 16:00. Forecast confidence: low. 4 wave models s
  ay 1.5 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 16:00     5.5   1.7m 10.1s  NW   1.3m          12kn (g15)   N cros
- s\nTue 17:00     5.5   1.6m 10.1s  NW   1.4m          11kn (g15)   N cross
+ nd\nTue 16:00     5.5   1.7m 10.1s  NW   1.3m          11kn (g15)   N cros
+ s\nTue 17:00     5.5   1.6m 10.1s  NW   1.4m          11kn (g16)   N cross
  \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/erice
  ira/\nNotes: Short\, hollow right over rock\, off Praia da Empa. Experienc
- ed surfers.\nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull forec
+ ed surfers.\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull forec
  ast: https://data.fishforecast.app/#spot=ericeira-reef
 URL:https://data.fishforecast.app/#spot=ericeira-reef
 LOCATION:Reef (Ericeira)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Reef (Ericeira) 5.5/10 · 1.7m 10s NW · 12kn N
+DESCRIPTION:🤏 Reef (Ericeira) 5.5/10 · 1.7m 10s NW · 11kn N
 TRIGGER;VALUE=DATE-TIME:20270105T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:09750b022d39dba7@surf-windows
-DTSTAMP:20270102T000000Z
+DTSTAMP:20270102T030000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T173000Z
-SUMMARY:🔥 Reef (Ericeira) 10/10 · 1.8m 13s NW · 5kn ENE
+SUMMARY:🔥 Reef (Ericeira) 10/10 · 1.8m 13s NW · 6kn ENE
 DESCRIPTION:Best 10/10 at 09:00. Forecast confidence: low. 4 wave models sa
  y 1.8 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nWed 08:00     9.5   1.9m 13.1s  NW   1.7m           6kn (g11) ENE cross
- \nWed 09:00      10   1.8m 13.1s  NW   1.7m           5kn (g13) ENE offsho
- re\nWed 10:00     9.5   1.8m 13.0s  NW   1.7m           4kn (g13)  NE glas
- sy\nWed 11:00       9   1.8m 12.8s  NW   1.7m           5kn (g8)  NE glass
- y\nWed 12:00     7.9   1.7m 12.7s  NW   1.6m           6kn (g8) NNE cross\
- nWed 13:00     7.1   1.7m 12.6s  NW   1.6m           7kn (g12)   N cross\n
- Wed 14:00     6.5   1.7m 12.4s  NW   1.6m           8kn (g12)   N cross\nW
- ed 15:00     5.1   1.7m 12.3s  NW   1.6m           9kn (g12)   N cross\nWe
- d 16:00     5.9   1.7m 12.2s  NW   1.5m           9kn (g13)   N cross\nWed
-  17:00     6.5   1.7m 12.2s  NW   1.5m          10kn (g13)   N cross\n\nCh
+ d\nWed 08:00     9.5   1.9m 13.1s  NW   1.7m           6kn (g10) ENE cross
+ \nWed 09:00      10   1.8m 13.1s  NW   1.7m           6kn (g10) ENE offsho
+ re\nWed 10:00     9.5   1.8m 13.0s  NW   1.7m           6kn (g15)  NE cros
+ s\nWed 11:00       9   1.8m 12.8s  NW   1.7m           8kn (g15)  NE cross
+ \nWed 12:00     6.4   1.7m 12.7s  NW   1.6m           9kn (g15) NNE cross\
+ nWed 13:00     5.6   1.7m 12.6s  NW   1.6m           9kn (g16)   N cross\n
+ Wed 14:00       5   1.7m 12.4s  NW   1.6m          10kn (g16)   N cross\nW
+ ed 15:00     5.1   1.7m 12.3s  NW   1.6m          10kn (g16)   N cross\nWe
+ d 16:00     5.9   1.7m 12.2s  NW   1.5m          11kn (g18)   N cross\nWed
+  17:00     6.5   1.7m 12.2s  NW   1.5m          12kn (g18)   N cross\n\nCh
  eck the webcam before you go: https://beachcam.meo.pt/livecams/ericeira/\n
  Notes: Short\, hollow right over rock\, off Praia da Empa. Experienced sur
- fers.\nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull forecast: h
+ fers.\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull forecast: h
  ttps://data.fishforecast.app/#spot=ericeira-reef
 URL:https://data.fishforecast.app/#spot=ericeira-reef
 LOCATION:Reef (Ericeira)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Reef (Ericeira) 10/10 · 1.8m 13s NW · 5kn ENE
+DESCRIPTION:🔥 Reef (Ericeira) 10/10 · 1.8m 13s NW · 6kn ENE
 TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ec67ad93c6e9cbac@surf-windows
-DTSTAMP:20270102T000000Z
+DTSTAMP:20270102T030000Z
 DTSTART:20270107T080000Z
 DTEND:20270107T173100Z
-SUMMARY:👍 Reef (Ericeira) 7.5/10 · 1.9m 12s NW · 10kn NE
-DESCRIPTION:Best 7.5/10 at 10:00. Forecast confidence: low. 4 wave models s
- ay 1.5 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nThu 08:00       7   1.9m 11.8s  NW   1.6m          11kn (g14)  NE cros
- s\nThu 09:00       7   1.9m 11.8s  NW   1.6m          10kn (g13)  NE cross
- \nThu 10:00     7.5   1.9m 11.8s  NW   1.6m          10kn (g13)  NE cross\
- nThu 11:00     7.5   1.9m 11.9s  NW   1.6m          10kn (g14)  NE cross\n
- Thu 12:00     6.9   1.9m 12.1s  NW   1.6m          10kn (g14)  NE cross\nT
- hu 13:00     5.9   1.9m 12.1s  NW   1.6m          11kn (g18) NNE cross\nTh
- u 14:00     5.5   1.9m 12.0s  NW   1.7m          12kn (g18)   N cross\nThu
-  15:00     5.5   1.9m 11.9s  NW   1.7m          14kn (g18)   N cross\nThu 
- 16:00     5.8   1.9m 11.9s  NW   1.7m          13kn (g19)   N cross\nThu 1
- 7:00     6.8   1.9m 11.9s  NW   1.7m          13kn (g19)   N cross\n\nChec
- k the webcam before you go: https://beachcam.meo.pt/livecams/ericeira/\nNo
- tes: Short\, hollow right over rock\, off Praia da Empa. Experienced surfe
- rs.\nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull forecast: htt
- ps://data.fishforecast.app/#spot=ericeira-reef
+SUMMARY:🔥 Reef (Ericeira) 9/10 · 1.9m 12s NW · 8kn NE
+DESCRIPTION:Best 9/10 at 11:00. Forecast confidence: low. 4 wave models say
+  1.5 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nThu 08:00       7   1.9m 11.8s  NW   1.6m           8kn (g13)  NE cross\
+ nThu 09:00       7   1.9m 11.8s  NW   1.6m           8kn (g12)  NE cross\n
+ Thu 10:00     7.5   1.9m 11.8s  NW   1.6m           8kn (g13)  NE cross\nT
+ hu 11:00       9   1.9m 11.9s  NW   1.6m           8kn (g14)  NE cross\nTh
+ u 12:00     8.4   1.9m 12.1s  NW   1.6m           8kn (g14)  NE cross\nThu
+  13:00     5.9   1.9m 12.1s  NW   1.6m           9kn (g18) NNE cross\nThu 
+ 14:00     5.5   1.9m 12.0s  NW   1.7m          10kn (g18)   N cross\nThu 1
+ 5:00     5.5   1.9m 11.9s  NW   1.7m          11kn (g18)   N cross\nThu 16
+ :00     5.8   1.9m 11.9s  NW   1.7m          11kn (g19)   N cross\nThu 17:
+ 00     6.8   1.9m 11.9s  NW   1.7m          12kn (g19)   N cross\n\nCheck 
+ the webcam before you go: https://beachcam.meo.pt/livecams/ericeira/\nNote
+ s: Short\, hollow right over rock\, off Praia da Empa. Experienced surfers
+ .\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull forecast: https
+ ://data.fishforecast.app/#spot=ericeira-reef
 URL:https://data.fishforecast.app/#spot=ericeira-reef
 LOCATION:Reef (Ericeira)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Reef (Ericeira) 7.5/10 · 1.9m 12s NW · 10kn NE
+DESCRIPTION:🔥 Reef (Ericeira) 9/10 · 1.9m 12s NW · 8kn NE
 TRIGGER;VALUE=DATE-TIME:20270107T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e0d1be64541ddd11@surf-windows
-DTSTAMP:20270102T000000Z
+DTSTAMP:20270102T030000Z
 DTSTART:20270108T090000Z
 DTEND:20270108T173200Z
 SUMMARY:🤏 Reef (Ericeira) 5.9/10 · 1.6m 12s NW · 12kn NNE
@@ -153,14 +176,14 @@ DESCRIPTION:Best 5.9/10 at 13:00. Forecast confidence: low. 4 wave models s
  s\nFri 10:00       5   1.7m 12.0s  NW   1.5m          16kn (g22) NNE cross
  \nFri 11:00       5   1.7m 11.9s  NW   1.4m          16kn (g22) NNE cross\
  nFri 12:00       5   1.6m 11.8s  NW   1.4m          16kn (g22) NNE cross\n
- Fri 13:00     5.9   1.6m 11.6s  NW   1.4m          12kn (g14) NNE cross\nF
- ri 14:00     5.1   1.6m 11.3s  NW   1.4m          13kn (g13)   N cross\nFr
- i 15:00       5   1.6m 11.1s  NW   1.3m          13kn (g13)   N cross\nFri
-  16:00       5   1.6m 11.0s  NW   1.3m          13kn (g13)   N cross\nFri 
- 17:00     5.8   1.6m 11.0s  NW   1.3m          12kn (g13)   N cross\n\nChe
+ Fri 13:00     5.9   1.6m 11.6s  NW   1.4m          12kn (g18) NNE cross\nF
+ ri 14:00     5.1   1.6m 11.3s  NW   1.4m          13kn (g18)   N cross\nFr
+ i 15:00       5   1.6m 11.1s  NW   1.3m          13kn (g19)   N cross\nFri
+  16:00       5   1.6m 11.0s  NW   1.3m          13kn (g19)   N cross\nFri 
+ 17:00     5.8   1.6m 11.0s  NW   1.3m          12kn (g19)   N cross\n\nChe
  ck the webcam before you go: https://beachcam.meo.pt/livecams/ericeira/\nN
  otes: Short\, hollow right over rock\, off Praia da Empa. Experienced surf
- ers.\nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ ers.\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull forecast: ht
  tps://data.fishforecast.app/#spot=ericeira-reef
 URL:https://data.fishforecast.app/#spot=ericeira-reef
 LOCATION:Reef (Ericeira)

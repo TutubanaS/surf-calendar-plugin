@@ -9,19 +9,19 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-050ebfa825e811ae@surf-windows
-DTSTAMP:20270102T000000Z
+DTSTAMP:20270102T030000Z
 DTSTART:20270102T100000Z
 DTEND:20270102T150000Z
 SUMMARY:👍 Lech Zürs 6.5/10 · 10 cm new snow · snowing · -8°C
 DESCRIPTION:Best 6.5/10 at 11:00. Forecast confidence: high.\n\nHour (local
  )  score  new snow  sky           temp   wind\nSat 11:00     6.5     10 cm
-    snowing         -8°C    1 km/h (g20)\nSat 12:00     6.5     10 cm   sn
- owing         -8°C    0 km/h (g18)\nSat 13:00     6.5     10 cm   snowing
-          -8°C    3 km/h (g18)\nSat 14:00     6.5     11 cm   snowing     
-     -8°C    7 km/h (g15)\nSat 15:00     6.5     12 cm   snowing         -
- 8°C    9 km/h (g17)\n\nWeather at 2110 m. Snow depth and new snow are the
+    snowing         -8°C    3 km/h (g17)\nSat 12:00     6.5     10 cm   sn
+ owing         -8°C    5 km/h (g17)\nSat 13:00     6.5     11 cm   snowing
+          -8°C    6 km/h (g17)\nSat 14:00     6.5     12 cm   snowing     
+     -8°C   10 km/h (g18)\nSat 15:00     6.5     12 cm   snowing         -
+ 9°C   10 km/h (g22)\n\nWeather at 2110 m. Snow depth and new snow are the
   weather model's numbers\, not the resort's own snow report.\nNotes: Lots 
- of snow\, quiet and upmarket.\nGenerated 2027-01-02 00:00 UTC from Open-Me
+ of snow\, quiet and upmarket.\nGenerated 2027-01-02 03:00 UTC from Open-Me
  teo.\n\nFull forecast: https://data.fishforecast.app/#spot=lech
 URL:https://data.fishforecast.app/#spot=lech
 LOCATION:Lech Zürs
@@ -33,33 +33,59 @@ TRIGGER;VALUE=DATE-TIME:20270102T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-ec9ed190a79e8ef3@surf-windows
-DTSTAMP:20270102T000000Z
-DTSTART:20270103T080000Z
-DTEND:20270103T130000Z
-SUMMARY:🤏 Lech Zürs 6/10 · 7 cm new snow · snowing · -12°C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: high.\n\nHour (local) 
-  score  new snow  sky           temp   wind\nSun 09:00       6      7 cm  
-  snowing        -12°C    8 km/h (g27)\nSun 10:00       6      8 cm   snow
- ing        -12°C    7 km/h (g30)\nSun 11:00       6      8 cm   snowing  
-       -12°C   10 km/h (g34)\nSun 12:00       6      8 cm   snowing       
-  -12°C   11 km/h (g36)\nSun 13:00       6      8 cm   snowing        -11
- °C   12 km/h (g36)\n\nWeather at 2110 m. Snow depth and new snow are the 
- weather model's numbers\, not the resort's own snow report.\nNotes: Lots o
- f snow\, quiet and upmarket.\nGenerated 2027-01-02 00:00 UTC from Open-Met
- eo.\n\nFull forecast: https://data.fishforecast.app/#spot=lech
+UID:from6-790326d367555992@surf-windows
+DTSTAMP:20270102T030000Z
+DTSTART:20270103T090000Z
+DTEND:20270103T150000Z
+SUMMARY:👍 Lech Zürs 7/10 · 10 cm new snow · snowing · -12°C
+DESCRIPTION:Best 7/10 at 12:00. Forecast confidence: high.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nSun 10:00       6     10 cm  
+  snowing        -12°C    7 km/h (g30)\nSun 11:00       6     10 cm   snow
+ ing        -12°C    8 km/h (g27)\nSun 12:00       7     10 cm   snowing  
+       -12°C   10 km/h (g34)\nSun 13:00       7     10 cm   snowing       
+  -11°C   12 km/h (g34)\nSun 14:00       7     10 cm   snowing        -11
+ °C   12 km/h (g35)\nSun 15:00       7     10 cm   snowing        -11°C  
+  12 km/h (g32)\n\nWeather at 2110 m. Snow depth and new snow are the weath
+ er model's numbers\, not the resort's own snow report.\nNotes: Lots of sno
+ w\, quiet and upmarket.\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n
+ \nFull forecast: https://data.fishforecast.app/#spot=lech
 URL:https://data.fishforecast.app/#spot=lech
 LOCATION:Lech Zürs
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Lech Zürs 6/10 · 7 cm new snow · snowing · -12°C
+DESCRIPTION:👍 Lech Zürs 7/10 · 10 cm new snow · snowing · -12°C
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:from6-5cea5fb44405573d@surf-windows
+DTSTAMP:20270102T030000Z
+DTSTART:20270104T090000Z
+DTEND:20270104T140000Z
+SUMMARY:🤏 Lech Zürs 6/10 · 8 cm new snow · partly sunny · -15°C
+DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nMon 10:00       6      8 cm
+    partly sunny   -15°C    2 km/h (g12)\nMon 11:00       6      7 cm   pa
+ rtly sunny   -14°C    0 km/h (g12)\nMon 12:00       6      6 cm   partly 
+ sunny   -14°C    2 km/h (g13)\nMon 13:00       6      6 cm   partly sunny
+    -14°C    4 km/h (g14)\nMon 14:00       6      5 cm   partly sunny   -1
+ 4°C    5 km/h (g17)\n\nWeather at 2110 m. Snow depth and new snow are the
+  weather model's numbers\, not the resort's own snow report.\nNotes: Lots 
+ of snow\, quiet and upmarket.\nGenerated 2027-01-02 03:00 UTC from Open-Me
+ teo.\n\nFull forecast: https://data.fishforecast.app/#spot=lech
+URL:https://data.fishforecast.app/#spot=lech
+LOCATION:Lech Zürs
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Lech Zürs 6/10 · 8 cm new snow · partly sunny · -15°C
+TRIGGER;VALUE=DATE-TIME:20270104T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from6-241b43d277b6e023@surf-windows
-DTSTAMP:20270102T000000Z
+DTSTAMP:20270102T030000Z
 DTSTART:20270105T080000Z
 DTEND:20270105T130000Z
 SUMMARY:🤏 Lech Zürs 6/10 · 3 cm new snow · sunny · -15°C
@@ -71,7 +97,7 @@ DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)
  -14°C    3 km/h (g21)\nTue 13:00       6      3 cm   sunny          -14°
  C    3 km/h (g21)\n\nWeather at 2110 m. Snow depth and new snow are the we
  ather model's numbers\, not the resort's own snow report.\nNotes: Lots of 
- snow\, quiet and upmarket.\nGenerated 2027-01-02 00:00 UTC from Open-Meteo
+ snow\, quiet and upmarket.\nGenerated 2027-01-02 03:00 UTC from Open-Meteo
  .\n\nFull forecast: https://data.fishforecast.app/#spot=lech
 URL:https://data.fishforecast.app/#spot=lech
 LOCATION:Lech Zürs
@@ -83,33 +109,8 @@ TRIGGER;VALUE=DATE-TIME:20270105T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-b85cc8385cbc1954@surf-windows
-DTSTAMP:20270102T000000Z
-DTSTART:20270107T080000Z
-DTEND:20270107T130000Z
-SUMMARY:👍 Lech Zürs 6.5/10 · 11 cm new snow · cloudy · 1°C
-DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nThu 09:00     6.5     11 cm 
-   cloudy           1°C   11 km/h (g51)\nThu 10:00     6.5     11 cm   clo
- udy           1°C   11 km/h (g51)\nThu 11:00     6.5     11 cm   cloudy  
-          2°C   11 km/h (g46)\nThu 12:00     6.5     11 cm   cloudy       
-     3°C   12 km/h (g46)\nThu 13:00       6     11 cm   cloudy           3
- °C   12 km/h (g46)\n\nWeather at 2110 m. Snow depth and new snow are the 
- weather model's numbers\, not the resort's own snow report.\nNotes: Lots o
- f snow\, quiet and upmarket.\nGenerated 2027-01-02 00:00 UTC from Open-Met
- eo.\n\nFull forecast: https://data.fishforecast.app/#spot=lech
-URL:https://data.fishforecast.app/#spot=lech
-LOCATION:Lech Zürs
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Lech Zürs 6.5/10 · 11 cm new snow · cloudy · 1°C
-TRIGGER;VALUE=DATE-TIME:20270107T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:from6-ecdc1a232cdb4560@surf-windows
-DTSTAMP:20270102T000000Z
+DTSTAMP:20270102T030000Z
 DTSTART:20270108T080000Z
 DTEND:20270108T150000Z
 SUMMARY:🔥 Lech Zürs 8/10 · 30 cm new snow · snowing · -9°C
@@ -123,7 +124,7 @@ DESCRIPTION:Best 8/10 at 12:00. Forecast confidence: low.\n\nHour (local)
  9 km/h (g42)\nFri 15:00       8     34 cm   snowing         -9°C    9 km/
  h (g42)\n\nWeather at 2110 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Lots of snow\, qui
- et and upmarket.\nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull 
+ et and upmarket.\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull 
  forecast: https://data.fishforecast.app/#spot=lech
 URL:https://data.fishforecast.app/#spot=lech
 LOCATION:Lech Zürs

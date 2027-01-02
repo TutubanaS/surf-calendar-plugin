@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:878c0815aca05b3e@surf-windows
-DTSTAMP:20270102T000000Z
+DTSTAMP:20270102T030000Z
 DTSTART:20270101T130000Z
 DTEND:20270101T153700Z
 SUMMARY:👍 Wijk aan Zee 7/10 · 1.2m 6s W · 14kn ESE
@@ -33,25 +33,25 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:156b282ee2d89996@surf-windows
-DTSTAMP:20270102T000000Z
+DTSTAMP:20270102T030000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T110000Z
-SUMMARY:🤏 Wijk aan Zee 5/10 · 1.8m 8s NW · 16kn W
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium. 4 wave models 
- say 1.8 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSun 09:00       5   1.8m  8.4s  NW   1.9m          16kn (g22)   W ons
- hore\nSun 10:00       5   1.7m  8.4s  NW   1.8m          17kn (g20)   W on
- shore\nSun 11:00       5   1.7m  8.4s  NW   1.8m          18kn (g21) WSW o
- nshore\n\nCheck the webcam before you go: https://surfweer.nl/webcams/aloh
- acam-wijk-aan-zee/\nNotes: Picks up more swell than Scheveningen\; north p
- ier shelters from N.\nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nF
- ull forecast: https://data.fishforecast.app/#spot=wijk-aan-zee
+SUMMARY:🤏 Wijk aan Zee 5.5/10 · 1.7m 8s NW · 17kn WSW
+DESCRIPTION:Best 5.5/10 at 11:00. Forecast confidence: medium. 4 wave model
+ s say 1.4 to 2.0 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nSun 09:00       5   1.8m  8.4s  NW   1.9m          17kn (g20)   W o
+ nshore\nSun 10:00       5   1.7m  8.4s  NW   1.8m          17kn (g20)   W 
+ onshore\nSun 11:00     5.5   1.7m  8.4s  NW   1.8m          17kn (g20) WSW
+  onshore\n\nCheck the webcam before you go: https://surfweer.nl/webcams/al
+ ohacam-wijk-aan-zee/\nNotes: Picks up more swell than Scheveningen\; north
+  pier shelters from N.\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\
+ nFull forecast: https://data.fishforecast.app/#spot=wijk-aan-zee
 URL:https://data.fishforecast.app/#spot=wijk-aan-zee
 LOCATION:Wijk aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Wijk aan Zee 5/10 · 1.8m 8s NW · 16kn W
+DESCRIPTION:🤏 Wijk aan Zee 5.5/10 · 1.7m 8s NW · 17kn WSW
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT

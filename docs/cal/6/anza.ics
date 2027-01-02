@@ -9,52 +9,51 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-4cdc79474e7d4d18@surf-windows
-DTSTAMP:20270102T000000Z
+DTSTAMP:20270102T030000Z
 DTSTART:20270102T080000Z
-DTEND:20270102T140000Z
-SUMMARY:🔥 Anza 9/10 · 1.5m 14s NNW · 6kn E
+DTEND:20270102T130000Z
+SUMMARY:🔥 Anza 9/10 · 1.5m 14s NNW · 6kn ESE
 DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: medium. 4 wave models 
  say 1.4 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSat 08:00       9   1.5m 14.4s NNW   1.2m           6kn (g7)   E offs
- hore\nSat 09:00       9   1.4m 14.2s NNW   1.1m           5kn (g7)   E off
- shore\nSat 10:00     8.5   1.4m 14.1s NNW   1.1m           3kn (g7) ENE gl
- assy\nSat 11:00       7   1.4m 14.0s NNW   1.1m           4kn (g4)   W gla
- ssy\nSat 12:00       7   1.4m 13.9s NNW   1.0m           3kn (g4)   W glas
- sy\nSat 13:00       7   1.3m 13.8s NNW   1.0m           6kn (g7) WNW onsho
- re\n\nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ ind\nSat 08:00       9   1.5m 14.4s NNW   1.2m           6kn (g7) ESE offs
+ hore\nSat 09:00       9   1.5m 14.2s NNW   1.1m           5kn (g7) ESE off
+ shore\nSat 10:00     8.5   1.4m 14.1s NNW   1.1m           3kn (g6) ENE gl
+ assy\nSat 11:00       7   1.4m 14.1s NNW   1.1m           4kn (g4)   W gla
+ ssy\nSat 12:00       7   1.4m 13.9s NNW   1.1m           3kn (g5)   W glas
+ sy\n\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull forecast: ht
  tps://data.fishforecast.app/#spot=anza
 URL:https://data.fishforecast.app/#spot=anza
 LOCATION:Anza
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Anza 9/10 · 1.5m 14s NNW · 6kn E
+DESCRIPTION:🔥 Anza 9/10 · 1.5m 14s NNW · 6kn ESE
 TRIGGER;VALUE=DATE-TIME:20270102T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-2791b7c3e6e5ed07@surf-windows
-DTSTAMP:20270102T000000Z
+DTSTAMP:20270102T030000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T150000Z
-SUMMARY:👍 Anza 7.5/10 · 1.3m 13s NNW · 4kn SSE
+SUMMARY:👍 Anza 7.5/10 · 1.3m 12s NNW · 4kn SE
 DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: medium. 4 wave model
  s say 1.1 to 2.0 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nSun 08:00     7.5   1.3m 12.6s NNW   0.9m           4kn (g6) SSE gl
- assy\nSun 09:00     7.5   1.3m 12.6s NNW   0.9m           5kn (g7)  SE gla
- ssy\nSun 10:00     7.5   1.3m 12.6s NNW   0.9m           5kn (g7)  SE glas
- sy\nSun 11:00       7   1.3m 12.6s NNW   0.9m           4kn (g7) SSE glass
+  wind\nSun 08:00     7.5   1.3m 12.0s NNW   0.9m           4kn (g6)  SE gl
+ assy\nSun 09:00     7.5   1.3m 12.0s NNW   0.9m           5kn (g7)  SE gla
+ ssy\nSun 10:00     7.5   1.3m 12.0s NNW   0.9m           4kn (g8)  SE glas
+ sy\nSun 11:00       7   1.3m 12.0s NNW   0.9m           4kn (g7) SSE glass
  y\nSun 12:00     6.5   1.3m 12.6s NNW   0.9m           3kn (g6) SSW glassy
- \nSun 13:00     6.5   1.3m 11.9s NNW   0.9m           3kn (g6)  SW glassy\
- nSun 14:00     6.5   1.3m 11.9s NNW   0.9m           4kn (g6) WSW glassy\n
- \nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ \nSun 13:00     6.5   1.3m 12.6s NNW   0.9m           4kn (g6) SSW glassy\
+ nSun 14:00     6.5   1.3m 12.5s NNW   0.9m           4kn (g6) WSW glassy\n
+ \nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull forecast: https:
  //data.fishforecast.app/#spot=anza
 URL:https://data.fishforecast.app/#spot=anza
 LOCATION:Anza
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Anza 7.5/10 · 1.3m 13s NNW · 4kn SSE
+DESCRIPTION:👍 Anza 7.5/10 · 1.3m 12s NNW · 4kn SE
 TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT

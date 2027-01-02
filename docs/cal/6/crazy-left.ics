@@ -9,16 +9,16 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-e0e1dfc3eb862cb7@surf-windows
-DTSTAMP:20270102T000000Z
+DTSTAMP:20270102T030000Z
 DTSTART:20270103T110000Z
 DTEND:20270103T130000Z
-SUMMARY:👍 Crazy Left 6.5/10 · 2.5m 11s NW · 9kn W
+SUMMARY:👍 Crazy Left 6.5/10 · 2.5m 11s NW · 10kn W
 DESCRIPTION:Best 6.5/10 at 11:00. Forecast confidence: high. 5 wave models 
  say 2.3 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSun 11:00     6.5   2.5m 11.1s  NW   2.2m           9kn (g11)   W ons
- hore\nSun 12:00     6.5   2.5m 11.1s  NW   2.2m          11kn (g14)   W on
+ ind\nSun 11:00     6.5   2.5m 11.1s  NW   2.2m          10kn (g14)   W ons
+ hore\nSun 12:00     6.5   2.5m 11.1s  NW   2.2m          12kn (g16)   W on
  shore\n\nNotes: The left beside Coxos: a hollow reef that only wakes up ne
- ar high water. Experienced surfers.\nGenerated 2027-01-02 00:00 UTC from O
+ ar high water. Experienced surfers.\nGenerated 2027-01-02 03:00 UTC from O
  pen-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=crazy-lef
  t
 URL:https://data.fishforecast.app/#spot=crazy-left
@@ -26,99 +26,105 @@ LOCATION:Crazy Left
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Crazy Left 6.5/10 · 2.5m 11s NW · 9kn W
+DESCRIPTION:👍 Crazy Left 6.5/10 · 2.5m 11s NW · 10kn W
 TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-22511df43f514b3f@surf-windows
-DTSTAMP:20270102T000000Z
-DTSTART:20270105T110000Z
+UID:from6-db042b3471fee1a4@surf-windows
+DTSTAMP:20270102T030000Z
+DTSTART:20270105T100000Z
 DTEND:20270105T140000Z
-SUMMARY:👍 Crazy Left 7.5/10 · 1.7m 10s NW · 8kn N
-DESCRIPTION:Best 7.5/10 at 13:00. Forecast confidence: low. 4 wave models s
- ay 1.6 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 11:00       6   1.7m 10.1s  NW   1.4m           8kn (g14) NNE cros
- s\nTue 12:00       6   1.7m 10.1s  NW   1.4m           8kn (g13) NNE cross
- \nTue 13:00     7.5   1.7m 10.1s  NW   1.4m           8kn (g13)   N cross\
+SUMMARY:🤏 Crazy Left 6/10 · 1.7m 10s NW · 8kn NNE
+DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: low. 4 wave models say
+  1.6 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 10:00       6   1.7m 10.1s  NW   1.4m           8kn (g14) NNE cross\
+ nTue 11:00       6   1.7m 10.1s  NW   1.4m           8kn (g14) NNE cross\n
+ Tue 12:00       6   1.7m 10.1s  NW   1.4m           8kn (g13) NNE cross\nT
+ ue 13:00       6   1.7m 10.1s  NW   1.4m           9kn (g13)   N cross\n\n
+ Notes: The left beside Coxos: a hollow reef that only wakes up near high w
+ ater. Experienced surfers.\nGenerated 2027-01-02 03:00 UTC from Open-Meteo
+ .\n\nFull forecast: https://data.fishforecast.app/#spot=crazy-left
+URL:https://data.fishforecast.app/#spot=crazy-left
+LOCATION:Crazy Left
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Crazy Left 6/10 · 1.7m 10s NW · 8kn NNE
+TRIGGER;VALUE=DATE-TIME:20270105T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-e36938d35efc9fc8@surf-windows
+DTSTAMP:20270102T030000Z
+DTSTART:20270106T080000Z
+DTEND:20270106T170000Z
+SUMMARY:👍 Crazy Left 7.9/10 · 1.8m 13s NW · 8kn NE
+DESCRIPTION:Best 7.9/10 at 11:00. Forecast confidence: low. 4 wave models s
+ ay 1.7 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 08:00     7.5   1.9m 13.1s  NW   1.8m           6kn (g10) ENE cros
+ s\nWed 09:00     7.5   1.8m 13.1s  NW   1.8m           6kn (g10) ENE cross
+ \nWed 10:00     7.5   1.8m 13.0s  NW   1.8m           6kn (g15)  NE cross\
+ nWed 11:00     7.9   1.8m 12.8s  NW   1.8m           8kn (g15)  NE cross\n
+ Wed 12:00     7.5   1.7m 12.7s  NW   1.7m           9kn (g15) NNE cross\nW
+ ed 13:00     7.5   1.7m 12.6s  NW   1.7m           9kn (g16)   N cross\nWe
+ d 14:00     6.5   1.7m 12.4s  NW   1.6m          10kn (g16)   N onshore\nW
+ ed 15:00     6.5   1.7m 12.3s  NW   1.6m          10kn (g16)   N onshore\n
+ Wed 16:00     6.5   1.7m 12.2s  NW   1.6m          11kn (g18)   N onshore\
  n\nNotes: The left beside Coxos: a hollow reef that only wakes up near hig
- h water. Experienced surfers.\nGenerated 2027-01-02 00:00 UTC from Open-Me
+ h water. Experienced surfers.\nGenerated 2027-01-02 03:00 UTC from Open-Me
  teo.\n\nFull forecast: https://data.fishforecast.app/#spot=crazy-left
 URL:https://data.fishforecast.app/#spot=crazy-left
 LOCATION:Crazy Left
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Crazy Left 7.5/10 · 1.7m 10s NW · 8kn N
-TRIGGER;VALUE=DATE-TIME:20270105T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-e36938d35efc9fc8@surf-windows
-DTSTAMP:20270102T000000Z
-DTSTART:20270106T080000Z
-DTEND:20270106T170000Z
-SUMMARY:🔥 Crazy Left 9/10 · 1.7m 13s NW · 6kn NNE
-DESCRIPTION:Best 9/10 at 12:00. Forecast confidence: low. 4 wave models say
-  1.7 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 08:00     7.5   1.9m 13.1s  NW   1.8m           6kn (g11) ENE cross\
- nWed 09:00     7.5   1.8m 13.1s  NW   1.8m           5kn (g13) ENE cross\n
- Wed 10:00     7.5   1.8m 13.0s  NW   1.8m           4kn (g13)  NE glassy\n
- Wed 11:00     7.9   1.8m 12.8s  NW   1.8m           5kn (g8)  NE glassy\nW
- ed 12:00       9   1.7m 12.7s  NW   1.7m           6kn (g8) NNE cross\nWed
-  13:00       9   1.7m 12.6s  NW   1.7m           7kn (g12)   N cross\nWed 
- 14:00     6.5   1.7m 12.4s  NW   1.6m           8kn (g12)   N onshore\nWed
-  15:00     6.5   1.7m 12.3s  NW   1.6m           9kn (g12)   N onshore\nWe
- d 16:00     6.5   1.7m 12.2s  NW   1.6m           9kn (g13)   N onshore\n\
- nNotes: The left beside Coxos: a hollow reef that only wakes up near high 
- water. Experienced surfers.\nGenerated 2027-01-02 00:00 UTC from Open-Mete
- o.\n\nFull forecast: https://data.fishforecast.app/#spot=crazy-left
-URL:https://data.fishforecast.app/#spot=crazy-left
-LOCATION:Crazy Left
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Crazy Left 9/10 · 1.7m 13s NW · 6kn NNE
+DESCRIPTION:👍 Crazy Left 7.9/10 · 1.8m 13s NW · 8kn NE
 TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-231a9df465ce8c60@surf-windows
-DTSTAMP:20270102T000000Z
-DTSTART:20270107T120000Z
-DTEND:20270107T140000Z
-SUMMARY:👍 Crazy Left 7.5/10 · 1.9m 12s NW · 11kn NNE
-DESCRIPTION:Best 7.5/10 at 13:00. Forecast confidence: low. 4 wave models s
+UID:from6-fa360376b749363c@surf-windows
+DTSTAMP:20270102T030000Z
+DTSTART:20270107T110000Z
+DTEND:20270107T173100Z
+SUMMARY:🔥 Crazy Left 8.4/10 · 1.9m 12s NW · 8kn NE
+DESCRIPTION:Best 8.4/10 at 12:00. Forecast confidence: low. 4 wave models s
  ay 1.5 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nThu 12:00     6.9   1.9m 12.1s  NW   1.7m          10kn (g14)  NE cros
- s\nThu 13:00     7.5   1.9m 12.1s  NW   1.8m          11kn (g18) NNE cross
- \n\nNotes: The left beside Coxos: a hollow reef that only wakes up near hi
- gh water. Experienced surfers.\nGenerated 2027-01-02 00:00 UTC from Open-M
- eteo.\n\nFull forecast: https://data.fishforecast.app/#spot=crazy-left
+ nd\nThu 11:00     7.3   1.9m 11.9s  NW   1.7m           8kn (g14)  NE cros
+ s\nThu 12:00     8.4   1.9m 12.1s  NW   1.7m           8kn (g14)  NE cross
+ \nThu 13:00     7.5   1.9m 12.1s  NW   1.8m           9kn (g18) NNE cross\
+ nThu 14:00     6.5   1.9m 12.0s  NW   1.8m          10kn (g18)   N onshore
+ \nThu 15:00     6.5   1.9m 11.9s  NW   1.8m          11kn (g18)   N onshor
+ e\nThu 16:00     6.5   1.9m 11.9s  NW   1.8m          11kn (g19)   N onsho
+ re\nThu 17:00       7   1.9m 11.9s  NW   1.8m          12kn (g19)   N cros
+ s\n\nNotes: The left beside Coxos: a hollow reef that only wakes up near h
+ igh water. Experienced surfers.\nGenerated 2027-01-02 03:00 UTC from Open-
+ Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=crazy-left
 URL:https://data.fishforecast.app/#spot=crazy-left
 LOCATION:Crazy Left
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Crazy Left 7.5/10 · 1.9m 12s NW · 11kn NNE
+DESCRIPTION:🔥 Crazy Left 8.4/10 · 1.9m 12s NW · 8kn NE
 TRIGGER;VALUE=DATE-TIME:20270107T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-30380cae128deddf@surf-windows
-DTSTAMP:20270102T000000Z
+DTSTAMP:20270102T030000Z
 DTSTART:20270108T130000Z
 DTEND:20270108T173200Z
 SUMMARY:👍 Crazy Left 7/10 · 1.6m 12s NW · 12kn NNE
 DESCRIPTION:Best 7/10 at 13:00. Forecast confidence: low. 4 wave models say
   1.4 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nFri 13:00       7   1.6m 11.6s  NW   1.5m          12kn (g14) NNE cross\
- nFri 14:00       7   1.6m 11.3s  NW   1.4m          13kn (g13)   N cross\n
- Fri 15:00       7   1.6m 11.1s  NW   1.4m          13kn (g13)   N cross\nF
- ri 16:00       7   1.6m 11.0s  NW   1.4m          13kn (g13)   N cross\nFr
- i 17:00       7   1.6m 11.0s  NW   1.4m          12kn (g13)   N cross\n\nN
+ \nFri 13:00       7   1.6m 11.6s  NW   1.5m          12kn (g18) NNE cross\
+ nFri 14:00       7   1.6m 11.3s  NW   1.4m          13kn (g18)   N cross\n
+ Fri 15:00       7   1.6m 11.1s  NW   1.4m          13kn (g19)   N cross\nF
+ ri 16:00       7   1.6m 11.0s  NW   1.4m          13kn (g19)   N cross\nFr
+ i 17:00       7   1.6m 11.0s  NW   1.4m          12kn (g19)   N cross\n\nN
  otes: The left beside Coxos: a hollow reef that only wakes up near high wa
- ter. Experienced surfers.\nGenerated 2027-01-02 00:00 UTC from Open-Meteo.
+ ter. Experienced surfers.\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.
  \n\nFull forecast: https://data.fishforecast.app/#spot=crazy-left
 URL:https://data.fishforecast.app/#spot=crazy-left
 LOCATION:Crazy Left
