@@ -8,53 +8,52 @@ X-WR-TIMEZONE:Europe/Sofia
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-781720d7a1c7fec8@surf-windows
-DTSTAMP:20270102T090000Z
-DTSTART:20270104T110000Z
-DTEND:20270104T140000Z
-SUMMARY:👍 Vitosha 7/10 · 23 cm new snow · snowing · -6°C
-DESCRIPTION:Best 7/10 at 14:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nMon 13:00     6.2     21 cm
-    snowing         -6°C   18 km/h (g61)\nMon 14:00       7     23 cm   sn
- owing         -6°C   14 km/h (g59)\nMon 15:00       7     24 cm   snowing
-          -6°C   15 km/h (g49)\n\nWeather at 2000 m. Snow depth and new sn
- ow are the weather model's numbers\, not the resort's own snow report.\nNo
- tes: Right above Sofia\, small\, and the gondola from the city is shut: go
-  up by road.\nGenerated 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull fore
- cast: https://data.fishforecast.app/#spot=vitosha
+UID:from6-1022f54f59daa30b@surf-windows
+DTSTAMP:20270102T120000Z
+DTSTART:20270105T080000Z
+DTEND:20270105T100000Z
+SUMMARY:🔥 Vitosha 8/10 · 16 cm new snow · sunny · -10°C
+DESCRIPTION:Best 8/10 at 10:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nTue 10:00       8     16 cm
+    sunny          -10°C    6 km/h (g14)\nTue 11:00       6     12 cm   cl
+ oudy          -8°C    7 km/h (g23)\n\nWeather at 2000 m. Snow depth and n
+ ew snow are the weather model's numbers\, not the resort's own snow report
+ .\nNotes: Right above Sofia\, small\, and the gondola from the city is shu
+ t: go up by road.\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull
+  forecast: https://data.fishforecast.app/#spot=vitosha
 URL:https://data.fishforecast.app/#spot=vitosha
 LOCATION:Vitosha
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Vitosha 7/10 · 23 cm new snow · snowing · -6°C
-TRIGGER;VALUE=DATE-TIME:20270104T040000Z
+DESCRIPTION:🔥 Vitosha 8/10 · 16 cm new snow · sunny · -10°C
+TRIGGER;VALUE=DATE-TIME:20270105T040000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-b7d07553d8232fe5@surf-windows
-DTSTAMP:20270102T090000Z
+DTSTAMP:20270102T120000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T140000Z
-SUMMARY:🤏 Vitosha 6/10 · 12 cm new snow · snowing · -8°C
+SUMMARY:🤏 Vitosha 6/10 · 15 cm new snow · snowing · -7°C
 DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nWed 10:00       6     12 cm   
- snowing         -8°C   15 km/h (g62)\nWed 11:00       6     12 cm   snowi
- ng         -8°C   14 km/h (g62)\nWed 12:00       6     12 cm   snowing   
-       -8°C   14 km/h (g54)\nWed 13:00       6     12 cm   snowing        
-  -8°C   14 km/h (g54)\nWed 14:00       6     13 cm   snowing         -8°
- C   15 km/h (g54)\nWed 15:00       6     13 cm   snowing         -8°C   1
- 5 km/h (g54)\n\nWeather at 2000 m. Snow depth and new snow are the weather
+ score  new snow  sky           temp   wind\nWed 10:00       6     15 cm   
+ snowing         -7°C   14 km/h (g60)\nWed 11:00       6     16 cm   snowi
+ ng         -7°C   14 km/h (g60)\nWed 12:00       6     16 cm   snowing   
+       -7°C   14 km/h (g53)\nWed 13:00       6     17 cm   snowing        
+  -7°C   15 km/h (g53)\nWed 14:00       6     17 cm   snowing         -7°
+ C   15 km/h (g53)\nWed 15:00       6     18 cm   snowing         -7°C   1
+ 5 km/h (g53)\n\nWeather at 2000 m. Snow depth and new snow are the weather
   model's numbers\, not the resort's own snow report.\nNotes: Right above S
  ofia\, small\, and the gondola from the city is shut: go up by road.\nGene
- rated 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull forecast: https://data
+ rated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast: https://data
  .fishforecast.app/#spot=vitosha
 URL:https://data.fishforecast.app/#spot=vitosha
 LOCATION:Vitosha
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Vitosha 6/10 · 12 cm new snow · snowing · -8°C
+DESCRIPTION:🤏 Vitosha 6/10 · 15 cm new snow · snowing · -7°C
 TRIGGER;VALUE=DATE-TIME:20270106T040000Z
 END:VALARM
 END:VEVENT

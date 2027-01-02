@@ -9,30 +9,32 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-10ea58c94d012ee9@surf-windows
-DTSTAMP:20270102T090000Z
+DTSTAMP:20270102T120000Z
 DTSTART:20270104T080000Z
-DTEND:20270104T100000Z
-SUMMARY:🔥 Engelberg-Titlis 8/10 · 13 cm new snow · sunny · -14°C
+DTEND:20270104T120000Z
+SUMMARY:🔥 Engelberg-Titlis 8/10 · 14 cm new snow · sunny · -14°C
 DESCRIPTION:Best 8/10 at 09:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nMon 09:00       8     13 cm
-    sunny          -14°C    7 km/h (g26)\nMon 10:00       8     11 cm   su
- nny          -14°C    8 km/h (g24)\n\nWeather at 2350 m. Snow depth and n
- ew snow are the weather model's numbers\, not the resort's own snow report
- .\nNotes: Titlis glacier and serious freeride.\nGenerated 2027-01-02 09:00
-  UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spo
- t=engelberg
+ )  score  new snow  sky           temp   wind\nMon 09:00       8     14 cm
+    sunny          -14°C    8 km/h (g31)\nMon 10:00       8     13 cm   su
+ nny          -14°C    9 km/h (g30)\nMon 11:00       8     13 cm   sunny  
+         -14°C   10 km/h (g30)\nMon 12:00       8     11 cm   sunny       
+    -14°C   10 km/h (g32)\n\nWeather at 2350 m. Snow depth and new snow ar
+ e the weather model's numbers\, not the resort's own snow report.\nNotes: 
+ Titlis glacier and serious freeride.\nGenerated 2027-01-02 12:00 UTC from 
+ Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=engelber
+ g
 URL:https://data.fishforecast.app/#spot=engelberg
 LOCATION:Engelberg-Titlis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Engelberg-Titlis 8/10 · 13 cm new snow · sunny · -14°C
+DESCRIPTION:🔥 Engelberg-Titlis 8/10 · 14 cm new snow · sunny · -14°C
 TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-0a26906fa12ba1fc@surf-windows
-DTSTAMP:20270102T090000Z
+DTSTAMP:20270102T120000Z
 DTSTART:20270108T110000Z
 DTEND:20270108T150000Z
 SUMMARY:🔥 Engelberg-Titlis 8.5/10 · 40 cm new snow · snowing · -8°C
@@ -43,7 +45,7 @@ DESCRIPTION:Best 8.5/10 at 12:00. Forecast confidence: low.\n\nHour (local)
          -5°C   11 km/h (g62)\nFri 15:00     8.5     38 cm   snowing      
     -6°C   11 km/h (g60)\n\nWeather at 2350 m. Snow depth and new snow are
   the weather model's numbers\, not the resort's own snow report.\nNotes: T
- itlis glacier and serious freeride.\nGenerated 2027-01-02 09:00 UTC from O
+ itlis glacier and serious freeride.\nGenerated 2027-01-02 12:00 UTC from O
  pen-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=engelberg
 URL:https://data.fishforecast.app/#spot=engelberg
 LOCATION:Engelberg-Titlis

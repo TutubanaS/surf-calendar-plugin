@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-5dfdd3412c0b9df9@surf-windows
-DTSTAMP:20270102T090000Z
+DTSTAMP:20270102T120000Z
 DTSTART:20270102T080000Z
 DTEND:20270102T174300Z
 SUMMARY:🔥 Safi (Ras Lafaa) 10/10 · 2.2m 13s NNW · 10kn NNE
@@ -20,13 +20,13 @@ DESCRIPTION:Best 10/10 at 14:00. Forecast confidence: high. 5 wave models s
  fshore\nSat 10:00       8   2.3m 13.9s NNW   1.6m          10kn (g14) ENE 
  offshore\nSat 11:00       8   2.3m 13.5s NNW   1.5m          11kn (g14)  N
  E offshore\nSat 12:00       8   2.2m 13.5s NNW   1.5m          12kn (g15) 
-  NE offshore\nSat 13:00     8.8   2.2m 13.4s NNW   1.5m          10kn (g15
+  NE offshore\nSat 13:00     8.8   2.2m 13.4s NNW   1.5m          11kn (g15
  )  NE offshore\nSat 14:00      10   2.2m 13.4s NNW   1.4m          10kn (g
- 14) NNE offshore\nSat 15:00     7.5   2.2m 13.4s NNW   1.4m          11kn 
+ 15) NNE offshore\nSat 15:00     7.5   2.2m 13.4s NNW   1.4m          11kn 
  (g16) NNE cross\nSat 16:00     7.5   2.2m 13.3s NNW   1.4m          12kn (
  g16) NNE cross\nSat 17:00     7.5   2.2m 13.3s NNW   1.4m          12kn (g
  17) NNE cross\n\nNotes: World-class right point that only wakes up on big 
- swells.\nGenerated 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull forecast:
+ swells.\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast:
   https://data.fishforecast.app/#spot=safi
 URL:https://data.fishforecast.app/#spot=safi
 LOCATION:Safi (Ras Lafaa)
@@ -39,111 +39,93 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-e87eb4bafa74c2f0@surf-windows
-DTSTAMP:20270102T090000Z
+DTSTAMP:20270102T120000Z
 DTSTART:20270103T080000Z
-DTEND:20270103T140000Z
-SUMMARY:🔥 Safi (Ras Lafaa) 9/10 · 2.2m 13s NNW · 8kn ENE
+DTEND:20270103T174400Z
+SUMMARY:🔥 Safi (Ras Lafaa) 9/10 · 2.2m 13s NNW · 8kn E
 DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: high. 5 wave models sa
  y 2.1 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nSun 08:00       9   2.2m 13.0s NNW   1.4m           8kn (g12) ENE offsh
- ore\nSun 09:00     7.5   2.2m 12.9s NNW   1.4m           8kn (g12) ENE off
- shore\nSun 10:00     7.5   2.2m 12.8s NNW   1.4m           8kn (g12) ENE o
- ffshore\nSun 11:00     7.5   2.2m 12.8s NNW   1.4m           8kn (g12) ENE
-  offshore\nSun 12:00     7.5   2.2m 12.3s NNW   1.4m           9kn (g13)  
- NE offshore\nSun 13:00     7.5   2.1m 12.3s NNW   1.3m          10kn (g15)
-   NE offshore\n\nNotes: World-class right point that only wakes up on big 
- swells.\nGenerated 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull forecast:
-  https://data.fishforecast.app/#spot=safi
+ d\nSun 08:00       9   2.2m 13.0s NNW   1.4m           8kn (g12)   E offsh
+ ore\nSun 09:00     7.5   2.2m 12.9s NNW   1.4m           8kn (g12)   E off
+ shore\nSun 10:00     7.5   2.2m 12.8s NNW   1.4m           8kn (g12)   E o
+ ffshore\nSun 11:00     7.5   2.2m 12.8s NNW   1.4m           9kn (g12) ENE
+  offshore\nSun 12:00     7.5   2.2m 12.3s NNW   1.4m           9kn (g14)  
+ NE offshore\nSun 13:00     7.5   2.1m 12.3s NNW   1.3m           9kn (g14)
+   NE offshore\nSun 14:00     8.2   2.1m 12.3s NNW   1.3m          10kn (g1
+ 5) NNE offshore\nSun 15:00       7   2.1m 12.3s NNW   1.3m          11kn (
+ g16) NNE cross\nSun 16:00       7   2.1m 12.3s NNW   1.3m          11kn (g
+ 17) NNE cross\nSun 17:00       7   2.0m 12.3s NNW   1.2m          12kn (g1
+ 7) NNE cross\n\nNotes: World-class right point that only wakes up on big s
+ wells.\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://data.fishforecast.app/#spot=safi
 URL:https://data.fishforecast.app/#spot=safi
 LOCATION:Safi (Ras Lafaa)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Safi (Ras Lafaa) 9/10 · 2.2m 13s NNW · 8kn ENE
-TRIGGER;VALUE=DATE-TIME:20270103T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-aff28cc6bbcd2be4@surf-windows
-DTSTAMP:20270102T090000Z
-DTSTART:20270103T150000Z
-DTEND:20270103T174400Z
-SUMMARY:👍 Safi (Ras Lafaa) 7/10 · 2.1m 12s NNW · 11kn NNE
-DESCRIPTION:Best 7/10 at 15:00. Forecast confidence: high. 5 wave models sa
- y 2.0 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nSun 15:00       7   2.1m 12.3s NNW   1.3m          11kn (g16) NNE cross
- \nSun 16:00       7   2.1m 12.3s NNW   1.3m          12kn (g17) NNE cross\
- nSun 17:00       7   2.0m 12.3s NNW   1.2m          13kn (g18) NNE cross\n
- \nNotes: World-class right point that only wakes up on big swells.\nGenera
- ted 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull forecast: https://data.f
- ishforecast.app/#spot=safi
-URL:https://data.fishforecast.app/#spot=safi
-LOCATION:Safi (Ras Lafaa)
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Safi (Ras Lafaa) 7/10 · 2.1m 12s NNW · 11kn NNE
+DESCRIPTION:🔥 Safi (Ras Lafaa) 9/10 · 2.2m 13s NNW · 8kn E
 TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-1e93c50b11fa9adc@surf-windows
-DTSTAMP:20270102T090000Z
+DTSTAMP:20270102T120000Z
 DTSTART:20270104T080000Z
 DTEND:20270104T100000Z
-SUMMARY:🔥 Safi (Ras Lafaa) 8.5/10 · 1.6m 11s NNW · 11kn ENE
+SUMMARY:🔥 Safi (Ras Lafaa) 8.5/10 · 1.6m 11s NNW · 12kn ENE
 DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: medium. 5 wave model
  s say 1.5 to 1.7 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nMon 08:00     8.5   1.6m 11.0s NNW   1.0m          11kn (g15) ENE o
- ffshore\nMon 09:00     6.5   1.6m 10.9s NNW   1.0m          11kn (g15) ENE
+  wind\nMon 08:00     8.5   1.6m 11.0s NNW   1.0m          12kn (g16) ENE o
+ ffshore\nMon 09:00     6.5   1.6m 10.9s NNW   1.0m          12kn (g17) ENE
   offshore\n\nNotes: World-class right point that only wakes up on big swel
- ls.\nGenerated 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ls.\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast: htt
  ps://data.fishforecast.app/#spot=safi
 URL:https://data.fishforecast.app/#spot=safi
 LOCATION:Safi (Ras Lafaa)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Safi (Ras Lafaa) 8.5/10 · 1.6m 11s NNW · 11kn ENE
+DESCRIPTION:🔥 Safi (Ras Lafaa) 8.5/10 · 1.6m 11s NNW · 12kn ENE
 TRIGGER;VALUE=DATE-TIME:20270104T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-5b32f3630b5be46b@surf-windows
-DTSTAMP:20270102T090000Z
+DTSTAMP:20270102T120000Z
 DTSTART:20270105T080000Z
 DTEND:20270105T110000Z
-SUMMARY:👍 Safi (Ras Lafaa) 7.5/10 · 1.5m 10s NNW · 11kn ENE
+SUMMARY:👍 Safi (Ras Lafaa) 7.5/10 · 1.5m 10s NNW · 10kn ENE
 DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: medium. 4 wave model
  s say 1.4 to 1.7 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nTue 08:00     7.5   1.5m  9.9s NNW   0.8m          11kn (g16) ENE o
- ffshore\nTue 09:00     7.5   1.5m 10.4s NNW   0.8m          11kn (g17) ENE
+  wind\nTue 08:00     7.5   1.5m  9.9s NNW   0.8m          10kn (g14) ENE o
+ ffshore\nTue 09:00     7.5   1.5m 10.4s NNW   0.8m          10kn (g14) ENE
   offshore\nTue 10:00     6.2   1.5m 10.6s NNW   0.8m          11kn (g16) E
  NE offshore\n\nNotes: World-class right point that only wakes up on big sw
- ells.\nGenerated 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ells.\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast: h
  ttps://data.fishforecast.app/#spot=safi
 URL:https://data.fishforecast.app/#spot=safi
 LOCATION:Safi (Ras Lafaa)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Safi (Ras Lafaa) 7.5/10 · 1.5m 10s NNW · 11kn ENE
+DESCRIPTION:👍 Safi (Ras Lafaa) 7.5/10 · 1.5m 10s NNW · 10kn ENE
 TRIGGER;VALUE=DATE-TIME:20270105T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-46c15f00cb5faba8@surf-windows
-DTSTAMP:20270102T090000Z
-DTSTART:20270106T160000Z
+UID:from6-ebc299d239632bc8@surf-windows
+DTSTAMP:20270102T120000Z
+DTSTART:20270106T150000Z
 DTEND:20270106T174600Z
 SUMMARY:👍 Safi (Ras Lafaa) 7.5/10 · 1.2m 13s NNW · 5kn N
 DESCRIPTION:Best 7.5/10 at 17:00. Forecast confidence: low. 4 wave models s
  ay 1.1 to 1.5 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 16:00       6   1.2m 11.7s NNW   0.8m           5kn (g10) NNW cros
- s\nWed 17:00     7.5   1.2m 12.8s NNW   0.8m           5kn (g10)   N glass
- y\n\nNotes: World-class right point that only wakes up on big swells.\nGen
- erated 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull forecast: https://dat
- a.fishforecast.app/#spot=safi
+ nd\nWed 15:00       6   1.2m 14.7s NNW   0.8m           5kn (g9)  NW cross
+ \nWed 16:00       6   1.2m 11.7s NNW   0.8m           5kn (g10) NNW cross\
+ nWed 17:00     7.5   1.2m 12.8s NNW   0.8m           5kn (g10)   N cross\n
+ \nNotes: World-class right point that only wakes up on big swells.\nGenera
+ ted 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast: https://data.f
+ ishforecast.app/#spot=safi
 URL:https://data.fishforecast.app/#spot=safi
 LOCATION:Safi (Ras Lafaa)
 TRANSP:TRANSPARENT
@@ -155,7 +137,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-b0978e3af97ca90a@surf-windows
-DTSTAMP:20270102T090000Z
+DTSTAMP:20270102T120000Z
 DTSTART:20270108T080000Z
 DTEND:20270108T150000Z
 SUMMARY:🔥 Safi (Ras Lafaa) 9/10 · 1.2m 14s NNW · 6kn ENE
@@ -163,14 +145,14 @@ DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
   1.1 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  wind
  \nFri 08:00       9   1.2m 13.6s NNW   0.8m           6kn (g8) ENE offshor
  e\nFri 09:00       9   1.2m 13.6s NNW   0.8m           6kn (g7) ENE offsho
- re\nFri 10:00       9   1.2m 13.5s NNW   0.8m           6kn (g7) ENE offsh
- ore\nFri 11:00     8.4   1.2m 13.5s NNW   0.8m           4kn (g6)  NE glas
- sy\nFri 12:00     6.3   1.2m 13.4s NNW   0.9m           4kn (g6) NNE glass
- y\nFri 13:00       6   1.2m 13.3s NNW   0.8m           6kn (g9)   N cross\
- nFri 14:00       6   1.2m 13.3s NNW   0.9m           8kn (g10)   N cross\n
- \nNotes: World-class right point that only wakes up on big swells.\nGenera
- ted 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull forecast: https://data.f
- ishforecast.app/#spot=safi
+ re\nFri 10:00       9   1.2m 13.5s NNW   0.8m           5kn (g7) ENE glass
+ y\nFri 11:00     8.4   1.2m 13.5s NNW   0.8m           2kn (g6)  NE glassy
+ \nFri 12:00     6.3   1.2m 13.4s NNW   0.9m           3kn (g6)   N glassy\
+ nFri 13:00       6   1.2m 13.3s NNW   0.8m           5kn (g9)   N cross\nF
+ ri 14:00       6   1.2m 13.3s NNW   0.9m           7kn (g10)   N cross\n\n
+ Notes: World-class right point that only wakes up on big swells.\nGenerate
+ d 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fis
+ hforecast.app/#spot=safi
 URL:https://data.fishforecast.app/#spot=safi
 LOCATION:Safi (Ras Lafaa)
 TRANSP:TRANSPARENT

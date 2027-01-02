@@ -9,16 +9,16 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-d3e6717b9847be40@surf-windows
-DTSTAMP:20270102T090000Z
+DTSTAMP:20270102T120000Z
 DTSTART:20270104T080000Z
 DTEND:20270104T100000Z
 SUMMARY:🔥 Tamri 10/10 · 1.9m 11s NNW · 5kn E
 DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: medium. 4 wave models
   say 1.8 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  
  wind\nMon 08:00      10   1.9m 11.0s NNW   2.0m           5kn (g8)   E gla
- ssy\nMon 09:00       9   1.9m 10.2s NNW   1.9m           4kn (g7)  SE glas
+ ssy\nMon 09:00       9   1.9m 10.2s NNW   1.9m           5kn (g7)  SE glas
  sy\n\nNotes: Picks up more swell than anywhere nearby.\nGenerated 2027-01-
- 02 09:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.
+ 02 12:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.
  app/#spot=tamri
 URL:https://data.fishforecast.app/#spot=tamri
 LOCATION:Tamri
@@ -31,17 +31,17 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-4ae0b8caa328a0f9@surf-windows
-DTSTAMP:20270102T090000Z
+DTSTAMP:20270102T120000Z
 DTSTART:20270108T080000Z
 DTEND:20270108T120000Z
-SUMMARY:🔥 Tamri 9/10 · 1.2m 13s NNW · 2kn NE
+SUMMARY:🔥 Tamri 9/10 · 1.2m 13s NNW · 3kn NNE
 DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
   1.0 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nFri 08:00       9   1.2m 13.3s NNW   1.4m           2kn (g4)  NE glassy\
+ \nFri 08:00       9   1.2m 13.3s NNW   1.4m           3kn (g4) NNE glassy\
  nFri 09:00       9   1.2m 13.4s NNW   1.4m           2kn (g4)   N glassy\n
  Fri 10:00     8.5   1.2m 13.7s NNW   1.4m           3kn (g4) NNW glassy\nF
- ri 11:00     8.5   1.2m 13.8s NNW   1.4m           3kn (g4) WNW glassy\n\n
- Notes: Picks up more swell than anywhere nearby.\nGenerated 2027-01-02 09:
+ ri 11:00     8.5   1.2m 13.8s NNW   1.4m           3kn (g4)  NW glassy\n\n
+ Notes: Picks up more swell than anywhere nearby.\nGenerated 2027-01-02 12:
  00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#s
  pot=tamri
 URL:https://data.fishforecast.app/#spot=tamri
@@ -49,7 +49,7 @@ LOCATION:Tamri
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Tamri 9/10 · 1.2m 13s NNW · 2kn NE
+DESCRIPTION:🔥 Tamri 9/10 · 1.2m 13s NNW · 3kn NNE
 TRIGGER;VALUE=DATE-TIME:20270108T060000Z
 END:VALARM
 END:VEVENT

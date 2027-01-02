@@ -9,17 +9,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-6c2820ad3a29af2b@surf-windows
-DTSTAMP:20270102T090000Z
+DTSTAMP:20270102T120000Z
 DTSTART:20270103T150000Z
 DTEND:20270103T172900Z
 SUMMARY:🤏 Monte Clérigo 6/10 · 2.2m 11s NW · 9kn WNW
 DESCRIPTION:Best 6/10 at 15:00. Forecast confidence: high. 5 wave models sa
  y 2.1 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nSun 15:00       6   2.2m 11.2s  NW   2.1m           9kn (g11) WNW onsho
- re\nSun 16:00       6   2.2m 11.1s  NW   2.0m          11kn (g14) WNW onsh
- ore\nSun 17:00       6   2.2m 11.1s  NW   2.0m          11kn (g17) WNW ons
+ d\nSun 15:00       6   2.2m 11.2s  NW   2.1m           9kn (g12) WNW onsho
+ re\nSun 16:00       6   2.2m 11.1s  NW   2.0m           9kn (g13) WNW onsh
+ ore\nSun 17:00       6   2.2m 11.1s  NW   2.0m          11kn (g15) WNW ons
  hore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/m
- onte-clerigo/\nGenerated 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull for
+ onte-clerigo/\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull for
  ecast: https://data.fishforecast.app/#spot=monte-clerigo
 URL:https://data.fishforecast.app/#spot=monte-clerigo
 LOCATION:Monte Clérigo
@@ -32,18 +32,18 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-55a0f89b997b357a@surf-windows
-DTSTAMP:20270102T090000Z
+DTSTAMP:20270102T120000Z
 DTSTART:20270105T080000Z
 DTEND:20270105T120000Z
 SUMMARY:👍 Monte Clérigo 6.5/10 · 1.7m 10s NW · 7kn NNE
 DESCRIPTION:Best 6.5/10 at 11:00. Forecast confidence: medium. 4 wave model
  s say 1.4 to 1.9 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nTue 08:00       6   1.8m 10.2s  NW   1.5m          10kn (g15) NNE c
- ross\nTue 09:00       6   1.8m 10.2s  NW   1.5m           9kn (g15) NNE cr
+  wind\nTue 08:00       6   1.8m 10.2s  NW   1.5m          11kn (g17) NNE c
+ ross\nTue 09:00       6   1.8m 10.2s  NW   1.5m          10kn (g16) NNE cr
  oss\nTue 10:00       6   1.8m 10.2s  NW   1.5m           8kn (g14) NNE cro
- ss\nTue 11:00     6.5   1.7m 10.2s  NW   1.4m           7kn (g13) NNE cros
+ ss\nTue 11:00     6.5   1.7m 10.2s  NW   1.4m           7kn (g12) NNE cros
  s\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/mont
- e-clerigo/\nGenerated 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull foreca
+ e-clerigo/\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull foreca
  st: https://data.fishforecast.app/#spot=monte-clerigo
 URL:https://data.fishforecast.app/#spot=monte-clerigo
 LOCATION:Monte Clérigo
@@ -55,26 +55,48 @@ TRIGGER;VALUE=DATE-TIME:20270105T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:from6-fcbd621b408d2697@surf-windows
+DTSTAMP:20270102T120000Z
+DTSTART:20270105T160000Z
+DTEND:20270105T173100Z
+SUMMARY:👍 Monte Clérigo 7/10 · 1.6m 10s NW · 8kn N
+DESCRIPTION:Best 7/10 at 16:00. Forecast confidence: low. 4 wave models say
+  1.3 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 16:00       7   1.6m  9.9s  NW   1.3m           8kn (g11)   N cross\
+ nTue 17:00       7   1.6m  9.8s  NW   1.3m           8kn (g10)   N cross\n
+ \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/monte-c
+ lerigo/\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast:
+  https://data.fishforecast.app/#spot=monte-clerigo
+URL:https://data.fishforecast.app/#spot=monte-clerigo
+LOCATION:Monte Clérigo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Monte Clérigo 7/10 · 1.6m 10s NW · 8kn N
+TRIGGER;VALUE=DATE-TIME:20270105T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from6-98fc032619d9226a@surf-windows
-DTSTAMP:20270102T090000Z
+DTSTAMP:20270102T120000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T173200Z
 SUMMARY:🔥 Monte Clérigo 10/10 · 1.7m 15s NW · 3kn E
 DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
  y 1.6 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  win
  d\nWed 08:00      10   1.7m 14.6s  NW   1.7m           3kn (g5)   E glassy
- \nWed 09:00      10   1.7m 14.4s  NW   1.7m           3kn (g5) ESE glassy\
- nWed 10:00      10   1.7m 14.2s  NW   1.7m           2kn (g4)   E glassy\n
- Wed 11:00     9.5   1.7m 13.9s  NW   1.7m           1kn (g4) NNE glassy\nW
- ed 12:00     7.7   1.7m 13.6s  NW   1.7m           4kn (g4)  NW glassy\nWe
+ \nWed 09:00      10   1.7m 14.4s  NW   1.7m           3kn (g4)   E glassy\
+ nWed 10:00      10   1.7m 14.2s  NW   1.7m           2kn (g5) ENE glassy\n
+ Wed 11:00     9.5   1.7m 13.9s  NW   1.7m           2kn (g5)  NE glassy\nW
+ ed 12:00     7.7   1.7m 13.6s  NW   1.7m           3kn (g4)  NW glassy\nWe
  d 13:00       7   1.7m 13.4s  NW   1.7m           5kn (g8)  NW onshore\nWe
  d 14:00       7   1.6m 13.4s  NW   1.7m           5kn (g8)  NW onshore\nWe
  d 15:00     7.2   1.6m 13.3s  NW   1.6m           5kn (g8) NNW glassy\nWed
-  16:00     8.2   1.6m 13.2s  NW   1.6m           5kn (g8) NNW glassy\nWed 
- 17:00       8   1.6m 13.0s  NW   1.6m           4kn (g8) NNW glassy\n\nChe
- ck the webcam before you go: https://beachcam.meo.pt/livecams/monte-clerig
- o/\nGenerated 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull forecast: http
- s://data.fishforecast.app/#spot=monte-clerigo
+  16:00     8.2   1.6m 13.2s  NW   1.6m           5kn (g8) NNW onshore\nWed
+  17:00       8   1.6m 13.0s  NW   1.6m           5kn (g8) NNW onshore\n\nC
+ heck the webcam before you go: https://beachcam.meo.pt/livecams/monte-cler
+ igo/\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ tps://data.fishforecast.app/#spot=monte-clerigo
 URL:https://data.fishforecast.app/#spot=monte-clerigo
 LOCATION:Monte Clérigo
 TRANSP:TRANSPARENT
@@ -86,25 +108,22 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-bd634da846c47415@surf-windows
-DTSTAMP:20270102T090000Z
+DTSTAMP:20270102T120000Z
 DTSTART:20270107T080000Z
-DTEND:20270107T173300Z
+DTEND:20270107T150000Z
 SUMMARY:🔥 Monte Clérigo 9.5/10 · 1.6m 12s NW · 4kn E
 DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: low. 4 wave models s
  ay 1.4 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wi
  nd\nThu 08:00     9.5   1.6m 12.1s  NW   1.5m           4kn (g6)   E glass
  y\nThu 09:00     9.5   1.6m 12.2s WNW   1.5m           4kn (g6)   E glassy
  \nThu 10:00     9.5   1.6m 12.3s  NW   1.6m           4kn (g7)   E glassy\
- nThu 11:00       8   1.6m 12.4s  NW   1.6m           2kn (g7)  NW glassy\n
- Thu 12:00     7.2   1.6m 12.5s  NW   1.6m           4kn (g7)   W glassy\nT
- hu 13:00     6.8   1.6m 12.5s  NW   1.6m           4kn (g9)  NW glassy\nTh
- u 14:00     6.5   1.6m 12.5s  NW   1.6m           4kn (g9)  NW glassy\nThu
-  15:00     6.5   1.6m 12.5s  NW   1.6m           4kn (g9)  NW glassy\nThu 
- 16:00       7   1.7m 12.5s  NW   1.6m           5kn (g10) NNW glassy\nThu 
- 17:00     8.5   1.7m 12.4s  NW   1.6m           6kn (g10)   N cross\n\nChe
- ck the webcam before you go: https://beachcam.meo.pt/livecams/monte-clerig
- o/\nGenerated 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull forecast: http
- s://data.fishforecast.app/#spot=monte-clerigo
+ nThu 11:00     8.5   1.6m 12.4s  NW   1.6m           2kn (g7) NNE glassy\n
+ Thu 12:00     7.2   1.6m 12.5s  NW   1.6m           4kn (g7) NNW glassy\nT
+ hu 13:00     6.8   1.6m 12.5s  NW   1.6m           5kn (g9)  NW glassy\nTh
+ u 14:00     6.5   1.6m 12.5s  NW   1.6m           6kn (g9)  NW onshore\n\n
+ Check the webcam before you go: https://beachcam.meo.pt/livecams/monte-cle
+ rigo/\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ttps://data.fishforecast.app/#spot=monte-clerigo
 URL:https://data.fishforecast.app/#spot=monte-clerigo
 LOCATION:Monte Clérigo
 TRANSP:TRANSPARENT
@@ -116,26 +135,26 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-b7894049d1f603e6@surf-windows
-DTSTAMP:20270102T090000Z
+DTSTAMP:20270102T120000Z
 DTSTART:20270108T080000Z
 DTEND:20270108T130000Z
-SUMMARY:👍 Monte Clérigo 7/10 · 1.5m 12s NW · 9kn NNE
+SUMMARY:👍 Monte Clérigo 7/10 · 1.5m 12s NW · 9kn NE
 DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low. 4 wave models say
   1.5 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nFri 08:00     6.5   1.6m 12.3s  NW   1.5m           9kn (g13) NNE cross\
- nFri 09:00       7   1.5m 12.3s  NW   1.5m           9kn (g13) NNE cross\n
- Fri 10:00       7   1.5m 12.2s  NW   1.5m          10kn (g15)   N cross\nF
- ri 11:00       7   1.5m 12.2s  NW   1.4m          10kn (g15)   N cross\nFr
- i 12:00       7   1.5m 12.2s  NW   1.4m          11kn (g15)   N cross\n\nC
- heck the webcam before you go: https://beachcam.meo.pt/livecams/monte-cler
- igo/\nGenerated 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull forecast: ht
- tps://data.fishforecast.app/#spot=monte-clerigo
+ \nFri 08:00     6.5   1.6m 12.3s  NW   1.5m           9kn (g13)  NE cross\
+ nFri 09:00       7   1.5m 12.3s  NW   1.5m           9kn (g13)  NE cross\n
+ Fri 10:00       7   1.5m 12.2s  NW   1.5m          10kn (g15) NNE cross\nF
+ ri 11:00       6   1.5m 12.2s  NW   1.4m          10kn (g15) NNW onshore\n
+ Fri 12:00       6   1.5m 12.2s  NW   1.4m          11kn (g15) NNW onshore\
+ n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/monte-
+ clerigo/\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast
+ : https://data.fishforecast.app/#spot=monte-clerigo
 URL:https://data.fishforecast.app/#spot=monte-clerigo
 LOCATION:Monte Clérigo
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Monte Clérigo 7/10 · 1.5m 12s NW · 9kn NNE
+DESCRIPTION:👍 Monte Clérigo 7/10 · 1.5m 12s NW · 9kn NE
 TRIGGER;VALUE=DATE-TIME:20270108T060000Z
 END:VALARM
 END:VEVENT

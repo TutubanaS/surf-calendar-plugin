@@ -7,4 +7,28 @@ X-WR-CALNAME:Ski: Pamporovo (7/10 and up)
 X-WR-TIMEZONE:Europe/Sofia
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from7-f4b08f3a292e7313@surf-windows
+DTSTAMP:20270102T120000Z
+DTSTART:20270106T100000Z
+DTEND:20270106T130000Z
+SUMMARY:👍 Pamporovo 7/10 · 28 cm new snow · snowing · -4°C
+DESCRIPTION:Best 7/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nWed 12:00       7     28 cm   
+ snowing         -4°C   15 km/h (g55)\nWed 13:00       7     28 cm   snowi
+ ng         -4°C   15 km/h (g55)\nWed 14:00       7     29 cm   snowing   
+       -4°C   15 km/h (g55)\n\nWeather at 1780 m. Snow depth and new snow 
+ are the weather model's numbers\, not the resort's own snow report.\nNotes
+ : Gentle forest runs off one 1\,926 m summit: easy\, and not high.\nGenera
+ ted 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast: https://data.f
+ ishforecast.app/#spot=pamporovo
+URL:https://data.fishforecast.app/#spot=pamporovo
+LOCATION:Pamporovo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Pamporovo 7/10 · 28 cm new snow · snowing · -4°C
+TRIGGER;VALUE=DATE-TIME:20270106T040000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR
