@@ -57,7 +57,7 @@ const name = () => narrow ? model.title([['Is it'], ['worth'], ['the'], ['trip?'
 const set = (el, key, v) => { const had = el.had || (el.had = {}); if (had[key] !== v) { had[key] = v; el.style[key] = v; } };
 const show = (el, v, dy = 0) => { set(el, 'opacity', +v.toFixed(3)); set(el, 'visibility', v > .01 ? 'visible' : 'hidden'); if (dy !== null) set(el, 'transform', dy ? `translateY(${dy.toFixed(1)}px)` : ''); };
 const beat = (id, p, a, b, c, d) => { const i = step(p, a, b), o = step(p, c, d); show($(id), i * (1 - o), (1 - i) * 46 - o * 46); };
-const parts = [3.5, 3, 1, 2.5], bars = [...document.querySelectorAll('#b3 li')];
+const parts = [8.7, -1.65, -.25], bars = [...document.querySelectorAll('#b3 li')];
 
 // The app running in the phone as the page opens (art/app.js), at the sea and in the snow by turns; the words beside it turn
 // with it. It has a clock of its own, which stands still once the page goes on: under it lies the picture the dive starts from.
@@ -199,7 +199,7 @@ function place(q) {
   $('coin').style.transform = `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) rotateZ(${(-(1 - roll) * 150 + off * 150).toFixed(1)}deg) rotateY(${(flip + (calm.matches ? 0 : Math.sin(clock * .9) * 7)).toFixed(1)}deg)`;
   show($('sunny'), step(p, .765, .8) * (1 - step(p, .885, .915)), (1 - step(p, .765, .8)) * 40); show($('snowy'), step(p, .84, .872) * (1 - step(p, .885, .915)), (1 - step(p, .84, .872)) * 40); show($('both'), step(p, .85, .88) * (1 - step(p, .885, .915)), 0);
   // the sum behind a score, one part after another
-  const add = (rows, parts, from, gap, out) => { let sum = 0; rows.forEach((el, i) => { const v = step(p, from + i * gap, from + .025 + i * gap); el.style.setProperty('--from', sum * 10); el.style.setProperty('--w', Math.max(.008, parts[i] / 10) * v); el.style.opacity = .35 + .65 * v; sum += parts[i] * v; }); out.textContent = sum.toFixed(1); };
+  const add = (rows, parts, from, gap, out) => { let sum = 0; rows.forEach((el, i) => { const v = step(p, from + i * gap, from + .025 + i * gap); el.style.setProperty('--from', (sum + Math.min(0, parts[i] * v)) * 10); el.style.setProperty('--w', Math.max(.008, Math.abs(parts[i]) / 10) * v); el.style.opacity = .35 + .65 * v; sum += parts[i] * v; }); out.textContent = sum.toFixed(1); };
   add(bars, parts, .583, .02, $('sum'));
 }
 // Where the page rests, one screen of scrolling apart (as `all`): the opening, the question, the swell in three steps, the

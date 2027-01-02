@@ -566,6 +566,9 @@ font-weight:500;font-size:.7rem;border-right:1px solid color-mix(in srgb,var(--f
 .daytab .dd{font-size:1.3rem;font-weight:800;font-stretch:112%;line-height:1.1}
 .daytab b{font-size:.95rem;line-height:1.3}
 .daytab small{font-size:.72em;font-weight:500;color:var(--muted);margin-left:.05rem}
+.mbars{display:flex;align-items:flex-end;justify-content:center;gap:1.5px;height:16px;margin-top:2px}.mbars i{width:3.5px;border-radius:1.5px;background:var(--muted);opacity:.42}.mbars i.hi{background:currentColor;opacity:1}
+.item .num{display:inline-flex;align-items:center}.item .num>span{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}
+.daytab.on .mbars i:not(.hi){background:var(--muted-l)}
 .daytab.vis{border-color:var(--muted)}
 .daytab.gone{opacity:.62}
 .daytab.gone.on{opacity:1}
@@ -1121,6 +1124,45 @@ const CHEV = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 0 8 5 2 10
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>';
 
 /* ---------- prepare the data */
+// The day is called at six by the place's own clock and stands (`D.lock`). What the newest forecast makes of today's hours comes
+// beside it (`live`: the first hour, a score and a reason each) and is told where it has moved by a point or more.
+function layLive(s) {
+  const L = s.live;
+  if (L) s.hrs.forEach(h => { const i = (h.ms / 1000 - L.t) / 3600; if (L.score[i] != null) { h.live = L.score[i]; h.why = L.why[i]; } });
+}
+function turnOf(s, hrs) {
+  if ((s.shown && s.shown !== 'blend') || !hrs.length || hrs.some(h => h.live == null)) return null;       // one wave model alone was not what was called
+  const said = maxBy(hrs, h => h.score), now = maxBy(hrs, h => h.live);
+  return Math.abs(said.score - now.live) >= 1 ? {from: said.score, to: now.live, why: said.why || now.why, up: now.live > said.score} : null;
+}
+const TURNS = {smaller: 'smaller waves', bigger: 'bigger waves', shorter: 'weaker swell', longer: 'longer swell', swell: 'swell turns', windier: 'more wind', calmer: 'less wind',
+  turned: 'wind turns', thunder: 'thunderstorm', clear: 'clearer sky', snow: 'more new snow', nosnow: 'less new snow', rain: 'rain', warmer: 'warmer', colder: 'colder', cloud: 'more cloud'};
+function turnLine(s, hrs, was) {
+  const t = turnOf(s, hrs);
+  if (!t) return null;
+  const way = was ? (t.up ? 'Turned out better' : 'Turned out lower') : t.up ? 'Now looking better' : 'Now looking lower';
+  return dayLine(t.to >= MIN ? (t.up ? 'good' : 'fair') : t.from >= MIN ? 'bad' : 'plain', TURNS[t.why] ? `${way}: ${TURNS[t.why]}` : way, `${fmt(t.from)} → ${fmt(t.to)}`);
+}
+// The shape of a day. Its best score is the one shown, and the small bars under it say when that is: a 7 from noon to two with a 1 before
+// and after is another day than a 7 from light to dark. Hours within 1.5 of the best count as the good ones.
+function shapeOf(z) {
+  const best = Math.max(...z), good = z.map(v => v >= best - 1.5), runs = [], mean = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null;
+  good.forEach((x, i) => { if (x) { const l = runs[runs.length - 1]; if (l && i - l[1] === 1) l[1] = i; else runs.push([i, i]); } });
+  const peak = r => Math.max(...z.slice(r[0], r[1] + 1)), top = runs.slice().sort((a, b) => peak(b) - peak(a) || (b[1] - b[0]) - (a[1] - a[0]))[0];
+  const even = good.filter(x => !x).length <= 1, between = r => z.slice(Math.min(top[1], r[1]) + 1, Math.max(top[0], r[0]));
+  const second = even ? null : runs.find(r => r !== top && Math.min(...between(r)) < best - 2.5);
+  return {best, good, top, even, second, mid: second ? mean(between(second)) : null, before: even ? null : mean(z.slice(0, top[0])), after: even ? null : mean(z.slice(top[1] + 1))};
+}
+const barsHTML = hrs => { const z = hrs.map(h => h.score), q = shapeOf(z); return `<span class="mbars band-${band(q.best)}" aria-hidden="true">${z.map((v, i) => `<i${q.good[i] ? ' class="hi"' : ''} style="height:${Math.max(2, v * 1.6).toFixed(1)}px"></i>`).join('')}</span>`; };
+function shapeWords(hrs, tz, end) {       // when the best of these hours is and what is left beside it; nothing for a day that stays the same
+  const q = hrs.length >= 4 ? shapeOf(hrs.map(h => h.score)) : {even: true};
+  if (q.even || q.best < 3) return '';
+  const span = r => `${hhmm(hrs[r[0]].ms, tz)}–${hhmm(Math.min(hrs[r[1]].e, end || Infinity), tz)}`;
+  if (q.second) { const [a, b] = [q.top, q.second].sort((x, y) => x[0] - y[0]); return `Good ${span(a)} and ${span(b)}, ${q.mid} in between`; }
+  const w = `Best ${span(q.top)}`;
+  return q.before != null && q.after != null ? q.before === q.after ? `${w}, ${q.before} before and after` : `${w}, ${q.before} before, ${q.after} after`
+    : q.before != null ? `${w}, ${q.before} before` : `${w}, ${q.after} after`;
+}
 function summarize(s) {      // the spot's best coming hour and next window, from whatever wave data it shows now
   const light = s.hrs.filter(h => h.day), ahead = light.filter(h => h.ms + HOUR > NOW);
   s.best = maxBy(ahead.length ? ahead : light.length ? light : s.hrs, h => h.score);
@@ -1138,7 +1180,7 @@ D.spots.forEach(s => {
     lo: s.lo ? s.lo[i] : s.wh[i], hi: s.hi ? s.hi[i] : s.wh[i], wt: s.wt[i], wd: s.wd[i],
     ws: Math.round(s.ws[i]), wsx: s.ws[i], wg: s.wg[i], wdir: s.wdir[i], kind: KIND[s.kind[i]] || 'cross', day: s.day[i] === '1',
     wc: s.wc ? s.wc[i] : -1, tc: s.tc ? s.tc[i] : null, tide: s.tide ? s.tide[i] : null, sst: s.sst ? s.sst[i] : null,
-    tl: s.tl ? s.tl[i] : null, tf: s.tf ? s.tf[i] : '-',      // the tide's state, 0 low water to 1 high water, and its flow: from the bot, these hours are thinned
+    tl: s.tl ? s.tl[i] : null, tf: s.tf ? s.tf[i] : '-', wl: s.wl ? s.wl[i] : 1, xs: s.xs ? s.xs[i] : null,      // the tide's state, 0 low water to 1 high water, and its flow: from the bot, these hours are thinned
     en: 0.5 * s.wh[i] * s.wh[i] * s.wt[i],      // wave power in kW per metre of wave crest: height squared times period
   });
   // tide: worth showing only where the sea actually moves (the Black Sea and the Med barely do)
@@ -1154,6 +1196,7 @@ D.spots.forEach(s => {
   });
   s.wins = (s.windows || []).map(w => ({s: w.s * 1000, e: w.e * 1000, best: w.best, cond: w.cond, conf: w.conf}));
   s.baseWins = s.wins;
+  layLive(s);
   s.band = !!s.lo;
   summarize(s);
   s.norm = norm(s.name + ' ' + (s.region || '') + ' ' + (D.countries[s.country] || s.country));
@@ -1201,12 +1244,16 @@ function trainsOf(col, i, model) {
   return out;
 }
 // the surf those trains make at a spot, and the period and direction of the train behind most of it: surf_of() in surfwindows.py
+function behind(s, dir) {         // a swell from behind the pier or the harbour wall: half of it, from 15 degrees inside that sector on
+  const B = s.blocked;
+  return B && inArc(dir, B) ? 1 - 0.5 * Math.min(1, Math.min(angDiff(dir, B[0]), angDiff(dir, B[1])) / 15) : 1;
+}
 function surfOf(trains, s) {
   const P = D.profiles[s.profile] || D.profiles.windswell;
   let sum = 0, top = 0, best = -1;
   trains.forEach((t, i) => {
     // an older data file has no reference period: then a train counts with its height at sea, as it used to
-    const size = t[0] * (s.exposure || 1) * reach(s, t[1], t[2]) * (P.ref_t ? Math.sqrt(t[2] / P.ref_t) : 1);
+    const size = t[0] * (s.exposure || 1) * reach(s, t[1], t[2]) * behind(s, t[1]) * (P.ref_t ? Math.sqrt(t[2] / P.ref_t) : 1);
     sum += Math.pow(size, 1.6);
     if (size > best) { best = size; top = i; }
   });
@@ -1272,6 +1319,7 @@ function prepSki(K) {
       h.e = b ? Math.min(b.ms, h.ms + 3 * HOUR) : h.ms + HOUR;      // later days are 3-hourly
       h.i = i;
     });
+    layLive(s);
     s.wins = s.baseWins = (s.windows || []).map(w => ({s: w.s * 1000, e: w.e * 1000, best: w.best, cond: w.cond, conf: w.conf}));
     summarize(s);
     s.norm = norm(s.name + ' ' + (s.region || '') + ' ' + (K.countries[s.country] || s.country));
@@ -1320,14 +1368,13 @@ const SOURCES = [
   ['meteofrance_wave', 'Météo-France MFWAM'],
 ];
 const SRC_KEY = 'surfwindows.source';
-const SURFD = worlds.surf.D, canSource = !!(SURFD.profiles && SURFD.profiles.windswell && SURFD.profiles.windswell.size) && SURFD.spots[0].mlat != null;   // needs a data file new enough
+const SURFD = worlds.surf.D, canSource = !!(SURFD.rules && SURFD.rules.scoring) && !!SURFD.spots[0].wl && SURFD.spots[0].mlat != null;   // needs a data file new enough
 let source = 'blend';
 try {
   const v = localStorage.getItem(SRC_KEY);
   if (canSource && SOURCES.some(x => x[0] === v)) source = v;
 } catch (e) { /* private mode: stay on the blend */ }
 { const want = readHash().src; if (canSource && SOURCES.some(x => x[0] === want)) source = want; }     // #src=<model>, for checks and links
-const stepPts = (table, x) => { for (const row of table) if (row[0] == null || x < row[0]) return row[1]; return 0; };
 // the same rules as score_hour() in surfwindows.py, driven by the tables in data.js; change both together
 // Home water, or the home mountain: why this place's scores get the points they get (or none), in the reader's
 // language when the data has it. `bias_why` in spots.json and resorts.json, one sentence per language.
@@ -1337,32 +1384,33 @@ function homeWhy(s) {
   const text = typeof w === 'string' ? w : w[(navigator.language || 'en').slice(0, 2)] || w.en || '';
   return text ? ' ' + text : '';
 }
+function curve(points, x) {       // a table read between its points
+  if (x <= points[0][0]) return points[0][1];
+  for (let i = 1; i < points.length; i++) { const [a, c] = points[i - 1], [b, d] = points[i]; if (x <= b) return c + (d - c) * (x - a) / (b - a); }
+  return points[points.length - 1][1];
+}
+function wayOut(h, P, R, from, gusts) {      // getting out through the white water: what one paddles between two waves against what the next takes back
+  const sea = Math.max(0, -Math.cos(from * Math.PI / 180)) * (h.wsx + gusts * Math.max(0, h.wg - 1.35 * h.wsx));
+  return curve(R.share, 0.39 * Math.pow(9.81, 0.2) * Math.pow(P.ref_t * h.sf * h.sf, 0.4) / Math.max(h.wt, 3) * (1 + R.wind * sea));
+}
+// The worth of the waves, times what their period, the wind and the way out leave of it. The share the wind leaves comes with the hour (`wl`): it
+// knows the wind of the hours before, which the page has not for every hour.
 function scoreHour(h, s) {
-  const P = D.profiles[s.profile] || D.profiles.windswell, t = h.wt, w = h.wsx;
-  const hgt = h.sf;                                               // what breaks at the beach
-  let pts = stepPts(P.size, hgt) + stepPts(P.period, t), kind;
-  if (s.blocked && inArc(h.wd, s.blocked)) pts -= 2;
-  else if (inArc(h.wd, s.good)) pts += 1;
-  const rel = angDiff(h.wdir, mod(s.facing + 180));
-  if (rel <= 45) { kind = 'offshore'; pts += w <= 20 ? 2.5 : 0.5; }
-  else if (rel <= 110) { kind = 'cross'; pts += w < 8 ? 1.5 : w < 14 ? 0 : -2; }
-  else { kind = 'onshore'; pts += w < 6 ? 1 : w < 12 ? -1 : w < 18 ? -2.5 : -4; }
-  if (w < 5) kind = 'glassy';
-  const R = D.rules || {}, T = R.tide, band = T && T.bands[s.tide_pref];      // the tide, at a spot that says at which one it works
+  const P = D.profiles[s.profile] || D.profiles.windswell, A = D.rules || {}, R = A.scoring[s.profile] || A.scoring.windswell, w = h.wsx, wave = s.wave || 'open';
+  const rel = angDiff(h.wdir, mod(s.facing + 180)), kind = w < 5 ? 'glassy' : rel <= 45 ? 'offshore' : rel <= 110 ? 'cross' : 'onshore';
+  const t = (wave === 'point' || wave === 'bay') && R.long ? Math.min(h.wt, R.long) : h.wt;
+  let pts = R.top * Math.pow(curve(R.size[wave] || R.size.open, h.sf) * curve(R.period, t) * h.wl, R.power);
+  if (R.out) pts *= wayOut(h, P, R.out, rel, A.gusts);
+  const T = A.tide, band = T && T.bands[s.tide_pref];             // the tide, at a spot that says at which one it works
   if (band && h.tl != null) {
     const away = Math.max(band[0] - h.tl, h.tl - band[1]), flow = s.tide_flow;
-    if (away > 0) pts += Math.round((s.tide_out ?? T.outside) * Math.min(1, away / T.fade) * 10) / 10;
-    else if (!(flow === 'rising' && h.tf !== 'r' || flow === 'falling' && h.tf === 'r')) pts += T.inside;
+    const add = away > 0 ? Math.round((s.tide_out ?? T.outside) * Math.min(1, away / T.fade) * 10) / 10 : flow === 'rising' && h.tf !== 'r' || flow === 'falling' && h.tf === 'r' ? 0 : T.inside;
+    pts += add * Math.min(1, pts / 4);
   }
-  const B = s.bias || 0;                                          // home water: what this coast is judged by
-  const UP = D.home_up_to;                                        // home water helps a modest hour up to here, and no further
-  if (B <= 0 || UP == null) pts += B; else if (pts < UP) pts = Math.min(pts + B, UP);
-  if (hgt < P.flat) pts = Math.min(pts, 1);
-  if (t < P.chop_t && hgt < P.chop_h) pts = Math.min(pts, 2 + B);
+  if (R.short) pts = Math.min(pts, curve(R.short, h.wt));
   if (!s.rt && angDiff(h.wd, s.from) > 100) pts = Math.min(pts, 1);      // a coast table says so itself
-  if (P.mild && hgt < P.mild) pts = Math.min(pts, 5);
-  if (P.too_big && hgt >= P.too_big) pts = Math.min(pts, 3);
-  if (R.thunder && R.thunder.includes(h.wc)) pts = Math.min(pts, R.thunder_cap);      // lightning
+  if (w >= A.gale.wind || h.wg >= A.gale.gust) pts = Math.min(pts, A.gale.cap);
+  if (A.thunder && A.thunder.includes(h.wc)) pts = Math.min(pts, A.thunder_cap);      // lightning
   return {score: Math.round(Math.max(0, Math.min(10, pts)) * 10) / 10, kind};
 }
 function windowsOf(s) {       // runs of good daylight hours, like find_windows() does for the calendar
@@ -1604,8 +1652,10 @@ function itemHTML(s) {
   const line = !w && !h ? `<span class="pw">No forecast for ${WHENS.find(x => x[0] === when)[1]}</span>` : w ? `<span class="pw"><i class="dot"></i>${dayName(w.s, tz)} ${hhmm(w.s, tz)}–${hhmm(w.e, tz)}, ${esc(w.cond.split(',')[0])}</span>`
     : s.ski ? `<span class="pw">${dayName(h.ms, tz)} ${hhmm(h.ms, tz)}, ${h.fr} cm new, ${SKY_SKI_WORD[h.kind] || ''}</span>`
     : `<span class="pw">${dayName(h.ms, tz)} ${hhmm(h.ms, tz)}, ${m1(h.wh)} m at ${Math.round(h.wt)} s, ${h.kind}</span>`;
+  const today = o.day && o.day === dayKeys(tz).today && getDays(s).find(d => d.key === o.day), left = today ? today.dl.filter(x => x.ms + HOUR > NOW && (!w || (x.ms >= w.s && x.ms < w.e))) : [];
+  const turn = turnOf(s, left), news = turn ? `<span class="pw pnow">Now looking ${turn.up ? 'better' : 'lower'}: ${fmt(turn.to)}</span>` : '';
   const tag = state.q.trim() || state.tab === 'my' ? `<small>${esc(s.country)}</small>` : '';
-  return `<li class="item${s.id === state.sel ? ' sel' : ''}"><button type="button" class="pick" data-pick="${s.id}"><span class="pn">${esc(s.name)}${tag}</span>${line}${ownRide(s, o)}</button><b class="num band-${band(score || 0)}">${camMark(s)}${score == null ? '–' : fmt(score)}</b>${starHTML(s, favs.has(s.id))}</li>`;
+  return `<li class="item${s.id === state.sel ? ' sel' : ''}"><button type="button" class="pick" data-pick="${s.id}"><span class="pn">${esc(s.name)}${tag}</span>${line}${news}${ownRide(s, o)}</button><b class="num band-${band(score || 0)}">${camMark(s)}<span>${score == null ? '–' : fmt(score)}${o.day && getDays(s).some(d => d.key === o.day) ? barsHTML(getDays(s).find(d => d.key === o.day).dl) : ''}</span></b>${starHTML(s, favs.has(s.id))}</li>`;
 }
 function renderList() {
   const arr = listSpots(), q = state.q.trim();
@@ -1792,9 +1842,16 @@ function daySummary(s, d) {
   if (win) lines.push(dayLine(win.best >= 8 ? 'best' : 'good', `${was ? 'Good hours were' : 'Go'} ${hhmm(win.s, tz)}–${hhmm(win.e, tz)}`, ten(win.best)));
   else lines.push(dayLine(best.score >= MIN ? 'good' : best.score >= 3 ? 'fair' : 'bad',
     was ? `Best was around ${clock}` : best.score >= MIN ? `A short chance around ${clock}` : `Best around ${clock}`, ten(best.score)));
+  const shape = was ? '' : shapeWords(hrs, tz, win && win.e);
+  if (shape) lines[0] = dayLine(lines[0].v, shape, ten(best.score));
   if (past) lines.push(dayLine('plain', `Good hours were ${hhmm(past.s, tz)}–${hhmm(past.e, tz)}`, ten(past.best)));
+  const turn = isToday && turnLine(s, hrs, was);
+  if (turn) lines.push(turn);
   const storm = stormLine(hrs, tz, was, 'Thunder, better ashore');
   if (storm) lines.push(storm);
+  // too big for most people, and what it is to the ones who want it so
+  const xs = out.map(h => h.xs).filter(v => v != null);
+  if (xs.length) lines.push(dayLine('plain', 'Expert day, too heavy for most', ten(Math.max(...xs))));
   const size = got * scale;
   const high = size < 0.3 ? 'Ankle high' : size < 0.6 ? 'Knee high' : size < 1 ? 'Waist high' : size < 1.4 ? 'Chest high' : size < 1.9 ? 'Head high' : size < 2.8 ? 'Overhead' : 'Well overhead';
   if (got < P.flat && wh >= P.flat) lines.push(dayLine('bad', open < 0.6 ? 'Little gets in' : 'Little breaks here', `${m1(wh)} m at sea`));
@@ -2370,13 +2427,16 @@ function viewbarHTML(s) {      // table or charts, and on the right which wave m
     + `<button type="button" data-view="charts" aria-pressed="${view === 'charts'}">Charts</button></div>`
     + (view === 'table' ? info('table', 'the table') : '') + (s.ski ? '' : sourceHTML(s)) + '</div>';
 }
+// A row under the scores while today has left its call: the newest forecast's score for each of today's hours
+const moved = s => !(s.shown && s.shown !== 'blend') && s.hrs.some(h => h.day && h.live != null && Math.abs(h.live - h.score) >= 1);
+const liveCell = (h, at, c) => h.live == null ? `<td${at}${c}"></td>` : `<td${at}sc ${Math.abs(h.live - h.score) >= 1 ? band(h.live) : 'dimc'}${c}">${fmt(h.live)}</td>`;
 function tableHTML(s) {
   if (s.ski) return skiTableHTML(s);
   const tz = s.tz, today = dayKeys(tz).today;
   const tint = (rgb, a) => ` style="background:rgba(${rgb},${Math.max(0, Math.min(0.85, a)).toFixed(2)})"`;
   const windRgb = {offshore: '95,179,161', glassy: '95,179,161', cross: '155,179,180', onshore: '217,139,115'};
   let cols = '', head = '', hours = '';
-  const r = {score: '', surf: '', wave: '', per: '', sdir: '', wind: '', gust: '', wdir: '', tide: '', en: '', sky: '', air: ''};
+  const r = {score: '', live: '', surf: '', wave: '', per: '', sdir: '', wind: '', gust: '', wdir: '', tide: '', en: '', sky: '', air: ''};
   getDays(s).forEach(d => {
     const p0 = parts(d.ms, tz);
     head += `<th colspan="${d.dl.length}" class="wd0" data-day="${d.key}">${d.key === today ? 'Today' : p0.wd + ' ' + p0.d}</th>`;
@@ -2385,6 +2445,7 @@ function tableHTML(s) {
       cols += `<col data-i="${h.i}"${h.i === state.hour ? ' class="selc"' : ''}>`;
       hours += `<th${at}hh${c}${inWin(s, h.ms) ? ' win' : ''}${NOW >= h.ms && NOW < h.e ? ' nowc' : ''}">${pad(hp(h, tz).h)}</th>`;
       r.score += `<td${at}sc ${band(h.score)}${c}">${fmt(h.score)}</td>`;
+      r.live += liveCell(h, at, c);
       r.surf += `<td${at}${c}"${tint('95,179,161', h.sf / 2.5 * 0.8)}>${m1(h.sf)}</td>`;
       r.wave += `<td${at}dimc${c}">${m1(h.wh)}</td>`;
       r.per += `<td${at}${c}"${tint('99,166,200', (h.wt - 4) / 10 * 0.8)}>${Math.round(h.wt)}</td>`;
@@ -2401,7 +2462,7 @@ function tableHTML(s) {
   const row = (label, cells) => `<tr><th scope="row" class="rl">${label}</th>${cells}</tr>`;
   return '<div class="wgwrap" tabindex="0" aria-label="Forecast table. Scroll sideways for other days."><table class="wg">'
     + `<colgroup><col>${cols}</colgroup><thead><tr><th class="rl"></th>${head}</tr><tr><th class="rl">Hour</th>${hours}</tr></thead><tbody>`
-    + row('Score', r.score) + row('Surf m', r.surf) + row('Sea m', r.wave) + row('Period s', r.per) + row('Swell', r.sdir)
+    + row('Score', r.score) + (moved(s) ? row('Now', r.live) : '') + row('Surf m', r.surf) + row('Sea m', r.wave) + row('Period s', r.per) + row('Swell', r.sdir)
     + row('Wind kn', r.wind) + row('Gust kn', r.gust) + row('Wind', r.wdir)
     + (s.tidal ? row('Tide m', r.tide) : '') + row('Energy', r.en) + row('Sky', r.sky) + row('Air °C', r.air)
     + '</tbody></table></div>';
@@ -2467,7 +2528,7 @@ function renderDetail() {
     const best = maxBy(d.dl, h => h.score), name = dayName(d.ms, tz), on = (view === 'table' || state.zoom) && d.key === state.day;
     const pt = parts(d.ms, tz);
     return `<button type="button" class="daytab${on ? ' on' : ''}${name === 'Today' ? ' today' : ''}${d.all[d.all.length - 1].ms < NOW && name !== 'Today' ? ' gone' : ''}" data-day="${d.key}" aria-pressed="${on}" aria-label="${FL[tz].format(d.ms)} ${pt.d}, best score ${fmt(best.score)} out of 10">`
-      + `<span class="dw">${name === 'Today' ? 'Today' : pt.wd}</span><span class="dd">${pt.d}</span><b class="num band-${band(best.score)}">${fmt(best.score)}<small>/10</small></b></button>`;
+      + `<span class="dw">${name === 'Today' ? 'Today' : pt.wd}</span><span class="dd">${pt.d}</span><b class="num band-${band(best.score)}">${fmt(best.score)}<small>/10</small></b>${barsHTML(d.dl)}</button>`;
   }).join('');
   const top = maxBy(day.dl, h => h.score);
   const before = `<div class="spotbar"><div class="sb"><button type="button" class="back" data-home="1" aria-label="Back to all ${V().many}">${BACK}</button>`
@@ -4055,12 +4116,15 @@ const GUIDES = {
     title: 'Score', tag: 'How good the surf should be, hour by hour, from 0 to 10.', anim: animScore(),
     read: [
       'Each hump is one day of daylight: the higher the line, the better the surf. Nights are left out.',
-      'The darker stretch left of the now line is the last three days, scored with the same rules. Compare it with a day you were in the water.',
+      'The darker stretch left of the now line is the last three days, with the scores they were given before. Compare them with a day you were in the water.',
+      `Today is called at ${D.lock || 6}:00, by the clock of the place, and that score stands all day. When the newest forecast moves away from it, the card says so beside it.`,
       'Move over any chart: the value for that hour appears on its right edge and the time at the bottom.',
       `Orange is the part above the dashed line (${MIN}). ${D.min_window_hours} or more such hours in a row become a calendar event.`,
       'A sun marks the middle of each day and a moon each night; the dark stripes are the hours without daylight. The thin vertical line is now.',
       'The charts show five days at a time. Drag them sideways, or use the arrows beside the day buttons, to move through the two weeks.',
       'Click a day button, or the chart itself, to open that day on its own. Click again to close it.',
+      'The score begins with what the waves are worth by their size. Their period, the wind and the way out through the white water each leave a share of that, so one bad thing spoils an hour and nothing good buys it back.',
+      'The small bars under a day are its hours: the coloured ones are the good ones. A day shows its best score, and the bars say when that is.',
       'Where a spot is known to work at a certain tide, an hour at that tide scores half a point higher and an hour far from it up to one and a half lower.',
       'An hour with a thunderstorm in the forecast scores 2 at most, whatever the waves: lightning is a reason to stay on the beach.',
     ],
@@ -4117,7 +4181,7 @@ const GUIDES = {
       'Tap a column to put that hour on the map and in the wind and swell notes.',
     ],
     tips: ['Look for a column where the score, the period and a green wind line up.'],
-    watch: 'Faded columns are behind us. The last three days are a look back with today\'s rules, not what was forecast then.',
+    watch: 'Faded columns are behind us. The last three days keep the score they were given before.',
   }),
   source: () => ({
     title: 'Wave source', tag: 'Which wave model the numbers come from.',
@@ -4363,7 +4427,11 @@ function skiDaySummary(s, d) {
     allDay && !was ? 'Good from first lift to last' : `${was ? 'Good hours were' : 'Go'} ${hhmm(win.s, tz)}–${hhmm(win.e, tz)}`, ten(win.best)));
   else lines.push(dayLine(best.score >= MIN ? 'good' : best.score >= 3 ? 'fair' : 'bad',
     was ? `Best was around ${clock}` : best.score >= MIN ? `A short chance around ${clock}` : `Best around ${clock}`, ten(best.score)));
+  const shape = was ? '' : shapeWords(hrs, tz, win && win.e);
+  if (shape) lines[0] = dayLine(lines[0].v, shape, ten(best.score));
   if (past) lines.push(dayLine('plain', `Good hours were ${hhmm(past.s, tz)}–${hhmm(past.e, tz)}`, ten(past.best)));
+  const turn = isToday && turnLine(s, hrs, was);
+  if (turn) lines.push(turn);
   const storm = stormLine(hrs, tz, was, 'Thunder, better indoors');
   if (storm) lines.push(storm);
   const falls = during + rain >= 1 && fl != null, rainTo = falls && fl - 300 > s.base ? Math.round((fl - 300) / 100) * 100 : null;      // where rain turns to snow, when that is on the slopes
@@ -4547,7 +4615,7 @@ function skiTableHTML(s) {
   const tz = s.tz, today = dayKeys(tz).today, SNOW = '220,232,255';
   const tint = (rgb, a) => ` style="background:rgba(${rgb},${Math.max(0, Math.min(0.85, a)).toFixed(2)})${rgb === SNOW && a > 0.42 ? ';color:#10223B' : ''}"`;      // deep snow is a pale cell: dark figures
   let cols = '', head = '', hours = '';
-  const r = {score: '', snow: '', fresh: '', depth: '', sky: '', temp: '', feels: '', wind: '', gust: '', wdir: '', fl: ''};
+  const r = {score: '', live: '', snow: '', fresh: '', depth: '', sky: '', temp: '', feels: '', wind: '', gust: '', wdir: '', fl: ''};
   getDays(s).forEach(d => {
     const p0 = parts(d.ms, tz);
     head += `<th colspan="${d.dl.length}" class="wd0" data-day="${d.key}">${d.key === today ? 'Today' : p0.wd + ' ' + p0.d}</th>`;
@@ -4556,6 +4624,7 @@ function skiTableHTML(s) {
       cols += `<col data-i="${h.i}"${h.i === state.hour ? ' class="selc"' : ''}>`;
       hours += `<th${at}hh${c}${inWin(s, h.ms) ? ' win' : ''}${NOW >= h.ms && NOW < h.e ? ' nowc' : ''}">${pad(hp(h, tz).h)}</th>`;
       r.score += `<td${at}sc ${band(h.score)}${c}">${fmt(h.score)}</td>`;
+      r.live += liveCell(h, at, c);
       r.snow += `<td${at}${c}"${tint(SNOW, h.sf / 3 * 0.8)}>${h.sf >= 0.05 ? m1(h.sf) : ''}</td>`;
       r.fresh += `<td${at}${c}"${tint(SNOW, h.fr / 30 * 0.8)}>${h.fr || ''}</td>`;
       r.depth += `<td${at}dimc${c}">${h.sd == null ? '' : h.sd}</td>`;
@@ -4571,7 +4640,7 @@ function skiTableHTML(s) {
   const row = (label, cells) => `<tr><th scope="row" class="rl">${label}</th>${cells}</tr>`;
   return '<div class="wgwrap" tabindex="0" aria-label="Forecast table. Scroll sideways for other days."><table class="wg">'
     + `<colgroup><col>${cols}</colgroup><thead><tr><th class="rl"></th>${head}</tr><tr><th class="rl">Hour</th>${hours}</tr></thead><tbody>`
-    + row('Score', r.score) + row('Snow cm', r.snow) + row('24 h cm', r.fresh) + row('Base cm', r.depth) + row('Sky', r.sky)
+    + row('Score', r.score) + (moved(s) ? row('Now', r.live) : '') + row('Snow cm', r.snow) + row('24 h cm', r.fresh) + row('Base cm', r.depth) + row('Sky', r.sky)
     + row('Temp °C', r.temp) + row('Feels', r.feels) + row('Wind km/h', r.wind) + row('Gusts', r.gust) + row('Wind', r.wdir)
     + row('0 °C at m', r.fl) + '</tbody></table></div>';
 }
@@ -4673,6 +4742,7 @@ const SKI_GUIDES = {
     title: 'Score', tag: 'How good the skiing should be, hour by hour, from 0 to 10.', anim: animScore(),
     read: [
       'Only lift hours get a score, 09:00 to 16:00. The dark stripes are when the lifts are closed.',
+      `Today is called at ${D.lock || 6}:00, by the clock of the place, and that score stands all day. When the newest forecast moves away from it, the card says so beside it.`,
       'New snow counts most: 10 cm or more in a day makes a powder day. Then sun, a deep base, little wind, and dry cold between about −12 and −2 °C.',
       'Fog, rain on the snow, gusts that stop the lifts, and a model that sees almost no snow all hold the score down.',
       'An hour with a thunderstorm in the forecast scores 2 at most: the lifts stop when there is lightning.',
@@ -4748,7 +4818,7 @@ const SKI_GUIDES = {
       'Wind is blue when light, grey for a breeze, coral when strong. The last row is the freezing level in metres.',
     ],
     tips: ['Look for a column with new snow in the 24 h row, a sun, and blue wind.'],
-    watch: "Faded columns are behind us. The last three days are a look back with today's rules.",
+    watch: "Faded columns are behind us. The last three days keep the score they were given before.",
   }),
 };
 

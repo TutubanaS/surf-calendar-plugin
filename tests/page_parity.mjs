@@ -25,7 +25,7 @@ function take(name) {          // the source of `function name(...) {...}` or a 
 
 const data = JSON.parse(execFileSync(process.env.PYTHON || 'python', [join(root, 'tests', 'export_cases.py')],
   {encoding: 'utf8', maxBuffer: 64 * 1024 * 1024}));
-const names = ['mod', 'angDiff', 'inArc', 'stepPts', 'TRAINS', 'reach', 'trainsOf', 'surfOf', 'scoreHour'];
+const names = ['mod', 'angDiff', 'inArc', 'TRAINS', 'reach', 'trainsOf', 'behind', 'surfOf', 'curve', 'wayOut', 'scoreHour'];
 const page = new Function('D', names.map(take).join('\n') + '\nreturn {reach, trainsOf, surfOf, scoreHour};')(data.page);
 
 let bad = 0;
@@ -34,8 +34,8 @@ const fail = (what, got, want, c) => { if (bad++ < 12) console.error(`MISMATCH $
 for (const c of data.cases) {
   const s = data.spots[c.spot], r = page.surfOf(c.trains, s);
   if (Math.abs(r.sf - c.sf) > 0.011) fail('size', r.sf, c.sf, c);
-  if (r.wt !== c.wt || r.wd !== c.wd) fail('dominant train', [r.wt, r.wd], [c.wt, c.wd], c);
-  const got = page.scoreHour({sf: c.sf, wt: c.wt, wd: c.wd, wsx: c.wind[0], wdir: c.wind[1], tl: c.tl, tf: c.tf, wc: c.wc}, s);
+  if (r.wt !== c.dom[0] || r.wd !== c.dom[1]) fail('dominant train', [r.wt, r.wd], c.dom, c);
+  const got = page.scoreHour({sf: c.sf, wt: c.wt, wd: c.wd, wsx: c.wind[0], wg: c.wg, wl: c.wl, wdir: c.wind[1], tl: c.tl, tf: c.tf, wc: c.wc}, s);
   if (Math.abs(got.score - c.score) > 0.05) fail('score', got.score, c.score, c);
   if (got.kind !== c.kind) fail('wind kind', got.kind, c.kind, c);
 }

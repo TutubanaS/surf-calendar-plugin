@@ -1,5 +1,6 @@
 import io
 import json
+import shutil
 import math
 import re
 import sys
@@ -16,9 +17,8 @@ import surfwindows as sw  # noqa: E402
 
 UTC = timezone.utc
 CFG = sw.load_config()
-HOME = {s["id"]: s["bias"] for s in CFG["spots"]}       # the home-water points of config.json, as loaded
-for _spot in CFG["spots"] + CFG["resorts"]:             # the tests below are about the rules themselves:
-    _spot["bias"] = 0.0                                 # home water and the home mountain are judged in tests of their own
+for _resort in CFG["resorts"]:                          # the tests below are about the rules themselves:
+    _resort["bias"] = 0.0                               # the home mountain is judged in a test of its own
 SPOTS = {s["id"]: s for s in CFG["spots"]}
 SCHEV = {k: v for k, v in SPOTS["scheveningen"].items() if k != "cells"}      # read at the nearest points; the grid has tests of its own
 
@@ -28,67 +28,81 @@ def hr(h, t, d, wind, wdir, daylight=True, time=None):
                    wave_dir=d, wind_kn=wind, wind_dir=wdir, gust_kn=wind * 1.3, daylight=daylight)
 
 
+def told(size, period, knots, off, spot=None, gust=None, past=()):
+    """The score of an hour by the size at the beach and how far the wind is off the way from the land to the sea."""
+    spot = spot or SCHEV
+    land = spot["facing_deg"] + 180
+    hour = sw.Hour(time=datetime(2026, 11, 24, 10, tzinfo=UTC), wave_h=size, wave_t=period, wave_dir=spot["facing_deg"], wind_kn=knots,
+                   wind_dir=(land + off) % 360, gust_kn=gust or knots * 1.35, daylight=True, surf_h=size,
+                   past=[(n, kn, (land + o) % 360) for n, kn, o in past])
+    score = sw.score_hour(hour, spot)
+    return (score, hour.expert) if spot.get("_expert") else score
+
+
 def test_short_period_small_swell_is_flat():
     # the Nov 2026 miss: ~0.8-1 m at 5 s looked fine on the model, was flat
-    assert sw.score_hour(hr(0.9, 5, 300, 6, 100), SCHEV) <= 2
+    assert sw.score_hour(hr(0.9, 5, 300, 6, 100), SCHEV) <= 2.5
 
 
-def test_home_water_lifts_a_coast_without_sending_anyone_to_a_flat_sea():
-    cfg = sw.load_config()
-    spots = {s["id"]: s for s in cfg["spots"]}
-    # a country's points reach its spots, an ocean coast gets none, and every spot says why in a sentence or not at all
-    assert HOME["scheveningen"] == cfg["bias"]["NL"] > 0 and HOME["ribeira-dilhas"] == 0
-    # every spot says why in every language the app speaks, also the ones that get nothing
-    for spot in cfg["spots"] + cfg["resorts"]:
+def test_days_at_scheveningen():
+    # 1 January 2027, the owner in the water from noon to three: really good at noon, somebody in the barrel on a soft-top, about a 7
+    assert 6.5 <= told(1.0, 6.3, 13, 15, gust=23) <= 7.5
+    # Sunday 3 January 2027: 1.7 m with 14 knots from the sea, a wall of white water to get through. Not a day for the calendar
+    assert told(1.67, 7.8, 13.9, 163, gust=20) < CFG["min_score"] and told(1.59, 7.2, 15.1, 146, gust=20) < 4.5
+    # the same waves with the wind from the land are another story
+    assert told(1.67, 7.8, 13.9, 0, gust=20) >= 8
+
+
+def test_one_bad_thing_spoils_an_hour_and_nothing_buys_it_back():
+    for profile, spot, size, period in (("windswell", SCHEV, 1.2, 8), ("groundswell", SPOTS["ribeira-dilhas"], 1.6, 13)):
+        best = told(size, period, 4, 0, spot)
+        assert best >= 8.5, profile
+        assert told(size, period, 19, 180, spot) <= 3.7 and told(size, period, 26, 180, spot) <= 2     # blown out
+        assert told(size, period, 40, 0, spot) <= 1.5                                    # a gale from the land as well
+        assert told(size, period, 25, 0, spot) <= sw.GALE["cap"] and told(size, period, 12, 0, spot, gust=36) <= sw.GALE["cap"]
+        assert told(0.1, period, 4, 0, spot) == 0 and told(5.5, period, 4, 0, spot) == 0          # nothing to ride, nobody belongs there
+    assert told(1.2, 4, 4, 0) <= 2.5                                                     # four seconds apart
+
+
+def test_the_score_has_no_steps():
+    """A degree, a knot or a tenth of a second is never worth more than a little: the sum of points before went from 3.5 to 7 when
+    the wind turned by one degree."""
+    for spot, size, period in ((SCHEV, 1.2, 6.3), (SPOTS["ribeira-dilhas"], 1.4, 11), (SPOTS["supertubos"], 1.4, 13)):
+        line = lambda f, xs: [f(x) for x in xs]      # noqa: E731
+        for row in (line(lambda o: told(size, period, 15, o, spot), range(0, 181)), line(lambda k: told(size, period, k, 30, spot), range(0, 25)),
+                    line(lambda t: told(size, 4 + t / 10, 8, 20, spot), range(0, 120)), line(lambda m: told(m / 50, period, 8, 20, spot), range(0, 250))):
+            assert max(abs(a - b) for a, b in zip(row, row[1:])) <= 0.6, spot["id"]
+        for o in (0, 45, 90, 180):           # and more wind never makes a better hour, whatever blew before
+            for past in ((), ((1, 20, 180),), ((1, 20, 90), (3, 25, 180))):
+                row = line(lambda k: told(size, period, k, o, spot, past=past), range(0, 45))
+                assert row == sorted(row, reverse=True), (spot["id"], o, past)
+
+
+def test_a_sea_that_was_blown_over_is_not_glass_at_once():
+    calm = told(1.2, 8, 5, 0)
+    hour_ago, three, six = (told(1.2, 8, 5, 0, past=((n, 20, 180),)) for n in (1, 3, 6))
+    assert hour_ago < three < six == calm and calm - hour_ago <= 1.5
+    hours = [hr(1.2, 8, 310, kn, d, time=datetime(2026, 11, 24, 8 + i, tzinfo=UTC)) for i, (kn, d) in enumerate([(20, 300), (20, 300), (5, 120)])]
+    sw.with_past(hours)
+    assert hours[2].past == [(1, 20, 300), (2, 20, 300)] and hours[0].past == []
+
+
+def test_too_big_goes_by_the_kind_of_wave_and_an_expert_hears_of_it():
+    open_, heavy, point = ({**SPOTS["ribeira-dilhas"], "wave": w, "_expert": True} for w in ("open", "heavy", "point"))
+    size = {s["id"]: s.get("wave") for s in CFG["spots"]}
+    assert size["supertubos"] == "heavy" and size["anchor-point"] == "point" and size["imsouane-bay"] == "bay"
+    assert {w for w in size.values() if w} == set(sw.SCORING["groundswell"]["size"]) - {"open"}
+    a, b, c = (told(2.4, 13, 5, 0, s)[0] for s in (heavy, open_, point))
+    assert a < b < c
+    score, expert = told(2.7, 14, 6, 0, heavy)
+    assert score <= 5 and expert >= 7                                     # too heavy for most, a day for who wants it so
+    assert told(2.7, 14, 20, 180, heavy)[1] is None and told(1.2, 14, 6, 0, heavy)[1] is None and told(6.0, 16, 6, 0, heavy) == (0.0, None)
+
+
+def test_every_surf_spot_says_what_it_is_judged_by():
+    for spot in sw.load_config()["spots"]:
         assert set(spot["bias_why"]) == {"en", "tr", "nl", "pt", "es", "de", "fr", "ar"} and all(spot["bias_why"].values()), spot["id"]
-        assert spot["name"] in spot["bias_why"]["en"]
-    home = spots["scheveningen"]
-    # the Nov 2026 miss again (0.9 m at 5 s, flat at the beach): rated a little higher at home, still far from the calendar
-    plain, lifted = sw.score_hour(hr(0.9, 5, 300, 6, 100), SCHEV), sw.score_hour(hr(0.9, 5, 300, 6, 100), home)
-    assert plain <= 2 and lifted == plain + home["bias"] and lifted < CFG["min_score"]
-    # a flat sea and mild surf stay what they are, whatever the coast
-    assert sw.score_hour(hr(0.45, 8, 310, 4, 110), home) <= 1
-    assert sw.score_hour(hr(0.6, 8, 310, 4, 110), home) == 5
-    # a region can differ from its country, and a spot from its region
-    assert sw.load_config()["spots"][0].get("bias") is not None
-    own = dict(home, bias=-0.5)
-    assert sw.score_hour(hr(1.3, 8, 310, 6, 110), own) == pytest.approx(sw.score_hour(hr(1.3, 8, 310, 6, 110), SCHEV) - 0.5, abs=0.01) \
-        or sw.score_hour(hr(1.3, 8, 310, 6, 110), SCHEV) == 10
-
-
-def test_home_water_helps_a_modest_hour_and_leaves_a_good_one_alone():
-    # an hour that comes to the calendar's line by itself gets nothing; a lifted one stops at that line, so it
-    # never passes an hour that needed no lift; points taken off always count
-    assert sw._home(6.5, 1.0) == 6.5 and sw._home(5.0, 1.0) == 5.0
-    assert sw._home(3.0, 1.0) == 4.0 and sw._home(4.5, 1.0) == 5.0 == sw.HOME_UP_TO
-    assert sw._home(6.5, -0.5) == 6.0 and sw._home(3.0, 0.0) == 3.0
-    scores = [sw._home(x / 4, 1.0) for x in range(0, 41)]
-    assert scores == sorted(scores)
-    home = {s["id"]: s for s in sw.load_config()["spots"]}["scheveningen"]
-    good = hr(1.3, 8, 310, 6, 110)
-    assert sw.score_hour(good, home) == sw.score_hour(hr(1.3, 8, 310, 6, 110), SCHEV) >= 8
-
-
-def test_every_short_period_coast_has_home_water_and_the_ocean_has_none():
-    cfg = sw.load_config()
-    for spot in cfg["spots"]:
-        ocean = spot.get("profile", "windswell") == "groundswell"
-        assert (spot["bias"] == 0) == ocean, spot["id"]
-        assert ocean or spot["bias_why"], spot["id"]        # a coast that is lifted says why
-
-
-def test_a_region_has_home_water_where_its_country_has_none(tmp_path):
-    # Spain is an ocean country with one short-period coast: "ES/Catalonia" in config.json wins over "ES"
-    table = sw.load_config()["bias"]
-    assert table["ES"] == 0 < table["ES/Catalonia"]
-    lines = json.loads((sw.ROOT / "spots.json").read_text(encoding="utf-8"))
-    pair = [{k: v for k, v in s.items() if k != "bias"} for s in lines if s["id"] in ("barceloneta", "mundaka")]
-    (tmp_path / "config.json").write_text(json.dumps({"bias": table}), encoding="utf-8")
-    (tmp_path / "spots.json").write_text(json.dumps(pair), encoding="utf-8")
-    assert {s["id"]: s["bias"] for s in sw.load_config(tmp_path)["spots"]} == {"barceloneta": table["ES/Catalonia"], "mundaka": 0.0}
-    # and what the lines of spots.json carry themselves says the same
-    assert HOME["barceloneta"] == table["ES/Catalonia"] and HOME["mundaka"] == 0
-    assert all(HOME[s["id"]] == table.get(f'{s["country"]}/{s["region"]}', table[s["country"]]) for s in lines), "a line disagrees with config.json"
+        assert spot["name"] in spot["bias_why"]["en"] and "+1" not in spot["bias_why"]["en"] and "bias" not in spot
 
 
 def test_a_home_mountain_lifts_a_small_range_and_no_veto():
@@ -106,9 +120,8 @@ def test_a_home_mountain_lifts_a_small_range_and_no_veto():
 
 def test_half_a_metre_is_mild_surf_not_flat():
     # at Scheveningen 0.5-0.6 m and up means mild surf; under that it is flat
-    mild = sw.score_hour(hr(0.6, 8, 310, 4, 110), SCHEV)
-    assert mild == CFG["min_score"] == 5                # just enough to go in the calendar, never more
-    assert sw.score_hour(hr(0.45, 8, 310, 4, 110), SCHEV) <= 1
+    assert 5 <= told(0.55, 8, 4, 0) <= 6.5
+    assert told(0.3, 8, 4, 0) <= 2.5 and told(0.2, 8, 4, 0) <= 1.5
 
 
 def test_real_day_scores_high():
@@ -118,7 +131,7 @@ def test_real_day_scores_high():
 def test_sw_swell_blocked_and_sw_wind_cross():
     good = sw.score_hour(hr(1.3, 8, 300, 10, 120), SCHEV)
     sw_case = sw.score_hour(hr(1.3, 8, 220, 10, 220), SCHEV)
-    assert sw_case < good - 3
+    assert sw_case < good - 2
 
 
 def test_strong_onshore_kills_it():
@@ -146,7 +159,7 @@ def test_exposure_scales_the_swell():
     bay = SPOTS["imsouane-bay"]                          # sheltered bay: only part of the swell gets in
     assert bay["exposure"] < 1 and bay["swell_from"] != bay["facing_deg"]
     offshore = (bay["facing_deg"] + 180) % 360
-    assert sw.score_hour(hr(0.7, 12, 300, 5, offshore), bay) <= 1       # flat inside the bay
+    assert sw.score_hour(hr(0.7, 12, 300, 5, offshore), bay) < 5        # under half a metre inside the bay
     assert sw.score_hour(hr(3.0, 12, 300, 5, offshore), bay) >= 7
 
 
@@ -262,7 +275,7 @@ def test_stricter_calendar_feeds(tmp_path):
         hours = fake_fetch_factory(now.replace(hour=0))(spot, days)
         for h in hours:
             if h.time.day == 24 and h.time.hour >= 11:
-                h.wind_kn, h.wind_dir, h.gust_kn = 10, 210, 13
+                h.wind_kn, h.wind_dir, h.gust_kn = 14, 210, 17
         return hours
 
     cfg = dict(CFG, spots=[SCHEV, SPOTS["zandvoort"]], calendar_spots=["scheveningen"], calendar_scores=[6, 7, 10])
@@ -433,13 +446,14 @@ def test_merge_reads_where_each_hour_stands_in_the_tide():
 
 def test_the_tide_counts_at_a_spot_that_says_which_one_it_likes():
     T = sw.TIDE
+    near = lambda x: pytest.approx(x, abs=0.11)      # noqa: E731
     likes_low = dict(BEACH, tide="low")
     base = sw.score_hour(at_tide(None, None, None), likes_low)          # an hour without a tide state: no part
-    assert base == sw.score_hour(hr(1.3, 8, 310, 10, 200), BEACH) == 6.5
+    assert base == sw.score_hour(hr(1.3, 8, 310, 10, 200), BEACH) >= 5
     low, high = sw.score_hour(at_tide(0.0), likes_low), sw.score_hour(at_tide(1.0), likes_low)
-    assert low == base + T["inside"] == 7.0 and high == base + T["outside"] == 5.0
+    assert low == near(base + T["inside"]) and high == near(base + T["outside"])
     assert sw.score_hour(at_tide(0.35), likes_low) == low               # the band's own edge is still inside
-    assert sw.score_hour(at_tide(0.42), likes_low) == pytest.approx(base - 0.3)    # a fifth of the way out: a fifth of the points
+    assert sw.score_hour(at_tide(0.42), likes_low) == near(base - 0.3)  # a fifth of the way out: a fifth of the points
     assert sw.score_hour(at_tide(0.7), likes_low) == sw.score_hour(at_tide(0.9), likes_low) == high    # no further than that
     for name, (lo, hi) in T["bands"].items():           # every band rewards its own middle and nothing else
         spot = dict(BEACH, tide=name)
@@ -452,17 +466,13 @@ def test_the_tide_counts_at_a_spot_that_says_which_one_it_likes():
         assert sw.score_hour(at_tide(0.0), plain) == sw.score_hour(at_tide(1.0), plain) == base
     # a spot can also say which way the water has to run: at the right height the wrong way earns nothing
     incoming = dict(BEACH, tide="mid", tide_flow="rising")
-    assert sw.score_hour(at_tide(0.5, rising=True), incoming) == base + T["inside"]
+    assert sw.score_hour(at_tide(0.5, rising=True), incoming) == low
     assert sw.score_hour(at_tide(0.5, rising=False), incoming) == base
-    assert sw.score_hour(at_tide(0.5, rising=False), dict(incoming, tide_flow="falling")) == base + T["inside"]
-    assert sw.score_hour(at_tide(0.5, rising=False), dict(BEACH, tide="mid")) == base + T["inside"]
+    assert sw.score_hour(at_tide(0.5, rising=False), dict(incoming, tide_flow="falling")) == low
+    assert sw.score_hour(at_tide(0.5, rising=False), dict(BEACH, tide="mid")) == low
     assert sw.score_hour(at_tide(1.0, rising=True), incoming) == sw.score_hour(at_tide(1.0, rising=False), incoming) < base
     # the right tide does not make waves: a flat sea stays flat
-    assert sw.score_hour(at_tide(0.0, h=0.45), likes_low) <= 1
-    # the points go in before home water: a modest hour (4.5 by itself) is lifted from where the tide left it
-    home = dict(likes_low, bias=1.0)
-    assert sw.score_hour(at_tide(None, None, None, h=0.6), likes_low) == 4.5
-    assert sw.score_hour(at_tide(0.0, h=0.6), home) == sw.HOME_UP_TO and sw.score_hour(at_tide(1.0, h=0.6), home) == 4.0
+    assert sw.score_hour(at_tide(0.0, h=0.15), likes_low) <= 1
 
 
 def test_the_wrong_tide_costs_little_on_the_dutch_sandbanks():
@@ -472,9 +482,8 @@ def test_the_wrong_tide_costs_little_on_the_dutch_sandbanks():
     hour = hr(1.8, 6.7, 279, 15.1, 267)
     hour.surf_h, hour.tide_level, hour.tide_rising, hour.tide_range = 1.64, 0.0, True, 1.7
     assert SCHEV["tide"] == "mid-high" and SCHEV["tide_out"] == -0.5
-    home = dict(SCHEV, bias=HOME["scheveningen"])
-    assert sw.score_hour(hour, home) == 3.5 < CFG["min_score"]
-    assert sw.score_hour(hour, {k: v for k, v in home.items() if k != "tide_out"}) == 2.5
+    assert 2.8 <= sw.score_hour(hour, SCHEV) <= 3.8 < CFG["min_score"]
+    assert sw.score_hour(hour, {k: v for k, v in SCHEV.items() if k != "tide_out"}) < 2.8
     # a coast that says nothing keeps the table's, and every Dutch spot has the smaller one
     assert "tide_out" not in SPOTS["ribeira-dilhas"] and all(s["tide_out"] == -0.5 for s in SPOTS.values() if s["country"] == "NL")
 
@@ -486,7 +495,7 @@ def test_a_thunderstorm_is_never_recommended():
         return sw.score_hour(hour, SCHEV)
     assert surf(None) == surf(3) >= 8                    # the real day of the test above, under any other sky
     assert surf(95) == surf(96) == surf(99) == sw.THUNDER_CAP == 2
-    assert surf(95, h=0.45) <= 1                         # a ceiling, not a score: a flat sea stays flat
+    assert surf(95, h=0.1) <= 1                         # a ceiling, not a score: a flat sea stays flat
     # on the mountain the lifts stop in lightning, powder or not
     assert sw.score_ski(ski(fresh=25, weather=3)) == sw.score_ski(ski(fresh=25)) >= 9
     assert sw.score_ski(ski(fresh=25, weather=95)) == sw.score_ski(ski(fresh=25, weather=99)) == 2
@@ -520,7 +529,8 @@ def test_data_files_carry_the_tide_and_the_thunderstorm_rule(tmp_path):
     assert (schev["tide_pref"], schev["tide_flow"]) == ("mid-high", "rising")
     assert "tl" in plain and "tide_pref" not in plain and "tide_flow" not in plain     # "all": the state is there, no wish
     assert "tide" in med and "tl" not in med and "tf" not in med and med["tide_pref"] == "mid"       # too little tide to count
-    assert data["rules"] == {"thunder": [95, 96, 99], "thunder_cap": 2.0, "tide": sw.TIDE}
+    assert data["rules"] == {"thunder": [95, 96, 99], "thunder_cap": 2.0, "tide": sw.TIDE,
+                             "scoring": json.loads(json.dumps(sw.SCORING)), "gale": sw.GALE, "gusts": sw.GUST_COUNTS}
     # the tide is in the scores of the one beach it counts at: the three are the same beach with the same waves
     assert schev["score"] != plain["score"] and med["score"] == plain["score"]
     ski_file = sw.to_ski_data(dict(CFG, resorts=[]), {}, {}, now)
@@ -558,8 +568,8 @@ def test_real_coast_open_beach_and_sheltered_corner():
 
 def test_the_port_keeps_a_south_west_sea_out_of_barceloneta():
     # Barceloneta only breaks on an east to south-east wind swell; a sea from the south-west runs past behind the port
-    beach = SPOTS["barceloneta"]                        # the rules themselves: home water is zeroed for these tests
-    assert beach.get("profile", "windswell") == "windswell" and HOME["barceloneta"] > 0
+    beach = SPOTS["barceloneta"]                        
+    assert beach.get("profile", "windswell") == "windswell"
     llevant, garbi = hr(1.3, 8, 100, 6, 290), hr(1.3, 8, 215, 6, 290)
     assert sw.score_hour(llevant, beach) >= 7 > CFG["min_score"] > sw.score_hour(garbi, beach)
     assert llevant.wind_kind == "offshore"
@@ -586,7 +596,7 @@ def test_sheltered_corner_works_on_a_big_swell():
     spot = {"facing_deg": 180, "profile": "groundswell",
             "coast": {"reach": [0.3] * 36, "window": [150, 210], "from": 180}}
     assert sw.score_hour(hr(5.0, 14, 320, 3, 0), spot) >= 5      # 5 m passing by: a third of it gets in
-    assert sw.score_hour(hr(1.5, 14, 320, 3, 0), spot) <= 1      # an ordinary swell: flat in here
+    assert sw.score_hour(hr(1.5, 14, 320, 3, 0), spot) < 5       # an ordinary swell: small in here
 
 
 # --------------------------------------------------------------------------- wave trains
@@ -1115,10 +1125,12 @@ def test_a_run_with_a_marine_cache_fetches_the_sea_every_six_hours(tmp_path, sea
     (tmp_path / "plain").mkdir()
     (tmp_path / "kept").mkdir()
     # without a cache directory a run is what it always was: everything is asked for, every time, and nothing is kept
+    first = None
     for _ in range(2):
         sea.clear()
         sw.run(cfg, now, out_dir=tmp_path / "plain")
         assert sorted(sea) == ["grid"] * 3 + ["tide"] * 3 + ["waves"] * 7 + ["weather"] * 3 + ["wind"]
+        first = first or (tmp_path / "plain" / "docs" / "data.js").read_bytes()       # (the second run tells its news beside the first's call)
     assert sorted(p.name for p in (tmp_path / "plain").iterdir()) == ["FORECAST.md", "data", "docs"]
     # with one: the first run fetches and keeps, the run three hours later asks for the weather only
     cache = tmp_path / "cache"
@@ -1126,9 +1138,11 @@ def test_a_run_with_a_marine_cache_fetches_the_sea_every_six_hours(tmp_path, sea
     sw.run(cfg, now, out_dir=tmp_path / "kept", marine_cache=cache)
     assert sorted(sea) == ["grid"] * 3 + ["tide"] * 3 + ["waves"] * 7 + ["weather"] * 3 + ["wind"]
     assert sorted(p.name for p in cache.iterdir()) == ["mareta.json", "scheveningen.json", "zandvoort.json"]
-    assert (tmp_path / "kept" / "docs" / "data.js").read_bytes() == (tmp_path / "plain" / "docs" / "data.js").read_bytes()
+    assert (tmp_path / "kept" / "docs" / "data.js").read_bytes() == first
     for hours, expected in ((3, ["weather"] * 3 + ["wind"]), (6, ["grid"] * 3 + ["tide"] * 3 + ["waves"] * 7 + ["weather"] * 3 + ["wind"]), (9, ["weather"] * 3 + ["wind"])):
         sea.clear()
+        if hours == 9:                    # from the same files as the run with the cache: since the morning the day keeps its call
+            shutil.copytree(tmp_path / "kept", tmp_path / "plain", dirs_exist_ok=True)
         sw.run(cfg, now + timedelta(hours=hours), out_dir=tmp_path / "kept", marine_cache=cache)
         assert sorted(sea) == expected
     # and the forecast is the one a run without a cache writes at that hour
@@ -1338,7 +1352,7 @@ def test_the_places_that_waited_longest_are_fetched_first(tmp_path):
 def test_score_uses_the_surf_at_the_beach():
     passing_by = hr(2.0, 8, 310, 6, 110)
     passing_by.surf_h = 0.3                              # 2 m at sea, but hardly any of it gets in
-    assert sw.score_hour(passing_by, SCHEV) <= 1
+    assert sw.score_hour(passing_by, SCHEV) <= 2.5
     arriving = hr(0.5, 8, 310, 6, 110)
     arriving.surf_h = 1.3
     assert sw.score_hour(arriving, SCHEV) >= 8
@@ -1355,7 +1369,7 @@ def test_small_clean_ocean_surf_is_mild_not_good():
     # knee to waist high on an ocean coast is worth a longboard session, however clean and well spaced it is:
     # just enough for the calendar, never "good". The same rule as mild surf at Scheveningen.
     spot = SPOTS["ribeira-dilhas"]
-    assert sw.score_hour(hr(0.7, 12, 300, 3, 110), spot) == CFG["min_score"]
+    assert 4 <= sw.score_hour(hr(0.7, 12, 300, 3, 110), spot) <= 6
     assert sw.score_hour(hr(1.3, 12, 300, 3, 110), spot) >= 7
 
 
@@ -1744,7 +1758,8 @@ def test_hours_that_are_over_keep_the_score_they_were_given(tmp_path):
         return lambda resort, days: [sw.SkiHour(start + timedelta(hours=i), -4.0, -8.0, 0.0, 0.0, fresh, 90.0, 10.0, 20.0, 200,
                                                 8 <= i % 24 <= 15, weather=0, cloud=0, vis_m=20000.0) for i in range(72)]
 
-    before, now = start + timedelta(hours=30), start + timedelta(hours=36)
+    # eleven in the morning at Scheveningen on the 29th: what is over stays; the next day, not called yet, moves
+    before, now = start + timedelta(hours=1), start + timedelta(hours=28)
     sw.run(cfg, before, fetch=sea(25), out_dir=tmp_path)
     sw.run_ski(cfg, before, fetch=snow(0), out_dir=tmp_path)
     old, old_ski = read("data.js", "window.SURF=")["scheveningen"], read("ski.js", "window.SKI=")["st-anton"]
@@ -1753,9 +1768,61 @@ def test_hours_that_are_over_keep_the_score_they_were_given(tmp_path):
         sw.run_ski(cfg, now, fetch=snow(25), out_dir=tmp_path)
         new, new_ski = read("data.js", "window.SURF=")["scheveningen"], read("ski.js", "window.SKI=")["st-anton"]
         for column in ("score", "ws", "wg", "kind", "sf"):
-            assert new[column][:36] == old[column][:36], column
+            assert new[column][:28] == old[column][:28], column
         for column in ("score", "fr", "kind", "vis"):
-            assert new_ski[column][:36] == old_ski[column][:36], column
-        assert new["score"][36] > old["score"][36] and new["ws"][36] == 6       # the hour that has just begun is still forecast
+            assert new_ski[column][:28] == old_ski[column][:28], column
+        assert new["score"][36] > old["score"][36] and new["ws"][28] == 6       # five in the morning: today is not called yet
         assert new_ski["score"][36] > old_ski["score"][36]
+        assert "live" not in new and "live" not in new_ski
         assert all(w["s"] >= now.timestamp() for w in new["windows"])          # no window is found afterwards
+
+
+def test_a_day_is_called_at_six_and_the_newest_forecast_stands_beside_it(tmp_path):
+    """1 January 2027: Scheveningen's four o'clock went 5, 1, 5 within the day, and who had looked in the morning found
+    another forecast at noon."""
+    start = datetime(2027, 1, 1, tzinfo=UTC)
+    cfg = dict(CFG, spots=[SCHEV], resorts=[RESORTS["st-anton"]], forecast_days=3, past_days=1)
+    read = lambda: sw._read_previous(tmp_path / "docs" / "data.js", "window.SURF=")["scheveningen"]      # noqa: E731
+
+    def sea(wind, size=1.4):
+        return lambda spot, days: [sw.Hour(start + timedelta(hours=i), size, 8.0, 310, wind, 300 if wind > 9 else 120, wind + 3, 8 <= i % 24 <= 15)
+                                   for i in range(72)]
+    said = lambda h: start + timedelta(hours=h)      # noqa: E731
+    sw.run(cfg, said(3), fetch=sea(6), out_dir=tmp_path)                 # 4:00 in the Netherlands: still a forecast
+    called = read()
+    assert "live" not in called and len(called["windows"]) == 3
+    sw.run(cfg, said(6), fetch=sea(6), out_dir=tmp_path)                 # 7:00, nothing new
+    assert read()["score"] == called["score"] and not any(read()["live"]["why"])
+    for hour in (9, 12):                                                 # the wind comes up: the call stays, the news stands beside it
+        sw.run(cfg, said(hour), fetch=sea(16), out_dir=tmp_path)
+        d = read()
+        assert d["score"][:23] == called["score"][:23] and d["ws"][12] == 6 and d["windows"][0] == called["windows"][0]
+        assert d["score"][36] < called["score"][36] and d["ws"][36] == 16          # tomorrow goes on moving
+        live = d["live"]
+        assert live["t"] == int(said(0).timestamp()) and len(live["score"]) == len(live["why"])
+        assert live["score"][13] <= called["score"][13] - 3 and live["why"][13] == "windier"
+        assert live["score"][8] == called["score"][8]                    # over before the wind came up: as it was last said
+    assert live["score"][10] < called["score"][10]                       # over by now, and told at nine
+    ics = (tmp_path / "docs" / "cal" / "scheveningen.ics").read_text(encoding="utf-8").replace("\n ", "")
+    assert "in the morning. The newest forecast has it at" in ics
+    day = json.loads((tmp_path / "docs" / "today.json").read_text(encoding="utf-8"))["places"][0]["days"][0]
+    assert day["best"] == called["score"][13] and day["now"] == live["score"][13]
+    # smaller waves are named as such, and better news too
+    sw.run(cfg, said(12), fetch=sea(6, 0.6), out_dir=tmp_path)
+    assert read()["live"]["why"][14] == "smaller"
+    small, big = hr(0.7, 8, 310, 6, 110), hr(1.2, 8, 310, 6, 110)
+    small.kept, big.live = sw.score_hour(small, SCHEV), sw.score_hour(big, SCHEV)
+    small.live = big.live
+    assert sw.what_moved(small, big, sw.WHY_SURF, lambda h: sw.score_hour(h, SCHEV)) == "bigger"
+    sw.run(cfg, said(24), fetch=sea(16), out_dir=tmp_path)               # one in the morning: the day is over, the next one open
+    assert "live" not in read() and read()["score"][8:16] == called["score"][8:16] and read()["ws"][36] == 16
+
+
+def test_the_lock_goes_by_the_clock_of_the_place():
+    now = datetime(2026, 7, 1, 4, tzinfo=UTC)            # 6:00 in the Netherlands, 5:00 in Portugal and Morocco, 7:00 in Türkiye
+    until = lambda name, at=now: sw.called_until(sw.zone(name), at)      # noqa: E731
+    assert until("Europe/Amsterdam") == datetime(2026, 7, 1, 22, tzinfo=UTC) and until("Europe/Istanbul") == datetime(2026, 7, 1, 21, tzinfo=UTC)
+    assert until("Europe/Lisbon") == until("Africa/Casablanca") == now
+    # the nights the clocks change
+    assert until("Europe/Amsterdam", datetime(2027, 3, 28, 9, tzinfo=UTC)) == datetime(2027, 3, 28, 22, tzinfo=UTC)
+    assert until("Europe/Amsterdam", datetime(2026, 10, 25, 9, tzinfo=UTC)) == datetime(2026, 10, 25, 23, tzinfo=UTC)

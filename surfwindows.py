@@ -89,21 +89,62 @@ WIND_BATCH = 10         # spots in one request: Open-Meteo charges for each, but
 PROFILES = {
     # Short-period wind swell: North Sea, Black Sea, Mediterranean. Tuned on real sessions in the Netherlands.
     "windswell": {
-        "size": [(0.5, 0.0), (0.7, 0.5), (1.0, 1.0), (1.5, 2.5), (2.5, 3.5), (INF, 3.0)],   # big is usually stormy and messy
-        "period": [(6, 0.0), (7, 1.0), (8, 2.0), (10, 3.0), (INF, 3.5)],
-        "flat": 0.5, "mild": 0.7, "best": [1.5, 2.5], "too_big": None,   # 0.5 to 0.7 m is mild surf at Scheveningen, not flat
+        "flat": 0.5, "mild": 0.7, "best": [1.2, 2.2], "too_big": None,   # what the page and the app call these sizes
         "chop_t": 6, "chop_h": 1.2, "swell_t": 8,
         "ref_t": 8,      # the period of the Dutch sessions the sizes were tuned on
     },
-    # Open-ocean groundswell: Portugal, Morocco, Spain's Atlantic coasts. A first guess that has not been checked against real sessions.
+    # Open-ocean groundswell: Portugal, Morocco, Spain's Atlantic coasts.
     "groundswell": {
-        "size": [(0.5, 0.0), (0.8, 1.0), (1.2, 2.0), (1.6, 3.0), (2.3, 3.5), (3.0, 1.5), (INF, 0.5)],
-        "period": [(7, 0.0), (9, 0.5), (11, 1.5), (13, 2.5), (INF, 3.0)],
-        "flat": 0.5, "mild": 0.8, "best": [1.6, 2.3], "too_big": 3.0,   # under 0.8 m it is longboard surf, however clean
-        "chop_t": 7, "chop_h": 2.0, "swell_t": 11,   # on an ocean coast, sub-7 s waves under 2 m are junk
+        "flat": 0.5, "mild": 0.8, "best": [1.1, 2.1], "too_big": 3.0,
+        "chop_t": 7, "chop_h": 2.0, "swell_t": 11,
         "ref_t": 12,
     },
 }
+# The score (score_hour) is a product: what the waves are worth by their size, times the share their period leaves,
+# times the share the wind leaves. One bad thing spoils an hour, and nothing good buys it back. Every table is a curve,
+# read between its points, so a hair more wind never throws a score. Worked out at the turn of 2026 from three blind judges
+# of 181 hours, somebody who defended the older sum of points, and 93 days told by people who were there; the numbers
+# are judgement, not measurement (notes/scoring.md). `size` goes by the kind of wave a spot has ("wave" in spots.json).
+SCORING = {
+    "windswell": {
+        "top": 9.0, "power": 0.75,          # a good North Sea day reads as good there
+        "size": {"open": [(0.1, 0), (0.3, 0.15), (0.4, 0.35), (0.5, 0.55), (0.6, 0.67), (0.7, 0.75), (0.85, 0.85), (1.0, 0.94), (1.2, 1.0),
+                          (1.5, 1.03), (2.0, 1.0), (2.5, 0.82), (3.0, 0.6), (5.0, 0)]},
+        "period": [(3, 0.06), (4, 0.18), (5, 0.45), (5.5, 0.59), (6, 0.71), (6.5, 0.79), (7, 0.86), (8, 1.0), (9, 1.07), (10, 1.12)],
+        "short": [(5.0, 2.5), (5.5, 4.0), (6.0, 6.5), (6.5, 10.0)],        # the most an hour of such short waves can be: a forecast 0.9 m at 5 s was flat
+        # The way out through the white water: the breaking height over the period, more with wind from the sea, and the
+        # share that leaves. There is no channel on a sandbank.
+        "out": {"wind": 0.06, "share": [(0.34, 1.0), (0.75, 0.35)]},
+    },
+    "groundswell": {
+        "top": 8.6, "power": 1.0,
+        "size": {"open": [(0.1, 0), (0.3, 0.25), (0.5, 0.54), (0.7, 0.74), (0.9, 0.88), (1.2, 1.0), (1.6, 1.0), (2.0, 0.91), (2.4, 0.74), (2.8, 0.56),
+                          (3.2, 0.41), (4.0, 0.15), (5.0, 0)],
+                 "heavy": [(0.1, 0), (0.3, 0.15), (0.5, 0.42), (0.7, 0.66), (0.9, 0.81), (1.2, 0.9), (1.6, 0.83), (2.0, 0.68), (2.4, 0.55), (2.8, 0.44),
+                           (3.2, 0.32), (4.0, 0.08), (5.0, 0)],
+                 "point": [(0.1, 0), (0.3, 0.12), (0.5, 0.38), (0.7, 0.65), (0.9, 0.81), (1.2, 0.96), (1.6, 1.05), (2.0, 1.01), (2.4, 0.86), (2.8, 0.69),
+                           (3.2, 0.49), (4.0, 0.23), (5.0, 0)],
+                 "bay": [(0.1, 0), (0.3, 0.29), (0.5, 0.58), (0.7, 0.82), (0.9, 0.94), (1.2, 1.05), (1.6, 1.04), (2.0, 0.97), (2.4, 0.82), (2.8, 0.66),
+                         (3.2, 0.51), (4.0, 0.29), (5.0, 0)]},
+        "period": [(4, 0.25), (6, 0.54), (7, 0.66), (8, 0.8), (9, 0.87), (10, 0.93), (12, 0.99), (14, 1.0), (17, 0.89)],
+        "long": 13,      # from here on a longer period closes out a beach; a point or a bay has no such end (read no further there)
+    },
+}
+GALE = {"wind": 25, "gust": 35, "cap": 4.0}         # knots from which no hour is offered, from whichever side it blows
+# The share the wind leaves, by its strength (columns) and how far it blows off the way from the land straight out to sea
+# (rows, degrees). Wind from the land gets too strong as well: it holds you at the top of the wave. That sets in later than
+# the judges had it: at 13 knots with gusts of 24 somebody was in the barrel on a soft-top (Scheveningen, 1 January 2027).
+WIND_KN = (0, 5, 10, 15, 20, 25, 30, 40)
+WIND_LEAVES = {
+    "windswell": {0: (1, 1, 1, .98, .84, .58, .33, .05), 30: (1, 1, .99, .95, .79, .54, .3, .05), 45: (1, .99, .97, .89, .71, .47, .26, .05),
+                  60: (1, .96, .89, .76, .56, .36, .21, .05), 75: (1, .95, .81, .63, .44, .28, .15, .05), 90: (1, .9, .75, .57, .39, .23, .13, .05),
+                  120: (1, .87, .67, .5, .33, .17, .09, .05), 180: (1, .81, .62, .45, .29, .13, .06, .05)},
+    "groundswell": {0: (1, 1, 1, .97, .85, .62, .4, .08), 45: (1, .99, .96, .87, .71, .48, .29, .08), 90: (1, .93, .81, .67, .47, .29, .16, .08),
+                    180: (1, .85, .66, .45, .3, .15, .07, .05)},
+}
+GUST_COUNTS = 0.4        # of what the gusts are over 1.35 times the wind, this much is added to it
+LIGHT_ONSHORE = 0.8      # up to 10 knots a wind-swell coast takes wind from the sea better than the judges thought (the days people told of); gone at 20
+SEA_REMEMBERS = [(0, 0.16), (1, 0.13), (2, 0.1), (3, 0.06), (6, 0)]      # how much of the sea is still the wind of so many hours ago: a guess
 # The tide, for a spot that says at which tide it works: "tide" in spots.json names one of the bands, "tide_flow"
 # ("rising" or "falling") the way the water has to run as well. A level is the share of the way from low water (0)
 # to high water (1), see tide_states(). The page and the app read this table. A first guess, like the spots' own
@@ -402,6 +443,16 @@ def swell_reach(spot: dict, wave_dir: float, period: float | None = None) -> flo
     return 0.0 if outside >= 60 else math.cos(math.radians(outside * 1.5))
 
 
+def behind(spot: dict, wave_dir: float) -> float:
+    """The share left of a swell that comes from behind a pier or a harbour wall (`blocked_swell_dir`), which neither the
+    coastline nor a hand-set window knows: half of it, from 15 degrees inside that sector on. It used to be two points off
+    the score. On 1 January 2027 the sea off Scheveningen turned to the south-south-west at noon, and the beach went flat."""
+    arc = spot.get("blocked_swell_dir")
+    if not arc or not in_arc(wave_dir, arc):
+        return 1.0
+    return 1 - 0.5 * min(1.0, min(ang_diff(wave_dir, arc[0]), ang_diff(wave_dir, arc[1])) / 15)
+
+
 def load_config(root: Path = ROOT) -> dict:
     """Settings from config.json, surf spots from spots.json, ski resorts from resorts.json."""
     cfg = json.loads((root / "config.json").read_text(encoding="utf-8"))
@@ -420,14 +471,8 @@ def load_config(root: Path = ROOT) -> dict:
         for spot in cfg["spots"]:
             if spot["id"] in cells:
                 spot["cells"] = cells[spot["id"]]
-    # Home water. A coast is judged by what it gets, not by another ocean: `bias` in config.json adds points
-    # to every score of a country ("NL") or of one region of it ("NL/Zeeland", which wins); a spot can carry
-    # its own. Zero where nothing is said.
-    bias, why = cfg.get("bias", {}), cfg.get("bias_why", {})
     for spot in cfg["spots"]:
-        country, region = spot.get("country", ""), f'{spot.get("country", "")}/{spot.get("region", "")}'
-        spot.setdefault("bias", bias.get(region, bias.get(country, 0.0)))
-        spot.setdefault("bias_why", why.get(region, why.get(country, "")))      # one sentence on why, shown with the score
+        spot.setdefault("bias_why", "")          # a sentence on what the coast is judged by, shown with the score
     # How many days ahead a coast's forecast is worth planning by ("sure_days", by country or "CC/Region" like the
     # points above). Nothing where nothing is said: then "calendar_days" holds.
     sure = cfg.get("sure_days", {})
@@ -483,8 +528,13 @@ class Hour:
     tide_level: float | None = None    # where the hour stands in the tide: 0 at low water, 1 at high water (tide_states)
     tide_rising: bool | None = None
     tide_range: float | None = None    # metres between that low and that high water
+    past: list | None = None           # the wind of the hours before, [(hours ago, knots, direction)] (with_past)
+    left: float | None = None          # the share of the waves the wind leaves (wind_leaves); in the data files `wl`
+    expert: float | None = None        # the score without what size takes off for most people, where that makes a good hour of it
     dark: datetime | None = None       # the sunset, in the hour it falls in: a window ends there
-    kept: float | None = None          # the score an hour that is over was given beforehand (keep_past)
+    kept: float | None = None          # the score it was called with: an hour that is over, or today's since the morning (keep_called)
+    live: float | None = None          # what the newest forecast makes of it, beside that
+    why: str = ""                      # and what moved it most (in_words)
 
 
 def cells_around(lat: float, lon: float, step: float) -> list[tuple[float, float, float]]:
@@ -859,7 +909,7 @@ def surf_of(trains: list[tuple[float, float, float]], spot: dict | None = None) 
     """
     prof = PROFILES[(spot or {}).get("profile", "windswell")]
     exposure = (spot or {}).get("exposure", 1.0)
-    sizes = [h * exposure * (swell_reach(spot, d, t) if spot else 1.0) * math.sqrt(t / prof["ref_t"]) for h, d, t in trains]
+    sizes = [h * exposure * (swell_reach(spot, d, t) * behind(spot, d) if spot else 1.0) * math.sqrt(t / prof["ref_t"]) for h, d, t in trains]
     top = max(range(len(trains)), key=sizes.__getitem__)
     return sum(x ** 1.6 for x in sizes) ** 0.625, trains[top][2], trains[top][1]
 
@@ -974,61 +1024,106 @@ def tide_points(hr: Hour, spot: dict) -> float:
     return 0.0 if flow in ("rising", "falling") and rising != (flow == "rising") else TIDE["inside"]
 
 
+def curve(points: list, x: float) -> float:
+    """A table read between its points; flat beyond its ends."""
+    if x <= points[0][0]:
+        return points[0][1]
+    for (a, c), (b, d) in zip(points, points[1:]):
+        if x <= b:
+            return c + (d - c) * (x - a) / (b - a)
+    return points[-1][1]
+
+
+def with_past(hours: list[Hour]) -> None:
+    """Hang on every hour the wind of the six before it: a sea that was blown over does not turn to glass at once."""
+    at = {h.time: h for h in hours}
+    for h in hours:
+        if h.past is None:
+            before = ((n, at.get(h.time - timedelta(hours=n))) for n in range(1, 7))
+            h.past = [(n, x.wind_kn, x.wind_dir) for n, x in before if x]
+
+
+def _wind_share(profile: str, knots: float, off: float) -> float:
+    rows = WIND_LEAVES[profile]
+    if profile == "windswell":
+        spare = curve([(0, 1.0), (90, LIGHT_ONSHORE), (180, LIGHT_ONSHORE)], off)
+        knots *= spare + (1 - spare) * curve([(10, 0.0), (20, 1.0)], knots)
+    return curve([(a, curve(list(zip(WIND_KN, row)), knots)) for a, row in rows.items()], off)
+
+
+def wind_leaves(hr: Hour, spot: dict) -> float:
+    """The share of the waves' worth that the wind leaves: its strength with the gusts, its angle to the beach, and
+    something of the wind of the hours before. More wind never leaves more."""
+    profile, land = spot.get("profile", "windswell"), (spot["facing_deg"] + 180) % 360
+    knots = hr.wind_kn + GUST_COUNTS * max(0.0, hr.gust_kn - 1.35 * hr.wind_kn)
+    now = left = _wind_share(profile, knots, ang_diff(hr.wind_dir, land))
+    for ago, was, came in hr.past or ():
+        off = ang_diff(came, land)
+        part = curve(SEA_REMEMBERS, ago) * curve([(45, 0.0), (100, 1.0)], off)
+        left = min(left, now * (1 - part) + part * _wind_share(profile, was, off))
+    return round(left, 3)
+
+
+def breaking(size: float, profile: str) -> float:
+    """The height of the better waves as they break, in metres (Komar and Gaughan)."""
+    return 0.39 * 9.81 ** 0.2 * (PROFILES[profile]["ref_t"] * size * size) ** 0.4
+
+
+def way_out(size: float, period: float, hr: Hour, spot: dict, rule: dict) -> float:
+    """The share that is left because one has to get out first: what one paddles between two waves against what the next
+    one takes back."""
+    off = ang_diff(hr.wind_dir, (spot["facing_deg"] + 180) % 360)
+    from_sea = max(0.0, -math.cos(math.radians(off))) * (hr.wind_kn + GUST_COUNTS * max(0.0, hr.gust_kn - 1.35 * hr.wind_kn))
+    return curve(rule["share"], breaking(size, spot.get("profile", "windswell")) / max(period, 3.0) * (1 + rule["wind"] * from_sea))
+
+
 def score_hour(hr: Hour, spot: dict) -> float:
-    """0..10 for one hour at one spot. Model height at sea alone lies; period, direction and wind matter."""
-    prof = PROFILES[spot.get("profile", "windswell")]
+    """0..10 for one hour at one spot: the worth of the waves, times what their period, the wind and the way out leave
+    of it, then the tide and the ceilings (SCORING). It takes the numbers as rounded as the data files carry them, so the
+    page and the app come to the same score from those."""
+    profile = spot.get("profile", "windswell")
+    rules = SCORING[profile]
     if hr.surf_h is None:      # an hour that came without its wave trains: the whole sea is one train
         hr.surf_h = round(surf_of([(hr.wave_h, hr.wave_dir, hr.wave_t)], spot)[0], 2)
-    h, t = hr.surf_h, hr.wave_t                # what breaks at the beach
-    pts = _step(prof["size"], h) + _step(prof["period"], t)
+    size, period = hr.surf_h, round(hr.wave_t, 1)          # what breaks at the beach
+    hr = _as_written(hr)
 
-    # swell direction
-    blocked = spot.get("blocked_swell_dir")
-    if blocked and in_arc(hr.wave_dir, blocked):
-        pts -= 2.0
-    elif in_arc(hr.wave_dir, good_arc(spot)):
-        pts += 1.0
+    off = ang_diff(hr.wind_dir, (spot["facing_deg"] + 180) % 360)
+    hr.wind_kind = "glassy" if hr.wind_kn < 5 else "offshore" if off <= 45 else "cross" if off <= 110 else "onshore"
+    if hr.left is None:
+        hr.left = wind_leaves(hr, spot)
 
-    # wind relative to the beach
-    offshore = (spot["facing_deg"] + 180) % 360
-    rel = ang_diff(hr.wind_dir, offshore)
-    s = hr.wind_kn
-    if rel <= 45:
-        hr.wind_kind = "offshore"
-        pts += 2.5 if s <= 20 else 0.5
-    elif rel <= 110:
-        hr.wind_kind = "cross"
-        pts += 1.5 if s < 8 else 0.0 if s < 14 else -2.0
-    else:
-        hr.wind_kind = "onshore"
-        pts += 1.0 if s < 6 else -1.0 if s < 12 else -2.5 if s < 18 else -4.0
-    if s < 5:
-        hr.wind_kind = "glassy"
+    kind = spot.get("wave", "open")
+    sizes = rules["size"].get(kind) or rules["size"]["open"]
+    push = curve(rules["period"], min(period, rules["long"]) if kind in ("point", "bay") and "long" in rules else period)
 
-    # the tide, at a spot that says at which one it works
-    pts += tide_points(hr, spot)
+    def worth(share: float) -> float:
+        pts = rules["top"] * (share * push * hr.left) ** rules["power"]
+        if "out" in rules:
+            pts *= way_out(size, period, hr, spot, rules["out"])
+        pts += tide_points(hr, spot) * min(1.0, pts / 4)          # the tide, at a spot that says at which one it works; it makes no waves
+        if "short" in rules:
+            pts = min(pts, curve(rules["short"], period))         # short waves are flat at the beach, whatever the chart says
+        if not coast_table(spot) and ang_diff(hr.wave_dir, swell_from(spot)) > 100:
+            pts = min(pts, 1.0)                 # the waves are travelling away from the beach (a coast table says so itself)
+        if hr.wind_kn >= GALE["wind"] or hr.gust_kn >= GALE["gust"]:
+            pts = min(pts, GALE["cap"])
+        if hr.weather in THUNDER:
+            pts = min(pts, THUNDER_CAP)         # lightning: nobody belongs in the water
+        return round(max(0.0, min(10.0, pts)), 1)
 
-    # home water: what this coast is judged by (config.json "bias"). It lifts the ceiling on short-period
-    # surf with it, which is what such a coast mostly gets; a flat sea, mild surf, waves going the other way
-    # and a sea out of control stay where they are.
-    bias = spot.get("bias", 0.0)
-    pts = _home(pts, bias)
+    score, finest = worth(curve(sizes, size)), max(sizes, key=lambda p: p[1])
+    hr.expert = None
+    if finest[0] < size < 5:                    # bigger than most people want it: what is it to somebody who does?
+        most = worth(finest[1])
+        hr.expert = most if most >= 7 and score < 6.5 else None
+    return score
 
-    # hard vetoes
-    if h < prof["flat"]:
-        pts = min(pts, 1.0)                     # nothing reaches the beach
-    if t < prof["chop_t"] and h < prof["chop_h"]:
-        pts = min(pts, 2.0 + bias)              # short-period small stuff is flat at the beach
-    if not coast_table(spot) and ang_diff(hr.wave_dir, swell_from(spot)) > 100:
-        pts = min(pts, 1.0)                     # the waves are travelling away from the beach (a coast table says so itself)
-    if prof.get("mild") and h < prof["mild"]:
-        pts = min(pts, 5.0)                     # mild surf: just enough for the calendar, never rated higher
-    if prof["too_big"] and h >= prof["too_big"]:
-        pts = min(pts, 3.0)                     # out of control
-    if hr.weather in THUNDER:
-        pts = min(pts, THUNDER_CAP)             # lightning: nobody belongs in the water
 
-    return round(max(0.0, min(10.0, pts)), 1)
+def _as_written(hr: Hour) -> Hour:
+    """The hour's wind and direction rounded the way the data files round them."""
+    hr.wind_kn, hr.gust_kn, hr.wind_dir, hr.wave_dir = round(hr.wind_kn, 1), round(hr.gust_kn), round(hr.wind_dir), round(hr.wave_dir)
+    return hr
 
 
 def label(score: float) -> str:
@@ -1053,6 +1148,7 @@ class Window:
 
 
 def find_windows(hours: list[Hour], spot: dict, cfg: dict, now: datetime) -> list[Window]:
+    with_past(hours)
     for hr in hours:
         hr.score = score_hour(hr, spot) if hr.kept is None else hr.kept
 
@@ -1096,6 +1192,8 @@ def find_windows(hours: list[Hour], spot: dict, cfg: dict, now: datetime) -> lis
                          f"{compass(x.wave_dir):>3}   {x.surf_h:.1f}m          {x.wind_kn:2.0f}kn (g{x.gust_kn:.0f}) "
                          f"{compass(x.wind_dir):>3} {x.wind_kind}")
         lines.append("")
+        if moved := turned([x for x in run if x.time + timedelta(hours=1) > now]):
+            lines.append(f"Called {moved[0]:g}/10 in the morning. The newest forecast has it at {moved[1]:g}/10.")
         if spot.get("webcam"):
             lines.append(f"Check the webcam before you go: {spot['webcam']}")
         if spot.get("notes"):
@@ -1289,8 +1387,8 @@ def to_data(cfg: dict, spot_hours: dict[str, tuple[dict, list[Hour]]],
             "mlat": spot["marine"]["lat"], "mlon": spot["marine"]["lon"],
             "good": good_arc(spot), "blocked": spot.get("blocked_swell_dir"),
             "profile": spot.get("profile", "windswell"), "exposure": spot.get("exposure", 1),
-            "bias": spot.get("bias", 0),                     # home water: points added to every score here
-            "bias_why": spot.get("bias_why") or None,        # and why, in a sentence
+            "bias_why": spot.get("bias_why") or None,        # what this coast is judged by, in a sentence
+            "wave": spot.get("wave"),                        # the kind of wave, which says how big is too big: heavy, point or bay
             "rt": coast_table(spot),                         # reach by direction, when it comes from the coastline
             # the same by period, over the real sea floor, in hundredths: what the sizes ("sf") are made with
             "rts": reach_for_page(spot),
@@ -1301,6 +1399,7 @@ def to_data(cfg: dict, spot_hours: dict[str, tuple[dict, list[Hour]]],
             "tide_out": spot.get("tide_out") if spot.get("tide") in TIDE["bands"] else None,         # what the wrong one costs here, where that is not the table's
             "dark": [int(h.dark.timestamp()) for h in all_hours if h.dark],      # the sunsets, for the windows the page finds itself
             "buoy": {k: v for k, v in (buoys or {}).get(sid, {}).items() if v is not None} or None,     # the last measurement near it
+            "live": live_block(all_hours),                   # today's hours by the newest forecast, beside what was called in the morning
             "sure": spot.get("sure_days"),                   # days ahead this coast's forecast is worth planning by, where that is said
             "at": int(now.timestamp()),                      # the run that fetched this; the next run starts with the oldest
             "t0": int(t0.timestamp()), "t": None if offsets == list(range(len(hours))) else offsets,
@@ -1316,6 +1415,9 @@ def to_data(cfg: dict, spot_hours: dict[str, tuple[dict, list[Hour]]],
             "windows": [{"s": epoch(w.start), "e": epoch(w.end), "best": w.best, "cond": conditions(w),
                          "conf": w.conf} for w in by_spot.get(sid, [])],
         }
+        d["wl"] = [1.0 if h.left is None else h.left for h in hours]          # the share of the waves the wind leaves
+        if any(h.expert is not None for h in hours):
+            d["xs"] = [h.expert for h in hours]                                # what too big an hour is to somebody who wants it so
         if any(h.n_models > 1 for h in hours):
             d["lo"] = [round(h.wave_lo if h.wave_lo is not None else h.wave_h, 2) for h in hours]
             d["hi"] = [round(h.wave_hi if h.wave_hi is not None else h.wave_h, 2) for h in hours]
@@ -1343,17 +1445,17 @@ def to_data(cfg: dict, spot_hours: dict[str, tuple[dict, list[Hour]]],
         "generated": int(now.timestamp()), "min_score": cfg["min_score"], "forecast_days": cfg["forecast_days"],
         "min_window_hours": cfg["min_window_hours"], "past_days": cfg.get("past_days", 0),
         "defaults": cfg.get("calendar_spots") or [], "feed_base": cfg.get("feed_base", ""),
-        "cal_scores": cal_scores(cfg), "cal_days": cfg.get("calendar_days"), "home_up_to": HOME_UP_TO,
+        "cal_scores": cal_scores(cfg), "cal_days": cfg.get("calendar_days"), "lock": cfg.get("lock_hour", LOCK_HOUR),
         "cal_alarm": cfg.get("calendar_alarm") or None,      # when the events' reminder goes off; the pop-up says so
         "countries": COUNTRIES,
         # the whole scoring table goes to the page: it scores a single wave model itself when the reader picks one
-        "profiles": {name: {**{k: p.get(k) for k in ("flat", "mild", "best", "too_big", "chop_t", "chop_h", "swell_t", "ref_t")},
-                            **{k: [[None if lim == INF else lim, pts] for lim, pts in p[k]] for k in ("size", "period")}}
+        "profiles": {name: {k: p.get(k) for k in ("flat", "mild", "best", "too_big", "chop_t", "chop_h", "swell_t", "ref_t")}
                      for name, p in PROFILES.items()},
         # how to read a model's wave trains, for the same reason (see trains_of)
         "trains": {"mean_models": sorted(MEAN_PERIOD_MODELS), "to_peak": MEAN_TO_PEAK},
         # and the rules that are not about the waves: the thunderstorm ceiling and the tide table
-        "rules": {"thunder": sorted(THUNDER), "thunder_cap": THUNDER_CAP, "tide": TIDE},
+        "rules": {"thunder": sorted(THUNDER), "thunder_cap": THUNDER_CAP, "tide": TIDE, "scoring": SCORING, "gale": GALE,
+                  "gusts": GUST_COUNTS},
         "spots": spots,
     }
     return "window.SURF=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
@@ -1415,7 +1517,9 @@ class SkiHour:
     freezing_m: float | None = None
     score: float = 0.0
     kind: str = ""
-    kept: float | None = None    # as in Hour
+    kept: float | None = None    # as in Hour, like the two after it
+    live: float | None = None
+    why: str = ""
 
 
 def fetch_resort(resort: dict, days: int) -> list[SkiHour]:
@@ -1567,6 +1671,8 @@ def find_ski_windows(hours: list[SkiHour], resort: dict, cfg: dict, now: datetim
         for x in run:
             lines.append(f"{x.time.astimezone(tz):%a %H:%M}    {x.score:>4g}   {x.fresh_cm:4.0f} cm   "
                          f"{SKY_WORDS[sky_of(x)]:<12}  {x.temp_c:4.0f}°C  {x.wind_kmh:3.0f} km/h (g{x.gust_kmh:.0f})")
+        if moved := turned([x for x in run if x.time + timedelta(hours=1) > now]):
+            lines += ["", f"Called {moved[0]:g}/10 in the morning. The newest forecast has it at {moved[1]:g}/10."]
         lines += ["", f"Weather at {resort['elev']} m. Snow depth and new snow are the weather model's numbers, "
                   "not the resort's own snow report."]
         if resort.get("notes"):
@@ -1610,7 +1716,7 @@ def to_ski_data(cfg: dict, resort_hours: dict[str, tuple[dict, list[SkiHour]]], 
             "lat": r["lat"], "lon": r["lon"], "base": r["base"], "top": r["top"], "elev": r["elev"],
             "notes": r.get("notes"), "webcam": r.get("webcam"), "cam": r.get("cam"),
             "avalanche": r.get("avalanche"),                 # the region's official avalanche bulletin, where there is one
-            "at": int(now.timestamp()),
+            "at": int(now.timestamp()), "live": live_block(all_hours),
             "t0": int(t0.timestamp()), "t": None if offsets == list(range(len(hours))) else offsets,
             "score": [h.score for h in hours],
             "sf": [round(x, 1) for x in snow], "rn": [round(x, 1) for x in rain],
@@ -1639,7 +1745,7 @@ def to_ski_data(cfg: dict, resort_hours: dict[str, tuple[dict, list[SkiHour]]], 
         "generated": int(now.timestamp()), "min_score": cfg["min_score"], "forecast_days": cfg["forecast_days"],
         "min_window_hours": cfg["min_window_hours"], "past_days": cfg.get("past_days", 0),
         "defaults": [], "feed_base": cfg.get("feed_base", ""), "countries": SKI_COUNTRIES,
-        "cal_scores": cal_scores(cfg), "cal_days": cfg.get("calendar_days"), "home_up_to": HOME_UP_TO, "cal_alarm": cfg.get("calendar_alarm") or None,
+        "cal_scores": cal_scores(cfg), "cal_days": cfg.get("calendar_days"), "home_up_to": HOME_UP_TO, "lock": cfg.get("lock_hour", LOCK_HOUR), "cal_alarm": cfg.get("calendar_alarm") or None,
         "lifts": list(LIFTS), "rules": rules, "spots": out,
     }
     return "window.SKI=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
@@ -1657,31 +1763,62 @@ def _read_previous(path: Path, prefix: str) -> dict[str, dict]:
 # What an hour that is over keeps, as (field of the hour, list in the data file)
 KEPT_SURF = [("kept", "score"), ("surf_h", "sf"), ("wave_h", "wh"), ("wave_t", "wt"), ("wave_dir", "wd"), ("wind_kn", "ws"),
              ("gust_kn", "wg"), ("wind_dir", "wdir"), ("wave_lo", "lo"), ("wave_hi", "hi"), ("weather", "wc"), ("temp_c", "tc"),
-             ("tide", "tide"), ("sst", "sst")]
+             ("tide", "tide"), ("sst", "sst"), ("left", "wl"), ("expert", "xs")]
 KEPT_SKI = [("kept", "score"), ("snow_cm", "sf"), ("rain_mm", "rn"), ("fresh_cm", "fr"), ("depth_cm", "sd"), ("temp_c", "tc"),
             ("feels_c", "ta"), ("wind_kmh", "ws"), ("gust_kmh", "wg"), ("wind_dir", "wdir"), ("weather", "wc"), ("cloud", "cc"),
             ("freezing_m", "fl")]
 
 
-def keep_past(hours: list, entry: dict | None, now: datetime, fields: list[tuple[str, str]]) -> None:
-    """Give the hours that are over the score and the numbers they had in the last data file (`entry`, the place there).
+LOCK_HOUR = 6            # by the place's own clock: what is said at that hour stands for the day ("lock_hour" in config.json)
+TURN = 1.0               # points from which the newest forecast is told beside the morning's
+# What can move an hour's score since the morning, and the numbers of the hour behind it (see what_moved)
+WHY_SURF = {"waves": ("surf_h", "wave_h", "wave_lo", "wave_hi"), "period": ("wave_t",), "swell": ("wave_dir",),
+            "wind": ("wind_kn", "gust_kn", "wind_dir", "left"), "thunder": ("weather",)}
+WHY_SKI = {"snow": ("fresh_cm", "depth_cm", "snow_cm"), "wind": ("wind_kmh", "gust_kmh"), "rain": ("rain_mm", "temp_c", "feels_c"),
+           "sky": ("cloud", "vis_m", "weather")}
 
-    The weather models go on correcting hours that have passed, and a day that was called a 4 beforehand then read
-    as a 5 (Scheveningen, 30 December 2026). An hour is forecast until it begins and stands as it was from then on.
-    An hour the file has not, or only as part of a 3-hour block, is taken as the models have it now."""
+
+def called_until(tz, now: datetime, lock: int = LOCK_HOUR) -> datetime:
+    """Up to when a place's hours stand as they were called: the end of its day once its clock has passed the lock
+    hour, and before that only what is over."""
+    local = now.astimezone(tz)
+    if local.hour < lock:
+        return now
+    return max(now, (local.replace(hour=0, minute=0, second=0, microsecond=0, tzinfo=None) + timedelta(days=1)).replace(tzinfo=tz))
+
+
+def keep_called(hours: list, entry: dict | None, now: datetime, item: dict, lock: int = LOCK_HOUR) -> None:
+    """Give the hours that are over, and from the morning on all of today's, the score and the numbers they had in
+    the last data file (`entry`, the place there).
+
+    The weather models go on correcting all day, also hours that have passed: Scheveningen's four o'clock went
+    5, 1, 5 within one day (1 January 2027), and somebody who had looked in the morning found another forecast at
+    noon. So the day is called once, at six by the place's own clock, when the reminders go off too. What the newest
+    run makes of today's hours is kept beside it (`live`, with the reason in `why`) and told where it differs; of an
+    hour that is over the last one before it ended. An hour the file has not, or only as part of a 3-hour block, is
+    taken as the models have it now."""
     if not entry:
         return
+    ski = bool(hours) and isinstance(hours[0], SkiHour)
+    fields, causes = (KEPT_SKI, WHY_SKI) if ski else (KEPT_SURF, WHY_SURF)
+    score = (lambda h: score_ski(h, item)) if ski else (lambda h: score_hour(h, item))
+    tz = spot_zone(item)
+    until, today = called_until(tz, now, lock), now.astimezone(tz).date()
     at = entry.get("t") or list(range(len(entry["score"])))
     where = {entry["t0"] + 3600 * o: i for i, o in enumerate(at) if i + 1 < len(at) and at[i + 1] == o + 1}
+    before = entry.get("live") or {}
+    last = {before["t"] + 3600 * i: pair for i, pair in enumerate(zip(before["score"], before["why"]))} if before else {}
     for h in hours:
-        i = where.get(int(h.time.timestamp())) if h.time < now else None
+        when = int(h.time.timestamp())
+        i = where.get(when) if h.time < until else None
         if i is None:
             continue
+        fresh = replace(h)
         for name, column in fields:
             if column in entry:
                 value = entry[column][i]
                 setattr(h, name, None if column == "wc" and value == -1 else value)
-        if isinstance(h, SkiHour):
+        if ski:
             h.kind = next((k for k, c in KIND_CHARS.items() if c == entry["kind"][i]), h.kind)
             if entry.get("vis"):
                 h.vis_m = None if entry["vis"][i] is None else entry["vis"][i] * 1000
@@ -1689,6 +1826,61 @@ def keep_past(hours: list, entry: dict | None, now: datetime, fields: list[tuple
             h.wind_kind = {"o": "offshore", "n": "onshore", "c": "cross", "g": "glassy"}[entry["kind"][i]]
             h.tide_level = entry["tl"][i] if "tl" in entry else None
             h.tide_rising = None if h.tide_level is None else entry["tf"][i] == "r"
+        if until <= now or h.time.astimezone(tz).date() != today:
+            continue
+        if h.time < now:
+            h.live, h.why = last.get(when, (h.kept, ""))
+            continue
+        h.live = score(fresh)               # (fills in its size at the beach, where it came without one)
+        if abs(h.live - h.kept) >= TURN:
+            h.why = what_moved(h, fresh, causes, score)
+
+
+def what_moved(called, fresh, causes: dict, score) -> str:
+    """The one thing that explains most of the way from the called score to the new one: the called hour is scored
+    again with each group of numbers from the new forecast in turn."""
+    down = called.live < called.kept
+    base, best, reason = score(replace(called, kept=None)), 0.0, ""
+    for name, fields in causes.items():
+        moved = base - score(replace(called, kept=None, **{f: getattr(fresh, f) for f in fields}))
+        moved = moved if down else -moved
+        if moved > best + 1e-9:
+            best, reason = moved, name
+    return reason and in_words(reason, called, fresh)
+
+
+def in_words(reason: str, called, fresh) -> str:
+    """The code for a cause, by what its numbers did: the page and the app have a phrase for each."""
+    def more(field: str, than: float = 0.0) -> bool:
+        return (getattr(fresh, field, None) or 0) - (getattr(called, field, None) or 0) > than
+    if reason == "wind":
+        speed = "wind_kn" if hasattr(called, "wind_kn") else "wind_kmh"
+        gust = "gust_kn" if speed == "wind_kn" else "gust_kmh"
+        if not hasattr(called, "wind_kn"):
+            return "windier" if more(speed) or more(gust) else "calmer"
+        return "windier" if more(speed, 2) else "calmer" if called.wind_kn - fresh.wind_kn > 2 else "turned"
+    return {"waves": "bigger" if more("surf_h") else "smaller", "period": "longer" if more("wave_t") else "shorter", "swell": "swell",
+            "thunder": "thunder" if fresh.weather in THUNDER else "clear", "snow": "snow" if more("fresh_cm") else "nosnow",
+            "rain": "rain" if more("rain_mm") else "warmer" if more("temp_c") else "colder",
+            "sky": "cloud" if more("cloud") else "clear"}[reason]
+
+
+def live_block(hours: list) -> dict | None:
+    """Today's hours as the newest forecast has them, for the data files: the first hour and two lists from there."""
+    today = [h for h in hours if h.live is not None]
+    if not today:
+        return None
+    span = [h for h in hours if today[0].time <= h.time <= today[-1].time]       # without a gap, whatever the file lacked
+    return {"t": int(span[0].time.timestamp()), "score": [h.score if h.live is None else h.live for h in span], "why": [h.why for h in span]}
+
+
+def turned(hours: list) -> tuple[float, float, str] | None:
+    """(called, now, reason) for a stretch of hours whose best score has moved by TURN or more since the morning."""
+    told = [h for h in hours if h.live is not None]
+    if not told or len(told) < len(hours):
+        return None
+    called, new = max(told, key=lambda h: h.score), max(told, key=lambda h: h.live)
+    return (called.score, new.live, called.why or new.why) if abs(called.score - new.live) >= TURN else None
 
 
 TODAY_DAYS = 8      # the local days in docs/today.json, today first
@@ -1727,6 +1919,9 @@ def today_days(item: dict, hours: list, windows: list[Window], now: datetime) ->
         day = {"d": d.isoformat(), "best": h.score if h else None, "at": int(h.time.timestamp()) if h else None}
         if w:
             day["win"] = [epoch(w.start), epoch(w.end), w.best]
+        moved = turned([x for x in lit if x.time.astimezone(tz).date() == d]) if i == 0 else None
+        if moved:
+            day["now"] = moved[1]           # the newest forecast's best, where it has left the morning's
         if w or h:
             day["say"] = conditions(w) if w else hour_says(h)
         days.append(day)
@@ -1787,7 +1982,7 @@ def run_ski(cfg: dict, now: datetime, fetch=fetch_resort, out_dir: Path = ROOT) 
             if err is not None:
                 print(f"[warn] {r['id']}: fetch failed: {err}", file=sys.stderr)
             continue
-        keep_past(hours, previous.get(r["id"]), now, KEPT_SKI)
+        keep_called(hours, previous.get(r["id"]), now, r, cfg.get("lock_hour", LOCK_HOUR))
         by_resort[r["id"]] = find_ski_windows(hours, r, cfg, now)
         resort_hours[r["id"]] = (r, hours)
     print(f"fetched {len(resort_hours)} of {len(resorts)} ski resorts in {time.monotonic() - started:.0f} s"
@@ -1919,7 +2114,8 @@ def run(cfg: dict, now: datetime, fetch=fetch_spot, out_dir: Path = ROOT, marine
             if err is not None:
                 print(f"[warn] {spot['id']}: fetch failed: {err}", file=sys.stderr)
             continue
-        keep_past(hours, previous.get(spot["id"]), now, KEPT_SURF)
+        with_past(hours)
+        keep_called(hours, previous.get(spot["id"]), now, spot, cfg.get("lock_hour", LOCK_HOUR))
         by_spot[spot["id"]] = find_windows(hours, spot, cfg, now)
         spot_hours[spot["id"]] = (spot, hours)
     if quota:

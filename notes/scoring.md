@@ -12,17 +12,19 @@ The height of the sea a few kilometres out says little about the surf, so the sc
 4. **Period.** A train counts as `height × √(period / reference period)`: long-period swell breaks bigger than its height at sea, short-period chop smaller (the Komar–Gaughan breaker height, written so that sizes stay "metres at sea at the reference period": 8 s on wind-swell coasts, 12 s on the ocean).
 5. The trains are added up per model (the biggest one names the period and the direction) and the **median of the models** is the size at the beach, every model counting the same. Only for the period on wind-swell coasts ECMWF counts three times (never more than all the others together). The page shows it next to the height at sea.
 
-That size, the period, the swell direction and the wind at the beach then go through one of two sets of thresholds (`PROFILES` in `surfwindows.py`):
+That size, the period and the wind then make the score, and they **multiply** (`score_hour` and the table `SCORING` in `surfwindows.py`):
 
-| Factor | Wind swell (Netherlands, Türkiye, Barcelona) | Groundswell (Portugal, Morocco, Atlantic Spain) |
-|---|---|---|
-| Size at the beach | <0.5 m flat · 0.5–0.7 m mild (capped at 5, the lowest score that makes a calendar window) · 1–1.5 m decent · 1.5–2.5 m best | <0.5 m nothing · 0.5–0.8 m mild (capped at 5) · 1.6–2.3 m best · 3 m+ too big |
-| Period | peak period: <6 s worthless · 7 s+ needed · 8–10 s+ good | <7 s chop · 11 s+ needed · 13 s+ good |
-| Swell dir | +1 inside the directions the spot works on; spots can list blocked directions (SW at Scheveningen, behind the harbour jetty) | same |
-| Wind | offshore or <5 kn glassy is best · cross-shore is so-so · strong onshore kills it | same |
-| Vetoes | <0.5 m, or <6 s and <1.2 m → capped at 1–2 (flat at the beach) | <0.5 m, or <7 s and <2 m → capped · 3 m+ → capped at 3 |
+> worth of the waves by their size × the share their period leaves × the share the wind leaves × the share the way out leaves
 
-The wind-swell numbers come from real sessions in the Netherlands. The groundswell numbers are a first guess and have not been checked against real sessions yet.
+One bad thing spoils an hour, and nothing good buys it back. Every table is a curve, so a degree or a knot more never throws a score.
+
+- **Size.** A clean 0.5 m is a longboard day of about 5. A wind-swell coast is at its best between 1.2 and 2.2 m, an ocean coast from 1.1 to 2.1. Bigger than that is worth less to most people, sooner at a heavy, hollow wave and later at a point or in a bay (`"wave"` in `spots.json`). Where an hour is too big for most but would be a 7 or more to somebody who wants it so, the day is marked as one for experts.
+- **Period.** On the North Sea about a point a second between 6 and 8 s, and hardly anything under 5.5 s whatever the chart says. On an ocean coast full marks from 10 to 14 s.
+- **Wind.** Its strength, its gusts and its angle to the beach together, and something of the hours before. From the land it costs nothing up to 13 knots or so, a sixth at 20, half at 25. From the sea 10 knots take a third, 20 seven tenths. From 25 knots, or gusts of 35, no hour scores over 4, from whichever side it blows.
+- **The way out** (wind-swell coasts). The height of the breaking waves over the time between them, worse with wind from the sea: what one paddles between two waves against what the next one takes back.
+- **From behind a pier** (`blocked_swell_dir`) half of a swell gets in.
+
+Where the numbers come from: at the turn of 2026 three judges (an AI model in three roles) scored 181 hours without seeing the old score, a fourth defended the old one, and the result was held against 93 days told by people who had been there. Against those days, at Scheveningen and Wijk aan Zee, the old sum of points was 2.5 off on average and 1.7 too low, and called 17 of 38 good days a 5 or more; the new score is 2.0 off and 0.5 too low, and calls 23 of 38. The price: of 18 days people were not glad with it calls 13 a 5, where the old one called 7. Part of it was set after seeing those days, so this is no proof. At Sopelana both are about 3 too high: the sandbanks there, which no model sees. The numbers are judgement, and every session with a score of your own helps.
 
 A spot can still say more than the coastline knows: `swell_from` or `good_swell_dir` (a point or bay the swell wraps into; these win over `coast.json`, and such a spot uses "within 60° is full, fading to nothing at 120°" plus a veto for waves heading away), `blocked_swell_dir`, and `exposure` (under 1 for a spot that gets less than its neighbours, over 1 for a swell magnet). After adding or moving a spot, run `python tools/coast.py <spot-id>`; a spot without an entry falls back to "the way it faces ± 60°".
 
@@ -34,7 +36,7 @@ A **window** is 2+ consecutive daylight hours scoring ≥ `min_score` (default 5
 
 **Thunderstorms.** An hour with a thunderstorm in the forecast scores 2 at most, however good the waves are, so it never becomes a window. Lightning is a reason to stay out of the water.
 
-**Home water.** Scheveningen will never be Portugal, and a day that is good for the North Sea should read as good there. `bias` in `config.json` adds points to the modest hours of a country (`"NL": 1.0`) or of one region of it (`"ES/Catalonia"`, which wins: Spain's ocean coasts get nothing, its Mediterranean one does); a spot in `spots.json` can carry its own `bias`. They are help for a modest day: an hour that reaches 5 by itself is a good one already and gets nothing, and a lifted hour stops at 5. The points also lift the ceiling on short-period surf, which is what such a coast mostly gets; a flat sea, mild surf and waves going the other way stay what they are. `bias_why` holds a sentence on why, shown with the score. The values are first guesses: if a score was not what the day was like, [open an issue](https://github.com/TutubanaS/surf-calendar-plugin/issues/new/choose) with what it was really like.
+**Each coast by its own measure.** The North Sea, the Black Sea and the Mediterranean have curves of their own: a good day there reads as good. There are no extra points for them any more; they used to lift a day onto the calendar's line that did not belong there.
 
 ## Ski and snowboard
 
@@ -48,7 +50,7 @@ Each resort in `resorts.json` has a point in the ski area, its bottom and top li
 
 ## Looking back
 
-The page also shows the last 3 days (`past_days`). An hour that is over keeps the score and the numbers it was last given before it began, so you can check what was forecast against a day you were in the water.
+The page also shows the last 3 days (`past_days`). Every day is called once, at six in the morning by the clock of the place (`lock_hour`): that score and its numbers stand, also afterwards, so you can check what was forecast against a day you were in the water. What the newest forecast makes of today's hours is told beside it, with the reason, where it has moved by a point or more.
 
 ## Wave source
 

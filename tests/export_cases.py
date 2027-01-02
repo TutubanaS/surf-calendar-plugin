@@ -42,7 +42,7 @@ def page_spot(spot: dict) -> dict:
     """The fields of a spot as to_data() hands them to the page."""
     d = {"id": spot["id"], "facing": spot["facing_deg"], "from": sw.swell_from(spot), "good": sw.good_arc(spot),
          "blocked": spot.get("blocked_swell_dir"), "profile": spot.get("profile", "windswell"),
-         "exposure": spot.get("exposure", 1), "bias": spot.get("bias", 0), "rt": sw.coast_table(spot),
+         "exposure": spot.get("exposure", 1), "wave": spot.get("wave"), "rt": sw.coast_table(spot),
          "rts": sw.reach_for_page(spot),
          "tide_pref": spot.get("tide") if spot.get("tide") in sw.TIDE["bands"] else None,
          "tide_flow": spot.get("tide_flow") if spot.get("tide") in sw.TIDE["bands"] else None,
@@ -78,11 +78,11 @@ def case(spot: dict, trains: list, wind: tuple, tide: tuple | None = None, sky: 
     size, period, direction = sw.surf_of(trains, spot)
     level, rising, swing = tide or (None, None, None)
     hour = sw.Hour(time=datetime(2026, 11, 24, 10, tzinfo=timezone.utc), wave_h=1.0, wave_t=period, wave_dir=direction,
-                   wind_kn=wind[0], wind_dir=wind[1], gust_kn=wind[0], daylight=True, surf_h=round(size, 2),
+                   wind_kn=wind[0], wind_dir=wind[1], gust_kn=wind[0] * 1.6, daylight=True, surf_h=round(size, 2),
                    weather=sky, tide_level=level, tide_rising=rising, tide_range=swing)
     score, state = sw.score_hour(hour, spot), sw.tide_of(hour)
     return {"spot": spot["id"], "trains": [list(t) for t in trains], "wind": list(wind), "sf": hour.surf_h,
-            "wt": period, "wd": direction, "score": score, "kind": hour.wind_kind, "wc": -1 if sky is None else sky,
+            "wt": round(period, 1), "wd": round(direction), "dom": [period, direction], "wg": hour.gust_kn, "wl": hour.left, "score": score, "kind": hour.wind_kind, "wc": -1 if sky is None else sky,
             "tl": state[0] if state else None, "tf": "-" if not state else "r" if state[1] else "f"}
 
 

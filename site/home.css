@@ -169,12 +169,13 @@ h1 span.was{transform:rotateX(92deg)}
 #g1 h2{font-weight:900;letter-spacing:-.045em;line-height:.95;font-size:min(5vw,11vh)}
 #g2{text-align:center;display:grid;align-content:start;justify-items:center;padding:calc(env(safe-area-inset-top) + 6.6rem) var(--pad) 0}
 #g2 p{max-width:36rem;margin:.6rem auto 1.1rem;font-size:1.0625rem;line-height:1.4;font-weight:500;color:#24424C;text-wrap:balance}
-.sum{display:inline-block;min-width:2.1em;font-stretch:75%;font-weight:900;font-size:1.5em;letter-spacing:-.03em;line-height:.8;color:var(--fire-ink);font-variant-numeric:tabular-nums}
+.sum{display:inline-block;min-width:2.1em;font-stretch:75%;font-weight:900;font-size:1.5em;letter-spacing:-.03em;line-height:.8;color:var(--good);font-variant-numeric:tabular-nums}
 .steps{list-style:none;width:min(100%,27rem);display:grid;gap:1rem;margin-top:.6rem}
 .steps li{display:grid;grid-template-columns:1fr auto;gap:.4rem;align-items:baseline;font-weight:650}
 .steps b{font-weight:800;font-stretch:78%;font-size:1.35rem;color:var(--good)}
 .steps i{grid-column:1/3;height:.45rem;border-radius:9px;background:#C6D1D0;overflow:hidden;position:relative}
 .steps i::after{content:"";position:absolute;inset:0;border-radius:9px;background:var(--good);transform-origin:0 0;transform:translateX(calc(var(--from)*1%)) scaleX(var(--w))}
+.steps .off b{color:#B4553C}.steps .off i::after{background:#CF7A60}
 
 .phone{position:absolute;z-index:2;left:0;top:0;width:var(--pw);height:calc(var(--pw)*2.1727);transform-style:preserve-3d;will-change:transform;visibility:hidden}
 #slope{z-index:1}
