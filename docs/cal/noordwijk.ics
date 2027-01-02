@@ -8,49 +8,55 @@ X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:758d48f178ea4dff@surf-windows
-DTSTAMP:20270102T030000Z
-DTSTART:20270102T090000Z
-DTEND:20270102T110000Z
-SUMMARY:🤏 Noordwijk aan Zee 5/10 · 1.4m 6s WNW · 12kn NW
-DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: high. 4 wave models sa
- y 1.1 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nSat 10:00       5   1.4m  6.0s WNW   1.2m          12kn (g20)  NW onsho
- re\nSat 11:00       5   1.3m  6.0s WNW   1.2m          10kn (g20) WNW onsh
- ore\n\nCheck the webcam before you go: https://www.strandweer.nu/livestrea
- ms/noordwijk-noord/\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFu
- ll forecast: https://data.fishforecast.app/#spot=noordwijk
-URL:https://data.fishforecast.app/#spot=noordwijk
-LOCATION:Noordwijk aan Zee
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Noordwijk aan Zee 5/10 · 1.4m 6s WNW · 12kn NW
-TRIGGER;VALUE=DATE-TIME:20270102T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:71f7e284206d7957@surf-windows
-DTSTAMP:20270102T030000Z
+DTSTAMP:20270102T060000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T120000Z
-SUMMARY:🤏 Noordwijk aan Zee 5.5/10 · 1.7m 8s NW · 14kn W
+SUMMARY:🤏 Noordwijk aan Zee 5.5/10 · 1.7m 8s NNW · 14kn W
 DESCRIPTION:Best 5.5/10 at 10:00. Forecast confidence: medium. 4 wave model
- s say 1.4 to 1.9 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nSun 09:00       5   1.8m  8.3s  NW   1.8m          14kn (g21)   W o
- nshore\nSun 10:00     5.5   1.7m  8.2s  NW   1.7m          14kn (g19)   W 
- onshore\nSun 11:00       5   1.6m  7.5s NNW   1.6m          14kn (g20) WSW
-  onshore\nSun 12:00       5   1.6m  7.0s NNW   1.6m          15kn (g22) WS
+ s say 1.4 to 1.8 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nSun 09:00       5   1.8m  8.2s NNW   1.8m          14kn (g22)   W o
+ nshore\nSun 10:00     5.5   1.7m  8.2s NNW   1.7m          14kn (g20)   W 
+ onshore\nSun 11:00     5.5   1.7m  8.0s NNW   1.6m          14kn (g21)   W
+  onshore\nSun 12:00       5   1.6m  7.4s  NW   1.5m          15kn (g21) WS
  W onshore\n\nCheck the webcam before you go: https://www.strandweer.nu/liv
- estreams/noordwijk-noord/\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.
+ estreams/noordwijk-noord/\nGenerated 2027-01-02 06:00 UTC from Open-Meteo.
  \n\nFull forecast: https://data.fishforecast.app/#spot=noordwijk
 URL:https://data.fishforecast.app/#spot=noordwijk
 LOCATION:Noordwijk aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Noordwijk aan Zee 5.5/10 · 1.7m 8s NW · 14kn W
+DESCRIPTION:🤏 Noordwijk aan Zee 5.5/10 · 1.7m 8s NNW · 14kn W
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a662629759ab53a8@surf-windows
+DTSTAMP:20270102T060000Z
+DTSTART:20270104T080000Z
+DTEND:20270104T154300Z
+SUMMARY:👍 Noordwijk aan Zee 7/10 · 0.8m 7s WNW · 8kn ESE
+DESCRIPTION:Best 7/10 at 11:00. Forecast confidence: low. 4 wave models say
+  0.8 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 09:00       5   0.8m  6.7s WNW   0.7m          10kn (g14)  SE offsho
+ re\nMon 10:00     6.1   0.8m  7.1s WNW   0.7m           9kn (g13) ESE offs
+ hore\nMon 11:00       7   0.8m  7.2s WNW   0.7m           8kn (g12) ESE of
+ fshore\nMon 12:00       7   0.9m  7.2s WNW   0.8m           8kn (g11) ESE 
+ offshore\nMon 13:00       7   0.9m  7.0s WNW   0.8m           8kn (g11) ES
+ E offshore\nMon 14:00     6.5   0.9m  7.0s WNW   0.8m           7kn (g11) 
+ ESE offshore\nMon 15:00     5.5   0.9m  7.0s  NW   0.8m           8kn (g11
+ ) ESE offshore\nMon 16:00     5.5   0.9m  6.9s  NW   0.8m           7kn (g
+ 11)  SE offshore\n\nCheck the webcam before you go: https://www.strandweer
+ .nu/livestreams/noordwijk-noord/\nGenerated 2027-01-02 06:00 UTC from Open
+ -Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=noordwijk
+URL:https://data.fishforecast.app/#spot=noordwijk
+LOCATION:Noordwijk aan Zee
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Noordwijk aan Zee 7/10 · 0.8m 7s WNW · 8kn ESE
+TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

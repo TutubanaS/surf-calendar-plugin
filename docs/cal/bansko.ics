@@ -9,22 +9,22 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:c54289bcd0b9d4dc@surf-windows
-DTSTAMP:20270102T030000Z
+DTSTAMP:20270102T060000Z
 DTSTART:20270102T070000Z
 DTEND:20270102T140000Z
 SUMMARY:🤏 Bansko 6/10 · 2 cm new snow · sunny · -2°C
 DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: high.\n\nHour (local) 
   score  new snow  sky           temp   wind\nSat 09:00       6      2 cm  
-  sunny           -2°C    6 km/h (g48)\nSat 10:00       6      2 cm   sunn
- y           -2°C    7 km/h (g49)\nSat 11:00     5.5      2 cm   sunny    
-        -1°C    9 km/h (g51)\nSat 12:00     5.5      2 cm   sunny         
-   -0°C   11 km/h (g58)\nSat 13:00     5.5      2 cm   sunny            0
- °C   13 km/h (g62)\nSat 14:00     5.5      2 cm   sunny            1°C  
-  13 km/h (g62)\nSat 15:00     5.5      2 cm   sunny            1°C   14 k
- m/h (g64)\n\nWeather at 2020 m. Snow depth and new snow are the weather mo
+  sunny           -2°C    7 km/h (g52)\nSat 10:00     5.5      2 cm   sunn
+ y           -2°C    7 km/h (g53)\nSat 11:00     5.5      2 cm   sunny    
+        -1°C    9 km/h (g54)\nSat 12:00     5.5      2 cm   sunny         
+   -0°C   12 km/h (g62)\nSat 13:00     5.5      2 cm   sunny            0
+ °C   13 km/h (g64)\nSat 14:00     5.5      2 cm   sunny            1°C  
+  13 km/h (g63)\nSat 15:00     5.5      2 cm   sunny            1°C   12 k
+ m/h (g60)\n\nWeather at 2020 m. Snow depth and new snow are the weather mo
  del's numbers\, not the resort's own snow report.\nNotes: Bulgaria's bigge
  st: 1\,500 m of vertical\, but one gondola from town and a queue for it.\n
- Generated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ Generated 2027-01-02 06:00 UTC from Open-Meteo.\n\nFull forecast: https://
  data.fishforecast.app/#spot=bansko
 URL:https://data.fishforecast.app/#spot=bansko
 LOCATION:Bansko
@@ -37,105 +37,79 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:f57b91e0d13c06bf@surf-windows
-DTSTAMP:20270102T030000Z
+DTSTAMP:20270102T060000Z
 DTSTART:20270104T070000Z
 DTEND:20270104T140000Z
-SUMMARY:🔥 Bansko 8/10 · 73 cm new snow · snowing · -2°C
+SUMMARY:🔥 Bansko 8/10 · 70 cm new snow · snowing · -3°C
 DESCRIPTION:Best 8/10 at 11:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nMon 09:00     6.8     65 cm
-    snowing         -1°C   17 km/h (g58)\nMon 10:00     7.5     70 cm   sn
- owing         -2°C   13 km/h (g51)\nMon 11:00       8     73 cm   snowing
-          -2°C   12 km/h (g40)\nMon 12:00       8     75 cm   snowing     
-     -3°C   11 km/h (g45)\nMon 13:00       8     75 cm   snowing         -
- 3°C   11 km/h (g40)\nMon 14:00       8     75 cm   cloudy          -3°C 
-    9 km/h (g38)\nMon 15:00       8     75 cm   cloudy          -3°C    9 
+ )  score  new snow  sky           temp   wind\nMon 09:00     7.5     63 cm
+    snowing         -2°C    9 km/h (g54)\nMon 10:00     7.5     68 cm   sn
+ owing         -2°C   11 km/h (g39)\nMon 11:00       8     70 cm   snowing
+          -3°C   12 km/h (g33)\nMon 12:00       8     72 cm   snowing     
+     -3°C   13 km/h (g41)\nMon 13:00       8     72 cm   snowing         -
+ 4°C   11 km/h (g42)\nMon 14:00       8     72 cm   cloudy          -4°C 
+   11 km/h (g37)\nMon 15:00       8     72 cm   cloudy          -4°C   10 
  km/h (g35)\n\nWeather at 2020 m. Snow depth and new snow are the weather m
  odel's numbers\, not the resort's own snow report.\nNotes: Bulgaria's bigg
  est: 1\,500 m of vertical\, but one gondola from town and a queue for it.\
- nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ nGenerated 2027-01-02 06:00 UTC from Open-Meteo.\n\nFull forecast: https:/
  /data.fishforecast.app/#spot=bansko
 URL:https://data.fishforecast.app/#spot=bansko
 LOCATION:Bansko
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Bansko 8/10 · 73 cm new snow · snowing · -2°C
+DESCRIPTION:🔥 Bansko 8/10 · 70 cm new snow · snowing · -3°C
 TRIGGER;VALUE=DATE-TIME:20270104T040000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:fefabaca5bd565f3@surf-windows
-DTSTAMP:20270102T030000Z
-DTSTART:20270105T070000Z
-DTEND:20270105T090000Z
-SUMMARY:🤏 Bansko 5.8/10 · 11 cm new snow · snowing · -6°C
-DESCRIPTION:Best 5.8/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nTue 09:00     5.8     11 cm 
-   snowing         -6°C   16 km/h (g67)\nTue 10:00       5      6 cm   sno
- wing         -6°C   18 km/h (g67)\n\nWeather at 2020 m. Snow depth and ne
- w snow are the weather model's numbers\, not the resort's own snow report.
- \nNotes: Bulgaria's biggest: 1\,500 m of vertical\, but one gondola from t
- own and a queue for it.\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n
- \nFull forecast: https://data.fishforecast.app/#spot=bansko
-URL:https://data.fishforecast.app/#spot=bansko
-LOCATION:Bansko
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Bansko 5.8/10 · 11 cm new snow · snowing · -6°C
-TRIGGER;VALUE=DATE-TIME:20270105T040000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:88a4ab33d3b58906@surf-windows
-DTSTAMP:20270102T030000Z
-DTSTART:20270106T070000Z
+UID:7421cd85537b033c@surf-windows
+DTSTAMP:20270102T060000Z
+DTSTART:20270106T100000Z
 DTEND:20270106T140000Z
-SUMMARY:👍 Bansko 7.5/10 · 28 cm new snow · snowing · -3°C
-DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nWed 09:00     7.5     28 cm 
-   snowing         -3°C    7 km/h (g11)\nWed 10:00     7.5     28 cm   sno
- wing         -3°C    6 km/h (g11)\nWed 11:00     7.5     28 cm   snowing 
-         -3°C    5 km/h (g11)\nWed 12:00     7.5     26 cm   snowing      
-    -3°C    5 km/h (g18)\nWed 13:00     7.5     24 cm   snowing         -3
- °C    4 km/h (g18)\nWed 14:00     7.5     23 cm   snowing         -3°C  
-   5 km/h (g18)\nWed 15:00     6.5     20 cm   cloudy          -3°C    6 k
- m/h (g19)\n\nWeather at 2020 m. Snow depth and new snow are the weather mo
- del's numbers\, not the resort's own snow report.\nNotes: Bulgaria's bigge
- st: 1\,500 m of vertical\, but one gondola from town and a queue for it.\n
- Generated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull forecast: https://
- data.fishforecast.app/#spot=bansko
+SUMMARY:👍 Bansko 7.5/10 · 22 cm new snow · cloudy · -3°C
+DESCRIPTION:Best 7.5/10 at 13:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nWed 12:00     6.8     22 cm 
+   cloudy          -4°C   17 km/h (g56)\nWed 13:00     7.5     22 cm   clo
+ udy          -3°C   15 km/h (g56)\nWed 14:00     7.5     22 cm   cloudy  
+         -3°C   13 km/h (g56)\nWed 15:00     7.5     22 cm   cloudy       
+    -2°C   12 km/h (g42)\n\nWeather at 2020 m. Snow depth and new snow are
+  the weather model's numbers\, not the resort's own snow report.\nNotes: B
+ ulgaria's biggest: 1\,500 m of vertical\, but one gondola from town and a 
+ queue for it.\nGenerated 2027-01-02 06:00 UTC from Open-Meteo.\n\nFull for
+ ecast: https://data.fishforecast.app/#spot=bansko
 URL:https://data.fishforecast.app/#spot=bansko
 LOCATION:Bansko
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Bansko 7.5/10 · 28 cm new snow · snowing · -3°C
+DESCRIPTION:👍 Bansko 7.5/10 · 22 cm new snow · cloudy · -3°C
 TRIGGER;VALUE=DATE-TIME:20270106T040000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:42eb607adf73d2c4@surf-windows
-DTSTAMP:20270102T030000Z
+DTSTAMP:20270102T060000Z
 DTSTART:20270107T070000Z
 DTEND:20270107T110000Z
-SUMMARY:🤏 Bansko 5/10 · 104 cm of snow · partly sunny · -5°C
+SUMMARY:🤏 Bansko 5/10 · 101 cm of snow · partly sunny · -5°C
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nThu 09:00       5      1 cm   
- partly sunny    -5°C   11 km/h (g43)\nThu 10:00       5      1 cm   partl
- y sunny    -4°C   10 km/h (g43)\nThu 11:00       5      1 cm   partly sun
+ score  new snow  sky           temp   wind\nThu 09:00       5      0 cm   
+ partly sunny    -5°C   11 km/h (g43)\nThu 10:00       5      0 cm   partl
+ y sunny    -4°C   10 km/h (g43)\nThu 11:00       5      0 cm   partly sun
  ny    -3°C    8 km/h (g43)\nThu 12:00       5      0 cm   partly sunny   
   -3°C    7 km/h (g27)\n\nWeather at 2020 m. Snow depth and new snow are t
  he weather model's numbers\, not the resort's own snow report.\nNotes: Bul
  garia's biggest: 1\,500 m of vertical\, but one gondola from town and a qu
- eue for it.\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull forec
+ eue for it.\nGenerated 2027-01-02 06:00 UTC from Open-Meteo.\n\nFull forec
  ast: https://data.fishforecast.app/#spot=bansko
 URL:https://data.fishforecast.app/#spot=bansko
 LOCATION:Bansko
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Bansko 5/10 · 104 cm of snow · partly sunny · -5°C
+DESCRIPTION:🤏 Bansko 5/10 · 101 cm of snow · partly sunny · -5°C
 TRIGGER;VALUE=DATE-TIME:20270107T040000Z
 END:VALARM
 END:VEVENT

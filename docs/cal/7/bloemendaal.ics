@@ -7,4 +7,26 @@ X-WR-CALNAME:Surf: Bloemendaal aan Zee (7/10 and up)
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from7-bd49bfa200e96429@surf-windows
+DTSTAMP:20270102T060000Z
+DTSTART:20270104T110000Z
+DTEND:20270104T130000Z
+SUMMARY:👍 Bloemendaal aan Zee 7/10 · 0.8m 7s WNW · 8kn SE
+DESCRIPTION:Best 7/10 at 12:00. Forecast confidence: low. 4 wave models say
+  0.7 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 12:00       7   0.8m  7.2s WNW   0.7m           8kn (g12)  SE offsho
+ re\nMon 13:00       7   0.8m  7.0s  NW   0.7m           8kn (g10) ESE offs
+ hore\n\nCheck the webcam before you go: https://mifune.nl/webcam/\nGenerat
+ ed 2027-01-02 06:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fi
+ shforecast.app/#spot=bloemendaal
+URL:https://data.fishforecast.app/#spot=bloemendaal
+LOCATION:Bloemendaal aan Zee
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Bloemendaal aan Zee 7/10 · 0.8m 7s WNW · 8kn SE
+TRIGGER;VALUE=DATE-TIME:20270104T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

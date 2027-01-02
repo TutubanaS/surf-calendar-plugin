@@ -8,52 +8,75 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-9403a47e8437cf38@surf-windows
-DTSTAMP:20270102T030000Z
-DTSTART:20270106T080000Z
-DTEND:20270106T130000Z
-SUMMARY:🔥 Guincho 9/10 · 1.9m 13s NW · 5kn NE
-DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
-  1.5 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nWed 08:00       9   1.9m 13.2s  NW   1.6m           5kn (g10)  NE glassy
- \nWed 09:00       9   1.9m 13.1s  NW   1.6m           5kn (g10)  NE glassy
- \nWed 10:00     8.5   1.8m 12.9s  NW   1.6m           4kn (g12)  NE glassy
- \nWed 11:00       8   1.8m 12.8s  NW   1.6m           4kn (g12)  NE glassy
- \nWed 12:00     7.3   1.8m 12.7s  NW   1.6m           6kn (g12)  NE cross\
- n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-
- do-guincho/\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull forec
- ast: https://data.fishforecast.app/#spot=guincho
+UID:from6-97ca9f03d3c23b36@surf-windows
+DTSTAMP:20270102T060000Z
+DTSTART:20270105T160000Z
+DTEND:20270105T173000Z
+SUMMARY:🤏 Guincho 6/10 · 1.6m 10s NW · 9kn N
+DESCRIPTION:Best 6/10 at 16:00. Forecast confidence: low. 4 wave models say
+  1.4 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nTue 16:00       6   1.6m 10.0s  NW   1.2m           9kn (g13)   N cross\
+ nTue 17:00       6   1.6m  9.9s  NW   1.2m          10kn (g14)   N cross\n
+ \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-d
+ o-guincho/\nGenerated 2027-01-02 06:00 UTC from Open-Meteo.\n\nFull foreca
+ st: https://data.fishforecast.app/#spot=guincho
 URL:https://data.fishforecast.app/#spot=guincho
 LOCATION:Guincho
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Guincho 9/10 · 1.9m 13s NW · 5kn NE
+DESCRIPTION:🤏 Guincho 6/10 · 1.6m 10s NW · 9kn N
+TRIGGER;VALUE=DATE-TIME:20270105T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-9403a47e8437cf38@surf-windows
+DTSTAMP:20270102T060000Z
+DTSTART:20270106T080000Z
+DTEND:20270106T140000Z
+SUMMARY:🔥 Guincho 9/10 · 1.9m 14s NW · 4kn NE
+DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
+  1.6 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 08:00       9   1.9m 13.6s  NW   1.7m           4kn (g5)  NE glassy\
+ nWed 09:00       9   1.9m 13.4s  NW   1.7m           3kn (g5)  NE glassy\n
+ Wed 10:00       9   1.8m 13.3s  NW   1.7m           3kn (g5)  NE glassy\nW
+ ed 11:00       9   1.8m 13.1s  NW   1.7m           2kn (g5) NNE glassy\nWe
+ d 12:00     7.8   1.8m 13.0s  NW   1.7m           3kn (g5) NNW glassy\nWed
+  13:00     6.5   1.8m 12.8s  NW   1.6m           5kn (g13) NNW onshore\n\n
+ Check the webcam before you go: https://beachcam.meo.pt/livecams/praia-do-
+ guincho/\nGenerated 2027-01-02 06:00 UTC from Open-Meteo.\n\nFull forecast
+ : https://data.fishforecast.app/#spot=guincho
+URL:https://data.fishforecast.app/#spot=guincho
+LOCATION:Guincho
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Guincho 9/10 · 1.9m 14s NW · 4kn NE
 TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-0b58baac55e4e2ae@surf-windows
-DTSTAMP:20270102T030000Z
+DTSTAMP:20270102T060000Z
 DTSTART:20270107T080000Z
 DTEND:20270107T130000Z
-SUMMARY:👍 Guincho 7/10 · 1.7m 12s NW · 3kn NE
-DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: low. 4 wave models say
-  1.5 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 08:00       7   1.7m 11.8s  NW   1.5m           3kn (g10)  NE glassy
- \nThu 09:00       7   1.7m 11.9s  NW   1.6m           3kn (g10)  NE glassy
- \nThu 10:00       7   1.7m 11.9s  NW   1.6m           2kn (g11)  NE glassy
- \nThu 11:00       7   1.7m 11.9s  NW   1.6m           1kn (g11)  NE glassy
- \nThu 12:00     6.3   1.7m 12.1s  NW   1.6m           2kn (g11) NNW glassy
- \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia
- -do-guincho/\nGenerated 2027-01-02 03:00 UTC from Open-Meteo.\n\nFull fore
- cast: https://data.fishforecast.app/#spot=guincho
+SUMMARY:👍 Guincho 7.5/10 · 1.9m 12s NW · 4kn NE
+DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: low. 4 wave models s
+ ay 1.7 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 08:00     7.5   1.9m 12.4s  NW   1.8m           4kn (g10)  NE glas
+ sy\nThu 09:00     7.5   1.9m 12.5s  NW   1.8m           5kn (g10) NNE glas
+ sy\nThu 10:00     7.5   1.9m 12.4s  NW   1.8m           4kn (g11) NNE glas
+ sy\nThu 11:00     7.5   1.9m 12.4s  NW   1.8m           2kn (g11) NNE glas
+ sy\nThu 12:00     7.3   1.9m 12.5s  NW   1.8m           2kn (g11) NNE glas
+ sy\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/pra
+ ia-do-guincho/\nGenerated 2027-01-02 06:00 UTC from Open-Meteo.\n\nFull fo
+ recast: https://data.fishforecast.app/#spot=guincho
 URL:https://data.fishforecast.app/#spot=guincho
 LOCATION:Guincho
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Guincho 7/10 · 1.7m 12s NW · 3kn NE
+DESCRIPTION:👍 Guincho 7.5/10 · 1.9m 12s NW · 4kn NE
 TRIGGER;VALUE=DATE-TIME:20270107T060000Z
 END:VALARM
 END:VEVENT

@@ -7,4 +7,30 @@ X-WR-CALNAME:Surf: Maasvlakte
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:6a8eec70cec9acf9@surf-windows
+DTSTAMP:20270102T060000Z
+DTSTART:20270104T080000Z
+DTEND:20270104T120000Z
+SUMMARY:🤏 Maasvlakte 6/10 · 1.1m 6s WNW · 11kn E
+DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: low. 5 wave models say
+  0.9 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 09:00     5.3   1.0m  6.3s WNW   0.8m          13kn (g16) ENE offsho
+ re\nMon 10:00       6   1.1m  6.3s WNW   0.8m          11kn (g14)   E offs
+ hore\nMon 11:00     5.4   1.2m  6.4s  NW   0.8m          10kn (g13)   E of
+ fshore\nMon 12:00     5.2   1.1m  7.0s  NW   0.8m          10kn (g13)  NE 
+ offshore\n\nCheck the webcam before you go: https://www.strandweer.nu/live
+ streams/maasvlakte/\nNotes: Faces more south-west than the rest of the coa
+ st\, so it picks up SW swell the others miss.\nGenerated 2027-01-02 06:00 
+ UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot
+ =maasvlakte
+URL:https://data.fishforecast.app/#spot=maasvlakte
+LOCATION:Maasvlakte
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Maasvlakte 6/10 · 1.1m 6s WNW · 11kn E
+TRIGGER;VALUE=DATE-TIME:20270104T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR
