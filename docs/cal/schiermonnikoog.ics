@@ -9,29 +9,72 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:66d66d884ebd7ef5@surf-windows
-DTSTAMP:20270101T180000Z
+DTSTAMP:20270101T210000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T152800Z
-SUMMARY:🤏 Schiermonnikoog 5/10 · 1.8m 9s NW · 18kn NW
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low. 5 wave models say
-  1.5 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nSun 09:00       5   1.8m  8.9s  NW   1.8m          18kn (g24)  NW onshor
- e\nSun 10:00       5   1.7m  8.8s NNW   1.7m          17kn (g22) WNW onsho
- re\nSun 11:00       5   1.6m  8.8s NNW   1.6m          15kn (g22) WNW onsh
- ore\nSun 12:00       5   1.6m  8.7s NNW   1.5m          16kn (g20)   W cro
- ss\nSun 13:00       5   1.5m  8.7s NNW   1.5m          17kn (g20)   W cros
- s\nSun 14:00       5   1.4m  8.6s NNW   1.4m          17kn (g21) WSW cross
- \nSun 15:00       5   1.4m  8.3s NNW   1.3m          16kn (g21) WSW cross\
- nSun 16:00       5   1.4m  8.2s  NW   1.2m          16kn (g21)  SW cross\n
- \nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull forecast: https:
+SUMMARY:🤏 Schiermonnikoog 5.5/10 · 1.8m 9s NW · 17kn NW
+DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: low. 5 wave models s
+ ay 1.5 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSun 09:00     5.5   1.8m  8.9s  NW   1.8m          17kn (g24)  NW onsh
+ ore\nSun 10:00       5   1.7m  8.8s NNW   1.7m          16kn (g23) WNW ons
+ hore\nSun 11:00     5.1   1.6m  8.8s NNW   1.6m          16kn (g21) WNW cr
+ oss\nSun 12:00       5   1.6m  8.7s NNW   1.5m          15kn (g18)   W cro
+ ss\nSun 13:00       5   1.5m  8.7s NNW   1.5m          17kn (g19) WSW cros
+ s\nSun 14:00       5   1.4m  8.6s NNW   1.4m          18kn (g21) WSW cross
+ \nSun 15:00       5   1.4m  8.3s NNW   1.3m          16kn (g20)  SW cross\
+ nSun 16:00       5   1.4m  8.2s  NW   1.2m          16kn (g20)  SW cross\n
+ \nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: https:
  //data.fishforecast.app/#spot=schiermonnikoog
 URL:https://data.fishforecast.app/#spot=schiermonnikoog
 LOCATION:Schiermonnikoog
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Schiermonnikoog 5/10 · 1.8m 9s NW · 18kn NW
+DESCRIPTION:🤏 Schiermonnikoog 5.5/10 · 1.8m 9s NW · 17kn NW
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:7d1c71713aeaed51@surf-windows
+DTSTAMP:20270101T210000Z
+DTSTART:20270104T100000Z
+DTEND:20270104T130000Z
+SUMMARY:🤏 Schiermonnikoog 5.4/10 · 0.8m 6s NNW · 11kn S
+DESCRIPTION:Best 5.4/10 at 11:00. Forecast confidence: low. 5 wave models s
+ ay 0.6 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nMon 11:00     5.4   0.8m  6.0s NNW   0.7m          11kn (g16)   S offs
+ hore\nMon 12:00       5   0.8m  6.0s NNW   0.6m          10kn (g15)   S of
+ fshore\nMon 13:00       5   0.8m  6.2s NNW   0.6m           9kn (g14)   S 
+ offshore\n\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull foreca
+ st: https://data.fishforecast.app/#spot=schiermonnikoog
+URL:https://data.fishforecast.app/#spot=schiermonnikoog
+LOCATION:Schiermonnikoog
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Schiermonnikoog 5.4/10 · 0.8m 6s NNW · 11kn S
+TRIGGER;VALUE=DATE-TIME:20270104T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:9a511f1573930233@surf-windows
+DTSTAMP:20270101T210000Z
+DTSTART:20270104T140000Z
+DTEND:20270104T152900Z
+SUMMARY:🤏 Schiermonnikoog 5/10 · 0.7m 6s NNW · 7kn SSW
+DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: low. 5 wave models say
+  0.5 to 0.9 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 15:00       5   0.7m  6.3s NNW   0.6m           7kn (g12) SSW offsho
+ re\nMon 16:00       5   0.7m  6.3s NNW   0.6m           8kn (g12)   S offs
+ hore\n\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: 
+ https://data.fishforecast.app/#spot=schiermonnikoog
+URL:https://data.fishforecast.app/#spot=schiermonnikoog
+LOCATION:Schiermonnikoog
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Schiermonnikoog 5/10 · 0.7m 6s NNW · 7kn SSW
+TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -9,58 +9,80 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:ef4ce605e6f5d1b6@surf-windows
-DTSTAMP:20270101T180000Z
+DTSTAMP:20270101T210000Z
 DTSTART:20270104T070000Z
 DTEND:20270104T140000Z
-SUMMARY:🤏 Șureanu 5/10 · 10 cm new snow · snowing · -1°C
-DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nMon 09:00       5     10 cm
-    snowing         -1°C    9 km/h (g45)\nMon 10:00       5     11 cm   sn
- owing         -1°C    9 km/h (g46)\nMon 11:00       5     13 cm   snowing
-          -1°C    9 km/h (g47)\nMon 12:00       5     14 cm   snowing     
-     -1°C    9 km/h (g49)\nMon 13:00       5     16 cm   snowing         -
- 1°C    8 km/h (g45)\nMon 14:00       5     17 cm   snowing         -1°C 
-    7 km/h (g43)\nMon 15:00       5     19 cm   snowing         -1°C    5 
- km/h (g26)\n\nWeather at 1890 m. Snow depth and new snow are the weather m
+SUMMARY:👍 Șureanu 7/10 · 20 cm new snow · snowing · -5°C
+DESCRIPTION:Best 7/10 at 15:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nMon 09:00     5.5     12 cm
+    snowing         -4°C    6 km/h (g19)\nMon 10:00     5.5     13 cm   sn
+ owing         -4°C    8 km/h (g22)\nMon 11:00     5.5     15 cm   snowing
+          -5°C    8 km/h (g31)\nMon 12:00     5.5     16 cm   snowing     
+     -5°C    8 km/h (g38)\nMon 13:00     5.5     18 cm   snowing         -
+ 5°C    7 km/h (g37)\nMon 14:00     5.5     19 cm   snowing         -5°C 
+    6 km/h (g38)\nMon 15:00       7     20 cm   snowing         -5°C    6 
+ km/h (g35)\n\nWeather at 1890 m. Snow depth and new snow are the weather m
  odel's numbers\, not the resort's own snow report.\nNotes: High and remote
  : long season\, mostly red runs\, only three lifts.\nGenerated 2027-01-01 
- 18:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app
+ 21:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app
  /#spot=sureanu
 URL:https://data.fishforecast.app/#spot=sureanu
 LOCATION:Șureanu
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Șureanu 5/10 · 10 cm new snow · snowing · -1°C
+DESCRIPTION:👍 Șureanu 7/10 · 20 cm new snow · snowing · -5°C
 TRIGGER;VALUE=DATE-TIME:20270104T040000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:7891cf69026c34ed@surf-windows
-DTSTAMP:20270101T180000Z
+DTSTAMP:20270101T210000Z
 DTSTART:20270105T070000Z
-DTEND:20270105T140000Z
-SUMMARY:👍 Șureanu 7/10 · 20 cm new snow · partly sunny · -8°C
-DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nTue 09:00       7     20 cm   
- partly sunny    -8°C    6 km/h (g23)\nTue 10:00       7     18 cm   partl
- y sunny    -8°C    7 km/h (g23)\nTue 11:00       6     17 cm   cloudy    
-       -7°C    7 km/h (g23)\nTue 12:00       6     16 cm   cloudy         
-  -6°C    7 km/h (g27)\nTue 13:00       6     14 cm   cloudy          -5°
- C    7 km/h (g27)\nTue 14:00       6     13 cm   cloudy          -4°C    
- 7 km/h (g27)\nTue 15:00       6     11 cm   cloudy          -5°C    8 km/
- h (g35)\n\nWeather at 1890 m. Snow depth and new snow are the weather mode
- l's numbers\, not the resort's own snow report.\nNotes: High and remote: l
- ong season\, mostly red runs\, only three lifts.\nGenerated 2027-01-01 18:
- 00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#s
- pot=sureanu
+DTEND:20270105T120000Z
+SUMMARY:🤏 Șureanu 6/10 · 11 cm new snow · cloudy · -10°C
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nTue 09:00       6     11 cm   
+ cloudy         -10°C    5 km/h (g19)\nTue 10:00       5     10 cm   cloud
+ y          -9°C    7 km/h (g19)\nTue 11:00       5      8 cm   cloudy    
+       -8°C    7 km/h (g19)\nTue 12:00       5      6 cm   cloudy         
+  -8°C    8 km/h (g24)\nTue 13:00       5      5 cm   cloudy          -7°
+ C    8 km/h (g24)\n\nWeather at 1890 m. Snow depth and new snow are the we
+ ather model's numbers\, not the resort's own snow report.\nNotes: High and
+  remote: long season\, mostly red runs\, only three lifts.\nGenerated 2027
+ -01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforec
+ ast.app/#spot=sureanu
 URL:https://data.fishforecast.app/#spot=sureanu
 LOCATION:Șureanu
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Șureanu 7/10 · 20 cm new snow · partly sunny · -8°C
+DESCRIPTION:🤏 Șureanu 6/10 · 11 cm new snow · cloudy · -10°C
 TRIGGER;VALUE=DATE-TIME:20270105T040000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:96cd3de8d82db3ea@surf-windows
+DTSTAMP:20270101T210000Z
+DTSTART:20270106T110000Z
+DTEND:20270106T140000Z
+SUMMARY:🤏 Șureanu 5/10 · 5 cm new snow · snowing · -5°C
+DESCRIPTION:Best 5/10 at 13:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nWed 13:00       5      5 cm   
+ snowing         -5°C   10 km/h (g34)\nWed 14:00       5      5 cm   snowi
+ ng         -4°C   10 km/h (g38)\nWed 15:00       5      5 cm   cloudy    
+       -4°C   10 km/h (g42)\n\nWeather at 1890 m. Snow depth and new snow 
+ are the weather model's numbers\, not the resort's own snow report.\nNotes
+ : High and remote: long season\, mostly red runs\, only three lifts.\nGene
+ rated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: https://data
+ .fishforecast.app/#spot=sureanu
+URL:https://data.fishforecast.app/#spot=sureanu
+LOCATION:Șureanu
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Șureanu 5/10 · 5 cm new snow · snowing · -5°C
+TRIGGER;VALUE=DATE-TIME:20270106T040000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

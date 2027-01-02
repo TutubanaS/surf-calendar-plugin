@@ -9,15 +9,15 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-ff5b7ebb8a5a3006@surf-windows
-DTSTAMP:20270101T180000Z
+DTSTAMP:20270101T210000Z
 DTSTART:20270102T080000Z
 DTEND:20270102T100000Z
 SUMMARY:🔥 Mehdia 10/10 · 1.8m 14s NW · 6kn SSE
 DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: high. 5 wave models s
  ay 1.5 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nSat 08:00      10   1.8m 13.8s  NW   1.9m           6kn (g8) SSE offsh
- ore\nSat 09:00     9.1   1.8m 13.5s  NW   1.8m           6kn (g7) SSE offs
- hore\n\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull forecast: 
+ nd\nSat 08:00      10   1.8m 13.7s  NW   1.9m           6kn (g9) SSE offsh
+ ore\nSat 09:00     9.1   1.8m 13.5s  NW   1.8m           6kn (g8) SSE offs
+ hore\n\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: 
  https://data.fishforecast.app/#spot=mehdia
 URL:https://data.fishforecast.app/#spot=mehdia
 LOCATION:Mehdia
@@ -26,6 +26,49 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Mehdia 10/10 · 1.8m 14s NW · 6kn SSE
 TRIGGER;VALUE=DATE-TIME:20270102T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-bd149a3861aa6e1e@surf-windows
+DTSTAMP:20270101T210000Z
+DTSTART:20270102T120000Z
+DTEND:20270102T150000Z
+SUMMARY:🔥 Mehdia 9/10 · 1.6m 13s NW · 6kn WSW
+DESCRIPTION:Best 9/10 at 13:00. Forecast confidence: high. 5 wave models sa
+ y 1.4 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nSat 12:00     8.6   1.7m 13.3s  NW   1.7m           4kn (g8)  SW glassy
+ \nSat 13:00       9   1.6m 13.2s  NW   1.7m           6kn (g7) WSW onshore
+ \nSat 14:00     8.5   1.6m 13.2s  NW   1.7m           6kn (g8) WSW onshore
+ \n\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://data.fishforecast.app/#spot=mehdia
+URL:https://data.fishforecast.app/#spot=mehdia
+LOCATION:Mehdia
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Mehdia 9/10 · 1.6m 13s NW · 6kn WSW
+TRIGGER;VALUE=DATE-TIME:20270102T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from8-6701076b3ea480ae@surf-windows
+DTSTAMP:20270101T210000Z
+DTSTART:20270106T100000Z
+DTEND:20270106T120000Z
+SUMMARY:🔥 Mehdia 8.5/10 · 1.1m 11s NNW · 4kn SE
+DESCRIPTION:Best 8.5/10 at 10:00. Forecast confidence: low. 4 wave models s
+ ay 1.0 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 10:00     8.5   1.1m 11.2s NNW   1.1m           4kn (g6)  SE glass
+ y\nWed 11:00     8.5   1.1m 12.4s NNW   1.1m           3kn (g7) SSE glassy
+ \n\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://data.fishforecast.app/#spot=mehdia
+URL:https://data.fishforecast.app/#spot=mehdia
+LOCATION:Mehdia
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Mehdia 8.5/10 · 1.1m 11s NNW · 4kn SE
+TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

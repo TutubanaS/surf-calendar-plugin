@@ -9,142 +9,117 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-7cd289c2be27cb1c@surf-windows
-DTSTAMP:20270101T180000Z
+DTSTAMP:20270101T210000Z
 DTSTART:20270103T080000Z
-DTEND:20270103T120000Z
-SUMMARY:👍 Razo 7.5/10 · 2.3m 10s NW · 12kn S
-DESCRIPTION:Best 7.5/10 at 10:00. Forecast confidence: medium. 5 wave model
- s say 1.9 to 2.7 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nSun 09:00     7.2   2.4m 10.6s  NW   1.6m          10kn (g12)   S o
- ffshore\nSun 10:00     7.5   2.3m 10.5s  NW   1.6m          12kn (g13)   S
-  offshore\nSun 11:00     7.5   2.3m 10.2s  NW   1.5m          13kn (g14)  
-  S offshore\nSun 12:00     6.2   2.2m 10.2s  NW   1.4m          15kn (g16)
-    S offshore\n\nCheck the webcam before you go: https://www.artsurfcamp.c
- om/webcam/razo/\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull f
+DTEND:20270103T110000Z
+SUMMARY:👍 Razo 7.5/10 · 2.4m 11s NW · 13kn S
+DESCRIPTION:Best 7.5/10 at 10:00. Forecast confidence: high. 5 wave models 
+ say 1.9 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nSun 09:00     7.2   2.4m 10.8s  NW   1.6m          10kn (g15)   S off
+ shore\nSun 10:00     7.5   2.4m 10.6s  NW   1.6m          13kn (g15)   S o
+ ffshore\nSun 11:00     7.5   2.3m 10.6s  NW   1.6m          17kn (g26) SSW
+  offshore\n\nCheck the webcam before you go: https://www.artsurfcamp.com/w
+ ebcam/razo/\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forec
+ ast: https://data.fishforecast.app/#spot=razo
+URL:https://data.fishforecast.app/#spot=razo
+LOCATION:Razo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Razo 7.5/10 · 2.4m 11s NW · 13kn S
+TRIGGER;VALUE=DATE-TIME:20270103T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-fdf697e18acc5421@surf-windows
+DTSTAMP:20270101T210000Z
+DTSTART:20270104T100000Z
+DTEND:20270104T120000Z
+SUMMARY:👍 Razo 7.5/10 · 2.3m 10s WNW · 4kn SE
+DESCRIPTION:Best 7.5/10 at 11:00. Forecast confidence: medium. 5 wave model
+ s say 2.1 to 2.8 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nMon 11:00     7.5   2.3m 10.2s WNW   1.2m           4kn (g9)  SE gl
+ assy\nMon 12:00     6.5   2.3m 10.2s WNW   1.2m           4kn (g8) SSE gla
+ ssy\n\nCheck the webcam before you go: https://www.artsurfcamp.com/webcam/
+ razo/\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ttps://data.fishforecast.app/#spot=razo
+URL:https://data.fishforecast.app/#spot=razo
+LOCATION:Razo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Razo 7.5/10 · 2.3m 10s WNW · 4kn SE
+TRIGGER;VALUE=DATE-TIME:20270104T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-8d9e3f40da57920a@surf-windows
+DTSTAMP:20270101T210000Z
+DTSTART:20270105T160000Z
+DTEND:20270105T171300Z
+SUMMARY:🔥 Razo 8.5/10 · 2.3m 13s WNW · 6kn W
+DESCRIPTION:Best 8.5/10 at 18:00. Forecast confidence: low. 4 wave models s
+ ay 1.9 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 17:00     6.7   2.2m 11.9s WNW   1.5m           6kn (g9)   W cross
+ \nTue 18:00     8.5   2.3m 13.2s WNW   1.6m           6kn (g9)   W cross\n
+ \nCheck the webcam before you go: https://www.artsurfcamp.com/webcam/razo/
+ \nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //data.fishforecast.app/#spot=razo
+URL:https://data.fishforecast.app/#spot=razo
+LOCATION:Razo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Razo 8.5/10 · 2.3m 13s WNW · 6kn W
+TRIGGER;VALUE=DATE-TIME:20270105T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-1ae5c7866c914921@surf-windows
+DTSTAMP:20270101T210000Z
+DTSTART:20270106T080000Z
+DTEND:20270106T140000Z
+SUMMARY:🔥 Razo 8.5/10 · 2.2m 12s NW · 7kn S
+DESCRIPTION:Best 8.5/10 at 12:00. Forecast confidence: low. 4 wave models s
+ ay 1.9 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 09:00     6.7   2.2m 12.4s  NW   1.4m           6kn (g11)   S offs
+ hore\nWed 10:00     6.7   2.2m 12.2s  NW   1.4m           6kn (g11)   S of
+ fshore\nWed 11:00     7.2   2.2m 12.1s  NW   1.4m           7kn (g13)   S 
+ offshore\nWed 12:00     8.5   2.2m 12.0s  NW   1.5m           7kn (g12)   
+ S offshore\nWed 13:00     8.5   2.2m 12.1s  NW   1.5m           7kn (g10) 
+ SSW offshore\nWed 14:00     7.5   2.2m 12.0s  NW   1.6m           6kn (g9)
+  SSW offshore\n\nCheck the webcam before you go: https://www.artsurfcamp.c
+ om/webcam/razo/\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull f
  orecast: https://data.fishforecast.app/#spot=razo
 URL:https://data.fishforecast.app/#spot=razo
 LOCATION:Razo
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Razo 7.5/10 · 2.3m 10s NW · 12kn S
-TRIGGER;VALUE=DATE-TIME:20270103T050000Z
+DESCRIPTION:🔥 Razo 8.5/10 · 2.2m 12s NW · 7kn S
+TRIGGER;VALUE=DATE-TIME:20270106T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-fdf697e18acc5421@surf-windows
-DTSTAMP:20270101T180000Z
-DTSTART:20270104T100000Z
-DTEND:20270104T120000Z
-SUMMARY:👍 Razo 7.5/10 · 2.4m 9s WNW · 8kn SSW
-DESCRIPTION:Best 7.5/10 at 11:00. Forecast confidence: medium. 4 wave model
- s say 2.1 to 2.9 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nMon 11:00     7.5   2.4m  9.4s WNW   1.3m           8kn (g14) SSW o
- ffshore\nMon 12:00     6.5   2.4m  9.4s WNW   1.3m           6kn (g13)  SW
-  cross\n\nCheck the webcam before you go: https://www.artsurfcamp.com/webc
- am/razo/\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull forecast
- : https://data.fishforecast.app/#spot=razo
-URL:https://data.fishforecast.app/#spot=razo
-LOCATION:Razo
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Razo 7.5/10 · 2.4m 9s WNW · 8kn SSW
-TRIGGER;VALUE=DATE-TIME:20270104T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-a318ba13baaef3ff@surf-windows
-DTSTAMP:20270101T180000Z
-DTSTART:20270105T090000Z
-DTEND:20270105T140000Z
-SUMMARY:👍 Razo 6.9/10 · 2.1m 11s WNW · 5kn SSW
-DESCRIPTION:Best 6.9/10 at 11:00. Forecast confidence: low. 4 wave models s
- ay 1.6 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 10:00     6.1   2.1m 10.4s WNW   1.3m           5kn (g9) SSW offsh
- ore\nTue 11:00     6.9   2.1m 10.7s WNW   1.3m           5kn (g8) SSW glas
- sy\nTue 12:00     6.5   2.2m 11.0s WNW   1.4m           5kn (g8)  SW glass
- y\nTue 13:00     6.8   2.2m 11.3s WNW   1.4m           5kn (g8)  SW glassy
- \nTue 14:00     6.1   2.2m 11.4s WNW   1.4m           5kn (g10) WSW cross\
- n\nCheck the webcam before you go: https://www.artsurfcamp.com/webcam/razo
- /\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull forecast: https
- ://data.fishforecast.app/#spot=razo
-URL:https://data.fishforecast.app/#spot=razo
-LOCATION:Razo
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Razo 6.9/10 · 2.1m 11s WNW · 5kn SSW
-TRIGGER;VALUE=DATE-TIME:20270105T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-8d9e3f40da57920a@surf-windows
-DTSTAMP:20270101T180000Z
-DTSTART:20270105T160000Z
-DTEND:20270105T171300Z
-SUMMARY:🔥 Razo 8/10 · 2.4m 12s WNW · 6kn W
+UID:from6-3d40b9a0dc2dddd6@surf-windows
+DTSTAMP:20270101T210000Z
+DTSTART:20270106T150000Z
+DTEND:20270106T171400Z
+SUMMARY:🔥 Razo 8/10 · 2.4m 12s NW · 7kn WSW
 DESCRIPTION:Best 8/10 at 18:00. Forecast confidence: low. 4 wave models say
-  2.0 to 3.0 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 17:00     6.7   2.3m 11.8s WNW   1.6m           6kn (g9)   W cross\n
- Tue 18:00       8   2.4m 11.9s WNW   1.6m           6kn (g9)   W cross\n\n
+  1.9 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 16:00     6.2   2.3m 11.9s  NW   1.6m           6kn (g9) WSW cross\n
+ Wed 17:00     6.6   2.3m 11.9s  NW   1.6m           7kn (g10) WSW cross\nW
+ ed 18:00       8   2.4m 12.0s  NW   1.6m           7kn (g10) WSW cross\n\n
  Check the webcam before you go: https://www.artsurfcamp.com/webcam/razo/\n
- Generated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ Generated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: https://
  data.fishforecast.app/#spot=razo
 URL:https://data.fishforecast.app/#spot=razo
 LOCATION:Razo
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Razo 8/10 · 2.4m 12s WNW · 6kn W
-TRIGGER;VALUE=DATE-TIME:20270105T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-1ae5c7866c914921@surf-windows
-DTSTAMP:20270101T180000Z
-DTSTART:20270106T080000Z
-DTEND:20270106T140000Z
-SUMMARY:🔥 Razo 8.5/10 · 1.9m 11s WNW · 7kn S
-DESCRIPTION:Best 8.5/10 at 12:00. Forecast confidence: low. 4 wave models s
- ay 1.8 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 09:00     6.7   1.9m 11.4s WNW   1.3m           7kn (g10)   S offs
- hore\nWed 10:00     6.7   1.9m 11.4s WNW   1.2m           8kn (g10)   S of
- fshore\nWed 11:00     7.2   1.9m 11.3s WNW   1.2m           7kn (g9)   S o
- ffshore\nWed 12:00     8.5   1.9m 11.2s WNW   1.2m           7kn (g9)   S 
- offshore\nWed 13:00     8.5   1.9m 11.2s WNW   1.2m           6kn (g9) SSW
-  offshore\nWed 14:00     6.5   1.9m 11.2s WNW   1.2m           6kn (g9)  S
- W cross\n\nCheck the webcam before you go: https://www.artsurfcamp.com/web
- cam/razo/\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull forecas
- t: https://data.fishforecast.app/#spot=razo
-URL:https://data.fishforecast.app/#spot=razo
-LOCATION:Razo
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Razo 8.5/10 · 1.9m 11s WNW · 7kn S
-TRIGGER;VALUE=DATE-TIME:20270106T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-167c4540334ae047@surf-windows
-DTSTAMP:20270101T180000Z
-DTSTART:20270106T160000Z
-DTEND:20270106T171400Z
-SUMMARY:👍 Razo 7.5/10 · 2.0m 11s WNW · 7kn WSW
-DESCRIPTION:Best 7.5/10 at 18:00. Forecast confidence: low. 4 wave models s
- ay 1.8 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 17:00     6.1   1.9m 11.2s WNW   1.3m           7kn (g10) WSW cros
- s\nWed 18:00     7.5   2.0m 11.2s WNW   1.3m           7kn (g10) WSW cross
- \n\nCheck the webcam before you go: https://www.artsurfcamp.com/webcam/raz
- o/\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull forecast: http
- s://data.fishforecast.app/#spot=razo
-URL:https://data.fishforecast.app/#spot=razo
-LOCATION:Razo
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Razo 7.5/10 · 2.0m 11s WNW · 7kn WSW
+DESCRIPTION:🔥 Razo 8/10 · 2.4m 12s NW · 7kn WSW
 TRIGGER;VALUE=DATE-TIME:20270106T050000Z
 END:VALARM
 END:VEVENT

@@ -7,4 +7,26 @@ X-WR-CALNAME:Surf: Baleal (Lagide) (7/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from7-feabd3b882f45e06@surf-windows
+DTSTAMP:20270101T210000Z
+DTSTART:20270103T080000Z
+DTEND:20270103T100000Z
+SUMMARY:👍 Baleal (Lagide) 7.5/10 · 2.6m 11s NW · 6kn WSW
+DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: high. 5 wave models 
+ say 2.5 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nSun 08:00     7.5   2.6m 11.2s  NW   1.3m           6kn (g10) WSW cro
+ ss\nSun 09:00     7.5   2.6m 11.2s  NW   1.2m           7kn (g9)  SW cross
+ \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/lagid
+ e/\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://data.fishforecast.app/#spot=baleal-lagide
+URL:https://data.fishforecast.app/#spot=baleal-lagide
+LOCATION:Baleal (Lagide)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Baleal (Lagide) 7.5/10 · 2.6m 11s NW · 6kn WSW
+TRIGGER;VALUE=DATE-TIME:20270103T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

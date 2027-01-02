@@ -8,20 +8,21 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from8-9d87c56bdeb89dff@surf-windows
-DTSTAMP:20270101T180000Z
-DTSTART:20270106T110000Z
+UID:from8-9ba99104ce6a2555@surf-windows
+DTSTAMP:20270101T210000Z
+DTSTART:20270106T100000Z
 DTEND:20270106T150000Z
 SUMMARY:🔥 Limipicos 8.5/10 · 1.7m 12s NW · 7kn NE
 DESCRIPTION:Best 8.5/10 at 11:00. Forecast confidence: low. 4 wave models s
  ay 1.6 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 11:00     8.5   1.7m 12.2s  NW   1.5m           7kn (g9)  NE cross
- \nWed 12:00     8.5   1.7m 12.0s  NW   1.5m           7kn (g9)  NE cross\n
- Wed 13:00     8.5   1.7m 11.9s  NW   1.4m           7kn (g12)  NE cross\nW
- ed 14:00     8.5   1.6m 11.8s  NW   1.4m           8kn (g12) NNE cross\n\n
- Notes: Right over reef\, a walk north of Foz do Lizandro. Often busy.\nGen
- erated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull forecast: https://dat
- a.fishforecast.app/#spot=limipicos
+ nd\nWed 10:00     8.4   1.7m 12.4s  NW   1.5m           9kn (g13)  NE offs
+ hore\nWed 11:00     8.5   1.7m 12.2s  NW   1.5m           7kn (g8)  NE cro
+ ss\nWed 12:00     8.5   1.7m 12.0s  NW   1.5m           7kn (g8)  NE cross
+ \nWed 13:00     8.5   1.7m 11.9s  NW   1.4m           7kn (g12)  NE cross\
+ nWed 14:00     8.5   1.6m 11.8s  NW   1.4m           8kn (g12) NNE cross\n
+ \nNotes: Right over reef\, a walk north of Foz do Lizandro. Often busy.\nG
+ enerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: https://d
+ ata.fishforecast.app/#spot=limipicos
 URL:https://data.fishforecast.app/#spot=limipicos
 LOCATION:Limipicos
 TRANSP:TRANSPARENT
@@ -29,28 +30,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Limipicos 8.5/10 · 1.7m 12s NW · 7kn NE
 TRIGGER;VALUE=DATE-TIME:20270106T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from8-f9febd6687f0179f@surf-windows
-DTSTAMP:20270101T180000Z
-DTSTART:20270108T130000Z
-DTEND:20270108T150000Z
-SUMMARY:🔥 Limipicos 8.5/10 · 1.6m 12s NW · 8kn NE
-DESCRIPTION:Best 8.5/10 at 13:00. Forecast confidence: low. 4 wave models s
- ay 1.1 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nFri 13:00     8.5   1.6m 11.9s  NW   1.3m           8kn (g9)  NE cross
- \nFri 14:00     8.5   1.6m 11.6s  NW   1.3m           8kn (g9)  NE cross\n
- \nNotes: Right over reef\, a walk north of Foz do Lizandro. Often busy.\nG
- enerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull forecast: https://d
- ata.fishforecast.app/#spot=limipicos
-URL:https://data.fishforecast.app/#spot=limipicos
-LOCATION:Limipicos
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Limipicos 8.5/10 · 1.6m 12s NW · 8kn NE
-TRIGGER;VALUE=DATE-TIME:20270108T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

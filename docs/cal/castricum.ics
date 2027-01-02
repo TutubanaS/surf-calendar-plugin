@@ -9,17 +9,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:170021a4b2ecf321@surf-windows
-DTSTAMP:20270101T180000Z
+DTSTAMP:20270101T210000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T110000Z
 SUMMARY:🤏 Castricum aan Zee 5/10 · 2.0m 8s NW · 17kn WNW
 DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: medium. 5 wave models 
  say 1.9 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSun 09:00       5   2.0m  8.3s  NW   1.9m          17kn (g21) WNW ons
+ ind\nSun 09:00       5   2.0m  8.3s  NW   1.9m          17kn (g20) WNW ons
  hore\nSun 10:00       5   1.9m  8.1s  NW   1.7m          16kn (g21)   W on
  shore\nSun 11:00       5   1.9m  7.5s  NW   1.7m          16kn (g19)   W o
  nshore\n\nCheck the webcam before you go: https://deining.nl/webcam/\nGene
- rated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull forecast: https://data
+ rated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: https://data
  .fishforecast.app/#spot=castricum
 URL:https://data.fishforecast.app/#spot=castricum
 LOCATION:Castricum aan Zee
@@ -28,6 +28,28 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🤏 Castricum aan Zee 5/10 · 2.0m 8s NW · 17kn WNW
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c00388ed614a5a62@surf-windows
+DTSTAMP:20270101T210000Z
+DTSTART:20270104T140000Z
+DTEND:20270104T154000Z
+SUMMARY:🤏 Castricum aan Zee 5/10 · 1.0m 6s WNW · 7kn NNW
+DESCRIPTION:Best 5/10 at 15:00. Forecast confidence: low. 5 wave models say
+  0.6 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nMon 15:00       5   1.0m  6.2s WNW   0.7m           7kn (g11) NNW cross\
+ nMon 16:00       5   0.9m  6.2s  NW   0.8m           7kn (g10)   N cross\n
+ \nCheck the webcam before you go: https://deining.nl/webcam/\nGenerated 20
+ 27-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishfor
+ ecast.app/#spot=castricum
+URL:https://data.fishforecast.app/#spot=castricum
+LOCATION:Castricum aan Zee
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Castricum aan Zee 5/10 · 1.0m 6s WNW · 7kn NNW
+TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

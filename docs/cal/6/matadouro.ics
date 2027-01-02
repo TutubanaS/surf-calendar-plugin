@@ -9,20 +9,21 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-22896a30d4787607@surf-windows
-DTSTAMP:20270101T180000Z
+DTSTAMP:20270101T210000Z
 DTSTART:20270103T090000Z
-DTEND:20270103T130000Z
+DTEND:20270103T140000Z
 SUMMARY:👍 Matadouro 6.5/10 · 2.5m 11s NW · 8kn W
 DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: medium. 5 wave model
  s say 2.5 to 2.8 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nSun 09:00     6.5   2.5m 11.2s  NW   2.1m           8kn (g10)   W o
- nshore\nSun 10:00     6.5   2.5m 11.1s  NW   2.1m           9kn (g14)   W 
- onshore\nSun 11:00     6.5   2.5m 11.1s  NW   2.0m           9kn (g17)   W
-  onshore\nSun 12:00     6.5   2.5m 11.1s  NW   2.0m          11kn (g20)   
- W onshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livec
- ams/matadouro/\nNotes: Lefts and rights over reef and sand\, by the skate 
- park just north of the town.\nGenerated 2027-01-01 18:00 UTC from Open-Met
- eo.\n\nFull forecast: https://data.fishforecast.app/#spot=matadouro
+  wind\nSun 09:00     6.5   2.5m 11.2s  NW   2.1m           8kn (g11)   W o
+ nshore\nSun 10:00     6.5   2.5m 11.1s  NW   2.1m           9kn (g11)   W 
+ onshore\nSun 11:00     6.5   2.5m 11.1s  NW   2.0m           9kn (g12)   W
+  onshore\nSun 12:00     6.5   2.5m 11.1s  NW   2.0m          11kn (g15)   
+ W onshore\nSun 13:00     6.5   2.5m 11.0s  NW   2.0m          12kn (g19)  
+  W onshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/live
+ cams/matadouro/\nNotes: Lefts and rights over reef and sand\, by the skate
+  park just north of the town.\nGenerated 2027-01-01 21:00 UTC from Open-Me
+ teo.\n\nFull forecast: https://data.fishforecast.app/#spot=matadouro
 URL:https://data.fishforecast.app/#spot=matadouro
 LOCATION:Matadouro
 TRANSP:TRANSPARENT
@@ -34,42 +35,65 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-56b1764357cd7efa@surf-windows
-DTSTAMP:20270101T180000Z
+DTSTAMP:20270101T210000Z
 DTSTART:20270105T100000Z
 DTEND:20270105T170000Z
-SUMMARY:🤏 Matadouro 6/10 · 1.7m 10s NW · 11kn NE
+SUMMARY:🤏 Matadouro 6/10 · 1.7m 10s NW · 9kn NNE
 DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: low. 4 wave models say
   1.6 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 10:00       6   1.7m 10.0s  NW   1.3m          11kn (g13)  NE cross\
- nTue 11:00       6   1.7m 10.1s  NW   1.3m          10kn (g14) NNE cross\n
- Tue 12:00       6   1.7m 10.1s  NW   1.3m          10kn (g16)   N cross\nT
- ue 13:00       6   1.7m 10.1s  NW   1.3m          11kn (g16)   N cross\nTu
- e 14:00       6   1.7m 10.1s  NW   1.3m          12kn (g17)   N cross\nTue
-  15:00       6   1.7m 10.2s  NW   1.3m          12kn (g18)   N cross\nTue 
- 16:00       6   1.7m 10.2s  NW   1.3m          12kn (g18)   N cross\n\nChe
+ \nTue 10:00       6   1.7m 10.0s  NW   1.3m           9kn (g13) NNE cross\
+ nTue 11:00       6   1.7m 10.1s  NW   1.3m           9kn (g14) NNE cross\n
+ Tue 12:00       6   1.7m 10.1s  NW   1.3m          10kn (g14) NNE cross\nT
+ ue 13:00       6   1.7m 10.1s  NW   1.3m          11kn (g14)   N cross\nTu
+ e 14:00       6   1.7m 10.1s  NW   1.3m          12kn (g15)   N cross\nTue
+  15:00       6   1.7m 10.2s  NW   1.3m          12kn (g16)   N cross\nTue 
+ 16:00       6   1.7m 10.2s  NW   1.3m          12kn (g16)   N cross\n\nChe
  ck the webcam before you go: https://beachcam.meo.pt/livecams/matadouro/\n
  Notes: Lefts and rights over reef and sand\, by the skate park just north 
- of the town.\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull fore
+ of the town.\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull fore
  cast: https://data.fishforecast.app/#spot=matadouro
 URL:https://data.fishforecast.app/#spot=matadouro
 LOCATION:Matadouro
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Matadouro 6/10 · 1.7m 10s NW · 11kn NE
+DESCRIPTION:🤏 Matadouro 6/10 · 1.7m 10s NW · 9kn NNE
 TRIGGER;VALUE=DATE-TIME:20270105T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:from6-b004e8e56dca264d@surf-windows
+DTSTAMP:20270101T210000Z
+DTSTART:20270106T080000Z
+DTEND:20270106T100000Z
+SUMMARY:👍 Matadouro 7.6/10 · 1.7m 12s NW · 8kn ENE
+DESCRIPTION:Best 7.6/10 at 09:00. Forecast confidence: low. 4 wave models s
+ ay 1.7 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 08:00     7.5   1.7m 12.6s  NW   1.6m           8kn (g11) ENE offs
+ hore\nWed 09:00     7.6   1.7m 12.5s  NW   1.6m           8kn (g13) ENE of
+ fshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams
+ /matadouro/\nNotes: Lefts and rights over reef and sand\, by the skate par
+ k just north of the town.\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.
+ \n\nFull forecast: https://data.fishforecast.app/#spot=matadouro
+URL:https://data.fishforecast.app/#spot=matadouro
+LOCATION:Matadouro
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Matadouro 7.6/10 · 1.7m 12s NW · 8kn ENE
+TRIGGER;VALUE=DATE-TIME:20270106T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from6-ac9fe06422ea6442@surf-windows
-DTSTAMP:20270101T180000Z
+DTSTAMP:20270101T210000Z
 DTSTART:20270106T110000Z
 DTEND:20270106T173000Z
 SUMMARY:🔥 Matadouro 8.5/10 · 1.7m 12s NW · 7kn NE
 DESCRIPTION:Best 8.5/10 at 11:00. Forecast confidence: low. 4 wave models s
  ay 1.6 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 11:00     8.5   1.7m 12.2s  NW   1.5m           7kn (g9)  NE cross
- \nWed 12:00     8.5   1.7m 12.0s  NW   1.5m           7kn (g9)  NE cross\n
+ nd\nWed 11:00     8.5   1.7m 12.2s  NW   1.5m           7kn (g8)  NE cross
+ \nWed 12:00     8.5   1.7m 12.0s  NW   1.5m           7kn (g8)  NE cross\n
  Wed 13:00     8.5   1.7m 11.9s  NW   1.4m           7kn (g12)  NE cross\nW
  ed 14:00     8.5   1.7m 11.8s  NW   1.4m           8kn (g12) NNE cross\nWe
  d 15:00       7   1.6m 11.7s  NW   1.4m           9kn (g12) NNE cross\nWed
@@ -77,7 +101,7 @@ DESCRIPTION:Best 8.5/10 at 11:00. Forecast confidence: low. 4 wave models s
  17:00       7   1.6m 11.5s  NW   1.4m          10kn (g13) NNE cross\n\nChe
  ck the webcam before you go: https://beachcam.meo.pt/livecams/matadouro/\n
  Notes: Lefts and rights over reef and sand\, by the skate park just north 
- of the town.\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull fore
+ of the town.\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull fore
  cast: https://data.fishforecast.app/#spot=matadouro
 URL:https://data.fishforecast.app/#spot=matadouro
 LOCATION:Matadouro
@@ -90,7 +114,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-7442ef4f8dbcc85d@surf-windows
-DTSTAMP:20270101T180000Z
+DTSTAMP:20270101T210000Z
 DTSTART:20270107T110000Z
 DTEND:20270107T173100Z
 SUMMARY:👍 Matadouro 7/10 · 1.7m 11s NW · 10kn NE
@@ -100,12 +124,12 @@ DESCRIPTION:Best 7/10 at 12:00. Forecast confidence: low. 4 wave models say
  nThu 12:00       7   1.7m 11.4s  NW   1.4m          10kn (g14)  NE cross\n
  Thu 13:00       7   1.7m 11.5s  NW   1.4m          11kn (g18)  NE cross\nT
  hu 14:00       7   1.7m 11.5s  NW   1.5m          12kn (g18)  NE cross\nTh
- u 15:00       7   1.7m 11.6s  NW   1.5m          12kn (g18)  NE cross\nThu
-  16:00       7   1.8m 11.6s  NW   1.5m          12kn (g19)  NE cross\nThu 
- 17:00       7   1.8m 11.6s  NW   1.5m          12kn (g20)  NE cross\n\nChe
+ u 15:00       7   1.7m 11.6s  NW   1.5m          14kn (g18)  NE cross\nThu
+  16:00       7   1.8m 11.6s  NW   1.5m          13kn (g19)  NE cross\nThu 
+ 17:00       7   1.8m 11.6s  NW   1.5m          13kn (g19)  NE cross\n\nChe
  ck the webcam before you go: https://beachcam.meo.pt/livecams/matadouro/\n
  Notes: Lefts and rights over reef and sand\, by the skate park just north 
- of the town.\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull fore
+ of the town.\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull fore
  cast: https://data.fishforecast.app/#spot=matadouro
 URL:https://data.fishforecast.app/#spot=matadouro
 LOCATION:Matadouro
@@ -117,29 +141,28 @@ TRIGGER;VALUE=DATE-TIME:20270107T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from6-f0b738e196cf8297@surf-windows
-DTSTAMP:20270101T180000Z
-DTSTART:20270108T120000Z
+UID:from6-dc284691eea739ec@surf-windows
+DTSTAMP:20270101T210000Z
+DTSTART:20270108T130000Z
 DTEND:20270108T173200Z
-SUMMARY:🔥 Matadouro 8.5/10 · 1.6m 12s NW · 8kn NE
-DESCRIPTION:Best 8.5/10 at 13:00. Forecast confidence: low. 4 wave models s
- ay 1.1 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nFri 12:00       7   1.6m 12.1s  NW   1.4m          10kn (g14)  NE cros
- s\nFri 13:00     8.5   1.6m 11.9s  NW   1.4m           8kn (g9)  NE cross\
- nFri 14:00     8.5   1.6m 11.6s  NW   1.3m           8kn (g9)  NE cross\nF
- ri 15:00       7   1.6m 11.4s  NW   1.3m           8kn (g10)  NE cross\nFr
- i 16:00       7   1.6m 11.4s  NW   1.3m           9kn (g10)  NE cross\nFri
-  17:00       7   1.6m 11.3s  NW   1.3m           9kn (g11)  NE cross\n\nCh
- eck the webcam before you go: https://beachcam.meo.pt/livecams/matadouro/\
- nNotes: Lefts and rights over reef and sand\, by the skate park just north
-  of the town.\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull for
- ecast: https://data.fishforecast.app/#spot=matadouro
+SUMMARY:👍 Matadouro 7/10 · 1.6m 12s NW · 10kn NE
+DESCRIPTION:Best 7/10 at 13:00. Forecast confidence: low. 4 wave models say
+  1.1 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nFri 13:00       7   1.6m 11.9s  NW   1.4m          10kn (g14)  NE cross\
+ nFri 14:00       7   1.6m 11.6s  NW   1.3m          10kn (g13)  NE cross\n
+ Fri 15:00       7   1.6m 11.4s  NW   1.3m          10kn (g13)  NE cross\nF
+ ri 16:00       7   1.6m 11.4s  NW   1.3m          10kn (g13)  NE cross\nFr
+ i 17:00       7   1.6m 11.3s  NW   1.3m           9kn (g13)  NE cross\n\nC
+ heck the webcam before you go: https://beachcam.meo.pt/livecams/matadouro/
+ \nNotes: Lefts and rights over reef and sand\, by the skate park just nort
+ h of the town.\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull fo
+ recast: https://data.fishforecast.app/#spot=matadouro
 URL:https://data.fishforecast.app/#spot=matadouro
 LOCATION:Matadouro
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Matadouro 8.5/10 · 1.6m 12s NW · 8kn NE
+DESCRIPTION:👍 Matadouro 7/10 · 1.6m 12s NW · 10kn NE
 TRIGGER;VALUE=DATE-TIME:20270108T060000Z
 END:VALARM
 END:VEVENT

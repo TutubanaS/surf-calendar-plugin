@@ -9,63 +9,85 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:bc1058b5e37c2fb2@surf-windows
-DTSTAMP:20270101T180000Z
+DTSTAMP:20270101T210000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T110000Z
-SUMMARY:👍 Santa Cruz 6.5/10 · 2.5m 11s NW · 6kn W
-DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: medium. 5 wave model
- s say 2.3 to 2.9 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nSun 08:00     6.5   2.5m 11.2s  NW   2.2m           6kn (g13)   W o
- nshore\nSun 09:00     6.5   2.5m 11.2s  NW   2.2m           7kn (g8)   W o
- nshore\nSun 10:00     5.1   2.4m 11.1s  NW   2.1m           8kn (g12)   W 
- onshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecam
- s/santa-cruz/\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull for
- ecast: https://data.fishforecast.app/#spot=santa-cruz
+SUMMARY:👍 Santa Cruz 6.5/10 · 2.5m 11s NW · 6kn WNW
+DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: high. 5 wave models 
+ say 2.3 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nSun 08:00     6.5   2.5m 11.2s  NW   2.2m           6kn (g11) WNW ons
+ hore\nSun 09:00     6.5   2.5m 11.2s  NW   2.2m           7kn (g10)   W on
+ shore\nSun 10:00     5.1   2.4m 11.1s  NW   2.1m           9kn (g11)   W o
+ nshore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams
+ /santa-cruz/\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull fore
+ cast: https://data.fishforecast.app/#spot=santa-cruz
 URL:https://data.fishforecast.app/#spot=santa-cruz
 LOCATION:Santa Cruz
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Santa Cruz 6.5/10 · 2.5m 11s NW · 6kn W
+DESCRIPTION:👍 Santa Cruz 6.5/10 · 2.5m 11s NW · 6kn WNW
 TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:5f5f73070e29cb43@surf-windows
+DTSTAMP:20270101T210000Z
+DTSTART:20270104T160000Z
+DTEND:20270104T172700Z
+SUMMARY:👍 Santa Cruz 6.5/10 · 2.1m 10s NW · 12kn N
+DESCRIPTION:Best 6.5/10 at 17:00. Forecast confidence: medium. 5 wave model
+ s say 2.0 to 2.3 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nMon 16:00     5.5   2.1m 10.2s  NW   1.8m          11kn (g16) NNW o
+ nshore\nMon 17:00     6.5   2.1m 10.2s  NW   1.8m          12kn (g18)   N 
+ cross\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/
+ santa-cruz/\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forec
+ ast: https://data.fishforecast.app/#spot=santa-cruz
+URL:https://data.fishforecast.app/#spot=santa-cruz
+LOCATION:Santa Cruz
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Santa Cruz 6.5/10 · 2.1m 10s NW · 12kn N
+TRIGGER;VALUE=DATE-TIME:20270104T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:ae86a19834614c76@surf-windows
-DTSTAMP:20270101T180000Z
+DTSTAMP:20270101T210000Z
 DTSTART:20270105T080000Z
 DTEND:20270105T120000Z
-SUMMARY:🤏 Santa Cruz 6/10 · 1.7m 10s NW · 9kn NE
+SUMMARY:🤏 Santa Cruz 6/10 · 1.7m 10s NW · 9kn NNE
 DESCRIPTION:Best 6/10 at 08:00. Forecast confidence: low. 4 wave models say
   1.7 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 08:00       6   1.7m  9.9s  NW   1.4m           9kn (g14)  NE cross\
- nTue 09:00       6   1.7m  9.9s  NW   1.4m           9kn (g12)  NE cross\n
- Tue 10:00       6   1.7m 10.0s  NW   1.4m           9kn (g13)  NE cross\nT
- ue 11:00     5.2   1.7m 10.0s  NW   1.3m           9kn (g14) NNE cross\n\n
+ \nTue 08:00       6   1.7m  9.9s  NW   1.4m           9kn (g14) NNE cross\
+ nTue 09:00       6   1.7m  9.9s  NW   1.4m           9kn (g12) NNE cross\n
+ Tue 10:00       6   1.7m 10.0s  NW   1.4m           9kn (g13) NNE cross\nT
+ ue 11:00     5.2   1.7m 10.0s  NW   1.3m           9kn (g13) NNE cross\n\n
  Check the webcam before you go: https://beachcam.meo.pt/livecams/santa-cru
- z/\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull forecast: http
+ z/\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: http
  s://data.fishforecast.app/#spot=santa-cruz
 URL:https://data.fishforecast.app/#spot=santa-cruz
 LOCATION:Santa Cruz
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Santa Cruz 6/10 · 1.7m 10s NW · 9kn NE
+DESCRIPTION:🤏 Santa Cruz 6/10 · 1.7m 10s NW · 9kn NNE
 TRIGGER;VALUE=DATE-TIME:20270105T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:5788bd3126c24d3a@surf-windows
-DTSTAMP:20270101T180000Z
+DTSTAMP:20270101T210000Z
 DTSTART:20270105T160000Z
 DTEND:20270105T172800Z
 SUMMARY:🤏 Santa Cruz 6/10 · 1.7m 10s NW · 11kn N
 DESCRIPTION:Best 6/10 at 16:00. Forecast confidence: low. 4 wave models say
   1.5 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nTue 16:00       6   1.7m 10.1s  NW   1.4m          11kn (g18)   N cross\
- nTue 17:00       6   1.7m 10.1s  NW   1.4m          10kn (g19)   N cross\n
+ \nTue 16:00       6   1.7m 10.1s  NW   1.4m          11kn (g15)   N cross\
+ nTue 17:00       6   1.7m 10.1s  NW   1.4m          10kn (g16)   N cross\n
  \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/santa-c
- ruz/\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ ruz/\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: ht
  tps://data.fishforecast.app/#spot=santa-cruz
 URL:https://data.fishforecast.app/#spot=santa-cruz
 LOCATION:Santa Cruz
@@ -78,14 +100,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:965c3f0d4474c0a6@surf-windows
-DTSTAMP:20270101T180000Z
+DTSTAMP:20270101T210000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T172900Z
-SUMMARY:🔥 Santa Cruz 10/10 · 1.7m 12s NW · 8kn NE
+SUMMARY:🔥 Santa Cruz 10/10 · 1.7m 12s NW · 8kn ENE
 DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
  y 1.7 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nWed 08:00      10   1.7m 12.4s  NW   1.6m           8kn (g10)  NE offsh
- ore\nWed 09:00      10   1.7m 12.3s  NW   1.6m           7kn (g11) ENE off
+ d\nWed 08:00      10   1.7m 12.4s  NW   1.6m           8kn (g13) ENE offsh
+ ore\nWed 09:00      10   1.7m 12.3s  NW   1.6m           7kn (g12) ENE off
  shore\nWed 10:00     9.5   1.7m 12.1s  NW   1.6m           6kn (g10) ENE o
  ffshore\nWed 11:00     9.5   1.7m 11.9s  NW   1.6m           6kn (g8)  NE 
  offshore\nWed 12:00     7.4   1.7m 11.8s  NW   1.5m           6kn (g8)  NE
@@ -95,20 +117,20 @@ DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
  oss\nWed 16:00     5.9   1.6m 11.5s  NW   1.4m           9kn (g12) NNE cro
  ss\nWed 17:00       7   1.6m 11.4s  NW   1.4m           9kn (g12) NNE cros
  s\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/sant
- a-cruz/\nGenerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull forecast:
+ a-cruz/\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast:
   https://data.fishforecast.app/#spot=santa-cruz
 URL:https://data.fishforecast.app/#spot=santa-cruz
 LOCATION:Santa Cruz
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Santa Cruz 10/10 · 1.7m 12s NW · 8kn NE
+DESCRIPTION:🔥 Santa Cruz 10/10 · 1.7m 12s NW · 8kn ENE
 TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c79388fa9dd19010@surf-windows
-DTSTAMP:20270101T180000Z
+DTSTAMP:20270101T210000Z
 DTSTART:20270107T080000Z
 DTEND:20270107T173000Z
 SUMMARY:👍 Santa Cruz 7/10 · 1.7m 11s NW · 9kn NE
@@ -121,11 +143,11 @@ DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: low. 4 wave models say
  u 12:00       7   1.7m 11.3s  NW   1.4m          10kn (g13)  NE cross\nThu
   13:00     5.5   1.7m 11.4s  NW   1.4m          11kn (g17)  NE cross\nThu 
  14:00       5   1.7m 11.4s  NW   1.5m          12kn (g17)  NE cross\nThu 1
- 5:00       5   1.7m 11.5s  NW   1.5m          12kn (g17)  NE cross\nThu 16
+ 5:00       5   1.7m 11.5s  NW   1.5m          13kn (g17)  NE cross\nThu 16
  :00     5.3   1.7m 11.5s  NW   1.5m          12kn (g19)  NE cross\nThu 17:
  00     6.3   1.7m 11.4s  NW   1.5m          12kn (g19) NNE cross\n\nCheck 
  the webcam before you go: https://beachcam.meo.pt/livecams/santa-cruz/\nGe
- nerated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull forecast: https://da
+ nerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: https://da
  ta.fishforecast.app/#spot=santa-cruz
 URL:https://data.fishforecast.app/#spot=santa-cruz
 LOCATION:Santa Cruz
@@ -138,31 +160,31 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:7cfaa074472d4ca1@surf-windows
-DTSTAMP:20270101T180000Z
+DTSTAMP:20270101T210000Z
 DTSTART:20270108T080000Z
 DTEND:20270108T173100Z
-SUMMARY:👍 Santa Cruz 7.5/10 · 1.6m 12s NW · 7kn NE
-DESCRIPTION:Best 7.5/10 at 13:00. Forecast confidence: low. 4 wave models s
- ay 1.1 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nFri 08:00       7   1.6m 12.2s  NW   1.4m          12kn (g16)  NE cros
- s\nFri 09:00       7   1.6m 12.1s  NW   1.4m          11kn (g16)  NE cross
- \nFri 10:00       7   1.6m 12.1s  NW   1.4m          10kn (g16)  NE cross\
- nFri 11:00       7   1.6m 12.0s  NW   1.4m          10kn (g16)  NE cross\n
- Fri 12:00       7   1.6m 11.9s  NW   1.4m           9kn (g16)  NE cross\nF
- ri 13:00     7.5   1.6m 11.8s  NW   1.4m           7kn (g11)  NE cross\nFr
- i 14:00     6.7   1.6m 11.6s  NW   1.4m           7kn (g10)  NE cross\nFri
-  15:00     6.5   1.6m 11.4s  NW   1.3m           8kn (g10) NNE cross\nFri 
- 16:00       5   1.6m 11.3s  NW   1.3m           8kn (g11) NNE cross\nFri 1
- 7:00     5.7   1.6m 11.3s  NW   1.3m          10kn (g12) NNE cross\n\nChec
- k the webcam before you go: https://beachcam.meo.pt/livecams/santa-cruz/\n
- Generated 2027-01-01 18:00 UTC from Open-Meteo.\n\nFull forecast: https://
- data.fishforecast.app/#spot=santa-cruz
+SUMMARY:🤏 Santa Cruz 6/10 · 1.6m 12s NW · 10kn NE
+DESCRIPTION:Best 6/10 at 13:00. Forecast confidence: low. 4 wave models say
+  1.1 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nFri 08:00       5   1.6m 12.2s  NW   1.4m          15kn (g20)  NE cross\
+ nFri 09:00       5   1.6m 12.1s  NW   1.4m          15kn (g20)  NE cross\n
+ Fri 10:00       5   1.6m 12.1s  NW   1.4m          16kn (g22)  NE cross\nF
+ ri 11:00       5   1.6m 12.0s  NW   1.4m          16kn (g22)  NE cross\nFr
+ i 12:00       5   1.6m 11.9s  NW   1.4m          16kn (g22)  NE cross\nFri
+  13:00       6   1.6m 11.8s  NW   1.4m          10kn (g14)  NE cross\nFri 
+ 14:00     5.2   1.6m 11.6s  NW   1.4m           9kn (g15)  NE cross\nFri 1
+ 5:00       5   1.6m 11.4s  NW   1.3m          10kn (g15) NNE cross\nFri 16
+ :00       5   1.6m 11.3s  NW   1.3m          10kn (g15) NNE cross\nFri 17:
+ 00     5.7   1.6m 11.3s  NW   1.3m          11kn (g15) NNE cross\n\nCheck 
+ the webcam before you go: https://beachcam.meo.pt/livecams/santa-cruz/\nGe
+ nerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: https://da
+ ta.fishforecast.app/#spot=santa-cruz
 URL:https://data.fishforecast.app/#spot=santa-cruz
 LOCATION:Santa Cruz
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Santa Cruz 7.5/10 · 1.6m 12s NW · 7kn NE
+DESCRIPTION:🤏 Santa Cruz 6/10 · 1.6m 12s NW · 10kn NE
 TRIGGER;VALUE=DATE-TIME:20270108T060000Z
 END:VALARM
 END:VEVENT

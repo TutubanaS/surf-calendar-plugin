@@ -8,26 +8,28 @@ X-WR-TIMEZONE:Europe/Zurich
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from8-343e74958d287bb0@surf-windows
-DTSTAMP:20270101T180000Z
-DTSTART:20270108T130000Z
-DTEND:20270108T150000Z
-SUMMARY:🔥 Grindelwald 8/10 · 20 cm new snow · snowing · -4°C
-DESCRIPTION:Best 8/10 at 14:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nFri 14:00       8     20 cm   
- snowing         -4°C    6 km/h (g62)\nFri 15:00       8     23 cm   snowi
- ng         -4°C    6 km/h (g64)\n\nWeather at 2010 m. Snow depth and new 
- snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Under the Eiger\, mostly cruising runs.\nGenerated 2027-01-01 18:00
-  UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spo
- t=grindelwald
+UID:from8-8219da02b6428880@surf-windows
+DTSTAMP:20270101T210000Z
+DTSTART:20270103T110000Z
+DTEND:20270103T150000Z
+SUMMARY:🔥 Grindelwald 8/10 · 20 cm new snow · snowing · -11°C
+DESCRIPTION:Best 8/10 at 12:00. Forecast confidence: medium.\n\nHour (local
+ )  score  new snow  sky           temp   wind\nSun 12:00       8     20 cm
+    snowing        -11°C    4 km/h (g10)\nSun 13:00       8     20 cm   sn
+ owing        -11°C    5 km/h (g8)\nSun 14:00       8     20 cm   snowing 
+        -11°C    4 km/h (g9)\nSun 15:00       8     20 cm   snowing       
+  -10°C    4 km/h (g9)\n\nWeather at 2010 m. Snow depth and new snow are t
+ he weather model's numbers\, not the resort's own snow report.\nNotes: Und
+ er the Eiger\, mostly cruising runs.\nGenerated 2027-01-01 21:00 UTC from 
+ Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=grindelw
+ ald
 URL:https://data.fishforecast.app/#spot=grindelwald
 LOCATION:Grindelwald
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Grindelwald 8/10 · 20 cm new snow · snowing · -4°C
-TRIGGER;VALUE=DATE-TIME:20270108T050000Z
+DESCRIPTION:🔥 Grindelwald 8/10 · 20 cm new snow · snowing · -11°C
+TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

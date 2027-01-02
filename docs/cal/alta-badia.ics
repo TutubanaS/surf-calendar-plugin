@@ -8,26 +8,75 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:6fd0df937d9be0a9@surf-windows
-DTSTAMP:20270101T180000Z
-DTSTART:20270108T080000Z
-DTEND:20270108T120000Z
-SUMMARY:🤏 Alta Badia 6/10 · 108 cm of snow · sunny · -9°C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nFri 09:00       6      2 cm   
- sunny           -9°C   11 km/h (g48)\nFri 10:00       5      2 cm   partl
- y sunny    -9°C   12 km/h (g48)\nFri 11:00       5      2 cm   partly sun
- ny    -8°C   11 km/h (g39)\nFri 12:00       5      2 cm   partly sunny   
-  -8°C   10 km/h (g37)\n\nWeather at 2290 m. Snow depth and new snow are t
+UID:cc98115e5fe6861d@surf-windows
+DTSTAMP:20270101T210000Z
+DTSTART:20270105T100000Z
+DTEND:20270105T130000Z
+SUMMARY:🤏 Alta Badia 5/10 · 113 cm of snow · sunny · -13°C
+DESCRIPTION:Best 5/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nTue 11:00       5      0 cm   
+ sunny          -13°C   11 km/h (g66)\nTue 12:00       5      0 cm   sunny
+           -12°C   11 km/h (g66)\nTue 13:00       5      0 cm   sunny     
+      -12°C   11 km/h (g66)\n\nWeather at 2290 m. Snow depth and new snow 
+ are the weather model's numbers\, not the resort's own snow report.\nNotes
+ : Gentle Dolomites runs and good food.\nGenerated 2027-01-01 21:00 UTC fro
+ m Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=alta-b
+ adia
+URL:https://data.fishforecast.app/#spot=alta-badia
+LOCATION:Alta Badia
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Alta Badia 5/10 · 113 cm of snow · sunny · -13°C
+TRIGGER;VALUE=DATE-TIME:20270105T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:575cf27539e81e0a@surf-windows
+DTSTAMP:20270101T210000Z
+DTSTART:20270106T080000Z
+DTEND:20270106T120000Z
+SUMMARY:🤏 Alta Badia 5/10 · 113 cm of snow · partly sunny · -8°C
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nWed 09:00       5      0 cm   
+ partly sunny    -8°C    6 km/h (g59)\nWed 10:00       5      0 cm   partl
+ y sunny    -7°C    7 km/h (g59)\nWed 11:00       5      0 cm   partly sun
+ ny    -6°C    7 km/h (g60)\nWed 12:00       5      0 cm   partly sunny   
+  -5°C    6 km/h (g50)\n\nWeather at 2290 m. Snow depth and new snow are t
  he weather model's numbers\, not the resort's own snow report.\nNotes: Gen
- tle Dolomites runs and good food.\nGenerated 2027-01-01 18:00 UTC from Ope
+ tle Dolomites runs and good food.\nGenerated 2027-01-01 21:00 UTC from Ope
  n-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=alta-badia
 URL:https://data.fishforecast.app/#spot=alta-badia
 LOCATION:Alta Badia
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Alta Badia 6/10 · 108 cm of snow · sunny · -9°C
+DESCRIPTION:🤏 Alta Badia 5/10 · 113 cm of snow · partly sunny · -8°C
+TRIGGER;VALUE=DATE-TIME:20270106T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6fd0df937d9be0a9@surf-windows
+DTSTAMP:20270101T210000Z
+DTSTART:20270108T080000Z
+DTEND:20270108T130000Z
+SUMMARY:🤏 Alta Badia 6/10 · 111 cm of snow · sunny · -9°C
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nFri 09:00       6      2 cm   
+ sunny           -9°C   11 km/h (g48)\nFri 10:00       5      2 cm   partl
+ y sunny    -9°C   12 km/h (g48)\nFri 11:00       5      2 cm   partly sun
+ ny    -9°C   12 km/h (g39)\nFri 12:00       6      2 cm   sunny          
+  -9°C   12 km/h (g36)\nFri 13:00     5.5      2 cm   partly sunny    -9°
+ C   10 km/h (g34)\n\nWeather at 2290 m. Snow depth and new snow are the we
+ ather model's numbers\, not the resort's own snow report.\nNotes: Gentle D
+ olomites runs and good food.\nGenerated 2027-01-01 21:00 UTC from Open-Met
+ eo.\n\nFull forecast: https://data.fishforecast.app/#spot=alta-badia
+URL:https://data.fishforecast.app/#spot=alta-badia
+LOCATION:Alta Badia
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Alta Badia 6/10 · 111 cm of snow · sunny · -9°C
 TRIGGER;VALUE=DATE-TIME:20270108T050000Z
 END:VALARM
 END:VEVENT

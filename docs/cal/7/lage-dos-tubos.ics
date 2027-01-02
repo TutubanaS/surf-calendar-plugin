@@ -8,22 +8,44 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:from7-abda0288234749b6@surf-windows
+DTSTAMP:20270101T210000Z
+DTSTART:20270106T080000Z
+DTEND:20270106T100000Z
+SUMMARY:👍 Lage dos Tubos 7.6/10 · 1.7m 12s NW · 8kn ENE
+DESCRIPTION:Best 7.6/10 at 09:00. Forecast confidence: low. 4 wave models s
+ ay 1.7 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nWed 08:00     7.5   1.7m 12.6s  NW   1.6m           8kn (g11) ENE offs
+ hore\nWed 09:00     7.6   1.7m 12.5s  NW   1.5m           8kn (g13) ENE of
+ fshore\n\nNotes: Right over sand and rock\, next to Foz do Lizandro.\nGene
+ rated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: https://data
+ .fishforecast.app/#spot=lage-dos-tubos
+URL:https://data.fishforecast.app/#spot=lage-dos-tubos
+LOCATION:Lage dos Tubos
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Lage dos Tubos 7.6/10 · 1.7m 12s NW · 8kn ENE
+TRIGGER;VALUE=DATE-TIME:20270106T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:from7-f4a8d0e4a5c80371@surf-windows
-DTSTAMP:20270101T180000Z
+DTSTAMP:20270101T210000Z
 DTSTART:20270106T110000Z
 DTEND:20270106T173000Z
 SUMMARY:🔥 Lage dos Tubos 8.5/10 · 1.7m 12s NW · 7kn NE
 DESCRIPTION:Best 8.5/10 at 11:00. Forecast confidence: low. 4 wave models s
  ay 1.6 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 11:00     8.5   1.7m 12.2s  NW   1.5m           7kn (g9)  NE cross
- \nWed 12:00     8.5   1.7m 12.0s  NW   1.5m           7kn (g9)  NE cross\n
+ nd\nWed 11:00     8.5   1.7m 12.2s  NW   1.5m           7kn (g8)  NE cross
+ \nWed 12:00     8.5   1.7m 12.0s  NW   1.5m           7kn (g8)  NE cross\n
  Wed 13:00     8.5   1.7m 11.9s  NW   1.4m           7kn (g12)  NE cross\nW
  ed 14:00     8.5   1.6m 11.8s  NW   1.4m           8kn (g12) NNE cross\nWe
  d 15:00       7   1.6m 11.7s  NW   1.4m           9kn (g12) NNE cross\nWed
   16:00       7   1.6m 11.6s  NW   1.4m           9kn (g13) NNE cross\nWed 
  17:00       7   1.6m 11.5s  NW   1.4m          10kn (g13) NNE cross\n\nNot
  es: Right over sand and rock\, next to Foz do Lizandro.\nGenerated 2027-01
- -01 18:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast
+ -01 21:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast
  .app/#spot=lage-dos-tubos
 URL:https://data.fishforecast.app/#spot=lage-dos-tubos
 LOCATION:Lage dos Tubos
@@ -36,7 +58,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-6bb0fd145d026ad5@surf-windows
-DTSTAMP:20270101T180000Z
+DTSTAMP:20270101T210000Z
 DTSTART:20270107T120000Z
 DTEND:20270107T173100Z
 SUMMARY:👍 Lage dos Tubos 7/10 · 1.7m 11s NW · 10kn NE
@@ -45,11 +67,11 @@ DESCRIPTION:Best 7/10 at 12:00. Forecast confidence: low. 4 wave models say
  \nThu 12:00       7   1.7m 11.4s  NW   1.4m          10kn (g14)  NE cross\
  nThu 13:00       7   1.7m 11.5s  NW   1.4m          11kn (g18)  NE cross\n
  Thu 14:00       7   1.7m 11.5s  NW   1.4m          12kn (g18)  NE cross\nT
- hu 15:00       7   1.8m 11.6s  NW   1.4m          12kn (g18)  NE cross\nTh
- u 16:00       7   1.8m 11.6s  NW   1.5m          12kn (g19)  NE cross\nThu
-  17:00       7   1.8m 11.6s  NW   1.5m          12kn (g20)  NE cross\n\nNo
+ hu 15:00       7   1.8m 11.6s  NW   1.4m          14kn (g18)  NE cross\nTh
+ u 16:00       7   1.8m 11.6s  NW   1.5m          13kn (g19)  NE cross\nThu
+  17:00       7   1.8m 11.6s  NW   1.5m          13kn (g19)  NE cross\n\nNo
  tes: Right over sand and rock\, next to Foz do Lizandro.\nGenerated 2027-0
- 1-01 18:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecas
+ 1-01 21:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecas
  t.app/#spot=lage-dos-tubos
 URL:https://data.fishforecast.app/#spot=lage-dos-tubos
 LOCATION:Lage dos Tubos
@@ -61,28 +83,27 @@ TRIGGER;VALUE=DATE-TIME:20270107T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from7-5766a85ab5d7d576@surf-windows
-DTSTAMP:20270101T180000Z
-DTSTART:20270108T120000Z
+UID:from7-ecdb31c3a0797af2@surf-windows
+DTSTAMP:20270101T210000Z
+DTSTART:20270108T130000Z
 DTEND:20270108T173200Z
-SUMMARY:🔥 Lage dos Tubos 8.5/10 · 1.6m 12s NW · 8kn NE
-DESCRIPTION:Best 8.5/10 at 13:00. Forecast confidence: low. 4 wave models s
- ay 1.1 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nFri 12:00       7   1.6m 12.1s  NW   1.3m          10kn (g14)  NE cros
- s\nFri 13:00     8.5   1.6m 11.9s  NW   1.3m           8kn (g9)  NE cross\
- nFri 14:00     8.5   1.6m 11.6s  NW   1.3m           8kn (g9)  NE cross\nF
- ri 15:00       7   1.6m 11.4s  NW   1.3m           8kn (g10)  NE cross\nFr
- i 16:00       7   1.6m 11.4s  NW   1.2m           9kn (g10)  NE cross\nFri
-  17:00       7   1.6m 11.3s  NW   1.2m           9kn (g11)  NE cross\n\nNo
- tes: Right over sand and rock\, next to Foz do Lizandro.\nGenerated 2027-0
- 1-01 18:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecas
- t.app/#spot=lage-dos-tubos
+SUMMARY:👍 Lage dos Tubos 7/10 · 1.6m 12s NW · 10kn NE
+DESCRIPTION:Best 7/10 at 13:00. Forecast confidence: low. 4 wave models say
+  1.1 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nFri 13:00       7   1.6m 11.9s  NW   1.3m          10kn (g14)  NE cross\
+ nFri 14:00       7   1.6m 11.6s  NW   1.3m          10kn (g13)  NE cross\n
+ Fri 15:00       7   1.6m 11.4s  NW   1.3m          10kn (g13)  NE cross\nF
+ ri 16:00       7   1.6m 11.4s  NW   1.2m          10kn (g13)  NE cross\nFr
+ i 17:00       7   1.6m 11.3s  NW   1.2m           9kn (g13)  NE cross\n\nN
+ otes: Right over sand and rock\, next to Foz do Lizandro.\nGenerated 2027-
+ 01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforeca
+ st.app/#spot=lage-dos-tubos
 URL:https://data.fishforecast.app/#spot=lage-dos-tubos
 LOCATION:Lage dos Tubos
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Lage dos Tubos 8.5/10 · 1.6m 12s NW · 8kn NE
+DESCRIPTION:👍 Lage dos Tubos 7/10 · 1.6m 12s NW · 10kn NE
 TRIGGER;VALUE=DATE-TIME:20270108T060000Z
 END:VALARM
 END:VEVENT
