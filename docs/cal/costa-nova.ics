@@ -9,43 +9,65 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:e2391c5382d0a2b1@surf-windows
-DTSTAMP:20270102T120000Z
+DTSTAMP:20270102T150000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T110000Z
-SUMMARY:🔥 Costa Nova 8.5/10 · 2.3m 11s NW · 4kn SSW
-DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: high. 5 wave models 
- say 2.2 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSun 08:00     8.5   2.3m 11.2s  NW   2.0m           4kn (g7) SSW glas
- sy\nSun 09:00     7.7   2.2m 11.1s  NW   1.9m           4kn (g8)   S glass
- y\nSun 10:00       7   2.1m 11.0s  NW   1.9m           8kn (g11) SSW cross
- \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/costa
- -nova/\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast: 
- https://data.fishforecast.app/#spot=costa-nova
+SUMMARY:🔥 Costa Nova 9/10 · 2.3m 11s NW · 4kn SSW
+DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: high. 5 wave models sa
+ y 2.2 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  win
+ d\nSun 08:00       9   2.3m 11.2s  NW   2.0m           4kn (g6) SSW glassy
+ \nSun 09:00     7.7   2.2m 11.1s  NW   1.9m           4kn (g8)   S glassy\
+ nSun 10:00       7   2.1m 11.0s  NW   1.9m           7kn (g10) SSW cross\n
+ \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/costa-n
+ ova/\nGenerated 2027-01-02 15:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ tps://data.fishforecast.app/#spot=costa-nova
 URL:https://data.fishforecast.app/#spot=costa-nova
 LOCATION:Costa Nova
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Costa Nova 8.5/10 · 2.3m 11s NW · 4kn SSW
+DESCRIPTION:🔥 Costa Nova 9/10 · 2.3m 11s NW · 4kn SSW
 TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:f4fa0340bd2816b7@surf-windows
+DTSTAMP:20270102T150000Z
+DTSTART:20270104T160000Z
+DTEND:20270104T172000Z
+SUMMARY:👍 Costa Nova 6.5/10 · 2.1m 10s NW · 14kn N
+DESCRIPTION:Best 6.5/10 at 17:00. Forecast confidence: medium. 5 wave model
+ s say 1.9 to 2.6 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nMon 16:00     5.5   2.1m 10.2s  NW   1.8m          14kn (g18)   N c
+ ross\nMon 17:00     6.5   2.1m 10.2s  NW   1.7m          14kn (g19)   N cr
+ oss\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/co
+ sta-nova/\nGenerated 2027-01-02 15:00 UTC from Open-Meteo.\n\nFull forecas
+ t: https://data.fishforecast.app/#spot=costa-nova
+URL:https://data.fishforecast.app/#spot=costa-nova
+LOCATION:Costa Nova
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Costa Nova 6.5/10 · 2.1m 10s NW · 14kn N
+TRIGGER;VALUE=DATE-TIME:20270104T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:33add0a494a623aa@surf-windows
-DTSTAMP:20270102T120000Z
+DTSTAMP:20270102T150000Z
 DTSTART:20270105T080000Z
 DTEND:20270105T140000Z
 SUMMARY:🔥 Costa Nova 8.5/10 · 1.6m 10s WNW · 4kn E
 DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: medium. 4 wave model
  s say 1.3 to 1.9 m.\n\nHour (local)  score  at sea           at the beach 
   wind\nTue 08:00     8.5   1.6m  9.9s WNW   1.3m           4kn (g6)   E gl
- assy\nTue 09:00     8.5   1.6m  9.9s WNW   1.3m           3kn (g6)   E gla
- ssy\nTue 10:00       8   1.5m  9.9s WNW   1.3m           3kn (g5)   E glas
+ assy\nTue 09:00     8.5   1.6m  9.9s WNW   1.3m           4kn (g6)   E gla
+ ssy\nTue 10:00       8   1.5m  9.9s WNW   1.3m           3kn (g6)   E glas
  sy\nTue 11:00     6.8   1.5m  9.9s WNW   1.3m           3kn (g5)   E glass
  y\nTue 12:00     6.5   1.5m  9.9s WNW   1.3m           2kn (g5) ESE glassy
- \nTue 13:00       5   1.5m  9.7s WNW   1.3m           3kn (g6) NNW glassy\
+ \nTue 13:00       5   1.5m  9.7s WNW   1.3m           3kn (g5) NNW glassy\
  n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/costa-
- nova/\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast: h
+ nova/\nGenerated 2027-01-02 15:00 UTC from Open-Meteo.\n\nFull forecast: h
  ttps://data.fishforecast.app/#spot=costa-nova
 URL:https://data.fishforecast.app/#spot=costa-nova
 LOCATION:Costa Nova
@@ -58,7 +80,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:9666add6a923e799@surf-windows
-DTSTAMP:20270102T120000Z
+DTSTAMP:20270102T150000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T150000Z
 SUMMARY:🔥 Costa Nova 10/10 · 1.9m 14s WNW · 4kn ENE
@@ -66,13 +88,13 @@ DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: low. 4 wave models sa
  y 1.7 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  win
  d\nWed 08:00      10   1.9m 13.5s WNW   1.9m           4kn (g8) ENE glassy
  \nWed 09:00      10   1.9m 13.4s WNW   1.9m           4kn (g7) ENE glassy\
- nWed 10:00      10   1.9m 13.3s WNW   1.8m           3kn (g4) ENE glassy\n
- Wed 11:00     9.6   1.9m 13.2s WNW   1.8m           3kn (g5)  NE glassy\nW
- ed 12:00     7.5   1.8m 13.1s  NW   1.8m           2kn (g5) NNE glassy\nWe
- d 13:00       7   1.8m 13.0s  NW   1.7m           3kn (g9) NNW glassy\nWed
+ nWed 10:00      10   1.9m 13.3s WNW   1.8m           3kn (g4)  NE glassy\n
+ Wed 11:00     8.6   1.9m 13.2s WNW   1.8m           3kn (g5)  NE glassy\nW
+ ed 12:00     7.5   1.8m 13.1s  NW   1.8m           3kn (g5) NNE glassy\nWe
+ d 13:00     6.5   1.8m 13.0s  NW   1.7m           4kn (g9) NNW glassy\nWed
   14:00     6.5   1.8m 12.9s  NW   1.7m           5kn (g9) NNW onshore\n\nC
  heck the webcam before you go: https://beachcam.meo.pt/livecams/costa-nova
- /\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast: https
+ /\nGenerated 2027-01-02 15:00 UTC from Open-Meteo.\n\nFull forecast: https
  ://data.fishforecast.app/#spot=costa-nova
 URL:https://data.fishforecast.app/#spot=costa-nova
 LOCATION:Costa Nova
@@ -84,60 +106,35 @@ TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:44e0014b1932be56@surf-windows
-DTSTAMP:20270102T120000Z
-DTSTART:20270106T160000Z
-DTEND:20270106T172200Z
-SUMMARY:👍 Costa Nova 7.6/10 · 1.8m 13s NW · 6kn NNW
-DESCRIPTION:Best 7.6/10 at 17:00. Forecast confidence: low. 4 wave models s
- ay 1.6 to 2.3 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 16:00       7   1.8m 12.6s  NW   1.7m           6kn (g10) NNW cros
- s\nWed 17:00     7.6   1.8m 12.6s  NW   1.7m           6kn (g10) NNW cross
- \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/costa
- -nova/\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast: 
- https://data.fishforecast.app/#spot=costa-nova
-URL:https://data.fishforecast.app/#spot=costa-nova
-LOCATION:Costa Nova
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Costa Nova 7.6/10 · 1.8m 13s NW · 6kn NNW
-TRIGGER;VALUE=DATE-TIME:20270106T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:b2f1ca8fe2ff3153@surf-windows
-DTSTAMP:20270102T120000Z
+DTSTAMP:20270102T150000Z
 DTSTART:20270107T080000Z
-DTEND:20270107T172300Z
-SUMMARY:🔥 Costa Nova 9/10 · 1.9m 13s NW · 5kn NE
+DTEND:20270107T150000Z
+SUMMARY:🔥 Costa Nova 9/10 · 1.9m 13s NW · 5kn NNE
 DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
   1.7 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 08:00       9   1.9m 12.6s  NW   1.9m           5kn (g8)  NE glassy\
- nThu 09:00       9   2.0m 12.5s  NW   1.9m           5kn (g8)  NE glassy\n
- Thu 10:00       9   2.0m 12.3s  NW   2.0m           5kn (g9)  NE glassy\nT
+ \nThu 08:00       9   1.9m 12.6s  NW   1.9m           5kn (g8) NNE glassy\
+ nThu 09:00       9   2.0m 12.5s  NW   1.9m           5kn (g8) NNE glassy\n
+ Thu 10:00       9   2.0m 12.3s  NW   2.0m           5kn (g9) NNE glassy\nT
  hu 11:00       9   2.0m 12.2s  NW   2.0m           4kn (g9) NNE glassy\nTh
  u 12:00     7.6   2.0m 12.2s  NW   2.0m           4kn (g9)   N glassy\nThu
   13:00       7   2.0m 12.5s  NW   2.0m           6kn (g11)   N cross\nThu 
- 14:00     7.5   2.0m 13.0s  NW   2.0m           7kn (g12) NNW cross\nThu 1
- 5:00     5.5   2.1m 13.0s  NW   2.0m           8kn (g12) NNW cross\nThu 16
- :00       7   2.1m 13.0s  NW   1.9m           8kn (g13) NNW cross\nThu 17:
- 00     7.5   2.0m 13.0s  NW   1.9m           8kn (g13)   N cross\n\nCheck 
- the webcam before you go: https://beachcam.meo.pt/livecams/costa-nova/\nGe
- nerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast: https://da
- ta.fishforecast.app/#spot=costa-nova
+ 14:00       5   2.0m 13.0s  NW   2.0m           7kn (g12) NNW onshore\n\nC
+ heck the webcam before you go: https://beachcam.meo.pt/livecams/costa-nova
+ /\nGenerated 2027-01-02 15:00 UTC from Open-Meteo.\n\nFull forecast: https
+ ://data.fishforecast.app/#spot=costa-nova
 URL:https://data.fishforecast.app/#spot=costa-nova
 LOCATION:Costa Nova
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Costa Nova 9/10 · 1.9m 13s NW · 5kn NE
+DESCRIPTION:🔥 Costa Nova 9/10 · 1.9m 13s NW · 5kn NNE
 TRIGGER;VALUE=DATE-TIME:20270107T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:a787fcc0b8e2082c@surf-windows
-DTSTAMP:20270102T120000Z
+DTSTAMP:20270102T150000Z
 DTSTART:20270108T080000Z
 DTEND:20270108T172400Z
 SUMMARY:🔥 Costa Nova 9.5/10 · 1.6m 11s NW · 4kn NE
@@ -148,14 +145,14 @@ DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: low. 4 wave models s
  \nFri 10:00     8.5   1.6m 11.1s  NW   1.3m           5kn (g11)  NE glassy
  \nFri 11:00     8.5   1.6m 11.1s  NW   1.3m           6kn (g11) NNE cross\
  nFri 12:00     7.7   1.5m 11.1s  NW   1.3m           6kn (g11) NNE cross\n
- Fri 13:00     6.6   1.5m 11.1s  NW   1.3m           5kn (g10)   N cross\nF
- ri 14:00     6.5   1.5m 11.1s  NW   1.3m           7kn (g11) NNW cross\nFr
- i 15:00     6.5   1.5m 11.1s  NW   1.3m           8kn (g12) NNW cross\nFri
-  16:00       5   1.5m 11.2s  NW   1.3m           9kn (g13) NNW cross\nFri 
- 17:00       5   1.5m 11.2s  NW   1.3m           9kn (g14)   N cross\n\nChe
- ck the webcam before you go: https://beachcam.meo.pt/livecams/costa-nova/\
- nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast: https:/
- /data.fishforecast.app/#spot=costa-nova
+ Fri 13:00     6.6   1.5m 11.1s  NW   1.3m           5kn (g8)   N cross\nFr
+ i 14:00     6.5   1.5m 11.1s  NW   1.3m           7kn (g10) NNW cross\nFri
+  15:00     6.5   1.5m 11.1s  NW   1.3m           8kn (g11) NNW cross\nFri 
+ 16:00       5   1.5m 11.2s  NW   1.3m           9kn (g12) NNW cross\nFri 1
+ 7:00       5   1.5m 11.2s  NW   1.3m           9kn (g13)   N cross\n\nChec
+ k the webcam before you go: https://beachcam.meo.pt/livecams/costa-nova/\n
+ Generated 2027-01-02 15:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ data.fishforecast.app/#spot=costa-nova
 URL:https://data.fishforecast.app/#spot=costa-nova
 LOCATION:Costa Nova
 TRANSP:TRANSPARENT
@@ -167,20 +164,20 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:1308f00ff20348be@surf-windows
-DTSTAMP:20270102T120000Z
+DTSTAMP:20270102T150000Z
 DTSTART:20270109T080000Z
 DTEND:20270109T130000Z
 SUMMARY:👍 Costa Nova 6.5/10 · 1.3m 10s NW · 3kn NE
 DESCRIPTION:Best 6.5/10 at 08:00. Forecast confidence: low. 3 wave models s
  ay 1.3 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nSat 08:00     6.5   1.3m 10.0s  NW   1.1m           3kn (g9)  NE glass
- y\nSat 09:00     6.5   1.3m 10.0s  NW   1.1m           3kn (g9)  NE glassy
- \nSat 10:00     6.5   1.3m 10.0s  NW   1.0m           2kn (g9) NNE glassy\
- nSat 11:00     6.5   1.2m  9.9s  NW   1.0m           2kn (g9)   N glassy\n
- Sat 12:00     6.5   1.2m  9.9s  NW   1.0m           3kn (g10) NNW glassy\n
- \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/costa-n
- ova/\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast: ht
- tps://data.fishforecast.app/#spot=costa-nova
+ nd\nSat 08:00     6.5   1.3m 10.0s  NW   1.1m           3kn (g7)  NE glass
+ y\nSat 09:00     6.5   1.3m 10.0s  NW   1.1m           3kn (g6)  NE glassy
+ \nSat 10:00     6.5   1.3m 10.0s  NW   1.0m           2kn (g6) NNE glassy\
+ nSat 11:00     6.5   1.2m  9.9s  NW   1.0m           2kn (g6)   N glassy\n
+ Sat 12:00     6.5   1.2m  9.9s  NW   1.0m           3kn (g6) NNW glassy\n\
+ nCheck the webcam before you go: https://beachcam.meo.pt/livecams/costa-no
+ va/\nGenerated 2027-01-02 15:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ps://data.fishforecast.app/#spot=costa-nova
 URL:https://data.fishforecast.app/#spot=costa-nova
 LOCATION:Costa Nova
 TRANSP:TRANSPARENT

@@ -8,28 +8,24 @@ X-WR-TIMEZONE:Africa/Casablanca
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-b43874af54fe9bde@surf-windows
-DTSTAMP:20270102T120000Z
-DTSTART:20270102T080000Z
-DTEND:20270102T140000Z
-SUMMARY:🔥 Hash Point 9/10 · 1.8m 14s NNW · 3kn ENE
-DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: medium. 4 wave models 
- say 1.4 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSat 08:00       9   1.8m 14.3s NNW   0.9m           3kn (g6) ENE glas
- sy\nSat 09:00       8   1.8m 14.2s NNW   0.9m           2kn (g6)  NW glass
- y\nSat 10:00     7.5   1.8m 14.0s NNW   0.9m           3kn (g6)   W glassy
- \nSat 11:00     7.5   1.7m 13.9s NNW   0.9m           3kn (g5) WSW glassy\
- nSat 12:00     7.5   1.7m 13.8s NNW   0.9m           4kn (g6)   W glassy\n
- Sat 13:00     7.5   1.7m 13.7s NNW   0.8m           6kn (g8) WNW onshore\n
- \nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast: https:
- //data.fishforecast.app/#spot=hash-point
+UID:from6-4c8202a352a85e93@surf-windows
+DTSTAMP:20270102T150000Z
+DTSTART:20270103T080000Z
+DTEND:20270103T100000Z
+SUMMARY:👍 Hash Point 7.5/10 · 1.6m 13s NNW · 2kn ESE
+DESCRIPTION:Best 7.5/10 at 08:00. Forecast confidence: medium. 4 wave model
+ s say 1.1 to 2.1 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nSun 08:00     7.5   1.6m 12.7s NNW   0.8m           2kn (g5) ESE gl
+ assy\nSun 09:00     7.5   1.6m 12.7s NNW   0.8m           3kn (g6)  SE gla
+ ssy\n\nGenerated 2027-01-02 15:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ttps://data.fishforecast.app/#spot=hash-point
 URL:https://data.fishforecast.app/#spot=hash-point
 LOCATION:Hash Point
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Hash Point 9/10 · 1.8m 14s NNW · 3kn ENE
-TRIGGER;VALUE=DATE-TIME:20270102T060000Z
+DESCRIPTION:👍 Hash Point 7.5/10 · 1.6m 13s NNW · 2kn ESE
+TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

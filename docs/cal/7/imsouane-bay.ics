@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-cbff6a0238bada0e@surf-windows
-DTSTAMP:20270102T120000Z
+DTSTAMP:20270102T150000Z
 DTSTART:20270102T080000Z
 DTEND:20270102T174900Z
 SUMMARY:🔥 Imsouane (La Baie) 10/10 · 2.7m 14s NNW · 8kn NNW
@@ -23,11 +23,11 @@ DESCRIPTION:Best 10/10 at 13:00. Forecast confidence: high. 4 wave models s
  t 13:00      10   2.7m 13.6s NNW   1.6m           8kn (g10) NNW offshore\n
  Sat 14:00      10   2.6m 13.4s NNW   1.6m           6kn (g10) NNW offshore
  \nSat 15:00      10   2.6m 13.4s NNW   1.6m           6kn (g11) NNW offsho
- re\nSat 16:00      10   2.6m 13.3s NNW   1.6m           8kn (g13) NNW offs
- hore\nSat 17:00      10   2.6m 13.2s NNW   1.6m          13kn (g19) NNW of
+ re\nSat 16:00      10   2.6m 13.3s NNW   1.6m           8kn (g14) NNW offs
+ hore\nSat 17:00      10   2.6m 13.3s NNW   1.6m          13kn (g20) NNW of
  fshore\n\nCheck the webcam before you go: https://www.skylinewebcams.com/e
  n/webcam/morocco/souss-massa/imsouane/plage.html\nNotes: Very long\, gentl
- e right inside the bay.\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n
+ e right inside the bay.\nGenerated 2027-01-02 15:00 UTC from Open-Meteo.\n
  \nFull forecast: https://data.fishforecast.app/#spot=imsouane-bay
 URL:https://data.fishforecast.app/#spot=imsouane-bay
 LOCATION:Imsouane (La Baie)
@@ -39,26 +39,80 @@ TRIGGER;VALUE=DATE-TIME:20270102T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from7-9c3b8def45d1dbbc@surf-windows
-DTSTAMP:20270102T120000Z
-DTSTART:20270105T160000Z
-DTEND:20270105T175100Z
-SUMMARY:👍 Imsouane (La Baie) 7.5/10 · 1.4m 11s NNW · 3kn NNW
-DESCRIPTION:Best 7.5/10 at 16:00. Forecast confidence: low. 4 wave models s
- ay 1.4 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nTue 16:00     7.5   1.4m 10.5s NNW   0.8m           3kn (g5) NNW glass
- y\nTue 17:00     7.5   1.4m 10.4s NNW   0.8m           4kn (g6)   N glassy
+UID:from7-d7999bfa54a5ef9b@surf-windows
+DTSTAMP:20270102T150000Z
+DTSTART:20270103T080000Z
+DTEND:20270103T100000Z
+SUMMARY:🔥 Imsouane (La Baie) 10/10 · 2.4m 13s NNW · 3kn NE
+DESCRIPTION:Best 10/10 at 08:00. Forecast confidence: high. 4 wave models s
+ ay 2.2 to 2.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nSun 08:00      10   2.4m 13.0s NNW   1.5m           3kn (g6)  NE glass
+ y\nSun 09:00     7.4   2.4m 13.0s NNW   1.5m           3kn (g7)  SE glassy
  \n\nCheck the webcam before you go: https://www.skylinewebcams.com/en/webc
  am/morocco/souss-massa/imsouane/plage.html\nNotes: Very long\, gentle righ
- t inside the bay.\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull
+ t inside the bay.\nGenerated 2027-01-02 15:00 UTC from Open-Meteo.\n\nFull
   forecast: https://data.fishforecast.app/#spot=imsouane-bay
 URL:https://data.fishforecast.app/#spot=imsouane-bay
 LOCATION:Imsouane (La Baie)
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Imsouane (La Baie) 7.5/10 · 1.4m 11s NNW · 3kn NNW
+DESCRIPTION:🔥 Imsouane (La Baie) 10/10 · 2.4m 13s NNW · 3kn NE
+TRIGGER;VALUE=DATE-TIME:20270103T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-9c3b8def45d1dbbc@surf-windows
+DTSTAMP:20270102T150000Z
+DTSTART:20270105T160000Z
+DTEND:20270105T175100Z
+SUMMARY:👍 Imsouane (La Baie) 7.5/10 · 1.5m 11s NNW · 3kn NNW
+DESCRIPTION:Best 7.5/10 at 16:00. Forecast confidence: low. 4 wave models s
+ ay 1.4 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nTue 16:00     7.5   1.5m 10.6s NNW   0.8m           3kn (g4) NNW glass
+ y\nTue 17:00     7.5   1.5m 10.5s NNW   0.8m           4kn (g6)   N glassy
+ \n\nCheck the webcam before you go: https://www.skylinewebcams.com/en/webc
+ am/morocco/souss-massa/imsouane/plage.html\nNotes: Very long\, gentle righ
+ t inside the bay.\nGenerated 2027-01-02 15:00 UTC from Open-Meteo.\n\nFull
+  forecast: https://data.fishforecast.app/#spot=imsouane-bay
+URL:https://data.fishforecast.app/#spot=imsouane-bay
+LOCATION:Imsouane (La Baie)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Imsouane (La Baie) 7.5/10 · 1.5m 11s NNW · 3kn NNW
 TRIGGER;VALUE=DATE-TIME:20270105T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-c4e7288059e6fc07@surf-windows
+DTSTAMP:20270102T150000Z
+DTSTART:20270108T080000Z
+DTEND:20270108T175300Z
+SUMMARY:🔥 Imsouane (La Baie) 9/10 · 1.3m 14s NNW · 1kn NNW
+DESCRIPTION:Best 9/10 at 10:00. Forecast confidence: low. 4 wave models say
+  1.1 to 1.4 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nFri 08:00       8   1.3m 14.5s NNW   0.8m           3kn (g6)   E glassy\
+ nFri 09:00       8   1.3m 14.2s NNW   0.8m           2kn (g6) ENE glassy\n
+ Fri 10:00       9   1.3m 14.0s NNW   0.8m           1kn (g6) NNW glassy\nF
+ ri 11:00       8   1.3m 13.8s NNW   0.8m           2kn (g6)  NW glassy\nFr
+ i 12:00     7.2   1.3m 13.6s NNW   0.8m           4kn (g6)  NW glassy\nFri
+  13:00     7.3   1.3m 13.5s NNW   0.8m           5kn (g6) NNW glassy\nFri 
+ 14:00       7   1.3m 13.5s NNW   0.8m           5kn (g7) NNW offshore\nFri
+  15:00       7   1.3m 13.4s NNW   0.8m           6kn (g8)   N offshore\nFr
+ i 16:00     7.6   1.3m 13.4s NNW   0.8m           7kn (g10)   N offshore\n
+ Fri 17:00       9   1.3m 13.4s NNW   0.8m           8kn (g13)   N offshore
+ \n\nCheck the webcam before you go: https://www.skylinewebcams.com/en/webc
+ am/morocco/souss-massa/imsouane/plage.html\nNotes: Very long\, gentle righ
+ t inside the bay.\nGenerated 2027-01-02 15:00 UTC from Open-Meteo.\n\nFull
+  forecast: https://data.fishforecast.app/#spot=imsouane-bay
+URL:https://data.fishforecast.app/#spot=imsouane-bay
+LOCATION:Imsouane (La Baie)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Imsouane (La Baie) 9/10 · 1.3m 14s NNW · 1kn NNW
+TRIGGER;VALUE=DATE-TIME:20270108T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

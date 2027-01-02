@@ -9,15 +9,15 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from8-fcbd87b5796b17b3@surf-windows
-DTSTAMP:20270102T120000Z
+DTSTAMP:20270102T150000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T100000Z
 SUMMARY:🔥 Almagreira 8/10 · 2.6m 11s NW · 4kn WNW
 DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: high. 5 wave models sa
  y 2.6 to 2.9 m.\n\nHour (local)  score  at sea           at the beach  win
- d\nSun 08:00       8   2.6m 11.2s  NW   2.2m           4kn (g8) WNW glassy
- \nSun 09:00       8   2.6m 11.2s  NW   2.1m           5kn (g7)   W glassy\
- n\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast: https
+ d\nSun 08:00       8   2.6m 11.2s  NW   2.2m           4kn (g6) WNW glassy
+ \nSun 09:00       8   2.6m 11.2s  NW   2.1m           5kn (g8)   W glassy\
+ n\nGenerated 2027-01-02 15:00 UTC from Open-Meteo.\n\nFull forecast: https
  ://data.fishforecast.app/#spot=almagreira
 URL:https://data.fishforecast.app/#spot=almagreira
 LOCATION:Almagreira
@@ -30,7 +30,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-e56e6b822321d0ad@surf-windows
-DTSTAMP:20270102T120000Z
+DTSTAMP:20270102T150000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T140000Z
 SUMMARY:🔥 Almagreira 9/10 · 2.0m 14s NW · 5kn ENE
@@ -39,10 +39,10 @@ DESCRIPTION:Best 9/10 at 08:00. Forecast confidence: low. 4 wave models say
  \nWed 08:00       9   2.0m 13.5s  NW   1.7m           5kn (g11) ENE cross\
  nWed 09:00       9   2.0m 13.4s  NW   1.7m           6kn (g11) ENE cross\n
  Wed 10:00       9   1.9m 13.3s  NW   1.7m           6kn (g11) ENE cross\nW
- ed 11:00       9   1.9m 13.2s  NW   1.7m           6kn (g11) ENE cross\nWe
+ ed 11:00       9   1.9m 13.2s  NW   1.7m           6kn (g11)  NE cross\nWe
  d 12:00       9   1.9m 13.1s  NW   1.6m           6kn (g11)  NE cross\nWed
   13:00       9   1.9m 13.0s  NW   1.6m           8kn (g16)  NE cross\n\nGe
- nerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast: https://da
+ nerated 2027-01-02 15:00 UTC from Open-Meteo.\n\nFull forecast: https://da
  ta.fishforecast.app/#spot=almagreira
 URL:https://data.fishforecast.app/#spot=almagreira
 LOCATION:Almagreira
@@ -55,23 +55,22 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from8-a5a597c2674744f1@surf-windows
-DTSTAMP:20270102T120000Z
+DTSTAMP:20270102T150000Z
 DTSTART:20270107T100000Z
-DTEND:20270107T130000Z
-SUMMARY:🔥 Almagreira 9/10 · 2.1m 14s NW · 7kn NNE
+DTEND:20270107T120000Z
+SUMMARY:🔥 Almagreira 9/10 · 2.1m 14s NW · 8kn NNE
 DESCRIPTION:Best 9/10 at 11:00. Forecast confidence: low. 4 wave models say
   1.8 to 2.4 m.\n\nHour (local)  score  at sea           at the beach  wind
  \nThu 10:00     8.5   2.0m 12.8s  NW   1.9m           8kn (g12) NNE cross\
- nThu 11:00       9   2.1m 14.3s  NW   1.9m           7kn (g13) NNE cross\n
- Thu 12:00       9   2.1m 14.2s  NW   1.9m           6kn (g14) NNE cross\n\
- nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forecast: https:/
- /data.fishforecast.app/#spot=almagreira
+ nThu 11:00       9   2.1m 14.3s  NW   1.9m           8kn (g13) NNE cross\n
+ \nGenerated 2027-01-02 15:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ //data.fishforecast.app/#spot=almagreira
 URL:https://data.fishforecast.app/#spot=almagreira
 LOCATION:Almagreira
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Almagreira 9/10 · 2.1m 14s NW · 7kn NNE
+DESCRIPTION:🔥 Almagreira 9/10 · 2.1m 14s NW · 8kn NNE
 TRIGGER;VALUE=DATE-TIME:20270107T060000Z
 END:VALARM
 END:VEVENT

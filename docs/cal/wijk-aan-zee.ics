@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:878c0815aca05b3e@surf-windows
-DTSTAMP:20270102T120000Z
+DTSTAMP:20270102T150000Z
 DTSTART:20270101T130000Z
 DTEND:20270101T153700Z
 SUMMARY:👍 Wijk aan Zee 7/10 · 1.2m 6s W · 14kn ESE
@@ -33,53 +33,26 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:156b282ee2d89996@surf-windows
-DTSTAMP:20270102T120000Z
+DTSTAMP:20270102T150000Z
 DTSTART:20270103T080000Z
 DTEND:20270103T110000Z
-SUMMARY:🤏 Wijk aan Zee 5.5/10 · 1.7m 8s NW · 17kn WSW
+SUMMARY:🤏 Wijk aan Zee 5.5/10 · 1.7m 8s NW · 18kn WSW
 DESCRIPTION:Best 5.5/10 at 11:00. Forecast confidence: high. 4 wave models 
  say 1.4 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSun 09:00       5   1.8m  8.4s  NW   1.9m          16kn (g20) WNW ons
+ ind\nSun 09:00       5   1.8m  8.4s  NW   1.9m          16kn (g21)   W ons
  hore\nSun 10:00       5   1.8m  8.4s  NW   1.8m          16kn (g20)   W on
- shore\nSun 11:00     5.5   1.7m  8.4s  NW   1.7m          17kn (g20) WSW o
+ shore\nSun 11:00     5.5   1.7m  8.4s  NW   1.7m          18kn (g21) WSW o
  nshore\n\nCheck the webcam before you go: https://surfweer.nl/webcams/aloh
  acam-wijk-aan-zee/\nNotes: Picks up more swell than Scheveningen\; north p
- ier shelters from N.\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nF
+ ier shelters from N.\nGenerated 2027-01-02 15:00 UTC from Open-Meteo.\n\nF
  ull forecast: https://data.fishforecast.app/#spot=wijk-aan-zee
 URL:https://data.fishforecast.app/#spot=wijk-aan-zee
 LOCATION:Wijk aan Zee
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Wijk aan Zee 5.5/10 · 1.7m 8s NW · 17kn WSW
+DESCRIPTION:🤏 Wijk aan Zee 5.5/10 · 1.7m 8s NW · 18kn WSW
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c9415e3f5c7f0634@surf-windows
-DTSTAMP:20270102T120000Z
-DTSTART:20270104T090000Z
-DTEND:20270104T150000Z
-SUMMARY:🤏 Wijk aan Zee 5/10 · 0.9m 6s WNW · 7kn S
-DESCRIPTION:Best 5/10 at 10:00. Forecast confidence: medium. 4 wave models 
- say 0.7 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 10:00       5   0.9m  6.0s WNW   0.8m           7kn (g12)   S cro
- ss\nMon 11:00       5   0.9m  6.0s WNW   0.8m           6kn (g11) SSE cros
- s\nMon 12:00       5   0.9m  6.5s WNW   0.8m           5kn (g10)   S cross
- \nMon 13:00       5   0.9m  6.6s WNW   0.8m           4kn (g8)   N glassy\
- nMon 14:00       5   0.9m  6.5s WNW   0.8m           4kn (g9)   N glassy\n
- Mon 15:00       5   0.9m  7.0s WNW   0.9m           7kn (g11) NNE cross\n\
- nCheck the webcam before you go: https://surfweer.nl/webcams/alohacam-wijk
- -aan-zee/\nNotes: Picks up more swell than Scheveningen\; north pier shelt
- ers from N.\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forec
- ast: https://data.fishforecast.app/#spot=wijk-aan-zee
-URL:https://data.fishforecast.app/#spot=wijk-aan-zee
-LOCATION:Wijk aan Zee
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🤏 Wijk aan Zee 5/10 · 0.9m 6s WNW · 7kn S
-TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

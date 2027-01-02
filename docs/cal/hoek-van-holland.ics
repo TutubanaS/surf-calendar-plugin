@@ -9,19 +9,18 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:82479f0d0f58b4af@surf-windows
-DTSTAMP:20270102T120000Z
+DTSTAMP:20270102T150000Z
 DTSTART:20270103T080000Z
-DTEND:20270103T120000Z
+DTEND:20270103T110000Z
 SUMMARY:🤏 Hoek van Holland 5.5/10 · 1.7m 8s NNW · 14kn W
 DESCRIPTION:Best 5.5/10 at 09:00. Forecast confidence: high. 5 wave models 
  say 1.5 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSun 09:00     5.5   1.7m  8.2s NNW   1.7m          14kn (g19)   W ons
- hore\nSun 10:00     5.5   1.6m  8.0s NNW   1.7m          14kn (g19)   W on
- shore\nSun 11:00       5   1.5m  7.3s NNW   1.6m          15kn (g20) WSW o
- nshore\nSun 12:00       5   1.4m  7.1s NNW   1.4m          16kn (g22) WSW 
- cross\n\nCheck the webcam before you go: https://hoekvanhollandcam.nl/hoek
- vanholland/\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forec
- ast: https://data.fishforecast.app/#spot=hoek-van-holland
+ ind\nSun 09:00     5.5   1.7m  8.2s NNW   1.7m          14kn (g21)   W ons
+ hore\nSun 10:00     5.5   1.6m  8.0s NNW   1.7m          15kn (g19)   W on
+ shore\nSun 11:00       5   1.5m  7.3s NNW   1.6m          15kn (g21) WSW o
+ nshore\n\nCheck the webcam before you go: https://hoekvanhollandcam.nl/hoe
+ kvanholland/\nGenerated 2027-01-02 15:00 UTC from Open-Meteo.\n\nFull fore
+ cast: https://data.fishforecast.app/#spot=hoek-van-holland
 URL:https://data.fishforecast.app/#spot=hoek-van-holland
 LOCATION:Hoek van Holland
 TRANSP:TRANSPARENT
@@ -32,25 +31,25 @@ TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:390bda09878211d8@surf-windows
-DTSTAMP:20270102T120000Z
-DTSTART:20270104T100000Z
-DTEND:20270104T130000Z
-SUMMARY:👍 Hoek van Holland 6.5/10 · 1.1m 7s WNW · 5kn NE
+UID:90eb8de764724d1c@surf-windows
+DTSTAMP:20270102T150000Z
+DTSTART:20270104T090000Z
+DTEND:20270104T120000Z
+SUMMARY:👍 Hoek van Holland 6.5/10 · 1.1m 7s WNW · 7kn NE
 DESCRIPTION:Best 6.5/10 at 12:00. Forecast confidence: medium. 5 wave model
  s say 1.0 to 1.4 m.\n\nHour (local)  score  at sea           at the beach 
-  wind\nMon 11:00       5   1.1m  6.4s WNW   0.9m           5kn (g12) ENE c
- ross\nMon 12:00     6.5   1.1m  7.0s WNW   1.0m           5kn (g11)  NE gl
- assy\nMon 13:00       5   1.2m  7.0s  NW   0.9m           6kn (g12)   N on
- shore\n\nCheck the webcam before you go: https://hoekvanhollandcam.nl/hoek
- vanholland/\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\n\nFull forec
- ast: https://data.fishforecast.app/#spot=hoek-van-holland
+  wind\nMon 10:00       5   1.1m  6.3s WNW   0.8m           5kn (g10)  NW o
+ nshore\nMon 11:00       6   1.1m  6.4s WNW   0.9m           6kn (g10) ESE 
+ offshore\nMon 12:00     6.5   1.1m  7.0s WNW   1.0m           7kn (g12)  N
+ E cross\n\nCheck the webcam before you go: https://hoekvanhollandcam.nl/ho
+ ekvanholland/\nGenerated 2027-01-02 15:00 UTC from Open-Meteo.\n\nFull for
+ ecast: https://data.fishforecast.app/#spot=hoek-van-holland
 URL:https://data.fishforecast.app/#spot=hoek-van-holland
 LOCATION:Hoek van Holland
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Hoek van Holland 6.5/10 · 1.1m 7s WNW · 5kn NE
+DESCRIPTION:👍 Hoek van Holland 6.5/10 · 1.1m 7s WNW · 7kn NE
 TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT

@@ -8,59 +8,31 @@ X-WR-TIMEZONE:Europe/Zurich
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-3e2c6f19f433e986@surf-windows
-DTSTAMP:20270102T120000Z
-DTSTART:20270102T080000Z
-DTEND:20270102T150000Z
-SUMMARY:👍 Verbier 7.2/10 · 22 cm new snow · snowing · -9°C
-DESCRIPTION:Best 7.2/10 at 09:00. Forecast confidence: high.\n\nHour (local
- )  score  new snow  sky           temp   wind\nSat 09:00     7.2     22 cm
-    snowing         -9°C   18 km/h (g55)\nSat 10:00     6.8     23 cm   sn
- owing         -9°C   20 km/h (g49)\nSat 11:00     6.8     23 cm   snowing
-          -9°C   16 km/h (g46)\nSat 12:00     6.8     24 cm   snowing     
-     -9°C   16 km/h (g43)\nSat 13:00     6.8     24 cm   snowing        -1
- 0°C   18 km/h (g41)\nSat 14:00     6.8     25 cm   snowing        -10°C 
-   18 km/h (g44)\nSat 15:00     6.8     25 cm   snowing        -11°C   18 
- km/h (g42)\n\nWeather at 2720 m. Snow depth and new snow are the weather m
- odel's numbers\, not the resort's own snow report.\nNotes: Steep off-piste
- \, big freeride terrain.\nGenerated 2027-01-02 12:00 UTC from Open-Meteo.\
- n\nFull forecast: https://data.fishforecast.app/#spot=verbier
-URL:https://data.fishforecast.app/#spot=verbier
-LOCATION:Verbier
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Verbier 7.2/10 · 22 cm new snow · snowing · -9°C
-TRIGGER;VALUE=DATE-TIME:20270102T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-aa61f9e78bfafe2a@surf-windows
-DTSTAMP:20270102T120000Z
-DTSTART:20270103T080000Z
+UID:from6-9d793122ad9f8787@surf-windows
+DTSTAMP:20270102T150000Z
+DTSTART:20270103T100000Z
 DTEND:20270103T120000Z
-SUMMARY:🤏 Verbier 6/10 · 13 cm new snow · snowing · -15°C
-DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: high.\n\nHour (local) 
-  score  new snow  sky           temp   wind\nSun 09:00       6     13 cm  
-  snowing        -15°C   14 km/h (g35)\nSun 10:00       6     12 cm   snow
- ing        -15°C    8 km/h (g35)\nSun 11:00       6     11 cm   snowing  
-       -15°C   12 km/h (g27)\nSun 12:00       6     10 cm   cloudy        
-  -16°C    7 km/h (g28)\n\nWeather at 2720 m. Snow depth and new snow are 
- the weather model's numbers\, not the resort's own snow report.\nNotes: St
- eep off-piste\, big freeride terrain.\nGenerated 2027-01-02 12:00 UTC from
-  Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=verbier
+SUMMARY:🤏 Verbier 6/10 · 12 cm new snow · cloudy · -16°C
+DESCRIPTION:Best 6/10 at 11:00. Forecast confidence: high.\n\nHour (local) 
+  score  new snow  sky           temp   wind\nSun 11:00       6     12 cm  
+  cloudy         -16°C    5 km/h (g28)\nSun 12:00       6     11 cm   clou
+ dy         -15°C    5 km/h (g26)\n\nWeather at 2720 m. Snow depth and new
+  snow are the weather model's numbers\, not the resort's own snow report.\
+ nNotes: Steep off-piste\, big freeride terrain.\nGenerated 2027-01-02 15:0
+ 0 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#sp
+ ot=verbier
 URL:https://data.fishforecast.app/#spot=verbier
 LOCATION:Verbier
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Verbier 6/10 · 13 cm new snow · snowing · -15°C
+DESCRIPTION:🤏 Verbier 6/10 · 12 cm new snow · cloudy · -16°C
 TRIGGER;VALUE=DATE-TIME:20270103T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-9b8f2dd9ccb2889b@surf-windows
-DTSTAMP:20270102T120000Z
+DTSTAMP:20270102T150000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T100000Z
 SUMMARY:🤏 Verbier 6/10 · 9 cm new snow · snowing · -8°C
@@ -69,7 +41,7 @@ DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)
  snowing         -8°C    7 km/h (g33)\nWed 10:00       6     10 cm   snowi
  ng         -7°C    7 km/h (g33)\n\nWeather at 2720 m. Snow depth and new 
  snow are the weather model's numbers\, not the resort's own snow report.\n
- Notes: Steep off-piste\, big freeride terrain.\nGenerated 2027-01-02 12:00
+ Notes: Steep off-piste\, big freeride terrain.\nGenerated 2027-01-02 15:00
   UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spo
  t=verbier
 URL:https://data.fishforecast.app/#spot=verbier
@@ -83,7 +55,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-02b502618d7cf487@surf-windows
-DTSTAMP:20270102T120000Z
+DTSTAMP:20270102T150000Z
 DTSTART:20270108T120000Z
 DTEND:20270108T150000Z
 SUMMARY:🔥 Verbier 8/10 · 32 cm new snow · snowing · -7°C
@@ -93,7 +65,7 @@ DESCRIPTION:Best 8/10 at 13:00. Forecast confidence: low.\n\nHour (local)
  ng         -5°C   11 km/h (g61)\nFri 15:00       8     28 cm   snowing   
        -6°C   11 km/h (g59)\n\nWeather at 2720 m. Snow depth and new snow 
  are the weather model's numbers\, not the resort's own snow report.\nNotes
- : Steep off-piste\, big freeride terrain.\nGenerated 2027-01-02 12:00 UTC 
+ : Steep off-piste\, big freeride terrain.\nGenerated 2027-01-02 15:00 UTC 
  from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=ver
  bier
 URL:https://data.fishforecast.app/#spot=verbier

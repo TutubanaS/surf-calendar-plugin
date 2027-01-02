@@ -9,19 +9,19 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-e0f8d9521eab4a9b@surf-windows
-DTSTAMP:20270102T120000Z
+DTSTAMP:20270102T150000Z
 DTSTART:20270105T100000Z
 DTEND:20270105T120000Z
 SUMMARY:🔥 Nazaré (Praia do Norte) 8/10 · 1.7m 10s NW · 6kn NE
 DESCRIPTION:Best 8/10 at 10:00. Forecast confidence: medium. 4 wave models 
  say 1.5 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  w
  ind\nTue 10:00       8   1.7m  9.9s  NW   2.0m           6kn (g9)  NE cros
- s\nTue 11:00       8   1.7m  9.9s  NW   2.0m           7kn (g9) NNE cross\
- n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-
- do-norte-canhao-nazare/\nNotes: The canyon makes the waves much bigger tha
- n the forecast height. Experts only when it is big.\nGenerated 2027-01-02 
- 12:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app
- /#spot=nazare-praia-do-norte
+ s\nTue 11:00       8   1.7m  9.9s  NW   2.0m           7kn (g10) NNE cross
+ \n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia
+ -do-norte-canhao-nazare/\nNotes: The canyon makes the waves much bigger th
+ an the forecast height. Experts only when it is big.\nGenerated 2027-01-02
+  15:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.ap
+ p/#spot=nazare-praia-do-norte
 URL:https://data.fishforecast.app/#spot=nazare-praia-do-norte
 LOCATION:Nazaré (Praia do Norte)
 TRANSP:TRANSPARENT
@@ -33,18 +33,18 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-426ef7a66b806dd4@surf-windows
-DTSTAMP:20270102T120000Z
+DTSTAMP:20270102T150000Z
 DTSTART:20270108T120000Z
 DTEND:20270108T140000Z
 SUMMARY:🔥 Nazaré (Praia do Norte) 9/10 · 1.7m 12s NW · 8kn NNE
 DESCRIPTION:Best 9/10 at 13:00. Forecast confidence: low. 4 wave models say
   1.6 to 1.7 m.\n\nHour (local)  score  at sea           at the beach  wind
  \nFri 12:00     7.5   1.7m 11.6s  NW   2.2m           9kn (g13) NNE cross\
- nFri 13:00       9   1.7m 11.6s  NW   2.2m           8kn (g11) NNE cross\n
+ nFri 13:00       9   1.7m 11.6s  NW   2.2m           8kn (g10) NNE cross\n
  \nCheck the webcam before you go: https://beachcam.meo.pt/livecams/praia-d
  o-norte-canhao-nazare/\nNotes: The canyon makes the waves much bigger than
   the forecast height. Experts only when it is big.\nGenerated 2027-01-02 1
- 2:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/
+ 5:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/
  #spot=nazare-praia-do-norte
 URL:https://data.fishforecast.app/#spot=nazare-praia-do-norte
 LOCATION:Nazaré (Praia do Norte)
@@ -53,6 +53,31 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Nazaré (Praia do Norte) 9/10 · 1.7m 12s NW · 8kn NNE
 TRIGGER;VALUE=DATE-TIME:20270108T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-bbbc39613260bcdf@surf-windows
+DTSTAMP:20270102T150000Z
+DTSTART:20270109T120000Z
+DTEND:20270109T150000Z
+SUMMARY:🔥 Nazaré (Praia do Norte) 8/10 · 1.5m 10s NW · 6kn NNE
+DESCRIPTION:Best 8/10 at 12:00. Forecast confidence: low. 3 wave models say
+  1.4 to 1.6 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nSat 12:00       8   1.5m 10.1s  NW   1.7m           6kn (g9) NNE cross\n
+ Sat 13:00       8   1.5m 10.1s  NW   1.7m           6kn (g9)   N cross\nSa
+ t 14:00     7.1   1.5m 10.0s  NW   1.7m           7kn (g10)   N cross\n\nC
+ heck the webcam before you go: https://beachcam.meo.pt/livecams/praia-do-n
+ orte-canhao-nazare/\nNotes: The canyon makes the waves much bigger than th
+ e forecast height. Experts only when it is big.\nGenerated 2027-01-02 15:0
+ 0 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#sp
+ ot=nazare-praia-do-norte
+URL:https://data.fishforecast.app/#spot=nazare-praia-do-norte
+LOCATION:Nazaré (Praia do Norte)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Nazaré (Praia do Norte) 8/10 · 1.5m 10s NW · 6kn NNE
+TRIGGER;VALUE=DATE-TIME:20270109T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
