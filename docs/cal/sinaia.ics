@@ -9,23 +9,23 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:c39ad3d6ea7e6ec2@surf-windows
-DTSTAMP:20270102T060000Z
+DTSTAMP:20270102T090000Z
 DTSTART:20270105T070000Z
 DTEND:20270105T140000Z
 SUMMARY:🔥 Sinaia 9.5/10 · 48 cm new snow · sunny · -6°C
-DESCRIPTION:Best 9.5/10 at 11:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nTue 09:00     8.5     58 cm 
-   partly sunny    -8°C    4 km/h (g28)\nTue 10:00     8.5     53 cm   par
- tly sunny    -7°C    6 km/h (g28)\nTue 11:00     9.5     48 cm   sunny   
-         -6°C    6 km/h (g28)\nTue 12:00     9.5     43 cm   sunny        
-    -5°C    4 km/h (g23)\nTue 13:00     9.5     38 cm   sunny           -4
- °C    2 km/h (g23)\nTue 14:00       9     33 cm   sunny           -4°C  
-   3 km/h (g23)\nTue 15:00     5.5     28 cm   foggy           -4°C    2 k
- m/h (g16)\n\nWeather at 1740 m. Snow depth and new snow are the weather mo
- del's numbers\, not the resort's own snow report.\nNotes: High\, treeless 
- bowls up to 2\,090 m\; exposed to wind and fog.\nGenerated 2027-01-02 06:0
- 0 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#sp
- ot=sinaia
+DESCRIPTION:Best 9.5/10 at 11:00. Forecast confidence: medium.\n\nHour (loc
+ al)  score  new snow  sky           temp   wind\nTue 09:00       6     58 
+ cm   foggy           -8°C    4 km/h (g28)\nTue 10:00       6     53 cm   
+ foggy           -7°C    6 km/h (g28)\nTue 11:00     9.5     48 cm   sunny
+            -6°C    6 km/h (g28)\nTue 12:00     9.5     43 cm   sunny     
+       -5°C    4 km/h (g23)\nTue 13:00     9.5     38 cm   sunny          
+  -4°C    2 km/h (g23)\nTue 14:00       9     33 cm   sunny           -4°
+ C    3 km/h (g23)\nTue 15:00     5.5     28 cm   foggy           -4°C    
+ 2 km/h (g16)\n\nWeather at 1740 m. Snow depth and new snow are the weather
+  model's numbers\, not the resort's own snow report.\nNotes: High\, treele
+ ss bowls up to 2\,090 m\; exposed to wind and fog.\nGenerated 2027-01-02 0
+ 9:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/
+ #spot=sinaia
 URL:https://data.fishforecast.app/#spot=sinaia
 LOCATION:Sinaia
 TRANSP:TRANSPARENT
@@ -37,7 +37,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:6ce33d070b4192ef@surf-windows
-DTSTAMP:20270102T060000Z
+DTSTAMP:20270102T090000Z
 DTSTART:20270106T090000Z
 DTEND:20270106T140000Z
 SUMMARY:🤏 Sinaia 5.8/10 · 11 cm new snow · snowing · -6°C
@@ -50,7 +50,7 @@ DESCRIPTION:Best 5.8/10 at 12:00. Forecast confidence: low.\n\nHour (local)
  °C   21 km/h (g60)\n\nWeather at 1740 m. Snow depth and new snow are the 
  weather model's numbers\, not the resort's own snow report.\nNotes: High\,
   treeless bowls up to 2\,090 m\; exposed to wind and fog.\nGenerated 2027-
- 01-02 06:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforeca
+ 01-02 09:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforeca
  st.app/#spot=sinaia
 URL:https://data.fishforecast.app/#spot=sinaia
 LOCATION:Sinaia
@@ -63,7 +63,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:a363a2d23fab24af@surf-windows
-DTSTAMP:20270102T060000Z
+DTSTAMP:20270102T090000Z
 DTSTART:20270107T070000Z
 DTEND:20270107T130000Z
 SUMMARY:👍 Sinaia 6.5/10 · 13 cm new snow · cloudy · -4°C
@@ -77,7 +77,7 @@ DESCRIPTION:Best 6.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
    5 km/h (g16)\n\nWeather at 1740 m. Snow depth and new snow are the weath
  er model's numbers\, not the resort's own snow report.\nNotes: High\, tree
  less bowls up to 2\,090 m\; exposed to wind and fog.\nGenerated 2027-01-02
-  06:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.ap
+  09:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.ap
  p/#spot=sinaia
 URL:https://data.fishforecast.app/#spot=sinaia
 LOCATION:Sinaia
@@ -86,6 +86,34 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:👍 Sinaia 6.5/10 · 13 cm new snow · cloudy · -4°C
 TRIGGER;VALUE=DATE-TIME:20270107T040000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:74aec6f3cf8c9499@surf-windows
+DTSTAMP:20270102T090000Z
+DTSTART:20270109T070000Z
+DTEND:20270109T140000Z
+SUMMARY:🤏 Sinaia 5/10 · 3 cm new snow · cloudy · -9°C
+DESCRIPTION:Best 5/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nSat 09:00       5      3 cm   
+ cloudy          -9°C   10 km/h (g66)\nSat 10:00       5      3 cm   cloud
+ y          -8°C   10 km/h (g63)\nSat 11:00       5      3 cm   cloudy    
+       -8°C    9 km/h (g60)\nSat 12:00       5      2 cm   cloudy         
+  -7°C    9 km/h (g56)\nSat 13:00       5      2 cm   cloudy          -7°
+ C   10 km/h (g53)\nSat 14:00       5      2 cm   cloudy          -6°C   1
+ 0 km/h (g50)\nSat 15:00       5      2 cm   cloudy          -7°C   10 km/
+ h (g49)\n\nWeather at 1740 m. Snow depth and new snow are the weather mode
+ l's numbers\, not the resort's own snow report.\nNotes: High\, treeless bo
+ wls up to 2\,090 m\; exposed to wind and fog.\nGenerated 2027-01-02 09:00 
+ UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot
+ =sinaia
+URL:https://data.fishforecast.app/#spot=sinaia
+LOCATION:Sinaia
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Sinaia 5/10 · 3 cm new snow · cloudy · -9°C
+TRIGGER;VALUE=DATE-TIME:20270109T040000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

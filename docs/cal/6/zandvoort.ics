@@ -9,24 +9,24 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-a7b53115982081b5@surf-windows
-DTSTAMP:20270102T060000Z
+DTSTAMP:20270102T090000Z
 DTSTART:20270104T110000Z
 DTEND:20270104T140000Z
-SUMMARY:👍 Zandvoort 7/10 · 0.8m 7s WNW · 8kn ESE
-DESCRIPTION:Best 7/10 at 12:00. Forecast confidence: low. 4 wave models say
-  0.7 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nMon 12:00       7   0.8m  7.2s WNW   0.8m           8kn (g12) ESE offsho
- re\nMon 13:00       7   0.9m  7.1s WNW   0.8m           8kn (g11) ESE offs
- hore\nMon 14:00     6.5   0.9m  7.0s WNW   0.8m           7kn (g10) ESE of
- fshore\n\nCheck the webcam before you go: https://www.strandweer.nu/livest
- reams/zandvoort/\nGenerated 2027-01-02 06:00 UTC from Open-Meteo.\n\nFull 
- forecast: https://data.fishforecast.app/#spot=zandvoort
+SUMMARY:👍 Zandvoort 6.5/10 · 0.9m 7s WNW · 5kn SE
+DESCRIPTION:Best 6.5/10 at 14:00. Forecast confidence: low. 4 wave models s
+ ay 0.7 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nMon 12:00       6   0.8m  7.2s WNW   0.8m           4kn (g8) SSE glass
+ y\nMon 13:00       6   0.9m  7.1s WNW   0.8m           4kn (g6)   S glassy
+ \nMon 14:00     6.5   0.9m  7.0s WNW   0.8m           5kn (g8)  SE offshor
+ e\n\nCheck the webcam before you go: https://www.strandweer.nu/livestreams
+ /zandvoort/\nGenerated 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull forec
+ ast: https://data.fishforecast.app/#spot=zandvoort
 URL:https://data.fishforecast.app/#spot=zandvoort
 LOCATION:Zandvoort
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Zandvoort 7/10 · 0.8m 7s WNW · 8kn ESE
+DESCRIPTION:👍 Zandvoort 6.5/10 · 0.9m 7s WNW · 5kn SE
 TRIGGER;VALUE=DATE-TIME:20270104T050000Z
 END:VALARM
 END:VEVENT

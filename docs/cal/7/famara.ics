@@ -9,19 +9,19 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-e4d25c90e7d15bdf@surf-windows
-DTSTAMP:20270102T060000Z
+DTSTAMP:20270102T090000Z
 DTSTART:20270102T090000Z
 DTEND:20270102T130000Z
 SUMMARY:👍 Famara (Lanzarote) 7.5/10 · 3.0m 14s N · 13kn ENE
 DESCRIPTION:Best 7.5/10 at 09:00. Forecast confidence: high. 4 wave models 
- say 2.7 to 3.5 m.\n\nHour (local)  score  at sea           at the beach  w
+ say 2.8 to 3.5 m.\n\nHour (local)  score  at sea           at the beach  w
  ind\nSat 09:00     7.5   3.0m 14.1s   N   2.3m          13kn (g18) ENE cro
- ss\nSat 10:00     7.5   3.0m 14.0s   N   2.2m          13kn (g17) ENE cros
- s\nSat 11:00     7.5   2.9m 13.9s   N   2.2m          12kn (g17) ENE cross
- \nSat 12:00     7.5   2.8m 13.7s   N   2.1m          12kn (g17) ENE cross\
+ ss\nSat 10:00     7.5   3.0m 13.9s   N   2.2m          13kn (g17) ENE cros
+ s\nSat 11:00     7.5   2.9m 13.9s   N   2.2m          12kn (g16) ENE cross
+ \nSat 12:00     7.5   2.8m 13.8s   N   2.1m          12kn (g17) ENE cross\
  n\nCheck the webcam before you go: https://lacabrasurfschool.com/en/webcam
  -famara/\nNotes: The middle of the bay takes the most swell\; the village 
- end is smaller and easier.\nGenerated 2027-01-02 06:00 UTC from Open-Meteo
+ end is smaller and easier.\nGenerated 2027-01-02 09:00 UTC from Open-Meteo
  .\n\nFull forecast: https://data.fishforecast.app/#spot=famara
 URL:https://data.fishforecast.app/#spot=famara
 LOCATION:Famara (Lanzarote)
@@ -30,6 +30,29 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:👍 Famara (Lanzarote) 7.5/10 · 3.0m 14s N · 13kn ENE
 TRIGGER;VALUE=DATE-TIME:20270102T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-3179b39a27aed191@surf-windows
+DTSTAMP:20270102T090000Z
+DTSTART:20270108T150000Z
+DTEND:20270108T170000Z
+SUMMARY:👍 Famara (Lanzarote) 7.5/10 · 1.1m 14s NNW · 8kn E
+DESCRIPTION:Best 7.5/10 at 15:00. Forecast confidence: low. 4 wave models s
+ ay 1.0 to 1.5 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nFri 15:00     7.5   1.1m 13.5s NNW   0.9m           8kn (g12)   E cros
+ s\nFri 16:00     7.5   1.1m 13.5s NNW   0.9m           8kn (g12) ENE cross
+ \n\nCheck the webcam before you go: https://lacabrasurfschool.com/en/webca
+ m-famara/\nNotes: The middle of the bay takes the most swell\; the village
+  end is smaller and easier.\nGenerated 2027-01-02 09:00 UTC from Open-Mete
+ o.\n\nFull forecast: https://data.fishforecast.app/#spot=famara
+URL:https://data.fishforecast.app/#spot=famara
+LOCATION:Famara (Lanzarote)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👍 Famara (Lanzarote) 7.5/10 · 1.1m 14s NNW · 8kn E
+TRIGGER;VALUE=DATE-TIME:20270108T060000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

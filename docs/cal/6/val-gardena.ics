@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-e02eb438cabd5881@surf-windows
-DTSTAMP:20270102T060000Z
+DTSTAMP:20270102T090000Z
 DTSTART:20270104T130000Z
 DTEND:20270104T150000Z
 SUMMARY:🤏 Val Gardena 6/10 · 106 cm of snow · sunny · -12°C
@@ -18,7 +18,7 @@ DESCRIPTION:Best 6/10 at 14:00. Forecast confidence: medium.\n\nHour (local
     sunny          -12°C    6 km/h (g35)\nMon 15:00       6      0 cm   su
  nny          -12°C    7 km/h (g35)\n\nWeather at 2090 m. Snow depth and n
  ew snow are the weather model's numbers\, not the resort's own snow report
- .\nNotes: Dolomiti Superski\, Sella Ronda.\nGenerated 2027-01-02 06:00 UTC
+ .\nNotes: Dolomiti Superski\, Sella Ronda.\nGenerated 2027-01-02 09:00 UTC
   from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=va
  l-gardena
 URL:https://data.fishforecast.app/#spot=val-gardena
@@ -32,7 +32,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-1795906014409b42@surf-windows
-DTSTAMP:20270102T060000Z
+DTSTAMP:20270102T090000Z
 DTSTART:20270105T100000Z
 DTEND:20270105T150000Z
 SUMMARY:🤏 Val Gardena 6/10 · 106 cm of snow · sunny · -12°C
@@ -44,7 +44,7 @@ DESCRIPTION:Best 6/10 at 11:00. Forecast confidence: low.\n\nHour (local)
  -10°C    9 km/h (g49)\nTue 15:00       6      0 cm   sunny           -9°
  C    9 km/h (g49)\n\nWeather at 2090 m. Snow depth and new snow are the we
  ather model's numbers\, not the resort's own snow report.\nNotes: Dolomiti
-  Superski\, Sella Ronda.\nGenerated 2027-01-02 06:00 UTC from Open-Meteo.\
+  Superski\, Sella Ronda.\nGenerated 2027-01-02 09:00 UTC from Open-Meteo.\
  n\nFull forecast: https://data.fishforecast.app/#spot=val-gardena
 URL:https://data.fishforecast.app/#spot=val-gardena
 LOCATION:Val Gardena
@@ -57,7 +57,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from6-9ad111d992824fe4@surf-windows
-DTSTAMP:20270102T060000Z
+DTSTAMP:20270102T090000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T150000Z
 SUMMARY:🤏 Val Gardena 6/10 · 105 cm of snow · sunny · -9°C
@@ -71,7 +71,7 @@ DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)
  4 km/h (g32)\nWed 15:00       6      0 cm   sunny           -6°C    5 km/
  h (g32)\n\nWeather at 2090 m. Snow depth and new snow are the weather mode
  l's numbers\, not the resort's own snow report.\nNotes: Dolomiti Superski\
- , Sella Ronda.\nGenerated 2027-01-02 06:00 UTC from Open-Meteo.\n\nFull fo
+ , Sella Ronda.\nGenerated 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull fo
  recast: https://data.fishforecast.app/#spot=val-gardena
 URL:https://data.fishforecast.app/#spot=val-gardena
 LOCATION:Val Gardena
@@ -80,29 +80,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🤏 Val Gardena 6/10 · 105 cm of snow · sunny · -9°C
 TRIGGER;VALUE=DATE-TIME:20270106T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from6-7356d0464c08ad8d@surf-windows
-DTSTAMP:20270102T060000Z
-DTSTART:20270108T110000Z
-DTEND:20270108T130000Z
-SUMMARY:👍 Val Gardena 6.5/10 · 2 cm new snow · sunny · -6°C
-DESCRIPTION:Best 6.5/10 at 13:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nFri 12:00       6      2 cm 
-   sunny           -7°C   10 km/h (g29)\nFri 13:00     6.5      2 cm   sun
- ny           -6°C    8 km/h (g24)\n\nWeather at 2090 m. Snow depth and ne
- w snow are the weather model's numbers\, not the resort's own snow report.
- \nNotes: Dolomiti Superski\, Sella Ronda.\nGenerated 2027-01-02 06:00 UTC 
- from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=val
- -gardena
-URL:https://data.fishforecast.app/#spot=val-gardena
-LOCATION:Val Gardena
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Val Gardena 6.5/10 · 2 cm new snow · sunny · -6°C
-TRIGGER;VALUE=DATE-TIME:20270108T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

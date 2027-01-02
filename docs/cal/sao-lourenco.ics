@@ -8,29 +8,8 @@ X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:79594b47cc7a2df9@surf-windows
-DTSTAMP:20270102T060000Z
-DTSTART:20270103T090000Z
-DTEND:20270103T110000Z
-SUMMARY:👍 São Lourenço 7.5/10 · 2.5m 11s NW · 6kn W
-DESCRIPTION:Best 7.5/10 at 10:00. Forecast confidence: high. 5 wave models 
- say 2.4 to 2.6 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSun 09:00     6.5   2.5m 11.2s  NW   2.3m           6kn (g10) WNW ons
- hore\nSun 10:00     7.5   2.5m 11.2s  NW   2.2m           6kn (g9)   W ons
- hore\n\nGenerated 2027-01-02 06:00 UTC from Open-Meteo.\n\nFull forecast: 
- https://data.fishforecast.app/#spot=sao-lourenco
-URL:https://data.fishforecast.app/#spot=sao-lourenco
-LOCATION:São Lourenço
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 São Lourenço 7.5/10 · 2.5m 11s NW · 6kn W
-TRIGGER;VALUE=DATE-TIME:20270103T060000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:f350a6ee68b495e4@surf-windows
-DTSTAMP:20270102T060000Z
+DTSTAMP:20270102T090000Z
 DTSTART:20270105T090000Z
 DTEND:20270105T120000Z
 SUMMARY:🤏 São Lourenço 6/10 · 1.8m 10s NW · 10kn NNE
@@ -39,7 +18,7 @@ DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: low. 4 wave models say
  \nTue 09:00       5   1.9m 10.0s  NW   1.5m          10kn (g14) NNE cross\
  nTue 10:00       6   1.8m 10.0s  NW   1.4m          10kn (g14) NNE cross\n
  Tue 11:00       6   1.8m 10.0s  NW   1.4m          10kn (g14) NNE cross\n\
- nGenerated 2027-01-02 06:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+ nGenerated 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull forecast: https:/
  /data.fishforecast.app/#spot=sao-lourenco
 URL:https://data.fishforecast.app/#spot=sao-lourenco
 LOCATION:São Lourenço
@@ -52,32 +31,32 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:4f87d1890432c4e8@surf-windows
-DTSTAMP:20270102T060000Z
+DTSTAMP:20270102T090000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T140000Z
-SUMMARY:🔥 São Lourenço 9.5/10 · 1.8m 13s NW · 7kn NE
+SUMMARY:🔥 São Lourenço 9.5/10 · 1.8m 13s NW · 7kn ENE
 DESCRIPTION:Best 9.5/10 at 11:00. Forecast confidence: low. 4 wave models s
  ay 1.8 to 1.9 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nWed 08:00     7.7   1.9m 13.5s  NW   1.9m           6kn (g10) ENE cros
+ nd\nWed 08:00     7.7   1.9m 13.5s  NW   1.9m           7kn (g10) ENE cros
  s\nWed 09:00       8   1.9m 13.4s  NW   1.9m           7kn (g10) ENE cross
- \nWed 10:00     8.8   1.9m 13.3s  NW   1.9m           7kn (g10)  NE cross\
- nWed 11:00     9.5   1.8m 13.2s  NW   1.8m           7kn (g10)  NE cross\n
+ \nWed 10:00     8.8   1.9m 13.3s  NW   1.9m           7kn (g10) ENE cross\
+ nWed 11:00     9.5   1.8m 13.2s  NW   1.8m           7kn (g10) ENE cross\n
  Wed 12:00     8.8   1.8m 13.1s  NW   1.8m           7kn (g10)  NE cross\nW
  ed 13:00       5   1.8m 12.9s  NW   1.8m           8kn (g15)   N onshore\n
- \nGenerated 2027-01-02 06:00 UTC from Open-Meteo.\n\nFull forecast: https:
+ \nGenerated 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull forecast: https:
  //data.fishforecast.app/#spot=sao-lourenco
 URL:https://data.fishforecast.app/#spot=sao-lourenco
 LOCATION:São Lourenço
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 São Lourenço 9.5/10 · 1.8m 13s NW · 7kn NE
+DESCRIPTION:🔥 São Lourenço 9.5/10 · 1.8m 13s NW · 7kn ENE
 TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:565781f6009ab1c6@surf-windows
-DTSTAMP:20270102T060000Z
+DTSTAMP:20270102T090000Z
 DTSTART:20270106T150000Z
 DTEND:20270106T172900Z
 SUMMARY:🤏 São Lourenço 6/10 · 1.8m 12s NW · 12kn N
@@ -86,7 +65,7 @@ DESCRIPTION:Best 6/10 at 17:00. Forecast confidence: low. 4 wave models say
  \nWed 15:00       5   1.8m 12.6s  NW   1.7m          11kn (g15)   N onshor
  e\nWed 16:00     5.8   1.8m 12.5s  NW   1.7m          12kn (g16)   N onsho
  re\nWed 17:00       6   1.8m 12.4s  NW   1.6m          12kn (g16)   N onsh
- ore\n\nGenerated 2027-01-02 06:00 UTC from Open-Meteo.\n\nFull forecast: h
+ ore\n\nGenerated 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull forecast: h
  ttps://data.fishforecast.app/#spot=sao-lourenco
 URL:https://data.fishforecast.app/#spot=sao-lourenco
 LOCATION:São Lourenço
@@ -99,68 +78,72 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:5ef67fc7d2e42704@surf-windows
-DTSTAMP:20270102T060000Z
+DTSTAMP:20270102T090000Z
 DTSTART:20270107T080000Z
 DTEND:20270107T140000Z
-SUMMARY:🔥 São Lourenço 9/10 · 1.9m 12s NW · 8kn NNE
-DESCRIPTION:Best 9/10 at 11:00. Forecast confidence: low. 4 wave models say
-  1.6 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 08:00     5.7   1.9m 12.2s  NW   1.8m           8kn (g13)  NE cross\
- nThu 09:00     5.7   1.9m 12.3s  NW   1.8m           8kn (g12)  NE cross\n
- Thu 10:00     6.3   1.9m 12.3s  NW   1.9m           8kn (g13)  NE cross\nT
- hu 11:00       9   1.9m 12.3s  NW   1.9m           8kn (g13) NNE cross\nTh
- u 12:00       9   1.9m 12.4s  NW   1.9m           8kn (g13) NNE cross\nThu
-  13:00     6.4   1.9m 12.4s  NW   1.9m           9kn (g17) NNE cross\n\nGe
- nerated 2027-01-02 06:00 UTC from Open-Meteo.\n\nFull forecast: https://da
- ta.fishforecast.app/#spot=sao-lourenco
+SUMMARY:👍 São Lourenço 7.5/10 · 1.9m 12s NW · 9kn NNE
+DESCRIPTION:Best 7.5/10 at 11:00. Forecast confidence: low. 4 wave models s
+ ay 1.6 to 2.2 m.\n\nHour (local)  score  at sea           at the beach  wi
+ nd\nThu 08:00     5.7   1.9m 12.2s  NW   1.8m           8kn (g13)  NE cros
+ s\nThu 09:00     5.7   1.9m 12.3s  NW   1.8m           8kn (g12)  NE cross
+ \nThu 10:00     6.3   1.9m 12.3s  NW   1.9m           9kn (g13)  NE cross\
+ nThu 11:00     7.5   1.9m 12.3s  NW   1.9m           9kn (g13) NNE cross\n
+ Thu 12:00     7.5   1.9m 12.4s  NW   1.9m           9kn (g13) NNE cross\nT
+ hu 13:00     6.4   1.9m 12.4s  NW   1.9m          10kn (g17) NNE cross\n\n
+ Generated 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ data.fishforecast.app/#spot=sao-lourenco
 URL:https://data.fishforecast.app/#spot=sao-lourenco
 LOCATION:São Lourenço
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 São Lourenço 9/10 · 1.9m 12s NW · 8kn NNE
+DESCRIPTION:👍 São Lourenço 7.5/10 · 1.9m 12s NW · 9kn NNE
 TRIGGER;VALUE=DATE-TIME:20270107T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:78b4eb7efb03432e@surf-windows
-DTSTAMP:20270102T060000Z
+DTSTAMP:20270102T090000Z
 DTSTART:20270107T160000Z
 DTEND:20270107T173000Z
-SUMMARY:👍 São Lourenço 6.5/10 · 1.9m 13s NW · 12kn N
-DESCRIPTION:Best 6.5/10 at 17:00. Forecast confidence: low. 4 wave models s
+SUMMARY:👍 São Lourenço 7.5/10 · 1.9m 13s NW · 11kn N
+DESCRIPTION:Best 7.5/10 at 17:00. Forecast confidence: low. 4 wave models s
  ay 1.7 to 2.1 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nThu 16:00     5.3   1.9m 12.1s  NW   1.9m          11kn (g19)   N onsh
- ore\nThu 17:00     6.5   1.9m 13.1s  NW   1.9m          12kn (g19)   N ons
- hore\n\nGenerated 2027-01-02 06:00 UTC from Open-Meteo.\n\nFull forecast: 
- https://data.fishforecast.app/#spot=sao-lourenco
+ nd\nThu 16:00     5.3   1.9m 12.1s  NW   1.9m          12kn (g19)   N onsh
+ ore\nThu 17:00     7.5   1.9m 13.1s  NW   1.9m          11kn (g19)   N cro
+ ss\n\nGenerated 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull forecast: ht
+ tps://data.fishforecast.app/#spot=sao-lourenco
 URL:https://data.fishforecast.app/#spot=sao-lourenco
 LOCATION:São Lourenço
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 São Lourenço 6.5/10 · 1.9m 13s NW · 12kn N
+DESCRIPTION:👍 São Lourenço 7.5/10 · 1.9m 13s NW · 11kn N
 TRIGGER;VALUE=DATE-TIME:20270107T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ccb468cfc316789d@surf-windows
-DTSTAMP:20270102T060000Z
-DTSTART:20270108T120000Z
+UID:465ddf76d1498c5f@surf-windows
+DTSTAMP:20270102T090000Z
+DTSTART:20270108T080000Z
 DTEND:20270108T140000Z
-SUMMARY:🤏 São Lourenço 6.4/10 · 1.7m 12s NW · 12kn N
-DESCRIPTION:Best 6.4/10 at 13:00. Forecast confidence: low. 4 wave models s
- ay 1.4 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nFri 12:00       5   1.7m 11.8s  NW   1.5m          16kn (g22) NNE cros
- s\nFri 13:00     6.4   1.7m 11.6s  NW   1.4m          12kn (g18)   N cross
- \n\nGenerated 2027-01-02 06:00 UTC from Open-Meteo.\n\nFull forecast: http
- s://data.fishforecast.app/#spot=sao-lourenco
+SUMMARY:👍 São Lourenço 7/10 · 1.7m 12s NW · 13kn NNE
+DESCRIPTION:Best 7/10 at 12:00. Forecast confidence: low. 4 wave models say
+  1.4 to 1.8 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nFri 08:00     5.5   1.8m 12.1s  NW   1.6m          11kn (g20) NNE cross\
+ nFri 09:00     5.2   1.7m 12.0s  NW   1.6m          12kn (g20) NNE cross\n
+ Fri 10:00     5.5   1.7m 12.0s  NW   1.5m          12kn (g21) NNE cross\nF
+ ri 11:00     6.2   1.7m 11.9s  NW   1.5m          12kn (g18) NNE cross\nFr
+ i 12:00       7   1.7m 11.8s  NW   1.5m          13kn (g16) NNE cross\nFri
+  13:00     5.4   1.7m 11.6s  NW   1.4m          11kn (g15)   N onshore\n\n
+ Generated 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ data.fishforecast.app/#spot=sao-lourenco
 URL:https://data.fishforecast.app/#spot=sao-lourenco
 LOCATION:São Lourenço
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 São Lourenço 6.4/10 · 1.7m 12s NW · 12kn N
+DESCRIPTION:👍 São Lourenço 7/10 · 1.7m 12s NW · 13kn NNE
 TRIGGER;VALUE=DATE-TIME:20270108T060000Z
 END:VALARM
 END:VEVENT

@@ -7,4 +7,29 @@ X-WR-CALNAME:Ski: Tignes (8/10 and up)
 X-WR-TIMEZONE:Europe/Paris
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-8eac5bc0c7d679b5@surf-windows
+DTSTAMP:20270102T090000Z
+DTSTART:20270108T110000Z
+DTEND:20270108T150000Z
+SUMMARY:🔥 Tignes 8/10 · 28 cm new snow · snowing · -10°C
+DESCRIPTION:Best 8/10 at 12:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nFri 12:00       8     28 cm   
+ snowing        -10°C   13 km/h (g56)\nFri 13:00       8     28 cm   snowi
+ ng         -8°C   11 km/h (g50)\nFri 14:00       8     27 cm   snowing   
+       -6°C    8 km/h (g44)\nFri 15:00       8     26 cm   snowing        
+  -6°C    8 km/h (g45)\n\nWeather at 2820 m. Snow depth and new snow are t
+ he weather model's numbers\, not the resort's own snow report.\nNotes: Gla
+ cier on top\, linked with Val d'Isère.\nGenerated 2027-01-02 09:00 UTC fr
+ om Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=tigne
+ s
+URL:https://data.fishforecast.app/#spot=tignes
+LOCATION:Tignes
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Tignes 8/10 · 28 cm new snow · snowing · -10°C
+TRIGGER;VALUE=DATE-TIME:20270108T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR

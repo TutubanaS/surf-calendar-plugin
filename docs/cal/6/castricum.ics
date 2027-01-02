@@ -7,26 +7,4 @@ X-WR-CALNAME:Surf: Castricum aan Zee (6/10 and up)
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:from6-5e0215d457d3a1e3@surf-windows
-DTSTAMP:20270102T060000Z
-DTSTART:20270104T100000Z
-DTEND:20270104T120000Z
-SUMMARY:👍 Castricum aan Zee 6.5/10 · 1.0m 7s WNW · 8kn ESE
-DESCRIPTION:Best 6.5/10 at 11:00. Forecast confidence: low. 5 wave models s
- ay 0.8 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  wi
- nd\nMon 11:00     6.5   1.0m  7.2s WNW   0.8m           8kn (g13) ESE offs
- hore\nMon 12:00     6.5   1.0m  7.2s WNW   0.9m           8kn (g12)  SE of
- fshore\n\nCheck the webcam before you go: https://deining.nl/webcam/\nGene
- rated 2027-01-02 06:00 UTC from Open-Meteo.\n\nFull forecast: https://data
- .fishforecast.app/#spot=castricum
-URL:https://data.fishforecast.app/#spot=castricum
-LOCATION:Castricum aan Zee
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Castricum aan Zee 6.5/10 · 1.0m 7s WNW · 8kn ESE
-TRIGGER;VALUE=DATE-TIME:20270104T050000Z
-END:VALARM
-END:VEVENT
 END:VCALENDAR

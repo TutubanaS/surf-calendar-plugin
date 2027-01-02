@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from6-fb6a019f3938d242@surf-windows
-DTSTAMP:20270102T060000Z
+DTSTAMP:20270102T090000Z
 DTSTART:20270104T080000Z
 DTEND:20270104T140000Z
 SUMMARY:👍 Muntele Mic 7.5/10 · 37 cm new snow · snowing · -6°C
@@ -23,7 +23,7 @@ DESCRIPTION:Best 7.5/10 at 15:00. Forecast confidence: medium.\n\nHour (loc
  C    6 km/h (g13)\n\nWeather at 1670 m. Snow depth and new snow are the we
  ather model's numbers\, not the resort's own snow report.\nNotes: Six-seat
   chairlift and 380 m of vertical\; the biggest ski area in Banat.\nGenerat
- ed 2027-01-02 06:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fi
+ ed 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fi
  shforecast.app/#spot=muntele-mic
 URL:https://data.fishforecast.app/#spot=muntele-mic
 LOCATION:Muntele Mic
@@ -32,6 +32,34 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:👍 Muntele Mic 7.5/10 · 37 cm new snow · snowing · -6°C
 TRIGGER;VALUE=DATE-TIME:20270104T040000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from6-3d1f6e682cd6f5cb@surf-windows
+DTSTAMP:20270102T090000Z
+DTSTART:20270109T070000Z
+DTEND:20270109T140000Z
+SUMMARY:🤏 Muntele Mic 6/10 · 20 cm new snow · snowing · -8°C
+DESCRIPTION:Best 6/10 at 09:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nSat 09:00       6     20 cm   
+ snowing         -8°C    4 km/h (g37)\nSat 10:00       6     18 cm   snowi
+ ng         -8°C    4 km/h (g35)\nSat 11:00       6     17 cm   snowing   
+       -8°C    4 km/h (g32)\nSat 12:00       6     17 cm   snowing        
+  -8°C    4 km/h (g30)\nSat 13:00       6     17 cm   snowing         -8°
+ C    4 km/h (g28)\nSat 14:00       6     16 cm   snowing         -8°C    
+ 4 km/h (g26)\nSat 15:00       6     15 cm   snowing         -8°C    3 km/
+ h (g25)\n\nWeather at 1670 m. Snow depth and new snow are the weather mode
+ l's numbers\, not the resort's own snow report.\nNotes: Six-seat chairlift
+  and 380 m of vertical\; the biggest ski area in Banat.\nGenerated 2027-01
+ -02 09:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast
+ .app/#spot=muntele-mic
+URL:https://data.fishforecast.app/#spot=muntele-mic
+LOCATION:Muntele Mic
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Muntele Mic 6/10 · 20 cm new snow · snowing · -8°C
+TRIGGER;VALUE=DATE-TIME:20270109T040000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

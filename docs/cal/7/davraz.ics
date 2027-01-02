@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-ab077a9c44aa1735@surf-windows
-DTSTAMP:20270102T060000Z
+DTSTAMP:20270102T090000Z
 DTSTART:20270106T070000Z
 DTEND:20270106T130000Z
 SUMMARY:🔥 Davraz 8.5/10 · 107 cm new snow · snowing · -2°C
@@ -22,7 +22,7 @@ DESCRIPTION:Best 8.5/10 at 11:00. Forecast confidence: low.\n\nHour (local)
  °C    4 km/h (g17)\nWed 15:00     8.5    105 cm   snowing         -3°C  
    7 km/h (g17)\n\nWeather at 2050 m. Snow depth and new snow are the weath
  er model's numbers\, not the resort's own snow report.\nNotes: Small\, wit
- h views of Lake Eğirdir.\nGenerated 2027-01-02 06:00 UTC from Open-Meteo.
+ h views of Lake Eğirdir.\nGenerated 2027-01-02 09:00 UTC from Open-Meteo.
  \n\nFull forecast: https://data.fishforecast.app/#spot=davraz
 URL:https://data.fishforecast.app/#spot=davraz
 LOCATION:Davraz
@@ -31,29 +31,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🔥 Davraz 8.5/10 · 107 cm new snow · snowing · -2°C
 TRIGGER;VALUE=DATE-TIME:20270106T030000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from7-9751fabe333c9357@surf-windows
-DTSTAMP:20270102T060000Z
-DTSTART:20270107T100000Z
-DTEND:20270107T120000Z
-SUMMARY:👍 Davraz 7.5/10 · 13 cm new snow · partly sunny · -2°C
-DESCRIPTION:Best 7.5/10 at 13:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nThu 13:00     7.5     13 cm 
-   partly sunny    -2°C   10 km/h (g26)\nThu 14:00     7.5     11 cm   par
- tly sunny    -2°C   10 km/h (g26)\n\nWeather at 2050 m. Snow depth and ne
- w snow are the weather model's numbers\, not the resort's own snow report.
- \nNotes: Small\, with views of Lake Eğirdir.\nGenerated 2027-01-02 06:00 
- UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot
- =davraz
-URL:https://data.fishforecast.app/#spot=davraz
-LOCATION:Davraz
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Davraz 7.5/10 · 13 cm new snow · partly sunny · -2°C
-TRIGGER;VALUE=DATE-TIME:20270107T030000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

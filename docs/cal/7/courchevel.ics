@@ -9,21 +9,21 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-799d4473e8843297@surf-windows
-DTSTAMP:20270102T060000Z
+DTSTAMP:20270102T090000Z
 DTSTART:20270102T080000Z
 DTEND:20270102T150000Z
 SUMMARY:🔥 Courchevel 8.5/10 · 37 cm new snow · snowing · -4°C
 DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: high.\n\nHour (local
  )  score  new snow  sky           temp   wind\nSat 09:00     8.5     37 cm
     snowing         -4°C    8 km/h (g40)\nSat 10:00     8.5     38 cm   sn
- owing         -4°C    9 km/h (g37)\nSat 11:00     8.5     39 cm   snowing
-          -4°C    9 km/h (g36)\nSat 12:00     8.5     40 cm   snowing     
-     -5°C   11 km/h (g35)\nSat 13:00     8.5     41 cm   snowing         -
- 6°C   13 km/h (g35)\nSat 14:00     7.8     41 cm   snowing         -6°C 
-   15 km/h (g37)\nSat 15:00     7.8     39 cm   snowing         -7°C   16 
- km/h (g36)\n\nWeather at 2260 m. Snow depth and new snow are the weather m
+ owing         -4°C   13 km/h (g37)\nSat 11:00     8.5     39 cm   snowing
+          -4°C   11 km/h (g37)\nSat 12:00     8.5     40 cm   snowing     
+     -5°C   12 km/h (g35)\nSat 13:00     8.5     40 cm   snowing         -
+ 6°C   14 km/h (g37)\nSat 14:00     7.8     39 cm   snowing         -6°C 
+   19 km/h (g41)\nSat 15:00     7.8     37 cm   snowing         -7°C   18 
+ km/h (g42)\n\nWeather at 2260 m. Snow depth and new snow are the weather m
  odel's numbers\, not the resort's own snow report.\nNotes: Perfect groomin
- g\, part of the 3 Vallées.\nGenerated 2027-01-02 06:00 UTC from Open-Mete
+ g\, part of the 3 Vallées.\nGenerated 2027-01-02 09:00 UTC from Open-Mete
  o.\n\nFull forecast: https://data.fishforecast.app/#spot=courchevel
 URL:https://data.fishforecast.app/#spot=courchevel
 LOCATION:Courchevel
@@ -35,68 +35,20 @@ TRIGGER;VALUE=DATE-TIME:20270102T050000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from7-54de215f2d23b4d4@surf-windows
-DTSTAMP:20270102T060000Z
-DTSTART:20270103T080000Z
-DTEND:20270103T120000Z
-SUMMARY:👍 Courchevel 7/10 · 24 cm new snow · snowing · -12°C
-DESCRIPTION:Best 7/10 at 09:00. Forecast confidence: high.\n\nHour (local) 
-  score  new snow  sky           temp   wind\nSun 09:00       7     24 cm  
-  snowing        -12°C   10 km/h (g32)\nSun 10:00       7     23 cm   snow
- ing        -12°C   10 km/h (g28)\nSun 11:00       7     22 cm   snowing  
-       -12°C    8 km/h (g26)\nSun 12:00       7     21 cm   snowing       
-  -12°C    7 km/h (g22)\n\nWeather at 2260 m. Snow depth and new snow are 
- the weather model's numbers\, not the resort's own snow report.\nNotes: Pe
- rfect grooming\, part of the 3 Vallées.\nGenerated 2027-01-02 06:00 UTC f
- rom Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=cour
- chevel
-URL:https://data.fishforecast.app/#spot=courchevel
-LOCATION:Courchevel
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Courchevel 7/10 · 24 cm new snow · snowing · -12°C
-TRIGGER;VALUE=DATE-TIME:20270103T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from7-51949b659e9ce49c@surf-windows
-DTSTAMP:20270102T060000Z
-DTSTART:20270103T130000Z
-DTEND:20270103T150000Z
-SUMMARY:👍 Courchevel 7/10 · 18 cm new snow · snowing · -12°C
-DESCRIPTION:Best 7/10 at 14:00. Forecast confidence: high.\n\nHour (local) 
-  score  new snow  sky           temp   wind\nSun 14:00       7     18 cm  
-  snowing        -12°C   10 km/h (g23)\nSun 15:00       7     16 cm   snow
- ing        -12°C    8 km/h (g22)\n\nWeather at 2260 m. Snow depth and new
-  snow are the weather model's numbers\, not the resort's own snow report.\
- nNotes: Perfect grooming\, part of the 3 Vallées.\nGenerated 2027-01-02 0
- 6:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/
- #spot=courchevel
-URL:https://data.fishforecast.app/#spot=courchevel
-LOCATION:Courchevel
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:👍 Courchevel 7/10 · 18 cm new snow · snowing · -12°C
-TRIGGER;VALUE=DATE-TIME:20270103T050000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:from7-b131a649d8e7a700@surf-windows
-DTSTAMP:20270102T060000Z
+DTSTAMP:20270102T090000Z
 DTSTART:20270108T100000Z
 DTEND:20270108T150000Z
-SUMMARY:🔥 Courchevel 8.5/10 · 37 cm new snow · cloudy · -10°C
+SUMMARY:🔥 Courchevel 8.5/10 · 37 cm new snow · snowing · -8°C
 DESCRIPTION:Best 8.5/10 at 11:00. Forecast confidence: low.\n\nHour (local)
    score  new snow  sky           temp   wind\nFri 11:00     8.5     37 cm 
-   cloudy         -10°C   10 km/h (g66)\nFri 12:00     8.5     35 cm   sno
- wing        -10°C   10 km/h (g54)\nFri 13:00       8     34 cm   snowing 
-        -10°C   10 km/h (g42)\nFri 14:00       8     32 cm   snowing      
-   -10°C    8 km/h (g30)\nFri 15:00       8     30 cm   snowing        -10
- °C    8 km/h (g30)\n\nWeather at 2260 m. Snow depth and new snow are the 
+   snowing         -8°C    9 km/h (g64)\nFri 12:00     8.5     36 cm   sno
+ wing         -6°C    8 km/h (g52)\nFri 13:00     8.5     36 cm   snowing 
+         -4°C    8 km/h (g40)\nFri 14:00       8     33 cm   snowing      
+    -2°C    7 km/h (g28)\nFri 15:00       8     31 cm   snowing         -3
+ °C    7 km/h (g30)\n\nWeather at 2260 m. Snow depth and new snow are the 
  weather model's numbers\, not the resort's own snow report.\nNotes: Perfec
- t grooming\, part of the 3 Vallées.\nGenerated 2027-01-02 06:00 UTC from 
+ t grooming\, part of the 3 Vallées.\nGenerated 2027-01-02 09:00 UTC from 
  Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=courchev
  el
 URL:https://data.fishforecast.app/#spot=courchevel
@@ -104,7 +56,7 @@ LOCATION:Courchevel
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Courchevel 8.5/10 · 37 cm new snow · cloudy · -10°C
+DESCRIPTION:🔥 Courchevel 8.5/10 · 37 cm new snow · snowing · -8°C
 TRIGGER;VALUE=DATE-TIME:20270108T050000Z
 END:VALARM
 END:VEVENT

@@ -9,21 +9,21 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:cbc3ec853e0b65e6@surf-windows
-DTSTAMP:20270102T060000Z
+DTSTAMP:20270102T090000Z
 DTSTART:20270102T080000Z
 DTEND:20270102T150000Z
 SUMMARY:👍 Zermatt 7.5/10 · 26 cm new snow · snowing · -10°C
-DESCRIPTION:Best 7.5/10 at 13:00. Forecast confidence: high.\n\nHour (local
+DESCRIPTION:Best 7.5/10 at 12:00. Forecast confidence: high.\n\nHour (local
  )  score  new snow  sky           temp   wind\nSat 09:00     6.8     26 cm
     snowing        -10°C   24 km/h (g46)\nSat 10:00     6.8     26 cm   sn
- owing        -10°C   24 km/h (g44)\nSat 11:00     6.8     26 cm   snowing
-         -10°C   20 km/h (g44)\nSat 12:00     6.8     27 cm   snowing     
-    -10°C   16 km/h (g34)\nSat 13:00     7.5     26 cm   snowing        -1
- 0°C    9 km/h (g27)\nSat 14:00     7.5     26 cm   snowing        -11°C 
-    9 km/h (g17)\nSat 15:00     7.5     25 cm   snowing        -12°C   13 
- km/h (g20)\n\nWeather at 3120 m. Snow depth and new snow are the weather m
+ owing        -10°C   25 km/h (g43)\nSat 11:00     6.8     26 cm   snowing
+         -10°C   25 km/h (g46)\nSat 12:00     7.5     26 cm   snowing     
+    -10°C   13 km/h (g41)\nSat 13:00     7.5     26 cm   snowing        -1
+ 0°C    6 km/h (g20)\nSat 14:00     7.5     25 cm   cloudy         -11°C 
+    9 km/h (g17)\nSat 15:00     7.5     25 cm   snowing        -12°C   11 
+ km/h (g16)\n\nWeather at 3120 m. Snow depth and new snow are the weather m
  odel's numbers\, not the resort's own snow report.\nNotes: Under the Matte
- rhorn\, glacier skiing up to 3\,883 m.\nGenerated 2027-01-02 06:00 UTC fro
+ rhorn\, glacier skiing up to 3\,883 m.\nGenerated 2027-01-02 09:00 UTC fro
  m Open-Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=zermat
  t
 URL:https://data.fishforecast.app/#spot=zermatt
@@ -33,6 +33,29 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:👍 Zermatt 7.5/10 · 26 cm new snow · snowing · -10°C
 TRIGGER;VALUE=DATE-TIME:20270102T050000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a6a32d6d98e8f48d@surf-windows
+DTSTAMP:20270102T090000Z
+DTSTART:20270106T130000Z
+DTEND:20270106T150000Z
+SUMMARY:🤏 Zermatt 5.8/10 · 3 cm new snow · sunny · -7°C
+DESCRIPTION:Best 5.8/10 at 14:00. Forecast confidence: low.\n\nHour (local)
+   score  new snow  sky           temp   wind\nWed 14:00     5.8      3 cm 
+   sunny           -7°C   23 km/h (g67)\nWed 15:00     5.8      3 cm   sun
+ ny           -7°C   23 km/h (g67)\n\nWeather at 3120 m. Snow depth and ne
+ w snow are the weather model's numbers\, not the resort's own snow report.
+ \nNotes: Under the Matterhorn\, glacier skiing up to 3\,883 m.\nGenerated 
+ 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull forecast: https://data.fishf
+ orecast.app/#spot=zermatt
+URL:https://data.fishforecast.app/#spot=zermatt
+LOCATION:Zermatt
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Zermatt 5.8/10 · 3 cm new snow · sunny · -7°C
+TRIGGER;VALUE=DATE-TIME:20270106T050000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

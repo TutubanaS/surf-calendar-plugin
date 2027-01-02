@@ -7,4 +7,26 @@ X-WR-CALNAME:Surf: Areia Branca (8/10 and up)
 X-WR-TIMEZONE:Europe/Lisbon
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:from8-b8aea3282c052804@surf-windows
+DTSTAMP:20270102T090000Z
+DTSTART:20270103T080000Z
+DTEND:20270103T100000Z
+SUMMARY:🔥 Areia Branca 8.5/10 · 2.6m 11s NW · 4kn NW
+DESCRIPTION:Best 8.5/10 at 08:00. Forecast confidence: high. 5 wave models 
+ say 2.5 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nSun 08:00     8.5   2.6m 11.2s  NW   1.9m           4kn (g9)  NW glas
+ sy\nSun 09:00     8.5   2.5m 11.2s  NW   1.8m           5kn (g10) WSW onsh
+ ore\n\nCheck the webcam before you go: https://beachcam.meo.pt/livecams/ar
+ eia-branca/\nGenerated 2027-01-02 09:00 UTC from Open-Meteo.\n\nFull forec
+ ast: https://data.fishforecast.app/#spot=areia-branca
+URL:https://data.fishforecast.app/#spot=areia-branca
+LOCATION:Areia Branca
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Areia Branca 8.5/10 · 2.6m 11s NW · 4kn NW
+TRIGGER;VALUE=DATE-TIME:20270103T060000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR
