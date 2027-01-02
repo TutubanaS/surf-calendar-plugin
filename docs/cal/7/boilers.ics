@@ -9,143 +9,160 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:from7-ef8dc0e999a1e151@surf-windows
-DTSTAMP:20270101T210000Z
+DTSTAMP:20270102T000000Z
 DTSTART:20270102T120000Z
 DTEND:20270102T174900Z
-SUMMARY:🔥 Boilers 8.5/10 · 2.5m 14s NNW · 7kn NNW
+SUMMARY:🔥 Boilers 8.5/10 · 2.5m 14s NNW · 7kn NW
 DESCRIPTION:Best 8.5/10 at 12:00. Forecast confidence: high. 4 wave models 
  say 2.1 to 2.7 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSat 12:00     8.5   2.5m 13.6s NNW   2.3m           7kn (g9) NNW cros
+ ind\nSat 12:00     8.5   2.5m 13.6s NNW   2.3m           7kn (g9)  NW cros
  s\nSat 13:00       8   2.5m 13.5s NNW   2.2m           9kn (g12) NNW cross
  \nSat 14:00       8   2.5m 13.4s NNW   2.2m          11kn (g13) NNW cross\
- nSat 15:00       8   2.4m 13.4s NNW   2.1m          10kn (g14)   N cross\n
+ nSat 15:00       8   2.4m 13.4s NNW   2.1m          11kn (g14)   N cross\n
  Sat 16:00     7.5   2.4m 13.3s NNW   2.1m          12kn (g16)   N cross\nS
- at 17:00     7.5   2.4m 13.2s NNW   2.1m          14kn (g18)   N cross\n\n
- Generated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ at 17:00     7.5   2.4m 13.2s NNW   2.1m          13kn (g18)   N cross\n\n
+ Generated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull forecast: https://
  data.fishforecast.app/#spot=boilers
 URL:https://data.fishforecast.app/#spot=boilers
 LOCATION:Boilers
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Boilers 8.5/10 · 2.5m 14s NNW · 7kn NNW
+DESCRIPTION:🔥 Boilers 8.5/10 · 2.5m 14s NNW · 7kn NW
 TRIGGER;VALUE=DATE-TIME:20270102T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-aa78da11fbc6a82b@surf-windows
-DTSTAMP:20270101T210000Z
+DTSTAMP:20270102T000000Z
 DTSTART:20270103T080000Z
-DTEND:20270103T175000Z
-SUMMARY:🔥 Boilers 9.5/10 · 2.3m 13s NNW · 3kn NE
-DESCRIPTION:Best 9.5/10 at 08:00. Forecast confidence: high. 4 wave models 
- say 2.1 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nSun 08:00     9.5   2.3m 12.9s NNW   2.0m           3kn (g6)  NE glas
- sy\nSun 09:00     8.9   2.3m 12.9s NNW   2.0m           3kn (g7) ENE glass
- y\nSun 10:00     7.1   2.3m 12.9s NNW   1.9m           4kn (g7) SSE glassy
- \nSun 11:00       7   2.3m 12.9s NNW   1.9m           5kn (g7) SSE cross\n
- Sun 12:00     7.1   2.3m 12.8s NNW   1.9m           5kn (g8)   S glassy\nS
- un 13:00     7.5   2.3m 12.8s NNW   1.9m           3kn (g7) SSW glassy\nSu
- n 14:00     8.5   2.3m 12.6s NNW   1.9m           3kn (g7)   W glassy\nSun
-  15:00     8.5   2.3m 12.6s NNW   1.9m           3kn (g6) WSW glassy\nSun 
- 16:00     8.5   2.3m 12.4s NNW   1.9m           4kn (g6) WSW glassy\nSun 1
- 7:00     9.5   2.4m 12.2s NNW   1.9m           5kn (g8)   E offshore\n\nGe
- nerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: https://da
- ta.fishforecast.app/#spot=boilers
+DTEND:20270103T110000Z
+SUMMARY:🔥 Boilers 8.9/10 · 2.3m 13s NNW · 2kn ENE
+DESCRIPTION:Best 8.9/10 at 09:00. Forecast confidence: high. 4 wave models 
+ say 2.2 to 2.5 m.\n\nHour (local)  score  at sea           at the beach  w
+ ind\nSun 08:00     8.5   2.3m 12.9s NNW   2.0m           2kn (g6) NNE glas
+ sy\nSun 09:00     8.9   2.3m 12.9s NNW   2.0m           2kn (g6) ENE glass
+ y\nSun 10:00     7.1   2.3m 12.9s NNW   1.9m           5kn (g8)  SE cross\
+ n\nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull forecast: https
+ ://data.fishforecast.app/#spot=boilers
 URL:https://data.fishforecast.app/#spot=boilers
 LOCATION:Boilers
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Boilers 9.5/10 · 2.3m 13s NNW · 3kn NE
+DESCRIPTION:🔥 Boilers 8.9/10 · 2.3m 13s NNW · 2kn ENE
+TRIGGER;VALUE=DATE-TIME:20270103T060000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:from7-11b5b783d82a2d9d@surf-windows
+DTSTAMP:20270102T000000Z
+DTSTART:20270103T130000Z
+DTEND:20270103T175000Z
+SUMMARY:🔥 Boilers 8.5/10 · 2.3m 13s NNW · 4kn W
+DESCRIPTION:Best 8.5/10 at 14:00. Forecast confidence: medium. 4 wave model
+ s say 2.2 to 2.5 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nSun 13:00     7.5   2.3m 12.8s NNW   1.9m           4kn (g7)   S gl
+ assy\nSun 14:00     8.5   2.3m 12.6s NNW   1.9m           4kn (g7)   W gla
+ ssy\nSun 15:00     8.5   2.3m 12.6s NNW   1.9m           2kn (g6) WSW glas
+ sy\nSun 16:00     8.5   2.3m 12.4s NNW   1.9m           4kn (g6) WNW glass
+ y\nSun 17:00     8.5   2.4m 12.2s NNW   1.9m           5kn (g7) NNW glassy
+ \n\nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull forecast: http
+ s://data.fishforecast.app/#spot=boilers
+URL:https://data.fishforecast.app/#spot=boilers
+LOCATION:Boilers
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Boilers 8.5/10 · 2.3m 13s NNW · 4kn W
 TRIGGER;VALUE=DATE-TIME:20270103T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-7c2b51d7942b471c@surf-windows
-DTSTAMP:20270101T210000Z
+DTSTAMP:20270102T000000Z
 DTSTART:20270104T080000Z
 DTEND:20270104T100000Z
-SUMMARY:👍 Boilers 7/10 · 1.9m 11s NNW · 3kn SSE
+SUMMARY:👍 Boilers 7/10 · 1.9m 11s NNW · 2kn SE
 DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: medium. 4 wave models 
  say 1.8 to 2.0 m.\n\nHour (local)  score  at sea           at the beach  w
- ind\nMon 08:00       7   1.9m 10.8s NNW   1.5m           3kn (g5) SSE glas
- sy\nMon 09:00       7   1.9m  9.8s NNW   1.5m           4kn (g5) SSE glass
- y\n\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: htt
+ ind\nMon 08:00       7   1.9m 10.8s NNW   1.5m           2kn (g4)  SE glas
+ sy\nMon 09:00       7   1.9m  9.8s NNW   1.5m           5kn (g5) SSE glass
+ y\n\nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull forecast: htt
  ps://data.fishforecast.app/#spot=boilers
 URL:https://data.fishforecast.app/#spot=boilers
 LOCATION:Boilers
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Boilers 7/10 · 1.9m 11s NNW · 3kn SSE
+DESCRIPTION:👍 Boilers 7/10 · 1.9m 11s NNW · 2kn SE
 TRIGGER;VALUE=DATE-TIME:20270104T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-939be8552e06c8f1@surf-windows
-DTSTAMP:20270101T210000Z
+DTSTAMP:20270102T000000Z
 DTSTART:20270104T150000Z
 DTEND:20270104T175100Z
-SUMMARY:👍 Boilers 7.5/10 · 1.8m 9s NNW · 5kn SSE
-DESCRIPTION:Best 7.5/10 at 17:00. Forecast confidence: medium. 4 wave model
- s say 1.5 to 2.2 m.\n\nHour (local)  score  at sea           at the beach 
+SUMMARY:👍 Boilers 7.5/10 · 1.8m 9s NNW · 4kn SSE
+DESCRIPTION:Best 7.5/10 at 16:00. Forecast confidence: medium. 4 wave model
+ s say 1.5 to 2.1 m.\n\nHour (local)  score  at sea           at the beach 
   wind\nMon 15:00       7   1.8m 10.4s NNW   1.3m           5kn (g7) SSW on
- shore\nMon 16:00       7   1.8m  9.2s NNW   1.3m           6kn (g6)   S on
- shore\nMon 17:00     7.5   1.8m  9.4s NNW   1.3m           5kn (g7) SSE cr
- oss\n\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: h
+ shore\nMon 16:00     7.5   1.8m  9.2s NNW   1.3m           4kn (g7) SSE gl
+ assy\nMon 17:00     7.5   1.8m  9.4s NNW   1.3m           4kn (g7)  SE gla
+ ssy\n\nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull forecast: h
  ttps://data.fishforecast.app/#spot=boilers
 URL:https://data.fishforecast.app/#spot=boilers
 LOCATION:Boilers
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Boilers 7.5/10 · 1.8m 9s NNW · 5kn SSE
+DESCRIPTION:👍 Boilers 7.5/10 · 1.8m 9s NNW · 4kn SSE
 TRIGGER;VALUE=DATE-TIME:20270104T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:from7-25986dd5470082ce@surf-windows
-DTSTAMP:20270101T210000Z
-DTSTART:20270107T080000Z
-DTEND:20270107T110000Z
-SUMMARY:👍 Boilers 7/10 · 1.0m 11s NNW · 2kn E
+UID:from7-0bf0f8d581f70b5d@surf-windows
+DTSTAMP:20270102T000000Z
+DTSTART:20270106T080000Z
+DTEND:20270106T110000Z
+SUMMARY:👍 Boilers 7/10 · 1.2m 10s NNW · 4kn NNE
 DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: low. 4 wave models say
-  0.9 to 1.0 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nThu 08:00       7   1.0m 10.8s NNW   0.8m           2kn (g3)   E glassy\
- nThu 09:00       7   0.9m 11.0s NNW   0.8m           2kn (g3)   E glassy\n
- Thu 10:00       7   0.9m 11.0s NNW   0.8m           2kn (g4)   S glassy\n\
- nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: https:/
+  1.1 to 1.2 m.\n\nHour (local)  score  at sea           at the beach  wind
+ \nWed 08:00       7   1.2m  9.9s NNW   0.9m           4kn (g4) NNE glassy\
+ nWed 09:00       7   1.2m  9.9s NNW   0.9m           5kn (g4) NNE glassy\n
+ Wed 10:00       7   1.2m  9.9s NNW   0.9m           5kn (g3)  NE glassy\n\
+ nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull forecast: https:/
  /data.fishforecast.app/#spot=boilers
 URL:https://data.fishforecast.app/#spot=boilers
 LOCATION:Boilers
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Boilers 7/10 · 1.0m 11s NNW · 2kn E
-TRIGGER;VALUE=DATE-TIME:20270107T060000Z
+DESCRIPTION:👍 Boilers 7/10 · 1.2m 10s NNW · 4kn NNE
+TRIGGER;VALUE=DATE-TIME:20270106T060000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:from7-f2fc734f21bf37aa@surf-windows
-DTSTAMP:20270101T210000Z
+DTSTAMP:20270102T000000Z
 DTSTART:20270108T080000Z
 DTEND:20270108T120000Z
-SUMMARY:👍 Boilers 7/10 · 1.0m 12s NNW · 2kn NNE
-DESCRIPTION:Best 7/10 at 08:00. Forecast confidence: low. 4 wave models say
+SUMMARY:🔥 Boilers 8/10 · 1.0m 12s NNW · 3kn NE
+DESCRIPTION:Best 8/10 at 08:00. Forecast confidence: low. 4 wave models say
   0.8 to 1.2 m.\n\nHour (local)  score  at sea           at the beach  wind
- \nFri 08:00       7   1.0m 12.2s NNW   0.9m           2kn (g3) NNE glassy\
- nFri 09:00       7   1.0m 12.2s NNW   0.9m           1kn (g3)   N glassy\n
- Fri 10:00       7   1.0m 12.1s NNW   1.0m           2kn (g4)  NW glassy\nF
- ri 11:00       7   1.1m 13.8s NNW   1.0m           4kn (g4)   W glassy\n\n
- Generated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: https://
+ \nFri 08:00       8   1.0m 12.2s NNW   0.9m           3kn (g3)  NE glassy\
+ nFri 09:00       8   1.0m 12.2s NNW   0.9m           4kn (g3)  NE glassy\n
+ Fri 10:00       7   1.0m 12.1s NNW   1.0m           4kn (g4)   N glassy\nF
+ ri 11:00       7   1.1m 13.8s NNW   1.0m           4kn (g4) WNW glassy\n\n
+ Generated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull forecast: https://
  data.fishforecast.app/#spot=boilers
 URL:https://data.fishforecast.app/#spot=boilers
 LOCATION:Boilers
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👍 Boilers 7/10 · 1.0m 12s NNW · 2kn NNE
+DESCRIPTION:🔥 Boilers 8/10 · 1.0m 12s NNW · 3kn NE
 TRIGGER;VALUE=DATE-TIME:20270108T060000Z
 END:VALARM
 END:VEVENT

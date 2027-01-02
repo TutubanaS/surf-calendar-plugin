@@ -8,53 +8,30 @@ X-WR-TIMEZONE:Europe/Bucharest
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from7-06dc27db7cad6425@surf-windows
-DTSTAMP:20270101T210000Z
-DTSTART:20270104T070000Z
-DTEND:20270104T140000Z
-SUMMARY:🔥 Transalpina Ski 8/10 · 64 cm new snow · snowing · -2°C
-DESCRIPTION:Best 8/10 at 12:00. Forecast confidence: medium.\n\nHour (local
- )  score  new snow  sky           temp   wind\nMon 09:00     7.5     62 cm
-    snowing         -0°C    6 km/h (g33)\nMon 10:00     7.5     63 cm   sn
- owing         -0°C    4 km/h (g23)\nMon 11:00     7.5     64 cm   snowing
-          -1°C    9 km/h (g20)\nMon 12:00       8     64 cm   snowing     
-     -2°C   12 km/h (g23)\nMon 13:00       8     64 cm   snowing         -
- 2°C   12 km/h (g24)\nMon 14:00       8     64 cm   snowing         -2°C 
-   10 km/h (g31)\nMon 15:00       8     63 cm   snowing         -3°C    7 
- km/h (g31)\n\nWeather at 1760 m. Snow depth and new snow are the weather m
- odel's numbers\, not the resort's own snow report.\nNotes: A gondola climb
- s to open slopes near 1\,950 m\; only a handful of runs\, far from any tow
- n.\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\nFull forecast: http
- s://data.fishforecast.app/#spot=transalpina
+UID:from7-50e0f3f7fc362743@surf-windows
+DTSTAMP:20270102T000000Z
+DTSTART:20270105T080000Z
+DTEND:20270105T130000Z
+SUMMARY:🔥 Transalpina Ski 9/10 · 42 cm new snow · partly sunny · -7°
+ C
+DESCRIPTION:Best 9/10 at 10:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nTue 10:00       9     42 cm   
+ partly sunny    -7°C    5 km/h (g21)\nTue 11:00       9     37 cm   partl
+ y sunny    -7°C    5 km/h (g21)\nTue 12:00     8.5     32 cm   partly sun
+ ny    -6°C    5 km/h (g16)\nTue 13:00     7.5     28 cm   cloudy         
+  -5°C    5 km/h (g16)\nTue 14:00     7.5     22 cm   cloudy          -4°
+ C    5 km/h (g16)\n\nWeather at 1760 m. Snow depth and new snow are the we
+ ather model's numbers\, not the resort's own snow report.\nNotes: A gondol
+ a climbs to open slopes near 1\,950 m\; only a handful of runs\, far from 
+ any town.\nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull forecas
+ t: https://data.fishforecast.app/#spot=transalpina
 URL:https://data.fishforecast.app/#spot=transalpina
 LOCATION:Transalpina Ski
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🔥 Transalpina Ski 8/10 · 64 cm new snow · snowing · -2°C
-TRIGGER;VALUE=DATE-TIME:20270104T040000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:from7-0e97df1c4894970e@surf-windows
-DTSTAMP:20270101T210000Z
-DTSTART:20270105T070000Z
-DTEND:20270105T090000Z
-SUMMARY:🔥 Transalpina Ski 8.5/10 · 10 cm new snow · sunny · -8°C
-DESCRIPTION:Best 8.5/10 at 09:00. Forecast confidence: low.\n\nHour (local)
-   score  new snow  sky           temp   wind\nTue 09:00     8.5     10 cm 
-   sunny           -8°C    9 km/h (g19)\nTue 10:00     7.5      8 cm   sun
- ny           -8°C    7 km/h (g19)\n\nWeather at 1760 m. Snow depth and ne
- w snow are the weather model's numbers\, not the resort's own snow report.
- \nNotes: A gondola climbs to open slopes near 1\,950 m\; only a handful of
-  runs\, far from any town.\nGenerated 2027-01-01 21:00 UTC from Open-Meteo
- .\n\nFull forecast: https://data.fishforecast.app/#spot=transalpina
-URL:https://data.fishforecast.app/#spot=transalpina
-LOCATION:Transalpina Ski
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🔥 Transalpina Ski 8.5/10 · 10 cm new snow · sunny · -8°C
+DESCRIPTION:🔥 Transalpina Ski 9/10 · 42 cm new snow · partly sunny · 
+ -7°C
 TRIGGER;VALUE=DATE-TIME:20270105T040000Z
 END:VALARM
 END:VEVENT

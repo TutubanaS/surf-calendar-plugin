@@ -8,28 +8,26 @@ X-WR-TIMEZONE:Europe/Vienna
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:from6-0e6a05811bcb1be2@surf-windows
-DTSTAMP:20270101T210000Z
-DTSTART:20270106T090000Z
-DTEND:20270106T150000Z
-SUMMARY:🤏 Sölden 6/10 · 6 cm new snow · snowing · -8°C
-DESCRIPTION:Best 6/10 at 10:00. Forecast confidence: low.\n\nHour (local)  
- score  new snow  sky           temp   wind\nWed 10:00       6      6 cm   
- snowing         -8°C   14 km/h (g41)\nWed 11:00       6      7 cm   snowi
- ng         -7°C   14 km/h (g51)\nWed 12:00       6      7 cm   snowing   
-       -7°C   13 km/h (g51)\nWed 13:00       6      7 cm   snowing        
-  -6°C   12 km/h (g51)\nWed 14:00       6      8 cm   snowing         -6°
- C   10 km/h (g67)\nWed 15:00       6      8 cm   snowing         -6°C   1
- 1 km/h (g67)\n\nWeather at 2690 m. Snow depth and new snow are the weather
-  model's numbers\, not the resort's own snow report.\nNotes: Two glaciers:
-  snow from autumn on.\nGenerated 2027-01-01 21:00 UTC from Open-Meteo.\n\n
- Full forecast: https://data.fishforecast.app/#spot=soelden
+UID:from6-3e1233214f8d4aab@surf-windows
+DTSTAMP:20270102T000000Z
+DTSTART:20270106T100000Z
+DTEND:20270106T140000Z
+SUMMARY:🤏 Sölden 6/10 · 112 cm of snow · sunny · -11°C
+DESCRIPTION:Best 6/10 at 11:00. Forecast confidence: low.\n\nHour (local)  
+ score  new snow  sky           temp   wind\nWed 11:00       6      0 cm   
+ sunny          -11°C   12 km/h (g40)\nWed 12:00       6      0 cm   sunny
+           -10°C   12 km/h (g40)\nWed 13:00       6      0 cm   sunny     
+       -9°C   13 km/h (g40)\nWed 14:00       6      0 cm   sunny          
+  -8°C   14 km/h (g41)\n\nWeather at 2690 m. Snow depth and new snow are t
+ he weather model's numbers\, not the resort's own snow report.\nNotes: Two
+  glaciers: snow from autumn on.\nGenerated 2027-01-02 00:00 UTC from Open-
+ Meteo.\n\nFull forecast: https://data.fishforecast.app/#spot=soelden
 URL:https://data.fishforecast.app/#spot=soelden
 LOCATION:Sölden
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤏 Sölden 6/10 · 6 cm new snow · snowing · -8°C
+DESCRIPTION:🤏 Sölden 6/10 · 112 cm of snow · sunny · -11°C
 TRIGGER;VALUE=DATE-TIME:20270106T050000Z
 END:VALARM
 END:VEVENT

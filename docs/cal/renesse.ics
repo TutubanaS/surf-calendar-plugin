@@ -7,4 +7,26 @@ X-WR-CALNAME:Surf: Renesse
 X-WR-TIMEZONE:Europe/Amsterdam
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:b238d048586ba52d@surf-windows
+DTSTAMP:20270102T000000Z
+DTSTART:20270103T090000Z
+DTEND:20270103T110000Z
+SUMMARY:🤏 Renesse 6.2/10 · 1.4m 8s NNW · 14kn WSW
+DESCRIPTION:Best 6.2/10 at 10:00. Forecast confidence: medium. 5 wave model
+ s say 1.2 to 1.6 m.\n\nHour (local)  score  at sea           at the beach 
+  wind\nSun 10:00     6.2   1.4m  8.3s NNW   1.2m          14kn (g19) WSW c
+ ross\nSun 11:00       5   1.4m  8.1s NNW   1.1m          15kn (g20) WSW cr
+ oss\n\nCheck the webcam before you go: https://www.strandweer.nu/livestrea
+ ms/renesse/\nGenerated 2027-01-02 00:00 UTC from Open-Meteo.\n\nFull forec
+ ast: https://data.fishforecast.app/#spot=renesse
+URL:https://data.fishforecast.app/#spot=renesse
+LOCATION:Renesse
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🤏 Renesse 6.2/10 · 1.4m 8s NNW · 14kn WSW
+TRIGGER;VALUE=DATE-TIME:20270103T050000Z
+END:VALARM
+END:VEVENT
 END:VCALENDAR
